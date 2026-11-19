@@ -32,7 +32,20 @@ final class MIRUBridgeViewController: CAPBridgeViewController {
                 const img = pick(/[.](png|jpg|webp)$/), mp3 = pick(/[.]mp3$/), mp4 = keys.find(k => /[.]mp4$/.test(k)), uni = pick(/[^ -~].*[.](png|jpg)$/);
                 const el = await new Promise(r => { const i = new Image(); i.onload = () => r(i.naturalWidth); i.onerror = () => r(-1); i.src = enc(uni); });
                 const remote = {count: keys.length, img: await get(img), mp3: await get(mp3), range: await get(mp4, {Range: 'bytes=0-99'}), unicodeImgWidth: el, cachedAgain: await get(img), missing: (await fetch('/art/official/__nope__.png').catch(() => ({status: 'err'}))).status, game: (await fetch('/scripts/north-light-v1/games.html')).status};
-                return JSON.stringify({config, remote, app:!!window.__miruIOS, consent:!!window.MIRU_AI, body:document.body.innerText.includes('MIRU'), state:document.readyState});
+                // Real <video> playback of uncached remote media: time to first frame and that playback advances.
+                const play = p => new Promise(res => {
+                    const v = document.createElement('video'), t0 = performance.now(); let first = 0;
+                    v.muted = true; v.playsInline = true; v.preload = 'auto';
+                    const done = r => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); res(r); };
+                    v.addEventListener('playing', () => { first = first || Math.round(performance.now() - t0); });
+                    v.addEventListener('timeupdate', () => { if (v.currentTime > 1.5) done({path: p, mb: +(man.files[p][0] / 1e6).toFixed(1), firstFrameMs: first, ok: true}); });
+                    v.addEventListener('error', () => done({path: p, ok: false, error: v.error && v.error.code}));
+                    setTimeout(() => done({path: p, ok: false, firstFrameMs: first, timeout: true, t: v.currentTime}), 40000);
+                    document.body.appendChild(v); v.src = enc(p); v.play().catch(() => {});
+                });
+                const vids = keys.filter(k => /[.]mp4$/.test(k) && k !== mp4).sort((a, b) => man.files[b][0] - man.files[a][0]);
+                const video = [await play(vids[0]), await play(vids[Math.floor(vids.length / 2)])];
+                return JSON.stringify({config, remote, video, app:!!window.__miruIOS, consent:!!window.MIRU_AI, body:document.body.innerText.includes('MIRU'), state:document.readyState});
                 """
                 Task { @MainActor in
                     do {
@@ -262,7 +275,7 @@ final class MIRUAssetHandler: WebViewAssetHandler {
             // Stream: forward the byte range now and cache the full file in the background.
             assets.fetch(path) { _ in }
             var request = URLRequest(url: remote)
-            request.setValue(range, forHTTPHeaderField: "Range")
+            request.setValue(Self.chunked(range, total: entry.size), forHTTPHeaderField: "Range")
             assets.session.dataTask(with: request) { data, response, error in
                 DispatchQueue.main.async {
                     guard Self.live.contains(id) else { return }
@@ -288,6 +301,32 @@ final class MIRUAssetHandler: WebViewAssetHandler {
         }
     }
 
+    /// Media players ask for "bytes=0-" (the whole file). Forwarding that would hold the first frame until the
+    /// entire video arrived, so cap each forwarded request; the player asks again for the rest (normal 206 flow).
+    /// The opening request is kept small so the player quickly learns the file layout (some MP4s keep the
+    /// moov index at the end and need a second request for it before the first frame).
+    static let firstChunk = 512 * 1024
+    static let streamChunk = 2 * 1024 * 1024
+    static func chunked(_ range: String?, total: Int) -> String? {
+        guard let range = range, let (from, to) = parseRange(range, total: total) else { return range }
+        return "bytes=\(from)-\(min(to, from + (from == 0 ? firstChunk : streamChunk) - 1))"
+    }
+
+    /// Parses a single "bytes=a-b", "bytes=a-" or "bytes=-n" range into inclusive offsets within the file.
+    static func parseRange(_ header: String, total: Int) -> (Int, Int)? {
+        guard total > 0, header.hasPrefix("bytes="), !header.contains(",") else { return nil }
+        let spec = header.dropFirst(6).split(separator: "-", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+        guard spec.count == 2 else { return nil }
+        if spec[0].isEmpty {
+            guard let n = Int(spec[1]), n > 0 else { return nil }
+            return (max(0, total - n), total - 1)
+        }
+        guard let from = Int(spec[0]), from < total else { return nil }
+        if spec[1].isEmpty { return (from, total - 1) }
+        guard let to = Int(spec[1]), to >= from else { return nil }
+        return (from, min(to, total - 1))
+    }
+
     override func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {
         Self.live.remove(ObjectIdentifier(urlSchemeTask))
         super.webView(webView, stop: urlSchemeTask)
@@ -297,11 +336,7 @@ final class MIRUAssetHandler: WebViewAssetHandler {
         do {
             let mime = mimeTypeForExtension(pathExtension: url.pathExtension)
             let total = try file.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
-            if let range = task.request.value(forHTTPHeaderField: "Range"), total > 0,
-               let spec = range.components(separatedBy: "=").last?.components(separatedBy: "-") {
-                let from = min(Int(spec[0]) ?? 0, total - 1)
-                var to = total - 1
-                if spec.count > 1, let end = Int(spec[1]) { to = min(end, total - 1) }
+            if let range = task.request.value(forHTTPHeaderField: "Range"), let (from, to) = Self.parseRange(range, total: total) {
                 let handle = try FileHandle(forReadingFrom: file)
                 defer { try? handle.close() }
                 try handle.seek(toOffset: UInt64(from))

@@ -5,6 +5,9 @@
 1.0（Build 5）：Archives/AppStoreExport-Build5/App.ipa（917,377,546 字节）。实际 Release 签名归档及 App Store 分发导出成功；包标识、最终资源、分发 profile 和无 GMA/UMP 已核验。已通过 Xcode 上传到 App Store Connect，尚未提交审核。
 用户已确认真机邮箱/Apple/Google 登录、剧本 AI、重启后登录和进度对话保留。真实 Sandbox 内购、Apple 授权撤销与注销仍待验证。服务端隐私、社区屏蔽举报、录音归属删除已部署并通过 22 项线上隔离验收。详见 ../docs/ios-launch-status.md。
 
+## 2026-11-19 更新
+Build 7（1.0/7，149 MB，剧情媒体在线按需下载）已上传并处理完成，但 Connect 版本页当前选的仍是 Build 5。本地已改 MIRUBridge.swift 的视频分块转发（见 ../docs/ios-launch-status.md），需打 Build 8 生效。冒烟测试：Debug 模拟器构建后 `xcrun simctl launch <设备> com.miru.plus.app --miru-smoke`，结果在 App 的 Library/Caches/miru-smoke.json。
+
 ## 构建
 Node 22+，Xcode 26+。仓库根目录：
 ```sh
