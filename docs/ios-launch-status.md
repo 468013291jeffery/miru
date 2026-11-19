@@ -1,6 +1,15 @@
 # MIRU iOS 首发状态
 更新时间：2026-11-19。分支 codex/ios-app-store。海外首发，无广告，保留剧情、社区和 AI。Build 4–7 均已上传 App Store Connect 并处理完成（TestFlight 显示「准备提交」）；尚未提交审核。
 
+## 2026-11-19 23:40：已提交审核
+
+- 付费 App 协议、银行、税表（美国 W-8BEN、巴西、墨西哥）均已生效。
+- 模拟器（Debug 临时钩子，已还原）23:02 实测 StoreKit 返回 7/7 商品：5=$0.99、16=$2.99、28=$4.99、60=$9.99、125=$19.99、330=$49.99、700=$99.99。gems_125 早先缺失为 Apple 侧同步延迟，配置无误。
+- 充值页截图（iPhone 18 Pro，1206×2622，`iap-review/topup.png`）已上传到 7 个商品的「审核信息」。
+- 提交草稿：iOS App 1.0 (Build 8) + 7 个内购，共 8 项，已点「提交以供审核」，版本状态「正在等待审核」。发布方式：手动发布。
+- 未做：真实 Sandbox 购买与到账验证（服务器 `api/_iap.js` 支持 Sandbox 环境，签名夹具 33/33 通过）。审核员会走 Sandbox 购买，若被 2.1 拒绝优先查这条链路。
+- 小问题（不影响审核）：充值页商品顺序按 StoreKit 返回顺序排列，未按数量排序，下个版本修。
+
 ## 2026-11-19 下午：Build 8 上传与提审准备
 - Build 8（1.0/8）= Build 7 + 视频分块转发（ced7a0b），素材仍用服务器 b7（3330 个复核通过，未动服务器）。注意：`python3 source/build.py` 会用旧规则源重写 api/_rules.js、miru_rules.js、index.html，丢掉 11-17 加的「小游戏数量」「章节目标」两段；本次已还原这三个文件，只跑 prepare-ios / release-check / remote-check / cap copy。归档 Archives/MIRU-Build8.xcarchive，xcodebuild -exportArchive 直接上传成功，Connect 处理完成。
 - Connect 已改：版本页构建换成 Build 8；版权「2026 Yingtai Shao」（账号持有人）；内容版权「含第三方内容（社区作品）且有必要权利」（依据 terms 用户授权条款）；审核备注追加在线媒体与扭蛋概率说明；发布方式改为手动发布；技术支持网址由 contact.html 改为 https://miru.plus/privacy.html（线上 contact.html、about.html 返回 404，生产从未部署；privacy 页「Your controls and contact」有联系邮箱）。年龄分级问卷已完整（18+，UGC/社交=是，未接 Declared Age Range API 故未满 13 岁限制=否），未改。审核账号登录线上实测 200。
