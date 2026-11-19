@@ -1,6 +1,14 @@
 # MIRU iOS 首发状态
 更新时间：2026-11-19。分支 codex/ios-app-store。海外首发，无广告，保留剧情、社区和 AI。Build 4–7 均已上传 App Store Connect 并处理完成（TestFlight 显示「准备提交」）；尚未提交审核。
 
+## 2026-11-19 下午：Build 8 上传与提审准备
+- Build 8（1.0/8）= Build 7 + 视频分块转发（ced7a0b），素材仍用服务器 b7（3330 个复核通过，未动服务器）。注意：`python3 source/build.py` 会用旧规则源重写 api/_rules.js、miru_rules.js、index.html，丢掉 11-17 加的「小游戏数量」「章节目标」两段；本次已还原这三个文件，只跑 prepare-ios / release-check / remote-check / cap copy。归档 Archives/MIRU-Build8.xcarchive，xcodebuild -exportArchive 直接上传成功，Connect 处理完成。
+- Connect 已改：版本页构建换成 Build 8；版权「2026 Yingtai Shao」（账号持有人）；内容版权「含第三方内容（社区作品）且有必要权利」（依据 terms 用户授权条款）；审核备注追加在线媒体与扭蛋概率说明；发布方式改为手动发布；技术支持网址由 contact.html 改为 https://miru.plus/privacy.html（线上 contact.html、about.html 返回 404，生产从未部署；privacy 页「Your controls and contact」有联系邮箱）。年龄分级问卷已完整（18+，UGC/社交=是，未接 Declared Age Range API 故未满 13 岁限制=否），未改。审核账号登录线上实测 200。
+- 已建「草稿提交」（含 iOS App 1.0 (8)），**未点提交**。阻塞：
+  1. 付费 App 协议「等待用户信息」：缺 U.S. Certificate of Foreign Status of Beneficial Owner；银行信息「正在处理」。协议未生效时 StoreKit 返回 0 个商品——模拟器实测充值页显示「Products are unavailable」，`MIRUNative products → {"products":[]}`。
+  2. 7 个内购加入草稿被拒：每个都缺「审核信息」截图。需在商品能加载后从充值页截图上传（协议生效后再截）。
+- 部署待办：把 contact.html / about.html 部署到生产后，可把技术支持网址改回 contact.html（版本可编辑时）。
+
 ## 2026-11-19 Connect 实况与本轮修改
 - Connect 版本页 1.0「准备提交」，**构建版本仍选的是 Build 5**（917 MB 全量包）。Build 7（149 MB 两层包）已处理完成但未被选中；审核备注尚未追加 Build 7 的在线媒体说明。版权栏现为「2026 tiger」，需持有人确认为真实权利人名称。TestFlight 没有任何测试群组，Build 7 尚未经真机安装验证。
 - 模拟器（iPhone 18 Pro，iOS 27.2）实测 Build 7 在线媒体：3330 条清单、图片/音频整取、视频分段 206、中文文件名、缓存复用、北灯小游戏页全部正常；DEBUG 冒烟测试新增真实 `<video>` 播放检测（首帧时间、播放推进）。
