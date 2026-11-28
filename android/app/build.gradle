@@ -17,7 +17,7 @@ def unityTest = (System.getenv('UNITY_TEST') ?: '1') != '0'
 /* 2026-11-28 渠道包：play（上传 Google Play，用 Play 结算）和 aptoide（上传 Aptoide，以及它分发到的 APKPure 等渠道；Aptoide 规定内购必须用它的结算 SDK）。
    aptoide 包多一个 AptoidePayActivity 和 Aptoide 结算 SDK；play 包里完全没有 Aptoide 的代码。
    Aptoide 公钥不是密钥（Aptoide 后台「Public Key」，本来就是放进 App 里的），可以用环境变量 APTOIDE_PUBLIC_KEY 覆盖。 */
-def aptoideKey = System.getenv('APTOIDE_PUBLIC_KEY') ?: ''
+def aptoideKey = System.getenv('APTOIDE_PUBLIC_KEY') ?: 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyi/RI3mNsod/STLa6kYCaqwhT/wMMpWwlnEUzbQCjxuWgZ1N6sAda3V+lcZ1JtG348Xkwk2/c6/4miBmt9+wEXq0wusRFpHlc3UOYUjHRGcyRd6DuOZD5D9uIgst4qGZGpzM1JGfKk0B0nKDOX8HxqXno9C+NLwegan28c7mnf+2Vmbn8bOU26NbLsruDwKhqUQFhHKmiLU8Jpb4MIa7mN41pcSmRUOGecekkNUjb1FLlzw2ySb7GCtrAf+La0xwXPnErVDn9TIlQ39yYNsyjUknxvVCjc2bFGpkR5xhlZyc9wYAOr8UmvTgsmNTrjOxIZLXc+DJYqnXsgWlzvYNnQIDAQAB'
 android {
     namespace 'com.miru.plus.app'
     compileSdk 36
