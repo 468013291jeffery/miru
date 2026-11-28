@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="2ee2c16f5563 2026-11-28T19:26Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="4809857b6f3a 2026-11-28T19:48Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35255,6 +35255,41 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     }
     return t0.apply(this, arguments);
   };
+})();
+
+/* ===== 2026-11-29 发现页两处修正 =====
+   ① 老板截图：「创作者专区」跑到了底部导航栏下面。原因：app144 挂载时如果发现页的滚动区还没渲染出来，就退而挂到 #s-main 上，
+      之后的「挪到最后」把它放到了导航栏后面。现在：它只能待在发现页滚动区里；不在里面就挪进去，没有滚动区就先拿掉（下次进发现页会重新挂）。
+      另外：目前还没有任何创作者作品时，整块不显示（以前会显示一块「这一类还没有作品」的空栏）。
+   ② 服务器列表上限放开以后，最早的三部（10-26 上线）因为排在列表最前面，被「MIRU 新剧」当成了最新。现在官方剧列表统一按上线时间从新到旧排。 */
+(function () {
+  "use strict";
+  if (typeof off94Feed === "function") {
+    const F0 = off94Feed;
+    off94Feed = async function () {
+      const L = await F0.apply(this, arguments);
+      try { if (Array.isArray(L)) L.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))); } catch (_) {}
+      return L;
+    };
+  }
+  let busy = false;
+  const fix = () => {
+    if (busy) return; busy = true;
+    try {
+      document.querySelectorAll(".cz207").forEach(z => {
+        const sc = document.querySelector("#s-main .scroll");
+        if (!z.parentElement || !z.parentElement.classList.contains("scroll")) {
+          if (sc && !sc.querySelector(".cz207")) sc.appendChild(z); else { z.remove(); return; }
+        }
+        const firstOn = z.querySelector(".cz-chips button:first-child.on");
+        const empty = !z.querySelector(".cz-feat") && z.querySelector(".cz-row .cz-empty") && firstOn && !/加载|載入|Loading/.test(z.querySelector(".cz-row .cz-empty").textContent);
+        z.style.display = empty ? "none" : "";
+      });
+    } catch (_) {}
+    busy = false;
+  };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); new MutationObserver(fix).observe(m, { childList: true, subtree: true }); fix(); };
+  go();
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
