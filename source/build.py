@@ -64,6 +64,7 @@ parts.extend(["app168_m128games.js"])   # 2026-11-29 六种新玩法小游戏 + 
 parts.extend(["app169_boothshots.js"])   # 2026-11-29 拍贴机 AI 合照入口卡的四张示例图（art/booth/booth.json）
 parts.extend(["app170_boothui.js"])   # 2026-11-29 拍贴机首页重做（搜索框、头像条、AI 合照卡片、相框预览显示四个姿势）
 parts.extend(["app171_boothai.js"])   # 2026-11-29 拍贴机 AI 合照照着示例姿势生成（多图）+ 女性角色用 GL 示例 + 可加入自己的照片
+parts.extend(["app172_discall.js"])   # 2026-11-29 发现页加「全部作品」排：没进 discover.json 的新剧也能找到
 parts.extend(["app163_three_stories_v22.js"])
 
 def block(names): return "\n".join(open("src/"+p, encoding="utf8").read() for p in names)
