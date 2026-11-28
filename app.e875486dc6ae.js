@@ -33486,6 +33486,13 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
   const T = a => a[LI()] || a[1];
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  /* 2026-11-29 实测：直接给整张立绘（全身、脸很小），生成的人更像示例图里的男生。先裁出头肩部分再给模型，脸像多了。跨域读不了像素就用原图。 */
+  async function headCrop(src) {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const W = im.naturalWidth, H = im.naturalHeight; let sw = W, sh = Math.round(W * 0.9); if (H / W < 1.2) { sh = H; sw = Math.min(W, Math.round(H / 0.9)); }
+    const sx = Math.round((W - sw) / 2), c = document.createElement("canvas"), k = Math.max(1, 768 / sw); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    c.getContext("2d").drawImage(im, sx, 0, sw, sh, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .9);
+  }
   window.boothSet = function (cid) { try { const c = ch(cid || BT.cid); if (c && c.g === "f") return "gl"; } catch (_) {} return (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf"; };
 
   /* 多图：QIMG_MCP 原来只认 input_image，这里加上 input_images */
@@ -33505,14 +33512,14 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   };
 
   function prompt(set, self) {
-    const role = set === "gl" ? "dark-haired woman" : "dark-haired man";
-    const ref = self ? 3 : 2;
-    return "Image 1 is a reference photo of one person (person A)." + (self ? " Image 2 is a reference photo of another person (person B)." : "") +
-      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " as faithfully as possible: the same pose, body contact, distance between them, framing, camera angle, facial expressions, lighting, colors, curtain and background." +
-      " The " + role + " in image " + ref + " must become person A: use exactly person A's face, facial features, hairstyle, hair color, skin tone and build, as a photorealistic person." +
-      (self ? " The other person in image " + ref + " must become person B: use exactly person B's face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
+    const man = set === "gl" ? "woman" : "man", role = "dark-haired " + man, ref = self ? 3 : 2;
+    return "Image 1 shows person A (head and shoulders)." + (self ? " Image 2 shows person B." : "") +
+      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " with the same pose, body contact, distance, framing, camera angle, expressions, lighting, curtain and background." +
+      " Replace the " + role + " in image " + ref + " with person A: the " + man + " must clearly be person A, with person A's exact face shape, eyes, nose, jaw, eyebrows, hairstyle and hair color, and must NOT look like the original " + man + " of image " + ref + ". Render person A as a real photorealistic person (not an illustration), keeping the outfit from image " + ref + "." +
+      (self ? " The other person must clearly be person B, with person B's exact face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
       " Both are adults, fully clothed, tasteful and not explicit. Photorealistic, natural skin texture, sharp faces, no text, no watermark, no extra people.";
   }
+
 
   let busy = false;
   document.addEventListener("click", async e => {
@@ -33525,11 +33532,12 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (!S.plus && S.keys < PR()) { if (typeof paySheet === "function") paySheet(); else toast("💎"); return; }
     busy = true; BT.ai = [null, null, null, null]; BT.aiCid = cid; let ok = 0;
     const set = boothSet(cid), self = BT.selfAI || null;
+    let refC = ref; try { refC = await headCrop(ref); } catch (_) {}
     for (let i = 0; i < 4; i++) {
       const m = msg(); if (m) m.textContent = T(["正在生成第 " + (i + 1) + " / 4 张…", "Making photo " + (i + 1) + " of 4…", (i + 1) + " / 4 枚目を生成中…", (i + 1) + " / 4 장 만드는 중…", "Creando foto " + (i + 1) + " de 4…"]);
       if (!S.plus && S.keys < PR()) break;
       const pose = location.origin + "/art/booth/pose_" + set + "_" + (i + 1) + ".jpg";
-      const imgs = self ? [ref, self, pose] : [ref, pose];
+      const imgs = self ? [refC, self, pose] : [refC, pose];
       try {
         const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_images: imgs, prompt: prompt(set, !!self) }, { cache: false }));
         if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
@@ -33541,6 +33549,35 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     toast(T(["生成了 " + ok + " 张合照", ok + " couple photos ready", ok + " 枚できました", ok + "장 완성", ok + " fotos listas"]));
   }, true);
   window.__booth171 = 1;
+})();
+
+/* ===== app172 · 2026-11-29 发现页：所有上线的剧都能找到 =====
+   老板反馈：发现页不是所有的剧都展示出来了。
+   原因：发现页只有「MIRU 新剧」（最新 6 部）+ 按标签分的几排（只收 art/official/discover.json 里打过标签的剧）。
+   后台新上线、还没进 discover.json 的剧（这次查到 13 部，比如《复仇的新娘》《余烬之吻》《假恋爱三十天》）哪一排都不在。
+   现在在分类排后面加一排「全部作品」：所有上线的剧都在里面（按恋爱类型筛选；App 里照旧不显示成人作品），新的在前。 */
+(function () {
+  "use strict";
+  if (typeof discMain !== "function" || typeof off94RCard !== "function") return;
+  const z = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const fit = w => { try { return typeof orOK === "function" ? orOK(w) : (!S.or || S.or === "all" || (w.orient || "bg") === S.or); } catch (_) { return true; } };
+  const dm = discMain;
+  discMain = function () {
+    let h = dm.apply(this, arguments);
+    try {
+      const L = ((typeof OFFF94 !== "undefined" && OFFF94.list) || []).filter(fit);
+      if (L.length < 2 || h.indexOf("s172all") >= 0) return h;
+      const ws = L.slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const sh = '<div class="shelf off94s s172all"><div class="shd"><h3>📚 ' + (z() ? "全部作品" : "All stories") + ' <small style="opacity:.6;font-weight:500">' + ws.length + '</small></h3></div><div class="rail2">' +
+        ws.map(w => off94RCard(w).replace(/<span class="rbadge">[^<]*<\/span>/, "")).join("") + "</div></div>";
+      const tpl = document.createElement("template"); tpl.innerHTML = h;
+      const shelves = tpl.content.querySelectorAll(".shelf.off94s");
+      if (shelves.length) { shelves[shelves.length - 1].insertAdjacentHTML("afterend", sh); h = tpl.innerHTML; }
+      else h = sh + h;
+    } catch (_) {}
+    return h;
+  };
+  window.__disc172 = 1;
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
