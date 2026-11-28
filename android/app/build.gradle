@@ -36,6 +36,7 @@ android {
     flavorDimensions 'store'
     productFlavors {
         play { dimension 'store'; buildConfigField "String", "STORE", '"play"' }
+        uptodown { dimension 'store'; buildConfigField "String", "STORE", '"web"' }   // 2026-11-29 Uptodown：充值走网页版（Xsolla）
         aptoide { dimension 'store'; buildConfigField "String", "STORE", '"aptoide"'; buildConfigField "String", "APTOIDE_PUBLIC_KEY", "\"${aptoideKey}\"" }
     }
     signingConfigs {
