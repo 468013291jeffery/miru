@@ -100,7 +100,8 @@ module.exports = L.wrap(async (req, res) => {
       return L.send(res, 200, { avgRate: Math.round(avgRate * 1000) / 10, minPlays, works: list.filter(w => !w.featured).sort((a, b) => (b.pass - a.pass) || (b.plays - a.plays)).slice(0, 100), featured: list.filter(w => w.featured) });
     }
     if (q.mine) { const u = await L.needActive(req, res); if (!u) return; const r = await sql("SELECT * FROM works WHERE author=$1" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY updated_at DESC LIMIT 100', [u.uid]); return L.send(res, 200, { works: r.map(w => Object.assign(pub(w), { qa: w.qa })) }); }
-    const lim = Math.min(Number(q.limit) || 20, 50), hot = q.feed === 'hot';
+    /* 2026-11-29：上限 50 → 200。官方剧已经 57 部，上限 50 时发现页/推荐只能拿到前 49~50 部，最早的《午夜邀约》等被截掉 */
+    const lim = Math.min(Number(q.limit) || 20, 200), hot = q.feed === 'hot';
     const args = [lim]; let where = "status='live'";
     if (q.orient && q.orient !== 'all') { args.push(String(q.orient)); where += ` AND (orient=$${args.length} OR orient='all')`; }
     if (q.before) { args.push(new Date(Number(q.before)).toISOString()); where += ` AND created_at < $${args.length}`; }
