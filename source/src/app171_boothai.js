@@ -12,6 +12,13 @@
   const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
   const T = a => a[LI()] || a[1];
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  /* 2026-11-29 实测：直接给整张立绘（全身、脸很小），生成的人更像示例图里的男生。先裁出头肩部分再给模型，脸像多了。跨域读不了像素就用原图。 */
+  async function headCrop(src) {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const W = im.naturalWidth, H = im.naturalHeight; let sw = W, sh = Math.round(W * 0.9); if (H / W < 1.2) { sh = H; sw = Math.min(W, Math.round(H / 0.9)); }
+    const sx = Math.round((W - sw) / 2), c = document.createElement("canvas"), k = Math.max(1, 768 / sw); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    c.getContext("2d").drawImage(im, sx, 0, sw, sh, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .9);
+  }
   window.boothSet = function (cid) { try { const c = ch(cid || BT.cid); if (c && c.g === "f") return "gl"; } catch (_) {} return (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf"; };
 
   /* 多图：QIMG_MCP 原来只认 input_image，这里加上 input_images */
@@ -31,14 +38,14 @@
   };
 
   function prompt(set, self) {
-    const role = set === "gl" ? "dark-haired woman" : "dark-haired man";
-    const ref = self ? 3 : 2;
-    return "Image 1 is a reference photo of one person (person A)." + (self ? " Image 2 is a reference photo of another person (person B)." : "") +
-      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " as faithfully as possible: the same pose, body contact, distance between them, framing, camera angle, facial expressions, lighting, colors, curtain and background." +
-      " The " + role + " in image " + ref + " must become person A: use exactly person A's face, facial features, hairstyle, hair color, skin tone and build, as a photorealistic person." +
-      (self ? " The other person in image " + ref + " must become person B: use exactly person B's face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
+    const man = set === "gl" ? "woman" : "man", role = "dark-haired " + man, ref = self ? 3 : 2;
+    return "Image 1 shows person A (head and shoulders)." + (self ? " Image 2 shows person B." : "") +
+      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " with the same pose, body contact, distance, framing, camera angle, expressions, lighting, curtain and background." +
+      " Replace the " + role + " in image " + ref + " with person A: the " + man + " must clearly be person A, with person A's exact face shape, eyes, nose, jaw, eyebrows, hairstyle and hair color, and must NOT look like the original " + man + " of image " + ref + ". Render person A as a real photorealistic person (not an illustration), keeping the outfit from image " + ref + "." +
+      (self ? " The other person must clearly be person B, with person B's exact face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
       " Both are adults, fully clothed, tasteful and not explicit. Photorealistic, natural skin texture, sharp faces, no text, no watermark, no extra people.";
   }
+
 
   let busy = false;
   document.addEventListener("click", async e => {
@@ -51,11 +58,12 @@
     if (!S.plus && S.keys < PR()) { if (typeof paySheet === "function") paySheet(); else toast("💎"); return; }
     busy = true; BT.ai = [null, null, null, null]; BT.aiCid = cid; let ok = 0;
     const set = boothSet(cid), self = BT.selfAI || null;
+    let refC = ref; try { refC = await headCrop(ref); } catch (_) {}
     for (let i = 0; i < 4; i++) {
       const m = msg(); if (m) m.textContent = T(["正在生成第 " + (i + 1) + " / 4 张…", "Making photo " + (i + 1) + " of 4…", (i + 1) + " / 4 枚目を生成中…", (i + 1) + " / 4 장 만드는 중…", "Creando foto " + (i + 1) + " de 4…"]);
       if (!S.plus && S.keys < PR()) break;
       const pose = location.origin + "/art/booth/pose_" + set + "_" + (i + 1) + ".jpg";
-      const imgs = self ? [ref, self, pose] : [ref, pose];
+      const imgs = self ? [refC, self, pose] : [refC, pose];
       try {
         const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_images: imgs, prompt: prompt(set, !!self) }, { cache: false }));
         if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
