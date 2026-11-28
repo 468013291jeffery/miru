@@ -29,6 +29,8 @@
   const _fetch = window.fetch;
   window.fetch = async function (input, init) {
     const res = await _fetch.apply(this, arguments);
+    /* 2026-11-29 老板要求成人向作品也全部展示：只有 Google Play 渠道包（st=play）因为 Play 政策继续隐藏；Aptoide / Uptodown 渠道包和网页版全部显示。 */
+    if (store !== "play") return res;
     try {
       const u = String((input && input.url) || input || "");
       if (u.indexOf("/api/works") < 0 || /[?&]id=/.test(u) || !res.ok) return res;
