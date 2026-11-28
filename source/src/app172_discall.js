@@ -7,7 +7,15 @@
   "use strict";
   if (typeof discMain !== "function" || typeof off94RCard !== "function") return;
   const z = () => (typeof CL === "function" ? CL() === "zh" : true);
-  const fit = w => { try { return typeof orOK === "function" ? orOK(w) : (!S.or || S.or === "all" || (w.orient || "bg") === S.or); } catch (_) { return true; } };
+  /* 2026-11-29 补：「全部作品」不受先导页「不喜欢的元素」影响（以前选了「不喜欢：保护欲」会少掉 12 部），只按恋爱类型筛 */
+  const fit = w => {
+    try {
+      if (typeof orOK !== "function") return !S.or || S.or === "all" || (w.orient || "bg") === S.or;
+      if (typeof prefExcluded !== "function") return orOK(w);
+      const pe = prefExcluded; prefExcluded = () => false;
+      try { return orOK(w); } finally { prefExcluded = pe; }
+    } catch (_) { return true; }
+  };
   const dm = discMain;
   discMain = function () {
     let h = dm.apply(this, arguments);
