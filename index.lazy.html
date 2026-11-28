@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="8bc6061aebd2 2026-11-28T18:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="881a636ab9f0 2026-11-28T18:54Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35207,7 +35207,15 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   "use strict";
   if (typeof discMain !== "function" || typeof off94RCard !== "function") return;
   const z = () => (typeof CL === "function" ? CL() === "zh" : true);
-  const fit = w => { try { return typeof orOK === "function" ? orOK(w) : (!S.or || S.or === "all" || (w.orient || "bg") === S.or); } catch (_) { return true; } };
+  /* 2026-11-29 补：「全部作品」不受先导页「不喜欢的元素」影响（以前选了「不喜欢：保护欲」会少掉 12 部），只按恋爱类型筛 */
+  const fit = w => {
+    try {
+      if (typeof orOK !== "function") return !S.or || S.or === "all" || (w.orient || "bg") === S.or;
+      if (typeof prefExcluded !== "function") return orOK(w);
+      const pe = prefExcluded; prefExcluded = () => false;
+      try { return orOK(w); } finally { prefExcluded = pe; }
+    } catch (_) { return true; }
+  };
   const dm = discMain;
   discMain = function () {
     let h = dm.apply(this, arguments);
