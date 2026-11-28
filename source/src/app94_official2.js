@@ -348,7 +348,7 @@ const OFFF94 = { list: null, at: 0 };
 async function off94Feed() {
   if (OFFF94.list && Date.now() - OFFF94.at < 120000) return OFFF94.list;
   let L = []; try { L = await off89Load(); } catch (_) {}
-  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=50"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
+  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=200"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
   /* 2026-11-21 性能：素材表 6 路并发取，顺序不变。
      以前是一部一部排队等（40 多部 × 每次一个跨洋往返 ≈ 10 多秒），首页的官方新剧要等全部取完才出来。 */
   const rows = L || [], maps = new Array(rows.length); let next = 0;

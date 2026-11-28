@@ -4,7 +4,7 @@
    official/featured list by title, hook and tags; tapping one installs and opens it. */
 const OFF89={list:[],at:0,busy:null};
 function off89Load(){if(typeof CL0==="undefined"||!CL0.on)return Promise.resolve([]);if(Date.now()-OFF89.at<120000)return Promise.resolve(OFF89.list);
- if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=50").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
+ if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=200").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
 function off89Installed(id){const x=S.off76&&S.off76[id];return !!(x&&wd(x.wid))}
 function off89Card(w){return '<button class="gcard" data-cwork="'+esc(w.id)+'"><div class="art" style="aspect-ratio:3/4">'+(w.cover?'<img src="'+esc(w.cover)+'" alt="">':'<div class="off89ph">📖</div>')+'<span class="dramab">✦ MIRU</span></div>'+
  '<div class="b"><b>'+esc(w.title||"")+'</b><p class="s">'+esc(w.hook||"")+'</p><div class="m">▶ '+fmtN(w.plays||0)+' · ♥ '+fmtN(w.likes||0)+'</div></div></button>'}

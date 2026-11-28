@@ -5125,7 +5125,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     commAt = Date.now();
     const seen = new Set(), all = [];
     for (const f of ["featured", "new"]) {
-      try { const r = await fetch("/api/works?feed=" + f + "&limit=50&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
+      try { const r = await fetch("/api/works?feed=" + f + "&limit=200&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
     }
     comm = all;
     const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); }
