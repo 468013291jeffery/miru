@@ -70,3 +70,5 @@ for (const name of ['song-selftest.cjs','song-parse-selftest.cjs','song-flow-sel
 for(const name of ['bride-state-selftest.cjs','bride-parse-selftest.cjs','bride-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
 
 for(const name of ['ashes-parse-selftest.cjs','ashes-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+for(const name of ['night-parse-selftest.cjs','night-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
