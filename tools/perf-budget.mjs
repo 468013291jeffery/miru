@@ -37,8 +37,8 @@ ok('PDFJS_SRC 有内容（>200 KB）', a > 200000, a);
 ok('PDFJS_WORKER_SRC 有内容（>1 MB）', b > 1000000, b);
 
 const html = fs.readFileSync('index.html', 'utf8');
-const appFiles = [...html.matchAll(/<script\b[^>]*\bsrc=["'](app\.[0-9a-f]+\.js)["']/g)].map(m => m[1]);
-ok('外置主程序文件齐全', appFiles.every(p => fs.existsSync(p)));
+const appFiles = [...new Set([...html.matchAll(/["'](?:\.?\/)?(app\.[0-9a-f]+\.js)["']/g)].map(m => m[1]))];
+ok('外置主程序文件齐全', (!/app\.[0-9a-f]+\.js/.test(html) || appFiles.length > 0) && appFiles.every(p => fs.existsSync(p)));
 const appSource = appFiles.filter(p => fs.existsSync(p)).map(p => fs.readFileSync(p, 'utf8')).join('\n');
 const delivered = html + appSource;
 ok('页面与主程序合计未超过体积预算', Buffer.byteLength(delivered) < LIMIT_MB * 1024 * 1024);
