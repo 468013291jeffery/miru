@@ -189,14 +189,23 @@ async function genImage(o) {
 }
 
 /* "same face, new scene" edits take 30–60s, longer than a request should wait → async task (wan2.5-i2i-preview · ¥0.2), the page polls */
-async function editStart(o) {
-  let image = String(o.image || ''), prompt = String(o.prompt || '').slice(0, 1500);
+/* 2026-11-29 多图：o.images（最多 3 张，按顺序就是提示词里的 image 1 / image 2 / image 3）。拍贴机用它把「角色立绘 + 姿势示例图」合成一张，
+   让生成的合照和示例的姿势、构图一致。只传 o.image 时和以前一样是单图编辑。 */
+async function editRef(image) {
+  image = String(image || '');
   if (/^https?:\/\//.test(image)) { const f = await fetch(image); if (!f.ok) throw new Error('ref image ' + f.status); const buf = Buffer.from(await f.arrayBuffer()); if (buf.length > 8e6) throw new Error('ref image too big');
     image = 'data:' + ((f.headers.get('content-type') || 'image/jpeg').split(';')[0]) + ';base64,' + buf.toString('base64'); }
+  return image;
+}
+async function editStart(o) {
+  const prompt = String(o.prompt || '').slice(0, 1500);
+  const list = (Array.isArray(o.images) && o.images.length ? o.images : [o.image]).filter(Boolean).slice(0, 3);
+  const images = await Promise.all(list.map(editRef));
+  if (!images.length) throw new Error('no image');
   const model = process.env.QWEN_EDIT_MODEL || 'wan2.5-i2i-preview'; let last = 'no site';
   for (const site of qwenSites()) {
     const r = await fetch(site.base + '/api/v1/services/aigc/image2image/image-synthesis', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + site.key, 'X-DashScope-Async': 'enable' },
-      body: JSON.stringify({ model, input: { prompt, images: [image] }, parameters: { n: 1, watermark: false, prompt_extend: false } }) });
+      body: JSON.stringify({ model, input: { prompt, images }, parameters: { n: 1, watermark: false, prompt_extend: false } }) });
     const j = await r.json().catch(() => ({}));
     const id = j.output && j.output.task_id;
     if (r.ok && id) { const i = qwenSites().findIndex(x => x.base === site.base && x.key === site.key); return { task: i + '.' + id, model }; }
@@ -360,7 +369,7 @@ module.exports = async (req, res) => {
     if (b.vid) { res.setHeader('Cache-Control', 'no-store'); if (!vidAllowed(req)) { res.status(429).json({ error: 'too many videos, try again later' }); return; }
       try { res.status(200).json(await viduStart(b.vid)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
     if (b.img) { res.setHeader('Cache-Control', 'no-store'); if (!imgAllowed(req)) { res.status(429).json({ error: 'too many images, try again later' }); return; }
-      try { res.status(200).json(b.img.image && !b.img.model ? await editStart(b.img) : await genImage(b.img)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
+      try { res.status(200).json((b.img.image || (Array.isArray(b.img.images) && b.img.images.length)) && !b.img.model ? await editStart(b.img) : await genImage(b.img)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
     res.status(400).json({ error: 'bad request' }); return; }
   const q = req.query || {};
   if (q.vref) { const v = vfile(q.vref); if (!v) { res.status(404).json({ error: 'not found' }); return; } res.setHeader('Content-Type', v.type); res.setHeader('Cache-Control', 'private, no-store'); res.status(200).send(require('fs').readFileSync(v.f)); return; }

@@ -1,4 +1,5 @@
 /* ===== app170 · 2026-11-29 拍贴机首页重做 =====
+   2026-11-29 补：示例图按角色选套（女性角色用 GL 套，见 app171 boothSet）；AI 卡片里可以加入自己的照片，合照里的另一个人就是你。
    老板反馈：页面很 low；搜索框外面多一条白边；头像下面有一条灰色滚动条；「AI 暧昧合照」卡片文字排版乱（「| 4 张」被挤到下一行）；
    下面六个相框预览里根本看不到「搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵」，只是他的立绘重复四次。
    现在整页重新排：
@@ -23,14 +24,16 @@
     go: ["生成 4 张 · 每张 💎{p}", "Make 4 · 💎{p} each", "4枚生成 · 1枚💎{p}", "4장 만들기 · 장당 💎{p}", "Crear 4 · 💎{p} c/u"],
     fr: ["选相框", "Pick a frame", "フレームを選ぶ", "프레임 선택", "Elige un marco"],
     frS: ["点相框后可以上传 4 张自拍，或者在里面生成 AI 合照", "Tap a frame to add 4 selfies, or make AI shots inside", "フレームを選んで自撮り4枚、またはAI生成", "프레임을 눌러 셀카 4장 또는 AI 사진", "Toca un marco para subir 4 selfies o crear fotos con IA"],
-    ex: ["示例", "Sample", "見本", "예시", "Muestra"]
+    ex: ["示例", "Sample", "見本", "예시", "Muestra"],
+    me: ["加入我的照片（可选）：合照里的另一个人就是你", "Add my photo (optional) — then the other person is you", "自分の写真を追加（任意）：もう一人があなたに", "내 사진 추가(선택): 다른 한 명이 내가 돼요", "Añade tu foto (opcional): la otra persona serás tú"],
+    meOn: ["已加入你的照片，合照里的另一个人会是你", "Your photo is in — the other person will be you", "あなたの写真で撮影します", "내 사진으로 만들어요", "Usaremos tu foto"]
   };
   const POSES = [["搂腰贴脸", "Pulled in close", "抱き寄せ", "허리 감싸기", "Abrazo"], ["差一点吻上", "Almost a kiss", "キス寸前", "키스 직전", "Casi un beso"], ["身后耳语", "Whisper", "耳元で囁く", "귓속말", "Susurro"], ["额头相抵", "Foreheads", "おでこ合わせ", "이마 맞대기", "Frente a frente"]];
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
   let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
-  const set = () => (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf";
+  const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
   let G = null, Q = "";
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
   document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.btq) Q = e.target.value; }, true);
@@ -45,7 +48,7 @@
     const want = cid || BT.cid; if (L.length && (!want || !L.includes(want))) cid = L.find(real) || L[0];
     if (cid && cid !== BT.cid) BT.ai = null;
     BT.cid = cid || BT.cid || L[0];
-    const c = BT.cid ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
+    const c = (BT.cid && L.length) ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
     const segs = ["m", "f", "all"].map(g => '<button data-btg="' + g + '" class="' + (G === g ? "on" : "") + '">' + T(TX[g]) + "</button>").join("");
     screen("s-booth",
       '<div class="topbar"><button class="ibtn" data-back="1">' + ic("back") + '</button><h2 class="grow" style="font-size:19px;text-align:center">' + T(TX.h) + '</h2><span style="width:40px"></span></div>' +
@@ -55,6 +58,7 @@
       '<div class="btchars b7row">' + (L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>") + "</div></section>" +
       (c ? '<section class="b7s"><div class="b7ai"><div class="b7k">✨ ' + T(TX.ai) + '</div><h4>' + T(TX.aiT).replace("{n}", nm) + '</h4>' +
         '<div class="b7grid" id="b7g">' + POSES.map(p => '<figure><i></i><figcaption>' + T(p) + "</figcaption></figure>").join("") + "</div>" +
+        '<label class="b7me">' + (BT.selfAI ? '<img src="' + BT.selfAI + '" alt=""><span>' + T(TX.meOn) + '</span><button type="button" data-b7mex="1" aria-label="remove">✕</button>' : '<i>📷</i><span>' + T(TX.me) + '</span>') + '<input type="file" accept="image/*" data-b7me="1" hidden></label>' +
         '<p class="b7sub">' + T(TX.aiS) + '</p><button class="b7go" data-bt166ai="1">' + T(TX.go).replace("{p}", PR()) + "</button></div></section>" : "") +
       '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
       BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
@@ -77,6 +81,10 @@
       } catch (_) { BT.ai = keep.ai; BT.aiCid = keep.aiCid; }
     }
   };
+  document.addEventListener("change", e => { const t = e.target; if (!t.dataset || !t.dataset.b7me || !t.files || !t.files[0]) return;
+    const f = t.files[0], done = d => { BT.selfAI = d; boothOpen(BT.cid); };
+    if (typeof shrink === "function") shrink(f, done); else { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f); } });
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-b7mex]"); if (!x) return; e.preventDefault(); e.stopPropagation(); BT.selfAI = null; boothOpen(BT.cid); }, true);
   /* 搜索后原来的代码会把 .btchars 换成旧样式的按钮，这里换回新样式 */
   new MutationObserver(() => {
     const row = document.querySelector("#s-booth .b7row"); if (!row || !row.querySelector("button[data-btc]:not(.b7c)")) return;
@@ -114,6 +122,11 @@
     ".b7grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#2a1830}",
     ".b7grid i{position:absolute;inset:0;background:#2a1830 center/cover no-repeat}",
     ".b7grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(20,6,18,.85))}",
+    ".b7me{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(246,211,174,.45);background:rgba(255,255,255,.04);cursor:pointer;font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}",
+    ".b7me i{font-style:normal;font-size:20px}",
+    ".b7me img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
+    ".b7me span{flex:1;min-width:0}",
+    ".b7me button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}",
     ".b7sub{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62)}",
     ".b7s>.b7sub{margin:-6px 0 12px}",
     ".b7go{display:block;width:100%;margin-top:12px;height:48px;border:0;border-radius:14px;background:linear-gradient(90deg,#F6C9A0,#EE6F97);color:#2a0c1c;font:700 16px/1 inherit;cursor:pointer}",
