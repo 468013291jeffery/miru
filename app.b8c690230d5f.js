@@ -33647,6 +33647,36 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   go();
 })();
 
+/* ===== 2026-11-29 网页版「Continue with Google」点了没反应 =====
+   原因：谷歌官方按钮要等登录配置（client id）拿到后才盖到我们的按钮上。如果打开登录页那一刻配置没取到（网络抖动、服务器刚好在重启），
+   官方按钮就一直没盖上，下面露出来的是我们自己的按钮——而我们的按钮在「弹窗模式」下点了什么都不做。
+   现在：① 没盖上就每 0.8 秒重试，最多 8 次；② 用户点到我们自己的按钮时，当场把官方按钮装上并弹出谷歌账号选择（One Tap），同时提示「再点一次」。 */
+(function () {
+  "use strict";
+  if (typeof au70MountGoogle !== "function" || typeof au70Prov !== "function") return;
+  const M0 = au70MountGoogle;
+  const redirect = p => { try { return typeof au70GoogleRedirect === "function" && au70GoogleRedirect(p); } catch (_) { return false; } };
+  au70MountGoogle = async function (id) {
+    for (let i = 0; i < 8; i++) {
+      try { await M0.call(this, id); } catch (_) {}
+      const s = document.getElementById(id);
+      if (!s || s.classList.contains("on")) return;
+      try { const p = await au70Prov(); if (p && p.google && redirect(p)) return; } catch (_) {}
+      await new Promise(z => setTimeout(z, 800));
+    }
+  };
+  const tip = () => { try { const l = CL(); return { zh: "Google 登录已就绪，请再点一次", en: "Google sign-in is ready — tap it again", ja: "Google ログインの準備ができました。もう一度タップしてください", ko: "Google 로그인이 준비됐어요. 한 번 더 눌러 주세요", es: "El acceso con Google está listo; tócalo otra vez" }[l] || "Google sign-in is ready — tap it again"; } catch (_) { return "Google sign-in is ready — tap it again"; } };
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest(".au70google"); if (!b) return;
+    const slot = b.parentElement && b.parentElement.querySelector(".au70gslot");
+    if (!slot || !slot.id || slot.classList.contains("on")) return;
+    let p; try { p = await au70Prov(); } catch (_) { return; }
+    if (!p || !p.google || redirect(p)) return;
+    try { await M0(slot.id); } catch (_) {}
+    if (slot.classList.contains("on")) { try { google.accounts.id.prompt(); } catch (_) {} try { toast(tip()); } catch (_) {} }
+  }, true);
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
