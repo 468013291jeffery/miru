@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="19bac0df1aa0 2026-11-28T18:32Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="8bc6061aebd2 2026-11-28T18:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -23247,6 +23247,8 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   const _fetch = window.fetch;
   window.fetch = async function (input, init) {
     const res = await _fetch.apply(this, arguments);
+    /* 2026-11-29 老板要求成人向作品也全部展示：只有 Google Play 渠道包（st=play）因为 Play 政策继续隐藏；Aptoide / Uptodown 渠道包和网页版全部显示。 */
+    if (store !== "play") return res;
     try {
       const u = String((input && input.url) || input || "");
       if (u.indexOf("/api/works") < 0 || /[?&]id=/.test(u) || !res.ok) return res;
