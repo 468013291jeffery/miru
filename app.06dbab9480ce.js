@@ -21593,7 +21593,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
      Aptoide 渠道包（Aptoide、APKPure 等商店安装的）充值必须走 Aptoide 结算：点钻石包跳 miru-pay://aptoide，由原生页面付款，
      服务器按订单里的用户发钻；回到网页时重新拉一次余额。 */
   let store = "play";
-  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
+  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide" || q2 === "web") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
   window.MIRU_STORE = store;
   if (!twa) return;
   document.documentElement.classList.add("twa127");
@@ -21613,6 +21613,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
       return changed ? new Response(JSON.stringify(j), { status: res.status, headers: res.headers }) : res;
     } catch (e) { return res; }
   };
+
+  /* 2026-11-29 Uptodown 等第三方商店装的包（st=web）：没有 Google Play 结算，也不强制商店结算 → 充值直接用网页版（Xsolla），这里不接管。 */
+  if (store === "web") return;
 
   /* ---------- 1 · Play 内购 ---------- */
   let svc = null, prices = {};
@@ -33324,6 +33327,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
 })();
 
 /* ===== app170 · 2026-11-29 拍贴机首页重做 =====
+   2026-11-29 补：示例图按角色选套（女性角色用 GL 套，见 app171 boothSet）；AI 卡片里可以加入自己的照片，合照里的另一个人就是你。
    老板反馈：页面很 low；搜索框外面多一条白边；头像下面有一条灰色滚动条；「AI 暧昧合照」卡片文字排版乱（「| 4 张」被挤到下一行）；
    下面六个相框预览里根本看不到「搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵」，只是他的立绘重复四次。
    现在整页重新排：
@@ -33348,14 +33352,16 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     go: ["生成 4 张 · 每张 💎{p}", "Make 4 · 💎{p} each", "4枚生成 · 1枚💎{p}", "4장 만들기 · 장당 💎{p}", "Crear 4 · 💎{p} c/u"],
     fr: ["选相框", "Pick a frame", "フレームを選ぶ", "프레임 선택", "Elige un marco"],
     frS: ["点相框后可以上传 4 张自拍，或者在里面生成 AI 合照", "Tap a frame to add 4 selfies, or make AI shots inside", "フレームを選んで自撮り4枚、またはAI生成", "프레임을 눌러 셀카 4장 또는 AI 사진", "Toca un marco para subir 4 selfies o crear fotos con IA"],
-    ex: ["示例", "Sample", "見本", "예시", "Muestra"]
+    ex: ["示例", "Sample", "見本", "예시", "Muestra"],
+    me: ["加入我的照片（可选）：合照里的另一个人就是你", "Add my photo (optional) — then the other person is you", "自分の写真を追加（任意）：もう一人があなたに", "내 사진 추가(선택): 다른 한 명이 내가 돼요", "Añade tu foto (opcional): la otra persona serás tú"],
+    meOn: ["已加入你的照片，合照里的另一个人会是你", "Your photo is in — the other person will be you", "あなたの写真で撮影します", "내 사진으로 만들어요", "Usaremos tu foto"]
   };
   const POSES = [["搂腰贴脸", "Pulled in close", "抱き寄せ", "허리 감싸기", "Abrazo"], ["差一点吻上", "Almost a kiss", "キス寸前", "키스 직전", "Casi un beso"], ["身后耳语", "Whisper", "耳元で囁く", "귓속말", "Susurro"], ["额头相抵", "Foreheads", "おでこ合わせ", "이마 맞대기", "Frente a frente"]];
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
   let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
-  const set = () => (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf";
+  const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
   let G = null, Q = "";
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
   document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.btq) Q = e.target.value; }, true);
@@ -33370,7 +33376,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const want = cid || BT.cid; if (L.length && (!want || !L.includes(want))) cid = L.find(real) || L[0];
     if (cid && cid !== BT.cid) BT.ai = null;
     BT.cid = cid || BT.cid || L[0];
-    const c = BT.cid ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
+    const c = (BT.cid && L.length) ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
     const segs = ["m", "f", "all"].map(g => '<button data-btg="' + g + '" class="' + (G === g ? "on" : "") + '">' + T(TX[g]) + "</button>").join("");
     screen("s-booth",
       '<div class="topbar"><button class="ibtn" data-back="1">' + ic("back") + '</button><h2 class="grow" style="font-size:19px;text-align:center">' + T(TX.h) + '</h2><span style="width:40px"></span></div>' +
@@ -33380,6 +33386,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       '<div class="btchars b7row">' + (L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>") + "</div></section>" +
       (c ? '<section class="b7s"><div class="b7ai"><div class="b7k">✨ ' + T(TX.ai) + '</div><h4>' + T(TX.aiT).replace("{n}", nm) + '</h4>' +
         '<div class="b7grid" id="b7g">' + POSES.map(p => '<figure><i></i><figcaption>' + T(p) + "</figcaption></figure>").join("") + "</div>" +
+        '<label class="b7me">' + (BT.selfAI ? '<img src="' + BT.selfAI + '" alt=""><span>' + T(TX.meOn) + '</span><button type="button" data-b7mex="1" aria-label="remove">✕</button>' : '<i>📷</i><span>' + T(TX.me) + '</span>') + '<input type="file" accept="image/*" data-b7me="1" hidden></label>' +
         '<p class="b7sub">' + T(TX.aiS) + '</p><button class="b7go" data-bt166ai="1">' + T(TX.go).replace("{p}", PR()) + "</button></div></section>" : "") +
       '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
       BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
@@ -33402,6 +33409,10 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       } catch (_) { BT.ai = keep.ai; BT.aiCid = keep.aiCid; }
     }
   };
+  document.addEventListener("change", e => { const t = e.target; if (!t.dataset || !t.dataset.b7me || !t.files || !t.files[0]) return;
+    const f = t.files[0], done = d => { BT.selfAI = d; boothOpen(BT.cid); };
+    if (typeof shrink === "function") shrink(f, done); else { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f); } });
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-b7mex]"); if (!x) return; e.preventDefault(); e.stopPropagation(); BT.selfAI = null; boothOpen(BT.cid); }, true);
   /* 搜索后原来的代码会把 .btchars 换成旧样式的按钮，这里换回新样式 */
   new MutationObserver(() => {
     const row = document.querySelector("#s-booth .b7row"); if (!row || !row.querySelector("button[data-btc]:not(.b7c)")) return;
@@ -33439,6 +33450,11 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     ".b7grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#2a1830}",
     ".b7grid i{position:absolute;inset:0;background:#2a1830 center/cover no-repeat}",
     ".b7grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(20,6,18,.85))}",
+    ".b7me{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(246,211,174,.45);background:rgba(255,255,255,.04);cursor:pointer;font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}",
+    ".b7me i{font-style:normal;font-size:20px}",
+    ".b7me img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
+    ".b7me span{flex:1;min-width:0}",
+    ".b7me button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}",
     ".b7sub{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62)}",
     ".b7s>.b7sub{margin:-6px 0 12px}",
     ".b7go{display:block;width:100%;margin-top:12px;height:48px;border:0;border-radius:14px;background:linear-gradient(90deg,#F6C9A0,#EE6F97);color:#2a0c1c;font:700 16px/1 inherit;cursor:pointer}",
@@ -33454,6 +33470,77 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   ].join("");
   document.head.appendChild(st);
   window.__booth170 = 1;
+})();
+
+/* ===== app171 · 2026-11-29 拍贴机 AI 合照：照着示例图的姿势生成 =====
+   老板反馈：选了角色以后，实际生成出来的合照根本达不到卡片上示例图的效果。
+   原因：以前只给模型一张角色立绘 + 一段文字描述，模型自己想象姿势和构图，四张都差不多，和示例图对不上。
+   现在用阿里云 wan2.5-i2i 的多图输入（最多 3 张，按顺序是 image 1/2/3）：
+     image 1 = 角色立绘；（可选）image 2 = 用户自己的照片；最后一张 = 这个姿势的示例图（art/booth/pose_<套>_<n>.jpg）。
+   提示词要求「照着最后一张的姿势、构图、光线重拍，只把黑发的那个人换成 image 1 的人（有自拍时另一个人换成用户）」。
+   示例图分三套：女性向（男女）、BL（男男）、选女性角色时用 GL（女女）。示例里「被替换成角色」的始终是黑发的那位。
+   服务端 /api/tts {img:{images:[…]}} 同步支持多图（api/tts.js editStart）。每张成功才扣钻，失败不扣，和原来一样。 */
+(function () {
+  "use strict";
+  if (typeof QIMG_MCP === "undefined" || typeof BT === "undefined" || typeof boothStrip !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  window.boothSet = function (cid) { try { const c = ch(cid || BT.cid); if (c && c.g === "f") return "gl"; } catch (_) {} return (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf"; };
+
+  /* 多图：QIMG_MCP 原来只认 input_image，这里加上 input_images */
+  const _call = QIMG_MCP.callTool.bind(QIMG_MCP);
+  QIMG_MCP.callTool = async function (srv, tool, a) {
+    if (!a || !Array.isArray(a.input_images) || !a.input_images.length) return _call(srv, tool, a);
+    const images = []; for (const s of a.input_images.slice(0, 3)) images.push(await qimgShrink(s, 1024));
+    const r = await fetch(QIMG.ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ img: { prompt: String(a.prompt || ""), images } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.task) { const e = new Error(String(j.error || r.status)); e.code = r.status === 429 ? "rate_limited" : "tool_error"; throw e; }
+    for (let i = 0; i < 50; i++) {
+      await new Promise(z => setTimeout(z, 3000)); let p; try { p = await fetch(QIMG.ep + "?imgtask=" + encodeURIComponent(j.task)).then(x => x.json()); } catch (_) { continue; }
+      if (p.state === "success" && p.data) return { content: [{ type: "image", data: p.data, mimeType: p.mime || "image/png" }] };
+      if (p.state === "failed") { const e = new Error(p.err || "edit failed"); e.code = "tool_error"; throw e; }
+    }
+    const e = new Error("edit timeout"); e.code = "tool_error"; throw e;
+  };
+
+  function prompt(set, self) {
+    const role = set === "gl" ? "dark-haired woman" : "dark-haired man";
+    const ref = self ? 3 : 2;
+    return "Image 1 is a reference photo of one person (person A)." + (self ? " Image 2 is a reference photo of another person (person B)." : "") +
+      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " as faithfully as possible: the same pose, body contact, distance between them, framing, camera angle, facial expressions, lighting, colors, curtain and background." +
+      " The " + role + " in image " + ref + " must become person A: use exactly person A's face, facial features, hairstyle, hair color, skin tone and build, as a photorealistic person." +
+      (self ? " The other person in image " + ref + " must become person B: use exactly person B's face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
+      " Both are adults, fully clothed, tasteful and not explicit. Photorealistic, natural skin texture, sharp faces, no text, no watermark, no extra people.";
+  }
+
+  let busy = false;
+  document.addEventListener("click", async e => {
+    const btn = e.target.closest && e.target.closest("[data-btai]"); if (!btn) return;
+    e.stopPropagation(); e.preventDefault();
+    if (busy) return;
+    const cid = BT.cid, c = ch(cid), msg = () => document.querySelector("[data-btaimsg]");
+    const ref = typeof aiRefUrl === "function" ? aiRefUrl(cid) : null;
+    if (!ref || typeof AIG === "undefined" || !AIG.mcp) { toast(T(["这个角色暂时不能生成合照", "Couple shots aren't available for this character yet", "このキャラはまだ撮影できません", "이 캐릭터는 아직 사진을 만들 수 없어요", "Aún no se pueden crear fotos con este personaje"])); return; }
+    if (!S.plus && S.keys < PR()) { if (typeof paySheet === "function") paySheet(); else toast("💎"); return; }
+    busy = true; BT.ai = [null, null, null, null]; BT.aiCid = cid; let ok = 0;
+    const set = boothSet(cid), self = BT.selfAI || null;
+    for (let i = 0; i < 4; i++) {
+      const m = msg(); if (m) m.textContent = T(["正在生成第 " + (i + 1) + " / 4 张…", "Making photo " + (i + 1) + " of 4…", (i + 1) + " / 4 枚目を生成中…", (i + 1) + " / 4 장 만드는 중…", "Creando foto " + (i + 1) + " de 4…"]);
+      if (!S.plus && S.keys < PR()) break;
+      const pose = location.origin + "/art/booth/pose_" + set + "_" + (i + 1) + ".jpg";
+      const imgs = self ? [ref, self, pose] : [ref, pose];
+      try {
+        const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_images: imgs, prompt: prompt(set, !!self) }, { cache: false }));
+        if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
+      } catch (err) { console.warn("[booth171]", err); if (i === 0) break; }
+      if (ok) { try { BT.out = await boothStrip(BT.cid, BT.fr, BT.me, .6); const o = document.getElementById("btOut"); if (o) o.innerHTML = '<img src="' + BT.out.toDataURL("image/jpeg", .85) + '" alt="">'; } catch (_) {} }
+    }
+    busy = false; const m = msg(); if (m) m.textContent = "";
+    if (!ok) { BT.ai = null; toast(T(["AI 合照暂时生成不了，没有扣钻石，稍后再试", "Couldn't make the photos right now — no gems used. Try again later.", "今は生成できませんでした。ダイヤは消費していません", "지금은 만들 수 없어요. 다이아는 차감되지 않았어요", "No se pudieron crear ahora; no se usaron gemas"])); return; }
+    toast(T(["生成了 " + ok + " 张合照", ok + " couple photos ready", ok + " 枚できました", ok + "장 완성", ok + " fotos listas"]));
+  }, true);
+  window.__booth171 = 1;
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
