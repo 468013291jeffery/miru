@@ -20,7 +20,7 @@
      Aptoide 渠道包（Aptoide、APKPure 等商店安装的）充值必须走 Aptoide 结算：点钻石包跳 miru-pay://aptoide，由原生页面付款，
      服务器按订单里的用户发钻；回到网页时重新拉一次余额。 */
   let store = "play";
-  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
+  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide" || q2 === "web") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
   window.MIRU_STORE = store;
   if (!twa) return;
   document.documentElement.classList.add("twa127");
@@ -40,6 +40,9 @@
       return changed ? new Response(JSON.stringify(j), { status: res.status, headers: res.headers }) : res;
     } catch (e) { return res; }
   };
+
+  /* 2026-11-29 Uptodown 等第三方商店装的包（st=web）：没有 Google Play 结算，也不强制商店结算 → 充值直接用网页版（Xsolla），这里不接管。 */
+  if (store === "web") return;
 
   /* ---------- 1 · Play 内购 ---------- */
   let svc = null, prices = {};
