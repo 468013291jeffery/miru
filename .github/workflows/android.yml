@@ -45,7 +45,7 @@ jobs:
           APPLOVIN_APPOPEN_ID: ${{ secrets.APPLOVIN_APPOPEN_ID }}
           APTOIDE_PUBLIC_KEY: ${{ secrets.APTOIDE_PUBLIC_KEY }}
         # 2026-11-28 两个渠道包：play（.aab + miru.apk，上传 Google Play）和 aptoide（miru-aptoide.apk，上传 Aptoide / APKPure 等）
-        run: gradle :app:bundlePlayRelease :app:assemblePlayRelease :app:assembleAptoideRelease --stacktrace
+        run: gradle :app:bundlePlayRelease :app:assemblePlayRelease :app:assembleAptoideRelease :app:assembleUptodownRelease --stacktrace
       - uses: actions/upload-artifact@v5
         with:
           name: miru-release-aab
@@ -58,6 +58,7 @@ jobs:
           APK=$(ls android/app/build/outputs/apk/play/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK" ] && cp "$APK" "$RUNNER_TEMP/out/miru.apk" || echo "::warning::没有找到签名的 APK"
           # Aptoide 渠道包（用 Aptoide 结算，上传 Aptoide；同一个签名）
           APK2=$(ls android/app/build/outputs/apk/aptoide/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK2" ] && cp "$APK2" "$RUNNER_TEMP/out/miru-aptoide.apk" || echo "::warning::没有找到 Aptoide 渠道包"
+          APK3=$(ls android/app/build/outputs/apk/uptodown/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK3" ] && cp "$APK3" "$RUNNER_TEMP/out/miru-uptodown.apk" || echo "::warning::没有找到 Uptodown 渠道包"
           echo "versionCode ${{ github.run_number }}" > "$RUNNER_TEMP/out/VERSION.txt"
           cd "$RUNNER_TEMP/out" && git init -q && git checkout -q -b builds && git add . \
             && git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "aab build ${{ github.run_number }}" \
