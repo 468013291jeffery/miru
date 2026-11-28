@@ -29255,7 +29255,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     for (let i = 0; i < 4; i++) {
       const m = msg(); if (m) m.textContent = (ZH() ? "正在生成第 " + (i + 1) + " / 4 张…" : "Making photo " + (i + 1) + " of 4…");
       if (!S.plus && S.keys < PR()) break;
-      const prompt = "Keep this exact " + (c.g === "f" ? "woman" : "man") + "'s face, hair and build unchanged" + (look ? " (" + look + ")" : "") + ". Photo-booth snapshot of this person with " + partner() + ": " + AIP[i] +
+      const prompt = "Keep this exact " + (c.g === "f" ? "woman" : "man") + "'s face, hair and build unchanged" + (look ? " (" + look + ")" : "") + ". A two-person photo-booth snapshot of this " + (c.g === "f" ? "woman" : "man") + " with " + partner() + ", BOTH faces clearly visible in a tight close-up, real couple chemistry: " + AIP[i] +
         ". Both are adults, fully clothed. Intimate and sensual mood, palpable chemistry and tension between them, bodies close, tasteful and not explicit, photoreal, no text, no watermark.";
       try { const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_image: ref, prompt, steps: 20, guidance_scale: 2.5, randomize_seed: true }, { cache: false }));
         if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
@@ -31928,7 +31928,7 @@ const appendBefore=appendMsg;appendMsg=function(th,m){if(own(th)&&th.pk.ch===18&
 const panel=packPanel;packPanel=function(th){let h=panel.apply(this,arguments);if(!own(th))return h;const n=ns(th);if(th.pk.st==='choose')h=h.replace(/<div class="pkopts">[\s\S]*?<\/div>/,'<p class="pkhint">请直接说出你的打算；含糊回复不会自动选择任何分支。</p>');if(th.pk.st==='end'&&th.pk.ch===14&&!n.postscript)h+='<button class="btn btn-g btn-block" data-night-follow="1">我愿意到访，继续可选后续</button>';return h;};
 window.addEventListener('click',e=>{const x=e.target.closest('[data-night-follow]'),th=S.threads[curT];if(!x||!own(th)||th.pk.ch!==14||!ns(th).primaryEnding)return;e.preventDefault();ns(th).postscript=true;ns(th).voluntaryVisit=true;th.pk.end=null;pkGo(th,'next','night:optional-followup');packOpen(th,15);save();});
 const opened=packOpen;packOpen=function(th,n){if(own(th)){if(n>=15&&!ns(th).postscript)return Promise.resolve();configure(wd(th.wid));}return opened.apply(this,arguments);};const modes=packModes;packModes=function(w){return w?.community===R.work_id?[{as:w.you94,t:'扮演我自己'}]:modes.apply(this,arguments);};
-const pending=new Set(),replyBefore=reply;async function actor(th,args){const q=th.pk.q,g=q?.slice();if(g){Object.defineProperty(g,'splice',{value:()=>[],configurable:true});th.pk.q=g;}try{return await replyBefore.apply(null,args);}finally{if(g)th.pk.q=q;}}
+const pending=new Set(),replyBefore=reply;async function actor(th,args){if(th.pk.stop)return replyBefore.apply(null,args);const q=th.pk.q,g=q?.slice();if(g){Object.defineProperty(g,'splice',{value:()=>[],configurable:true});th.pk.q=g;}try{return await replyBefore.apply(null,args);}finally{if(g)th.pk.q=q;}}
 if(typeof beatHeld==='function'){const held=beatHeld;beatHeld=function(th){return own(th)&&(pending.has(th.id)||ns(th).paused)||held.apply(this,arguments);};}
 reply=async function(th,ctx,silent){if(!own(th)||ctx?.kind!=='user'||!ctx.txt)return replyBefore.apply(this,arguments);if(pending.has(th.id))return;pending.add(th.id);try{const n=ns(th),txt=String(ctx.txt).trim();if(/^(暂停|休息一下|先暂停)[。！!]*$/.test(txt)){n.paused=true;appendMsg(th,{who:'n',k:'act',txt:'阅读暂停，进度保留。',at:Date.now()});save();return;}if(/^(恢复|继续阅读)[。！!]*$/.test(txt)&&n.paused){n.paused=false;save();return;}if(n.paused){appendMsg(th,{who:'n',k:'act',txt:'想继续时先说恢复。',at:Date.now()});return;}
  if(n.offer&&th.pk.stop){const o=n.offer,opts=[{t:bi('明确同意这一次'+o.action+'，不等于以后一直同意'),set:[]},{t:bi('拒绝、停止或撤回这次'+o.action+'，保持距离继续调查'),set:[]}];const j=await authoredMatch('只判断这一次明确的身体接触许可，提问、引用、沉默和含糊回复不是许可。',opts,txt);if(j<0){appendMsg(th,{who:'n',k:'act',txt:'这一次是否愿意，请直接说清；不接触也能继续调查。',at:Date.now()});return;}if(j===0)pkSet(th,'nl_contact_'+o.id);n.offer=null;go(th);save();return;}
@@ -32905,6 +32905,60 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     '.bt166ai small{font-size:12px;color:rgba(255,255,255,.78);line-height:1.5}';
   document.head.appendChild(st);
   window.__booth166 = 1;
+})();
+
+/* ===== app167 · 2026-11-28 角色语音：只要发音就收费（点一句 🔊 也算） =====
+   老板：「只要是角色有发音就要收费，点一下也要收费；按阿里云成本的 5 倍收。」
+   成本：qwen3-tts-flash 新加坡区 ¥0.733924 / 万字符，北京区 ¥0.8 / 万字符（阿里云百炼官方价，2026-11-28 查）。
+   定价：沿用 💎1 = 2000 字（约 60 句）。2000 字成本约 ¥0.15–0.16；
+         1 💎 用户实付最低约 $0.15（最大礼包），扣掉商店 15% 抽成约 ¥0.9 ⇒ 约 5.7–6 倍；按小包算约 8 倍，都不低于 5 倍。
+   以前有两套计费叠在一起：ttsBill（每合成 2500 字扣 1 💎，点读也在里面）和自动朗读的字数额度（每 2000 字扣 1 💎），
+   自动朗读的句子会被两边各扣一次；而界面上又写着「点 🔊 免费」。现在统一成一套：
+     · 所有角色发音（自动朗读、点某一句 🔊）都从同一个字数额度里扣，额度用完时扣 💎1 换 2000 字；
+     · 剧里预先录好的配音不扣；
+     · 宝石不够：不播放，弹出充值。
+   语音通话另有按分钟的价格，不在这里。 */
+(function () {
+  "use strict";
+  if (typeof speak !== "function") return;
+  const CHARS = 2000;
+  const zh = () => { try { return CL() === "zh"; } catch (_) { return false; } };
+  /* 旧的「每合成 2500 字扣 1 💎」停掉，避免重复扣 */
+  try { if (typeof ttsBill === "function") ttsBill = function () {}; } catch (_) {}
+
+  let auto = false;
+  if (typeof voiceCount === "function") { const vc = voiceCount; voiceCount = function () { auto = true; return vc.apply(this, arguments); }; }
+  const len = t => String(t || "").replace(/[*()（）\s]/g, "").replace(/^📞/, "").length;
+  function chip() { try { const k = document.querySelector(".topbar .chip.num"); if (k) k.textContent = "💎 " + S.keys; if (typeof keysChip === "function") keysChip(); } catch (_) {} }
+  function charge(n) {
+    if ((S.vcred157 || 0) >= n) { S.vcred157 -= n; save(); return true; }
+    if ((S.keys || 0) < 1) return false;
+    S.keys -= 1; S.vcred157 = (S.vcred157 || 0) + CHARS - n; if (S.vcred157 < 0) S.vcred157 = 0; save(); chip();
+    try { toast(zh() ? "角色语音 · 💎1（约 60 句）· 剩 " + S.keys : "Character voice · 💎1 (~60 lines) · " + S.keys + " left"); } catch (_) {}
+    try { if (typeof track === "function") track("voice_gem", { n: CHARS }); } catch (_) {}
+    return true;
+  }
+  const sp = speak;
+  speak = function (text, who, onend) {
+    const isAuto = auto; auto = false;
+    if (isAuto) return sp.apply(this, arguments); /* 自动朗读：沿用原来那一层按字数扣（同一个额度） */
+    try {
+      const n = len(text);
+      const rec = typeof recorded === "function" && recorded(text, who);
+      if (n && !rec && !charge(n)) {
+        try { toast(zh() ? "宝石不够了，角色语音要 💎1 ≈ 60 句" : "Out of 💎 — character voice is 💎1 per ~60 lines"); } catch (_) {}
+        try { if (typeof paySheet === "function") paySheet(); } catch (_) {}
+        try { if (onend) onend(); } catch (_) {}
+        return;
+      }
+    } catch (_) {}
+    return sp.apply(this, arguments);
+  };
+  try {
+    Object.assign(I18N.zh, { "vp.note": "角色语音按字数扣宝石：💎1 ≈ 2000 字 ≈ 60 句。自动朗读和单独点某一句的 🔊 都从这里扣；剧里预先录好的配音不扣。" });
+    Object.assign(I18N.en, { "vp.note": "Character voice uses 💎 by length: 💎1 ≈ 60 lines. Auto read-aloud and tapping 🔊 on a line both use it; pre-recorded voice in stories is free." });
+  } catch (_) {}
+  window.__voice167 = 1;
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
