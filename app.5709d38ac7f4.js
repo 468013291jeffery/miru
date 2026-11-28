@@ -15343,7 +15343,7 @@ VOICE.use('memcall-88',function(next,text,id,onend){try{const th=S.threads[curT]
    official/featured list by title, hook and tags; tapping one installs and opens it. */
 const OFF89={list:[],at:0,busy:null};
 function off89Load(){if(typeof CL0==="undefined"||!CL0.on)return Promise.resolve([]);if(Date.now()-OFF89.at<120000)return Promise.resolve(OFF89.list);
- if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=50").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
+ if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=200").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
 function off89Installed(id){const x=S.off76&&S.off76[id];return !!(x&&wd(x.wid))}
 function off89Card(w){return '<button class="gcard" data-cwork="'+esc(w.id)+'"><div class="art" style="aspect-ratio:3/4">'+(w.cover?'<img src="'+esc(w.cover)+'" alt="">':'<div class="off89ph">📖</div>')+'<span class="dramab">✦ MIRU</span></div>'+
  '<div class="b"><b>'+esc(w.title||"")+'</b><p class="s">'+esc(w.hook||"")+'</p><div class="m">▶ '+fmtN(w.plays||0)+' · ♥ '+fmtN(w.likes||0)+'</div></div></button>'}
@@ -15898,7 +15898,7 @@ const OFFF94 = { list: null, at: 0 };
 async function off94Feed() {
   if (OFFF94.list && Date.now() - OFFF94.at < 120000) return OFFF94.list;
   let L = []; try { L = await off89Load(); } catch (_) {}
-  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=50"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
+  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=200"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
   /* 2026-11-21 性能：素材表 6 路并发取，顺序不变。
      以前是一部一部排队等（40 多部 × 每次一个跨洋往返 ≈ 10 多秒），首页的官方新剧要等全部取完才出来。 */
   const rows = L || [], maps = new Array(rows.length); let next = 0;
@@ -21589,6 +21589,12 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     twa = localStorage.getItem("miru_twa") === "1";
   } catch (e) { console.warn("[play] detect", e); }
   window.MIRU_TWA = twa;
+  /* 2026-11-28 渠道：App 启动地址带 st=play / st=aptoide（见 android 工程 MiruLauncher）。
+     Aptoide 渠道包（Aptoide、APKPure 等商店安装的）充值必须走 Aptoide 结算：点钻石包跳 miru-pay://aptoide，由原生页面付款，
+     服务器按订单里的用户发钻；回到网页时重新拉一次余额。 */
+  let store = "play";
+  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide" || q2 === "web") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
+  window.MIRU_STORE = store;
   if (!twa) return;
   document.documentElement.classList.add("twa127");
 
@@ -21596,6 +21602,8 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   const _fetch = window.fetch;
   window.fetch = async function (input, init) {
     const res = await _fetch.apply(this, arguments);
+    /* 2026-11-29 老板要求成人向作品也全部展示：只有 Google Play 渠道包（st=play）因为 Play 政策继续隐藏；Aptoide / Uptodown 渠道包和网页版全部显示。 */
+    if (store !== "play") return res;
     try {
       const u = String((input && input.url) || input || "");
       if (u.indexOf("/api/works") < 0 || /[?&]id=/.test(u) || !res.ok) return res;
@@ -21607,6 +21615,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
       return changed ? new Response(JSON.stringify(j), { status: res.status, headers: res.headers }) : res;
     } catch (e) { return res; }
   };
+
+  /* 2026-11-29 Uptodown 等第三方商店装的包（st=web）：没有 Google Play 结算，也不强制商店结算 → 充值直接用网页版（Xsolla），这里不接管。 */
+  if (store === "web") return;
 
   /* ---------- 1 · Play 内购 ---------- */
   let svc = null, prices = {};
@@ -21629,10 +21640,31 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     document.querySelectorAll(".packs84 [data-buy]").forEach(b => { const p = prices["gems_" + b.dataset.buy]; const sp = b.querySelector("span"); if (p && sp) sp.textContent = p; });
   }
   new MutationObserver(() => { if (document.querySelector(".packs84 [data-buy]")) showPrices(); }).observe(document.body, { childList: true, subtree: true });
-  setTimeout(loadPrices, 1500);
+  if (store !== "aptoide") setTimeout(loadPrices, 1500);
 
   let busy = false;
+  let aptPend = 0;
+  function aptoideBuy(sku) {
+    const c = typeof cloudInfo === "function" ? cloudInfo() : (S.cloud || {});
+    if (!c || !c.uid) { toast(zh() ? "請先登入再儲值" : "Please sign in to top up"); return; }
+    try { if (typeof track === "function") track("aptoide_start", { sku: sku }); } catch (e0) { console.debug("[play]", e0); }
+    aptPend = Date.now();
+    location.href = "miru-pay://aptoide?sku=" + encodeURIComponent(sku) + "&u=" + encodeURIComponent(c.uid);
+  }
+  document.addEventListener("visibilitychange", async function () {
+    if (document.visibilityState !== "visible" || !aptPend || Date.now() - aptPend < 1500) return;
+    const t0 = aptPend; aptPend = 0;
+    for (let i = 0; i < 6; i++) {
+      await new Promise(r => setTimeout(r, i ? 2500 : 600));
+      try {
+        const r = await capi("/wallet"); if (!r || !r.ok || typeof r.j.gems !== "number") continue;
+        if (r.j.gems !== S.keys) { S.keys = r.j.gems; S.firstBuy = true; if (typeof save === "function") save(); if (typeof keysChip === "function") keysChip(); if (typeof closeSheet === "function") closeSheet(); if (typeof refreshAfterPay === "function") refreshAfterPay(); return; }
+      } catch (_) {}
+      if (Date.now() - t0 > 120000) return;
+    }
+  });
   async function buy(sku) {
+    if (store === "aptoide") return aptoideBuy(sku);
     if (busy) return; busy = true;
     /* 2026-11-28 有用户反馈「点充值没反应」：以前失败原因只写在浏览器控制台，后台看不到。
        现在每次点击、每次失败都记一条事件（play_start / play_fail，带错误名和说明，不含任何付款信息），方便定位；
@@ -21681,7 +21713,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     try { localStorage.setItem("miru_play_pending", JSON.stringify(left)); } catch (e2) { console.debug("[play]", e2); }
     if (typeof keysChip === "function") keysChip();
   }
-  setTimeout(restore, 4000);
+  if (store !== "aptoide") setTimeout(restore, 4000);
 
   /* 抢在网页版充值逻辑之前：App 里点钻石包一律走 Google Play */
   /* 挂在 window 的捕获阶段：比 document 上的网页版充值处理（app84 / app68）更早，拦下来就不会在本机白送钻石 */
@@ -21692,7 +21724,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   }, true);
 
   try { const st = document.createElement("style"); st.textContent = ".twa127 [data-ccexp]{display:none!important}"; document.head.appendChild(st); } catch (e2) { console.debug("[play]", e2); }
-  window.__play = () => ({ twa: twa, prices: prices, hasDGS: "getDigitalGoodsService" in window });
+  window.__play = () => ({ twa: twa, store: store, prices: prices, hasDGS: "getDigitalGoodsService" in window });
 })();
 
 /* ================= 真广告：Google AdSense 激励广告（H5 Ad Placement API · adBreak）（2026-11-05）=================
@@ -28944,7 +28976,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     commAt = Date.now();
     const seen = new Set(), all = [];
     for (const f of ["featured", "new"]) {
-      try { const r = await fetch("/api/works?feed=" + f + "&limit=50&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
+      try { const r = await fetch("/api/works?feed=" + f + "&limit=200&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
     }
     comm = all;
     const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); }
@@ -29255,8 +29287,8 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     for (let i = 0; i < 4; i++) {
       const m = msg(); if (m) m.textContent = (ZH() ? "正在生成第 " + (i + 1) + " / 4 张…" : "Making photo " + (i + 1) + " of 4…");
       if (!S.plus && S.keys < PR()) break;
-      const prompt = "Keep this exact " + (c.g === "f" ? "woman" : "man") + "'s face, hair and build unchanged" + (look ? " (" + look + ")" : "") + ". Photo-booth snapshot of this person with " + partner() + ": " + AIP[i] +
-        ". Both are adults, fully clothed, tasteful and romantic, flirty but not sexual, photoreal, no text, no watermark.";
+      const prompt = "Keep this exact " + (c.g === "f" ? "woman" : "man") + "'s face, hair and build unchanged" + (look ? " (" + look + ")" : "") + ". A two-person photo-booth snapshot of this " + (c.g === "f" ? "woman" : "man") + " with " + partner() + ", BOTH faces clearly visible in a tight close-up, real couple chemistry: " + AIP[i] +
+        ". Both are adults, fully clothed. Intimate and sensual mood, palpable chemistry and tension between them, bodies close, tasteful and not explicit, photoreal, no text, no watermark.";
       try { const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_image: ref, prompt, steps: 20, guidance_scale: 2.5, randomize_seed: true }, { cache: false }));
         if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
       } catch (err) { console.warn("[booth] ai", err); if (i === 0) break; }
@@ -31912,6 +31944,37 @@ const style=document.createElement('style');style.textContent='.av img[src*="ash
 window.ASHES_RUNTIME={render,canAdvance,options,configure};
 })();
 
+var NIGHT_RELEASE={"slug":"night-list-v4","title":"夜名单","work_id":"w_scmwxs3naq1ce5fa7bc1","script_id":"sc_mwxs3naq1ce5fa7bc1","cast":[{"name":"你","en":"Viviana Conti","age":24,"gender":"f","role":"壁画修复师；孔蒂家独女","art":"/art/official/night-list-v4/core/characters/char_me__calm_dress.png","romanceable":false,"looks":"深棕发、黑色礼服或修复工作围裙，24岁的成年壁画修复师。","pitch":"带着尚未查清的哥哥之死，走进这场停战交易。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"但丁","en":"Dante Ferraro","age":34,"gender":"m","role":"费拉罗家族首领；唯一恋爱主角","art":"/art/official/night-list-v4/core/characters/char_dante__neutral_suit.png","romanceable":true,"looks":"34岁，极短黑发、灰绿色眼睛；剪裁利落的西装，左手无名指有旧伤。","pitch":"他把你的名字写在名单第一行，却不肯轻易说出那一夜。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"尼科","en":"Nico Ferraro","age":29,"gender":"m","role":"但丁的表弟和副手","art":"/art/official/night-list-v4/core/characters/char_nico__grin_jacket.png","romanceable":false,"looks":"29岁，卷发，笑时露出一颗虎牙，常穿夹克。","pitch":"笑着说话的副手，始终记得每一次危险的代价。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"比安卡","en":"Bianca","age":61,"gender":"f","role":"费拉罗宅管家","art":"/art/official/night-list-v4/core/characters/char_bianca__warm_apron.png","romanceable":false,"looks":"61岁，白发盘髻，围裙整洁，目光敏锐。","pitch":"做了三十一年管家，她先看一个人如何对待眼前的日常。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"卢西亚","en":"Lucia Ferraro","age":30,"gender":"f","role":"家族律师","art":"/art/official/night-list-v4/core/characters/char_lucia__cold_suit.png","romanceable":false,"looks":"30岁，利落的西装或外套，随身带着法律文件。","pitch":"她把条件与代价写清，帮助不等于替任何人作决定。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"塞尔吉奥","en":"Sergio Conti","age":52,"gender":"m","role":"你的叔叔；孔蒂家实际掌权人","art":"/art/official/night-list-v4/core/characters/char_sergio__smile_white.png","romanceable":false,"looks":"52岁，银灰背头，右手戴红宝石戒指。","pitch":"他用亲人的称呼谈交易，而你正逐渐看清自己被隐瞒了什么。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"奥雷利奥","en":"Aurelio Conti","age":58,"gender":"m","role":"你的父亲","art":"/art/official/night-list-v4/core/characters/char_aurelio__guilt_suit.png","romanceable":false,"looks":"58岁，穿着旧式西装或开衫，常以沉默回避问题。","pitch":"你的父亲。曾经的沉默，仍在影响眼前的停战。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"},{"name":"卡普阿诺","en":"Capuano","age":60,"gender":"m","role":"第三方调停人","art":"/art/official/night-list-v4/core/characters/char_capuano__laugh_shirt.png","romanceable":false,"looks":"60岁，正式衬衣或夹克，谈条件前惯于先笑。","pitch":"他能安排一次会面，却不会无条件替任何一方作证。","boundary":"亲密只在当下明确同意后发生，拒绝不阻断调查；知情以本人经历与实际告知为限。"}],"games":[{"id":"g_list_night","chapter":1,"title_zh":"名单排序","title_en":"Night List","type":"排序","scene":"宴会厅签字桌","description":"把夜里看到的三条线索按发生顺序排列","options":"A:签字桌→泼酒→名单;B:名单→签字桌→泼酒;C:泼酒→名单→签字桌","correct":"A","duration_seconds":35,"win":"mg_g_list_night_win","on_win":"获得记住名单与停战宴的先后关系的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_find_key","chapter":2,"title_zh":"钥匙辨认","title_en":"Find the Key","type":"观察","scene":"车库钥匙墙","description":"根据车库钥匙墙上的标记找出能进入指定房间的钥匙","options":"A:先核对钥匙标记;B:随手取一把;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_find_key_win","on_win":"获得记下钥匙对应的区域而不是凭猜测闯入的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_code_safe","chapter":3,"title_zh":"保险箱线索","title_en":"Safe Clues","type":"比对","scene":"书房保险箱","description":"比较保险箱旁三件物品的日期与记录，选择可靠的核对方式","options":"A:逐件核对日期;B:直接试随机密码;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_code_safe_win","on_win":"获得得到一条可复查的时间线的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_hold_hide","chapter":4,"title_zh":"衣柜静默","title_en":"Stay Hidden","type":"节拍","scene":"更衣室衣柜","description":"有人靠近衣柜时选择不暴露位置的做法","options":"A:先听脚步再行动;B:立刻推门;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_hold_hide_win","on_win":"获得记住客人离开的方向的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_balance_tray","chapter":5,"title_zh":"托盘平衡","title_en":"Balance the Tray","type":"节拍","scene":"长餐厅","description":"在晚宴上稳住托盘，同时观察谁主动伸手碰杯","options":"A:稳住托盘并看清杯位;B:立即转身;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_balance_tray_win","on_win":"获得记住敬酒时杯子的位置的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_mem_wine","chapter":6,"title_zh":"酒标记忆","title_en":"Wine Labels","type":"记忆","scene":"酒窖","description":"观察酒窖中酒瓶的标签并找出与名单对应的一项","options":"A:对照年份与批次;B:只凭颜色;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_mem_wine_win","on_win":"获得记下酒标上的可核查信息的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_catch_petals","chapter":7,"title_zh":"修复碎片","title_en":"Restore the Fragment","type":"拼图","scene":"佛罗伦萨工作室","description":"从工作室窗边散落的纸片中找出能与旧画边缘吻合的一块","options":"A:按纸张边缘与颜料痕迹比对;B:选最鲜艳的;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_catch_petals_win","on_win":"获得保留能说明旧画来源的碎片的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_wire_alarm","chapter":8,"title_zh":"警报线路","title_en":"Alarm Circuit","type":"线路观察","scene":"西翼走廊","description":"根据西翼警报器的提示找出需要先检查的线路","options":"A:先看警报源和标记;B:随便剪线;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_wire_alarm_win","on_win":"获得记录警报触发的位置的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_trace_signature","chapter":9,"title_zh":"笔迹核对","title_en":"Trace the Signature","type":"笔迹比对","scene":"复审判厅","description":"对照三份契约的签名笔画，找出需要复核的异常","options":"A:比对笔迹与日期;B:只看盖章;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_trace_signature_win","on_win":"获得保留有争议的签名页的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_whack_hearts","chapter":10,"title_zh":"镜头避让","title_en":"Camera Timing","type":"节拍","scene":"别墅大门","description":"闪光灯出现时在镜头与安全通道之间找到合适的移动时机","options":"A:等通道清楚再移动;B:冲进人群;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_whack_hearts_win","on_win":"获得记住记者所处的位置的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_hold_silence","chapter":11,"title_zh":"六十秒约定","title_en":"Sixty Seconds","type":"记忆","scene":"栀子花温室","description":"在温室钟声间隙记住对方明确说过的承诺","options":"A:只记录明确说出口的话;B:把猜测当承诺;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_hold_silence_win","on_win":"获得区分真实承诺与自己的推测的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_hold_breath","chapter":12,"title_zh":"仓库避险","title_en":"Warehouse Safety","type":"避险","scene":"七号仓库","description":"在七号仓库危急时先判断安全出口与求助方式","options":"A:寻找掩护并呼叫援助;B:贸然冲向危险处;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_hold_breath_win","on_win":"获得记住安全出口，不将胜利视为免受伤害的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_beat_heart","chapter":13,"title_zh":"病房节拍","title_en":"Monitor Rhythm","type":"观察","scene":"医院走廊","description":"根据监护仪提示分辨病人状态变化并及时叫医护","options":"A:观察异常并叫医护;B:自行调整设备;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_beat_heart_win","on_win":"获得把异常及时交给医护处理的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"g_quiz_heart","chapter":14,"title_zh":"名字问答","title_en":"Name and Choice","type":"问答","scene":"别墅书房","description":"回看已发生的事实，区分他真正做过的事与别人替他说的话","options":"A:以实际行动和原话为准;B:以传闻为准;C:跳过","correct":"A","duration_seconds":35,"win":"mg_g_quiz_heart_win","on_win":"获得把最终决定建立在可确认的经历上的核对记录；不直接改变客观真相","on_lose":"保留当前线索但不获得额外核对旗标；剧情继续","on_skip":"不参与小游戏；剧情继续，不扣好感","template":"需新建模板","fact_boundary":"题目是作者端基于该章线索新增的玩法，不宣称原剧本已有这些正确答案"},{"id":"nl_c01_review","chapter":1,"title_zh":"宴会厅里的交易·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“父亲已经签字”和“但丁说你是客人”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c01_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c02_review","chapter":2,"title_zh":"围墙与书房规则·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“钥匙墙标记”和“第七条规矩”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c02_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c03_review","chapter":3,"title_zh":"港口记录·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“货运单日期”和“名单左右栏”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c03_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c04_review","chapter":4,"title_zh":"客人来访·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“走廊十一点二十”和“衣柜里的脚步”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c04_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c05_review","chapter":5,"title_zh":"晚宴试探·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“敬酒的杯位”和“雨中对话”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c05_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c06_review","chapter":6,"title_zh":"父亲的去向·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“酒窖名单”和“当面问父亲的机会”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c06_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c07_review","chapter":7,"title_zh":"佛罗伦萨旧画·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“工作室墙面”和“教堂等待的时间”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c07_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c08_review","chapter":8,"title_zh":"西翼警报·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“警报触发点”和“伤口与到场时间”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c08_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c09_review","chapter":9,"title_zh":"三份契约·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“签名”和“附件条款”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c09_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c10_review","chapter":10,"title_zh":"记者与短信·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“手机来信”和“账房内线07”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c10_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c11_review","chapter":11,"title_zh":"温室约定·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“钟声前说的话”和“港口行动”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c11_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c12_review","chapter":12,"title_zh":"七号仓库·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“仓库后门”和“伤者求援”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c12_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c13_review","chapter":13,"title_zh":"医院遗嘱·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“病房医嘱”和“遗嘱文件”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c13_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c14_review","chapter":14,"title_zh":"三个月的选择·证据核对","title_en":"Evidence Check","type":"证据判断","scene":"本章末尾的背景场景","description":"对照“名单的后果”和“留/走/再回来”，区分可以核实的事实与推断","options":"A:分别记录两条来源并标注未证实之处;B:直接把两条合并成定论;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c14_review_win","on_win":"记录核对方法正确，获得本章复查线索；不自动解锁真凶","on_lose":"由角色指出证据缺口，仍可继续","on_skip":"跳过核对，剧情继续","template":"需新建模板","fact_boundary":"玩法只验证证据分类方法，不替原剧情作出未经证实的结论"},{"id":"nl_c15_timeline","chapter":15,"title_zh":"工资账目","title_en":"Timeline Check","type":"比对","scene":"港口 · 新班次","description":"找出不能证明已付款的凭证","options":"A:只有签名没有金额的收据;B:银行入账记录;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c15_timeline_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c15_evidence","chapter":15,"title_zh":"证词分层","title_en":"Evidence Sort","type":"分类","scene":"别墅 · 厨房","description":"哪一项属于亲眼所见","options":"A:工人说亲眼看到账房取走原件;B:有人猜测但丁下令;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c15_evidence_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c16_timeline","chapter":16,"title_zh":"边界配对","title_en":"Timeline Check","type":"比对","scene":"别墅 · 温室","description":"把请求与是否需要同意正确配对","options":"A:拥抱前先询问;B:默认沉默就是同意;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c16_timeline_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c16_evidence","chapter":16,"title_zh":"文件分类","title_en":"Evidence Sort","type":"分类","scene":"别墅 · 书房","description":"哪份文件不能代替亲密关系的同意","options":"A:安保协议;B:本人当面表达;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c16_evidence_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c17_timeline","chapter":17,"title_zh":"证词分层","title_en":"Timeline Check","type":"比对","scene":"巴勒莫 · 中立复审厅","description":"找出证人亲眼看到的部分","options":"A:看到红宝石戒指;B:确定戒指主人就是塞尔吉奥;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c17_timeline_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c17_evidence","chapter":17,"title_zh":"来源比对","title_en":"Evidence Sort","type":"分类","scene":"别墅 · 侧厅","description":"找出还需要独立核实的一项","options":"A:付款单签收人为何不同;B:海风的方向;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c17_evidence_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c18_timeline","chapter":18,"title_zh":"责任分类","title_en":"Timeline Check","type":"比对","scene":"别墅 · 早餐厅","description":"找出已经解决与仍需跟进的事","options":"A:工资已补发、旧案仍调查;B:所有问题已经解决;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c18_timeline_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"},{"id":"nl_c18_evidence","chapter":18,"title_zh":"未来计划","title_en":"Evidence Sort","type":"分类","scene":"海崖 · 日落","description":"区分自己的决定与他人的建议","options":"A:自己决定工作地点;B:让名单决定生活;C:跳过","correct":"A","duration_seconds":35,"win":"mg_nl_c18_evidence_win","on_win":"记录正确核对方法，后续对话承认已核查；不自动替玩家决定","on_lose":"人物指出仍有待核实的地方，剧情继续","on_skip":"不设置失败死路，剧情继续","template":"需新建模板","fact_boundary":"新增续篇正文中的已明确事实"}],"assets":{"bg_c01s01":"/art/official/night-list-v4/core/backgrounds/B01_宴会厅.jpg","bg_c01s02":"/art/official/night-list-v4/core/backgrounds/B01_宴会厅.jpg","bg_c01s03":"/art/official/night-list-v4/core/backgrounds/B01_宴会厅.jpg","bg_c01s04":"/art/official/night-list-v4/core/backgrounds/B01_宴会厅.jpg","bg_c01s05":"/art/official/night-list-v4/core/backgrounds/B02_侧厅会客厅.jpg","bg_c01s06":"/art/official/night-list-v4/core/backgrounds/B03_轿车内.jpg","bg_c01s07":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c01s08":"/art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg","bg_c02s01":"/art/official/night-list-v4/core/backgrounds/B06_花园后院.jpg","bg_c02s02":"/art/official/night-list-v4/core/backgrounds/B07_车库钥匙墙.jpg","bg_c02s03":"/art/official/night-list-v4/core/backgrounds/B06_花园后院.jpg","bg_c02s04":"/art/official/night-list-v4/core/backgrounds/B08_医疗室.jpg","bg_c02s05":"/art/official/night-list-v4/core/backgrounds/B09_厨房早餐.jpg","bg_c02s06":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c02s07":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c03s01":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c03s02":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c03s03":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c03s04":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c03s05":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c03s06":"/art/official/night-list-v4/core/backgrounds/B12_海景阳台.jpg","bg_c03s07":"/art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg","bg_c04s01":"/art/official/night-list-v4/core/backgrounds/B02_侧厅会客厅.jpg","bg_c04s02":"/art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg","bg_c04s03":"/art/official/night-list-v4/core/backgrounds/B13_衣柜更衣室.jpg","bg_c04s04":"/art/official/night-list-v4/core/backgrounds/B13_衣柜更衣室.jpg","bg_c04s05":"/art/official/night-list-v4/core/backgrounds/B02_侧厅会客厅.jpg","bg_c04s06":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c04s07":"/art/official/night-list-v4/core/backgrounds/B09_厨房早餐.jpg","bg_c05s01":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s02":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s03":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s04":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s05":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s06":"/art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg","bg_c05s07":"/art/official/night-list-v4/core/backgrounds/B14_雨夜庭院拱门.jpg","bg_c05s08":"/art/official/night-list-v4/core/backgrounds/B14_雨夜庭院拱门.jpg","bg_c06s01":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c06s02":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c06s03":"/art/official/night-list-v4/core/backgrounds/B15_酒窖.jpg","bg_c06s04":"/art/official/night-list-v4/core/backgrounds/B15_酒窖.jpg","bg_c06s05":"/art/official/night-list-v4/core/backgrounds/B15_酒窖.jpg","bg_c06s06":"/art/official/night-list-v4/core/backgrounds/B15_酒窖.jpg","bg_c06s07":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c07s01":"/art/official/night-list-v4/core/backgrounds/B16_别墅门厅.jpg","bg_c07s02":"/art/official/night-list-v4/core/backgrounds/B17_佛罗伦萨街道.jpg","bg_c07s03":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c07s04":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c07s05":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c07s06":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c07s07":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c07s08":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c08s01":"/art/official/night-list-v4/core/backgrounds/B07_车库钥匙墙.jpg","bg_c08s02":"/art/official/night-list-v4/core/backgrounds/B19_西翼走廊警报.jpg","bg_c08s03":"/art/official/night-list-v4/core/backgrounds/B19_西翼走廊警报.jpg","bg_c08s04":"/art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg","bg_c08s05":"/art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg","bg_c08s06":"/art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg","bg_c08s07":"/art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg","bg_c08s08":"/art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg","bg_c09s01":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c09s02":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c09s03":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c09s04":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c09s05":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c09s06":"/art/official/night-list-v4/core/backgrounds/B03_轿车内.jpg","bg_c09s07":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c09s08":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c10s01":"/art/official/night-list-v4/core/backgrounds/B22_别墅大门记者.jpg","bg_c10s02":"/art/official/night-list-v4/core/backgrounds/B22_别墅大门记者.jpg","bg_c10s03":"/art/official/night-list-v4/core/backgrounds/B03_轿车内.jpg","bg_c10s04":"/art/official/night-list-v4/core/backgrounds/B23_别墅客厅.jpg","bg_c10s05":"/art/official/night-list-v4/core/backgrounds/B23_别墅客厅.jpg","bg_c10s06":"/art/official/night-list-v4/core/backgrounds/B22_别墅大门记者.jpg","bg_c10s07":"/art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg","bg_c10s08":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c11s01":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c11s02":"/art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg","bg_c11s03":"/art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg","bg_c11s04":"/art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg","bg_c11s05":"/art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg","bg_c11s06":"/art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg","bg_c11s07":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c11s08":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c12s01":"/art/official/night-list-v4/core/backgrounds/B23_别墅客厅.jpg","bg_c12s02":"/art/official/night-list-v4/core/backgrounds/B07_车库钥匙墙.jpg","bg_c12s03":"/art/official/night-list-v4/core/backgrounds/B25_港口仓库外.jpg","bg_c12s04":"/art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg","bg_c12s05":"/art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg","bg_c12s06":"/art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg","bg_c12s07":"/art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg","bg_c12s08":"/art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg","bg_c13s01":"/art/official/night-list-v4/core/backgrounds/B27_医院走廊.jpg","bg_c13s02":"/art/official/night-list-v4/core/backgrounds/B27_医院走廊.jpg","bg_c13s03":"/art/official/night-list-v4/core/backgrounds/B27_医院走廊.jpg","bg_c13s04":"/art/official/night-list-v4/core/backgrounds/B27_医院走廊.jpg","bg_c13s05":"/art/official/night-list-v4/core/backgrounds/B28_医院病房.jpg","bg_c13s06":"/art/official/night-list-v4/core/backgrounds/B28_医院病房.jpg","bg_c13s07":"/art/official/night-list-v4/core/backgrounds/B28_医院病房.jpg","bg_c13s08":"/art/official/night-list-v4/core/backgrounds/B28_医院病房.jpg","bg_c14s01":"/art/official/night-list-v4/core/backgrounds/B16_别墅门厅.jpg","bg_c14s02":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c14s03":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c14s04":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c14s05":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c14s06":"/art/official/night-list-v4/core/backgrounds/B29_教堂墓地.jpg","bg_c14s07":"/art/official/night-list-v4/core/backgrounds/B30_海崖石桌.jpg","bg_c14s08":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c15s01":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c15s02":"/art/official/night-list-v4/core/backgrounds/B25_港口仓库外.jpg","bg_c15s03":"/art/official/night-list-v4/core/backgrounds/B09_厨房早餐.jpg","bg_c15s04":"/art/official/night-list-v4/core/backgrounds/B16_别墅门厅.jpg","bg_c16s01":"/art/official/night-list-v4/core/backgrounds/B04_客房.jpg","bg_c16s02":"/art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg","bg_c16s03":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c16s04":"/art/official/night-list-v4/core/backgrounds/B06_花园后院.jpg","bg_c17s01":"/art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg","bg_c17s02":"/art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg","bg_c17s03":"/art/official/night-list-v4/core/backgrounds/B02_侧厅会客厅.jpg","bg_c17s04":"/art/official/night-list-v4/core/backgrounds/B30_海崖石桌.jpg","bg_c18s01":"/art/official/night-list-v4/core/backgrounds/B10_书房.jpg","bg_c18s02":"/art/official/night-list-v4/core/backgrounds/B09_厨房早餐.jpg","bg_c18s03":"/art/official/night-list-v4/core/backgrounds/B30_海崖石桌.jpg","bg_c18s04":"/art/official/night-list-v4/core/backgrounds/B16_别墅门厅.jpg","hl_01":"/art/official/night-list-v4/core/highlights/hl_01.jpg","hl_02":"/art/official/night-list-v4/core/highlights/hl_02.jpg","hl_03":"/art/official/night-list-v4/core/highlights/hl_03.jpg","hl_04":"/art/official/night-list-v4/core/highlights/hl_04.jpg","hl_05":"/art/official/night-list-v4/core/highlights/hl_05.jpg","hl_06":"/art/official/night-list-v4/core/highlights/hl_06.jpg","hl_07":"/art/official/night-list-v4/core/highlights/hl_07.jpg","hl_08":"/art/official/night-list-v4/core/highlights/hl_08.jpg","hl_09":"/art/official/night-list-v4/core/highlights/hl_09.jpg","hl_10":"/art/official/night-list-v4/core/highlights/hl_10.jpg","hl_11":"/art/official/night-list-v4/core/highlights/hl_11.jpg","hl_12":"/art/official/night-list-v4/core/highlights/hl_12.jpg","hl_13":"/art/official/night-list-v4/core/highlights/hl_13.jpg","hl_14":"/art/official/night-list-v4/core/highlights/hl_14.jpg","hl_15":"/art/official/night-list-v4/core/highlights/hl_15.jpg","hl_16":"/art/official/night-list-v4/core/highlights/hl_16.jpg","hl_17":"/art/official/night-list-v4/core/highlights/hl_17.jpg","hl_18":"/art/official/night-list-v4/core/highlights/hl_18.jpg","hl_19":"/art/official/night-list-v4/core/highlights/hl_19.jpg","hl_20":"/art/official/night-list-v4/core/highlights/hl_20.jpg","prop_01":"/art/official/night-list-v4/core/props/prop_01.png","prop_02":"/art/official/night-list-v4/core/props/prop_02.png","prop_03":"/art/official/night-list-v4/core/props/prop_03.png","prop_04":"/art/official/night-list-v4/core/props/prop_04.png","prop_05":"/art/official/night-list-v4/core/props/prop_05.png","prop_06":"/art/official/night-list-v4/core/props/prop_06.png","prop_07":"/art/official/night-list-v4/legacy/props/prop_07.png","prop_08":"/art/official/night-list-v4/core/props/prop_08.png","prop_09":"/art/official/night-list-v4/legacy/props/prop_09.png","prop_10":"/art/official/night-list-v4/legacy/props/prop_10.png","prop_11":"/art/official/night-list-v4/legacy/props/prop_11.png","prop_12":"/art/official/night-list-v4/core/props/prop_12.png","prop_13":"/art/official/night-list-v4/legacy/props/prop_13.png","prop_14":"/art/official/night-list-v4/core/props/prop_14.png","prop_15":"/art/official/night-list-v4/core/props/prop_15.png","prop_16":"/art/official/night-list-v4/core/props/prop_16.png","prop_17":"/art/official/night-list-v4/core/props/prop_17.png","prop_18":"/art/official/night-list-v4/core/props/prop_18.png","prop_19":"/art/official/night-list-v4/core/props/prop_19.png","prop_20":"/art/official/night-list-v4/legacy/props/prop_20.png","prop_21":"/art/official/night-list-v4/legacy/props/prop_21.png","prop_22":"/art/official/night-list-v4/legacy/props/prop_22.png","prop_23":"/art/official/night-list-v4/legacy/props/prop_23.png","prop_24":"/art/official/night-list-v4/core/props/prop_24.png","prop_25":"/art/official/night-list-v4/legacy/props/prop_25.png","char_me__calm_dress":"/art/official/night-list-v4/core/characters/char_me__calm_dress.png","char_me__calm_apron":"/art/official/night-list-v4/core/characters/char_me__calm_apron.png","char_me__sharp_dress":"/art/official/night-list-v4/core/characters/char_me__sharp_dress.png","char_me__sharp_apron":"/art/official/night-list-v4/core/characters/char_me__calm_apron.png","char_me__tear_dress":"/art/official/night-list-v4/core/characters/char_me__tear_dress.png","char_me__tear_apron":"/art/official/night-list-v4/core/characters/char_me__calm_apron.png","char_me__want_dress":"/art/official/night-list-v4/core/characters/char_me__calm_dress.png","char_me__want_apron":"/art/official/night-list-v4/core/characters/char_me__calm_apron.png","char_dante__neutral_suit":"/art/official/night-list-v4/core/characters/char_dante__neutral_suit.png","char_dante__neutral_home":"/art/official/night-list-v4/core/characters/char_dante__neutral_home.png","char_dante__low_suit":"/art/official/night-list-v4/core/characters/char_dante__low_suit.png","char_dante__low_home":"/art/official/night-list-v4/core/characters/char_dante__neutral_home.png","char_dante__soft_suit":"/art/official/night-list-v4/core/characters/char_dante__soft_suit.png","char_dante__soft_home":"/art/official/night-list-v4/core/characters/char_dante__neutral_home.png","char_dante__hurt_suit":"/art/official/night-list-v4/core/characters/char_dante__neutral_suit.png","char_dante__hurt_home":"/art/official/night-list-v4/core/characters/char_dante__neutral_home.png","char_nico__grin_jacket":"/art/official/night-list-v4/core/characters/char_nico__grin_jacket.png","char_nico__grin_shirt":"/art/official/night-list-v4/core/characters/char_nico__hurt_shirt.png","char_nico__serious_jacket":"/art/official/night-list-v4/core/characters/char_nico__serious_jacket.png","char_nico__serious_shirt":"/art/official/night-list-v4/core/characters/char_nico__hurt_shirt.png","char_nico__hurt_jacket":"/art/official/night-list-v4/core/characters/char_nico__grin_jacket.png","char_nico__hurt_shirt":"/art/official/night-list-v4/core/characters/char_nico__hurt_shirt.png","char_bianca__warm_apron":"/art/official/night-list-v4/core/characters/char_bianca__warm_apron.png","char_bianca__warm_black":"/art/official/night-list-v4/core/characters/char_bianca__stern_black.png","char_bianca__worried_apron":"/art/official/night-list-v4/core/characters/char_bianca__worried_apron.png","char_bianca__worried_black":"/art/official/night-list-v4/core/characters/char_bianca__stern_black.png","char_bianca__stern_apron":"/art/official/night-list-v4/core/characters/char_bianca__warm_apron.png","char_bianca__stern_black":"/art/official/night-list-v4/core/characters/char_bianca__stern_black.png","char_lucia__cold_suit":"/art/official/night-list-v4/core/characters/char_lucia__cold_suit.png","char_lucia__cold_coat":"/art/official/night-list-v4/core/characters/char_lucia__tired_coat.png","char_lucia__tired_suit":"/art/official/night-list-v4/core/characters/char_lucia__cold_suit.png","char_lucia__tired_coat":"/art/official/night-list-v4/core/characters/char_lucia__tired_coat.png","char_lucia__soften_suit":"/art/official/night-list-v4/core/characters/char_lucia__soften_suit.png","char_lucia__soften_coat":"/art/official/night-list-v4/core/characters/char_lucia__tired_coat.png","char_sergio__smile_white":"/art/official/night-list-v4/core/characters/char_sergio__smile_white.png","char_sergio__smile_coat":"/art/official/night-list-v4/core/characters/char_sergio__cold_coat.png","char_sergio__flat_white":"/art/official/night-list-v4/core/characters/char_sergio__smile_white.png","char_sergio__flat_coat":"/art/official/night-list-v4/core/characters/char_sergio__cold_coat.png","char_sergio__cold_white":"/art/official/night-list-v4/core/characters/char_sergio__smile_white.png","char_sergio__cold_coat":"/art/official/night-list-v4/core/characters/char_sergio__cold_coat.png","char_aurelio__avoid_cardigan":"/art/official/night-list-v4/core/characters/char_aurelio__avoid_cardigan.png","char_aurelio__avoid_suit":"/art/official/night-list-v4/core/characters/char_aurelio__guilt_suit.png","char_aurelio__guilt_cardigan":"/art/official/night-list-v4/core/characters/char_aurelio__avoid_cardigan.png","char_aurelio__guilt_suit":"/art/official/night-list-v4/core/characters/char_aurelio__guilt_suit.png","char_capuano__laugh_shirt":"/art/official/night-list-v4/core/characters/char_capuano__laugh_shirt.png","char_capuano__laugh_jacket":"/art/official/night-list-v4/core/characters/char_capuano__threat_jacket.png","char_capuano__threat_shirt":"/art/official/night-list-v4/core/characters/char_capuano__laugh_shirt.png","char_capuano__threat_jacket":"/art/official/night-list-v4/core/characters/char_capuano__threat_jacket.png","char_maggiore":"/art/official/night-list-v4/core/characters/char_maggiore__default.png","cover":"/art/official/night-list-v4/core/covers/cover.jpg","poster":"/art/official/night-list-v4/core/covers/poster.jpg","icon":"/art/official/night-list-v4/core/covers/icon.png","share":"/art/official/night-list-v4/core/covers/share.jpg","trailer_thumb":"/art/official/night-list-v4/core/covers/trailer_thumb.jpg","char_你":"/art/official/night-list-v4/core/characters/char_me__calm_dress.png","char_但丁":"/art/official/night-list-v4/core/characters/char_dante__neutral_suit.png","char_尼科":"/art/official/night-list-v4/core/characters/char_nico__grin_jacket.png","char_比安卡":"/art/official/night-list-v4/core/characters/char_bianca__warm_apron.png","char_卢西亚":"/art/official/night-list-v4/core/characters/char_lucia__cold_suit.png","char_塞尔吉奥":"/art/official/night-list-v4/core/characters/char_sergio__smile_white.png","char_奥雷利奥":"/art/official/night-list-v4/core/characters/char_aurelio__guilt_suit.png","char_卡普阿诺":"/art/official/night-list-v4/core/characters/char_capuano__laugh_shirt.png","leads":["但丁","尼科","比安卡","卢西亚","塞尔吉奥","奥雷利奥","卡普阿诺"],"cast_all":true,"native_v2":true,"endings":{"A":{"t":{"zh":"留下，以自己的身份","en":"Stay on Your Own Terms"}},"B":{"t":{"zh":"离开，走向新的生活","en":"Leave for a New Life"}},"C":{"t":{"zh":"回来，以自己的名字","en":"Return in Your Own Name"}}}},"contact_scenes":["c11s06_kiss","c13s08_hand","c13s08_hug"],"roles":{"但丁":"## ③ 经历与知识\n\n**key_experiences（五条塑造性经历）**\n\n| # | 事件 | 意义 | 塑造了什么 | 例外 |\n|---|---|---|---|---|\n| E1 | 17 岁，父亲在自家码头被枪杀，他站在三米外 | \"来不及\"成为他一生的耻感来源 | 提前做完；不迟到；手边永远有备好的东西 | 对她，他会故意慢下来 |\n| E2 | 24 岁，绞缆机事故，无名指断了一截，他用钓鱼线扎住 | 疼痛是可以被处理的，处理完就不要再提 | 不就医、不解释、不示弱 | 她替他缝针时，他允许自己怕 |\n| E3 | 29 岁，婚礼前未婚妻死于山路车祸，警方结论\"刹车失灵\" | 他要保护的人会因为他而死 | 不承诺、不靠近、把在意藏成规矩 | 第 11 章他破了这条 |\n| E4 | 五年前 7 月 19 日，卢卡翻车，他晚到七分钟，拖人时背上中枪 | 他欠孔蒂家一条命和七分钟 | 五年不辩解；接受所有人叫他凶手 | 第 8 章他说出真相 |\n| E5 | 五年前 7 月 20 日，看到\"担保人：维维亚娜·孔蒂\"，签字人是她父亲 | 他从那天起就在等一个还债的机会 | 匿名资助、留房、留工作室 | 他从不承认这是\"喜欢\" |\n\n**knowledge_levels（知识分级）**\n\n- **expert 精通**：航运调度、港口账目、谈判、看人（三句话判断对方怕什么）、四十分钟做出一顿能吃的饭\n- **proficient 熟练**：枪械保养与射击、缝合（自己缝过三次）、开锁（除了自己的保险箱，那是密码）\n- **familiar 了解**：西西里每一条海路、每个码头的换班时间、教堂的葬礼流程\n- **heard_of 听说过**：佛罗伦萨修复学院的学制、颜料成分、紫外灯验墨（理论，实操不如她）\n- **unknown 不知道**：怎么用手机点外卖、怎么道歉、怎么留人、怎么说\"我需要你\"\n\n\n## ⑥ 关系与认知\n\n**how_you_met**：停战夜，她端着托盘走进宴会厅，把一杯红酒泼在他白衬衫上。全厅二十个人没有一个人动。他擦都没擦，说：\"你泼得很准。准的人，通常活得久一点。\"\n\n**relationship_initial**\n\n| 轴 | 初值 | 依据 |\n|---|---|---|\n| affection 好感 | 30 | 五年前就在名单上，但他不会承认这是好感 |\n| trust 信任 | 20 | 他信她的能力，不信她会留下 |\n| attraction 吸引力 | 55 | 她泼酒那一下，他第一次觉得这栋房子有活气 |\n| suspicion 疑心 | 60 | 他怀疑她是塞尔吉奥送来的探子（第 3 章解除） |\n\n**pov（认知分层六层）**\n\n1. **knowledge 他知道且会说**：港口、停战条款、她叔叔的动向、每条航线的价\n2. **observations 他观察到但不说**：她怕黑（睡觉留一盏灯）、她数楼梯（十四级）、她紧张时摸左手腕的烫伤\n3. **beliefs 他相信**：她哥哥的死他有责任；她迟早会走；他不配被留下\n4. **misbeliefs 他误信**：她留下是为了查他（错，她留下是因为不想走）\n5. **unknowns 他不知道**：她画过他的侧脸；她在医院那一夜想过开枪打塞尔吉奥\n6. **blind_spots 他永远不想知道**：她会不会恨他一辈子\n\n**secret_layers（秘密三层）**\n\n- **trace 痕迹**：书房不锁门，但保险箱密码是卢卡的忌日（0719）；他记得她所有过敏源；钱包夹层有一张 2016 年的旧收据\n- **hint 暗示**：他从不问她为什么来，因为答案他五年前就知道了；她提到\"德国工具\"时他会转开脸\n- **reveal 揭示**（第 13 章）：十一年匿名资助；一年前的遗嘱；五年前那张担保人文件，签字人是她父亲\n\n**growth（变化规则）**\n\n| 字段 | 内容 |\n|---|---|\n| initial_pattern | 用规矩关住自己，用做事代替说话 |\n| trigger | 她在仓库挡在他前面（第 12 章），以及她在他床边说\"我不走\"（第 13 章） |\n| new_behavior | 开始问（\"你要什么\"），开始说（\"我怕\"），开始让她写名单 |\n| keeps_after_change | 仍然不喝酒、仍然 23:00 写纸、仍然提前十五分钟到 |\n| regression | 她受伤时他会退回阶段 0，一句话不说，只做事 |\n\n**变化 0–4 阶段表**\n\n| 阶段 | 立场 | 关系 | 行为 | 称呼 |\n|---|---|---|---|---|\n| 0 守规矩 | 她是客人 | 三个月，不碰 | 手停在离她三厘米 | 孔蒂小姐 |\n| 1 破一次 | 她是名单第一行 | 开始解释半句 | 替她认罪 | 孔蒂小姐 |\n| 2 承认 | 她是我要护的人 | 说一半真话 | 在衣柜外握住她的手 | 维维亚娜 |\n| 3 越界 | 她是我要的 | 破自己的规矩 | 在温室说\"我要\" | 维维亚娜 |\n| 4 交出去 | 她比我更适合写这张纸 | 没有期限 | 把笔递给她 | 薇维 |\n\n**终局趋向**：三种（留下 / 离开 / 三年后回来），条件与结局文见 `NIGHT_LIST.bible.json → endings`。\n\n","维维亚娜":"维维亚娜·孔蒂（玩家角色）\n\n> 只写固定事实，不写性格，不预设她的任何决定。\n\n## ① 身份\n\n| 字段 | 内容 |\n|---|---|\n| 全名 | 维维亚娜·孔蒂（Viviana Conti）；但丁在第 8 章改口叫\"维维亚娜\"，第 13 章叫\"薇维\" |\n| 年龄 | 24 岁 |\n| 家庭 | 孔蒂家独女；母亲在她 12 岁病逝；哥哥卢卡五年前死于翻车；父亲奥雷利奥健在但不主事 |\n| 职业 | 壁画修复师，佛罗伦萨修复学院毕业，主修湿壁画与纸质文物 |\n| 现状 | 家族欠债，被叔叔作为\"担保人\"送进费拉罗家三个月 |\n\n## ② 外形（固定事实，不定审美）\n\n- 165cm，偏瘦，手很稳（修复师的手，指尖有洗不掉的颜料痕）。\n- 左手腕内侧一道旧烫伤（15 岁，修复课上打翻热蜡），她从不遮。\n- 过敏：橙花。闻到会连打三个喷嚏。\n- 随身带一把最小号的螺丝刀，\"修复师都带这个\"。\n- 衣橱里只有黑、灰、米三种颜色；她没有首饰，只有一枚哥哥留下的男式手表。\n\n## ③ 技能与限制\n\n- 会：看纸断代、验墨、洗画、开车、游泳、说谎说得很平。\n- 不会：开枪（第 12 章第一次拿枪）、做饭、求人。\n- 知识优势：她一眼就能看出\"这张纸是真的，这个签名是描的\"——第 9 章整章靠这个。\n\n## ④ 她相信的三件事（第 1 章）\n\n1. 哥哥是被杀的。\n2. 这栋房子里有一个人知道真相。\n3. 她不会在这里待满三个月。\n\n## ⑤ 不预设（红线）\n\n她要不要留下、要不要原谅、要不要开枪、要不要嫁给一个姓费拉罗的人——**全部交给玩家**。\n任何分支里都不许替她做决定，也不许把她的沉默解释成同意。\n\n## ⑥ 上架版\n\n| 字段 | 内容 |\n|---|---|\n| **pitch** | 所有人都告诉你，是他杀了你哥哥。你带着一杯酒走进他家。 |\n| **callYou** | 无（她是\"你\"） |\n\n---\n\n","尼科":"尼科·费拉罗（Nico Ferraro）｜29 · m ｜ 副手\n\n**① 身份**：但丁的表弟兼副手，管车队与\"外面的事\"。没有正式职位，所有人都知道他说的话等于但丁说的话。\n**② 外形**：181cm，卷发，笑起来一颗虎牙，左耳一枚小银钉，手指总有汽油味，指甲缝里洗不干净。常年皮夹克，冬天也不穿大衣。\n**③ 经历（fixed）**：F1 十九岁替但丁挡过一刀，伤在左肋；F2 五年前那晚是他开车，路上被两辆车拦了四分钟——这四分钟他恨了五年；F3 他有个女儿，六岁，养在墨西拿，从不带去家族场合。\n**④ 性格**：话多，用玩笑挡事，真要紧时一句废话没有。他不怕死，怕表哥活得不像个人。\n**⑤ 语言**：语速快，爱给人起外号，管她叫\"小老板娘\"（第 1 章就开始叫，被但丁瞪了一次，照叫）。口头禅：\"哥，你听我说完。\"\n**⑥ 想要 / 怕**：想要但丁有一天能笑出声；怕再一次替他收尸。\n**⑦ 秘密**：他一直在偷偷给比安卡钱，让她多做一份饭——因为但丁一个人吃饭的时候只吃三口。\n**⑧ 剧情作用**：他是\"外部世界\"的入口（车队、码头、消息）；也是唯一敢当面顶但丁的人。第 12 章他开车撞开仓库门。\n\n**上架版**：`the cousin who talks too much and shoots too straight`\n\n---\n\n","比安卡":"比安卡（Bianca）｜61 · f ｜ 管家\n\n**① 身份**：费拉罗宅管家，做了三十一年。上一任主人（但丁父亲）的葬礼也是她办的。\n**② 外形**：157cm，白发盘成髻，围裙永远雪白，左手一串旧珊瑚珠手串（她母亲的）。走路有面粉袋的沙沙声。\n**③ 经历（fixed）**：F1 她见过三任主人的死；F2 她替但丁藏了十一年的汇款单，装在一个饼干盒里；F3 她有个儿子，二十年前去了北方，再没回来。\n**④ 性格**：把关心做成饭，不问但什么都知道。她判断一个人只看一件事：吃不吃她做的东西。\n**⑤ 语言**：句尾带\"啊\"；不用命令句，用\"要不要\"；生气的时候改叫全名。\n**⑥ 想要 / 怕**：想要这栋房子里有人笑；怕再办一次葬礼。\n**⑦ 秘密**：她知道但丁资助了谁，也见过那个女孩的照片（一张报纸上的修复系毕业照，剪下来的）。\n**⑧ 剧情作用**：她是\"家\"的温度计。她给谁多盛一勺，全宅就知道但丁的态度。\n\n**上架版**：`the housekeeper who knows where every body is buried, and every receipt`\n\n---\n\n","卢西亚":"卢西亚·费拉罗（Lucia Ferraro）｜30 · f ｜ 家族律师\n\n**① 身份**：家族法律顾问，费拉罗家旁支，管所有合同、地契、公证。\n**② 外形**：172cm，黑西装裙，短发齐耳，银别针，钢笔不离手。不戴首饰，只戴一块男式手表（和她父亲的一样）。\n**③ 经历（fixed）**：F1 她二十四岁第一次替家族打赢一场官司，用的是她自己找到的一份 1953 年的地籍图；F2 一年前但丁立遗嘱，她是见证人，她劝过他别写；F3 她曾经喜欢过但丁，二十二岁那年就放弃了，没人知道。\n**④ 性格**：先算代价再谈感情；对女人比对男人客气；不说\"我觉得\"，只说\"条款上\"。\n**⑤ 语言**：短句，精确；引用条款时会说\"第几条\"；情绪上来时改用西西里语骂人。\n**⑥ 想要 / 怕**：想要费拉罗家的账干净；怕自己签的字害死人。\n**⑦ 秘密**：她偷偷复印了一份遗嘱，放在自己办公室的保险柜里——为了\"万一\"。\n**⑧ 剧情作用**：她是\"规则\"的化身；第 9 章复审会、第 13 章宣读遗嘱都靠她推进。她和玩家的关系从敌意（她认为玩家是风险）走向同盟（第 11 章她递给她一份文件）。\n\n**上架版**：`the lawyer who reads the fine print and your face`\n\n---\n\n","塞尔吉奥":"塞尔吉奥·孔蒂（Sergio Conti）｜52 · m ｜ 反派\n\n**① 身份**：孔蒂家实际掌权人，玩家的叔叔。管码头与仓储，明面上是\"孔蒂物流\"董事长。\n**② 外形**：176cm，银灰背头，右手一枚红宝石戒指（勒进肉里），手背有老年斑，衬衫永远白得过分。\n**③ 经历（fixed）**：F1 他安排了卢卡的车；F2 他伪造了孔蒂家欠费拉罗家的债；F3 五年前那份担保人文件是他逼奥雷利奥签的。\n**④ 性格**：温和、慢、用家人的称呼说最狠的话。他不吼人，他说\"听叔叔的\"。\n**⑤ 语言**：称呼亲密（\"我的孩子\"\"一家人\"）；说钱的时候用\"周转\"；从不承认任何事，只用\"如果\"。\n**⑥ 想要 / 怕**：想要把码头洗白、把两个家族并成一个；怕被自家人查账。\n**⑦ 秘密**：他书房里有一张全家福，卢卡的脸被剪掉了。\n**⑧ 剧情作用**：全剧唯一真反派。第 12 章他亲口承认，以为她听完会站到他这边。\n\n**上架版**：`the uncle who signs your name`\n\n---\n\n","奥雷利奥":"奥雷利奥·孔蒂（Aurelio Conti）｜58 · m ｜ 父亲\n\n**① 身份**：孔蒂家长子，名义上的家主。卢卡死后他就退到\"只签字\"的位置。\n**② 外形**：175cm，瘦，驼背，灰开衫，左手有旧戒痕（婚戒摘了，痕还在）。\n**③ 经历（fixed）**：F1 五年前他在担保人文件上签了女儿的名字，收了塞尔吉奥的钱；F2 他从那天起再没进过儿子的房间；F3 他每年 7 月 19 日一个人去教堂，不去墓地。\n**④ 性格**：懦弱但不坏；用沉默保护自己也伤人；他不会说谎，只会不说话。\n**⑤ 语言**：句子短，常说\"这样也好\"；叫她\"孩子\"（不敢叫名字）。\n**⑥ 想要 / 怕**：想要家里不要再死人；怕面对女儿。\n**⑦ 秘密**：他把那笔钱一分没花，全存在她名下，存折藏在《圣经》里。\n**⑧ 剧情作用**：第 6 章电话、第 14 章教堂；他是\"原谅\"这个选项的具体形状——玩家可以选择见或不见。\n\n**上架版**：`the father who chose silence`\n\n---\n\n","卡普阿诺":"卡普阿诺（Don Capuano）｜60 · m ｜ 第三方\n\n**① 身份**：巴勒莫第三方势力的调停人，管着城里三分之一的码头工人。\n**② 外形**：168cm，矮壮，白衬衫绷在肚子上，戒指勒进肉里，笑的时候眼睛不笑。\n**③ 经历（fixed）**：F1 他年轻时和但丁父亲一起干过；F2 停战书第九条是他加的——\"担保人死，协议生效\"；F3 他两边收钱，两边都说自己是朋友。\n**④ 性格**：爱讲笑话，笑话后面都是条件；他不是疯子，他是商人。\n**⑤ 语言**：开口先笑三声；说威胁的时候说\"我这是为你好\"；从不直接说数字，说\"意思意思\"。\n**⑥ 想要 / 怕**：想要重新分港口；怕两家联手把他踢出去。\n**⑦ 秘密**：他手里有一份录音，是五年前塞尔吉奥在车里说的话——他留着当保险。\n**⑧ 剧情作用**：压力源与时间炸弹；第 4 章他带六个人上门，第 12 章他的录音成了证据。\n\n**上架版**：`the man who laughs before he asks for your port`\n\n---\n\n"}};
+
+/* Night List: scoped native intent matching and optional postscript. */
+(function(){'use strict';
+const R=NIGHT_RELEASE,own=th=>!!(th&&wd(th.wid)?.community===R.work_id),bi=t=>({zh:t,en:t});
+const ns=th=>th.pk.night||(th.pk.night={version:4,picks:{},paused:false,primaryEnding:null,postscript:false,offer:null,games:{}});
+function configure(w){if(!w?.pack)return;w.pack.nativeV2=1;w.pack.authoredContract=1;w.pack.minRoundsPerChapter=0;w.leads=[];for(const id of w.cast||[]){const c=ch(id),n=c?.n94?.zh||c?.n,x=R.cast.find(x=>x.name===n)||(id===w.you94?R.cast[0]:null);if(!x)continue;c.g=x.gender;c.age=x.age;c.romanceable=x.romanceable;S.art[id]=x.art;if(x.romanceable)w.leads.push(id);}if(w.you94){const c=ch(w.you94);c.n='你';c.n94={zh:'你',en:'You'};c.age=24;c.g='f';S.art[w.you94]=R.cast[0].art;}w.pack.endings=R.assets.endings;}
+PARSE.use('night:native',{build(next,doc,as){const out=next(doc,as),w=wd(out?.wid||out);if(OFF94.cur?.id===R.work_id)configure(w);return out;}});
+const set=pkSet;pkSet=function(th,flags){const out=set.apply(this,arguments);if(!own(th))return out;for(const flag of Array.isArray(flags)?flags:[flags]){if(typeof flag!=='string')continue;const a=flag.split('~');if(a[0]==='night_offer'){ns(th).offer={id:a[1],action:a[2]};delete th.pk.flags['nl_contact_'+a[1]];}}return out;};
+let resolving=false;const resolve=stopResolve;stopResolve=function(th,extra){if(own(th)&&ns(th).offer&&th.pk.stop&&!resolving)return;return resolve.apply(this,arguments);};function go(th){resolving=true;try{return stopResolve(th,[]);}finally{resolving=false;}}
+const pick=packPick;packPick=function(key){const th=S.threads[curT];if(own(th)){const n=ns(th);if(n.armed!==th.pk.ch+':'+key)return;delete n.armed;if(!th.pk.flags?.['nl_c'+String(th.pk.ch).padStart(2,'0')+'_fact_seen']){toast('先核对本章已经出现的事实。');return;}if(n.picks[th.pk.ch])return;n.picks[th.pk.ch]=key;}return pick.apply(this,arguments);};
+const after=packAfterPick;packAfterPick=function(th,key){const savedEndings=own(th)&&th.pk.ch===18?{...(packSt(th.wid).end||{})}:null;const out=after.apply(this,arguments);if(!own(th))return out;const n=ns(th);if(th.pk.ch===14){n.primaryEnding=key;pkGo(th,'end','night:primary-ending');th.pk.end=key;const p=packSt(th.wid);p.end=p.end||{};p.end[key]=1;appendMsg(th,{who:'sys',k:'card',title:'主线已完成：'+R.assets.endings[key].t.zh,txt:'可保留这个结局，也可自愿进入四章后续。',at:Date.now()});save();}else if(th.pk.ch===18){n.completedPostscript=true;th.pk.end=n.primaryEnding||key;if(savedEndings)packSt(th.wid).end=savedEndings;save();}return out;};
+const appendBefore=appendMsg;appendMsg=function(th,m){if(own(th)&&th.pk.ch===18&&m?.k==='end'&&ns(th).primaryEnding)m={...m,e:ns(th).primaryEnding};return appendBefore.apply(this,[th,m]);};
+const panel=packPanel;packPanel=function(th){let h=panel.apply(this,arguments);if(!own(th))return h;const n=ns(th);if(th.pk.st==='choose')h=h.replace(/<div class="pkopts">[\s\S]*?<\/div>/,'<p class="pkhint">请直接说出你的打算；含糊回复不会自动选择任何分支。</p>');if(th.pk.st==='end'&&th.pk.ch===14&&!n.postscript)h+='<button class="btn btn-g btn-block" data-night-follow="1">我愿意到访，继续可选后续</button>';return h;};
+window.addEventListener('click',e=>{const x=e.target.closest('[data-night-follow]'),th=S.threads[curT];if(!x||!own(th)||th.pk.ch!==14||!ns(th).primaryEnding)return;e.preventDefault();ns(th).postscript=true;ns(th).voluntaryVisit=true;th.pk.end=null;pkGo(th,'next','night:optional-followup');packOpen(th,15);save();});
+const opened=packOpen;packOpen=function(th,n){if(own(th)){if(n>=15&&!ns(th).postscript)return Promise.resolve();configure(wd(th.wid));}return opened.apply(this,arguments);};const modes=packModes;packModes=function(w){return w?.community===R.work_id?[{as:w.you94,t:'扮演我自己'}]:modes.apply(this,arguments);};
+const pending=new Set(),replyBefore=reply;async function actor(th,args){if(th.pk.stop)return replyBefore.apply(null,args);const q=th.pk.q,g=q?.slice();if(g){Object.defineProperty(g,'splice',{value:()=>[],configurable:true});th.pk.q=g;}try{return await replyBefore.apply(null,args);}finally{if(g)th.pk.q=q;}}
+if(typeof beatHeld==='function'){const held=beatHeld;beatHeld=function(th){return own(th)&&(pending.has(th.id)||ns(th).paused)||held.apply(this,arguments);};}
+reply=async function(th,ctx,silent){if(!own(th)||ctx?.kind!=='user'||!ctx.txt)return replyBefore.apply(this,arguments);if(pending.has(th.id))return;pending.add(th.id);try{const n=ns(th),txt=String(ctx.txt).trim();if(/^(暂停|休息一下|先暂停)[。！!]*$/.test(txt)){n.paused=true;appendMsg(th,{who:'n',k:'act',txt:'阅读暂停，进度保留。',at:Date.now()});save();return;}if(/^(恢复|继续阅读)[。！!]*$/.test(txt)&&n.paused){n.paused=false;save();return;}if(n.paused){appendMsg(th,{who:'n',k:'act',txt:'想继续时先说恢复。',at:Date.now()});return;}
+ if(n.offer&&th.pk.stop){const o=n.offer,opts=[{t:bi('明确同意这一次'+o.action+'，不等于以后一直同意'),set:[]},{t:bi('拒绝、停止或撤回这次'+o.action+'，保持距离继续调查'),set:[]}];const j=await authoredMatch('只判断这一次明确的身体接触许可，提问、引用、沉默和含糊回复不是许可。',opts,txt);if(j<0){appendMsg(th,{who:'n',k:'act',txt:'这一次是否愿意，请直接说清；不接触也能继续调查。',at:Date.now()});return;}if(j===0)pkSet(th,'nl_contact_'+o.id);n.offer=null;go(th);save();return;}
+ if(th.pk.st==='choose'){const c=wd(th.wid).pack.chapters[th.pk.ch-1];const j=await authoredMatch(Lz(c.ask),c.choices,txt);if(j<0){appendMsg(th,{who:'n',k:'act',txt:'可以把你希望采用的方法说具体；尚未确定的部分先留空。',at:Date.now()});save();return;}n.armed=th.pk.ch+':'+c.choices[j].k;packPick(c.choices[j].k);return;}
+ if(th.pk.st==='end'&&th.pk.ch===14){appendMsg(th,{who:'n',k:'act',txt:'原结局已经保留。若要继续后续，请明确点击自愿到访的按钮。',at:Date.now()});return;}
+ return await actor(th,arguments);
+ }finally{pending.delete(th.id);}};
+const send=doSend,inbox=new Map();doSend=function(txt,mode,typed,echoed){const th=S.threads[curT];if(!own(th)||busy||!aiGate())return send.apply(this,arguments);const input=playerInput146(txt,mode||cmode);if(!input.text)return;if(!echoed)appendMsg(th,{who:'me',k:input.mode,txt:input.text,typed:!!typed,at:Date.now()});th.rounds++;const box=document.getElementById('cin');if(box)box.value='';if(typeof PKPAUSE!=='undefined')PKPAUSE[th.id]=1;const task=(inbox.get(th.id)||Promise.resolve()).catch(()=>{}).then(()=>reply(th,{kind:input.mode==='dir'?'dir':'user',mode:input.mode,txt:input.text}));inbox.set(th.id,task);task.finally(()=>{if(inbox.get(th.id)===task){inbox.delete(th.id);if(typeof PKPAUSE!=='undefined'&&!ns(th).paused)delete PKPAUSE[th.id];}save();});};
+for(const g of R.games)MG100.push({id:/^g_/.test(g.id)?g.id:'g_'+g.id,zh:g.title_zh,en:g.title_en,tpl:'night_cards',spec:{id:g.id,title:g.title_zh,question:g.description,options:g.options,answer:g.correct}});MG_T.night_cards=MG_T.bride_cards;const result=mgResult;mgResult=function(th,d,status){const g=R.games.find(x=>(/^g_/.test(x.id)?x.id:'g_'+x.id)===d.id);if(!own(th)||!g)return result.apply(this,arguments);const n=ns(th);if(n.games[g.id]||g.chapter!==th.pk.ch)return [];n.games[g.id]=status;if(status==='win')pkSet(th,g.win);save();return [['n','act',status==='win'?'这项核对已经记录，仍未证实的部分保持待核。':'必要线索仍保留，可以继续调查。']];};
+const prompt=packPrompt;packPrompt=function(th){let p=prompt.apply(this,arguments);if(!own(th))return p;return p+'\n《夜名单》：仅中文。玩家是24岁的成年壁画修复师维维亚娜·孔蒂；但丁34岁，是唯一恋爱主角。塞尔吉奥是叔叔，奥雷利奥是父亲，不得混淆。少校是三条腿的猎犬，不是人类，不参与恋爱。所有表白、接触、工作与去留分别确认。数值consent只记原分支本次互动，不是永久许可；拒绝或撤回后停止接触，职业调查继续。不得代写玩家台词、心理、同意或尚未完成的行动。所有制作说明、代码、英文美术提示都不作为旁白。第14章结局已经达成时，后续需明确自愿进入，不能重置旧路线。不要把“旁白没有替你决定”等解释反复念给玩家。暂停不推进剧情，提出第四种合理办法时先核对，不强行匹配C。但丁是在五年前、维维亚娜已成年时看到她早年的作品，不将未成年经历写成恋爱或性接触。当前已记录路线：'+JSON.stringify(ns(th));};
+if(typeof authoredDialogue142==='function'){const actor=authoredDialogue142;authoredDialogue142=function(th,id){const b=actor.apply(this,arguments);if(!own(th))return b;const name=ch(id)?.n94?.zh||ch(id)?.n;return b+'\n仅你本人可用的经历与知情范围，其他角色不得自动得知：'+(R.roles[name]||'只依据亲眼所见和实际告知的内容。')+'\n按当前已发生的事件回应，不提前宣布下一章发生过。'};}
+const style=document.createElement('style');style.textContent='.av img[src*="night-list-v4/core/characters/"]{object-position:50% 18%}';document.head.appendChild(style);window.NIGHT_RUNTIME={configure,own,state:ns};
+})();
+
 /* ===== app157 · 阅读节奏（2026-11-21）=====
    玩家：「剧本的文字回复太快，而且太乱，来不及阅读。」
 
@@ -32439,7 +32502,1190 @@ window.ASHES_RUNTIME={render,canAdvance,options,configure};
    改成 💎15：按标价约 ¥21（约 4 倍），按最大礼包折后价再扣 15% 商店抽成约 ¥14（约 2.7 倍）。生成失败照旧全额退回。 */
 (function () {
   "use strict";
-  try { if (typeof PRICES === "object") PRICES.video = 15; } catch (_) {}
-  try { if (typeof VID === "object") VID.price = 15; } catch (_) {}
+  /* 2026-11-28 更正：老板确认视频是 10 秒一段（成本约 ¥7）。15 钻按标价只有 3 倍、礼包折后再扣商店抽成只有约 2 倍，
+     所以改成 💎25：按标价约 ¥35（约 5 倍），折后扣抽成约 ¥23（约 3.3 倍），落在「至少 3–5 倍」里。 */
+  try { if (typeof PRICES === "object") PRICES.video = 25; } catch (_) {}
+  try { if (typeof VID === "object") VID.price = 25; } catch (_) {}
+})();
+
+/* ===== app165 · 2026-11-28 新手先导页重做：三屏（名字 → 口味 → 为你选的第一部剧） =====
+   老板：「你可以做个看看，万一不好我还可以改回来，一定要做得好看、炫酷，符合美国女人的审美。」
+   以前的流程：登录墙 → 欢迎页 + 勾 18 岁 → 选 BL/GL/BG → 一整页标签问卷 → 推荐页。
+   问题：一上来就是登录墙；问卷像填表；最后的推荐页用的是老剧库（packWorlds，现在是空的），新用户看到的是空页。
+   现在（只对还没走完新手流程的新用户生效，S.ob 为真的老用户完全不受影响）：
+     ① 名字：「每个故事都需要一位主角，就是你」——输入名字，角色当场用你的名字跟你说话；勾选 18 岁。
+     ② 口味：8 张带剧照的大卡片（宿敌变恋人 / 危险的男人 / 吸血鬼与狼族 / 王冠与宫廷 …），最多选 3 个；恋爱对象可选。
+     ③ 揭晓：「选角中…」动画 → 整屏剧照揭晓为你选的那部剧（从首页正在展示的官方剧里按口味挑），
+        点「开始第 1 章」→ 没登录就在这一步登录（登录是硬性要求，没改，只是从第一屏挪到最后一步），登录完直接进这部剧。
+   不编造评分、人数、用户评价。首页视频文字样式没有动。
+   预览：已登录的老用户打开 miru.plus/?ob3=1 可以完整走一遍（预览模式不保存任何东西）。
+   关闭：把 build.py 里 app165_ob3.js 那一行去掉即可恢复原流程；或临时在控制台执行 localStorage.miru_ob3_off="1"。 */
+(function () {
+  "use strict";
+  if (typeof renderOB !== "function" || typeof screen !== "function" || typeof off94Feed !== "function") return;
+  const off = () => { try { return localStorage.getItem("miru_ob3_off") === "1"; } catch (_) { return false; } };
+  const zh = () => { try { return CL() === "zh"; } catch (_) { return false; } };
+  const L = (e, z) => (zh() ? z : e);
+  const logged = () => { try { return au70Loggedin(); } catch (_) { return false; } };
+  const tk = (n, p) => { try { if (!ST.dry && typeof track === "function") track(n, p || {}); } catch (_) {} };
+
+  const TASTES = [
+    { k: "enemies", e: "Enemies to Lovers", z: "宿敌变恋人", rx: /enemies|rivals|revenge|villain|reject/i, tag: "Enemies to Lovers" },
+    { k: "dark", e: "Dark & Dangerous", z: "危险的男人", rx: /mafia|dark romance|morally|possessive|touch her|villain|killer|forbidden/i, tag: "Forbidden" },
+    { k: "fang", e: "Vampires & Wolves", z: "吸血鬼与狼族", rx: /vampire|werewol|wolf|fated|dragon|paranormal|gothic|gods/i, tag: "Fated Mates" },
+    { k: "royal", e: "Crowns & Courts", z: "王冠与宫廷", rx: /royal|crown|prince|castle|secret heir|villainess/i, tag: "Arranged Marriage" },
+    { k: "slow", e: "Slow Burn", z: "慢热心动", rx: /slow burn|pining|small town|slice of life|hurt\/comfort/i, tag: "Slow Burn" },
+    { k: "choose", e: "Why Choose?", z: "全都想要", rx: /why choose|triangle/i, tag: "Why Choose" },
+    { k: "secret", e: "Secrets & Suspense", z: "秘密与悬疑", rx: /suspense|mystery|hidden identity|secret/i, tag: "Hidden Identity" },
+    { k: "star", e: "Second Chances", z: "破镜重圆", rx: /second chance|divorce|ex\b|reborn|remember/i, tag: "Second Chance" }
+  ];
+  const ST = { step: 1, name: "", age: false, picks: [], or: "all", pick: "", dry: false, shown: false };
+
+  /* ---------- 剧库：首页正在展示的官方剧（off94Feed，和首页短剧流同一份；有真实封面、英文标题和标签） ----------
+     2026-11-28 第二版：第一版用的 allWorlds() 里大多是没有封面的旧条目，线上图片全是裂的；改成首页同一份剧单。
+     封面图很大（每张 2–3 MB），所以整套先导页只用 8 张（口味卡片那 8 张，第一屏背景复用同一批）。 */
+  let FEED = [], feedP = null;
+  const cjk = x => /[一-鿿]/.test(x || "");
+  function norm(raw) {
+    const A = raw.A || {};
+    const names = Object.keys(A).filter(k => /^char_[a-z]{3,12}$/.test(k)).slice(0, 3).map(k => k.slice(5, 6).toUpperCase() + k.slice(6));
+    return {
+      id: raw.id, raw, or: raw.orient || "bg", tags: raw.tags || [], cover: A.cover || A.poster || "", cast: names,
+      get title() { try { return off94Title(raw) || ""; } catch (_) { return raw.title || ""; } },
+      get hook() { try { return off94Hook(raw) || ""; } catch (_) { return raw.hook || ""; } }
+    };
+  }
+  /* 2026-11-28 老板：口味卡片按平台现有的标签来。改成直接统计首页剧单里用得最多的 8 个标签（不含「Romance / Drama」这种太泛的），
+     名字用平台自己的标签译名（tagName），选中后就按这个标签找剧；剧单没加载出来时才用上面那 8 个备用分类。 */
+  const tn = x => { try { return (typeof tagName === "function" && tagName(x)) || x; } catch (_) { return x; } };
+  const lab = x => (x.tg ? tn(x.tag) : L(x.e, x.z));
+  const hit = (x, w) => (x.tg ? w.tags.some(t => String(t).toLowerCase() === x.tg) : x.rx.test(wtxt(w)));
+  function dynTastes() {
+    const cnt = new Map();
+    FEED.forEach(w => { if (w.or !== "bg") return; new Set(w.tags.map(t => String(t).trim()).filter(Boolean)).forEach(t => { const k = t.toLowerCase(); if (/^(romance|drama)$/.test(k)) return; const o = cnt.get(k) || { tag: t, n: 0 }; o.n++; cnt.set(k, o); }); });
+    const top = [...cnt.entries()].filter(e => e[1].n >= 2).sort((a, b) => b[1].n - a[1].n).slice(0, 8);
+    if (top.length < 6) return;
+    TASTES.splice(0, TASTES.length, ...top.map((e, i) => ({ k: "t" + i, tg: e[0], tag: e[1].tag })));
+    TILE = null; ST.picks = [];
+  }
+  function loadFeed() {
+    if (feedP) return feedP;
+    feedP = (async () => { try { const L0 = await off94Feed(); FEED = (L0 || []).map(norm).filter(w => w.cover); } catch (_) { FEED = []; } try { dynTastes(); } catch (_) {} if (!FEED.length) feedP = null; return FEED; })();
+    return feedP;
+  }
+  const wtxt = w => (w.tags.join(" ") + " " + ((w.raw.en && w.raw.en.title) || "") + " " + (w.raw.title || ""));
+  const hookOf = w => { const h = w.hook; return (!zh() && cjk(h)) ? "" : h; };
+  const cover = w => w.cover || "";
+  /* 封面加载失败（个别剧的封面地址是坏的）：记下来不再用；口味卡片换一张别的封面，其他位置直接去掉这张图 */
+  const BAD = new Set();
+  const pool = () => FEED.filter(w => !BAD.has(w.cover));
+  document.addEventListener("error", e => {
+    const im = e.target; if (!im || im.tagName !== "IMG" || !im.closest || !im.closest(".ob3")) return;
+    const src = im.getAttribute("src") || ""; if (!src || BAD.has(src)) { im.remove(); return; }
+    BAD.add(src);
+    const t = im.closest(".ob3t");
+    if (t && TILE) { const used = Object.values(TILE), alt = pool().find(w => !used.includes(w.cover) && w.or === "bg"); if (alt) { TILE[t.dataset.ob3t] = alt.cover; im.src = alt.cover; return; } }
+    im.remove();
+  }, true);
+  const orFit = w => ST.or === "all" || w.or === ST.or;
+  function ranked() {
+    const P = pool(), sel = TASTES.filter(x => ST.picks.includes(x.k));
+    const seed = (ST.name + "|" + ST.picks.join(",")).split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    return P.map((w, i) => {
+      const tx = wtxt(w), hits = sel.filter(x => hit(x, w));
+      const sc = hits.length * 30 + (orFit(w) ? 60 : 0) + (ST.or === "all" && w.or === "bg" ? 8 : 0) + (hookOf(w) ? 8 : 0) + (w.raw.A && (w.raw.A.vid_open || w.raw.A.home_video) ? 5 : 0) + ((seed + i * 7919) % 7);
+      return { w, sc, hits };
+    }).sort((a, b) => b.sc - a.sc);
+  }
+  let TILE = null;
+  function tileArt() {
+    if (TILE && Object.keys(TILE).length) return TILE;
+    const P = pool().filter(w => w.or === "bg" || w.or === "all"), used = new Set(), out = {};
+    TASTES.forEach(x => {
+      const c = P.filter(w => hit(x, w));
+      const w = c.find(w => !used.has(w.id)) || P.find(w => !used.has(w.id)) || c[0] || P[0];
+      if (w) { used.add(w.id); out[x.k] = cover(w); }
+    });
+    return (TILE = out);
+  }
+  const castOf = w => w.cast || [];
+  const cname = x => x;
+
+  /* ---------- 画面 ---------- */
+  function bgHTML() {
+    const TA = tileArt(), A = TASTES.map(x => TA[x.k]).filter(Boolean);
+    if (A.length < 3) return '<div class="ob3bg"></div><div class="ob3sp">' + sparks() + '</div>';
+    const col = i => { const c = A.filter((_, j) => j % 3 === i); return '<div class="c">' + c.concat(c).concat(c.length < 3 ? c.concat(c) : []).map(s => '<img src="' + esc(s) + '" alt="">').join("") + '</div>'; };
+    return '<div class="ob3bg">' + col(0) + col(1) + col(2) + '</div><div class="ob3sp">' + sparks() + '</div>';
+  }
+  function sparks() { let h = ""; for (let i = 0; i < 16; i++) h += '<i style="left:' + ((i * 61 + 7) % 100) + '%;top:' + ((i * 37 + 11) % 92) + '%;animation-delay:' + ((i * 0.47) % 4).toFixed(2) + 's"></i>'; return h; }
+  const dots = n => '<div class="ob3dots">' + [1, 2, 3].map(i => '<i class="' + (i === n ? "on" : i < n ? "done" : "") + '"></i>').join("") + '</div>';
+  const nm = () => esc(ST.name || L("you", "你"));
+  function sayText() {
+    return ST.name ? L("“" + esc(ST.name) + ". I’ve been waiting for you.”", "「" + esc(ST.name) + "，我等你很久了。」") : L("“…and you are?”", "「……你是？」");
+  }
+  function s1() {
+    const P = ranked(), w = (P[0] || {}).w, c = w ? castOf(w)[0] : null, av = w ? cover(w) : "";
+    let lang = ""; try { lang = langPicker(); } catch (_) {}
+    return '<div class="ob3 ob3s1">' + bgHTML() + '<div class="ob3in">' +
+      '<div class="ob3top"><div class="ob3brand">MI<b>RU</b></div>' + lang + '</div>' +
+      '<div class="ob3mid"><div class="ob3ey">✦ ' + L("Interactive romance", "互动恋爱剧") + '</div>' +
+      '<h1 class="ob3h">' + L("Every story needs a lead.<br><i>It’s you.</i>", "每个故事都需要一位主角。<br><i>就是你。</i>") + '</h1>' +
+      '<label class="ob3lab" for="ob3name">' + L("What should they call you?", "他们该怎么称呼你？") + '</label>' +
+      '<input id="ob3name" class="ob3name" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" placeholder="' + L("Your name", "你的名字") + '" value="' + esc(ST.name) + '">' +
+      '<div class="ob3say">' + (av ? '<img src="' + esc(av) + '" alt="">' : '') + '<div class="b">' + (c ? '<small>' + esc(cname(c)) + '</small>' : '') + '<span id="ob3sayT">' + sayText() + '</span></div></div></div>' +
+      '<div class="ob3foot"><button type="button" class="ob3age' + (ST.age ? " on" : "") + '" id="ob3age"><span class="ck">' + (ST.age ? "✓" : "") + '</span><span>' + L("I’m 18 or older. Every character is a fictional adult.", "我已年满 18 岁。所有角色都是虚构的成年人。") + '</span></button>' +
+      '<button type="button" class="ob3cta" id="ob3go1">' + L("That’s me", "就是我") + ' →</button>' + dots(1) +
+      (!ST.dry && !logged() ? '<button type="button" class="ob3lnk" data-acct69="login">' + L("I already have an account", "我已经有账号") + '</button>' : '') + '</div></div></div>';
+  }
+  function s2() {
+    const art = tileArt();
+    const ors = [["all", L("Anyone", "都可以")], ["bg", "M/F"], ["bl", "M/M"], ["gl", "F/F"]];
+    return '<div class="ob3 ob3s2"><div class="ob3glow"></div><div class="ob3in">' +
+      '<div class="ob3top"><button type="button" class="ob3back" data-ob3back="1" aria-label="back">‹</button>' + dots(2) + '<span style="width:36px"></span></div>' +
+      '<h1 class="ob3h sm">' + L("What makes your heart race, <i>" + nm() + "</i>?", "<i>" + nm() + "</i>，什么最让你心动？") + '</h1>' +
+      '<p class="ob3sub">' + L("Pick up to 3. We’ll cast your first story.", "最多选 3 个，我们为你挑第一部剧。") + '</p>' +
+      '<div class="ob3grid">' + TASTES.map((x, i) => '<button type="button" class="ob3t' + (ST.picks.includes(x.k) ? " on" : "") + '" data-ob3t="' + x.k + '" style="animation-delay:' + (0.05 * i).toFixed(2) + 's">' + (art[x.k] ? '<img src="' + esc(art[x.k]) + '" alt="" loading="lazy">' : '') + '<span class="v"></span><span class="ck">✓</span><b>' + esc(lab(x)) + '</b></button>').join("") +
+      '<div class="ob3or"><span>' + L("Love interests", "恋爱对象") + '</span>' + ors.map(o => '<button type="button" data-ob3or="' + o[0] + '" class="' + (ST.or === o[0] ? "on" : "") + '">' + esc(o[1]) + '</button>').join("") + '</div></div>' +
+      '<div class="ob3foot"><button type="button" class="ob3cta' + (ST.picks.length ? "" : " off") + '" id="ob3go2">' + L("Find my story", "为我选剧") + ' ✨</button>' +
+      '<button type="button" class="ob3lnk" id="ob3skip2">' + L("Surprise me", "随便，给我惊喜") + '</button></div></div></div>';
+  }
+  function s3() {
+    const R = ranked(); if (!R.length) return '<div class="ob3 ob3s3"><div class="ob3glow"></div><div class="ob3in" style="justify-content:center;align-items:center;gap:16px"><h1 class="ob3h sm">' + L("You’re in, <i>" + nm() + "</i>.", "欢迎你，<i>" + nm() + "</i>。") + '</h1><button type="button" class="ob3cta" data-ob3fin="">' + L("Enter MIRU", "进入 MIRU") + ' →</button></div></div>';
+    const top = R.find(r => r.w.id === ST.pick) || R[0]; ST.pick = top.w.id;
+    const w = top.w, cs = castOf(w).slice(0, 3), names = cs.map(cname).filter(Boolean), hook = hookOf(w);
+    const wait = names.length ? L(names.length > 1 ? names.slice(0, -1).join(", ") + " & " + names[names.length - 1] + " are waiting for you." : names[0] + " is waiting for you.", names.join("、") + " 在等你。") : "";
+    const hits = top.hits.map(lab);
+    const alts = R.filter(r => r.w.id !== w.id && cover(r.w)).slice(0, 3);
+    return '<div class="ob3 ob3s3"><div class="ob3hero ob3rev"><img src="' + esc(cover(w)) + '" alt=""><span class="v"></span></div><div class="ob3sp">' + sparks() + '</div><div class="ob3in">' +
+      '<div class="ob3top"><button type="button" class="ob3back" data-ob3back="1" aria-label="back">‹</button>' + dots(3) + '<span style="width:36px"></span></div>' +
+      '<div class="ob3fill"></div>' +
+      '<div class="ob3badge">✦ ' + L("Cast for you, " + nm(), nm() + "，这部为你而选") + '</div>' +
+      '<h2 class="ob3title">' + esc(w.title) + '</h2>' +
+      (hook ? '<p class="ob3hook">“' + esc(hook) + '”</p>' : '') +
+      (hits.length ? '<div class="ob3hits">' + hits.map(x => '<em>♥ ' + esc(x) + '</em>').join("") + '</div>' : '') +
+      (cs.length ? '<div class="ob3castrow"><span>♡ ' + esc(wait) + '</span></div>' : '') +
+      '<button type="button" class="ob3cta beat" data-ob3fin="' + esc(w.id) + '">▶ ' + L("Start Chapter 1", "开始第 1 章") + '<small>' + L("Free to start", "免费开始") + '</small></button>' +
+      (alts.length ? '<div class="ob3alts"><span>' + L("Or try", "或者试试") + '</span><div>' + alts.map(r => '<button type="button" data-ob3alt="' + esc(r.w.id) + '"><img src="' + esc(cover(r.w)) + '" alt=""><b>' + esc(r.w.title) + '</b></button>').join("") + '</div></div>' : '') +
+      '<button type="button" class="ob3lnk" data-ob3fin="">' + L("Show me everything", "先逛逛全部") + '</button></div></div>';
+  }
+  function casting() {
+    const A = ranked().slice(0, 3).map(r => cover(r.w)).filter(Boolean);
+    return '<div class="ob3 ob3load"><div class="ob3glow"></div><div class="ob3in" style="justify-content:center;align-items:center"><div class="ob3orb">' + A.map((s, i) => '<img src="' + esc(s) + '" alt="" style="animation-delay:' + (-i * 0.8) + 's">').join("") + '<b>✦</b></div><p class="ob3casting">' + L("Casting your story, " + nm() + "…", "正在为 " + nm() + " 选角……") + '</p></div></div>';
+  }
+  /* 2026-11-28 老板：用户填名字、选口味的这段时间，把后面要用的资源先在后台缓冲好。
+     第一屏起就在拉首页剧单和 8 张封面；到选口味 / 揭晓时，再把当前最匹配那部剧的封面、开场视频预先加载，
+     已登录的话连剧本包也先装好，点「开始第 1 章」就能直接进。 */
+  const WARM = new Set(), WARMV = [];
+  function warm(id) {
+    try {
+      const w = FEED.find(x => x.id === id); if (!w || WARM.has(id)) return; WARM.add(id);
+      const A = w.raw.A || {};
+      if (w.cover) { const im = new Image(); im.src = w.cover; }
+      const v = A.home_video || A.vid_open || A.opening_video;
+      if (v) { const el = document.createElement("video"); el.muted = true; el.preload = "auto"; el.src = v; WARMV.push(el); if (WARMV.length > 2) { const o = WARMV.shift(); o.removeAttribute("src"); try { o.load(); } catch (_) {} } }
+      if (!ST.dry && logged() && typeof installWork === "function") Promise.resolve().then(() => installWork(id)).catch(() => {});
+    } catch (_) {}
+  }
+  let castT = null;
+  function draw(noLoader) {
+    css(); ST.shown = true; clearTimeout(castT);
+    if (ST.step >= 2) { try { const wid = (ST.step === 3 && ST.pick) || ((ranked()[0] || {}).w || {}).id; if (wid) warm(wid); } catch (_) {} }
+    if (!FEED.length) loadFeed().then(F => { try { if (!F.length || !ST.shown || !document.querySelector(".ob3")) return; if (ST.step === 1) { const b = document.querySelector(".ob3s1 .ob3bg"), h = document.createElement("div"); h.innerHTML = bgHTML(); if (b && h.firstChild) b.replaceWith(h.firstChild); const sy = document.querySelector(".ob3s1 .ob3say"); if (sy && !sy.querySelector("img")) { const w = (ranked()[0] || {}).w; if (w) { sy.insertAdjacentHTML("afterbegin", '<img src="' + esc(cover(w)) + '" alt="">'); const c = castOf(w)[0], bb = sy.querySelector(".b"); if (c && bb && !bb.querySelector("small")) bb.insertAdjacentHTML("afterbegin", "<small>" + esc(c) + "</small>"); } } } else if (!document.querySelector(".ob3load")) draw(true); } catch (_) {} });
+    if (ST.step === 3 && !noLoader) {
+      screen("s-ob", casting()); show("s-ob");
+      castT = setTimeout(() => { if (ST.step === 3 && document.querySelector(".ob3load")) draw(true); }, 1700);
+      return;
+    }
+    screen("s-ob", ST.step === 1 ? s1() : ST.step === 2 ? s2() : s3()); show("s-ob");
+    tk("ob3_view", { step: ST.step });
+    if (ST.step === 1) { const i = document.querySelector("#ob3name"); if (i) { i.addEventListener("input", () => { ST.name = i.value.trim().slice(0, 24); const s = document.querySelector("#ob3sayT"); if (s) s.innerHTML = sayText(); }); i.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); i.blur(); go1(); } }); } }
+  }
+  function go1() {
+    const i = document.querySelector("#ob3name"); if (i) ST.name = i.value.trim().slice(0, 24);
+    if (!ST.name) { if (i) { i.focus(); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); } return; }
+    if (!ST.age) { try { toast(L("Please confirm you’re 18 or older", "请先确认你已年满 18 岁")); } catch (_) {} const a = document.querySelector("#ob3age"); if (a) { a.classList.remove("shake"); void a.offsetWidth; a.classList.add("shake"); } return; }
+    try { obAge = true; } catch (_) {}
+    ST.step = 2; draw();
+  }
+  function authStep() {
+    try { renderAuth70(); } catch (_) { return; }
+    try {
+      const h = document.querySelector("#s-ob h1"), p = h && h.nextElementSibling;
+      if (h) h.innerHTML = L("One last step, " + nm() + ".", nm() + "，最后一步。");
+      if (p) p.textContent = L("Sign in to save your story and start Chapter 1.", "登录后保存你的故事，马上开始第 1 章。");
+    } catch (_) {}
+  }
+  function enter(id) {
+    try { S.ob = true; save(); } catch (_) {}
+    try { startApp(); } catch (_) {}
+    openWork(id);
+  }
+  function openWork(id) {
+    if (!id) return;
+    setTimeout(async () => { try { toast(L("Opening your story…", "正在打开你的剧……")); const wid = await installWork(id); if (wid) { if (typeof openStory === "function") openStory(wid); else startSheet(wid); } } catch (_) {} }, 400);
+  }
+  function finish(id) {
+    clearTimeout(castT);
+    if (ST.dry) { ST.shown = false; try { startApp(); toast(L("Preview only — nothing was saved", "这是预览，没有保存任何内容")); } catch (_) {} return; }
+    try {
+      const p = persona(); if (p && ST.name) p.name = ST.name;
+      S.tropes = TASTES.filter(x => ST.picks.includes(x.k)).map(x => x.tag);
+      S.or = ST.or; S.tasteSet = true; S.langChosen = true;
+      S.ob3 = { pick: id || "", at: Date.now() }; save();
+    } catch (_) {}
+    tk("ob3_done", { picks: ST.picks.join(","), or: ST.or, story: id ? 1 : 0 });
+    if (logged()) { enter(id); return; }
+    authStep();
+  }
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest && e.target.closest(".ob3"); if (!el) return;
+    let x;
+    if (e.target.closest("#ob3age")) { ST.age = !ST.age; const i = document.querySelector("#ob3name"); if (i) ST.name = i.value.trim().slice(0, 24); const a = document.querySelector("#ob3age"); a.classList.toggle("on", ST.age); a.querySelector(".ck").textContent = ST.age ? "✓" : ""; return; }
+    if (e.target.closest("#ob3go1")) { go1(); return; }
+    if (e.target.closest("[data-ob3back]")) { ST.step = Math.max(1, ST.step - 1); draw(true); return; }
+    if ((x = e.target.closest("[data-ob3t]"))) {
+      const k = x.dataset.ob3t, i = ST.picks.indexOf(k);
+      if (i >= 0) ST.picks.splice(i, 1); else { if (ST.picks.length >= 3) { const old = ST.picks.shift(), o = document.querySelector('[data-ob3t="' + old + '"]'); if (o) o.classList.remove("on"); } ST.picks.push(k); }
+      x.classList.toggle("on", ST.picks.includes(k));
+      const b = document.querySelector("#ob3go2"); if (b) b.classList.toggle("off", !ST.picks.length);
+      return;
+    }
+    if ((x = e.target.closest("[data-ob3or]"))) { ST.or = x.dataset.ob3or; document.querySelectorAll("[data-ob3or]").forEach(b => b.classList.toggle("on", b === x)); return; }
+    if (e.target.closest("#ob3go2")) { if (!ST.picks.length) { try { toast(L("Pick at least one — or tap “Surprise me”", "至少选一个，或者点「给我惊喜」")); } catch (_) {} return; } ST.pick = ""; ST.step = 3; draw(); return; }
+    if (e.target.closest("#ob3skip2")) { ST.pick = ""; ST.step = 3; draw(); return; }
+    if ((x = e.target.closest("[data-ob3alt]"))) { ST.pick = x.dataset.ob3alt; draw(true); return; }
+    if ((x = e.target.closest("[data-ob3fin]"))) { finish(x.dataset.ob3fin || ""); return; }
+  });
+  /* 第一屏右上角换语言后，重画这一屏 */
+  document.addEventListener("click", e => { if (!(e.target.closest && e.target.closest("[data-lang],[data-lgpick]"))) return; setTimeout(() => { try { const ob = document.querySelector("#s-ob"); if (ST.shown && ob && !ob.hidden && !S.ob && !(S.ob3 && S.ob3.at)) draw(true); } catch (_) {} }, 60); });
+
+  const R0 = renderOB;
+  renderOB = function () {
+    try {
+      if (off() || S.ob) return R0.apply(this, arguments);
+      if (S.ob3 && S.ob3.at) {
+        if (logged()) { enter(S.ob3.pick || ""); return; }
+        ST.name = ST.name || ((persona() || {}).name || ""); authStep(); return;
+      }
+      if (!ST.name) { try { ST.name = (persona() || {}).name || ""; } catch (_) {} }
+      draw(true); return;
+    } catch (err) { try { console.warn("[ob3]", err); } catch (_) {} return R0.apply(this, arguments); }
+  };
+
+  let cssOn = false;
+  function css() {
+    if (cssOn) return; cssOn = true;
+    const st = document.createElement("style");
+    st.textContent = [
+'.ob3{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#0b0610;color:#fff;-webkit-tap-highlight-color:transparent}',
+'.ob3 button{font-family:inherit;cursor:pointer}',
+'.ob3bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}',
+'.ob3bg .c{position:absolute;top:-6%;width:36%;display:flex;flex-direction:column;gap:10px;animation:ob3up 70s linear infinite;opacity:.6;will-change:transform}',
+'.ob3bg .c:nth-child(1){left:-3%}.ob3bg .c:nth-child(2){left:32%;animation-duration:92s;animation-direction:reverse}.ob3bg .c:nth-child(3){left:67%;animation-duration:80s}',
+'.ob3bg .c img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}',
+'.ob3bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 55% at 50% 0%,rgba(238,111,151,.30),transparent 62%),linear-gradient(180deg,rgba(11,6,16,.30) 0%,rgba(11,6,16,.72) 34%,#0b0610 66%)}',
+'.ob3glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 40% at 50% -6%,rgba(238,111,151,.34),transparent 70%),radial-gradient(70% 36% at 100% 100%,rgba(240,183,126,.14),transparent 70%)}',
+'.ob3sp{position:absolute;inset:0;pointer-events:none}',
+'.ob3sp i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe6c8;box-shadow:0 0 8px 2px rgba(240,183,126,.75);opacity:0;animation:ob3tw 4s ease-in-out infinite}',
+'.ob3in{position:relative;z-index:1;flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(20px,env(safe-area-inset-left,0px))}',
+'.ob3in>*{animation:ob3in .7s cubic-bezier(.2,.8,.2,1) both}',
+'.ob3in>*:nth-child(2){animation-delay:.08s}.ob3in>*:nth-child(3){animation-delay:.16s}.ob3in>*:nth-child(4){animation-delay:.24s}.ob3in>*:nth-child(5){animation-delay:.3s}.ob3in>*:nth-child(n+6){animation-delay:.36s}',
+'.ob3top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;flex:none}',
+'.ob3brand{font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:700;letter-spacing:.18em}.ob3brand b{color:#EE6F97;font-weight:700}',
+'.ob3back{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}',
+'.ob3dots{display:flex;gap:6px;justify-content:center;align-items:center}',
+'.ob3dots i{width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.22);transition:all .3s}.ob3dots i.done{background:rgba(240,183,126,.6)}.ob3dots i.on{width:22px;background:linear-gradient(90deg,#F6C9A0,#EE6F97)}',
+'.ob3mid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:22px}',
+'.ob3ey{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#F0B77E;font-weight:600;margin-bottom:12px}',
+'.ob3h{font-family:Fraunces,Georgia,"Songti SC","Noto Serif KR",serif;font-size:36px;line-height:1.08;font-weight:600;letter-spacing:-.01em;margin:0;text-wrap:balance}',
+'.ob3h.sm{font-size:28px;margin-top:16px}',
+'.ob3h i{font-style:italic;background:linear-gradient(100deg,#F6D3AE,#EE6F97 50%,#F6D3AE);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:ob3sh 5s linear infinite;padding-right:.08em}',
+'.ob3sub{margin:8px 0 0;font-size:14px;color:rgba(255,255,255,.66);line-height:1.5}',
+'.ob3lab{display:block;margin-top:26px;font-size:13px;color:rgba(255,255,255,.7)}',
+'.ob3name{width:100%;margin-top:6px;background:transparent;border:0;border-bottom:1.5px solid rgba(255,255,255,.28);border-radius:0;color:#fff;font-family:Fraunces,Georgia,"Songti SC",serif;font-size:28px;padding:6px 0 10px;outline:none;caret-color:#F0B77E;transition:border-color .25s,box-shadow .25s}',
+'.ob3name::placeholder{color:rgba(255,255,255,.3);font-style:italic}',
+'.ob3name:focus{border-bottom-color:#F0B77E;box-shadow:0 12px 18px -14px rgba(240,183,126,.9)}',
+'.ob3say{display:flex;gap:10px;align-items:flex-end;margin-top:20px;min-height:58px}',
+'.ob3say img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:1.5px solid #F0B77E;box-shadow:0 0 0 3px rgba(240,183,126,.18)}',
+'.ob3say .b{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px 18px 18px 6px;padding:9px 14px 10px;font-size:15px;line-height:1.4;max-width:84%}',
+'.ob3say .b small{display:block;font-size:11px;color:#F0B77E;letter-spacing:.04em;margin-bottom:2px}',
+'.ob3foot{flex:none;display:flex;flex-direction:column;gap:12px}',
+'.ob3age{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px;color:rgba(255,255,255,.72);font-size:12.5px;line-height:1.4}',
+'.ob3age .ck{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:13px;font-weight:800;color:#2a0f1c;transition:all .2s}',
+'.ob3age.on{border-color:rgba(240,183,126,.5)}.ob3age.on .ck{background:linear-gradient(135deg,#F6C9A0,#EE6F97);border-color:transparent}',
+'.ob3cta{position:relative;overflow:hidden;flex:none;min-height:56px;width:100%;border-radius:999px;border:0;font-weight:700;font-size:16.5px;letter-spacing:.01em;color:#2a0f1c;background:linear-gradient(95deg,#F6C9A0,#EE6F97);box-shadow:0 12px 32px rgba(238,111,151,.45),inset 0 1px 0 rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .15s,opacity .2s}',
+'.ob3cta small{font-size:11px;font-weight:600;opacity:.72}',
+'.ob3cta::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:ob3shine 3.6s ease-in-out infinite}',
+'.ob3cta:active{transform:scale(.97)}.ob3cta.off{opacity:.45;box-shadow:none}.ob3cta.off::after{display:none}',
+'.ob3cta.beat{animation:ob3in .7s cubic-bezier(.2,.8,.2,1) both,ob3beat 2.4s ease-in-out 1s infinite}',
+'.ob3lnk{background:none;border:0;color:rgba(255,255,255,.62);font-size:13px;padding:6px;text-decoration:underline;text-underline-offset:3px;align-self:center}',
+'.ob3grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:10px;align-content:start;margin:16px -4px 12px;padding:4px;scrollbar-width:none}.ob3grid::-webkit-scrollbar{display:none}',
+'.ob3t{position:relative;height:132px;border-radius:18px;overflow:hidden;border:1.5px solid rgba(255,255,255,.1);padding:0;background:linear-gradient(135deg,#2a1830,#150d1c);color:#fff;text-align:left;transition:transform .2s,border-color .2s,box-shadow .25s;animation:ob3pop .5s cubic-bezier(.2,.8,.2,1) both}',
+'.ob3t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform .5s}',
+'.ob3t .v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,16,0) 30%,rgba(11,6,16,.86) 100%)}',
+'.ob3t b{position:absolute;left:12px;right:10px;bottom:10px;font-family:Fraunces,Georgia,"Songti SC",serif;font-size:17px;line-height:1.15;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6)}',
+'.ob3t .ck{position:absolute;top:9px;right:9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#2a0f1c;background:linear-gradient(135deg,#F6C9A0,#EE6F97);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}',
+'.ob3t.on{border-color:#F0B77E;box-shadow:0 0 0 2px rgba(240,183,126,.35),0 12px 28px rgba(238,111,151,.38)}.ob3t.on img{transform:scale(1.08)}.ob3t.on .ck{transform:scale(1)}',
+'.ob3or{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13px;color:rgba(255,255,255,.66)}',
+'.ob3or span{width:100%}',
+'.ob3or button{border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font-size:13.5px;padding:8px 14px}',
+'.ob3or button.on{border-color:#F0B77E;background:rgba(240,183,126,.16);color:#F6D3AE}',
+'.ob3hero{position:absolute;inset:0;overflow:hidden}',
+'.ob3hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;animation:ob3kb 22s ease-in-out infinite alternate}',
+'.ob3hero .v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,16,.5) 0%,rgba(11,6,16,0) 22%,rgba(11,6,16,.2) 42%,rgba(11,6,16,.9) 70%,#0b0610 100%)}',
+'.ob3rev{animation:ob3open 1s cubic-bezier(.2,.8,.2,1) both}',
+'.ob3fill{flex:1;min-height:0}',
+'.ob3badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.05em;color:#2a0f1c;background:linear-gradient(95deg,#F6D3AE,#F0B77E);border-radius:999px;padding:6px 12px;box-shadow:0 6px 20px rgba(240,183,126,.4)}',
+'.ob3title{font-family:Fraunces,Georgia,"Songti SC","Noto Serif KR",serif;font-size:34px;line-height:1.05;font-weight:600;margin:12px 0 0;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}',
+'.ob3hook{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.84);font-style:italic;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
+'.ob3hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ob3hits em{font-style:normal;font-size:12px;color:#F6D3AE;border:1px solid rgba(240,183,126,.45);background:rgba(240,183,126,.1);border-radius:999px;padding:4px 10px}',
+'.ob3castrow{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.8)}',
+'',
+'.ob3s3 .ob3cta{margin-top:16px}',
+'.ob3alts{margin-top:14px}.ob3alts>span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}',
+'.ob3alts>div{display:flex;gap:8px;margin-top:8px}',
+'.ob3alts button{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px;color:#fff;text-align:left;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}',
+'.ob3alts img{width:34px;height:44px;border-radius:8px;object-fit:cover;flex:none}.ob3alts b{font-size:11.5px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+'.ob3s3 .ob3lnk{margin-top:6px}',
+'.ob3orb{position:relative;width:170px;height:170px;display:grid;place-items:center}',
+'.ob3orb b{font-size:34px;color:#F0B77E;animation:ob3beat 1.2s ease-in-out infinite;text-shadow:0 0 24px rgba(240,183,126,.9)}',
+'.ob3orb img{position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #F0B77E;box-shadow:0 0 24px rgba(238,111,151,.6);animation:ob3orbit 2.4s linear infinite}',
+'.ob3casting{margin-top:26px;font-family:Fraunces,Georgia,"Songti SC",serif;font-style:italic;font-size:19px;color:#F6D3AE;animation:ob3pulse 1.4s ease-in-out infinite}',
+'.ob3 .shake{animation:ob3shake .4s}',
+'@keyframes ob3up{to{transform:translateY(-50%)}}',
+'@keyframes ob3tw{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.9;transform:translateY(-14px) scale(1)}}',
+'@keyframes ob3in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}',
+'@keyframes ob3pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}',
+'@keyframes ob3sh{to{background-position:-200% 0}}',
+'@keyframes ob3shine{0%,55%{left:-40%}100%{left:130%}}',
+'@keyframes ob3beat{0%,100%{transform:scale(1)}12%{transform:scale(1.035)}24%{transform:scale(1)}36%{transform:scale(1.025)}48%{transform:scale(1)}}',
+'@keyframes ob3kb{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-1.5%)}}',
+'@keyframes ob3open{from{clip-path:circle(0% at 50% 62%);opacity:.4}to{clip-path:circle(140% at 50% 62%);opacity:1}}',
+'@keyframes ob3orbit{from{transform:rotate(0) translateX(64px) rotate(0)}to{transform:rotate(360deg) translateX(64px) rotate(-360deg)}}',
+'@keyframes ob3pulse{0%,100%{opacity:.55}50%{opacity:1}}',
+'@keyframes ob3shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}',
+'@media (max-height:700px){.ob3h{font-size:30px}.ob3title{font-size:28px}.ob3alts{display:none}.ob3lab{margin-top:16px}}',
+'@media (prefers-reduced-motion:reduce){.ob3 *,.ob3 *::after{animation:none!important;transition:none!important}}'
+].join("");
+    document.head.appendChild(st);
+  }
+
+  /* 预览：?ob3=1（不保存）；?ob3=0 关闭新流程，?ob3=on 重新打开 */
+  let q = ""; try { q = new URLSearchParams(location.search).get("ob3") || ""; } catch (_) {}
+  try { if (q === "0") localStorage.setItem("miru_ob3_off", "1"); if (q === "on") localStorage.removeItem("miru_ob3_off"); } catch (_) {}
+  function preview() { loadFeed(); ST.dry = true; ST.step = 1; ST.picks = []; ST.pick = ""; ST.age = false; ST.name = ""; draw(true); }
+  window.__ob3 = { preview, state: ST };
+  if (q === "1") setTimeout(preview, 1500);
+  try { if (!S.ob && !off()) loadFeed(); } catch (_) {}
+  /* 模块装上之前，新手页可能已经按老流程画出来了：重画一次 */
+  setTimeout(() => { try { const ob = document.querySelector("#s-ob"); if (q !== "1" && !off() && !S.ob && ob && !ob.hidden && !document.querySelector(".ob3") && !document.querySelector(".sheet.on,.sheet.show")) renderOB(); } catch (_) {} }, 0);
+})();
+
+/* ===== app166 · 2026-11-28 拍贴机：排版、选人、把 AI 暧昧合照放到最显眼的位置 =====
+   老板反馈：① 拍贴机的图都不够暧昧、没有性张力，上次说了没改到位；② 最上面那行说明「先选和谁拍（可以搜索），再选相框」和下面的搜索框贴得太近。
+   实际看到的问题：
+   · 选人那一排前面全是没有立绘的角色（系统用名字首字母画的占位图，比如「E」「Mom」「Hospital」），下面六个相框预览自然也全是字母，谈不上暧昧。
+     → 只列有真实立绘的角色；当前选中的人不在筛选结果里（或没有立绘）时，自动换成第一个有立绘的。
+   · 真正暧昧的是「AI 合照」（搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵），但按钮藏在选完相框之后的页面最下面，很多人根本没看到。
+     → 选人下面加一张醒目的入口卡，点了直接进相框并开始生成（每张成功才扣钻，价格写在卡片上）。
+   · 排版：说明文字、搜索行、头像行、相框区之间加了间距。
+   AI 合照的提示词也加强了亲密感（在 app144_discfix.js 的 mod198b 里），尺度不变：成年人、衣着完整、不露骨。 */
+(function () {
+  "use strict";
+  if (!window.__mod198b || typeof boothOpen !== "function" || typeof boothChars !== "function") return;
+  const ZH = () => (typeof S !== "undefined" && S.lang === "zh");
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
+  const _bc = boothChars;
+  boothChars = function () { const L = _bc(), R = L.filter(real); return R.length ? R : L; };
+  function card() {
+    const box = document.querySelector("#s-booth .btchars"); if (!box) return;
+    const old = document.querySelector("#s-booth .bt166ai"); if (old) old.remove();
+    const c = ch(BT.cid); if (!c || !real(BT.cid)) return;
+    const nm = esc(first(c.n));
+    box.insertAdjacentHTML("afterend", '<button type="button" class="bt166ai" data-bt166ai="1"><span class="k">✨ ' + (ZH() ? "AI 暧昧合照" : "AI COUPLE SHOTS") + '</span><b>' + (ZH() ? "和 " + nm + " 贴近拍一组" : "Get close with " + nm) + '</b><small>' +
+      (ZH() ? "搂腰贴脸 · 差一点吻上 · 身后耳语 · 额头相抵　｜　4 张，每张 💎" + PR() + "，成功才扣" : "Pulled in by the waist · almost a kiss · a whisper from behind · foreheads touching — 4 shots, 💎" + PR() + " each, only if it works") + '</small></button>');
+  }
+  const _open = boothOpen;
+  boothOpen = async function (cid) {
+    try { const L = boothChars(), cur = cid || BT.cid; if (L.length && (!cur || !L.includes(cur))) cid = L[0]; } catch (_) {}
+    const r = await _open(cid);
+    try { card(); } catch (_) {}
+    return r;
+  };
+  let going = false;
+  document.addEventListener("click", async e => {
+    if (!(e.target.closest && e.target.closest("[data-bt166ai]")) || going) return;
+    going = true;
+    try {
+      const n = document.querySelectorAll("#s-booth [data-btf]").length, f = document.querySelector('#s-booth [data-btf="' + (n > 5 ? 5 : 0) + '"]');
+      if (f) f.click();
+      for (let i = 0; i < 30; i++) { await new Promise(z => setTimeout(z, 120)); const b = document.querySelector("[data-btai]"); if (b) { b.scrollIntoView({ block: "center" }); b.click(); break; } }
+    } catch (_) {}
+    going = false;
+  });
+  const st = document.createElement("style");
+  st.textContent = '#s-booth .scroll>p.pad{padding:12px 16px 12px!important;font-size:13px;line-height:1.5}' +
+    '#s-booth .btfind{padding:0 16px 14px!important}' +
+    '#s-booth .btchars{padding:6px 16px 16px!important}' +
+    '#s-booth .btgrid{margin-top:18px}' +
+    '.bt166ai{display:flex;flex-direction:column;gap:4px;text-align:left;margin:2px 16px 0;width:calc(100% - 32px);padding:14px 16px;border-radius:18px;border:1px solid rgba(240,183,126,.45);background:linear-gradient(120deg,rgba(238,111,151,.30),rgba(120,40,110,.32) 60%,rgba(240,183,126,.20));color:#fff;box-shadow:0 10px 30px rgba(238,111,151,.25);cursor:pointer}' +
+    '.bt166ai .k{font-size:11.5px;letter-spacing:.12em;color:#F6D3AE;font-weight:700}' +
+    '.bt166ai b{font-size:17px;font-family:Fraunces,Georgia,"Songti SC",serif;font-weight:600}' +
+    '.bt166ai small{font-size:12px;color:rgba(255,255,255,.78);line-height:1.5}';
+  document.head.appendChild(st);
+  window.__booth166 = 1;
+})();
+
+/* 2026-11-28 查出拍贴机 AI 合照（以及所有「同一张脸」改图）一直失败的原因：
+   参考立绘先被缩到最长边 560px，竖版立绘（比如 941×1672）短边只剩 315px，
+   阿里云 wan2.5-i2i 要求图片宽高都不小于 384px，直接报「Error validating image resolution」，所以一张都生成不出来。
+   现在：最长边缩到 1024；短边不足 512 时放大到 512（最长边不超过 1600）。 */
+(function () {
+  "use strict";
+  if (typeof qimgShrink !== "function") return;
+  qimgShrink = function (src, max) {
+    return new Promise(ok => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      im.onload = () => { try { const W = im.naturalWidth, H = im.naturalHeight; let s = Math.min(1, 1024 / Math.max(W, H)); if (Math.min(W, H) * s < 512) s = Math.min(1600 / Math.max(W, H), 512 / Math.min(W, H)); const c = document.createElement("canvas"); c.width = Math.round(W * s); c.height = Math.round(H * s); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", .85)); } catch (_) { ok(src); } };
+      im.onerror = () => ok(src); im.src = src;
+    });
+  };
+})();
+
+/* ===== app167 · 2026-11-28 角色语音：只要发音就收费（点一句 🔊 也算） =====
+   老板：「只要是角色有发音就要收费，点一下也要收费；按阿里云成本的 5 倍收。」
+   成本：qwen3-tts-flash 新加坡区 ¥0.733924 / 万字符，北京区 ¥0.8 / 万字符（阿里云百炼官方价，2026-11-28 查）。
+   定价：沿用 💎1 = 2000 字（约 60 句）。2000 字成本约 ¥0.15–0.16；
+         1 💎 用户实付最低约 $0.15（最大礼包），扣掉商店 15% 抽成约 ¥0.9 ⇒ 约 5.7–6 倍；按小包算约 8 倍，都不低于 5 倍。
+   以前有两套计费叠在一起：ttsBill（每合成 2500 字扣 1 💎，点读也在里面）和自动朗读的字数额度（每 2000 字扣 1 💎），
+   自动朗读的句子会被两边各扣一次；而界面上又写着「点 🔊 免费」。现在统一成一套：
+     · 所有角色发音（自动朗读、点某一句 🔊）都从同一个字数额度里扣，额度用完时扣 💎1 换 2000 字；
+     · 剧里预先录好的配音不扣；
+     · 宝石不够：不播放，弹出充值。
+   语音通话另有按分钟的价格，不在这里。 */
+(function () {
+  "use strict";
+  if (typeof speak !== "function") return;
+  const CHARS = 2000;
+  const zh = () => { try { return CL() === "zh"; } catch (_) { return false; } };
+  /* 旧的「每合成 2500 字扣 1 💎」停掉，避免重复扣 */
+  try { if (typeof ttsBill === "function") ttsBill = function () {}; } catch (_) {}
+
+  let auto = false;
+  if (typeof voiceCount === "function") { const vc = voiceCount; voiceCount = function () { auto = true; return vc.apply(this, arguments); }; }
+  const len = t => String(t || "").replace(/[*()（）\s]/g, "").replace(/^📞/, "").length;
+  function chip() { try { const k = document.querySelector(".topbar .chip.num"); if (k) k.textContent = "💎 " + S.keys; if (typeof keysChip === "function") keysChip(); } catch (_) {} }
+  function charge(n) {
+    if ((S.vcred157 || 0) >= n) { S.vcred157 -= n; save(); return true; }
+    if ((S.keys || 0) < 1) return false;
+    S.keys -= 1; S.vcred157 = (S.vcred157 || 0) + CHARS - n; if (S.vcred157 < 0) S.vcred157 = 0; save(); chip();
+    try { toast(zh() ? "角色语音 · 💎1（约 60 句）· 剩 " + S.keys : "Character voice · 💎1 (~60 lines) · " + S.keys + " left"); } catch (_) {}
+    try { if (typeof track === "function") track("voice_gem", { n: CHARS }); } catch (_) {}
+    return true;
+  }
+  const sp = speak;
+  speak = function (text, who, onend) {
+    const isAuto = auto; auto = false;
+    if (isAuto) return sp.apply(this, arguments); /* 自动朗读：沿用原来那一层按字数扣（同一个额度） */
+    try {
+      const n = len(text);
+      const rec = typeof recorded === "function" && recorded(text, who);
+      if (n && !rec && !charge(n)) {
+        try { toast(zh() ? "宝石不够了，角色语音要 💎1 ≈ 60 句" : "Out of 💎 — character voice is 💎1 per ~60 lines"); } catch (_) {}
+        try { if (typeof paySheet === "function") paySheet(); } catch (_) {}
+        try { if (onend) onend(); } catch (_) {}
+        return;
+      }
+    } catch (_) {}
+    return sp.apply(this, arguments);
+  };
+  try {
+    Object.assign(I18N.zh, { "vp.note": "角色语音按字数扣宝石：💎1 ≈ 2000 字 ≈ 60 句。自动朗读和单独点某一句的 🔊 都从这里扣；剧里预先录好的配音不扣。" });
+    Object.assign(I18N.en, { "vp.note": "Character voice uses 💎 by length: 💎1 ≈ 60 lines. Auto read-aloud and tapping 🔊 on a line both use it; pre-recorded voice in stories is free." });
+  } catch (_) {}
+  window.__voice167 = 1;
+})();
+
+/* ===== app168 · 2026-11-29 六种新玩法小游戏 + 《午夜妖契》(M128) 的 24 个剧情小游戏 =====
+   老板：「不一定非要用游戏库，先做几个新玩法。」以前的定制模板（m111_*）都是选择 / 排序 / 分类这类文字题，
+   这次做六种手上有动作的玩法，不用配图，画面全部用 CSS / SVG 画：
+     m112_lamps   记忆灯阵：灯按顺序闪一遍，照着点一遍（Simon）            参数 lamps:[[五语言名字],…] colors:[…] len:序列长度
+     m112_pulse   心跳同步：光圈收缩到心形上时点一下，命中够数就赢          参数 beats:需要命中数 bpm:速度
+     m112_fog     擦雾显字：手指擦开起雾的镜面，看清藏着的字，再选出它       参数 secret:[五语言] opts:[[五语言],…] ans:序号
+     m112_trace   连星描线：按顺序点亮星点，连成一条路径                    参数 pts:[[x,y],…]（0–100） labels:[[五语言],…] 可选
+     m112_seal    转动印章：点碎片旋转 90°，把整枚印章拼正                  参数 size:2|3 glyph:"owl|moon|rose|key"
+     m112_catch   接住落物：只接发光的那种，碰到坏的扣分                    参数 good:"🪶" bad:"🔔" need:数量
+   所有文字都是 [中, 英, 日, 韩, 西] 五语言数组，按界面语言显示（游戏标题、说明、按钮、结果页都跟着换）。
+   都可以跳过；输了或跳过剧情照常继续（沿用 app60 的游戏浮层）。模板名用 m112_ 前缀，后台作品包里的定制游戏也能直接用这六种。 */
+(function () {
+  "use strict";
+  if (typeof MG_T === "undefined" || !window.MG168) return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const tx = a => (Array.isArray(a) ? (a[LI()] || a[1] || a[0] || "") : (a || ""));
+  const U = {
+    check: ["核对", "Check", "確認", "확인", "Comprobar"], again: ["再来一次", "Try again", "もう一度", "다시", "Otra vez"],
+    watch: ["看好顺序……", "Watch the order…", "順番を見て…", "순서를 잘 봐…", "Mira el orden…"], your: ["轮到你了", "Your turn", "あなたの番", "네 차례야", "Tu turno"],
+    tap: ["点！", "Tap!", "タップ！", "탭!", "¡Toca!"], start: ["开始", "Start", "スタート", "시작", "Empezar"],
+    wipe: ["用手指擦开镜子上的雾", "Rub the fog off the mirror with your finger", "指で鏡の曇りを拭って", "손가락으로 거울의 김을 닦아", "Frota el vaho del espejo con el dedo"],
+    what: ["你看到的是哪一句？", "Which line did you see?", "見えたのはどれ？", "보인 문장은 어느 것?", "¿Qué frase viste?"],
+    order: ["按顺序点亮星点", "Light the stars in order", "順番に星を灯して", "순서대로 별을 밝혀", "Enciende las estrellas en orden"],
+    rot: ["点碎片旋转，把印章拼正", "Tap a piece to turn it until the seal is whole", "欠片をタップして回し、印を元に戻して", "조각을 눌러 돌려 인장을 맞춰", "Toca una pieza para girarla hasta completar el sello"],
+    catchI: ["只接发光的，躲开别的", "Catch only the glowing ones", "光るものだけを受け止めて", "빛나는 것만 받아", "Atrapa solo los que brillan"],
+    skip: ["跳过", "Skip", "スキップ", "건너뛰기", "Saltar"], win: ["成功！", "You did it!", "やった！", "성공!", "¡Lo lograste!"], lose: ["差一点……", "So close…", "あと少し…", "아깝다…", "Casi…"],
+    back: ["回到剧情", "Back to the story", "物語に戻る", "이야기로 돌아가기", "Volver a la historia"], near: ["还差一点，再试一次。", "Not quite. One more try.", "あと少し。もう一回。", "조금만 더. 한 번 더.", "Casi. Una vez más."]
+  };
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  /* 外壳：标题 / 跳过 / 结果页都换成当前语言；说明、倒计时条、两次机会 */
+  function shell(A, G, sub, done, T, instr, secs) {
+    A.className = "mgarea m168 m112"; A.innerHTML = "";
+    const box = A.closest(".mgbox");
+    try { const h = box && box.querySelector(".mghd b"); if (h) h.textContent = "🎮 " + tx(G.t); const s = box && box.querySelector("[data-mgskip]"); if (s) s.textContent = tx(U.skip) + " ›"; } catch (_) {}
+    sub.textContent = tx(instr);
+    A.append(el("p", "pr", tx(G.p)));
+    const tb = el("div", "tb"), bar = el("i"); tb.append(bar); A.append(tb);
+    let over = false, tries = 0;
+    const finish = r => {
+      if (over) return; over = true; done(r);
+      try { const res = box && box.querySelector(".mgres"); if (res && LI() > 1) { const b = res.querySelector("b"), bt = res.querySelector("[data-mgback]"); if (b) b.textContent = tx(r === "win" ? U.win : U.lose); if (bt) bt.textContent = tx(U.back); } } catch (_) {}
+    };
+    if (secs) { requestAnimationFrame(() => { bar.style.transitionDuration = secs + "s"; bar.style.width = "0%"; }); T.push(setTimeout(() => finish("lose"), secs * 1000)); } else tb.style.display = "none";
+    const body = el("div", "m112b"); A.append(body);
+    const hint = el("p", "hint"); A.append(hint);
+    const miss = () => { if (over) return false; if (tries++ < 1) { hint.textContent = tx(U.near); return true; } finish("lose"); return false; };
+    return { body, hint, finish, miss, isOver: () => over };
+  }
+
+  /* 1 · 记忆灯阵 */
+  MG_T.m112_lamps = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.watch, 0);
+    const lamps = G.lamps || [], cols = G.colors || ["#f0b77e", "#c9d6e3", "#9b7bd8", "#8fd3ff", "#ff8fb1"], n = lamps.length;
+    const seq = Array.from({ length: G.len || 4 }, () => Math.floor(Math.random() * n));
+    const row = el("div", "lp"); const btns = lamps.map((l, i) => { const b = el("button", "lamp"); b.style.setProperty("--c", cols[i % cols.length]); b.append(el("i"), el("span", "", tx(l))); row.append(b); return b; });
+    c.body.append(row);
+    let at = 0, input = false;
+    const flash = (i, ms) => { btns[i].classList.add("on"); T.push(setTimeout(() => btns[i].classList.remove("on"), ms || 420)); };
+    const play = () => { input = false; at = 0; c.body.querySelector(".lp").classList.add("busy"); sub.textContent = tx(U.watch);
+      seq.forEach((k, j) => T.push(setTimeout(() => flash(k), 700 + j * 650)));
+      T.push(setTimeout(() => { input = true; row.classList.remove("busy"); sub.textContent = tx(U.your); }, 700 + seq.length * 650)); };
+    btns.forEach((b, i) => b.onclick = () => {
+      if (!input || c.isOver()) return; flash(i, 220);
+      if (i === seq[at]) { at++; if (at === seq.length) { input = false; T.push(setTimeout(() => c.finish("win"), 350)); } }
+      else { input = false; b.classList.add("bad"); T.push(setTimeout(() => b.classList.remove("bad"), 400)); if (c.miss()) T.push(setTimeout(play, 700)); }
+    });
+    T.push(setTimeout(play, 300));
+  };
+
+  /* 2 · 心跳同步 */
+  MG_T.m112_pulse = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.tap, 0);
+    const need = G.beats || 5, per = 60000 / (G.bpm || 72);
+    const st = el("div", "ps"); const ring = el("i", "ring"), heart = el("b", "", G.icon || "💗"), cnt = el("small", "", "0 / " + need);
+    st.append(ring, heart, cnt); c.body.append(st);
+    const go = el("button", "btn btn-p btn-block", tx(U.start)); c.body.append(go);
+    let hits = 0, bad = 0, t0 = 0, run = false;
+    const phase = () => (((performance.now() - t0) % per) / per);
+    go.onclick = () => {
+      if (c.isOver()) return;
+      if (!run) { run = true; t0 = performance.now(); ring.style.animationDuration = per + "ms"; st.classList.add("run"); go.textContent = tx(U.tap); return; }
+      const ph = phase(); const ok = ph > .76 || ph < .14;
+      if (ok) { hits++; heart.classList.remove("pop"); void heart.offsetWidth; heart.classList.add("pop"); cnt.textContent = hits + " / " + need; if (hits >= need) T.push(setTimeout(() => c.finish("win"), 300)); }
+      else { bad++; st.classList.remove("shake"); void st.offsetWidth; st.classList.add("shake"); if (bad >= 4) { bad = 0; if (!c.miss()) return; } }
+    };
+    T.push(setTimeout(() => { if (!c.isOver()) c.finish(hits >= need ? "win" : "lose"); }, 45000));
+  };
+
+  /* 3 · 擦雾显字 */
+  MG_T.m112_fog = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.wipe, 0);
+    const wrap = el("div", "fg"); const word = el("div", "fw", tx(G.secret)); const cv = el("canvas"); wrap.append(word, cv); c.body.append(wrap);
+    const W = 320, H = 150; cv.width = W * 2; cv.height = H * 2; const x = cv.getContext("2d");
+    x.scale(2, 2); const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "rgba(206,214,230,.97)"); g.addColorStop(1, "rgba(160,170,200,.97)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    for (let i = 0; i < 40; i++) { x.fillStyle = "rgba(255,255,255," + (Math.random() * .25) + ")"; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 8, 0, 7); x.fill(); }
+    x.globalCompositeOperation = "destination-out"; x.lineCap = "round"; x.lineJoin = "round"; x.lineWidth = 34;
+    let down = false, last = null, wiped = 0, asked = false;
+    const pos = e => { const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; return [(p.clientX - r.left) * W / r.width, (p.clientY - r.top) * H / r.height]; };
+    const move = e => { if (!down || asked) return; e.preventDefault(); const p = pos(e); x.beginPath(); x.moveTo(...(last || p)); x.lineTo(...p); x.stroke(); last = p; if (++wiped % 12 === 0) checkClear(); };
+    const checkClear = () => { const d = x.getImageData(0, 0, cv.width, cv.height).data; let clear = 0, tot = 0; for (let i = 3; i < d.length; i += 64) { tot++; if (d[i] < 40) clear++; } if (clear / tot > .55) ask(); };
+    cv.addEventListener("pointerdown", e => { down = true; last = pos(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+    cv.addEventListener("pointermove", move); addEventListener("pointerup", () => { down = false; last = null; });
+    function ask() {
+      if (asked) return; asked = true; cv.style.transition = "opacity .5s"; cv.style.opacity = "0";
+      T.push(setTimeout(() => { wrap.classList.add("small"); sub.textContent = tx(U.what);
+        const opts = (G.opts || []).map((o, i) => ({ o, i })); const box = el("div", "fo");
+        sh(opts).forEach(({ o, i }) => { const b = el("button", "row"); b.append(el("span", "", tx(o))); b.onclick = () => { if (c.isOver()) return; if (i === G.ans) c.finish("win"); else { b.classList.add("bad"); c.miss(); } }; box.append(b); });
+        word.style.display = "none"; c.body.append(box); }, 1400));
+    }
+  };
+
+  /* 4 · 连星描线 */
+  MG_T.m112_trace = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.order, 40);
+    const pts = G.pts || [], labels = G.labels || [];
+    const NS = "http://www.w3.org/2000/svg", sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 100 70"); sv.classList.add("tr");
+    const path = document.createElementNS(NS, "polyline"); path.setAttribute("class", "tl"); sv.append(path);
+    let at = 0; const done2 = [];
+    const dots = pts.map((p, i) => {
+      const g = document.createElementNS(NS, "g"); g.setAttribute("class", "td" + (i === 0 ? " nx" : ""));
+      const ci = document.createElementNS(NS, "circle"); ci.setAttribute("cx", p[0]); ci.setAttribute("cy", p[1] * .7); ci.setAttribute("r", 3.2);
+      const hit = document.createElementNS(NS, "circle"); hit.setAttribute("cx", p[0]); hit.setAttribute("cy", p[1] * .7); hit.setAttribute("r", 7); hit.setAttribute("class", "th");
+      g.append(ci, hit);
+      if (labels[i]) { const t = document.createElementNS(NS, "text"); t.setAttribute("x", p[0]); t.setAttribute("y", p[1] * .7 + 8); t.textContent = tx(labels[i]); g.append(t); }
+      g.addEventListener("click", () => {
+        if (c.isOver()) return;
+        if (i === at) { g.classList.remove("nx"); g.classList.add("ok"); done2.push(p[0] + "," + (p[1] * .7)); path.setAttribute("points", done2.join(" ")); at++; if (dots[at]) dots[at].classList.add("nx"); if (at === pts.length) T.push(setTimeout(() => c.finish("win"), 400)); }
+        else if (!g.classList.contains("ok")) { g.classList.add("bad"); T.push(setTimeout(() => g.classList.remove("bad"), 400)); if (c.miss()) { at = 0; done2.length = 0; path.setAttribute("points", ""); dots.forEach((d, k) => { d.classList.remove("ok"); d.classList.toggle("nx", k === 0); }); } }
+      });
+      sv.append(g); return g;
+    });
+    c.body.append(sv);
+  };
+
+  /* 5 · 转动印章 */
+  const GLYPH = {
+    owl: '<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="36" cy="44" r="9" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="64" cy="44" r="9" fill="none" stroke="currentColor" stroke-width="5"/><path d="M44 62 L50 70 L56 62" fill="none" stroke="currentColor" stroke-width="5"/><path d="M26 22 L36 32 M74 22 L64 32" stroke="currentColor" stroke-width="5"/>',
+    moon: '<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/><path d="M60 22 A28 28 0 1 0 60 78 A22 22 0 1 1 60 22 Z" fill="currentColor"/><circle cx="70" cy="34" r="3" fill="currentColor"/><circle cx="76" cy="56" r="2" fill="currentColor"/>',
+    rose: '<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 30 C62 30 66 42 58 50 C66 58 58 70 50 64 C42 70 34 58 42 50 C34 42 38 30 50 30 Z" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 64 L50 84 M50 74 L40 68" stroke="currentColor" stroke-width="5"/>',
+    key: '<circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="36" cy="40" r="11" fill="none" stroke="currentColor" stroke-width="5"/><path d="M44 48 L72 76 M60 64 L66 58 M66 70 L72 64" stroke="currentColor" stroke-width="5"/>'
+  };
+  MG_T.m112_seal = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.rot, 45);
+    const n = G.size === 3 ? 3 : 2, glyph = GLYPH[G.glyph] || GLYPH.owl, grid = el("div", "sl"); grid.style.gridTemplateColumns = "repeat(" + n + ",1fr)";
+    const rot = [], turns = []; let moves = 0;
+    for (let i = 0; i < n * n; i++) {
+      let r = [1, 2, 3][Math.floor(Math.random() * 3)]; if (i === 0 && n === 2) r = 2; rot.push(r); turns.push(r);
+      const cell = el("button", "sc"); const cx = (i % n) * 100 / n, cy = Math.floor(i / n) * 100 / n;
+      cell.innerHTML = '<svg viewBox="' + cx + " " + cy + " " + 100 / n + " " + 100 / n + '">' + glyph + "</svg>";
+      cell.style.transform = "rotate(" + r * 90 + "deg)";
+      cell.onclick = () => { if (c.isOver()) return; rot[i] = (rot[i] + 1) % 4; moves++; turns[i]++; cell.style.transform = "rotate(" + turns[i] * 90 + "deg)"; if (rot.every(v => v === 0)) { grid.classList.add("whole"); T.push(setTimeout(() => c.finish("win"), 600)); } };
+      grid.append(cell);
+    }
+    c.body.append(grid);
+  };
+
+  /* 6 · 接住落物 */
+  MG_T.m112_catch = function (A, G, sub, done, T) {
+    const c = shell(A, G, sub, done, T, U.catchI, 30);
+    const need = G.need || 8, good = G.good || "✨", bads = [].concat(G.bad || "💧");
+    const fld = el("div", "cf"), sc = el("small", "", "0 / " + need); c.body.append(fld, sc);
+    let got = 0, oops = 0;
+    const spawn = () => {
+      if (c.isOver()) return;
+      const isGood = Math.random() < .62, it = el("button", "cfi" + (isGood ? " g" : ""), isGood ? good : bads[Math.floor(Math.random() * bads.length)]);
+      it.style.left = (6 + Math.random() * 80) + "%"; it.style.animationDuration = (2.6 + Math.random() * 1.6) + "s";
+      it.onclick = () => { if (c.isOver()) return; it.remove(); if (isGood) { got++; sc.textContent = got + " / " + need; if (got >= need) c.finish("win"); } else { oops++; fld.classList.remove("shake"); void fld.offsetWidth; fld.classList.add("shake"); if (oops >= 3) { oops = 0; c.miss(); } } };
+      it.addEventListener("animationend", () => it.remove());
+      fld.append(it);
+    };
+    for (let i = 0; i < 40; i++) T.push(setTimeout(spawn, 300 + i * 650));
+  };
+
+  /* ---------- 样式 ---------- */
+  const css = el("style");
+  css.textContent = [
+    ".m112 .m112b{display:flex;flex-direction:column;gap:10px;align-items:stretch}",
+    ".m112 .hint{min-height:1.2em;margin:0;font-size:12.5px;color:#ff9fbf;text-align:center}",
+    ".m112 .lp{display:flex;justify-content:space-between;gap:8px;padding:8px 0}.m112 .lp.busy{pointer-events:none}",
+    ".m112 .lamp{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:#e9e1ff;font-size:12px;cursor:pointer}",
+    ".m112 .lamp i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a3150,#1b1528);border:2px solid var(--c);box-shadow:0 0 0 0 var(--c);transition:all .18s}",
+    ".m112 .lamp.on i{background:radial-gradient(circle at 50% 40%,#fff,var(--c));box-shadow:0 0 26px 6px var(--c)}.m112 .lamp.bad i{border-color:#ff5f7a;box-shadow:0 0 18px 4px #ff5f7a}",
+    ".m112 .ps{position:relative;height:170px;display:grid;place-items:center}.m112 .ps b{font-size:54px;position:relative;z-index:2}.m112 .ps b.pop{animation:m112pop .3s}",
+    ".m112 .ps .ring{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid #ff8fb1;opacity:0}.m112 .ps.run .ring{animation:m112ring linear infinite}",
+    ".m112 .ps small{position:absolute;bottom:4px;color:#cdbdf5}.m112 .shake{animation:m112shake .3s}",
+    ".m112 .fg{position:relative;height:150px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#241c38,#3b2a4d);transition:height .4s}.m112 .fg.small{height:0}",
+    ".m112 .fg canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}",
+    ".m112 .fw{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-family:Fraunces,Georgia,'Songti SC',serif;font-size:20px;color:#ffd9ea;text-shadow:0 0 14px rgba(255,143,177,.8)}",
+    ".m112 .fo{display:flex;flex-direction:column;gap:8px}.m112 .row.bad{border-color:#ff5f7a}",
+    ".m112 svg.tr{width:100%;background:radial-gradient(ellipse at 50% 0,#2c2350,#120e20);border-radius:14px}",
+    ".m112 .tl{fill:none;stroke:#ffd27a;stroke-width:.9;stroke-linecap:round;filter:drop-shadow(0 0 1.5px #ffd27a)}",
+    ".m112 .td circle{fill:#8f86b8;transition:all .2s}.m112 .td .th{fill:transparent;cursor:pointer}.m112 .td.nx circle:first-child{fill:#fff;animation:m112tw 1s infinite}",
+    ".m112 .td.ok circle:first-child{fill:#ffd27a}.m112 .td.bad circle:first-child{fill:#ff5f7a}.m112 .td text{font-size:3.6px;fill:#cdbdf5;text-anchor:middle}",
+    ".m112 .sl{display:grid;gap:3px;width:220px;max-width:100%;margin:6px auto;color:#f0b77e}.m112 .sl.whole{gap:0;filter:drop-shadow(0 0 10px #f0b77e)}",
+    ".m112 .sc{aspect-ratio:1;padding:0;color:inherit;border:1px solid #4b3d73;background:#1a1530;border-radius:6px;transition:transform .25s;cursor:pointer}.m112 .sc svg{width:100%;height:100%;display:block}",
+    ".m112 .cf{position:relative;height:230px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#1b1530,#2b1f3d)}",
+    ".m112 .cfi{position:absolute;top:-40px;font-size:28px;background:none;border:0;cursor:pointer;animation:m112fall linear forwards;filter:grayscale(.3)}.m112 .cfi.g{filter:drop-shadow(0 0 8px #ffd27a)}",
+    "@keyframes m112ring{0%{transform:scale(1.6);opacity:0}30%{opacity:.9}88%{transform:scale(.55);opacity:1}100%{transform:scale(.45);opacity:0}}",
+    "@keyframes m112pop{50%{transform:scale(1.25)}}@keyframes m112shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}",
+    "@keyframes m112tw{50%{r:4.4}}@keyframes m112fall{to{top:240px}}"
+  ].join("");
+  document.head.appendChild(css);
+
+  /* ---------- 《午夜妖契》24 个剧情小游戏（每章 2 个） ---------- */
+  const NAMES = [["Riven", "Riven", "リヴェン", "리븐", "Riven"], ["Ash", "Ash", "アッシュ", "애쉬", "Ash"], ["Silas", "Silas", "サイラス", "사일러스", "Silas"], ["Noel", "Noel", "ノエル", "노엘", "Noel"]];
+  const C4 = ["#f0b77e", "#c9d6e3", "#9b7bd8", "#8fd3ff"];
+  const G = (id, tpl, t, p, more) => Object.assign({ id: "m112_m128_" + id, tpl, t, zh: t[0], en: t[1], p, pz: p[0], pe: p[1], a: "", b: "", kw: [] }, more || {});
+  const games = [
+    G("c01a", "m112_lamps", ["点亮四枚灯符", "Light the Four Lamps", "四つの灯を灯す", "네 개의 등불 밝히기", "Enciende las cuatro lámparas"],
+      ["四盏灯会按顺序亮一遍。记住顺序，照着点亮它们。", "The four lamps will flash in order. Remember it and light them the same way.", "四つの灯が順番に光る。順番を覚えて、同じように灯して。", "네 개의 등불이 순서대로 빛나. 순서를 기억해서 똑같이 밝혀.", "Las cuatro lámparas brillarán en orden. Recuérdalo y enciéndelas igual."],
+      { lamps: NAMES, colors: C4, len: 4 }),
+    G("c01b", "m112_fog", ["擦开镜廊的雾", "Clear the Mirror", "鏡の曇りを拭う", "거울의 김 닦기", "Despeja el espejo"],
+      ["镜子里的男人在雾后对你说了一句话。擦开雾，看清他说什么。", "The man in the mirror said something to you behind the fog. Wipe it away and read it.", "鏡の中の男が、曇りの向こうで何か言った。拭って読んで。", "거울 속 남자가 김 너머로 무언가 말했어. 닦아서 읽어 봐.", "El hombre del espejo te dijo algo tras el vaho. Límpialo y léelo."],
+      { secret: ["别怕。我不会进来。", "Don't be afraid. I won't come in.", "怖がらないで。入らないから。", "무서워하지 마. 들어가지 않을게.", "No tengas miedo. No entraré."],
+        opts: [["别怕。我不会进来。", "Don't be afraid. I won't come in.", "怖がらないで。入らないから。", "무서워하지 마. 들어가지 않을게.", "No tengas miedo. No entraré."], ["快签名。", "Sign it, quickly.", "早く署名して。", "어서 서명해.", "Firma, rápido."], ["你逃不掉。", "You can't escape.", "逃げられない。", "넌 못 도망가.", "No puedes escapar."]], ans: 0 }),
+    G("c02a", "m112_catch", ["接住Ash的早餐", "Catch Ash's Breakfast", "アッシュの朝ごはん", "애쉬의 아침밥 받기", "Atrapa el desayuno de Ash"],
+      ["Ash一边煎蛋一边把食材抛给你。接住鸡蛋，别接到滚烫的铁锅盖。", "Ash tosses ingredients your way while he cooks. Catch the eggs, not the hot pan lids.", "アッシュが料理しながら食材を投げてくる。卵を受け止めて、熱い鍋蓋は避けて。", "애쉬가 요리하며 재료를 던져. 달걀만 받고 뜨거운 냄비 뚜껑은 피해.", "Ash te lanza ingredientes mientras cocina. Atrapa los huevos, no las tapas calientes."],
+      { good: "🥚", bad: ["🍳", "🔥"], need: 8 }),
+    G("c02b", "m112_seal", ["拼回猫头鹰火漆印", "Restore the Owl Seal", "フクロウの封蝋", "부엉이 봉랍 맞추기", "Restaura el sello del búho"],
+      ["地图角落的火漆印裂成了几块。把碎片转正，看清是谁的印章。", "The wax seal on the map's corner has cracked. Turn the pieces upright to see whose seal it is.", "地図の隅の封蝋が割れている。欠片を正しく回して、誰の印か確かめて。", "지도 모서리의 봉랍이 갈라졌어. 조각을 돌려 누구의 인장인지 확인해.", "El sello de cera del mapa se ha roto. Gira las piezas para ver de quién es."],
+      { size: 2, glyph: "owl" }),
+    G("c03a", "m112_pulse", ["陪他稳住呼吸", "Steady His Breathing", "呼吸を合わせて", "숨을 맞춰 줘", "Calma su respiración"],
+      ["月圆让Ash快撑不住了。光圈落到心上时点一下，在不靠近他的距离，陪他把呼吸放慢。", "The full moon is pulling at Ash. Tap as the ring lands on the heart and help him slow his breathing — from where you stand.", "満月がアッシュを揺さぶる。輪がハートに重なったらタップして、離れた場所から一緒に呼吸を落ち着かせて。", "보름달이 애쉬를 흔들고 있어. 고리가 하트에 닿을 때 눌러서, 다가가지 않은 채 함께 숨을 고르게 해 줘.", "La luna llena tira de Ash. Toca cuando el anillo llegue al corazón y ayúdalo a calmar su respiración desde donde estás."],
+      { beats: 6, bpm: 66, icon: "🤍" }),
+    G("c03b", "m112_trace", ["循月光走到喷泉", "Follow the Moonlight", "月光をたどる", "달빛 따라가기", "Sigue la luz de luna"],
+      ["月光落在庭院的石板上。按顺序连起光点，走到干涸的喷泉边。", "Moonlight falls on the courtyard stones. Connect the points in order to reach the dry fountain.", "月光が中庭の石畳に落ちる。順番に光をつないで、涸れた噴水へ。", "달빛이 정원 돌길에 떨어진다. 순서대로 빛을 이어 마른 분수까지 가.", "La luz de luna cae sobre las losas. Une los puntos en orden hasta la fuente seca."],
+      { pts: [[10, 85], [24, 62], [40, 72], [52, 48], [68, 58], [80, 32], [90, 14]], labels: [, , , , , , ["喷泉", "Fountain", "噴水", "분수", "Fuente"]] }),
+    G("c04a", "m112_fog", ["擦开梦里的日历", "The Calendar in the Dream", "夢の中の暦", "꿈속의 달력", "El calendario del sueño"],
+      ["梦里那段记忆的墙上挂着日历，蒙着灰。擦开它，看清是哪一年。", "A dusty calendar hangs on the wall in the dream. Wipe it clean and read the year.", "夢の記憶の壁に、埃をかぶった暦がある。拭いて、何年か読んで。", "꿈속 기억의 벽에 먼지 낀 달력이 걸려 있어. 닦아서 몇 년인지 읽어.", "En la pared del sueño cuelga un calendario polvoriento. Límpialo y lee el año."],
+      { secret: ["1925年10月31日", "October 31, 1925", "1925年10月31日", "1925년 10월 31일", "31 de octubre de 1925"],
+        opts: [["1925年10月31日", "October 31, 1925", "1925年10月31日", "1925년 10월 31일", "31 de octubre de 1925"], ["2026年10月31日", "October 31, 2026", "2026年10月31日", "2026년 10월 31일", "31 de octubre de 2026"], ["1952年3月13日", "March 13, 1952", "1952年3月13日", "1952년 3월 13일", "13 de marzo de 1952"]], ans: 0 }),
+    G("c04b", "m112_seal", ["把颠倒的梦转正", "Turn the Dream Upright", "逆さの夢を戻す", "뒤집힌 꿈 바로잡기", "Endereza el sueño"],
+      ["梦里的宅子是倒过来的。把月亮印记的碎片转正，找到出口。", "The house in the dream is upside down. Turn the moon sigil's pieces upright to find the way out.", "夢の屋敷は逆さまだ。月の印の欠片を正しく回して出口を見つけて。", "꿈속 저택은 거꾸로야. 달 문양 조각을 바로 돌려 출구를 찾아.", "La casa del sueño está al revés. Endereza las piezas del sello lunar para encontrar la salida."],
+      { size: 3, glyph: "moon" }),
+    G("c05a", "m112_pulse", ["踩准舞曲的拍子", "Keep the Waltz Time", "ワルツの拍子", "왈츠 박자 맞추기", "Al compás del vals"],
+      ["戴面具的宾客在你身边旋转。光圈落到中心时踩下一步，别被人群卷走。", "Masked guests whirl around you. Step as the ring reaches the center so the crowd doesn't sweep you away.", "仮面の客があなたの周りを回る。輪が中心に重なったら一歩踏み出して、人波に流されないで。", "가면 쓴 손님들이 네 주위를 돈다. 고리가 가운데 닿을 때 한 걸음, 인파에 휩쓸리지 마.", "Los invitados enmascarados giran a tu alrededor. Da un paso cuando el anillo llegue al centro para que la multitud no te arrastre."],
+      { beats: 6, bpm: 84, icon: "🎭" }),
+    G("c05b", "m112_catch", ["接住飘落的狐火", "Catch the Falling Foxfire", "舞い落ちる狐火", "떨어지는 여우불 받기", "Atrapa el fuego zorro"],
+      ["舞厅的烛火正一盏盏变蓝。接住Riven的金色狐火，避开冰冷的蓝焰。", "The ballroom candles are turning blue one by one. Catch Riven's golden foxfire and avoid the cold blue flames.", "舞踏室の灯が青に変わっていく。リヴェンの金の狐火を受け止め、冷たい青い炎は避けて。", "무도회장 촛불이 하나씩 파랗게 변해. 리븐의 금빛 여우불만 받고 차가운 푸른 불꽃은 피해.", "Las velas del salón se vuelven azules. Atrapa el fuego dorado de Riven y evita las llamas azules."],
+      { good: "🔥", bad: ["💠", "🕯️"], need: 9 }),
+    G("c06a", "m112_trace", ["渡鸦的航线", "The Raven's Route", "ワタリガラスの航路", "까마귀의 항로", "La ruta del cuervo"],
+      ["Noel每天早上都飞同一条航线。按顺序连起灯塔、码头和镇子，画出他的路。", "Noel flies the same route every morning. Connect the lighthouse, docks and town in order to trace it.", "ノエルは毎朝同じ航路を飛ぶ。灯台、波止場、町を順につないで道を描いて。", "노엘은 매일 아침 같은 길을 날아. 등대, 부두, 마을을 순서대로 이어 길을 그려.", "Noel vuela la misma ruta cada mañana. Une el faro, el muelle y el pueblo en orden."],
+      { pts: [[12, 70], [30, 30], [50, 55], [66, 22], [86, 48]], labels: [["宅子", "House", "屋敷", "저택", "Casa"], ["灯塔", "Lighthouse", "灯台", "등대", "Faro"], ["码头", "Docks", "波止場", "부두", "Muelle"], ["渔船", "Boats", "漁船", "어선", "Barcas"], ["镇子", "Town", "町", "마을", "Pueblo"]] }),
+    G("c06b", "m112_catch", ["接住他的羽毛", "Catch His Feathers", "彼の羽根を受け止めて", "그의 깃털 받기", "Atrapa sus plumas"],
+      ["窗外一阵风，把Noel的羽毛吹得满桌都是。接住黑羽毛，别碰到蜡烛和图钉。", "A gust from the window scatters Noel's feathers across the desk. Catch the black feathers — not the candles or the pins.", "窓からの風で、ノエルの羽根が机に散らばる。黒い羽根を受け止めて、蝋燭と画鋲は避けて。", "창밖 바람에 노엘의 깃털이 책상에 흩어진다. 검은 깃털만 받고, 촛불과 압정은 피해.", "Una ráfaga esparce las plumas de Noel por el escritorio. Atrapa las plumas negras, no las velas ni las chinchetas."],
+      { good: "🪶", bad: ["🕯️", "📌"], need: 8 }),
+    G("c07a", "m112_fog", ["柠檬汁密文", "The Lemon-Juice Clause", "レモン汁の密文", "레몬즙 비밀 조항", "La cláusula escrita con limón"],
+      ["交易书背面一片空白。对着光擦一擦，看清猎人藏起来的代价。", "The back of the contract looks blank. Wipe it against the light to read the price the hunters hid.", "契約書の裏は白紙に見える。光にかざして拭い、狩人が隠した代償を読んで。", "계약서 뒷면은 비어 보여. 빛에 대고 닦아서 사냥꾼이 숨긴 대가를 읽어.", "El reverso del contrato parece en blanco. Frótalo a contraluz y lee el precio oculto."],
+      { secret: ["继承人将永远留守此宅", "The heir shall guard this house forever", "継承人は永遠にこの屋敷を守る", "상속인은 영원히 이 저택을 지킨다", "La heredera custodiará esta casa para siempre"],
+        opts: [["继承人将永远留守此宅", "The heir shall guard this house forever", "継承人は永遠にこの屋敷を守る", "상속인은 영원히 이 저택을 지킨다", "La heredera custodiará esta casa para siempre"], ["继承人可以随时离开", "The heir may leave at any time", "継承人はいつでも去れる", "상속인은 언제든 떠날 수 있다", "La heredera puede irse cuando quiera"], ["四灵将获得自由", "The four spirits go free", "四霊は自由になる", "네 정령은 자유가 된다", "Los cuatro espíritus serán libres"]], ans: 0 }),
+    G("c07b", "m112_seal", ["修正假符阵", "Fix the False Circle", "偽の符陣を正す", "가짜 부적진 바로잡기", "Corrige el círculo falso"],
+      ["地下室的符阵被人故意画歪了。把钥匙印记转正，让陷阱失效。", "Someone drew the basement circle crooked on purpose. Turn the key sigil upright to break the trap.", "地下室の符陣はわざと歪められている。鍵の印を正して罠を解いて。", "지하실 부적진은 일부러 비뚤게 그려졌어. 열쇠 문양을 바로 돌려 함정을 풀어.", "Alguien torció el círculo a propósito. Endereza el sello de la llave para romper la trampa."],
+      { size: 3, glyph: "key" }),
+    G("c08a", "m112_lamps", ["四段记忆的光", "Four Lights of Memory", "四つの記憶の光", "네 기억의 빛", "Cuatro luces de memoria"],
+      ["墙上四团记忆在闪烁。记住它们亮起的顺序，按同样的顺序把记忆还给它们的主人。", "Four memories flicker on the wall. Remember the order they glow, and return them the same way.", "壁の四つの記憶が瞬く。光る順番を覚えて、同じ順で持ち主に返して。", "벽의 네 기억이 깜박여. 빛나는 순서를 기억해 같은 순서로 주인에게 돌려줘.", "Cuatro recuerdos parpadean en la pared. Memoriza el orden y devuélvelos igual."],
+      { lamps: NAMES, colors: C4, len: 5 }),
+    G("c08b", "m112_pulse", ["陪他取回记忆", "Breathe Through It", "記憶が戻るまで", "기억이 돌아올 때까지", "Respira con él"],
+      ["Silas伸手去拿他最坏的那段记忆。光圈落到心上时点一下，陪他一起呼吸，直到记忆回来。", "Silas reaches for his worst memory. Tap as the ring lands on the heart and breathe with him until it comes back.", "サイラスが最悪の記憶に手を伸ばす。輪がハートに重なったらタップして、記憶が戻るまで一緒に呼吸して。", "사일러스가 가장 나쁜 기억에 손을 뻗는다. 고리가 하트에 닿을 때 눌러서, 기억이 돌아올 때까지 함께 숨 쉬어 줘.", "Silas alcanza su peor recuerdo. Toca cuando el anillo llegue al corazón y respira con él hasta que vuelva."],
+      { beats: 7, bpm: 60, icon: "💜" }),
+    G("c09a", "m112_catch", ["接住正在消失的东西", "Catch What's Disappearing", "消えていくものを", "사라지는 것 붙잡기", "Atrapa lo que desaparece"],
+      ["宅子正在忘记他们。接住他们留下的东西——纽扣、羽毛、银铃——别接空白的影子。", "The house is forgetting them. Catch what they left behind — button, feather, bell — not the blank shadows.", "屋敷が彼らを忘れていく。ボタン、羽、鈴…残されたものを受け止めて。空白の影は避けて。", "저택이 그들을 잊고 있어. 단추, 깃털, 방울… 남긴 것을 받고 빈 그림자는 피해.", "La casa los está olvidando. Atrapa lo que dejaron —botón, pluma, campanilla—, no las sombras vacías."],
+      { good: "✨", bad: ["🌫️", "▫️"], need: 10 }),
+    G("c09b", "m112_lamps", ["记住每一个名字", "Remember Every Name", "すべての名前を覚えて", "모든 이름을 기억해", "Recuerda cada nombre"],
+      ["午夜的钟声会抹去记忆。记住名字亮起的顺序，一个都别漏。", "The midnight bells erase memory. Remember the order the names light up — miss none.", "真夜中の鐘が記憶を消す。名前が灯る順番を覚えて、一つも逃さないで。", "자정의 종이 기억을 지워. 이름이 빛나는 순서를 기억해, 하나도 놓치지 마.", "Las campanadas borran la memoria. Recuerda el orden de los nombres, sin olvidar ninguno."],
+      { lamps: NAMES, colors: C4, len: 6 }),
+    G("c10a", "m112_seal", ["重铸新契约的印", "Seal the New Covenant", "新しい契約の印", "새 계약의 인장", "Sella el nuevo pacto"],
+      ["新契约需要一枚新的印。把玫瑰印记的碎片拼正，没有主人，也没有锁。", "The new covenant needs a new seal. Turn the rose sigil's pieces upright — no master, no lock.", "新しい契約には新しい印が要る。薔薇の印を正して。主人も鍵もいらない。", "새 계약엔 새 인장이 필요해. 장미 문양 조각을 바로 맞춰. 주인도 자물쇠도 없이.", "El nuevo pacto necesita un nuevo sello. Endereza la rosa: sin amo, sin cerrojo."],
+      { size: 3, glyph: "rose" }),
+    G("c10b", "m112_fog", ["照出契约之心", "Reveal the Covenant's Heart", "契約の心臓を照らす", "계약의 심장 비추기", "Revela el corazón del pacto"],
+      ["暗墙后面蒙着一层红雾。擦开它，看清真正的主人是谁。", "A red haze hides what's behind the wall. Wipe it away and see who the true master is.", "隠し壁の向こうに赤い霧。拭って、本当の主人が誰か見て。", "숨은 벽 뒤에 붉은 안개가 있어. 닦아서 진짜 주인이 누군지 봐.", "Una neblina roja oculta el muro. Límpiala y descubre quién es el verdadero amo."],
+      { secret: ["一条不肯结束的规则", "A rule that refuses to end", "終わろうとしない規則", "끝나기를 거부하는 규칙", "Una regla que se niega a terminar"],
+        opts: [["一条不肯结束的规则", "A rule that refuses to end", "終わろうとしない規則", "끝나기를 거부하는 규칙", "Una regla que se niega a terminar"], ["你的姑婆", "Your great-aunt", "大叔母", "너의 고모할머니", "Tu tía abuela"], ["Vesper", "Vesper", "ヴェスパー", "베스퍼", "Vesper"]], ans: 0 }),
+    G("c11a", "m112_pulse", ["撑住签名的时间", "Hold Time Steady", "署名の時を支えて", "서명할 시간을 붙잡아", "Sostén el tiempo"],
+      ["契约之心在反扑，钟乱成一片。光圈落到钟上时点一下，稳住时间，让最后一个人签完。", "The covenant's heart fights back and the clock goes wild. Tap as the ring lands on the clock and hold time steady for the last signature.", "契約の心臓が抗い、時計が狂う。輪が時計に重なったらタップして、最後の署名まで時を支えて。", "계약의 심장이 반격해 시계가 미쳐 돈다. 고리가 시계에 닿을 때 눌러서, 마지막 서명까지 시간을 붙잡아.", "El corazón del pacto contraataca y el reloj enloquece. Toca cuando el anillo llegue al reloj y sostén el tiempo hasta la última firma."],
+      { beats: 8, bpm: 90, icon: "🕰️" }),
+    G("c11b", "m112_trace", ["连起四个签名", "Join the Four Signatures", "四つの署名をつなぐ", "네 서명 잇기", "Une las cuatro firmas"],
+      ["四个人各自签下了名字。按签名的顺序把它们连起来，让新契约生效。", "Each of them has signed. Connect the names in the order they signed to bring the new covenant to life.", "四人がそれぞれ署名した。署名した順につないで、新しい契約を発効させて。", "네 사람이 각자 서명했어. 서명한 순서대로 이어 새 계약을 완성해.", "Cada uno ha firmado. Une los nombres en el orden en que firmaron para activar el pacto."],
+      { pts: [[20, 30], [70, 25], [80, 75], [30, 80]], labels: [NAMES[3], NAMES[2], NAMES[1], NAMES[0]] }),
+    G("c12a", "m112_catch", ["收集温室的花瓣", "Gather the Greenhouse Petals", "温室の花びら", "온실 꽃잎 모으기", "Recoge los pétalos"],
+      ["温室的玫瑰开满了玻璃墙。接住飘落的花瓣，做一个给明年春天的书签。", "The roses fill the greenhouse glass. Catch the falling petals for a bookmark for next spring.", "温室の薔薇がガラスいっぱいに咲いた。舞う花びらを受け止めて、来年の春の栞を作って。", "온실 장미가 유리벽 가득 피었어. 떨어지는 꽃잎을 받아 내년 봄 책갈피를 만들어.", "Las rosas llenan el invernadero. Atrapa los pétalos para un marcapáginas de primavera."],
+      { good: "🌸", bad: ["🐝", "🍂"], need: 10 }),
+    G("c12b", "m112_trace", ["画出你们的星图", "Draw Your Constellation", "あなたたちの星座", "너희의 별자리", "Dibuja vuestra constelación"],
+      ["屋顶上的夜空很干净。把五颗星连起来，画出一个只属于这个家的星座。", "The sky over the roof is clear. Connect five stars into a constellation that belongs only to this home.", "屋根の上の夜空は澄んでいる。五つの星をつないで、この家だけの星座を描いて。", "지붕 위 밤하늘이 맑아. 다섯 별을 이어 이 집만의 별자리를 그려.", "El cielo sobre el tejado está despejado. Une cinco estrellas en una constelación solo de este hogar."],
+      { pts: [[50, 12], [22, 40], [36, 82], [64, 82], [78, 40]], labels: [["你", "You", "あなた", "너", "Tú"], NAMES[0], NAMES[1], NAMES[2], NAMES[3]] })
+  ];
+  window.MG168.reg(games);
+  window.M128G = games;
+})();
+
+/* ===== app169 · 2026-11-29 拍贴机「AI 暧昧合照」入口卡加四张示例图 =====
+   老板生成的四个姿势示例（搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵），女性向和 BL 各一套，放在 art/booth/booth.json（八张 256×256 小图，打开拍贴机时才加载，不进主包）。
+   按用户的取向（S.or === "bl"）切换；图片加载失败就整排隐藏，卡片照常可用。 */
+(function () {
+  "use strict";
+  if (typeof boothOpen !== "function") return;
+  const CAP = ["come closer", "stolen kiss", "eyes on me", "all yours tonight"];
+  let PICS = null;
+  const load = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  async function strip() {
+    const card = document.querySelector("#s-booth .bt166ai"); if (!card || card.querySelector(".bt169")) return;
+    const P = await load(); if (!P || card.querySelector(".bt169")) return;
+    const set = (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf";
+    const row = document.createElement("span"); row.className = "bt169";
+    row.innerHTML = CAP.map((c, i) => '<i><img src="' + (P[set + "_" + (i + 1)] || "") + '" alt="" loading="lazy" decoding="async"><em>' + c + "</em></i>").join("");
+    let bad = 0; row.querySelectorAll("img").forEach(im => im.addEventListener("error", () => { im.parentNode.remove(); if (++bad >= 4) row.remove(); }));
+    card.insertBefore(row, card.firstChild);
+  }
+  const _open = boothOpen;
+  boothOpen = async function () { const r = await _open.apply(this, arguments); strip().catch(() => {}); return r; };
+  const st = document.createElement("style");
+  st.textContent = ".bt166ai .bt169{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 10px;width:100%}" +
+    ".bt166ai .bt169 i{position:relative;display:block;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#2a1830}" +
+    ".bt166ai .bt169 img{width:100%;height:100%;object-fit:cover;object-position:42% 28%;display:block}" +
+    ".bt166ai .bt169 em{position:absolute;left:4px;right:4px;bottom:3px;font:italic 700 9px/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);text-align:left;letter-spacing:0}";
+  document.head.appendChild(st);
+})();
+
+/* ===== app170 · 2026-11-29 拍贴机首页重做 =====
+   2026-11-29 补：示例图按角色选套（女性角色用 GL 套，见 app171 boothSet）；AI 卡片里可以加入自己的照片，合照里的另一个人就是你。
+   老板反馈：页面很 low；搜索框外面多一条白边；头像下面有一条灰色滚动条；「AI 暧昧合照」卡片文字排版乱（「| 4 张」被挤到下一行）；
+   下面六个相框预览里根本看不到「搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵」，只是他的立绘重复四次。
+   现在整页重新排：
+     ① 和谁拍：自绘的搜索框（不再用全局 .inp，没有白边）+ 男/女/全部分段按钮 + 横向头像条（隐藏滚动条）。
+     ② AI 暧昧合照：2×2 四张姿势示例（每张标中文姿势名），下面一行说明 + 一个大按钮，价格写在按钮上。
+     ③ 相框：三列预览，每格都是四个姿势的合照——生成过 AI 合照就用他的，没生成过就用示例图（标「示例」）。
+   点头像 / 点相框 / 点 AI 按钮沿用原来的 data-btc / data-btf / data-bt166ai，后面的拍照、生成、保存流程都不变。 */
+(function () {
+  "use strict";
+  if (typeof boothOpen !== "function" || typeof boothStrip !== "function" || typeof BFR === "undefined") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const TX = {
+    h: ["拍贴机", "Photo Booth", "プリ機", "포토부스", "Fotomatón"],
+    who: ["和谁拍", "Who's in the photo", "誰と撮る？", "누구랑 찍을까", "¿Con quién?"],
+    q: ["搜名字或剧名", "Search a name or story", "名前・作品名で検索", "이름이나 작품 검색", "Busca un nombre o historia"],
+    m: ["男", "Men", "男性", "남자", "Hombres"], f: ["女", "Women", "女性", "여자", "Mujeres"], all: ["全部", "All", "すべて", "전체", "Todos"],
+    none: ["没找到，换个名字试试", "No one found — try another name", "見つかりません", "찾을 수 없어요", "No encontramos a nadie"],
+    ai: ["AI 暧昧合照", "AI couple shots", "AI カップルフォト", "AI 커플 사진", "Fotos de pareja con IA"],
+    aiT: ["和 {n} 贴近拍一组", "Get close with {n}", "{n}と密着ショット", "{n}와 가까이 한 컷", "Acércate a {n}"],
+    aiS: ["用他的脸生成 4 张真人感合照，成功才扣钻石", "4 photoreal shots with his face — you only pay for the ones that work", "彼の顔で4枚生成。成功した分だけ課金", "그의 얼굴로 4장 생성, 성공한 장만 차감", "4 fotos realistas con su cara; solo pagas las que salen bien"],
+    go: ["生成 4 张 · 每张 💎{p}", "Make 4 · 💎{p} each", "4枚生成 · 1枚💎{p}", "4장 만들기 · 장당 💎{p}", "Crear 4 · 💎{p} c/u"],
+    fr: ["选相框", "Pick a frame", "フレームを選ぶ", "프레임 선택", "Elige un marco"],
+    frS: ["点相框后可以上传 4 张自拍，或者在里面生成 AI 合照", "Tap a frame to add 4 selfies, or make AI shots inside", "フレームを選んで自撮り4枚、またはAI生成", "프레임을 눌러 셀카 4장 또는 AI 사진", "Toca un marco para subir 4 selfies o crear fotos con IA"],
+    ex: ["示例", "Sample", "見本", "예시", "Muestra"],
+    me: ["加入我的照片（可选）：合照里的另一个人就是你", "Add my photo (optional) — then the other person is you", "自分の写真を追加（任意）：もう一人があなたに", "내 사진 추가(선택): 다른 한 명이 내가 돼요", "Añade tu foto (opcional): la otra persona serás tú"],
+    meOn: ["已加入你的照片，合照里的另一个人会是你", "Your photo is in — the other person will be you", "あなたの写真で撮影します", "내 사진으로 만들어요", "Usaremos tu foto"]
+  };
+  const POSES = [["搂腰贴脸", "Pulled in close", "抱き寄せ", "허리 감싸기", "Abrazo"], ["差一点吻上", "Almost a kiss", "キス寸前", "키스 직전", "Casi un beso"], ["身后耳语", "Whisper", "耳元で囁く", "귓속말", "Susurro"], ["额头相抵", "Foreheads", "おでこ合わせ", "이마 맞대기", "Frente a frente"]];
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
+  let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
+  let G = null, Q = "";
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
+  document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.btq) Q = e.target.value; }, true);
+
+  const chip = id => '<button data-btc="' + esc2(id) + '" class="b7c' + (id === BT.cid ? " on" : "") + '"><span class="b7a">' + avatar(id, 56) + '</span><b>' + esc2(first(ch(id).n)) + "</b></button>";
+
+  let seq = 0;
+  boothOpen = async function (cid) {
+    const my = ++seq;
+    if (G == null) G = (typeof S !== "undefined" && S.or === "gl") ? "f" : "m";
+    let L = []; try { L = boothChars(); } catch (_) {}
+    const want = cid || BT.cid; if (L.length && (!want || !L.includes(want))) cid = L.find(real) || L[0];
+    if (cid && cid !== BT.cid) BT.ai = null;
+    BT.cid = cid || BT.cid || L[0];
+    const c = (BT.cid && L.length) ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
+    const segs = ["m", "f", "all"].map(g => '<button data-btg="' + g + '" class="' + (G === g ? "on" : "") + '">' + T(TX[g]) + "</button>").join("");
+    screen("s-booth",
+      '<div class="topbar"><button class="ibtn" data-back="1">' + ic("back") + '</button><h2 class="grow" style="font-size:19px;text-align:center">' + T(TX.h) + '</h2><span style="width:40px"></span></div>' +
+      '<div class="scroll b7">' +
+      '<section class="b7s"><h3>' + T(TX.who) + '</h3>' +
+      '<div class="b7find"><label class="b7q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-btq="1" placeholder="' + T(TX.q) + '" value="' + esc2(Q) + '"></label><div class="b7seg">' + segs + '</div></div>' +
+      '<div class="btchars b7row">' + (L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>") + "</div></section>" +
+      (c ? '<section class="b7s"><div class="b7ai"><div class="b7k">✨ ' + T(TX.ai) + '</div><h4>' + T(TX.aiT).replace("{n}", nm) + '</h4>' +
+        '<div class="b7grid" id="b7g">' + POSES.map(p => '<figure><i></i><figcaption>' + T(p) + "</figcaption></figure>").join("") + "</div>" +
+        '<label class="b7me">' + (BT.selfAI ? '<img src="' + BT.selfAI + '" alt=""><span>' + T(TX.meOn) + '</span><button type="button" data-b7mex="1" aria-label="remove">✕</button>' : '<i>📷</i><span>' + T(TX.me) + '</span>') + '<input type="file" accept="image/*" data-b7me="1" hidden></label>' +
+        '<p class="b7sub">' + T(TX.aiS) + '</p><button class="b7go" data-bt166ai="1">' + T(TX.go).replace("{p}", PR()) + "</button></div></section>" : "") +
+      '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
+      BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
+    show("s-booth");
+    const P = await pics(); if (my !== seq) return;
+    const S4 = P ? [1, 2, 3, 4].map(i => P[set() + "_" + i]) : null;
+    const g = document.getElementById("b7g");
+    if (g && S4) g.querySelectorAll("i").forEach((el, i) => { el.style.backgroundImage = "url(" + S4[i] + ")"; });
+    /* 相框预览：有他的 AI 合照就用他的，否则用示例图 */
+    const mine = BT.ai && BT.aiCid === BT.cid && BT.ai.some(Boolean);
+    const keep = { ai: BT.ai, aiCid: BT.aiCid };
+    for (let i = 0; i < BFR.length; i++) {
+      if (my !== seq) return;
+      try {
+        if (!mine && S4) { BT.ai = S4; BT.aiCid = BT.cid; }
+        const cv = await boothStrip(BT.cid, BFR[i], [null, null, null, null], .34);
+        BT.ai = keep.ai; BT.aiCid = keep.aiCid;
+        const el = document.getElementById("btp" + i);
+        if (el) el.innerHTML = '<img src="' + cv.toDataURL("image/jpeg", .82) + '" alt="">' + (!mine && S4 ? '<em class="b7ex">' + T(TX.ex) + "</em>" : "");
+      } catch (_) { BT.ai = keep.ai; BT.aiCid = keep.aiCid; }
+    }
+  };
+  document.addEventListener("change", e => { const t = e.target; if (!t.dataset || !t.dataset.b7me || !t.files || !t.files[0]) return;
+    const f = t.files[0], done = d => { BT.selfAI = d; boothOpen(BT.cid); };
+    if (typeof shrink === "function") shrink(f, done); else { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f); } });
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-b7mex]"); if (!x) return; e.preventDefault(); e.stopPropagation(); BT.selfAI = null; boothOpen(BT.cid); }, true);
+  /* 搜索后原来的代码会把 .btchars 换成旧样式的按钮，这里换回新样式 */
+  new MutationObserver(() => {
+    const row = document.querySelector("#s-booth .b7row"); if (!row || !row.querySelector("button[data-btc]:not(.b7c)")) return;
+    let L = []; try { L = boothChars(); } catch (_) {}
+    row.innerHTML = L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>";
+  }).observe(document.body, { childList: true, subtree: true });
+
+  const st = document.createElement("style");
+  st.textContent = [
+    "#s-booth .b7{padding:0 0 36px}",
+    ".b7s{padding:18px 16px 0}",
+    ".b7s h3{margin:0 0 12px;font-size:15px;font-weight:700;color:#fff;letter-spacing:.01em}",
+    ".b7find{display:flex;gap:10px;align-items:center}",
+    ".b7q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}",
+    ".b7q:focus-within{border-color:rgba(238,111,151,.7)}",
+    ".b7q svg{width:16px;height:16px;flex:none;fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}",
+    ".b7q input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;box-shadow:none;color:#fff;font:15px/1 inherit;padding:0;-webkit-appearance:none;appearance:none}",
+    ".b7q input::placeholder{color:rgba(255,255,255,.4)}",
+    ".b7seg{display:flex;flex:none;padding:3px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}",
+    ".b7seg button{border:0;background:none;color:rgba(255,255,255,.65);font:600 13px/1 inherit;padding:9px 11px;border-radius:9px;cursor:pointer}",
+    ".b7seg button.on{background:#EE6F97;color:#fff}",
+    "#s-booth .b7row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 2px!important;margin:0;scrollbar-width:none;-ms-overflow-style:none}",
+    "#s-booth .b7row::-webkit-scrollbar{display:none}",
+    ".b7c{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;background:none;border:0;padding:0;color:rgba(255,255,255,.75);cursor:pointer}",
+    ".b7a{display:block;border-radius:50%;padding:2px;border:2px solid transparent;transition:border-color .2s}",
+    ".b7a img,.b7a>*{display:block;border-radius:50%}",
+    ".b7c.on .b7a{border-color:#EE6F97}",
+    ".b7c b{font-size:11.5px;font-weight:600;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".b7c.on b{color:#fff}",
+    ".b7none{margin:6px 0;font-size:13px;color:rgba(255,255,255,.5)}",
+    ".b7ai{padding:16px;border-radius:20px;background:linear-gradient(160deg,#3a1630,#1c1024 70%);border:1px solid rgba(238,111,151,.35)}",
+    ".b7k{font-size:12px;font-weight:700;color:#F6D3AE;letter-spacing:.04em}",
+    ".b7ai h4{margin:6px 0 14px;font-size:20px;line-height:1.25;font-weight:700;color:#fff;font-family:Fraunces,Georgia,'Songti SC',serif}",
+    ".b7grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
+    ".b7grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#2a1830}",
+    ".b7grid i{position:absolute;inset:0;background:#2a1830 center/cover no-repeat}",
+    ".b7grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(20,6,18,.85))}",
+    ".b7me{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(246,211,174,.45);background:rgba(255,255,255,.04);cursor:pointer;font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}",
+    ".b7me i{font-style:normal;font-size:20px}",
+    ".b7me img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
+    ".b7me span{flex:1;min-width:0}",
+    ".b7me button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}",
+    ".b7sub{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62)}",
+    ".b7s>.b7sub{margin:-6px 0 12px}",
+    ".b7go{display:block;width:100%;margin-top:12px;height:48px;border:0;border-radius:14px;background:linear-gradient(90deg,#F6C9A0,#EE6F97);color:#2a0c1c;font:700 16px/1 inherit;cursor:pointer}",
+    "#s-booth .b7fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}",
+    "#s-booth .b7fr button{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;color:rgba(255,255,255,.8);cursor:pointer;text-align:center}",
+    "#s-booth .b7fr .btprev{position:relative;aspect-ratio:1/3;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}",
+    "#s-booth .b7fr .btprev img{width:100%;height:100%;object-fit:cover;display:block}",
+    "#s-booth .b7fr b{font-size:12px;font-weight:600}",
+    ".b7ex{position:absolute;top:6px;right:6px;font:700 10px/1 inherit;font-style:normal;padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}",
+    ".b7sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.03),rgba(255,255,255,.09),rgba(255,255,255,.03));background-size:200% 100%;animation:b7sk 1.2s linear infinite}",
+    "@keyframes b7sk{to{background-position:-200% 0}}",
+    "@media (max-width:360px){.b7seg button{padding:9px 8px}}"
+  ].join("");
+  document.head.appendChild(st);
+  window.__booth170 = 1;
+})();
+
+/* ===== app171 · 2026-11-29 拍贴机 AI 合照：照着示例图的姿势生成 =====
+   老板反馈：选了角色以后，实际生成出来的合照根本达不到卡片上示例图的效果。
+   原因：以前只给模型一张角色立绘 + 一段文字描述，模型自己想象姿势和构图，四张都差不多，和示例图对不上。
+   现在用阿里云 wan2.5-i2i 的多图输入（最多 3 张，按顺序是 image 1/2/3）：
+     image 1 = 角色立绘；（可选）image 2 = 用户自己的照片；最后一张 = 这个姿势的示例图（art/booth/pose_<套>_<n>.jpg）。
+   提示词要求「照着最后一张的姿势、构图、光线重拍，只把黑发的那个人换成 image 1 的人（有自拍时另一个人换成用户）」。
+   示例图分三套：女性向（男女）、BL（男男）、选女性角色时用 GL（女女）。示例里「被替换成角色」的始终是黑发的那位。
+   服务端 /api/tts {img:{images:[…]}} 同步支持多图（api/tts.js editStart）。每张成功才扣钻，失败不扣，和原来一样。 */
+(function () {
+  "use strict";
+  if (typeof QIMG_MCP === "undefined" || typeof BT === "undefined" || typeof boothStrip !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  /* 2026-11-29 实测：直接给整张立绘（全身、脸很小），生成的人更像示例图里的男生。先裁出头肩部分再给模型，脸像多了。跨域读不了像素就用原图。 */
+  async function headCrop(src) {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const W = im.naturalWidth, H = im.naturalHeight; let sw = W, sh = Math.round(W * 0.9); if (H / W < 1.2) { sh = H; sw = Math.min(W, Math.round(H / 0.9)); }
+    const sx = Math.round((W - sw) / 2), c = document.createElement("canvas"), k = Math.max(1, 768 / sw); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    c.getContext("2d").drawImage(im, sx, 0, sw, sh, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .9);
+  }
+  window.boothSet = function (cid) { try { const c = ch(cid || BT.cid); if (c && c.g === "f") return "gl"; } catch (_) {} return (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf"; };
+
+  /* 多图：QIMG_MCP 原来只认 input_image，这里加上 input_images */
+  const _call = QIMG_MCP.callTool.bind(QIMG_MCP);
+  QIMG_MCP.callTool = async function (srv, tool, a) {
+    if (!a || !Array.isArray(a.input_images) || !a.input_images.length) return _call(srv, tool, a);
+    const images = []; for (const s of a.input_images.slice(0, 3)) images.push(await qimgShrink(s, 1024));
+    const r = await fetch(QIMG.ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ img: { prompt: String(a.prompt || ""), images } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.task) { const e = new Error(String(j.error || r.status)); e.code = r.status === 429 ? "rate_limited" : "tool_error"; throw e; }
+    for (let i = 0; i < 50; i++) {
+      await new Promise(z => setTimeout(z, 3000)); let p; try { p = await fetch(QIMG.ep + "?imgtask=" + encodeURIComponent(j.task)).then(x => x.json()); } catch (_) { continue; }
+      if (p.state === "success" && p.data) return { content: [{ type: "image", data: p.data, mimeType: p.mime || "image/png" }] };
+      if (p.state === "failed") { const e = new Error(p.err || "edit failed"); e.code = "tool_error"; throw e; }
+    }
+    const e = new Error("edit timeout"); e.code = "tool_error"; throw e;
+  };
+
+  function prompt(set, self) {
+    const man = set === "gl" ? "woman" : "man", role = "dark-haired " + man, ref = self ? 3 : 2;
+    return "Image 1 shows person A (head and shoulders)." + (self ? " Image 2 shows person B." : "") +
+      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " with the same pose, body contact, distance, framing, camera angle, expressions, lighting, curtain and background." +
+      " Replace the " + role + " in image " + ref + " with person A: the " + man + " must clearly be person A, with person A's exact face shape, eyes, nose, jaw, eyebrows, hairstyle and hair color, and must NOT look like the original " + man + " of image " + ref + ". Render person A as a real photorealistic person (not an illustration), keeping the outfit from image " + ref + "." +
+      (self ? " The other person must clearly be person B, with person B's exact face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
+      " Both are adults, fully clothed, tasteful and not explicit. Photorealistic, natural skin texture, sharp faces, no text, no watermark, no extra people.";
+  }
+
+
+  let busy = false;
+  document.addEventListener("click", async e => {
+    const btn = e.target.closest && e.target.closest("[data-btai]"); if (!btn) return;
+    e.stopPropagation(); e.preventDefault();
+    if (busy) return;
+    const cid = BT.cid, c = ch(cid), msg = () => document.querySelector("[data-btaimsg]");
+    const ref = typeof aiRefUrl === "function" ? aiRefUrl(cid) : null;
+    if (!ref || typeof AIG === "undefined" || !AIG.mcp) { toast(T(["这个角色暂时不能生成合照", "Couple shots aren't available for this character yet", "このキャラはまだ撮影できません", "이 캐릭터는 아직 사진을 만들 수 없어요", "Aún no se pueden crear fotos con este personaje"])); return; }
+    if (!S.plus && S.keys < PR()) { if (typeof paySheet === "function") paySheet(); else toast("💎"); return; }
+    busy = true; BT.ai = [null, null, null, null]; BT.aiCid = cid; let ok = 0;
+    const set = boothSet(cid), self = BT.selfAI || null;
+    let refC = ref; try { refC = await headCrop(ref); } catch (_) {}
+    for (let i = 0; i < 4; i++) {
+      const m = msg(); if (m) m.textContent = T(["正在生成第 " + (i + 1) + " / 4 张…", "Making photo " + (i + 1) + " of 4…", (i + 1) + " / 4 枚目を生成中…", (i + 1) + " / 4 장 만드는 중…", "Creando foto " + (i + 1) + " de 4…"]);
+      if (!S.plus && S.keys < PR()) break;
+      const pose = location.origin + "/art/booth/pose_" + set + "_" + (i + 1) + ".jpg";
+      const imgs = self ? [refC, self, pose] : [refC, pose];
+      try {
+        const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_images: imgs, prompt: prompt(set, !!self) }, { cache: false }));
+        if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
+      } catch (err) { console.warn("[booth171]", err); if (i === 0) break; }
+      if (ok) { try { BT.out = await boothStrip(BT.cid, BT.fr, BT.me, .6); const o = document.getElementById("btOut"); if (o) o.innerHTML = '<img src="' + BT.out.toDataURL("image/jpeg", .85) + '" alt="">'; } catch (_) {} }
+    }
+    busy = false; const m = msg(); if (m) m.textContent = "";
+    if (!ok) { BT.ai = null; toast(T(["AI 合照暂时生成不了，没有扣钻石，稍后再试", "Couldn't make the photos right now — no gems used. Try again later.", "今は生成できませんでした。ダイヤは消費していません", "지금은 만들 수 없어요. 다이아는 차감되지 않았어요", "No se pudieron crear ahora; no se usaron gemas"])); return; }
+    toast(T(["生成了 " + ok + " 张合照", ok + " couple photos ready", ok + " 枚できました", ok + "장 완성", ok + " fotos listas"]));
+  }, true);
+  window.__booth171 = 1;
+})();
+
+/* ===== app172 · 2026-11-29 发现页：所有上线的剧都能找到 =====
+   老板反馈：发现页不是所有的剧都展示出来了。
+   原因：发现页只有「MIRU 新剧」（最新 6 部）+ 按标签分的几排（只收 art/official/discover.json 里打过标签的剧）。
+   后台新上线、还没进 discover.json 的剧（这次查到 13 部，比如《复仇的新娘》《余烬之吻》《假恋爱三十天》）哪一排都不在。
+   现在在分类排后面加一排「全部作品」：所有上线的剧都在里面（按恋爱类型筛选；App 里照旧不显示成人作品），新的在前。 */
+(function () {
+  "use strict";
+  if (typeof discMain !== "function" || typeof off94RCard !== "function") return;
+  const z = () => (typeof CL === "function" ? CL() === "zh" : true);
+  /* 2026-11-29 补：「全部作品」不受先导页「不喜欢的元素」影响（以前选了「不喜欢：保护欲」会少掉 12 部），只按恋爱类型筛 */
+  const fit = w => {
+    try {
+      if (typeof orOK !== "function") return !S.or || S.or === "all" || (w.orient || "bg") === S.or;
+      if (typeof prefExcluded !== "function") return orOK(w);
+      const pe = prefExcluded; prefExcluded = () => false;
+      try { return orOK(w); } finally { prefExcluded = pe; }
+    } catch (_) { return true; }
+  };
+  const dm = discMain;
+  discMain = function () {
+    let h = dm.apply(this, arguments);
+    try {
+      const L = ((typeof OFFF94 !== "undefined" && OFFF94.list) || []).filter(fit);
+      if (L.length < 2 || h.indexOf("s172all") >= 0) return h;
+      const ws = L.slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const sh = '<div class="shelf off94s s172all"><div class="shd"><h3>📚 ' + (z() ? "全部作品" : "All stories") + ' <small style="opacity:.6;font-weight:500">' + ws.length + '</small></h3></div><div class="rail2">' +
+        ws.map(w => off94RCard(w).replace(/<span class="rbadge">[^<]*<\/span>/, "")).join("") + "</div></div>";
+      const tpl = document.createElement("template"); tpl.innerHTML = h;
+      const shelves = tpl.content.querySelectorAll(".shelf.off94s");
+      if (shelves.length) { shelves[shelves.length - 1].insertAdjacentHTML("afterend", sh); h = tpl.innerHTML; }
+      else h = sh + h;
+    } catch (_) {}
+    return h;
+  };
+  window.__disc172 = 1;
+})();
+
+/* ===== 2026-11-29 发现页顶部横幅文案 =====
+   老板反馈：发现页写着「67 个免费 AI 回合等你使用」，不对。
+   原因：横幅用的是 unitsLeft() = 免费回合 + 花钻石买的回合 + 旧会员回合，全算成「免费」。11-28 起免费只有 10 句（app164）。
+   现在：还有免费的 → 「还有 N 句免费聊天」；免费用完但有买的回合 → 「剩余 N 个 AI 回合」（不再说免费）；都用完 → 「免费 10 句已用完 · 用钻石购买 AI 回合」。 */
+(function () {
+  "use strict";
+  if (typeof t !== "function" || typeof uState !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const t0 = t;
+  t = function (k, v) {
+    if (k === "dc.bannerH") {
+      try {
+        const u = uState(), fr = Number(u.trial) || 0, paid = (Number(u.pack) || 0) + (Number(u.pl) || 0), i = LI();
+        if (fr > 0) return ["还有 " + fr + " 句免费聊天", fr + " free messages left", "無料チャットあと " + fr + " 回", "무료 채팅 " + fr + "회 남음", "Te quedan " + fr + " mensajes gratis"][i];
+        if (paid > 0) return ["剩余 " + paid + " 个 AI 回合", paid + " AI turns left", "AI ターン残り " + paid, "AI 턴 " + paid + "회 남음", "Te quedan " + paid + " turnos de IA"][i];
+        return ["免费 10 句已用完 · 用钻石购买 AI 回合", "Free messages used · get AI turns with gems", "無料チャットは使い切りました · ダイヤで AI ターンを購入", "무료 채팅을 모두 사용했어요 · 다이아로 AI 턴 구매", "Mensajes gratis agotados · consigue turnos con gemas"][i];
+      } catch (_) {}
+    }
+    return t0.apply(this, arguments);
+  };
+})();
+
+/* V2.2 official manuscripts use the shared native engine; only these works opt in. */
+(function () {
+  'use strict';
+  const works=new Set(['w_scmwzzyizs9e25d81856','w_scmwzzyj6ic3f89e7bbc','w_scmwzzyjclce837623b6']);
+  const on=w=>!!(w&&works.has(w.community));
+  const assets=w=>OFF94.assets[w.community]||{};
+  const data=w=>assets(w).v22;
+  const role=(w,id)=>{const c=ch(id);return data(w)?.characters.find(x=>x.canonical===(c?.n94?.zh||c?.n));};
+  const language=()=>({zh:'Simplified Chinese',en:'English',ja:'Japanese',ko:'Korean',es:'Spanish'})[CL()]||'English';
+  function configure(w){
+    if(!on(w)||!data(w))return;
+    w.pack.nativeV2=1;w.pack.minRoundsPerChapter=0;
+    const ids=names=>(names||[]).map(n=>w.cast.find(id=>(ch(id)?.n94?.zh||ch(id)?.n)===n)).filter(Boolean);
+    for(const id of w.cast){const c=ch(id),r=role(w,id);if(!r)continue;
+      c.v22Role=r.canonical;c.romanceable=r.romanceable;c.voiceId=r.voice;
+      c.n94={zh:r.canonical,en:r.names.en||r.canonical};
+      c.n=r.names[CL()]||r.names.en||r.canonical;
+    }
+    w.leads=w.cast.filter(id=>role(w,id)?.romanceable);
+    for(const c of w.pack.chapters)for(const beats of Object.values(c.beats||{})){
+      function walk(rows){for(const b of rows||[]){if(!Array.isArray(b))continue;const d=b[2];
+        if(b[0]==='sys'&&b[1]==='scene'&&assets(w).scene_present?.[d.bg94])d.nativePresent=ids(assets(w).scene_present[d.bg94]);
+        if(d&&typeof d==='object'){walk(d.then);walk(d.else);for(const o of d.opts||[])walk(o.then);}
+      }}walk(beats);
+    }
+    for(const [k,u] of Object.entries(assets(w))){
+      if(k.startsWith('bgm_')&&typeof u==='string'){
+        (window.BGM_FILES=window.BGM_FILES||{})[k.slice(4)]=u;
+        if(typeof BGM_MOODS!=='undefined')BGM_MOODS[k.slice(4)]={bpm:72,ch:[[60,64,67]],arp:[]};
+      }
+      if(k.startsWith('sfx_')&&typeof u==='string'&&typeof SFX100!=='undefined'){
+        const id=k.slice(4);if(!SFX100.some(x=>x.id===id))SFX100.push({id,zh:k,en:k,L:[],kw:[]});
+        SFX_FILES[id]=u;
+      }
+    }
+  }
+  PARSE.use('three-stories-v22:bindings',{build(next,doc,as){const r=next(doc,as);configure(wd(r&&(r.wid||r)));return r;}});
+  const merge=off94MergeEn;
+  off94MergeEn=function(wid,P){const r=merge.apply(this,arguments),w=wd(wid);configure(w);
+    if(on(w)&&P){for(const [lang,suffix] of [['zh',''],['en','_en'],['ja','_ja'],['ko','_ko'],['es','_es']]){
+      if(typeof imParse!=='function'||!P['script'+suffix])continue;
+      const doc=imParse(P['script'+suffix]);
+      w.pack.chapters.forEach((c,i)=>{c.done163Locales=c.done163Locales||{};c.done163Locales[lang]=doc.done163?.[i]||[];});
+    }}return r;
+  };
+  const names=off94Names;
+  off94Names=function(){const r=names.apply(this,arguments);for(const w of Object.values(S.mine.worlds||{}))configure(w);return r;};
+  const card=castCardFace;
+  castCardFace=function(th,id){const w=wd(th.wid),r=on(w)&&role(w,id);if(!r)return card.apply(this,arguments);
+    return '- id='+id+' · '+(r.names[CL()]||r.names.en||r.canonical)+'. Role: '+(r.public_role?.[CL()]||r.public_role?.en||'')+'. Appearance: '+r.appearance+
+      '\nVoice, habits and boundaries: '+r.voice_and_boundaries+
+      (r.romanceable?'\nA potential romance route, only with explicit player consent.':'\nThis is not a romance route; no courtship or intimacy progression.')+
+      '\nKnowledge comes only from this person’s own experience and evidence actually disclosed in this save. Never infer undisclosed facts from authoring cards or later chapters. No other person can read their thoughts.';
+  };
+  const prompt=packPrompt;
+  packPrompt=function(th){const s=prompt.apply(this,arguments),w=wd(th.wid);if(!on(w)||!data(w))return s;
+    const f=data(w).player?.fields||{};
+    const endings=Object.entries(data(w).contract?.final_flags||{}).filter(([flag])=>th.pk?.flags?.[flag]).map(([flag,rule])=>({flag,intent:rule.intent,effect:rule.effect}));
+    return s+'\nWORK-SPECIFIC PLAYER IDENTITY: '+[f.A02?.content,f.A03?.content,f.A07?.content].filter(Boolean).join(' ')+
+      '\nOnly present characters may speak. Keep the current scene and wait for the player to advance. A game result proves only the recorded interaction; it cannot create evidence, agreement, forgiveness or a romantic commitment. A refusal, request to pause, or independence remains valid after the ending. No unsolicited contact after a declined invitation.'+
+      '\nCONFIRMED ENDING STATE: '+JSON.stringify(endings)+'. Only these actual saved choices establish post-story intent; an empty list establishes none. Post-story contact requires fresh permission and must respect this ending.'+
+      '\nOUTPUT LANGUAGE OVERRIDE: Use natural '+language()+' only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.';
+  };
+  const result=mgResult;
+  mgResult=function(th,d,r){const w=wd(th.wid);if(!on(w))return result.apply(this,arguments);
+    if(!['win','lose','skip'].includes(r))return [];
+    const ledger=th.pk.v22Games=th.pk.v22Games||[];
+    ledger.push({chapter:th.pk.ch,scene:th.pk.nativeScene?.place||th.status?.place||'',game:d.id,result:r,at:Date.now()});
+    if(ledger.length>96)ledger.shift();
+    if(r==='win')pkSet(th,'v22_game_'+th.pk.ch+'_'+(th.pk.mgN||0)+'_win');
+    th.pk.mgN=(th.pk.mgN||0)+1;save();
+    const msg={zh:{win:'互动已完成，继续眼前的事。',lose:'这次没有完成，可以继续剧情。',skip:'已跳过，剧情照常继续。'},en:{win:'Interaction complete. Return to the scene.',lose:'Not completed this time. The story continues.',skip:'Skipped. The story continues.'},ja:{win:'操作が完了しました。場面に戻ります。',lose:'今回は未完了です。物語は続きます。',skip:'スキップしました。物語は続きます。'},ko:{win:'조작을 마쳤습니다. 장면으로 돌아갑니다.',lose:'이번에는 완료하지 못했습니다. 이야기는 계속됩니다.',skip:'건너뛰었습니다. 이야기는 계속됩니다.'},es:{win:'Interacción completada. Vuelve a la escena.',lose:'Esta vez no se completó. La historia continúa.',skip:'Omitido. La historia continúa.'}};
+    return [['n','act',(msg[CL()]||msg.en)[r]]];
+  };
+  if(typeof renderChat==='function'){const render=renderChat;renderChat=function(){const th=S.threads[curT];if(th)configure(wd(th.wid));return render.apply(this,arguments);};}
 })();
 

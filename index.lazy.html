@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="881a636ab9f0 2026-11-28T18:54Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="2ee2c16f5563 2026-11-28T19:24Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -16988,7 +16988,7 @@ VOICE.use('memcall-88',function(next,text,id,onend){try{const th=S.threads[curT]
    official/featured list by title, hook and tags; tapping one installs and opens it. */
 const OFF89={list:[],at:0,busy:null};
 function off89Load(){if(typeof CL0==="undefined"||!CL0.on)return Promise.resolve([]);if(Date.now()-OFF89.at<120000)return Promise.resolve(OFF89.list);
- if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=50").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
+ if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=200").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
 function off89Installed(id){const x=S.off76&&S.off76[id];return !!(x&&wd(x.wid))}
 function off89Card(w){return '<button class="gcard" data-cwork="'+esc(w.id)+'"><div class="art" style="aspect-ratio:3/4">'+(w.cover?'<img src="'+esc(w.cover)+'" alt="">':'<div class="off89ph">📖</div>')+'<span class="dramab">✦ MIRU</span></div>'+
  '<div class="b"><b>'+esc(w.title||"")+'</b><p class="s">'+esc(w.hook||"")+'</p><div class="m">▶ '+fmtN(w.plays||0)+' · ♥ '+fmtN(w.likes||0)+'</div></div></button>'}
@@ -17543,7 +17543,7 @@ const OFFF94 = { list: null, at: 0 };
 async function off94Feed() {
   if (OFFF94.list && Date.now() - OFFF94.at < 120000) return OFFF94.list;
   let L = []; try { L = await off89Load(); } catch (_) {}
-  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=50"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
+  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=200"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
   /* 2026-11-21 性能：素材表 6 路并发取，顺序不变。
      以前是一部一部排队等（40 多部 × 每次一个跨洋往返 ≈ 10 多秒），首页的官方新剧要等全部取完才出来。 */
   const rows = L || [], maps = new Array(rows.length); let next = 0;
@@ -30621,7 +30621,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     commAt = Date.now();
     const seen = new Set(), all = [];
     for (const f of ["featured", "new"]) {
-      try { const r = await fetch("/api/works?feed=" + f + "&limit=50&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
+      try { const r = await fetch("/api/works?feed=" + f + "&limit=200&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
     }
     comm = all;
     const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); }
@@ -35233,6 +35233,28 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     return h;
   };
   window.__disc172 = 1;
+})();
+
+/* ===== 2026-11-29 发现页顶部横幅文案 =====
+   老板反馈：发现页写着「67 个免费 AI 回合等你使用」，不对。
+   原因：横幅用的是 unitsLeft() = 免费回合 + 花钻石买的回合 + 旧会员回合，全算成「免费」。11-28 起免费只有 10 句（app164）。
+   现在：还有免费的 → 「还有 N 句免费聊天」；免费用完但有买的回合 → 「剩余 N 个 AI 回合」（不再说免费）；都用完 → 「免费 10 句已用完 · 用钻石购买 AI 回合」。 */
+(function () {
+  "use strict";
+  if (typeof t !== "function" || typeof uState !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const t0 = t;
+  t = function (k, v) {
+    if (k === "dc.bannerH") {
+      try {
+        const u = uState(), fr = Number(u.trial) || 0, paid = (Number(u.pack) || 0) + (Number(u.pl) || 0), i = LI();
+        if (fr > 0) return ["还有 " + fr + " 句免费聊天", fr + " free messages left", "無料チャットあと " + fr + " 回", "무료 채팅 " + fr + "회 남음", "Te quedan " + fr + " mensajes gratis"][i];
+        if (paid > 0) return ["剩余 " + paid + " 个 AI 回合", paid + " AI turns left", "AI ターン残り " + paid, "AI 턴 " + paid + "회 남음", "Te quedan " + paid + " turnos de IA"][i];
+        return ["免费 10 句已用完 · 用钻石购买 AI 回合", "Free messages used · get AI turns with gems", "無料チャットは使い切りました · ダイヤで AI ターンを購入", "무료 채팅을 모두 사용했어요 · 다이아로 AI 턴 구매", "Mensajes gratis agotados · consigue turnos con gemas"][i];
+      } catch (_) {}
+    }
+    return t0.apply(this, arguments);
+  };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
