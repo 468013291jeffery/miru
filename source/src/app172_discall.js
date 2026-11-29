@@ -669,8 +669,8 @@
     window.fetch = function (input, init) {
       let u = ""; try { u = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
       if (!/\/api\/tts\?/.test(u)) return _f(input, init);
-      /* 2026-11-30 修：暂停期间不能「立刻」返回失败 —— 配音模块失败后会马上重试，立刻返回就成了死循环，整页卡死。延迟 3 秒再告诉它失败。 */
-      if (Date.now() < pauseUntil) return new Promise(res => setTimeout(() => res(new Response("", { status: 503, statusText: "tts paused" })), 3000));
+      /* 2026-11-30 修：暂停期间不能「立刻」返回失败 —— 配音模块失败后会马上重试，立刻返回就成了死循环，整页卡死。延迟 0.8 秒再告诉它失败（不卡页面，也不拖慢台词）。 */
+      if (Date.now() < pauseUntil) return new Promise(res => setTimeout(() => res(new Response("", { status: 503, statusText: "tts paused" })), 800));
       return _f(input, init).then(r => {
         if (r.status >= 500) { const n = Date.now(); fails = fails.filter(t => n - t < 60e3).concat([n]); if (fails.length >= 3) { pauseUntil = n + 3 * 60e3; fails = []; } }
         else if (r.ok) fails = [];
