@@ -11,24 +11,14 @@ function gemsForSku(productId,cfg){
 async function apply(sql,uid,delta,reason,key){return W.apply(sql,uid,delta,reason,key);}
 
 /* 2026-11-29 老板：「邀请好友得到奖励请真正做出来；首充倒计时也要真的，新用户 24 小时内没充值就作废」。
-   ① 邀请：每个账号一个固定邀请码（invites 表）。新账号（注册 7 天内）填别人的码 → 双方各 +invite_gems（默认 30）钻。
-      一个账号只能填一次；不能填自己的；同一网络（IP）每天最多 invite_ip_daily（默认 3）次；邀请人每天最多拿 invite_daily_cap（默认 20）份奖励。
-      钱包流水 key：invite:<被邀请人> / inviter:<邀请人>:<被邀请人>，天然防重。
+   ① 邀请：每个账号一个固定邀请码 = MIRU + 账号 ID 的哈希（不用新建表：线上数据库账号没有建表权限）。
+      新账号（注册 7 天内）填别人的码 → 双方各 +invite_gems（默认 30）钻；一个账号只能领一次；不能填自己的；不能互相邀请；
+      同一网络（IP）每天最多 invite_ip_daily（默认 3）次（计数放 usage 表）；邀请人每天最多拿 invite_daily_cap（默认 20）份奖励。
+      记录全在钱包流水里：invite:<被邀请人>（唯一，天然防重复领取）/ inviter:<邀请人>:<被邀请人>。
    ② 首充翻倍只在注册后 first_purchase_hours（默认 24）小时内有效，过了就按普通价格到账；GET /api/wallet 返回 first:{eligible,until} 给前端显示真倒计时。 */
-const INV={ready:null};
-async function invReady(sql){if(!INV.ready)INV.ready=(async()=>{
- await sql('CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, user_id TEXT UNIQUE NOT NULL, at TIMESTAMPTZ DEFAULT now())');
- await sql('CREATE TABLE IF NOT EXISTS invite_use (invitee TEXT PRIMARY KEY, inviter TEXT NOT NULL, ip TEXT, at TIMESTAMPTZ DEFAULT now())');
- await sql('CREATE INDEX IF NOT EXISTS invite_use_inviter_idx ON invite_use (inviter, at)');
- await sql('CREATE INDEX IF NOT EXISTS invite_use_ip_idx ON invite_use (ip, at)');
-})().catch(e=>{INV.ready=null;throw e});return INV.ready;}
 const INV_ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-async function invCode(sql,uid){
- await invReady(sql);const r=await sql('SELECT code FROM invites WHERE user_id=$1',[uid]);if(r[0])return r[0].code;
- for(let k=0;k<6;k++){let c='MIRU';for(const x of require('crypto').randomBytes(6))c+=INV_ABC[x%INV_ABC.length];
-  const ins=await sql('INSERT INTO invites(code,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING code',[c,uid]);if(ins[0])return ins[0].code;
-  const again=await sql('SELECT code FROM invites WHERE user_id=$1',[uid]);if(again[0])return again[0].code;}
- throw new Error('could not allocate invite code');}
+function invCode(uid){const h=require('crypto').createHash('sha256').update('miru-invite:'+uid).digest();let c='MIRU';for(let i=0;i<6;i++)c+=INV_ABC[h[i]%32];return c;}
+async function invOwner(sql,code){const rows=await sql('SELECT id FROM users');for(const r of rows)if(invCode(r.id)===code)return r.id;return null;}
 async function accAge(sql,uid){const r=await sql('SELECT created_at FROM users WHERE id=$1',[uid]);return r[0]&&r[0].created_at?Date.now()-new Date(r[0].created_at).getTime():0;}
 async function firstInfo(sql,uid,cfg){
  const hrs=Number(cfg.first_purchase_hours)||24,age=await accAge(sql,uid),until=Date.now()-age+hrs*3600e3;
@@ -152,29 +142,28 @@ module.exports=L.wrap(async(req,res)=>{
  }
  if(b.op==='daily'){const day=new Date().toISOString().slice(0,10);return respond(await apply(sql,u.uid,Number(cfg.daily_gems)||3,'daily','daily:'+u.uid+':'+day));}
  if(b.op==='invite_info'){
-  const code=await invCode(sql,u.uid),days=Number(cfg.invite_redeem_days)||7;
-  const n=(await sql('SELECT count(*)::int AS n FROM invite_use WHERE inviter=$1',[u.uid]))[0].n;
-  const used=(await sql('SELECT inviter FROM invite_use WHERE invitee=$1',[u.uid]))[0];
+  const days=Number(cfg.invite_redeem_days)||7;
+  const n=(await sql("SELECT count(*)::int AS n FROM ledger WHERE key LIKE $1",['inviter:'+u.uid+':%']))[0].n;
+  const used=(await sql('SELECT 1 FROM ledger WHERE key=$1',['invite:'+u.uid]))[0];
   const young=(await accAge(sql,u.uid))<days*864e5;
   let first=null;try{first=await firstInfo(sql,u.uid,cfg);}catch(_){}
-  return L.send(res,200,{code,invited:n,reward:Number(cfg.invite_gems)||30,redeemed:!!used,canRedeem:!used&&young,days,first});
+  return L.send(res,200,{code:invCode(u.uid),invited:n,reward:Number(cfg.invite_gems)||30,redeemed:!!used,canRedeem:!used&&young,days,first});
  }
  if(b.op==='invite_redeem'){
-  const code=String(b.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<6||code.length>20)return L.bad(res,'bad code');
-  await invReady(sql);
-  const inv=(await sql('SELECT user_id FROM invites WHERE code=$1',[code]))[0];if(!inv)return L.send(res,404,{error:'code not found'});
-  if(inv.user_id===u.uid)return L.send(res,409,{error:'own code'});
+  const code=String(b.code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^MIRU[A-Z0-9]{6}$/.test(code))return L.send(res,404,{error:'code not found'});
+  if(code===invCode(u.uid))return L.send(res,409,{error:'own code'});
+  if((await sql('SELECT 1 FROM ledger WHERE key=$1',['invite:'+u.uid]))[0])return L.send(res,409,{error:'already redeemed'});
   const days=Number(cfg.invite_redeem_days)||7;if((await accAge(sql,u.uid))>days*864e5)return L.send(res,409,{error:'account too old'});
-  const back=(await sql('SELECT 1 FROM invite_use WHERE invitee=$1 AND inviter=$2',[inv.user_id,u.uid]))[0];if(back)return L.send(res,409,{error:'mutual invite'});
-  const ip=String(L.ip(req)||'').slice(0,64);
-  if(ip){const k=(await sql("SELECT count(*)::int AS n FROM invite_use WHERE ip=$1 AND at>now()-interval '1 day'",[ip]))[0].n;if(k>=(Number(cfg.invite_ip_daily)||3))return L.send(res,429,{error:'too many invites from this network today'});}
-  const capN=(await sql("SELECT count(*)::int AS n FROM invite_use WHERE inviter=$1 AND at>now()-interval '1 day'",[inv.user_id]))[0].n;
-  const ins=await sql('INSERT INTO invite_use(invitee,inviter,ip) VALUES($1,$2,$3) ON CONFLICT DO NOTHING RETURNING invitee',[u.uid,inv.user_id,ip]);
-  if(!ins[0])return L.send(res,409,{error:'already redeemed'});
+  const owner=await invOwner(sql,code);if(!owner)return L.send(res,404,{error:'code not found'});
+  if((await sql('SELECT 1 FROM ledger WHERE key=$1',['inviter:'+u.uid+':'+owner]))[0])return L.send(res,409,{error:'mutual invite'});
+  const ip=String(L.ip(req)||'').slice(0,60),day=new Date().toISOString().slice(0,10);
+  if(ip){const k=(await sql("INSERT INTO usage(user_id,day,kind,n) VALUES($1,$2,'invite_ip',1) ON CONFLICT (user_id,day,kind) DO UPDATE SET n=usage.n+1 RETURNING n",['ip:'+ip,day]))[0].n;if(k>(Number(cfg.invite_ip_daily)||3))return L.send(res,429,{error:'too many invites from this network today'});}
   const g=Number(cfg.invite_gems)||30;
   const mine=await apply(sql,u.uid,g,'invite','invite:'+u.uid);
-  if(capN<(Number(cfg.invite_daily_cap)||20))await apply(sql,inv.user_id,g,'inviter','inviter:'+inv.user_id+':'+u.uid);
-  return respond(Object.assign({ok:true,got:g},mine||{}));
+  if(!mine||mine.dup)return L.send(res,409,{error:'already redeemed'});
+  const capN=(await sql("SELECT count(*)::int AS n FROM ledger WHERE key LIKE $1 AND at>now()-interval '1 day'",['inviter:'+owner+':%']))[0].n;
+  if(capN<(Number(cfg.invite_daily_cap)||20))await apply(sql,owner,g,'inviter','inviter:'+owner+':'+u.uid);
+  return respond(Object.assign({ok:true,got:g},mine));
  }
  if(b.op==='iap'){
   const jws=String(b.jws||b.jwsRepresentation||'');if(!jws)return L.bad(res,'jws required');
