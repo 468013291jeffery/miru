@@ -620,3 +620,135 @@
   const boot = () => { if (on()) { load(true); setInterval(() => load(true), 5 * 60e3); } else if (++tries < 40) setTimeout(boot, 1500); };
   setTimeout(boot, 1200);
 })();
+
+/* ===== 2026-11-30 卡顿第二轮（perf176）=====
+   老板：App、网页、电脑都很卡，点回复、点按钮半天没反应。
+   实测（打开一部剧到第一句台词）：
+     · 每做一个动作都会把整个本地进度（约 1.3MB）重新写一遍：开一部剧要写 25 次，电脑上共 0.8 秒，手机上要好几秒，期间点什么都没反应；
+     · 云端同步每 8 秒把 1.3MB 打包 3 次再上传，服务器每次都回「太大（413）」，白白卡一下，还一直重试；
+     · 语音服务现在不通（/api/tts 全是 502），每一句台词都在反复请求。
+   ⇒ ① 本地保存合并：连续的保存只在停手 0.7 秒后、浏览器空闲时写一次；切走 / 关页面 / 刷新前一定立刻写完，不会丢进度；
+     ② 云端同步收到「太大」后 30 分钟内不再重试；
+     ③ 语音服务连续失败 3 次，就暂停请求 3 分钟（这期间台词照常显示，只是没有配音），恢复后自动继续。 */
+(function () {
+  "use strict";
+  /* ① 本地保存合并 */
+  try {
+    if (typeof saveRaw === "function" && !window.__save176) {
+      const raw = saveRaw; let tm = 0, dirty = false;
+      const flush = () => { if (!dirty) return; dirty = false; if (tm) { clearTimeout(tm); tm = 0; } try { raw(); } catch (_) {} };
+      window.__save176 = flush;
+      saveRaw = function () {
+        dirty = true; if (tm) return;
+        tm = setTimeout(() => { tm = 0; if (window.requestIdleCallback) requestIdleCallback(flush, { timeout: 1200 }); else flush(); }, 700);
+      };
+      addEventListener("pagehide", flush); addEventListener("beforeunload", flush);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+      /* 主动刷新 / 跳转前（代码里调 location.reload 等）也先写完 */
+      try { const _r = location.reload.bind(location); location.reload = function () { flush(); return _r(); }; } catch (_) {}
+    }
+  } catch (_) {}
+  /* ② 云端同步：太大就 30 分钟内别再打包上传 */
+  try {
+    if (typeof cloudPush === "function") {
+      const _cp = cloudPush; let big = 0;
+      cloudPush = async function (force) { if (big && Date.now() - big < 30 * 60e3 && !force) return; return _cp.apply(this, arguments); };
+      if (typeof capi === "function") {
+        const _capi = capi;
+        capi = async function (path, opt) {
+          const r = await _capi.apply(this, arguments);
+          try { if (path === "/state" && opt && opt.method === "PUT") { if (r && r.status === 413) big = Date.now(); else if (r && r.ok) big = 0; } } catch (_) {}
+          return r;
+        };
+      }
+    }
+  } catch (_) {}
+  /* ③ 语音服务熔断 */
+  try {
+    const _f = window.fetch.bind(window); let fails = [], pauseUntil = 0;
+    window.fetch = function (input, init) {
+      let u = ""; try { u = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
+      if (!/\/api\/tts\?/.test(u)) return _f(input, init);
+      if (Date.now() < pauseUntil) return Promise.resolve(new Response("", { status: 503, statusText: "tts paused" }));
+      return _f(input, init).then(r => {
+        if (r.status >= 500) { const n = Date.now(); fails = fails.filter(t => n - t < 60e3).concat([n]); if (fails.length >= 3) { pauseUntil = n + 3 * 60e3; fails = []; } }
+        else if (r.ok) fails = [];
+        return r;
+      }, e => { const n = Date.now(); fails = fails.filter(t => n - t < 60e3).concat([n]); if (fails.length >= 3) { pauseUntil = n + 3 * 60e3; fails = []; } throw e; });
+    };
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-30 剧内顶部栏强制统一（hdr175）=====
+   老板：「最上部没统一，要和我上次发的（I Rejected the Alpha）一样，做成规则，强制一致」。
+   规则：聊天 / 剧情页顶部第一行只允许出现这几样，顺序固定 ——
+     ① 返回  ② 角色头像  ③ 剧名 + 关系进度（陌生人 · 5/20）  ④ 声音与特效（滑杆）  ⑤ 更多（…）  ⑥ 收起（⌄）
+   其它后来各功能自己塞进顶部的按钮（📞 通话、⏱ 播放速度「慢 / 1×」、🎵 音乐、🔊 配音……）一律不放在顶部，
+   自动收进「…」菜单最上面一排，功能照旧（点菜单里的按钮 = 点原来的按钮）。
+   以后谁再往顶部加按钮，也会被这条规则自动收进「…」，顶部永远一致。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const ALLOW = el => el.matches("[data-back], .av, .avs, .av2, .avstack, .grow, .fx128, [data-fxp128], [data-cmenu], .hdx, [data-hdx], .hdr175box");
+  let moved = [];
+  function label(el) {
+    const t = (el.getAttribute("aria-label") || el.title || el.textContent || "").replace(/\s+/g, " ").trim();
+    if (el.matches(".callbtn,[data-callgo]")) return "📞 " + LZ("通话", "Call");
+    if (el.matches("[data-bgm],.bgmtog")) return "🎵 " + LZ("背景音乐", "Music") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    if (el.matches("[data-vtog],.vtog")) return "🔊 " + LZ("角色配音", "Voices") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    if (/⏱/.test(t)) return t.replace(/^⏱\s*/, "⏱ " + LZ("播放速度：", "Speed: "));
+    return t || LZ("更多功能", "More");
+  }
+  function fix() {
+    try {
+      const row = document.querySelector("#s-chat .chead > .row");
+      if (!row) return;
+      let box = row.querySelector(":scope > .hdr175box");
+      if (!box) { box = document.createElement("span"); box.className = "hdr175box"; box.hidden = true; row.appendChild(box); }
+      const grow = row.querySelector(":scope > .grow");
+      let pastGrow = false;
+      for (const el of Array.from(row.children)) {
+        if (el === box) continue;
+        if (el === grow) { pastGrow = true; continue; }
+        if (!pastGrow) { if (el.matches("[data-back]") || el.matches(".av, .avs, .av2, .avstack, [class*='av']")) continue; }
+        if (ALLOW(el)) continue;
+        box.appendChild(el);
+      }
+      /* 固定顺序：滑杆 → … → ⌄ 放到最后 */
+      const seq = ["[data-fxp128], .fx128", "[data-cmenu]", ".hdx, [data-hdx]"].map(sel => row.querySelector(":scope > " + sel.split(", ").join(", :scope > "))).filter(Boolean).concat([box]);
+      for (let i = seq.length - 2; i >= 0; i--) if (seq[i].nextElementSibling !== seq[i + 1]) row.insertBefore(seq[i], seq[i + 1]);
+      moved = Array.from(box.children);
+    } catch (_) {}
+  }
+  /* 「…」菜单最上面一排：被收进来的按钮 */
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") {
+      SHEET.add("menu", "hdr175", "top", function () {
+        fix(); const L = moved.filter(el => el.isConnected);
+        if (!L.length) return "";
+        return '<div class="hdr175m">' + L.map((el, i) => '<button class="opt" data-hdr175="' + i + '"><span class="grow"><b>' + E(label(el)) + '</b></span></button>').join("") + '</div>';
+      });
+    }
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-hdr175]"); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const el = moved[Number(b.dataset.hdr175)];
+    try { closeSheet(); } catch (_) {}
+    if (el && el.isConnected) setTimeout(() => { try { el.click(); } catch (_) {} }, 60);
+  }, true);
+  try { if (window.UI && typeof window.UI.add === "function") window.UI.add("hdr175", fix); } catch (_) {}
+  try {
+    let tm = 0;
+    const go = () => { const c = document.getElementById("s-chat"); if (!c) return setTimeout(go, 800); new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(fix, 30); }).observe(c, { childList: true, subtree: true }); fix(); };
+    go();
+  } catch (_) {}
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".hdr175box{display:none!important}#s-chat .chead>.row:first-child{flex-wrap:nowrap}#s-chat .chead>.row:first-child>.grow{min-width:0}" +
+      "#s-chat .chead>.row:first-child>.grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hdr175m{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}";
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
