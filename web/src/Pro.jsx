@@ -24,6 +24,8 @@ const gems = () => { try { return P ? P.S.keys : null; } catch (_) { return null
    用户点了按钮以为「没反应」。现在一律在剧本工具自己这一层的屏幕中下方显示。 */
 const toast = s => { const t = document.createElement('div'); t.className = 'ptoast'; t.textContent = s; t.style.cssText = 'position:fixed;left:50%;bottom:12%;transform:translateX(-50%);z-index:99999;max-width:86%;padding:12px 18px;border-radius:12px;background:rgba(30,24,38,.96);color:#fff;font-size:15px;line-height:1.5;box-shadow:0 8px 30px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);text-align:center'; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); };
 function pay(n, why) { if (!n) return true; if (!P) { toast('请在 MIRU 里打开（创作中心 → 专业模式）才能用 AI'); return false; } try { return !!P.spend(n, why); } catch (_) { return false; } }
+/* 2026-11-30 老板定：小游戏和音乐按「个」收，每个 💎1（不是整部剧一共 💎1）。先确认余额够最多要花的数，AI 配完按实际配上的个数扣。 */
+function canPay(max, what) { if (!P) { toast('请在 MIRU 里打开（创作中心 → 专业模式）才能用 AI'); return false; } let k = 0; try { k = Number(P.S.keys) || 0; } catch (_) {} if (k < max) { try { P.paySheet && P.paySheet('pro'); } catch (_) {} toast('钻石不够：' + what + '每个 💎1，这次最多要 💎' + max + '（你有 💎' + k + '）'); return false; } return window.confirm(what + '每个 💎1。\n这次最多配 ' + max + ' 个，最多 💎' + max + '；实际配上几个扣几个，没配上的不扣。\n\n继续？'); }
 async function ai(prompt, maxTokens) { if (!P || typeof P.ask !== 'function') throw new Error('no-ai'); return P.ask(prompt, { maxTokens: maxTokens || 4000, timeout: 120000 }); }
 const RULES = () => { try { return (P && P.MIRU_RULES && P.MIRU_RULES.gen) || ''; } catch (_) { return ''; } };
 
@@ -508,32 +510,37 @@ function Games({ p, upd }) {
   const stripMg = (x, i) => { const c = x.chapters[i]; if (c) c.body = String(c.body).split('\n').filter(l => !/^⟦MG\|[^⟧]*⟧$/.test(l.trim())).join('\n'); };
   const design = async () => {
     if (!p.chapters.some(c => c.body.trim())) return toast('先写剧本，AI 才能按剧情配游戏');
-    if (!pay(PRICE.games, 'pro_games')) return; setBusy(true);
+    if (!canPay(p.chapters.filter(c => c.body.trim()).length * 2, '小游戏')) return; setBusy(true);
     try {
       const dig = p.chapters.map((c, i) => '## 第' + (i + 1) + '章 ' + c.t + '\n' + String(c.body).split('\n').filter(l => /[：:]/.test(l)).slice(0, 30).join('\n')).join('\n\n');
       const r = await ai('给这部互动恋爱剧的每一章配 2 个小游戏（同一章两个玩法不同，一个在前半段、一个在章末前），都必须是这一章剧情里「你」正在做的事。\n第一步：先看 MIRU 游戏库里有没有贴这一章剧情的现成游戏（下面的清单，编号=名字(触发词)），有就用 {"ch":章,"lib":"编号"}。\n第二步：库里没有贴的，再按剧情定制：题目和选项用这一章的具体人物、物件、台词。' + TPL_SPEC + '；zh 标题 ≤8 字；pz/pe/pj/pk/ps 是一句游戏说明（中/英/日/韩/西）。整部剧混用不同玩法，别都用同一种。\n只返回 JSON {"games":[{"ch":1,"lib":"g_xxx"},{"ch":1,"tpl":"","zh":"","en":"","ja":"","ko":"","es":"","pz":"","pe":"","pj":"","pk":"","ps":"", …该模板的字段（文字都是五语言数组）}]}（每章正好 2 条）\n\n【游戏库】' + libPrompt(lib) + '\n\n【剧本】\n' + dig.slice(0, 18000), 14000);
-      const G = (r && r.games) || []; let nLib = 0, nNew = 0; const cnt = {};
+      const G = (r && r.games) || []; let nLib = 0, nNew = 0; const cnt = {}; const plan = [];
+      /* 先算清楚能配上哪些（按个收费要用这个数），再一次写进剧本 */
+      G.forEach(g => {
+        const i = Number(g && g.ch) - 1; if (!p.chapters[i]) return;
+        const k = cnt[i] || 0; if (k >= 2) return;
+        const isLib = !!(g.lib && lib.some(l => l.id === g.lib)); const o = isLib ? null : checkGame(g); if (!isLib && !o) return;
+        cnt[i] = k + 1; if (isLib) nLib++; else { o.id = 'g_pro_' + p.id.slice(1, 9) + '_c' + (i + 1) + (k ? '_' + (k + 1) : ''); nNew++; }
+        plan.push({ i, k, lib: isLib ? g.lib : '', o });
+      });
+      const n = nLib + nNew; if (!n) throw new Error('empty');
+      if (!pay(n, 'pro_games')) throw new Error('pay');
       upd(x => {
-        G.forEach(g => {
-          const i = Number(g && g.ch) - 1; if (!x.chapters[i]) return;
-          const k = cnt[i] || 0; if (k >= 2) return;
-          const isLib = g.lib && lib.some(l => l.id === g.lib); const o = isLib ? null : checkGame(g); if (!isLib && !o) return;
-          if (!k) stripMg(x, i); cnt[i] = k + 1;
-          if (isLib) { place(x, i, g.lib, k); nLib++; return; }
-          o.id = 'g_pro_' + x.id.slice(1, 9) + '_c' + (i + 1) + (k ? '_' + (k + 1) : '');
-          x.games = (x.games || []).filter(y => y.id !== o.id).concat([o]); place(x, i, o.id, k); nNew++;
+        plan.forEach(({ i, k, lib: id, o }) => {
+          if (!k) stripMg(x, i);
+          if (id) { place(x, i, id, k); return; }
+          x.games = (x.games || []).filter(y => y.id !== o.id).concat([o]); place(x, i, o.id, k);
         });
         return x;
       });
-      if (!nLib && !nNew) throw new Error('empty');
-      toast('配好了：游戏库现成 ' + nLib + ' 个，按剧情定制 ' + nNew + ' 个（每章 2 个：一个在前半段、一个在章末选择之前，可以在剧本里挪位置）');
-    } catch (_) { toast('这次没配出来，没扣钻'); try { P && (P.S.keys += PRICE.games, P.save()); } catch (__) {} }
+      toast('配好了 ' + n + ' 个，扣了 💎' + n + '：游戏库现成 ' + nLib + ' 个，按剧情定制 ' + nNew + ' 个（每章 2 个：一个在前半段、一个在章末选择之前，可以在剧本里挪位置）');
+    } catch (_) { toast('这次没配出来，没扣钻'); }
     setBusy(false);
   };
   return (
     <div className="ppanel">
       <details className="pnote"><summary>每章 2 个小游戏 · 规范说明</summary><p className="dim">规范：每章 2 个小游戏（检查里少于 2 个会拦），放在剧情里「你」正在做这件事的地方，都可以跳过；游戏文字支持中、英、日、韩、西五种语言。MIRU 游戏库一共 912 个、53 种玩法：其中 {lib.length} 个是通用的现成游戏，任何剧都能直接用；其余是官方剧按自己剧情写的题，题面绑定那部剧的人物，不能原样搬，但它们的玩法可以换上你的剧情再用（现在开放 11 种纯文字玩法，找不同、拖拽定位这类要配专门图片的，等生图接口接好再开放）。</p></details>
-      <div className="pbox"><b>AI 自动配（库里优先，没有合适的再定制）</b><p className="dim">AI 读完每一章：库里有贴剧情的现成游戏就直接用；没有的，用 11 种玩法（选一个 / 排顺序 / 分类 / 圈出可疑处 / 连线 / 找相同 / 心意选择 / 试开关 / 写约定 / 按住稳住 / 敲暗号）按这一章剧情定制，中英日韩西五种语言。</p><button className="pbtn primary" disabled={busy} onClick={design}>{busy ? '配游戏中…' : '✨ AI 给每章配 2 个小游戏 · 💎' + PRICE.games}</button></div>
+      <div className="pbox"><b>AI 自动配（库里优先，没有合适的再定制）</b><p className="dim">AI 读完每一章：库里有贴剧情的现成游戏就直接用；没有的，用 11 种玩法（选一个 / 排顺序 / 分类 / 圈出可疑处 / 连线 / 找相同 / 心意选择 / 试开关 / 写约定 / 按住稳住 / 敲暗号）按这一章剧情定制，中英日韩西五种语言。每个小游戏 💎1，配上几个扣几个；下面自己从游戏库挑的不扣钻。</p><button className="pbtn primary" disabled={busy} onClick={design}>{busy ? '配游戏中…' : '✨ AI 给每章配 2 个小游戏 · 每个 💎1'}</button></div>
       {(p.games || []).length > 0 && <><h3>已定制（{p.games.length}）</h3><ul className="pqa">{p.games.map(g => <li key={g.id} className="g"><b>{g.zh}</b> · {TPL_NAME[g.tpl] || g.tpl} · <span className="dim">{g.pz}</span> <button className="pbtn ghost sm" onClick={() => upd(x => { x.games = x.games.filter(y => y.id !== g.id); x.chapters.forEach(c => { c.body = c.body.split('\n').filter(l => l.trim() !== '⟦MG|' + g.id + '⟧').join('\n'); }); return x; })}>删除</button></li>)}</ul></>}
       <h3>自己从游戏库挑（{lib.length} 个通用游戏）</h3>
       <div className="prow pwr"><F label="放到第几章"><select value={ci} onChange={e => setCi(Number(e.target.value))}>{p.chapters.map((c, i) => <option key={i} value={i}>第 {i + 1} 章 {c.t}</option>)}</select></F><F label="搜索"><input value={q} onChange={e => setQ(e.target.value)} placeholder="戒指、保险箱、心跳…" /></F></div>
@@ -592,15 +599,18 @@ function Music({ p, upd }) {
   const auto = async () => {
     if (!lib.length) return toast('在 MIRU 里打开才能读到曲库');
     if (!total) return toast('剧本里还没有场景（# SCENE），先去「③ 剧本」写正文');
-    if (!pay(1, 'pro_music')) return; setBusy('ai');
+    if (!canPay(total, '配乐（一场一首）')) return; setBusy('ai');
     try {
       const dig = p.chapters.map((c, i) => scenesOf(c.body).map((s, k) => (i + 1) + '-' + (k + 1) + ' ' + s.name + '｜' + s.note + '｜' + s.txt.join(' / ')).join('\n')).filter(Boolean).join('\n');
       const r = await ai('给这部互动恋爱剧的每一场戏从曲库里挑一首背景音乐。按这一场的地点、时间、情绪和正在发生的事来挑；相邻两场情绪没变就用同一首，别每场都换；全剧不要只用两三首。只能用曲库里的编号。只返回 JSON {"cues":[{"s":"章-场","id":"曲目编号"}]}\n【曲库】编号=名字(适合的场景)\n' + lib.map(m => m.id + '=' + m.zh + '(' + m.kw.slice(0, 5).join(',') + ')').join('\n') + '\n【剧】' + p.title + '｜' + String(p.premise || '').slice(0, 300) + '\n【场景】章-场 地点｜画面｜开头几句\n' + dig.slice(0, 9000), 4000);
-      const C = (r && r.cues) || []; let n = 0; const ok = new Set(lib.map(m => m.id));
-      upd(x => { C.forEach(o => { const m = String(o && o.s || '').match(/^(\d+)-(\d+)$/); if (!m || !ok.has(o.id)) return; const c = x.chapters[Number(m[1]) - 1]; if (!c) return; const b = setCue(c.body, Number(m[2]) - 1, o.id); if (b !== c.body) { c.body = b; } }); return x; });
-      n = C.filter(o => o && ok.has(o.id)).length; if (!n) throw new Error('empty');
-      toast('配好了：' + n + ' 场有了音乐，可以在下面逐场试听、换掉');
-    } catch (_) { toast('这次没配出来，没扣钻'); try { P && (P.S.keys += 1, P.save()); } catch (__) {} }
+      const ok = new Set(lib.map(m => m.id)); const seen = {};
+      /* 只算真能配上的场（章、场都存在，曲目在曲库里，同一场不重复算）：按这个数扣钻 */
+      const C = ((r && r.cues) || []).map(o => { const m = String(o && o.s || '').match(/^(\d+)-(\d+)$/); if (!m || !ok.has(o.id)) return null; const a = Number(m[1]) - 1, b = Number(m[2]) - 1; const c = p.chapters[a]; if (!c || !scenesOf(c.body)[b] || seen[a + '-' + b]) return null; seen[a + '-' + b] = 1; return { a, b, id: o.id }; }).filter(Boolean);
+      const n = C.length; if (!n) throw new Error('empty');
+      if (!pay(n, 'pro_music')) throw new Error('pay');
+      upd(x => { C.forEach(o => { const c = x.chapters[o.a]; if (c) c.body = setCue(c.body, o.b, o.id); }); return x; });
+      toast('配好了：' + n + ' 场有了音乐，扣了 💎' + n + '。可以在下面逐场试听、换掉');
+    } catch (_) { toast('这次没配出来，没扣钻'); }
     setBusy('');
   };
   const upload = async file => {
@@ -623,7 +633,7 @@ function Music({ p, upd }) {
   return (
     <div className="ppanel">
       <p className="dim">给每一场戏配背景音乐。这一步可以跳过：没配音乐的场景，App 播放时会按场景内容自动选一首。现在 {total} 场里有 {have} 场指定了音乐。</p>
-      <div className="pbox"><b>AI 按剧情配乐</b><p className="dim">AI 读完每一场的地点、情绪和台词，从 MIRU 曲库（{lib.length || 100} 首）里各挑一首；配完可以逐场试听、换掉。</p><button className="pbtn primary" disabled={!!busy} onClick={auto}>{busy === 'ai' ? '配乐中…' : '✨ AI 给每一场配音乐 · 💎1'}</button></div>
+      <div className="pbox"><b>AI 按剧情配乐</b><p className="dim">AI 读完每一场的地点、情绪和台词，从 MIRU 曲库（{lib.length || 100} 首）里各挑一首；配完可以逐场试听、换掉。每场 💎1，配上几场扣几场；下面自己从曲库挑、自己上传都不扣钻。</p><button className="pbtn primary" disabled={!!busy} onClick={auto}>{busy === 'ai' ? '配乐中…' : '✨ AI 给每一场配音乐 · 每场 💎1'}</button></div>
       <div className="pbox"><b>上传自己的音乐</b><p className="dim">mp3 / m4a / wav，单个不超过 4MB，上传不扣钻。请只上传你有权使用的音乐。</p>
         <label className="pbtn">{busy === 'up' ? '上传中…' : '⇪ 选择音乐文件'}<input type="file" accept="audio/*" hidden onChange={e => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
         {mine.length > 0 && <ul className="pqa" style={{ width: '100%' }}>{mine.map(m => <li key={m.id} className="g"><b>{m.name}</b> <button className="pbtn sm" onClick={() => play(m.id)}>{playing === m.id ? '■ 停止' : '▶ 试听'}</button> <button className="pbtn ghost sm" onClick={() => delMine(m.id)}>删除</button></li>)}</ul>}
