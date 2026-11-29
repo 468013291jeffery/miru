@@ -10,6 +10,7 @@
 /* 2026-11-28 修：手机存储满了（或浏览器给的额度用完）时，把主程序存进缓存会失败，以前这个失败会连带让主程序本身加载失败 ——
    用户就一直卡在开屏页进不去。现在：存缓存失败绝不影响正常加载（存不进去就直接用网络拿到的那份），并顺手清掉图片缓存腾地方；
    任何缓存环节出错都退回普通网络请求。版本号升到 v3，旧缓存在新版本生效时会清掉。 */
+/* 2026-11-30 首页「先网络」的兜底从 3 秒放宽到 12 秒：手机网络稍慢时，以前 3 秒就用上次缓存的旧页面，用户一直跑旧版程序（修好的功能看不到）。 */
 const V = "miru-v3";  /* 2026-11-28 tr_ui.json（提前翻好的界面文字）也走「先网络、失败用缓存」 */
 const PAGE = V + "-page", APP = V + "-app", IMG = V + "-img", MISC = V + "-misc";
 const KEEP = [PAGE, APP, IMG, MISC];
@@ -85,7 +86,7 @@ self.addEventListener("fetch", e => {
           const net = fetch(req).then(r => { if (okToStore(r)) c.put(key, r.clone()).catch(() => {}); return r; });
           const hit = await c.match(key);
           if (!hit) return await net;
-          return await Promise.race([net, new Promise(res => setTimeout(() => res(hit), 3000))]);
+          return await Promise.race([net, new Promise(res => setTimeout(() => res(hit), 12000))]);
         } catch (_) {
           const hit = await c.match(key);
           if (hit) return hit;
