@@ -33872,6 +33872,31 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   } catch (_) {}
 })();
 
+
+/* ===== 2026-11-30 「我的推广」里的搜索框和滚动条换样式 =====
+   老板：搜索框（灰底、右下角一道白边）和列表右侧的系统滚动条不好看。
+   搜索框：深色底、细边框、左边放大镜图标，聚焦时边框变金色；列表滚动条：细、圆角、半透明，和 App 主题一致（整个弹窗通用）。 */
+(function () {
+  "use strict";
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      ".pr202 [data-pr202q]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:42px!important;margin-top:10px!important;padding:0 16px 0 40px!important;border-radius:21px!important;border:1px solid var(--line,rgba(255,255,255,.12))!important;outline:none!important;box-shadow:none!important;color:var(--text,#fff);font-size:14.5px;",
+      "background:var(--panel2,rgba(255,255,255,.05)) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a59cb4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E\") no-repeat 15px center!important;transition:border-color .15s,background-color .15s}",
+      ".pr202 [data-pr202q]::placeholder{color:var(--faint,rgba(255,255,255,.4))}",
+      ".pr202 [data-pr202q]:focus{border-color:var(--gold,#F0B77E)!important;background-color:rgba(255,255,255,.07)!important}",
+      ".pr202 [data-pr202l]{padding-right:4px;margin-right:-4px}",
+      ".sheet *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}",
+      ".sheet ::-webkit-scrollbar{width:6px;height:6px}",
+      ".sheet ::-webkit-scrollbar-track{background:transparent}",
+      ".sheet ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}",
+      ".sheet ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}",
+      ".sheet ::-webkit-scrollbar-button{display:none;width:0;height:0}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
