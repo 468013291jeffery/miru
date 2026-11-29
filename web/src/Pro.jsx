@@ -92,7 +92,8 @@ function List({ db, setDb, open }) {
   );
 }
 
-const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['qa', '④ 检查'], ['assets', '⑤ 素材'], ['games', '⑥ 小游戏'], ['pub', '⑦ 语言与发布'], ['ver', '⑧ 版本']];
+/* 2026-11-30 老板定：顺序改成 先写完（设定→人物→剧本→素材→小游戏→音乐）再检查，版本放在发布之前。以前「检查」排在小游戏前面，一进去全是「没有小游戏」的红字。 */
+const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['assets', '④ 素材'], ['games', '⑤ 小游戏'], ['music', '⑥ 音乐'], ['qa', '⑦ 检查'], ['ver', '⑧ 版本'], ['pub', '⑨ 语言与发布']];
 
 function Editor({ p, upd, back }) {
   const [tab, setTab] = useState('set'); /* 2026-11-28 打开剧本默认停在第一个标签「① 设定」（原来是第三个「③ 剧本」） */
@@ -100,6 +101,11 @@ function Editor({ p, upd, back }) {
   const qa = useMemo(() => dslQA(script), [script]);
   const [g, setG] = useState(gems());
   useEffect(() => { const t = setInterval(() => setG(gems()), 2000); return () => clearInterval(t); }, []);
+  /* 2026-11-30 检查里的每一条都能点：跳到「③ 剧本」对应的那一章，并把出问题的那一行选中 */
+  const [jump, setJump] = useState(null);
+  const goFix = (ci, find) => { setJump({ ci, find: find || '', at: Date.now() }); setTab('write'); };
+  const top = () => { try { window.scrollTo(0, 0); document.querySelectorAll('.pro, .pro *').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); } catch (_) {} };
+  useEffect(() => { try { const b = document.querySelector('.ptabs button.on'); b && b.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (_) {} }, [tab]);
   return (
     <div className="pro">
       <header className="phead">
@@ -109,14 +115,15 @@ function Editor({ p, upd, back }) {
       <nav className="ptabs">{TABS.map(([k, t]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{t}</button>)}</nav>
       {tab === 'set' && <Setup p={p} upd={upd} />}
       {tab === 'cast' && <Cast p={p} upd={upd} />}
-      {tab === 'write' && <Write p={p} upd={upd} qa={qa} />}
-      {tab === 'qa' && <QA p={p} qa={qa} script={script} upd={upd} />}
+      {tab === 'write' && <Write p={p} upd={upd} qa={qa} jump={jump} />}
+      {tab === 'qa' && <QA p={p} qa={qa} script={script} upd={upd} goFix={goFix} goTab={k => { setTab(k); top(); }} />}
+      {tab === 'music' && <Music p={p} upd={upd} />}
       {tab === 'assets' && <Assets p={p} upd={upd} script={script} />}
       {tab === 'games' && <Games p={p} upd={upd} />}
-      {tab === 'pub' && <Publish p={p} upd={upd} qa={qa} script={script} />}
       {tab === 'ver' && <Versions p={p} upd={upd} />}
+      {tab === 'pub' && <Publish p={p} upd={upd} qa={qa} script={script} />}
       {/* 2026-11-28 每一页最下面加「下一步」，按顺序走到下一个标签；最后一页没有 */}
-      {(() => { const i = TABS.findIndex(t => t[0] === tab); const nx = TABS[i + 1]; if (!nx) return null; return <div className="prow" style={{ justifyContent: 'flex-end', margin: '18px 0 28px' }}><button className="pbtn primary" onClick={() => { setTab(nx[0]); try { window.scrollTo(0, 0); document.querySelectorAll('.pro, .pro *').forEach(e => { if (e.scrollTop) e.scrollTop = 0; }); } catch (_) {} }}>下一步：{nx[1].replace(/^\S+\s*/, '')} ›</button></div>; })()}
+      {(() => { const i = TABS.findIndex(t => t[0] === tab); const nx = TABS[i + 1]; const pv = TABS[i - 1]; if (!nx && !pv) return null; return <div className="prow pnav" style={{ justifyContent: 'space-between', margin: '18px 0 28px' }}>{pv ? <button className="pbtn ghost" onClick={() => { setTab(pv[0]); top(); }}>‹ 上一步</button> : <span />}{nx && <button className="pbtn primary" onClick={() => { setTab(nx[0]); top(); }}>下一步：{nx[1].replace(/^\S+\s*/, '')} ›</button>}</div>; })()}
     </div>
   );
 }
@@ -183,6 +190,15 @@ function Setup({ p, upd }) {
 function Cast({ p, upd }) {
   const [busy, setBusy] = useState(-1);
   const set = (i, k, v) => upd(x => (x.cast[i][k] = v, x));
+  /* 2026-11-30 老板反馈：人物改了名字，大纲和正文里还是旧名字（前后不一致）。
+     现在改完名字离开输入框时，如果设定 / 大纲 / 正文里还有旧名字，会问一句要不要一起改；也可以随时点「剧本里还是旧名字？」手动替换。替换前自动存一个版本。 */
+  const was = useRef({});
+  const SETF = ['title', 'hook', 'premise', 'you', 'idea'], CASTF = ['identity', 'personality', 'speech', 'boundary', 'looks', 'openingLine', 'sellingPoint', 'want'];
+  const cnt = (s, a) => String(s == null ? '' : s).split(a).length - 1;
+  const countName = a => { let n = 0; SETF.forEach(k => { n += cnt(p[k], a); }); p.chapters.forEach(c => { n += cnt(c.t, a) + cnt(c.goal, a) + cnt(c.body, a); }); p.cast.forEach(c => CASTF.forEach(k => { n += cnt(c[k], a); })); return n; };
+  const renameAll = (a, b) => upd(x => { const rp = s => s == null ? s : String(s).split(a).join(b); snap(x, '改名前 · ' + a + ' → ' + b); SETF.forEach(k => { if (x[k]) x[k] = rp(x[k]); }); x.chapters.forEach(c => { c.t = rp(c.t); c.goal = rp(c.goal); c.body = rp(c.body); }); x.cast.forEach(c => CASTF.forEach(k => { if (c[k]) c[k] = rp(c[k]); })); try { if ((x.games || []).length) x.games = JSON.parse(rp(JSON.stringify(x.games))); } catch (_) {} return x; });
+  const nameBlur = (i, v) => { const a = String(was.current[i] || '').trim(), b = String(v || '').trim(); was.current[i] = b; if (a.length < 2 || !b || a === b) return; const n = countName(a); if (n > 0 && window.confirm('设定、大纲和正文里还有 ' + n + ' 处写的是「' + a + '」。\n\n确定：全部改成「' + b + '」\n取消：先不改')) { renameAll(a, b); toast('已把 ' + n + ' 处「' + a + '」改成「' + b + '」（改之前的样子存在「⑧ 版本」里）'); } };
+  const fixOld = i => { const b = String(p.cast[i].name || '').trim(); if (!b) return toast('先填这个角色现在的名字'); const a = String(window.prompt('剧本里还在用的旧名字是？（会全部改成「' + b + '」）', '') || '').trim(); if (!a || a === b) return; const n = countName(a); if (!n) return toast('设定、大纲和正文里没有找到「' + a + '」'); renameAll(a, b); toast('已把 ' + n + ' 处「' + a + '」改成「' + b + '」（改之前的样子存在「⑧ 版本」里）'); };
   const fill = async i => {
     /* 2026-11-28 AI 要先知道作者想要什么样的角色：卡片最上面加了「你想要什么样的角色」，AI 按这句话 + 剧的设定 + 已有的其他角色来写；
        名字可以不填，让 AI 起。 */
@@ -204,7 +220,7 @@ function Cast({ p, upd }) {
         <div className="pcard" key={i}>
           <F label="你想要什么样的角色？（一句话就行，AI 按这个来写）" hint="比如：表面冷淡的黑帮继承人，只对我一个人心软；或：阳光学弟，其实一直在暗中保护我"><textarea rows={2} value={c.want || ''} onChange={e => set(i, 'want', e.target.value)} /></F>
           <div className="prow pwr">
-            <F label={i === 0 ? '主角名字（可以留空让 AI 起）' : '名字（可以留空让 AI 起）'}><input value={c.name} onChange={e => set(i, 'name', e.target.value)} /></F>
+            <F label={i === 0 ? '主角名字（可以留空让 AI 起）' : '名字（可以留空让 AI 起）'}><input value={c.name} onFocus={e => { was.current[i] = e.target.value; }} onBlur={e => nameBlur(i, e.target.value)} onChange={e => set(i, 'name', e.target.value)} /></F>
             <F label="性别"><select value={c.gender} onChange={e => set(i, 'gender', e.target.value)}><option value="m">男</option><option value="f">女</option><option value="x">其他</option></select></F>
             <F label="年龄"><input type="number" min="21" value={c.age} onChange={e => set(i, 'age', e.target.value)} style={{ width: 80 }} /></F>
           </div>
@@ -214,7 +230,7 @@ function Cast({ p, upd }) {
           <F label="边界"><input value={c.boundary || ''} onChange={e => set(i, 'boundary', e.target.value)} /></F>
           <F label="外貌（用于立绘）"><input value={c.looks || ''} onChange={e => set(i, 'looks', e.target.value)} /></F>
           <F label="单聊开场白"><input value={c.openingLine || ''} onChange={e => set(i, 'openingLine', e.target.value)} /></F>
-          <div className="prow"><button className="pbtn" disabled={busy === i} onClick={() => fill(i)}>{busy === i ? '补全中…' : '✨ AI 按我想要的角色生成 / 补全 · 💎' + PRICE.card}</button>{i > 0 && <button className="pbtn ghost" onClick={() => upd(x => (x.cast.splice(i, 1), x))}>删除</button>}</div>
+          <div className="prow"><button className="pbtn" disabled={busy === i} onClick={() => fill(i)}>{busy === i ? '补全中…' : '✨ AI 按我想要的角色生成 / 补全 · 💎' + PRICE.card}</button><button className="pbtn ghost sm" onClick={() => fixOld(i)}>剧本里还是旧名字？一键替换</button>{i > 0 && <button className="pbtn ghost" onClick={() => upd(x => (x.cast.splice(i, 1), x))}>删除</button>}</div>
         </div>
       ))}
       <button className="pbtn" onClick={() => upd(x => (x.cast.push({ ...blank().cast[0], key: 'c' + (x.cast.length + 1), name: '' }), x))}>＋ 添加角色</button>
@@ -222,10 +238,17 @@ function Cast({ p, upd }) {
   );
 }
 
-function Write({ p, upd, qa }) {
-  const [ci, setCi] = useState(0);
+function Write({ p, upd, qa, jump }) {
+  const clampCi = n => Math.min(p.chapters.length - 1, Math.max(0, Number(n) || 0));
+  const [ci, setCi] = useState(jump ? clampCi(jump.ci) : 0);
   const [busy, setBusy] = useState(false);
   const ta = useRef();
+  useEffect(() => {
+    if (!jump) return; const i = clampCi(jump.ci); setCi(i);
+    const t = setTimeout(() => { const el = ta.current; if (!el) return; const body = String((p.chapters[i] || {}).body || ''); const k = jump.find ? body.indexOf(jump.find) : -1;
+      try { el.scrollIntoView({ block: 'center' }); if (k >= 0) { el.focus(); el.setSelectionRange(k, k + jump.find.length); const lh = parseFloat(getComputedStyle(el).lineHeight) || 22; el.scrollTop = Math.max(0, body.slice(0, k).split('\n').length * lh - el.clientHeight / 2); } } catch (_) {} }, 120);
+    return () => clearTimeout(t);
+  }, [jump && jump.at]);
   const c = p.chapters[ci] || p.chapters[0];
   const lead = (p.cast[0] && p.cast[0].name) || '他';
   const setC = (k, v) => upd(x => (x.chapters[ci][k] = v, x));
@@ -259,10 +282,10 @@ function Write({ p, upd, qa }) {
         <button className="add" onClick={() => { upd(x => (x.chapters.push({ t: '', goal: '', body: '' }), x)); setCi(p.chapters.length); }}>＋ 加一章</button>
       </aside>
       <section className="ped">
-        <p className="dim" style={{ margin: '0 0 10px' }}>这里写的是每一章的正文。AI 写章时依据的是「① 设定」（剧名、钩子、设定、玩家身份）和「② 人物卡」：那两页是整部剧的总纲，这里是按总纲写出来的戏。想换故事方向或人物，先回 ①② 改，再回来重写这一章。{p.title ? ' 当前：《' + p.title + '》' + (p.cast.filter(k => k.name).length ? ' · ' + p.cast.filter(k => k.name).length + ' 个角色' : ' · 还没有人物卡') : ' 当前还没有填设定。'}</p>
+        <details className="pnote"><summary>{p.title ? '《' + p.title + '》' + (p.cast.filter(k => k.name).length ? ' · ' + p.cast.filter(k => k.name).length + ' 个角色' : ' · 还没有人物卡') : '还没有填设定'} · 这一页怎么用</summary><p className="dim">这里写的是每一章的正文。AI 写章时依据的是「① 设定」（剧名、钩子、设定、玩家身份）和「② 人物卡」：那两页是整部剧的总纲，这里是按总纲写出来的戏。想换故事方向或人物，先回 ①② 改，再回来重写这一章。</p></details>
         <div className="prow pwr">
           <F label={'第 ' + (ci + 1) + ' 章标题'}><input value={c.t} onChange={e => setC('t', e.target.value)} /></F>
-          <F label="本章目标（⟦GOAL⟧，App 用它判断这一章什么时候算完成）"><input value={c.goal} onChange={e => setC('goal', e.target.value)} /></F>
+          <F label="本章目标"><input value={c.goal} placeholder="App 用它判断这一章什么时候算完成" onChange={e => setC('goal', e.target.value)} /></F>
         </div>
         <div className="pins">{INSERTS.map(([n, t]) => <button key={n} onClick={() => ins(t)}>{n}</button>)}</div>
         <textarea ref={ta} className="pcode" spellCheck={false} value={c.body} onChange={e => setC('body', e.target.value)} placeholder={'# SCENE｜雨夜·公寓门口\n⟦BG|bg_c01s01|雨夜的公寓门口⟧\n旁白：门铃在凌晨两点响起。\n' + lead + '：“抱歉，这么晚打扰你。”\n…\n# CHOICE｜你要开门吗？\n#### A｜开门\n⟦OPT|A|set:open⟧\n…\n#### B｜隔着门问他是谁\n⟦OPT|B|set:ask⟧\n…\n# ·'} />
@@ -279,10 +302,25 @@ function Write({ p, upd, qa }) {
   );
 }
 
-function QA({ p, qa, script, upd }) {
-  const [rev, setRev] = useState(null), [busy, setBusy] = useState(false);
+function QA({ p, qa, script, upd, goFix, goTab }) {
+  /* 2026-11-30 AI 审稿结果存进剧本里：切到别的页再回来（或者关掉再打开）还在，不用重新花钻石审 */
+  const [rev, setRev] = useState(p.review && Array.isArray(p.review.items) ? p.review : null), [busy, setBusy] = useState(false);
+  /* 每一条问题在哪一章、哪一行：能定位的点了就跳过去 */
+  const locate = s => {
+    const B = i => String((p.chapters[i] || {}).body || '');
+    const m = s.match(/第 (\d+) 章/);
+    if (m) { const ci = Number(m[1]) - 1; const q = s.match(/「(#\s*SCENE[^」]*)」/); if (q) return [ci, q[1]]; if (/CHOICE/.test(s)) return [ci, '# CHOICE']; return [ci, '']; }
+    if (/不认识的/.test(s)) { for (const u of (qa.stats.unknown || [])) { const i = p.chapters.findIndex((_, k) => B(k).includes(u)); if (i >= 0) return [i, u]; } }
+    if (/CALL/.test(s)) { const i = p.chapters.findIndex((_, k) => (B(k).match(/^\s*⟦CALL\|/gm) || []).length !== (B(k).match(/^\s*⟦\/CALL⟧/gm) || []).length); if (i >= 0) return [i, '⟦CALL|']; }
+    if (/⟦IF⟧/.test(s)) { const i = p.chapters.findIndex((_, k) => (B(k).match(/^\s*⟦IF\|/gm) || []).length !== (B(k).match(/^\s*⟦\/IF⟧/gm) || []).length); if (i >= 0) return [i, '⟦IF|']; }
+    if (/「## 」/.test(s)) { const i = p.chapters.findIndex((_, k) => /^##\s/m.test(B(k))); if (i >= 0) return [i, '## ']; }
+    if (/设定集格式/.test(s)) { const i = p.chapters.findIndex((_, k) => B(k).includes('⟦LORE|')); if (i >= 0) return [i, '⟦LORE|']; }
+    return null;
+  };
+  const go = s => { if (/个小游戏/.test(s)) return goTab && goTab('games'); if (/人物卡/.test(s)) return goTab && goTab('cast'); const l = locate(s); if (l && goFix) goFix(l[0], l[1]); else toast('这一条说的是整部剧，没有具体的某一行'); };
+  const canGo = s => /个小游戏|人物卡/.test(s) || !!locate(s);
   /* 2026-11-28 AI 审稿的每一条后面加「AI 帮我修这一处」：只改这一个问题，别的不动；修之前自动存一个版本，可以在「⑧ 版本」里恢复。每处 💎1，修成才扣。 */
-  const [fixing, setFixing] = useState(-1), [fixed, setFixed] = useState({});
+  const [fixing, setFixing] = useState(-1), [fixed, setFixed] = useState((p.review && p.review.fixed) || {});
   const fixOne = async (x, i) => {
     const ci = Math.max(1, Number(x.ch) || 1) - 1, c = p.chapters[ci];
     if (!c || !String(c.body || '').trim()) return toast('第 ' + (ci + 1) + ' 章还没有正文，没法修');
@@ -292,7 +330,7 @@ function QA({ p, qa, script, upd }) {
       const r = await ai(RULES().slice(0, 6000) + '\n\n你是 MIRU 官方剧的改稿编辑。只修下面这一个问题，其余剧情、选择、格式标记（# SCENE、⟦BG|…⟧、⟦CG|…⟧、# CHOICE、⟦OPT|…⟧、⟦SET|…⟧、⟦IF|…⟧ 等）和槽位名一律保持不变，不要删减篇幅。只返回 JSON {"body":"修改后的整章剧本"}\n【作品】' + p.title + '｜设定：' + String(p.premise || '').slice(0, 800) + '\n人物：' + p.cast.filter(k => k.name).map(k => k.name + '（' + [k.identity, k.personality].filter(Boolean).join('；') + '）').join('；') + '\n【要修的问题】规则 ' + x.rule + '：' + x.issue + '\n【建议改法】' + x.fix + '\n【第 ' + (ci + 1) + ' 章原文】\n' + c.body, 8000);
       const body = r && typeof r.body === 'string' ? r.body.trim() : '';
       if (body.length < Math.min(200, c.body.length * 0.5)) throw new Error('short');
-      upd(y => { snap(y, 'AI 修复前 · 第 ' + (ci + 1) + ' 章'); y.chapters[ci].body = body; return y; });
+      upd(y => { snap(y, 'AI 修复前 · 第 ' + (ci + 1) + ' 章'); y.chapters[ci].body = body; if (y.review) y.review.fixed = Object.assign({}, y.review.fixed, { [i]: 1 }); return y; });
       setFixed(f => Object.assign({}, f, { [i]: 1 })); toast('第 ' + (ci + 1) + ' 章这一处修好了（修改前的样子存在「⑧ 版本」里）');
     } catch (_) { toast('这一处没修成，没扣钻'); try { P && (P.S.keys += PRICE.fix, P.save()); } catch (__) {} }
     setFixing(-1);
@@ -302,7 +340,7 @@ function QA({ p, qa, script, upd }) {
     if (!pay(PRICE.review, 'pro_review')) return; setBusy(true);
     try {
       const r = await ai(RULES().slice(0, 9000) + '\n\n你是 MIRU 官方审稿人。按上面的终版规则逐条审这部剧本，找出真正影响体验的问题（开篇、人物一致性、选择后果是否不同、暧昧张力、节奏、信息是否提前泄露、玩家是否被代替说话/决定、安全）。每条写：章节、问题、违反哪条规则、具体怎么改。只返回 JSON {"score":0-100,"items":[{"ch":1,"rule":"05","issue":"","fix":""}]}\n\n' + script.slice(0, 26000), 5000);
-      if (!r || !Array.isArray(r.items)) throw new Error('empty'); setRev(r);
+      if (!r || !Array.isArray(r.items)) throw new Error('empty'); const rv = { score: r.score, items: r.items, at: Date.now(), fixed: {} }; setRev(rv); setFixed({}); upd(y => { y.review = rv; return y; });
     } catch (_) { toast('这次没审出来，没扣钻'); try { P && (P.S.keys += PRICE.review, P.save()); } catch (__) {} }
     setBusy(false);
   };
@@ -311,10 +349,11 @@ function QA({ p, qa, script, upd }) {
       <div className="pstats">{[['章', st.chapters], ['场景', st.scenes], ['选择', st.choices], ['选项', st.options], ['台词行', st.lines], ['插图/视频', st.assets.cg + st.assets.video], ['小游戏', st.mg], ['人物卡', st.casts]].map(([k, v]) => <div key={k}><b>{v}</b><small>{k}</small></div>)}</div>
       <h3>结构检查（和发布审查同一套规则）</h3>
       {qa.err.length === 0 && qa.warn.length === 0 && <p className="good">全部通过。</p>}
-      <ul className="pqa">{qa.err.map((s, i) => <li key={'e' + i} className="r">⛔ {s}</li>)}{qa.warn.map((s, i) => <li key={'w' + i} className="y">△ {s}</li>)}</ul>
+      {(qa.err.length > 0 || qa.warn.length > 0) && <p className="dim" style={{ margin: 0, fontSize: 12.5 }}>红色是必须修的，黄色是建议。带「去修改 ›」的点一下，直接跳到出问题的那一章、那一行。</p>}
+      <ul className="pqa">{qa.err.map((s, i) => <li key={'e' + i} className={'r' + (canGo(s) ? ' go' : '')} onClick={() => canGo(s) && go(s)}>⛔ {s}{canGo(s) && <em>去修改 ›</em>}</li>)}{qa.warn.map((s, i) => <li key={'w' + i} className={'y' + (canGo(s) ? ' go' : '')} onClick={() => canGo(s) && go(s)}>△ {s}{canGo(s) && <em>去修改 ›</em>}</li>)}</ul>
       <h3>AI 审稿（按终版规则逐条看内容）</h3>
       <button className="pbtn primary" disabled={busy} onClick={review}>{busy ? '审稿中…' : '✨ AI 审稿 · 💎' + PRICE.review}</button>
-      {rev && <div className="prev"><p><b>得分 {rev.score}</b></p><ul className="pqa">{rev.items.map((x, i) => <li key={i} className="y"><b>第 {x.ch} 章 · 规则 {x.rule}</b>：{x.issue}<br /><span className="dim">改法：{x.fix}</span><br /><button className="pbtn sm" style={{ marginTop: 6 }} disabled={fixing >= 0 || !!fixed[i]} onClick={() => fixOne(x, i)}>{fixed[i] ? '✓ 已修复' : fixing === i ? 'AI 修复中…（约 1 分钟）' : '✨ AI 帮我修这一处 · 💎' + PRICE.fix}</button></li>)}</ul></div>}
+      {rev && <div className="prev"><p><b>得分 {rev.score}</b>{rev.at ? <span className="dim" style={{ fontSize: 12.5 }}> · 上次审稿 {new Date(rev.at).toLocaleString()}（结果已保存；剧本改过以后可以再审一次）</span> : null}</p><ul className="pqa">{rev.items.map((x, i) => <li key={i} className="y"><b>第 {x.ch} 章 · 规则 {x.rule}</b>：{x.issue}<br /><span className="dim">改法：{x.fix}</span><br /><span className="prow pwr" style={{ marginTop: 6 }}><button className="pbtn sm" disabled={fixing >= 0 || !!fixed[i]} onClick={() => fixOne(x, i)}>{fixed[i] ? '✓ 已修复' : fixing === i ? 'AI 修复中…（约 1 分钟）' : '✨ AI 帮我修这一处 · 💎' + PRICE.fix}</button><button className="pbtn ghost sm" onClick={() => goFix && goFix(Math.max(1, Number(x.ch) || 1) - 1, '')}>去这一章自己改 ›</button></span></li>)}</ul></div>}
     </div>
   );
 }
@@ -441,7 +480,7 @@ function Assets({ p, upd, script }) {
       <h3>背景（⟦BG⟧ · {S.bg.length}）</h3>{S.bg.map(s => row(s.slot, s.note, 'bg'))}
       <h3>心动插图（⟦CG⟧ · {S.cg.length}）</h3>{S.cg.map(s => row(s.slot, s.note, 'cg'))}
       <h3>视频（⟦VIDEO⟧ · {S.video.length}，可选）</h3>{S.video.map(s => row(s.slot, s.note, 'video'))}{row('opening_video', '开场视频（可选）：上传自己的（最长 1 分钟，前 10 秒免费，之后每 10 秒 💎1），或让 AI 用封面生成一段约 10 秒的', 'video')}
-      {S.bgm.length > 0 && <><h3>自定义音乐（⟦BGM⟧ · {S.bgm.length}）</h3><p className="dim">MIRU 曲库里已有的提示词（tense / romantic / night…）不用上传。</p>{S.bgm.map(s => row('bgm_' + s.slot, s.slot, 'bgm'))}</>}
+      <p className="dim" style={{ fontSize: 12.5 }}>🎵 音乐在「⑥ 音乐」里选：从 MIRU 曲库挑、让 AI 按剧情配，或上传自己的音乐。</p>
     </div>
   );
 }
@@ -493,13 +532,121 @@ function Games({ p, upd }) {
   };
   return (
     <div className="ppanel">
-      <p className="dim">规范：每章 2 个小游戏（检查里少于 2 个会拦），放在剧情里「你」正在做这件事的地方，都可以跳过；游戏文字支持中、英、日、韩、西五种语言。MIRU 游戏库一共 912 个、53 种玩法：其中 {lib.length} 个是通用的现成游戏，任何剧都能直接用；其余是官方剧按自己剧情写的题，题面绑定那部剧的人物，不能原样搬，但它们的玩法可以换上你的剧情再用（现在开放 11 种纯文字玩法，找不同、拖拽定位这类要配专门图片的，等生图接口接好再开放）。</p>
+      <details className="pnote"><summary>每章 2 个小游戏 · 规范说明</summary><p className="dim">规范：每章 2 个小游戏（检查里少于 2 个会拦），放在剧情里「你」正在做这件事的地方，都可以跳过；游戏文字支持中、英、日、韩、西五种语言。MIRU 游戏库一共 912 个、53 种玩法：其中 {lib.length} 个是通用的现成游戏，任何剧都能直接用；其余是官方剧按自己剧情写的题，题面绑定那部剧的人物，不能原样搬，但它们的玩法可以换上你的剧情再用（现在开放 11 种纯文字玩法，找不同、拖拽定位这类要配专门图片的，等生图接口接好再开放）。</p></details>
       <div className="pbox"><b>AI 自动配（库里优先，没有合适的再定制）</b><p className="dim">AI 读完每一章：库里有贴剧情的现成游戏就直接用；没有的，用 11 种玩法（选一个 / 排顺序 / 分类 / 圈出可疑处 / 连线 / 找相同 / 心意选择 / 试开关 / 写约定 / 按住稳住 / 敲暗号）按这一章剧情定制，中英日韩西五种语言。</p><button className="pbtn primary" disabled={busy} onClick={design}>{busy ? '配游戏中…' : '✨ AI 给每章配 2 个小游戏 · 💎' + PRICE.games}</button></div>
       {(p.games || []).length > 0 && <><h3>已定制（{p.games.length}）</h3><ul className="pqa">{p.games.map(g => <li key={g.id} className="g"><b>{g.zh}</b> · {TPL_NAME[g.tpl] || g.tpl} · <span className="dim">{g.pz}</span> <button className="pbtn ghost sm" onClick={() => upd(x => { x.games = x.games.filter(y => y.id !== g.id); x.chapters.forEach(c => { c.body = c.body.split('\n').filter(l => l.trim() !== '⟦MG|' + g.id + '⟧').join('\n'); }); return x; })}>删除</button></li>)}</ul></>}
       <h3>自己从游戏库挑（{lib.length} 个通用游戏）</h3>
       <div className="prow pwr"><F label="放到第几章"><select value={ci} onChange={e => setCi(Number(e.target.value))}>{p.chapters.map((c, i) => <option key={i} value={i}>第 {i + 1} 章 {c.t}</option>)}</select></F><F label="搜索"><input value={q} onChange={e => setQ(e.target.value)} placeholder="戒指、保险箱、心跳…" /></F></div>
       {!lib.length && <p className="note">在 MIRU 里打开才能读到游戏库。</p>}
       <div className="pglib">{shown.map(g => <button key={g.id} onClick={() => { upd(x => (place(x, ci, g.id), x)); toast('已放进第 ' + (ci + 1) + ' 章'); }}><b>{g.zh}</b><small>{g.en}</small></button>)}</div>
+    </div>
+  );
+}
+
+/* ⑥ 音乐（2026-11-30 老板定：专业版也要能选音乐）
+   三种来源：① MIRU 曲库（100 首，随 App 自带，可以试听）；② AI 读完每一场，从曲库里挑最贴的；③ 上传自己的音乐文件。
+   写进剧本的是每一场 ⟦BG⟧ 下面的一行 ⟦BGM|曲目⟧；没写的场景，App 播放时会按场景关键词自动选一首，所以这一步可以跳过。
+   说明：AI 「生成」原创音乐（不是从曲库里挑）还没有接音乐生成服务，接好以后加在这一页。 */
+function scenesOf(body) {
+  const L = String(body || '').split('\n'); const out = [];
+  for (let i = 0; i < L.length; i++) {
+    const t = L[i].trim(); if (!/^#\s*SCENE/i.test(t)) continue;
+    const sc = { at: i, name: t.replace(/^#\s*SCENE\s*[｜|]?\s*/i, '') || '场景', bg: -1, bgm: -1, cue: '', note: '', txt: [] };
+    for (let j = i + 1; j < L.length; j++) {
+      const u = L[j].trim(); if (/^#\s*(SCENE|CHOICE)/i.test(u) || /^#+\s*CHAPTER/i.test(u)) break;
+      if (sc.bg < 0 && /^⟦BG\|/.test(u)) { sc.bg = j; sc.note = (u.split('|')[2] || '').replace(/⟧$/, ''); continue; }
+      const m = u.match(/^⟦BGM\|([^|⟧]*)/); if (m && sc.bgm < 0) { sc.bgm = j; sc.cue = m[1].trim(); continue; }
+      if (u && u.charAt(0) !== '⟦' && u.charAt(0) !== '#' && sc.txt.length < 4) sc.txt.push(u.slice(0, 60));
+    }
+    out.push(sc);
+  }
+  return out;
+}
+function setCue(body, si, cue) {
+  const L = String(body || '').split('\n'); const sc = scenesOf(body)[si]; if (!sc) return body;
+  if (sc.bgm >= 0) { if (cue) L[sc.bgm] = '⟦BGM|' + cue + '⟧'; else L.splice(sc.bgm, 1); }
+  else if (cue) L.splice((sc.bg >= 0 ? sc.bg : sc.at) + 1, 0, '⟦BGM|' + cue + '⟧');
+  return L.join('\n');
+}
+function Music({ p, upd }) {
+  const lib = useMemo(() => { try { const a = (P && (P.MIRU_BGM_LIB || P.eval('typeof BGM100!=="undefined"?BGM100:[]'))) || []; return a.map(m => ({ id: m.id, zh: m.zh, en: m.en, kw: m.kw || [] })); } catch (_) { return []; } }, []);
+  const [ci, setCi] = useState(0), [q, setQ] = useState(''), [busy, setBusy] = useState(''), [playing, setPlaying] = useState('');
+  const mine = p.music || [];   /* 自己上传的：[{ id, name, url }] */
+  const nameOf = id => { const m = lib.find(x => x.id === id); if (m) return m.zh; const u = mine.find(x => x.id === id); return u ? '我的：' + u.name : id; };
+  const scenes = useMemo(() => scenesOf((p.chapters[ci] || {}).body), [p, ci]);
+  const total = useMemo(() => p.chapters.reduce((n, c) => n + scenesOf(c.body).length, 0), [p]);
+  const have = useMemo(() => p.chapters.reduce((n, c) => n + scenesOf(c.body).filter(s => s.cue).length, 0), [p]);
+  const stop = () => { try { P && P.bgmStop && P.bgmStop(); } catch (_) {} try { if (window.__proAud) { window.__proAud.pause(); window.__proAud = null; } } catch (_) {} setPlaying(''); };
+  const play = id => {
+    if (playing === id) return stop(); stop();
+    const u = mine.find(x => x.id === id);
+    try {
+      if (u) { const a = new Audio(u.url); window.__proAud = a; a.play().catch(() => toast('这首播不出来，换一个文件试试')); a.onended = () => setPlaying(''); }
+      else if (P && P.bgmPlay) { const was = P.S.bgm; P.S.bgm = true; try { P.bgmPlay(id, null); } catch (_) {} P.S.bgm = was; }
+      else return toast('在 MIRU 里打开才能试听曲库');
+      setPlaying(id);
+    } catch (_) { toast('试听没成功'); }
+  };
+  useEffect(() => () => { try { P && P.bgmStop && P.bgmStop(); } catch (_) {} try { window.__proAud && window.__proAud.pause(); } catch (_) {} }, []);
+  const pick = (si, cue) => upd(x => { x.chapters[ci].body = setCue(x.chapters[ci].body, si, cue); return x; });
+  const auto = async () => {
+    if (!lib.length) return toast('在 MIRU 里打开才能读到曲库');
+    if (!total) return toast('剧本里还没有场景（# SCENE），先去「③ 剧本」写正文');
+    if (!pay(1, 'pro_music')) return; setBusy('ai');
+    try {
+      const dig = p.chapters.map((c, i) => scenesOf(c.body).map((s, k) => (i + 1) + '-' + (k + 1) + ' ' + s.name + '｜' + s.note + '｜' + s.txt.join(' / ')).join('\n')).filter(Boolean).join('\n');
+      const r = await ai('给这部互动恋爱剧的每一场戏从曲库里挑一首背景音乐。按这一场的地点、时间、情绪和正在发生的事来挑；相邻两场情绪没变就用同一首，别每场都换；全剧不要只用两三首。只能用曲库里的编号。只返回 JSON {"cues":[{"s":"章-场","id":"曲目编号"}]}\n【曲库】编号=名字(适合的场景)\n' + lib.map(m => m.id + '=' + m.zh + '(' + m.kw.slice(0, 5).join(',') + ')').join('\n') + '\n【剧】' + p.title + '｜' + String(p.premise || '').slice(0, 300) + '\n【场景】章-场 地点｜画面｜开头几句\n' + dig.slice(0, 9000), 4000);
+      const C = (r && r.cues) || []; let n = 0; const ok = new Set(lib.map(m => m.id));
+      upd(x => { C.forEach(o => { const m = String(o && o.s || '').match(/^(\d+)-(\d+)$/); if (!m || !ok.has(o.id)) return; const c = x.chapters[Number(m[1]) - 1]; if (!c) return; const b = setCue(c.body, Number(m[2]) - 1, o.id); if (b !== c.body) { c.body = b; } }); return x; });
+      n = C.filter(o => o && ok.has(o.id)).length; if (!n) throw new Error('empty');
+      toast('配好了：' + n + ' 场有了音乐，可以在下面逐场试听、换掉');
+    } catch (_) { toast('这次没配出来，没扣钻'); try { P && (P.S.keys += 1, P.save()); } catch (__) {} }
+    setBusy('');
+  };
+  const upload = async file => {
+    if (!file) return; if (!/^audio\//.test(file.type || '')) return toast('请选音频文件（mp3 / m4a / wav）');
+    if (file.size > 4 * 1048576) return toast('单个音乐文件不能超过 4MB（一般 2–3 分钟的 mp3）');
+    const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
+    setBusy('up');
+    try {
+      const id = 'my' + Date.now().toString(36);
+      const r = await fetch('/api/pkg?work=' + encodeURIComponent(p.id) + '&slot=' + encodeURIComponent('bgm_' + id) + '&mime=' + encodeURIComponent(file.type) + '&name=' + encodeURIComponent(file.name), { method: 'PUT', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': file.type }, body: file });
+      const j = await r.json().catch(() => ({})); const url = j.url || (j.asset && j.asset.url);
+      if (!r.ok || !url) throw new Error(j.error || r.status);
+      upd(x => { x.assets['bgm_' + id] = url; x.music = (x.music || []).concat([{ id, name: file.name.replace(/\.\w+$/, '').slice(0, 30), url }]); return x; });
+      toast('上传好了：在下面每一场的下拉里选「我的：' + file.name.replace(/\.\w+$/, '').slice(0, 30) + '」');
+    } catch (e) { toast('上传失败：' + (e.message || e)); }
+    setBusy('');
+  };
+  const delMine = id => upd(x => { x.music = (x.music || []).filter(m => m.id !== id); delete x.assets['bgm_' + id]; x.chapters.forEach(c => { c.body = String(c.body).split('\n').filter(l => l.trim() !== '⟦BGM|' + id + '⟧').join('\n'); }); return x; });
+  const shown = lib.filter(m => !q || (m.zh + m.en + m.kw.join(' ')).toLowerCase().includes(q.toLowerCase())).slice(0, 60);
+  return (
+    <div className="ppanel">
+      <p className="dim">给每一场戏配背景音乐。这一步可以跳过：没配音乐的场景，App 播放时会按场景内容自动选一首。现在 {total} 场里有 {have} 场指定了音乐。</p>
+      <div className="pbox"><b>AI 按剧情配乐</b><p className="dim">AI 读完每一场的地点、情绪和台词，从 MIRU 曲库（{lib.length || 100} 首）里各挑一首；配完可以逐场试听、换掉。</p><button className="pbtn primary" disabled={!!busy} onClick={auto}>{busy === 'ai' ? '配乐中…' : '✨ AI 给每一场配音乐 · 💎1'}</button></div>
+      <div className="pbox"><b>上传自己的音乐</b><p className="dim">mp3 / m4a / wav，单个不超过 4MB，上传不扣钻。请只上传你有权使用的音乐。</p>
+        <label className="pbtn">{busy === 'up' ? '上传中…' : '⇪ 选择音乐文件'}<input type="file" accept="audio/*" hidden onChange={e => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
+        {mine.length > 0 && <ul className="pqa" style={{ width: '100%' }}>{mine.map(m => <li key={m.id} className="g"><b>{m.name}</b> <button className="pbtn sm" onClick={() => play(m.id)}>{playing === m.id ? '■ 停止' : '▶ 试听'}</button> <button className="pbtn ghost sm" onClick={() => delMine(m.id)}>删除</button></li>)}</ul>}
+      </div>
+      <p className="dim" style={{ fontSize: 12.5 }}>AI 生成原创音乐（不是从曲库里挑）还没有接入，接好以后会加在这一页。</p>
+      <h3>逐场选音乐</h3>
+      <F label="章节"><select value={ci} onChange={e => { setCi(Number(e.target.value)); stop(); }}>{p.chapters.map((c, i) => <option key={i} value={i}>第 {i + 1} 章 {c.t}（{scenesOf(c.body).filter(s => s.cue).length}/{scenesOf(c.body).length} 场有音乐）</option>)}</select></F>
+      {!scenes.length && <p className="note">这一章还没有场景（# SCENE）。先去「③ 剧本」写正文。</p>}
+      {scenes.map((s, si) => <div className="pslot pmus" key={si}>
+        <div className="pslotb"><b>{si + 1}. {s.name}</b><small className="dim">{s.note || s.txt[0] || ''}</small></div>
+        <select value={s.cue} onChange={e => pick(si, e.target.value)}>
+          <option value="">自动（App 按场景选）</option>
+          {s.cue && !lib.some(m => m.id === s.cue) && !mine.some(m => m.id === s.cue) && <option value={s.cue}>{s.cue}</option>}
+          {mine.length > 0 && <optgroup label="我上传的">{mine.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</optgroup>}
+          <optgroup label="MIRU 曲库">{lib.map(m => <option key={m.id} value={m.id}>{m.zh}</option>)}</optgroup>
+        </select>
+        {s.cue && <button className="pbtn sm" onClick={() => play(s.cue)}>{playing === s.cue ? '■ 停止' : '▶ 试听'}</button>}
+      </div>)}
+      <h3>曲库（{lib.length} 首）</h3>
+      {!lib.length && <p className="note">在 MIRU 里打开（创作中心 → 专业模式）才能读到曲库和试听。</p>}
+      {lib.length > 0 && <><F label="搜索"><input value={q} onChange={e => setQ(e.target.value)} placeholder="下雨、舞会、追逐、心跳…" /></F>
+        <div className="pglib">{shown.map(m => <button key={m.id} className={playing === m.id ? 'on' : ''} onClick={() => play(m.id)}><b>{playing === m.id ? '■ ' : '▶ '}{m.zh}</b><small>{m.kw.slice(0, 3).join(' · ')}</small></button>)}</div>
+        <small className="dim">点一首试听；要用它，就在上面「逐场选音乐」的下拉里选同名的曲目。</small></>}
     </div>
   );
 }
@@ -647,7 +794,7 @@ function Publish({ p, upd, qa, script }) {
     setBusy('');
   };
   const publish = async () => {
-    if (!qa.ok) return toast('还有 ' + qa.err.length + ' 个必须修的问题，先到「④ 检查」里改');
+    if (!qa.ok) return toast('还有 ' + qa.err.length + ' 个必须修的问题，先到「⑦ 检查」里改');
     if (!agree) return toast('请先勾选同意《MIRU 创作者协议》');
     const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
     const stale = langs.filter(l => !(p.tr && p.tr[l]) || p.tr[l].src !== script.length);
