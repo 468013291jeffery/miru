@@ -505,3 +505,118 @@
     document.head.appendChild(st);
   } catch (_) {}
 })();
+
+/* ===== 2026-11-29 邀请好友（真的发钻）+ 首充 24 小时倒计时（真的作废）（inv174）=====
+   老板：「邀请好友得到奖励请真正做出来」「倒计时也要真的，新用户 24 小时没充值就作废这个优惠」。
+   以前：邀请码是本机随便算的一串字，服务器不认，填了也没奖励；首充翻倍没有时间限制，倒计时只是摆设。
+   现在（服务器 api/wallet.js 的 invite_info / invite_redeem / first）：
+     · 邀请码由服务器发，每个账号固定一个；分享出去的是带码的链接 miru.plus/?inv=码。
+     · 新账号（注册 7 天内）打开带码的链接会自动领；也可以在「发现 → 赚钻石」里手动填码。双方各 +30 💎，一个账号只能领一次。
+     · 首充翻倍只在注册后 24 小时内有效：倒计时按服务器的注册时间算，到点后充值页的「首充 ×2」自动消失，服务器也不再翻倍。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const on = () => { try { return typeof CL0 !== "undefined" && CL0.on && typeof capi === "function"; } catch (_) { return false; } };
+  const INV = { info: null, at: 0, busy: false };
+  try { const m = /[?&]inv=([A-Za-z0-9]{6,20})/.exec(location.search); if (m) { S.invPending = m[1].toUpperCase(); save(); } } catch (_) {}
+
+  function applyFirst(f) {
+    if (!f || !f.until) return;
+    try {
+      const until = new Date(f.until).getTime(), hrs = Number(f.hours) || 24;
+      S.joinAt = until - hrs * 36e5;
+      if (!f.eligible) { S.firstPaid = true; S.firstBuy = true; }
+      save();
+    } catch (_) {}
+  }
+  async function load(force) {
+    if (!on() || INV.busy || (!force && Date.now() - INV.at < 60e3)) return INV.info;
+    INV.busy = true; INV.at = Date.now(); let got = false;
+    try {
+      const r = await capi("/wallet", { json: { op: "invite_info" } });
+      if (r.ok && r.j && r.j.code) { INV.info = r.j; S.invCode = r.j.code; applyFirst(r.j.first); save(); got = true; }
+    } catch (_) {}
+    INV.busy = false; if (got) { refresh(); await redeemPending(); } return INV.info;
+  }
+  async function redeem(code, quiet) {
+    code = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length < 6) { if (!quiet) toast(LZ("邀请码不对，再检查一下", "That code doesn't look right")); return false; }
+    if (!on()) { if (!quiet) toast(LZ("联网登录后才能领邀请奖励", "Sign in to claim the invite reward")); return false; }
+    const r = await capi("/wallet", { json: { op: "invite_redeem", code } });
+    if (r.ok) {
+      if (typeof r.j.gems === "number") { S.keys = r.j.gems; try { cloudInfo().known = r.j.gems; } catch (_) {} }
+      delete S.invPending; save(); try { keysChip && keysChip(); } catch (_) {}
+      toast(LZ("邀请奖励到账 +", "Invite reward +") + (r.j.got || 30) + " 💎"); load(true); return true;
+    }
+    const why = (r.j && r.j.error) || "";
+    const msg = r.status === 404 ? LZ("没有这个邀请码", "No such code") :
+      why === "own code" ? LZ("不能填自己的邀请码", "You can't use your own code") :
+      why === "already redeemed" ? LZ("你已经领过邀请奖励了", "You've already used an invite code") :
+      why === "account too old" ? LZ("邀请码只限注册 7 天内的新账号使用", "Invite codes are for accounts under 7 days old") :
+      why === "mutual invite" ? LZ("你们已经互相邀请过了", "You two already invited each other") :
+      r.status === 429 ? LZ("这个网络今天领得太多了，明天再试", "Too many claims from this network today") : LZ("领取失败，稍后再试", "Couldn't claim — try again");
+    if (why === "own code" || why === "already redeemed" || why === "account too old" || r.status === 404 || why === "mutual invite") { delete S.invPending; save(); }
+    if (!quiet || r.status !== 404) toast(msg);
+    return false;
+  }
+  async function redeemPending() { if (S.invPending && INV.info && INV.info.canRedeem) { const c = S.invPending; delete S.invPending; save(); await redeem(c, false); } }
+
+  /* 邀请码 / 分享文案用服务器的码 */
+  try {
+    inviteCode = function () { return (INV.info && INV.info.code) || S.invCode || LZ("加载中…", "loading…"); };
+  } catch (_) {}
+  const link = () => "https://miru.plus/?inv=" + encodeURIComponent(inviteCode());
+  const shareMsg = () => LZ("我在玩 MIRU——你当主角的互动恋爱剧。用我的邀请码 " + inviteCode() + " 注册，我们俩各得 💎30：" + link(),
+    "I'm hooked on MIRU — interactive romance dramas where you play the lead. Sign up with my code " + inviteCode() + " and we both get 💎30: " + link());
+  async function share() {
+    if (!INV.info) await load(true);
+    if (!INV.info) { toast(LZ("联网登录后才有邀请码", "Sign in to get your invite code")); return; }
+    const msg = shareMsg();
+    try { if (navigator.share) { await navigator.share({ text: msg }); return; } } catch (_) {}
+    try { await navigator.clipboard.writeText(msg); toast(LZ("邀请链接已复制，发给好友吧", "Invite link copied — send it to a friend")); } catch (_) { toast(inviteCode()); }
+  }
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-invite],[data-inv174]"); if (!x) return;
+    e.stopImmediatePropagation(); e.preventDefault(); share();
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-invr174]"); if (!b) return;
+    e.stopImmediatePropagation(); const i = document.getElementById("inv174q"); const v = i && i.value; if (!v) return;
+    b.disabled = true; redeem(v, false).finally(() => { b.disabled = false; });
+  }, true);
+
+  /* 「发现 → 赚钻石」最上面：我的邀请码 + 填好友的码 */
+  function card() {
+    const I = INV.info;
+    if (!on()) return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("联网登录后就有你的邀请码。", "Sign in to get your invite code.")) + '</p></div>';
+    if (!I) { load(); return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("正在加载你的邀请码…", "Loading your invite code…")) + '</p></div>'; }
+    let h = '<div class="inv174"><div class="row"><div class="grow"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎", "Invite a friend — you both get 💎") + I.reward) + '</b>' +
+      '<p class="xs faint">' + E(LZ("我的邀请码 ", "My code ")) + '<span class="inv174c">' + E(I.code) + '</span> · ' + E(LZ("已邀请 " + I.invited + " 人", I.invited + " invited")) + '</p></div>' +
+      '<button class="btn btn-p btn-xs" data-inv174="1">' + E(LZ("分享", "Share")) + '</button></div>';
+    if (I.canRedeem) h += '<div class="inv174r"><input id="inv174q" maxlength="20" placeholder="' + E(LZ("填好友的邀请码", "Friend's invite code")) + '"><button class="btn btn-g btn-xs" data-invr174="1">' + E(LZ("领 +", "Claim +") + I.reward) + '💎</button></div>';
+    else if (I.redeemed) h += '<p class="xs faint" style="margin-top:6px">' + E(LZ("你已经领过好友的邀请奖励。", "You've claimed a friend's invite reward.")) + '</p>';
+    return h + '<p class="xs faint" style="margin-top:6px">' + E(LZ("好友用你的链接或邀请码注册（7 天内的新账号），你们俩各得 💎" + I.reward + "。", "When a friend signs up with your link or code (new accounts, first 7 days), you each get 💎" + I.reward + ".")) + '</p></div>';
+  }
+  try {
+    if (typeof tasksHTML === "function") {
+      const _t = tasksHTML;
+      tasksHTML = function () { const h = _t.apply(this, arguments); try { return h.replace('<div class="tasklist"', card() + '<div class="tasklist"'); } catch (_) { return h; } };
+    }
+  } catch (_) {}
+  function refresh() { try { if (typeof homeTab !== "undefined" && homeTab === "earn") { const b = document.getElementById("htabBody"); if (b) b.innerHTML = tasksHTML(); } } catch (_) {} }
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".inv174{margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(240,183,126,.14),rgba(255,255,255,.03));border:1px solid rgba(240,183,126,.35)}" +
+      ".inv174 .row{display:flex;align-items:center;gap:10px}.inv174 b{font-size:14.5px}.inv174c{font-weight:800;letter-spacing:.06em;color:var(--gold,#F0B77E)}" +
+      ".inv174r{display:flex;gap:6px;margin-top:10px}.inv174r input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px;text-transform:uppercase}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* 联网后拿一次；之后每 5 分钟刷新一次（倒计时到点、首充状态以服务器为准） */
+  let tries = 0;
+  const boot = () => { if (on()) { load(true); setInterval(() => load(true), 5 * 60e3); } else if (++tries < 40) setTimeout(boot, 1500); };
+  setTimeout(boot, 1200);
+})();
