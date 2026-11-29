@@ -517,7 +517,7 @@ function AddSlot({ p, upd, kind, onUpload, onGen, imgPrice, busy }) {
   };
   const addOnly = () => {
     const n = clean(note); if (n.length < 2) return toast('写一句这张' + nm + '画的是什么，比如「雨夜的公寓门口」');
-    addSlots([n]); setNote(''); toast('加好了：第 ' + (i + 1) + ' 章多了一个' + nm + '位置，在上面上传或 AI 生成');
+    addSlots([n]); setNote(''); toast('留好了：第 ' + (i + 1) + ' 章多了一个空的' + nm + '位置，之后在上面那一行上传图片或 AI 生成');
   };
   const addGen = async () => {
     const n = clean(note); if (n.length < 2) return toast('先写一句这张' + nm + '画什么，AI 按这句来画');
@@ -547,9 +547,9 @@ function AddSlot({ p, upd, kind, onUpload, onGen, imgPrice, busy }) {
     <div className="prow pwr" style={{ gap: 8, alignItems: 'center', marginTop: 8 }}>
       <input style={{ ...box, flex: '1 1 180px' }} value={note} onChange={e => setNote(e.target.value)} placeholder={kind === 'bg' ? '写一句画面，比如：雨夜的公寓门口' : '写一句画面，比如：他在雨里把伞递给你'} />
       <button className="pbtn sm" disabled={!!busy || !!prog} onClick={addGen}>✨ AI 生成一张 · 💎{imgPrice || 1}</button>
-      <button className="pbtn ghost sm" onClick={addOnly}>＋ 只加位置</button>
+      <button className="pbtn ghost sm" onClick={addOnly} title="只在剧本里留一个空位置，先不放图，之后在上面那一行再上传或 AI 生成">＋ 先空着，稍后放图</button>
     </div>
-    <small className="dim">一次可以选很多张，每张自动排进第 {i + 1} 章（放在本章选择之前），文件名会当成画面说明；上传不扣钻。</small>
+    <small className="dim">一次可以选很多张，每张自动排进第 {i + 1} 章（放在本章选择之前），文件名会当成画面说明；上传不扣钻。「先空着」= 只在剧本里留个位置、暂时不放图，之后再补。</small>
   </div>;
 }
 
