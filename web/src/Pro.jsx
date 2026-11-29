@@ -628,6 +628,27 @@ function Music({ p, upd }) {
     } catch (e) { toast('上传失败：' + (e.message || e)); }
     setBusy('');
   };
+  /* 2026-11-30 AI 生成原创音乐：服务器 /api/music 调 Runware 的 ACE-Step 1.5 XL（纯音乐），生成好存进「我上传的」，每首 💎1，生成成功才扣 */
+  const [gq, setGq] = useState(''), [gdur, setGdur] = useState(60), [gready, setGready] = useState(null);
+  useEffect(() => { fetch('/api/music').then(r => r.json()).then(j => setGready(!!j.ready)).catch(() => setGready(false)); }, []);
+  const genMusic = async () => {
+    const q = String(gq || '').trim() || [p.title, (scenes[0] || {}).note, (scenes[0] || {}).name].filter(Boolean).join('，');
+    if (q.length < 4) return toast('先写一句想要什么样的音乐，比如「雨夜钢琴，克制又暧昧」');
+    if (!P) return toast('请在 MIRU 里打开（创作中心 → 专业模式）才能用 AI');
+    let k = 0; try { k = Number(P.S.keys) || 0; } catch (_) {} if (k < 1) { try { P.paySheet && P.paySheet('pro'); } catch (_) {} return toast('钻石不够：生成一首 💎1'); }
+    const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
+    setBusy('gen');
+    try {
+      const r = await fetch('/api/music', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tk }, body: JSON.stringify({ prompt: q, duration: gdur }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.url) throw new Error(j.error || r.status);
+      if (!pay(1, 'pro_music_gen')) throw new Error('pay');
+      const id = 'ai' + Date.now().toString(36);
+      upd(x => { x.assets['bgm_' + id] = j.url; x.music = (x.music || []).concat([{ id, name: ('AI · ' + q).slice(0, 30), url: j.url }]); return x; });
+      toast('生成好了，扣了 💎1：在下面「我上传的」里试听，或在每一场的下拉里选它');
+    } catch (e) { toast(String(e && e.message) === 'music not configured' ? 'AI 生成音乐还没开通（后台还没填 Runware 密钥）' : '这首没生成出来，没扣钻'); }
+    setBusy('');
+  };
   const delMine = id => upd(x => { x.music = (x.music || []).filter(m => m.id !== id); delete x.assets['bgm_' + id]; x.chapters.forEach(c => { c.body = String(c.body).split('\n').filter(l => l.trim() !== '⟦BGM|' + id + '⟧').join('\n'); }); return x; });
   const shown = lib.filter(m => !q || (m.zh + m.en + m.kw.join(' ')).toLowerCase().includes(q.toLowerCase())).slice(0, 60);
   return (
@@ -638,7 +659,10 @@ function Music({ p, upd }) {
         <label className="pbtn">{busy === 'up' ? '上传中…' : '⇪ 选择音乐文件'}<input type="file" accept="audio/*" hidden onChange={e => { upload(e.target.files[0]); e.target.value = ''; }} /></label>
         {mine.length > 0 && <ul className="pqa" style={{ width: '100%' }}>{mine.map(m => <li key={m.id} className="g"><b>{m.name}</b> <button className="pbtn sm" onClick={() => play(m.id)}>{playing === m.id ? '■ 停止' : '▶ 试听'}</button> <button className="pbtn ghost sm" onClick={() => delMine(m.id)}>删除</button></li>)}</ul>}
       </div>
-      <p className="dim" style={{ fontSize: 12.5 }}>AI 生成原创音乐（不是从曲库里挑）还没有接入，接好以后会加在这一页。</p>
+      <div className="pbox"><b>AI 生成原创音乐</b><p className="dim">写一句想要的感觉（情绪、乐器、节奏），AI 生成一首全新的纯音乐，30 秒到 3 分钟。每首 💎1，生成成功才扣；生成好的放在下面「我上传的」里，可以选给任意一场。{gready === false ? '（AI 生成音乐还没开通，开通后这个按钮直接能用。）' : ''}</p>
+        <F label="想要什么样的音乐"><input value={gq} onChange={e => setGq(e.target.value)} placeholder="比如：雨夜钢琴，克制又暧昧；或：古堡舞会，华丽的弦乐华尔兹" /></F>
+        <div className="prow pwr"><F label="时长"><select value={gdur} onChange={e => setGdur(Number(e.target.value))}>{[30, 60, 90, 120, 180].map(s => <option key={s} value={s}>{s < 60 ? s + ' 秒' : (s / 60) + ' 分钟'}</option>)}</select></F><button className="pbtn primary" disabled={!!busy || gready === false} onClick={genMusic}>{busy === 'gen' ? 'AI 作曲中…（约 30 秒）' : '✨ 生成一首 · 💎1'}</button></div>
+        <small className="dim">请不要在描述里写真实歌手或歌曲的名字。</small></div>
       <h3>逐场选音乐</h3>
       <F label="章节"><select value={ci} onChange={e => { setCi(Number(e.target.value)); stop(); }}>{p.chapters.map((c, i) => <option key={i} value={i}>第 {i + 1} 章 {c.t}（{scenesOf(c.body).filter(s => s.cue).length}/{scenesOf(c.body).length} 场有音乐）</option>)}</select></F>
       {!scenes.length && <p className="note">这一章还没有场景（# SCENE）。先去「③ 剧本」写正文。</p>}
