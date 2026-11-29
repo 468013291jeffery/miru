@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="c265f500b14b 2026-11-29T20:23Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d01a4e2feff0 2026-11-29T20:35Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35883,6 +35883,50 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     try { closeSheet(); } catch (_) {}
     if (el) setTimeout(() => { try { el.click(); } catch (_) {} }, 60);
   }, true);
+})();
+
+/* ===== 2026-11-30 同一部剧多语版本只显示当前语言（lang181）=====
+   老板截图：「MIRU 新剧」里《急诊夜班的三位医生》中文 / 韩文 / 日文 / 英文 / 西语五个版本排成一排。
+   「不是什么语言，就显示什么吗」⇒ 同一部剧（五个语言版本共用同一张封面）只留一张：
+     界面语言有对应版本就显示那一版；没有的话中文界面显示中文版、其它界面显示英文版；都没有就显示第一版。
+   做法：官方剧列表（OFFF94.list）读出来时按语言过滤，原始完整列表留着，切换语言后马上换成对应版本。 */
+(function () {
+  "use strict";
+  if (typeof OFFF94 === "undefined" || !OFFF94) return;
+  const key = w => { const c = String((w.A && w.A.cover) || w.cover || ""); return c ? c.split("?")[0] : ""; };
+  const lang = () => { try { return (window.S && S.lang) || "en"; } catch (_) { return "en"; } };
+  function pick(L) {
+    if (!Array.isArray(L)) return L;
+    const ui = lang(), groups = new Map();
+    L.forEach(w => { const k = key(w); if (!k || !w.lang) return; if (!groups.has(k)) groups.set(k, new Set()); groups.get(k).add(w.lang); });
+    const want = new Map();
+    groups.forEach((ls, k) => {
+      if (ls.size < 2) return;
+      const fb = ui === "zh" ? "zh" : "en";
+      want.set(k, ls.has(ui) ? ui : ls.has(fb) ? fb : ls.has("en") ? "en" : ls.values().next().value);
+    });
+    if (!want.size) return L;
+    return L.filter(w => { const k = key(w), l = want.get(k); return !l || !w.lang || w.lang === l; });
+  }
+  let full = OFFF94.list || null, memo = null, memoFull = null, memoLang = "";
+  try {
+    Object.defineProperty(OFFF94, "list", {
+      configurable: true, enumerable: true,
+      get() {
+        if (!full) return full;
+        if (full === memo) return memo;
+        if (memoFull !== full || memoLang !== lang()) { memoFull = full; memoLang = lang(); memo = pick(full); }
+        return memo;
+      },
+      set(v) { if (v && v === memo) return; full = v; memo = null; memoFull = null; }
+    });
+  } catch (_) {}
+  /* 切换语言后重画一次首页 / 发现页，换成对应版本 */
+  let last = lang();
+  setInterval(() => {
+    const now = lang(); if (now === last) return; last = now;
+    try { if (S.lastTab === "home" && typeof renderHome === "function" && $("#tabv")) { const f = $("#feed"); if (f) f.querySelectorAll(".off94").forEach(x => x.remove()); renderHome($("#tabv")); } } catch (_) {}
+  }, 1500);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
