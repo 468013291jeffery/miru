@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="a4e335afbab5 2026-11-29T08:03Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="88b09a2f915a 2026-11-29T08:28Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35377,6 +35377,83 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     } catch (_) {}
   };
   const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(hint, 60); }).observe(m, { childList: true, subtree: true }); hint(); };
+  go();
+})();
+
+
+/* ===== 2026-11-30 「创作」「我的」两页整理 =====
+   老板：这两页逻辑有点乱；相册可以不要；有些可以折叠；做好看一点。
+   「我的」：去掉相册（照片还在，只是这里不再展示）；账号操作（改密码 / 登出 / 删除）收进「管理」；角色音色、我的声音、安全与举报默认折叠，点标题展开；
+            顺序：账号 → 钻石 → 推广 →【故事与关系】我的故事 / 身份 / 情侣房 / 恋爱人格 →【偏好与设置】口味 / 尺度 / 音色 / 我的声音 / 安全。
+   「创作」：创作中心 → 本周创作主题 → 我的作品 →【更多玩法】拍贴机、创建世界并排两格。只动排版和显示，功能和点击都是原来的。 */
+(function () {
+  "use strict";
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const TX = {
+    story: ["故事与关系", "Stories & relationships", "ストーリーと関係", "스토리와 관계", "Historias y relaciones"],
+    pref: ["偏好与设置", "Preferences & settings", "好みと設定", "취향과 설정", "Preferencias y ajustes"],
+    more: ["更多玩法", "More to try", "ほかの遊び方", "다른 즐길 거리", "Más para probar"],
+    manage: ["管理", "Manage", "管理", "관리", "Gestionar"],
+    open: ["展开", "Show", "開く", "펼치기", "Ver"], close: ["收起", "Hide", "閉じる", "접기", "Ocultar"],
+    empty: ["还没有作品。点上面的「创作中心」，写你的第一部剧。", "No stories yet. Tap Creation Hub above to write your first one.", "まだ作品がありません。上の「創作センター」から最初の一本を書きましょう。", "아직 작품이 없어요. 위의 '창작 센터'에서 첫 작품을 써 보세요.", "Aún no tienes historias. Toca el Centro de creación para escribir la primera."]
+  };
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      ".me12 .me-album{display:none!important}",
+      ".me12 .pr167card{order:2!important}.me12 .lp96me{order:5!important}",
+      ".lab172{font-size:12px;letter-spacing:.14em;color:var(--faint,rgba(255,255,255,.5));font-weight:700;margin:10px 2px -2px}",
+      ".me12 .fold172>.eyebrow{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}",
+      ".me12 .fold172>.eyebrow::after{content:attr(data-more);font-size:12px;letter-spacing:0;font-weight:500;color:var(--gold,#F0B77E);text-transform:none;flex:none}",
+      ".me12 .fold172:not(.open)>:not(.eyebrow){display:none!important}",
+      ".me12 .acct68:not(.open) .au70acts{display:none!important}",
+      ".me12 .acct68>.row{align-items:center}",
+      ".acc172{flex:none;border:1px solid var(--line,rgba(255,255,255,.14));background:transparent;color:var(--dim,rgba(255,255,255,.7));border-radius:99px;padding:6px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}",
+      ".cre172>*{order:4}.cre172>.crhub{order:1}.cre172>[data-cretopic]{order:2}.cre172>.sec{order:3}.cre172>.lab172{order:8}.cre172>.more172{order:9}",
+      ".more172{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+      ".more172>button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start;gap:8px;text-align:left;height:100%;margin:0!important;padding:14px!important}",
+      ".more172>button>span:last-child:not(.grow){display:none}",
+      ".more172>button>span:first-child{font-size:24px;width:auto;height:auto;background:none!important;line-height:1}",
+      ".more172>button b{display:block;font-size:15px}.more172>button .grow span,.more172>button p{display:block;font-size:12px;line-height:1.5;margin-top:3px;opacity:.7}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+  const opened = {};
+  const lab = (txt, order) => { const d = document.createElement("div"); d.className = "lab172"; d.textContent = txt; if (order != null) d.style.order = order; return d; };
+  function fixMe() {
+    const m = document.querySelector("#s-main .me12"); if (!m) return;
+    if (!m.querySelector(":scope>.lab172")) { m.insertAdjacentElement("afterbegin", lab(T(TX.pref), 8)); m.insertAdjacentElement("afterbegin", lab(T(TX.story), 3)); }
+    [".me-voice", ".me-myv", ".me95"].forEach(sel => {
+      const c = m.querySelector(":scope>" + sel), e = c && c.querySelector(":scope>.eyebrow"); if (!c || !e) return;
+      if (!c.classList.contains("fold172")) c.classList.add("fold172");
+      c.classList.toggle("open", !!opened[sel]); c.dataset.f172 = sel;
+      const want = T(opened[sel] ? TX.close : TX.open) + (opened[sel] ? " ▴" : " ▾"); if (e.dataset.more !== want) e.dataset.more = want;
+    });
+    const a = m.querySelector(":scope>.acct68"), row = a && a.querySelector(":scope>.row");
+    if (a && row && a.querySelector(".au70acts")) {
+      a.classList.toggle("open", !!opened.acct);
+      let b = row.querySelector(".acc172"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "acc172"; row.appendChild(b); }
+      const want = T(TX.manage) + (opened.acct ? " ▴" : " ▾"); if (b.textContent !== want) b.textContent = want;
+    }
+  }
+  function fixCreate() {
+    const hub = document.querySelector("#s-main .scroll>.crhub"); if (!hub) return; const v = hub.parentElement;
+    if (!v.classList.contains("cre172")) v.classList.add("cre172");
+    const booth = v.querySelector(":scope>[data-booth]"), world = v.querySelector(':scope>[data-cre="group"]');
+    if (booth || world) {
+      let g = v.querySelector(":scope>.more172"); if (!g) { g = document.createElement("div"); g.className = "more172"; v.appendChild(g); v.insertBefore(lab(T(TX.more)), g); }
+      if (booth) g.appendChild(booth); if (world) g.appendChild(world);
+    }
+    const e = v.querySelector(":scope>p.empty"); if (e && !e.dataset.t172) { e.dataset.t172 = 1; e.textContent = T(TX.empty); }
+  }
+  document.addEventListener("click", ev => {
+    const t = ev.target; if (!t.closest) return;
+    const b = t.closest(".acc172"); if (b) { ev.preventDefault(); ev.stopPropagation(); opened.acct = !opened.acct; fixMe(); return; }
+    const e = t.closest(".me12 .fold172>.eyebrow"); if (e) { const k = e.parentElement.dataset.f172; opened[k] = !opened[k]; fixMe(); }
+  }, true);
+  const run = () => { try { fixMe(); fixCreate(); } catch (_) {} };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 40); }).observe(m, { childList: true, subtree: true }); run(); };
   go();
 })();
 
