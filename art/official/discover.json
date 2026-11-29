@@ -1,5 +1,5 @@
 {
- "ver": "2026-11-29",
+ "ver": "2026-11-30",
  "note": "发现页标签（mod179）。每上线一部新剧在 works 里加一条；标签含义见 dict。同组任选其一、不同组都要满足。",
  "dict": {
   "cast": {
@@ -1400,6 +1400,116 @@
     "sweet"
    ],
    "intensity": "steamy"
+  },
+  "w_scmx288dgk259e87d2af": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "doctor"
+   ],
+   "persona": [
+    "protective",
+    "gentle",
+    "cold"
+   ],
+   "trope": [
+    "workplace",
+    "proximity",
+    "slow_burn"
+   ],
+   "mood": [
+    "sweet",
+    "drama"
+   ],
+   "intensity": "spicy"
+  },
+  "w_scmx288dpf6f00431c20": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "doctor"
+   ],
+   "persona": [
+    "protective",
+    "gentle",
+    "cold"
+   ],
+   "trope": [
+    "workplace",
+    "proximity",
+    "slow_burn"
+   ],
+   "mood": [
+    "sweet",
+    "drama"
+   ],
+   "intensity": "spicy"
+  },
+  "w_scmx288dxm64a471ff5b": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "doctor"
+   ],
+   "persona": [
+    "protective",
+    "gentle",
+    "cold"
+   ],
+   "trope": [
+    "workplace",
+    "proximity",
+    "slow_burn"
+   ],
+   "mood": [
+    "sweet",
+    "drama"
+   ],
+   "intensity": "spicy"
+  },
+  "w_scmx288e5p109a1e8127": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "doctor"
+   ],
+   "persona": [
+    "protective",
+    "gentle",
+    "cold"
+   ],
+   "trope": [
+    "workplace",
+    "proximity",
+    "slow_burn"
+   ],
+   "mood": [
+    "sweet",
+    "drama"
+   ],
+   "intensity": "spicy"
+  },
+  "w_scmx288edwd12ba8640e": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "doctor"
+   ],
+   "persona": [
+    "protective",
+    "gentle",
+    "cold"
+   ],
+   "trope": [
+    "workplace",
+    "proximity",
+    "slow_burn"
+   ],
+   "mood": [
+    "sweet",
+    "drama"
+   ],
+   "intensity": "spicy"
   }
  }
 }
