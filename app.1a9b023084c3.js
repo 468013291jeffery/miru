@@ -34281,7 +34281,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   try {
     if (window.SHEET && typeof SHEET.add === "function") {
       SHEET.add("menu", "hdr175", "top", function () {
-        fix(); const L = moved.filter(el => el.isConnected);
+        fix(); const L = moved.filter(el => el.isConnected && !el.matches("[data-pace157], .pace157"));
         if (!L.length) return "";
         return '<div class="hdr175m">' + L.map((el, i) => '<button class="opt" data-hdr175="' + i + '"><span class="grow"><b>' + E(label(el)) + '</b></span></button>').join("") + '</div>';
       });
@@ -34306,6 +34306,13 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       "#s-chat .chead>.row:first-child>.grow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hdr175m{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}";
     document.head.appendChild(st);
   } catch (_) {}
+})();
+
+/* ===== 2026-11-30 老板：「所有上边栏里的 慢速 / 中速 / 快速 都不要」（pace178）=====
+   剧情页顶部的「⏱ 慢速 / 标准 / 快速」节奏按钮整个去掉（顶部和「…」菜单里都不出现），台词按默认节奏播放；
+   想看快一点照旧可以点一下聊天区域马上出下一句。 */
+(function () {
+  try { const st = document.createElement("style"); st.textContent = "[data-pace157],.pace157{display:none!important}"; document.head.appendChild(st); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
