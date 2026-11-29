@@ -21239,7 +21239,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     const btn = document.querySelector("#pkwrap.dock [data-ai97]"), box = document.getElementById("ai97o"); if (!btn || btn.disabled) return;
     const zh = (typeof CL === "function" ? CL() === "zh" : true), has = !!(box && box.querySelector("button"));
     const want = has ? (zh ? "↻ 换一批" : "↻ New ideas") : (zh ? "✨ AI 帮我想" : "✨ Help me say it");
-    if (btn.textContent !== want) btn.textContent = want;
+    /* 2026-11-30：中文界面会把按钮字转成繁体（app163），这里以前看到「幫」不等于「帮」就又改回简体，两边来回改 ⇒ 剧情页直接卡死。现在繁体也算对。 */
+    const hw = (zh && typeof window.toHant === "function") ? window.toHant(want) : want;
+    if (btn.textContent !== want && btn.textContent !== hw) btn.textContent = hw;
   }
   try { new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn("[dock121] observer", e); }
   /* 2026-11-04（玩家：新弹出来的那句下面被挡住了，要往上调）
@@ -32350,6 +32352,22 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   const ATTRS = ["placeholder", "title", "aria-label", "alt"];
   const HAN = /[\u4e00-\u9fff]/;
   let conv = null, loading = false, obs = null, on = false, busy = false;
+  /* 2026-11-30 防死循环（老板：App / 网页 / 电脑点剧情就卡死）：
+     原因：别的模块看到文字被转成繁体，又把它改回简体（例如剧情页「✨ AI 帮我想」按钮），两边无限来回改，页面完全卡住。
+     ① 同一个元素 2 秒内被转超过 6 次 ⇒ 这 2 秒内先不转它；
+     ② 1 秒内变化回调超过 400 次 ⇒ 暂停 1 秒，再整页补转一次。 */
+  const OBS_OPT = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  const HITS = new WeakMap();
+  function loopy(el) { const now = Date.now(); let h = HITS.get(el); if (!h || now - h.t > 2000) { h = { t: now, c: 0 }; HITS.set(el, h); } return ++h.c > 6; }
+  let stT = 0, stN = 0, paused = false;
+  function storm() {
+    if (paused) return true;
+    const now = Date.now(); if (now - stT > 1000) { stT = now; stN = 0; }
+    if (++stN <= 400) return false;
+    paused = true; if (obs) obs.disconnect();
+    setTimeout(() => { paused = false; if (!on || !obs) return; busy = true; try { walk(document.body); title(); } finally { busy = false; } obs.observe(document.documentElement, OBS_OPT); }, 1000);
+    return true;
+  }
   /* 2026-11-28 用户反馈「很多地方还不是繁体」：字形已经是繁体，但用词还是大陆说法（登錄 / 郵箱 / 充值 / 視頻…）。
      在字形转换之后再换一层台湾常用说法。只收界面里常见、放进剧情正文也不会改变意思的词；
      「文件 / 程序 / 質量 / 支持」这类在故事里另有意思的词不动。长词在前（先匹配「視頻通話」再匹配「視頻」）。 */
@@ -32383,13 +32401,13 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const p = n.parentElement;
     if (p && skipEl(p)) return;
     const w = conv(v);
-    if (w !== v) n.nodeValue = w;
+    if (w !== v && !loopy(p || n)) n.nodeValue = w;
   }
   function cvAttrs(el) {
     if (el.nodeType !== 1 || skipEl(el.tagName === "INPUT" || el.tagName === "TEXTAREA" ? el.parentElement : el)) return;
     for (const a of ATTRS) {
       const v = el.getAttribute && el.getAttribute(a);
-      if (v && HAN.test(v)) { const w = conv(v); if (w !== v) el.setAttribute(a, w); }
+      if (v && HAN.test(v)) { const w = conv(v); if (w !== v && !loopy(el)) el.setAttribute(a, w); }
     }
     if (el.tagName === "INPUT" && /^(button|submit|reset)$/i.test(el.type) && HAN.test(el.value)) el.value = conv(el.value);
   }
@@ -32410,6 +32428,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     busy = true; try { walk(document.body); title(); } finally { busy = false; }
     obs = new MutationObserver(list => {
       if (!on || busy) return;
+      if (storm()) return;
       busy = true;
       try {
         for (const m of list) {
@@ -32420,7 +32439,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
         title();
       } finally { busy = false; }
     });
-    obs.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    obs.observe(document.documentElement, OBS_OPT);
   }
   function stop() { on = false; if (obs) { obs.disconnect(); obs = null; } }
 
@@ -33810,6 +33829,493 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   const run = () => { try { fixMe(); fixCreate(); } catch (_) {} };
   const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 40); }).observe(m, { childList: true, subtree: true }); run(); };
   go();
+})();
+
+
+/* ===== 2026-11-30 本周创作主题真正按周轮换 + 账号已删除时不再「假登录」 =====
+   ① 老板：本周主题是死的。原来用「本周一日期的哈希 % 12」选主题，相邻几周常常撞到同一个（老板看到的一直是 #身份互换）。
+      现在按「从 2026-01-05 起第几周」顺序轮换，每周一 0 点必换；卡片上写出本周日期和下周主题。主题从 12 个扩到 24 个。
+      原文案「带主题标签的作品本周会被优先推上发现页」没有对应的推荐逻辑，改成如实的说明。
+   ② 服务器回「account deleted」（这个账号已在别处删除）时，本地还显示已登录，导致推广、钱包、作品等全部「拿不到数据」。
+      现在遇到这个回应就清掉本地登录、回到登录页，并提示原因。 */
+(function () {
+  "use strict";
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const ZH = () => LI() === 0;
+  try {
+    if (typeof CRE_TOPICS !== "undefined" && Array.isArray(CRE_TOPICS)) {
+      [["契约婚姻", "Contract Marriage"], ["青梅竹马", "Childhood Friends"], ["保镖与我", "My Bodyguard"], ["禁忌师生", "Forbidden Mentor"], ["吸血鬼之夜", "Vampire Night"], ["末日避难所", "Last Shelter"],
+       ["时间循环", "Time Loop"], ["偶像秘恋", "Secret Idol Romance"], ["王室联姻", "Royal Match"], ["黑帮软肋", "The Mafia's Weakness"], ["重生复仇", "Second Life Revenge"], ["圣诞奇遇", "Christmas Miracle"]]
+        .forEach(t => { if (!CRE_TOPICS.some(x => x[0] === t[0])) CRE_TOPICS.push(t); });
+      const BASE = Date.UTC(2026, 0, 5); /* 2026-01-05 是周一 */
+      const monday = (off) => { const d = new Date(); const day = (d.getDay() + 6) % 7; return new Date(d.getFullYear(), d.getMonth(), d.getDate() - day + 7 * (off || 0)); };
+      const idx = (off) => { const m = monday(off); const w = Math.round((Date.UTC(m.getFullYear(), m.getMonth(), m.getDate()) - BASE) / 604800000); return ((w % CRE_TOPICS.length) + CRE_TOPICS.length) % CRE_TOPICS.length; };
+      window.weekTopic = weekTopic = function () { return CRE_TOPICS[idx(0)]; };
+      window.__nextTopic = () => CRE_TOPICS[idx(1)];
+      const md = d => (d.getMonth() + 1) + "/" + d.getDate();
+      const range = () => { const a = monday(0), b = new Date(a); b.setDate(a.getDate() + 6); return md(a) + "–" + md(b); };
+      if (typeof I18N !== "undefined") {
+        Object.assign(I18N.zh, { "cre.topicH": "本周创作主题", "cre.topicS": "点一下，带着这个主题去二创。每周一换一个主题。" });
+        Object.assign(I18N.en, { "cre.topicH": "This week's theme", "cre.topicS": "Tap to start a remix built around this theme. A new theme every Monday." });
+      }
+      const deco = () => {
+        document.querySelectorAll("[data-cretopic]").forEach(c => {
+          const g = c.querySelector(".grow"); if (!g || g.querySelector(".wk172")) return;
+          const n = window.__nextTopic(); const p = document.createElement("p"); p.className = "xs faint wk172"; p.style.cssText = "margin-top:6px;opacity:.75";
+          p.textContent = ZH() ? ("本周 " + range() + " · 下周主题：#" + n[0]) : ("This week " + range() + " · Next week: #" + n[1]);
+          g.appendChild(p);
+          const b = g.querySelector("b"); const cur = weekTopic(); if (b) b.textContent = "#" + (ZH() ? cur[0] : cur[1]);
+        });
+      };
+      const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(deco, 50); }).observe(m, { childList: true, subtree: true }); deco(); };
+      go();
+    }
+  } catch (_) {}
+  /* ② 账号已删除 */
+  try {
+    if (typeof capi === "function") {
+      const C0 = capi; let shown = false;
+      capi = async function () {
+        const r = await C0.apply(this, arguments);
+        try {
+          if (r && r.status === 401 && r.j && r.j.error === "account deleted" && typeof cloudInfo === "function") {
+            const c = cloudInfo(); ["token", "email", "uid", "provider", "name", "syncedAt"].forEach(f => delete c[f]); c.ver = 0; S.authChoice = null;
+            try { save0(); } catch (_) { try { save(); } catch (__) {} }
+            try { CL0.on = false; CL0.checked = false; } catch (_) {}
+            if (!shown) { shown = true; toast(ZH() ? "这个账号已经删除，请重新登录或注册" : "This account was deleted. Please sign in or sign up again."); setTimeout(() => { try { startApp(); } catch (_) {} }, 600); }
+          }
+        } catch (_) {}
+        return r;
+      };
+    }
+  } catch (_) {}
+})();
+
+
+/* ===== 2026-11-30 「我的推广」里的搜索框和滚动条换样式 =====
+   老板：搜索框（灰底、右下角一道白边）和列表右侧的系统滚动条不好看。
+   搜索框：深色底、细边框、左边放大镜图标，聚焦时边框变金色；列表滚动条：细、圆角、半透明，和 App 主题一致（整个弹窗通用）。 */
+(function () {
+  "use strict";
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      ".pr202 [data-pr202q]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:42px!important;margin-top:10px!important;padding:0 16px 0 40px!important;border-radius:21px!important;border:1px solid var(--line,rgba(255,255,255,.12))!important;outline:none!important;box-shadow:none!important;color:var(--text,#fff);font-size:14.5px;",
+      "background:var(--panel2,rgba(255,255,255,.05)) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a59cb4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E\") no-repeat 15px center!important;transition:border-color .15s,background-color .15s}",
+      ".pr202 [data-pr202q]::placeholder{color:var(--faint,rgba(255,255,255,.4))}",
+      ".pr202 [data-pr202q]:focus{border-color:var(--gold,#F0B77E)!important;background-color:rgba(255,255,255,.07)!important}",
+      ".pr202 [data-pr202l]{padding-right:4px;margin-right:-4px}",
+      ".sheet *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}",
+      ".sheet ::-webkit-scrollbar{width:6px;height:6px}",
+      ".sheet ::-webkit-scrollbar-track{background:transparent}",
+      ".sheet ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}",
+      ".sheet ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}",
+      ".sheet ::-webkit-scrollbar-button{display:none;width:0;height:0}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 网页 / App 卡死修复（perf173）=====
+   老板：很多人反应网页非常卡，弹「页面无响应」，进不去。
+   实测：切到「我的 / 发现 / 聊天」时主线程一次卡 1～38 秒。头号原因是 poster()：没有正式封面的作品 / 角色，
+   每个都用 420×540 的 canvas 现画一张占位封面，还逐像素加噪点再转 JPEG，一张约 9ms；作品一多（创作者作品、我的作品）
+   一次渲染就要画几百张，整页卡死。
+   ⇒ ① poster() 改成 SVG 占位图（同样的配色 / 首字母 / 名字牌），生成只要零点几毫秒，结果照样缓存；
+     ② 长列表（聊天页动态、热搜帖子）用 content-visibility:auto，屏幕外的卡片不排版不绘制；
+     ③ 头像图片懒加载、异步解码。 */
+(function () {
+  "use strict";
+  const X = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  try {
+    if (typeof poster === "function" && typeof POSTER !== "undefined") {
+      poster = function (id) {
+        if (POSTER[id]) return POSTER[id];
+        let c = null, w = null;
+        try { c = ch(id); } catch (_) {}
+        try { w = wd(id); } catch (_) {}
+        const pal = (c && c.pal) || (w && w.pal) || ["#8C7AA8", "#141019"];
+        let name = String(c ? c.n : w ? (typeof Lz === "function" ? Lz(w.title) : w.title) : id || "").replace(/^(Dr\.|Prince)\s+/, "") || "M";
+        let hx = 0; try { hx = hash(String(id)); } catch (_) {}
+        const lx = 30 + (hx % 40), ly = 18 + (hx % 25);
+        const first = Array.from(name)[0] || "M";
+        const sub = (c ? (String(c.n).split(" ").slice(1).join(" ") || "MIRU") : "MIRU").toUpperCase().split("").join(" ");
+        const top = name.split(" ")[0].slice(0, 18);
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="540" viewBox="0 0 420 540">' +
+          '<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + X(pal[1]) + '"/><stop offset="1" stop-color="#050407"/></linearGradient>' +
+          '<radialGradient id="b" cx="' + lx + '%" cy="' + ly + '%" r="95%"><stop offset="0" stop-color="' + X(pal[0]) + '" stop-opacity=".94"/><stop offset=".3" stop-color="' + X(pal[0]) + '" stop-opacity=".33"/><stop offset="1" stop-color="' + X(pal[0]) + '" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="c" x1="0" y1=".2" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>' +
+          '<rect width="420" height="540" fill="url(#a)"/><rect width="420" height="540" fill="url(#b)"/>' +
+          '<text x="218" y="432" text-anchor="middle" font-family="Fraunces, Georgia, \'Times New Roman\', serif" font-style="italic" font-weight="600" font-size="430" fill="' + X(pal[0]) + '" fill-opacity=".9">' + X(first) + '</text>' +
+          '<rect width="420" height="540" fill="url(#c)"/>' +
+          '<rect x="16" y="16" width="388" height="508" fill="none" stroke="rgba(240,183,126,.55)" stroke-width="1.5"/>' +
+          '<rect x="16" y="448" width="388" height="76" fill="rgba(5,4,7,.55)"/>' +
+          '<text x="34" y="490" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="30" fill="#F4EFF5">' + X(top) + '</text>' +
+          '<text x="34" y="512" font-family="Manrope, Helvetica, sans-serif" font-weight="800" font-size="12" fill="rgba(240,183,126,.9)">' + X(sub.slice(0, 40)) + '</text></svg>';
+        return POSTER[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      };
+    }
+  } catch (_) {}
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      "#s-main .scroll>.post,#s-main .cmsec>.cmpost,#fdl96>.fp96{content-visibility:auto;contain-intrinsic-size:auto 240px}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+  /* 新插进来的图片：懒加载 + 异步解码（不改已经设好的） */
+  try {
+    const fix = root => { try { (root || document).querySelectorAll("img:not([loading])").forEach(im => { im.loading = "lazy"; im.decoding = "async"; }); } catch (_) {} };
+    let tm = 0;
+    new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => fix(document.getElementById("s-main")), 120); }).observe(document.documentElement, { childList: true, subtree: true });
+    fix();
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 热搜 / 动态：回复后角色自动接话（reply173）=====
+   老板：热搜里我回复了、聊天动态里我回复了，AI 都没有自动回复；有些地方点了没反应。
+   原因：① 热搜的回复框用的是浏览器 prompt() 弹窗，App 和桌面版里这个弹窗被屏蔽，点「💬」没反应；
+         ② AI 回一次没解析出来就静默放弃，什么都不显示；
+         ③ 角色动态里的回复只发进私聊，动态底下看不到任何回应。
+   ⇒ 热搜：点「💬」在帖子下面直接出输入框；发出后原帖作者 / 粉丝 / 角色自动回 1～2 条；AI 失败会再试一次，还不行就退回 💎。
+     动态：回复显示在这条动态底下，发动态的角色马上回你一句（同时照旧发进你们的私聊）。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); } };
+  const pickArr = r => { if (!r) return []; if (Array.isArray(r)) return r; for (const k of ["replies", "comments", "items", "data"]) if (Array.isArray(r[k])) return r[k]; if (r.text || r.reply) return [r]; return []; };
+  async function askTwice(prompt, max) {
+    for (let k = 0; k < 2; k++) {
+      try { const r = await ask(prompt, { maxTokens: max || 500 }); const a = pickArr(r); if (a.length) return a; } catch (e) { if (e && e.code === "na") break; }
+    }
+    return [];
+  }
+
+  /* ---------- 热搜（app96 的社交平台） ---------- */
+  try {
+    if (typeof commentFeed96 === "function") {
+      commentFeed96 = function (pid) {
+        const box = document.querySelector('#fdl96 [data-pid="' + pid + '"] .grow'); if (!box) return;
+        let f = box.querySelector(".fr173");
+        if (!f) {
+          f = document.createElement("div"); f.className = "fr173";
+          f.innerHTML = '<input maxlength="140" placeholder="' + E(LZ("写下你的回复…", "Write a reply…")) + '"><button data-frs173="' + E(pid) + '">' + E(LZ("回复", "Reply")) + ' · ' + (P96.comment || 1) + '💎</button>';
+          box.appendChild(f);
+        }
+        const i = f.querySelector("input"); if (i) i.focus();
+      };
+      const send = async (pid, txt) => {
+        const th = S.threads[curT]; if (!th) return; const F = feed96(th), p = F.posts.find(x => x.id === pid); if (!p) return;
+        if (!spend(P96.comment, "card")) return;
+        p.cm = p.cm || []; p.cm.push({ name: youName96(th), text: txt.slice(0, 140) }); save(); openFeed96();
+        const zh = Z();
+        const prompt = (zh ? "剧中社交平台。帖子：" : "In-world social feed. Post: ") + p.name + ": " + p.text + "\n" +
+          (p.cm.length > 1 ? (zh ? "已有评论：" : "Earlier comments: ") + p.cm.slice(0, -1).slice(-4).map(c => c.name + ": " + c.text).join(" / ") + "\n" : "") +
+          (zh ? "玩家（" + youName96(th) + "）刚回复：" : "The player (" + youName96(th) + ") just replied: ") + txt + "\n" +
+          (zh ? "角色：" : "Cast: ") + castLine96(th) + "\n" +
+          (zh ? "写 1～2 条对玩家这条回复的回应：第一条必须是原帖作者「" + p.name + "」本人回的（语气符合他的身份），第二条可以是粉丝、路人或剧中角色。每条不超过 40 字，口语。"
+              : "Write 1-2 replies to the player's reply. The first MUST be from the original poster \"" + p.name + "\" in their own voice; the second may be a fan, passer-by or cast member. Each under 25 words, casual.") +
+          '\nReply with ONLY JSON: {"replies":[{"name":"...","text":"..."}]} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const L = document.querySelector('#fdl96 [data-pid="' + pid + '"] .fc96'); if (L) L.insertAdjacentHTML("beforeend", '<div class="fw173">' + E(LZ(p.name + " 正在回复…", p.name + " is replying…")) + '</div>');
+        const a = await askTwice(prompt, 500);
+        if (!a.length) { S.keys += (P96.comment || 1); save(); try { keysChip && keysChip(); } catch (_) {} if ($("#fd96") && !$("#fd96").hidden) openFeed96(); toast(LZ("AI 这会儿没回上，已退回 💎，稍后再试", "No reply right now — diamond refunded, try again later")); return; }
+        a.slice(0, 2).forEach((x, k) => p.cm.push({ name: String(x.name || (k ? LZ("路人", "Someone") : p.name)).slice(0, 24), text: String(x.text || x.reply || "").slice(0, 160) }));
+        p.likes = (p.likes || 0) + 50; save(); if ($("#fd96") && !$("#fd96").hidden) openFeed96();
+      };
+      document.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-frs173]"); if (!b) return;
+        e.stopPropagation(); const i = b.parentElement.querySelector("input"), v = (i && i.value || "").trim(); if (!v) return; i.value = ""; send(b.dataset.frs173, v);
+      }, true);
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Enter" || !e.target.closest || !e.target.closest(".fr173")) return; e.preventDefault();
+        const b = e.target.closest(".fr173").querySelector("[data-frs173]"); if (b) b.click();
+      }, true);
+    }
+  } catch (_) {}
+
+  /* ---------- 聊天页「动态」（角色发的动态） ---------- */
+  try {
+    if (typeof cmHTML === "function") {
+      const _cm = cmHTML;
+      cmHTML = function (p) {
+        let h = _cm(p); if (!h || !p || !p.mine || !p.mine.length) return h;
+        let c = null; try { c = ch(p.who); } catch (_) {}
+        const nm = c ? E(first(c.n)) : "";
+        let my = ""; try { my = typeof window.me === "function" ? window.me() : ""; } catch (_) {}
+        my = E(my || LZ("你", "You"));
+        const mine = '<div class="cmcm cm173">' + p.mine.map(x => '<div><b>' + my + '</b> ' + E(x.txt) + '</div>' +
+          (x.re ? '<div class="re"><b>' + nm + '</b> ' + LZ("回复", "→") + ' <b>' + my + '</b> ' + E(x.re) + '</div>' : x.wait ? '<div class="re faint">' + nm + ' ' + LZ("正在回复…", "is replying…") + '</div>' : '')).join("") + '</div>';
+        const k = h.lastIndexOf('<div class="reply">');
+        return k > 0 ? h.slice(0, k) + mine + h.slice(k) : h + mine;
+      };
+      const rerender = () => { try { if (typeof chatSeg !== "undefined" && chatSeg === "moments" && S.lastTab === "chats") renderTab("chats"); } catch (_) {} };
+      document.addEventListener("click", async e => {
+        const x = e.target.closest && e.target.closest("[data-cmre]"); if (!x) return;
+        e.stopImmediatePropagation();
+        const [cid, pid] = x.dataset.cmre.split("|"); const i = document.getElementById("r_" + pid), v = (i && i.value || "").trim(); if (!v) return; i.value = "";
+        const p = (S.cmoms || []).find(q => q.id === pid); if (!p) return;
+        const item = { txt: v.slice(0, 200), at: Date.now(), wait: true }; p.mine = (p.mine || []).concat([item]); save(); rerender();
+        try { sendDM(cid, LZ("（回复你的动态「" + p.mem + "」）", "(replying to your post about \"" + p.mem + "\") ") + v); } catch (_) {}
+        let c = null; try { c = ch(cid); } catch (_) {}
+        const zh = Z();
+        const prompt = (zh ? "你是恋爱互动剧里的角色 " : "You are ") + (c ? c.n : "") + (c && c.vibe ? "（" + (typeof Lz === "function" ? Lz(c.vibe) : c.vibe) + "）" : "") +
+          (zh ? "。你刚发了一条朋友圈：「" : ". You just posted a moment: \"") + p.txt + (zh ? "」\n评论区：" : "\"\nComments: ") + (p.cm || []).map(y => { try { return first(ch(y.who).n) + ": " + y.txt; } catch (_) { return ""; } }).filter(Boolean).join(" / ") +
+          (zh ? "\n玩家（你在意的人）在你这条动态下回复：「" : "\nThe player (the person you care about) replied under it: \"") + v +
+          (zh ? "」\n用你的口吻回一句，不超过 40 字，像真人回评论，有点在意但别太直白。" : "\"\nReply in your own voice, under 25 words, like a real comment reply — you care, but stay a little guarded.") +
+          '\nReply with ONLY JSON: {"reply":"..."} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const a = await askTwice(prompt, 300);
+        item.wait = false; item.re = a.length ? String(a[0].reply || a[0].text || "").slice(0, 200) : "";
+        if (!item.re) toast(LZ("他这会儿没回，消息已经发进你们的私聊", "No reply yet — your message is in your chat"));
+        save(); rerender();
+      }, true);
+    }
+  } catch (_) {}
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".fr173{display:flex;gap:6px;margin-top:8px}.fr173 input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px}" +
+      ".fr173 button{flex:none;border-radius:10px;padding:0 12px;font-weight:700;font-size:12.5px;background:var(--gold,#F0B77E);color:#241a10;border:0}.fw173{opacity:.6;font-size:12px}.cm173{margin-top:6px}";
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 邀请好友（真的发钻）+ 首充 24 小时倒计时（真的作废）（inv174）=====
+   老板：「邀请好友得到奖励请真正做出来」「倒计时也要真的，新用户 24 小时没充值就作废这个优惠」。
+   以前：邀请码是本机随便算的一串字，服务器不认，填了也没奖励；首充翻倍没有时间限制，倒计时只是摆设。
+   现在（服务器 api/wallet.js 的 invite_info / invite_redeem / first）：
+     · 邀请码由服务器发，每个账号固定一个；分享出去的是带码的链接 miru.plus/?inv=码。
+     · 新账号（注册 7 天内）打开带码的链接会自动领；也可以在「发现 → 赚钻石」里手动填码。双方各 +30 💎，一个账号只能领一次。
+     · 首充翻倍只在注册后 24 小时内有效：倒计时按服务器的注册时间算，到点后充值页的「首充 ×2」自动消失，服务器也不再翻倍。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const on = () => { try { return typeof CL0 !== "undefined" && CL0.on && typeof capi === "function"; } catch (_) { return false; } };
+  const INV = { info: null, at: 0, busy: false };
+  try { const m = /[?&]inv=([A-Za-z0-9]{6,20})/.exec(location.search); if (m) { S.invPending = m[1].toUpperCase(); save(); } } catch (_) {}
+
+  function applyFirst(f) {
+    if (!f || !f.until) return;
+    try {
+      const until = new Date(f.until).getTime(), hrs = Number(f.hours) || 24;
+      S.joinAt = until - hrs * 36e5;
+      if (!f.eligible) { S.firstPaid = true; S.firstBuy = true; }
+      save();
+    } catch (_) {}
+  }
+  async function load(force) {
+    if (!on() || INV.busy || (!force && Date.now() - INV.at < 60e3)) return INV.info;
+    INV.busy = true; INV.at = Date.now(); let got = false;
+    try {
+      const r = await capi("/wallet", { json: { op: "invite_info" } });
+      if (r.ok && r.j && r.j.code) { INV.info = r.j; S.invCode = r.j.code; applyFirst(r.j.first); save(); got = true; }
+    } catch (_) {}
+    INV.busy = false; if (got) { refresh(); await redeemPending(); } return INV.info;
+  }
+  async function redeem(code, quiet) {
+    code = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length < 6) { if (!quiet) toast(LZ("邀请码不对，再检查一下", "That code doesn't look right")); return false; }
+    if (!on()) { if (!quiet) toast(LZ("联网登录后才能领邀请奖励", "Sign in to claim the invite reward")); return false; }
+    const r = await capi("/wallet", { json: { op: "invite_redeem", code } });
+    if (r.ok) {
+      if (typeof r.j.gems === "number") { S.keys = r.j.gems; try { cloudInfo().known = r.j.gems; } catch (_) {} }
+      delete S.invPending; save(); try { keysChip && keysChip(); } catch (_) {}
+      toast(LZ("邀请奖励到账 +", "Invite reward +") + (r.j.got || 30) + " 💎"); load(true); return true;
+    }
+    const why = (r.j && r.j.error) || "";
+    const msg = r.status === 404 ? LZ("没有这个邀请码", "No such code") :
+      why === "own code" ? LZ("不能填自己的邀请码", "You can't use your own code") :
+      why === "already redeemed" ? LZ("你已经领过邀请奖励了", "You've already used an invite code") :
+      why === "account too old" ? LZ("邀请码只限注册 7 天内的新账号使用", "Invite codes are for accounts under 7 days old") :
+      why === "mutual invite" ? LZ("你们已经互相邀请过了", "You two already invited each other") :
+      r.status === 429 ? LZ("这个网络今天领得太多了，明天再试", "Too many claims from this network today") : LZ("领取失败，稍后再试", "Couldn't claim — try again");
+    if (why === "own code" || why === "already redeemed" || why === "account too old" || r.status === 404 || why === "mutual invite") { delete S.invPending; save(); }
+    if (!quiet || r.status !== 404) toast(msg);
+    return false;
+  }
+  async function redeemPending() { if (S.invPending && INV.info && INV.info.canRedeem) { const c = S.invPending; delete S.invPending; save(); await redeem(c, false); } }
+
+  /* 邀请码 / 分享文案用服务器的码 */
+  try {
+    inviteCode = function () { return (INV.info && INV.info.code) || S.invCode || LZ("加载中…", "loading…"); };
+  } catch (_) {}
+  const link = () => "https://miru.plus/?inv=" + encodeURIComponent(inviteCode());
+  const shareMsg = () => LZ("我在玩 MIRU——你当主角的互动恋爱剧。用我的邀请码 " + inviteCode() + " 注册，我们俩各得 💎30：" + link(),
+    "I'm hooked on MIRU — interactive romance dramas where you play the lead. Sign up with my code " + inviteCode() + " and we both get 💎30: " + link());
+  async function share() {
+    if (!INV.info) await load(true);
+    if (!INV.info) { toast(LZ("联网登录后才有邀请码", "Sign in to get your invite code")); return; }
+    const msg = shareMsg();
+    try { if (navigator.share) { await navigator.share({ text: msg }); return; } } catch (_) {}
+    try { await navigator.clipboard.writeText(msg); toast(LZ("邀请链接已复制，发给好友吧", "Invite link copied — send it to a friend")); } catch (_) { toast(inviteCode()); }
+  }
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-invite],[data-inv174]"); if (!x) return;
+    e.stopImmediatePropagation(); e.preventDefault(); share();
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-invr174]"); if (!b) return;
+    e.stopImmediatePropagation(); const i = document.getElementById("inv174q"); const v = i && i.value; if (!v) return;
+    b.disabled = true; redeem(v, false).finally(() => { b.disabled = false; });
+  }, true);
+
+  /* 「发现 → 赚钻石」最上面：我的邀请码 + 填好友的码 */
+  function card() {
+    const I = INV.info;
+    if (!on()) return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("联网登录后就有你的邀请码。", "Sign in to get your invite code.")) + '</p></div>';
+    if (!I) { load(); return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("正在加载你的邀请码…", "Loading your invite code…")) + '</p></div>'; }
+    let h = '<div class="inv174"><div class="row"><div class="grow"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎", "Invite a friend — you both get 💎") + I.reward) + '</b>' +
+      '<p class="xs faint">' + E(LZ("我的邀请码 ", "My code ")) + '<span class="inv174c">' + E(I.code) + '</span> · ' + E(LZ("已邀请 " + I.invited + " 人", I.invited + " invited")) + '</p></div>' +
+      '<button class="btn btn-p btn-xs" data-inv174="1">' + E(LZ("分享", "Share")) + '</button></div>';
+    if (I.canRedeem) h += '<div class="inv174r"><input id="inv174q" maxlength="20" placeholder="' + E(LZ("填好友的邀请码", "Friend's invite code")) + '"><button class="btn btn-g btn-xs" data-invr174="1">' + E(LZ("领 +", "Claim +") + I.reward) + '💎</button></div>';
+    else if (I.redeemed) h += '<p class="xs faint" style="margin-top:6px">' + E(LZ("你已经领过好友的邀请奖励。", "You've claimed a friend's invite reward.")) + '</p>';
+    return h + '<p class="xs faint" style="margin-top:6px">' + E(LZ("好友用你的链接或邀请码注册（7 天内的新账号），你们俩各得 💎" + I.reward + "。", "When a friend signs up with your link or code (new accounts, first 7 days), you each get 💎" + I.reward + ".")) + '</p></div>';
+  }
+  try {
+    if (typeof tasksHTML === "function") {
+      const _t = tasksHTML;
+      tasksHTML = function () { const h = _t.apply(this, arguments); try { return h.replace('<div class="tasklist"', card() + '<div class="tasklist"'); } catch (_) { return h; } };
+    }
+  } catch (_) {}
+  function refresh() { try { if (typeof homeTab !== "undefined" && homeTab === "earn") { const b = document.getElementById("htabBody"); if (b) b.innerHTML = tasksHTML(); } } catch (_) {} }
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".inv174{margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(240,183,126,.14),rgba(255,255,255,.03));border:1px solid rgba(240,183,126,.35)}" +
+      ".inv174 .row{display:flex;align-items:center;gap:10px}.inv174 b{font-size:14.5px}.inv174c{font-weight:800;letter-spacing:.06em;color:var(--gold,#F0B77E)}" +
+      ".inv174r{display:flex;gap:6px;margin-top:10px}.inv174r input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px;text-transform:uppercase}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* 联网后拿一次；之后每 5 分钟刷新一次（倒计时到点、首充状态以服务器为准） */
+  let tries = 0;
+  const boot = () => { if (on()) { load(true); setInterval(() => load(true), 5 * 60e3); } else if (++tries < 40) setTimeout(boot, 1500); };
+  setTimeout(boot, 1200);
+})();
+
+/* ===== 2026-11-30 剧内顶部栏强制统一（hdr180，纯样式版）=====
+   老板：「最上部要和 I Rejected the Alpha 一样，做成规则，强制一致」。
+   规则：聊天 / 剧情页顶部第一行只显示 —— 返回、角色头像、剧名 + 关系进度、声音与特效（滑杆）、更多（…）、收起（⌄）。
+   其它按钮（📞 通话、🎵 音乐、🔊 配音……，以后新加的也一样）在顶部一律不显示，改在「…」菜单最上面一排出现，点了和原来一样。
+   这一版只用样式隐藏、不搬动页面元素（上一版搬动元素，和别的模块互相触发，会让页面卡住）。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const KEEP = "[data-back], .av, .chavs, .grow, .fx128, [data-fxp128], [data-cmenu], .hdx, [data-hdx]";
+  try {
+    const st = document.createElement("style");
+    st.textContent = "#s-chat .chead>.row:first-child>:not(" + KEEP.split(", ").join("):not(") + "){display:none!important}" +
+      "[data-pace157],.pace157{display:none!important}.hdr180m{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}";
+    document.head.appendChild(st);
+  } catch (_) {}
+  function hidden() {
+    const row = document.querySelector("#s-chat .chead > .row"); if (!row) return [];
+    return Array.from(row.children).filter(el => !el.matches(KEEP) && !el.matches("[data-pace157], .pace157"));
+  }
+  function label(el) {
+    const t = (el.getAttribute("aria-label") || el.title || el.textContent || "").replace(/\s+/g, " ").trim();
+    if (el.matches(".callbtn,[data-callgo]")) return "📞 " + LZ("通话", "Call");
+    if (el.matches("[data-bgm],.bgmtog")) return "🎵 " + LZ("背景音乐", "Music") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    if (el.matches("[data-vtog],.vtog")) return "🔊 " + LZ("角色配音", "Voices") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    return t || LZ("更多功能", "More");
+  }
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") {
+      SHEET.add("menu", "hdr180", "top", function () {
+        const L = hidden(); if (!L.length) return "";
+        return '<div class="hdr180m">' + L.map((el, i) => '<button class="opt" data-hdr180="' + i + '"><span class="grow"><b>' + E(label(el)) + '</b></span></button>').join("") + '</div>';
+      });
+    }
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-hdr180]"); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const el = hidden()[Number(b.dataset.hdr180)];
+    try { closeSheet(); } catch (_) {}
+    if (el) setTimeout(() => { try { el.click(); } catch (_) {} }, 60);
+  }, true);
+})();
+
+/* ===== 2026-11-30 同一部剧多语版本只显示当前语言（lang181）=====
+   老板截图：「MIRU 新剧」里《急诊夜班的三位医生》中文 / 韩文 / 日文 / 英文 / 西语五个版本排成一排。
+   「不是什么语言，就显示什么吗」⇒ 同一部剧（五个语言版本共用同一张封面）只留一张：
+     界面语言有对应版本就显示那一版；没有的话中文界面显示中文版、其它界面显示英文版；都没有就显示第一版。
+   做法：官方剧列表（OFFF94.list）读出来时按语言过滤，原始完整列表留着，切换语言后马上换成对应版本。 */
+(function () {
+  "use strict";
+  if (typeof OFFF94 === "undefined" || !OFFF94) return;
+  const key = w => { const c = String((w.A && w.A.cover) || w.cover || ""); return c ? c.split("?")[0] : ""; };
+  const lang = () => { try { return (window.S && S.lang) || "en"; } catch (_) { return "en"; } };
+  function pick(L) {
+    if (!Array.isArray(L)) return L;
+    const ui = lang(), groups = new Map();
+    L.forEach(w => { const k = key(w); if (!k || !w.lang) return; if (!groups.has(k)) groups.set(k, new Set()); groups.get(k).add(w.lang); });
+    const want = new Map();
+    groups.forEach((ls, k) => {
+      if (ls.size < 2) return;
+      const fb = ui === "zh" ? "zh" : "en";
+      want.set(k, ls.has(ui) ? ui : ls.has(fb) ? fb : ls.has("en") ? "en" : ls.values().next().value);
+    });
+    if (!want.size) return L;
+    return L.filter(w => { const k = key(w), l = want.get(k); return !l || !w.lang || w.lang === l; });
+  }
+  let full = OFFF94.list || null, memo = null, memoFull = null, memoLang = "";
+  try {
+    Object.defineProperty(OFFF94, "list", {
+      configurable: true, enumerable: true,
+      get() {
+        if (!full) return full;
+        if (full === memo) return memo;
+        if (memoFull !== full || memoLang !== lang()) { memoFull = full; memoLang = lang(); memo = pick(full); }
+        return memo;
+      },
+      set(v) { if (v && v === memo) return; full = v; memo = null; memoFull = null; }
+    });
+  } catch (_) {}
+  /* 切换语言后重画一次首页 / 发现页，换成对应版本 */
+  let last = lang();
+  setInterval(() => {
+    const now = lang(); if (now === last) return; last = now;
+    try { if (S.lastTab === "home" && typeof renderHome === "function" && $("#tabv")) { const f = $("#feed"); if (f) f.querySelectorAll(".off94").forEach(x => x.remove()); renderHome($("#tabv")); } } catch (_) {}
+  }, 1500);
+})();
+
+/* ===== 2026-11-30 《未读的选择 The Unread Choice》中文上线（lang182）=====
+   老板：「这一部给翻译成中文上线」。
+   这部剧的中文译文早就在剧本资源里（art/official/unread-v14/runtime.json 的 zh 对照表，正文 792 句全部有中文，
+   界面是中文时剧里自动显示中文），只是作品登记的上线语言只写了 en，所以中文界面的首页 / 发现页把它过滤掉了。
+   ⇒ 这里给作品补登记语言：列表接口取回不过滤的完整列表（alllang=1），再按同一条规则过滤，规则里把这部算作「有中文」。
+   以后还有「剧里已经有某种语言、但登记漏了」的作品，往 EXTRA 里加一行即可。 */
+(function () {
+  "use strict";
+  const EXTRA = { w_scmw6aio565cb9b9e448: ["zh"] };
+  const cur = () => { try { return (typeof CL === "function" ? CL() : "en") || "en"; } catch (_) { return "en"; } };
+  const ok = w => {
+    let L = w && w.langs; if (!Array.isArray(L) || !L.length) return true;
+    if (w && EXTRA[w.id]) L = L.concat(EXTRA[w.id]);
+    return L.indexOf(cur()) >= 0 || (w.lang || "zh") === cur();
+  };
+  window.__langOK194 = ok;
+  const F = window.fetch; if (typeof F !== "function") return;
+  window.fetch = async function (input, init) {
+    let url = ""; try { url = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
+    if (typeof input !== "string" || !/\/api\/works\?(?:[^#]*&)?feed=/.test(url) || /[?&]alllang=1/.test(url)) return F.apply(this, arguments);
+    const res = await F.call(this, url + "&alllang=1", init);
+    try {
+      if (!res.ok) return res;
+      const j = await res.clone().json();
+      const k = Array.isArray(j.works) ? "works" : (Array.isArray(j.rows) ? "rows" : null);
+      if (!k) return res;
+      j[k] = j[k].filter(ok);
+      return new Response(JSON.stringify(j), { status: res.status, statusText: res.statusText, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    } catch (_) { return res; }
+  };
+  /* 已经缓存过的首页列表里没有它：清一下缓存时间，下次进首页 / 发现页重新取 */
+  try { if (typeof OFFF94 !== "undefined") OFFF94.at = 0; if (typeof OFF89 !== "undefined") OFF89.at = 0; } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
