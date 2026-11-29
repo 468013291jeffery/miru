@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="8eecd1022f28 2026-11-29T06:08Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="a4e335afbab5 2026-11-29T08:00Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35345,6 +35345,39 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     } catch (e) { try { console.warn("[reob]", e); } catch (_) {} }
     return S0.apply(this, arguments);
   };
+})();
+
+/* ===== 2026-11-30 首页「创作者」标签放到最后 + 说明；给专业版剧本工具开放曲库 =====
+   老板：①「创作者」放在整排标签的最后面；② 下面加一行灰色小字，说明作品达到要求会进其他推荐标签，没达到的先放在这里。
+   达标口径和后台「创作者作品评审」一致（api/works.js）：剧本检查通过、素材和小游戏配齐、播放和点赞达标。
+   ③ 专业版剧本工具（web/src/Pro.jsx「⑥ 音乐」）要读 App 自带的 100 首曲库：这里把曲库清单挂到 window.MIRU_BGM_LIB。 */
+(function () {
+  "use strict";
+  try { if (typeof BGM100 !== "undefined") window.MIRU_BGM_LIB = BGM100.map(m => ({ id: m.id, zh: m.zh, en: m.en, kw: m.kw })); } catch (_) {}
+  try {
+    if (typeof FEED_TABS !== "undefined") { const i = FEED_TABS.findIndex(x => x[0] === "creator"); if (i >= 0 && i !== FEED_TABS.length - 1) FEED_TABS.push(FEED_TABS.splice(i, 1)[0]); }
+  } catch (_) {}
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const TXT = ["作品达到推荐要求（剧本检查通过、素材和小游戏配齐、播放和点赞达标）后，会出现在其他推荐标签里；还没达到的先展示在这里。",
+    "Stories that meet the recommendation bar (script check passed, art and mini-games complete, enough plays and likes) also appear under the other tabs. The rest are shown here first.",
+    "おすすめ基準（脚本チェック合格、素材とミニゲームが揃っている、再生数といいねが基準以上）を満たした作品は、ほかのタブにも表示されます。まだの作品はまずここに並びます。",
+    "추천 기준(대본 검사 통과, 이미지·미니게임 완비, 재생 수와 좋아요 충족)을 채운 작품은 다른 탭에도 노출됩니다. 아직인 작품은 먼저 여기에 표시됩니다.",
+    "Las historias que cumplen los requisitos de recomendación (guion aprobado, arte y minijuegos completos, suficientes reproducciones y me gusta) también aparecen en las otras pestañas. Las demás se muestran primero aquí."];
+  const hint = () => {
+    try {
+      /* 标签栏已经画出来的话，把「创作者」按钮挪到最后一个标签后面 */
+      const bar = document.querySelector("#ftabsc"), b = bar && bar.querySelector('[data-ftab="creator"]');
+      if (b) { const all = bar.querySelectorAll("[data-ftab]"), last = all[all.length - 1]; if (last && last !== b) last.insertAdjacentElement("afterend", b); }
+      document.querySelectorAll(".cr8 .cr8-chips").forEach(c => {
+        if (c.parentElement.querySelector(".cr8-hint")) return;
+        const p = document.createElement("p"); p.className = "cr8-hint"; p.textContent = TXT[LI()];
+        p.style.cssText = "margin:2px 0 10px;font-size:12px;line-height:1.6;color:var(--faint,rgba(255,255,255,.45))";
+        c.insertAdjacentElement("beforebegin", p);
+      });
+    } catch (_) {}
+  };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(hint, 60); }).observe(m, { childList: true, subtree: true }); hint(); };
+  go();
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
