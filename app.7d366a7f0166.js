@@ -21239,7 +21239,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     const btn = document.querySelector("#pkwrap.dock [data-ai97]"), box = document.getElementById("ai97o"); if (!btn || btn.disabled) return;
     const zh = (typeof CL === "function" ? CL() === "zh" : true), has = !!(box && box.querySelector("button"));
     const want = has ? (zh ? "↻ 换一批" : "↻ New ideas") : (zh ? "✨ AI 帮我想" : "✨ Help me say it");
-    if (btn.textContent !== want) btn.textContent = want;
+    /* 2026-11-30：中文界面会把按钮字转成繁体（app163），这里以前看到「幫」不等于「帮」就又改回简体，两边来回改 ⇒ 剧情页直接卡死。现在繁体也算对。 */
+    const hw = (zh && typeof window.toHant === "function") ? window.toHant(want) : want;
+    if (btn.textContent !== want && btn.textContent !== hw) btn.textContent = hw;
   }
   try { new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn("[dock121] observer", e); }
   /* 2026-11-04（玩家：新弹出来的那句下面被挡住了，要往上调）
@@ -32350,6 +32352,22 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   const ATTRS = ["placeholder", "title", "aria-label", "alt"];
   const HAN = /[\u4e00-\u9fff]/;
   let conv = null, loading = false, obs = null, on = false, busy = false;
+  /* 2026-11-30 防死循环（老板：App / 网页 / 电脑点剧情就卡死）：
+     原因：别的模块看到文字被转成繁体，又把它改回简体（例如剧情页「✨ AI 帮我想」按钮），两边无限来回改，页面完全卡住。
+     ① 同一个元素 2 秒内被转超过 6 次 ⇒ 这 2 秒内先不转它；
+     ② 1 秒内变化回调超过 400 次 ⇒ 暂停 1 秒，再整页补转一次。 */
+  const OBS_OPT = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  const HITS = new WeakMap();
+  function loopy(el) { const now = Date.now(); let h = HITS.get(el); if (!h || now - h.t > 2000) { h = { t: now, c: 0 }; HITS.set(el, h); } return ++h.c > 6; }
+  let stT = 0, stN = 0, paused = false;
+  function storm() {
+    if (paused) return true;
+    const now = Date.now(); if (now - stT > 1000) { stT = now; stN = 0; }
+    if (++stN <= 400) return false;
+    paused = true; if (obs) obs.disconnect();
+    setTimeout(() => { paused = false; if (!on || !obs) return; busy = true; try { walk(document.body); title(); } finally { busy = false; } obs.observe(document.documentElement, OBS_OPT); }, 1000);
+    return true;
+  }
   /* 2026-11-28 用户反馈「很多地方还不是繁体」：字形已经是繁体，但用词还是大陆说法（登錄 / 郵箱 / 充值 / 視頻…）。
      在字形转换之后再换一层台湾常用说法。只收界面里常见、放进剧情正文也不会改变意思的词；
      「文件 / 程序 / 質量 / 支持」这类在故事里另有意思的词不动。长词在前（先匹配「視頻通話」再匹配「視頻」）。 */
@@ -32383,13 +32401,13 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const p = n.parentElement;
     if (p && skipEl(p)) return;
     const w = conv(v);
-    if (w !== v) n.nodeValue = w;
+    if (w !== v && !loopy(p || n)) n.nodeValue = w;
   }
   function cvAttrs(el) {
     if (el.nodeType !== 1 || skipEl(el.tagName === "INPUT" || el.tagName === "TEXTAREA" ? el.parentElement : el)) return;
     for (const a of ATTRS) {
       const v = el.getAttribute && el.getAttribute(a);
-      if (v && HAN.test(v)) { const w = conv(v); if (w !== v) el.setAttribute(a, w); }
+      if (v && HAN.test(v)) { const w = conv(v); if (w !== v && !loopy(el)) el.setAttribute(a, w); }
     }
     if (el.tagName === "INPUT" && /^(button|submit|reset)$/i.test(el.type) && HAN.test(el.value)) el.value = conv(el.value);
   }
@@ -32410,6 +32428,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     busy = true; try { walk(document.body); title(); } finally { busy = false; }
     obs = new MutationObserver(list => {
       if (!on || busy) return;
+      if (storm()) return;
       busy = true;
       try {
         for (const m of list) {
@@ -32420,7 +32439,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
         title();
       } finally { busy = false; }
     });
-    obs.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    obs.observe(document.documentElement, OBS_OPT);
   }
   function stop() { on = false; if (obs) { obs.disconnect(); obs = null; } }
 
