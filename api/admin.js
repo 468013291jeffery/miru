@@ -250,6 +250,8 @@ module.exports = L.wrap(async (req, res) => {
       await log('work_' + op, 'work', id, { reason }); return L.send(res, 200, { ok: true, status: map[op] });
     }
     if (op === 'feature' || op === 'unfeature') { await sql('UPDATE works SET featured=$2 WHERE id=$1', [id, op === 'feature']); await log('work_' + op, 'work', id); return L.send(res, 200, { ok: true }); }
+    /* 2026-11-30 · 补登记上线语言（pack.meta.langs）：剧本资源里已经有这种语言、只是登记漏了时用（例：《未读的选择》的中文） */
+    if (op === 'langs') { if (!L.can(A.role, 'config')) return deny(res); const add = (Array.isArray(b.add) ? b.add : []).map(String).filter(x => /^(zh|en|ja|ko|es)$/.test(x)); if (!add.length) return L.bad(res, 'add 必填（zh/en/ja/ko/es）'); const row = (await sql('SELECT pack FROM works WHERE id=$1', [id]))[0]; if (!row) return L.bad(res, '作品不存在', 404); const p = row.pack || {}; p.meta = Object.assign({}, p.meta || {}); p.meta.langs = Array.from(new Set([].concat(Array.isArray(p.meta.langs) ? p.meta.langs : [], add))); await sql('UPDATE works SET pack=$2::jsonb, updated_at=now() WHERE id=$1', [id, JSON.stringify(p)]); await log('work_langs', 'work', id, { add, langs: p.meta.langs }); return L.send(res, 200, { ok: true, langs: p.meta.langs }); }
     if (op === 'delete') { if (!L.can(A.role, 'config')) return deny(res); await sql('DELETE FROM works WHERE id=$1', [id]); await log('work_delete', 'work', id, { reason }); return L.send(res, 200, { ok: true }); }
     return L.bad(res, 'unknown op');
   }
