@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="64fd8cee4c37 2026-11-29T11:59Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="db8799e8aec3 2026-11-29T14:56Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35538,6 +35538,170 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       ".sheet ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}",
       ".sheet ::-webkit-scrollbar-button{display:none;width:0;height:0}"
     ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 网页 / App 卡死修复（perf173）=====
+   老板：很多人反应网页非常卡，弹「页面无响应」，进不去。
+   实测：切到「我的 / 发现 / 聊天」时主线程一次卡 1～38 秒。头号原因是 poster()：没有正式封面的作品 / 角色，
+   每个都用 420×540 的 canvas 现画一张占位封面，还逐像素加噪点再转 JPEG，一张约 9ms；作品一多（创作者作品、我的作品）
+   一次渲染就要画几百张，整页卡死。
+   ⇒ ① poster() 改成 SVG 占位图（同样的配色 / 首字母 / 名字牌），生成只要零点几毫秒，结果照样缓存；
+     ② 长列表（聊天页动态、热搜帖子）用 content-visibility:auto，屏幕外的卡片不排版不绘制；
+     ③ 头像图片懒加载、异步解码。 */
+(function () {
+  "use strict";
+  const X = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  try {
+    if (typeof poster === "function" && typeof POSTER !== "undefined") {
+      poster = function (id) {
+        if (POSTER[id]) return POSTER[id];
+        let c = null, w = null;
+        try { c = ch(id); } catch (_) {}
+        try { w = wd(id); } catch (_) {}
+        const pal = (c && c.pal) || (w && w.pal) || ["#8C7AA8", "#141019"];
+        let name = String(c ? c.n : w ? (typeof Lz === "function" ? Lz(w.title) : w.title) : id || "").replace(/^(Dr\.|Prince)\s+/, "") || "M";
+        let hx = 0; try { hx = hash(String(id)); } catch (_) {}
+        const lx = 30 + (hx % 40), ly = 18 + (hx % 25);
+        const first = Array.from(name)[0] || "M";
+        const sub = (c ? (String(c.n).split(" ").slice(1).join(" ") || "MIRU") : "MIRU").toUpperCase().split("").join(" ");
+        const top = name.split(" ")[0].slice(0, 18);
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="540" viewBox="0 0 420 540">' +
+          '<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + X(pal[1]) + '"/><stop offset="1" stop-color="#050407"/></linearGradient>' +
+          '<radialGradient id="b" cx="' + lx + '%" cy="' + ly + '%" r="95%"><stop offset="0" stop-color="' + X(pal[0]) + '" stop-opacity=".94"/><stop offset=".3" stop-color="' + X(pal[0]) + '" stop-opacity=".33"/><stop offset="1" stop-color="' + X(pal[0]) + '" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="c" x1="0" y1=".2" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>' +
+          '<rect width="420" height="540" fill="url(#a)"/><rect width="420" height="540" fill="url(#b)"/>' +
+          '<text x="218" y="432" text-anchor="middle" font-family="Fraunces, Georgia, \'Times New Roman\', serif" font-style="italic" font-weight="600" font-size="430" fill="' + X(pal[0]) + '" fill-opacity=".9">' + X(first) + '</text>' +
+          '<rect width="420" height="540" fill="url(#c)"/>' +
+          '<rect x="16" y="16" width="388" height="508" fill="none" stroke="rgba(240,183,126,.55)" stroke-width="1.5"/>' +
+          '<rect x="16" y="448" width="388" height="76" fill="rgba(5,4,7,.55)"/>' +
+          '<text x="34" y="490" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="30" fill="#F4EFF5">' + X(top) + '</text>' +
+          '<text x="34" y="512" font-family="Manrope, Helvetica, sans-serif" font-weight="800" font-size="12" fill="rgba(240,183,126,.9)">' + X(sub.slice(0, 40)) + '</text></svg>';
+        return POSTER[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      };
+    }
+  } catch (_) {}
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      "#s-main .scroll>.post,#s-main .cmsec>.cmpost,#fdl96>.fp96{content-visibility:auto;contain-intrinsic-size:auto 240px}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+  /* 新插进来的图片：懒加载 + 异步解码（不改已经设好的） */
+  try {
+    const fix = root => { try { (root || document).querySelectorAll("img:not([loading])").forEach(im => { im.loading = "lazy"; im.decoding = "async"; }); } catch (_) {} };
+    let tm = 0;
+    new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => fix(document.getElementById("s-main")), 120); }).observe(document.documentElement, { childList: true, subtree: true });
+    fix();
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 热搜 / 动态：回复后角色自动接话（reply173）=====
+   老板：热搜里我回复了、聊天动态里我回复了，AI 都没有自动回复；有些地方点了没反应。
+   原因：① 热搜的回复框用的是浏览器 prompt() 弹窗，App 和桌面版里这个弹窗被屏蔽，点「💬」没反应；
+         ② AI 回一次没解析出来就静默放弃，什么都不显示；
+         ③ 角色动态里的回复只发进私聊，动态底下看不到任何回应。
+   ⇒ 热搜：点「💬」在帖子下面直接出输入框；发出后原帖作者 / 粉丝 / 角色自动回 1～2 条；AI 失败会再试一次，还不行就退回 💎。
+     动态：回复显示在这条动态底下，发动态的角色马上回你一句（同时照旧发进你们的私聊）。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); } };
+  const pickArr = r => { if (!r) return []; if (Array.isArray(r)) return r; for (const k of ["replies", "comments", "items", "data"]) if (Array.isArray(r[k])) return r[k]; if (r.text || r.reply) return [r]; return []; };
+  async function askTwice(prompt, max) {
+    for (let k = 0; k < 2; k++) {
+      try { const r = await ask(prompt, { maxTokens: max || 500 }); const a = pickArr(r); if (a.length) return a; } catch (e) { if (e && e.code === "na") break; }
+    }
+    return [];
+  }
+
+  /* ---------- 热搜（app96 的社交平台） ---------- */
+  try {
+    if (typeof commentFeed96 === "function") {
+      commentFeed96 = function (pid) {
+        const box = document.querySelector('#fdl96 [data-pid="' + pid + '"] .grow'); if (!box) return;
+        let f = box.querySelector(".fr173");
+        if (!f) {
+          f = document.createElement("div"); f.className = "fr173";
+          f.innerHTML = '<input maxlength="140" placeholder="' + E(LZ("写下你的回复…", "Write a reply…")) + '"><button data-frs173="' + E(pid) + '">' + E(LZ("回复", "Reply")) + ' · ' + (P96.comment || 1) + '💎</button>';
+          box.appendChild(f);
+        }
+        const i = f.querySelector("input"); if (i) i.focus();
+      };
+      const send = async (pid, txt) => {
+        const th = S.threads[curT]; if (!th) return; const F = feed96(th), p = F.posts.find(x => x.id === pid); if (!p) return;
+        if (!spend(P96.comment, "card")) return;
+        p.cm = p.cm || []; p.cm.push({ name: youName96(th), text: txt.slice(0, 140) }); save(); openFeed96();
+        const zh = Z();
+        const prompt = (zh ? "剧中社交平台。帖子：" : "In-world social feed. Post: ") + p.name + ": " + p.text + "\n" +
+          (p.cm.length > 1 ? (zh ? "已有评论：" : "Earlier comments: ") + p.cm.slice(0, -1).slice(-4).map(c => c.name + ": " + c.text).join(" / ") + "\n" : "") +
+          (zh ? "玩家（" + youName96(th) + "）刚回复：" : "The player (" + youName96(th) + ") just replied: ") + txt + "\n" +
+          (zh ? "角色：" : "Cast: ") + castLine96(th) + "\n" +
+          (zh ? "写 1～2 条对玩家这条回复的回应：第一条必须是原帖作者「" + p.name + "」本人回的（语气符合他的身份），第二条可以是粉丝、路人或剧中角色。每条不超过 40 字，口语。"
+              : "Write 1-2 replies to the player's reply. The first MUST be from the original poster \"" + p.name + "\" in their own voice; the second may be a fan, passer-by or cast member. Each under 25 words, casual.") +
+          '\nReply with ONLY JSON: {"replies":[{"name":"...","text":"..."}]} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const L = document.querySelector('#fdl96 [data-pid="' + pid + '"] .fc96'); if (L) L.insertAdjacentHTML("beforeend", '<div class="fw173">' + E(LZ(p.name + " 正在回复…", p.name + " is replying…")) + '</div>');
+        const a = await askTwice(prompt, 500);
+        if (!a.length) { S.keys += (P96.comment || 1); save(); try { keysChip && keysChip(); } catch (_) {} if ($("#fd96") && !$("#fd96").hidden) openFeed96(); toast(LZ("AI 这会儿没回上，已退回 💎，稍后再试", "No reply right now — diamond refunded, try again later")); return; }
+        a.slice(0, 2).forEach((x, k) => p.cm.push({ name: String(x.name || (k ? LZ("路人", "Someone") : p.name)).slice(0, 24), text: String(x.text || x.reply || "").slice(0, 160) }));
+        p.likes = (p.likes || 0) + 50; save(); if ($("#fd96") && !$("#fd96").hidden) openFeed96();
+      };
+      document.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-frs173]"); if (!b) return;
+        e.stopPropagation(); const i = b.parentElement.querySelector("input"), v = (i && i.value || "").trim(); if (!v) return; i.value = ""; send(b.dataset.frs173, v);
+      }, true);
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Enter" || !e.target.closest || !e.target.closest(".fr173")) return; e.preventDefault();
+        const b = e.target.closest(".fr173").querySelector("[data-frs173]"); if (b) b.click();
+      }, true);
+    }
+  } catch (_) {}
+
+  /* ---------- 聊天页「动态」（角色发的动态） ---------- */
+  try {
+    if (typeof cmHTML === "function") {
+      const _cm = cmHTML;
+      cmHTML = function (p) {
+        let h = _cm(p); if (!h || !p || !p.mine || !p.mine.length) return h;
+        let c = null; try { c = ch(p.who); } catch (_) {}
+        const nm = c ? E(first(c.n)) : "";
+        let my = ""; try { my = typeof window.me === "function" ? window.me() : ""; } catch (_) {}
+        my = E(my || LZ("你", "You"));
+        const mine = '<div class="cmcm cm173">' + p.mine.map(x => '<div><b>' + my + '</b> ' + E(x.txt) + '</div>' +
+          (x.re ? '<div class="re"><b>' + nm + '</b> ' + LZ("回复", "→") + ' <b>' + my + '</b> ' + E(x.re) + '</div>' : x.wait ? '<div class="re faint">' + nm + ' ' + LZ("正在回复…", "is replying…") + '</div>' : '')).join("") + '</div>';
+        const k = h.lastIndexOf('<div class="reply">');
+        return k > 0 ? h.slice(0, k) + mine + h.slice(k) : h + mine;
+      };
+      const rerender = () => { try { if (typeof chatSeg !== "undefined" && chatSeg === "moments" && S.lastTab === "chats") renderTab("chats"); } catch (_) {} };
+      document.addEventListener("click", async e => {
+        const x = e.target.closest && e.target.closest("[data-cmre]"); if (!x) return;
+        e.stopImmediatePropagation();
+        const [cid, pid] = x.dataset.cmre.split("|"); const i = document.getElementById("r_" + pid), v = (i && i.value || "").trim(); if (!v) return; i.value = "";
+        const p = (S.cmoms || []).find(q => q.id === pid); if (!p) return;
+        const item = { txt: v.slice(0, 200), at: Date.now(), wait: true }; p.mine = (p.mine || []).concat([item]); save(); rerender();
+        try { sendDM(cid, LZ("（回复你的动态「" + p.mem + "」）", "(replying to your post about \"" + p.mem + "\") ") + v); } catch (_) {}
+        let c = null; try { c = ch(cid); } catch (_) {}
+        const zh = Z();
+        const prompt = (zh ? "你是恋爱互动剧里的角色 " : "You are ") + (c ? c.n : "") + (c && c.vibe ? "（" + (typeof Lz === "function" ? Lz(c.vibe) : c.vibe) + "）" : "") +
+          (zh ? "。你刚发了一条朋友圈：「" : ". You just posted a moment: \"") + p.txt + (zh ? "」\n评论区：" : "\"\nComments: ") + (p.cm || []).map(y => { try { return first(ch(y.who).n) + ": " + y.txt; } catch (_) { return ""; } }).filter(Boolean).join(" / ") +
+          (zh ? "\n玩家（你在意的人）在你这条动态下回复：「" : "\nThe player (the person you care about) replied under it: \"") + v +
+          (zh ? "」\n用你的口吻回一句，不超过 40 字，像真人回评论，有点在意但别太直白。" : "\"\nReply in your own voice, under 25 words, like a real comment reply — you care, but stay a little guarded.") +
+          '\nReply with ONLY JSON: {"reply":"..."} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const a = await askTwice(prompt, 300);
+        item.wait = false; item.re = a.length ? String(a[0].reply || a[0].text || "").slice(0, 200) : "";
+        if (!item.re) toast(LZ("他这会儿没回，消息已经发进你们的私聊", "No reply yet — your message is in your chat"));
+        save(); rerender();
+      }, true);
+    }
+  } catch (_) {}
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".fr173{display:flex;gap:6px;margin-top:8px}.fr173 input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px}" +
+      ".fr173 button{flex:none;border-radius:10px;padding:0 12px;font-weight:700;font-size:12.5px;background:var(--gold,#F0B77E);color:#241a10;border:0}.fw173{opacity:.6;font-size:12px}.cm173{margin-top:6px}";
     document.head.appendChild(st);
   } catch (_) {}
 })();
