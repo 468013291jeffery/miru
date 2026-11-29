@@ -121,3 +121,28 @@
     if (slot.classList.contains("on")) { try { google.accounts.id.prompt(); } catch (_) {} try { toast(tip()); } catch (_) {} }
   }, true);
 })();
+
+/* ===== 2026-11-29 退出登录后也走开屏引导 =====
+   老板：退出账号后没有开屏引导了，只有新注册的账号才有。
+   原因：引导（app165）只看 S.ob（这台设备有没有走过新手流程），退出登录不会清掉它，所以退出后直接落到登录页。
+   现在：没登录、也没选「先逛逛」时，先走一遍引导（起名 → 选口味 → 选剧 → 登录），引导页上也有「我已经有账号」直接登录。
+   登录成功或选了先逛逛后，自动恢复「走过引导」的标记，老用户其他地方不受影响。?ob3=0 关掉新流程时也不走这里。 */
+(function () {
+  "use strict";
+  if (typeof startApp !== "function" || typeof renderOB !== "function" || typeof au70Loggedin !== "function") return;
+  const off = () => { try { return localStorage.getItem("miru_ob3_off") === "1"; } catch (_) { return false; } };
+  const S0 = startApp;
+  startApp = function () {
+    try {
+      const out = !au70Loggedin() && !S.authChoice;
+      if (out && !off()) {
+        if (document.querySelector(".ob3")) return;                 /* 引导正在显示，别被登录页盖掉 */
+        if (S.reob && S.ob3 && S.ob3.at) return S0.apply(this, arguments);   /* 引导走完了，到登录这一步 */
+        if (!S.reob || S.ob) { S.reob = 1; S.ob = false; delete S.ob3; try { save(); } catch (_) {} }
+        renderOB(); return;
+      }
+      if (!out && S.reob) { S.ob = true; delete S.reob; try { save(); } catch (_) {} }
+    } catch (e) { try { console.warn("[reob]", e); } catch (_) {} }
+    return S0.apply(this, arguments);
+  };
+})();
