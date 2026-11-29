@@ -40,12 +40,15 @@ async function scnetResolve() {
 }
 function providers() {
   const all = {
+    openrouter: { id: 'openrouter', name: 'OpenRouter', url: env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1').replace(/\/+$/, '') + '/chat/completions', key: env('OPENROUTER_API_KEY'), model: () => env('OPENROUTER_MODEL', 'google/gemma-4-31b-it'), extra: { reasoning: { enabled: false } }, maxOut: 16000 },
     deepseek: { id: 'deepseek', name: 'DeepSeek', url: env('DEEPSEEK_BASE_URL', 'https://api.deepseek.com').replace(/\/+$/, '') + '/chat/completions', key: env('DEEPSEEK_API_KEY'), model: () => env('DEEPSEEK_MODEL', 'deepseek-chat'), extra: {}, maxOut: 32000 },
     longcat: { id: 'longcat', name: 'LongCat', url: 'https://api.longcat.chat/openai/v1/chat/completions', key: env('LONGCAT_API_KEY'), model: m => (LONGCAT_MODELS.includes(m) ? m : LONGCAT_MODELS[0]), extra: { thinking: { type: 'disabled' } }, maxOut: 32000 },
     scnet: { id: 'scnet', name: 'SCNet', url: env('SCNET_BASE_URL', 'https://api.scnet.cn/api/llm/v1').replace(/\/+$/, '') + '/chat/completions', key: env('SCNET_API_KEY'), model: () => env('SCNET_MODEL') || SCNET_AUTO, extra: { thinking: { type: 'disabled' } }, maxOut: 32000 },
     glm: { id: 'glm', name: 'GLM', url: env('GLM_BASE_URL', 'https://open.bigmodel.cn/api/paas/v4').replace(/\/+$/, '') + '/chat/completions', key: env('GLM_API_KEY'), model: () => env('GLM_MODEL', 'glm-4.5-flash'), extra: { thinking: { type: 'disabled' } }, maxOut: 32000 },
   };
   const order = String(env('LLM_ORDER', 'deepseek,scnet,longcat,glm')).split(',').map(s => s.trim().toLowerCase()).filter(k => all[k]);
+  /* 2026-11-30：后台填了 OpenRouter Key（见 _lib.js loadOpenRouter）就排第一，出错自动换下一家 */
+  if (all.openrouter.key && !order.includes('openrouter')) order.unshift('openrouter');
   for (const k of Object.keys(all)) if (!order.includes(k)) order.push(k);
   return order.map(k => all[k]).filter(p => p.key && p.model(''));
 }

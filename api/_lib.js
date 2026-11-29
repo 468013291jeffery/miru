@@ -175,24 +175,41 @@ function structureQA(pack) {
   return { err, warn };
 }
 
+/* 2026-11-30 · OpenRouter（文字模型，默认 google/gemma-4-31b-it）：Key 和模型在后台「密钥」里填（config 表 secret_openrouter / secret_openrouter_model），
+   这里每分钟读一次放进进程环境变量，/api/longcat 和服务器端的 llm() 都按环境变量走；填了 Key 就排在最前面，出错时自动换回原来的模型。
+   服务器 .env 里已经配了 OPENROUTER_API_KEY / OPENROUTER_MODEL 的，以 .env 为准。 */
+const OR_FIXED = { k: !!process.env.OPENROUTER_API_KEY, m: !!process.env.OPENROUTER_MODEL };
+let OR_AT = 0;
+async function loadOpenRouter(force) {
+  if (!force && Date.now() - OR_AT < 60000) return; OR_AT = Date.now();
+  try {
+    const sql = await db(); const rows = await sql("SELECT key, value FROM config WHERE key IN ('secret_openrouter','secret_openrouter_model')");
+    const get = k => { const r = rows.find(x => x.key === k); const v = r && r.value; return typeof v === 'string' ? v.trim() : ''; };
+    if (!OR_FIXED.k) { const k = get('secret_openrouter'); if (k) process.env.OPENROUTER_API_KEY = k; else delete process.env.OPENROUTER_API_KEY; }
+    if (!OR_FIXED.m) { const m = get('secret_openrouter_model'); if (m) process.env.OPENROUTER_MODEL = m; else delete process.env.OPENROUTER_MODEL; }
+  } catch (_) {}
+}
+try { setTimeout(() => loadOpenRouter(true), 2000); const iv = setInterval(() => loadOpenRouter(true), 60000); if (iv && iv.unref) iv.unref(); } catch (_) {}
+
 /* ---------- LLM (LongCat, same key as the chat proxy) ---------- */
 /* ---------- server-side model calls: same failover order as /api/longcat (LongCat → SCNet → GLM) ---------- */
 function chatProviders(order) {
   const E = process.env, all = {
+    openrouter: E.OPENROUTER_API_KEY && { url: (E.OPENROUTER_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/+$/, '') + '/chat/completions', key: E.OPENROUTER_API_KEY, model: E.OPENROUTER_MODEL || 'google/gemma-4-31b-it', nothink: true, extra: { reasoning: { enabled: false } } },
     deepseek: E.DEEPSEEK_API_KEY && { url: (E.DEEPSEEK_BASE_URL || 'https://api.deepseek.com').replace(/\/+$/, '') + '/chat/completions', key: E.DEEPSEEK_API_KEY, model: E.DEEPSEEK_MODEL || 'deepseek-chat', nothink: true },
     longcat: E.LONGCAT_API_KEY && { url: 'https://api.longcat.chat/openai/v1/chat/completions', key: E.LONGCAT_API_KEY, model: 'LongCat-2.0' },
     scnet: E.SCNET_API_KEY && { url: (E.SCNET_BASE_URL || 'https://api.scnet.cn/api/llm/v1').replace(/\/+$/, '') + '/chat/completions', key: E.SCNET_API_KEY, model: E.SCNET_MODEL || 'DeepSeek-V4.1-Flash' },
     glm: E.GLM_API_KEY && { url: (E.GLM_BASE_URL || 'https://open.bigmodel.cn/api/paas/v4').replace(/\/+$/, '') + '/chat/completions', key: E.GLM_API_KEY, model: E.GLM_MODEL || 'glm-4.5-flash' },
   };
-  return String(order || E.LLM_ORDER || 'deepseek,scnet,longcat,glm').split(',').map(k => all[k.trim()]).filter(Boolean);
+  const ks = String(order || E.LLM_ORDER || 'deepseek,scnet,longcat,glm').split(',').map(k => k.trim()); if (!order && all.openrouter && !ks.includes('openrouter')) ks.unshift('openrouter'); return ks.map(k => all[k]).filter(Boolean);
 }
 async function llm(messages, maxTokens, timeoutMs, order, temperature) {
-  const list = chatProviders(order); if (!list.length) throw new Error('no LLM key configured');
+  await loadOpenRouter(); const list = chatProviders(order); if (!list.length) throw new Error('no LLM key configured');
   let last;
   for (const p of list) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeoutMs || 25000);
     try {
-      const r = await fetch(p.url, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + p.key }, body: JSON.stringify(Object.assign({ model: p.model, messages, max_tokens: maxTokens || 2000, temperature: temperature == null ? 0.3 : temperature }, p.nothink ? {} : { thinking: { type: 'disabled' } })) });
+      const r = await fetch(p.url, { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + p.key }, body: JSON.stringify(Object.assign({ model: p.model, messages, max_tokens: maxTokens || 2000, temperature: temperature == null ? 0.3 : temperature }, p.nothink ? {} : { thinking: { type: 'disabled' } }, p.extra || {})) });
       if (!r.ok) throw new Error('llm ' + r.status);
       const j = await r.json(); const c = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
       if (c.trim()) return c;
@@ -456,4 +473,4 @@ async function adultAccess(req, cfg) {
   return { ok: true };
 }
 const isAdultWork = w => !!(w && w.pack && w.pack.meta && (w.pack.meta.adult === true || w.pack.meta.adult === 'true'));
-module.exports = { SCHEMA, region, adultAccess, adultRegionOk, isAdultWork, needActive, addUsage, config, configReset, CONFIG_DEFAULTS, ROLES, can, adminToken, whoAdmin, audit, ip, hasMail, hasSES, hasBrevoMail, hasBrevoSMS, sendMail, mailLast, hasSMS, sendSMS, smsLast, firebaseConfig, verifyFirebase, oauthConfig, verifyGoogle, verifyApple, verify, cors, send, bad, db, hasDb, who, needUser, tokenFor, hashPass, checkPass, newId, isAdmin, bump, safety, structureQA, llm, embed, cosine, embedPreferred, embedLast: () => _embLast, hasBlob, blobPut, blobDel, readBody, jsonBody, wrap, crypto, planValid: require('./_plan').planValid };
+module.exports = { loadOpenRouter, SCHEMA, region, adultAccess, adultRegionOk, isAdultWork, needActive, addUsage, config, configReset, CONFIG_DEFAULTS, ROLES, can, adminToken, whoAdmin, audit, ip, hasMail, hasSES, hasBrevoMail, hasBrevoSMS, sendMail, mailLast, hasSMS, sendSMS, smsLast, firebaseConfig, verifyFirebase, oauthConfig, verifyGoogle, verifyApple, verify, cors, send, bad, db, hasDb, who, needUser, tokenFor, hashPass, checkPass, newId, isAdmin, bump, safety, structureQA, llm, embed, cosine, embedPreferred, embedLast: () => _embLast, hasBlob, blobPut, blobDel, readBody, jsonBody, wrap, crypto, planValid: require('./_plan').planValid };
