@@ -479,12 +479,45 @@ function Assets({ p, upd, script }) {
       <h3>封面与人物立绘</h3>
       {row('cover', '发现页和首页卡片，竖版 3:4', 'cover')}
       {p.cast.filter(c => c.name).map(c => row('char_' + (c.key || c.name), c.name + ' 的立绘', 'char'))}
-      <h3>背景（⟦BG⟧ · {S.bg.length}）</h3>{S.bg.map(s => row(s.slot, s.note, 'bg'))}
-      <h3>心动插图（⟦CG⟧ · {S.cg.length}）</h3>{S.cg.map(s => row(s.slot, s.note, 'cg'))}
+      <h3>背景（⟦BG⟧ · {S.bg.length}）</h3>{S.bg.map(s => row(s.slot, s.note, 'bg'))}<AddSlot p={p} upd={upd} kind="bg" />
+      <h3>心动插图（⟦CG⟧ · {S.cg.length}）</h3>{S.cg.map(s => row(s.slot, s.note, 'cg'))}<AddSlot p={p} upd={upd} kind="cg" />
       <h3>视频（⟦VIDEO⟧ · {S.video.length}，可选）</h3>{S.video.map(s => row(s.slot, s.note, 'video'))}{row('opening_video', '开场视频（可选）：上传自己的（最长 1 分钟，前 10 秒免费，之后每 10 秒 💎1），或让 AI 用封面生成一段约 10 秒的', 'video')}
       <p className="dim" style={{ fontSize: 12.5 }}>🎵 音乐在「⑥ 音乐」里选：从 MIRU 曲库挑、让 AI 按剧情配，或上传自己的音乐。</p>
     </div>
   );
+}
+
+/* 2026-11-29 老板：素材页的背景、心动插图一张都没有的时候，根本没有地方上传。
+   ⇒ 每一栏下面加「＋ 添加一张」：选章节、写一句画面，自动在那一章剧本里插好位置
+     （背景会新开一场 # SCENE + ⟦BG|…⟧；插图插一行 ⟦CG|…⟧，都放在本章选择之前），
+     上面马上多出一行，可以上传自己的图或 AI 生成，播放时就在这个位置出现。 */
+function AddSlot({ p, upd, kind }) {
+  const [ci, setCi] = useState(0), [note, setNote] = useState('');
+  const chs = p.chapters || [], nm = kind === 'bg' ? '背景' : '插图';
+  if (!chs.length) return <p className="dim" style={{ fontSize: 12.5 }}>先在「③ 剧本」里写至少一章，才能添加{nm}。</p>;
+  const add = () => {
+    const n = String(note || '').trim().replace(/[|⟦⟧\n]/g, ' ').slice(0, 60);
+    if (n.length < 2) return toast('写一句这张' + nm + '画的是什么，比如「雨夜的公寓门口」');
+    const i = Math.min(ci, chs.length - 1);
+    upd(x => {
+      const c = x.chapters[i]; if (!c) return x;
+      const used = new Set();
+      x.chapters.forEach(ch => (String(ch.body || '').match(/⟦(?:BG|CG)\|[^|⟧]+/g) || []).forEach(s => used.add(s.split('|')[1])));
+      const cc = String(i + 1).padStart(2, '0'); let k = 1, slot;
+      do { slot = (kind === 'bg' ? 'bg_c' + cc + 's' : 'cg_c' + cc + '_') + String(k).padStart(2, '0'); k++; } while (used.has(slot));
+      const mark = kind === 'bg' ? '\n# SCENE｜' + n + '\n⟦BG|' + slot + '|' + n + '⟧\n旁白：' + n + '。\n' : '\n⟦CG|' + slot + '|' + n + '⟧\n';
+      const body = String(c.body || ''), m = body.search(/\n# CHOICE/);
+      c.body = m >= 0 ? body.slice(0, m) + mark + body.slice(m) : body.replace(/\s*$/, '') + '\n' + mark;
+      return x;
+    });
+    setNote(''); toast('加好了：第 ' + (i + 1) + ' 章多了一个' + nm + '位置，在上面上传或 AI 生成');
+  };
+  const box = { background: 'var(--bg)', color: 'var(--fg)', border: '1px solid var(--line)', borderRadius: 8, padding: '7px 8px', font: 'inherit', fontSize: 13.5, minWidth: 0 };
+  return <div className="prow pwr" style={{ gap: 8, alignItems: 'center', margin: '6px 0 14px' }}>
+    <select style={box} value={ci} onChange={e => setCi(Number(e.target.value))}>{chs.map((c, j) => <option key={j} value={j}>第 {j + 1} 章{c.title ? ' · ' + String(c.title).slice(0, 12) : ''}</option>)}</select>
+    <input style={{ ...box, flex: '1 1 180px' }} value={note} onChange={e => setNote(e.target.value)} placeholder={kind === 'bg' ? '这张背景画什么，比如：雨夜的公寓门口' : '这张插图画什么，比如：他在雨里把伞递给你'} />
+    <button className="pbtn sm" onClick={add}>＋ 添加一张{nm}</button>
+  </div>;
 }
 
 function Games({ p, upd }) {
