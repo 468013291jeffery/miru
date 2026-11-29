@@ -709,3 +709,37 @@
     try { if (S.lastTab === "home" && typeof renderHome === "function" && $("#tabv")) { const f = $("#feed"); if (f) f.querySelectorAll(".off94").forEach(x => x.remove()); renderHome($("#tabv")); } } catch (_) {}
   }, 1500);
 })();
+
+/* ===== 2026-11-30 《未读的选择 The Unread Choice》中文上线（lang182）=====
+   老板：「这一部给翻译成中文上线」。
+   这部剧的中文译文早就在剧本资源里（art/official/unread-v14/runtime.json 的 zh 对照表，正文 792 句全部有中文，
+   界面是中文时剧里自动显示中文），只是作品登记的上线语言只写了 en，所以中文界面的首页 / 发现页把它过滤掉了。
+   ⇒ 这里给作品补登记语言：列表接口取回不过滤的完整列表（alllang=1），再按同一条规则过滤，规则里把这部算作「有中文」。
+   以后还有「剧里已经有某种语言、但登记漏了」的作品，往 EXTRA 里加一行即可。 */
+(function () {
+  "use strict";
+  const EXTRA = { w_scmw6aio565cb9b9e448: ["zh"] };
+  const cur = () => { try { return (typeof CL === "function" ? CL() : "en") || "en"; } catch (_) { return "en"; } };
+  const ok = w => {
+    let L = w && w.langs; if (!Array.isArray(L) || !L.length) return true;
+    if (w && EXTRA[w.id]) L = L.concat(EXTRA[w.id]);
+    return L.indexOf(cur()) >= 0 || (w.lang || "zh") === cur();
+  };
+  window.__langOK194 = ok;
+  const F = window.fetch; if (typeof F !== "function") return;
+  window.fetch = async function (input, init) {
+    let url = ""; try { url = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
+    if (typeof input !== "string" || !/\/api\/works\?(?:[^#]*&)?feed=/.test(url) || /[?&]alllang=1/.test(url)) return F.apply(this, arguments);
+    const res = await F.call(this, url + "&alllang=1", init);
+    try {
+      if (!res.ok) return res;
+      const j = await res.clone().json();
+      const k = Array.isArray(j.works) ? "works" : (Array.isArray(j.rows) ? "rows" : null);
+      if (!k) return res;
+      j[k] = j[k].filter(ok);
+      return new Response(JSON.stringify(j), { status: res.status, statusText: res.statusText, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    } catch (_) { return res; }
+  };
+  /* 已经缓存过的首页列表里没有它：清一下缓存时间，下次进首页 / 发现页重新取 */
+  try { if (typeof OFFF94 !== "undefined") OFFF94.at = 0; if (typeof OFF89 !== "undefined") OFF89.at = 0; } catch (_) {}
+})();
