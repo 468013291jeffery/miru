@@ -1576,34 +1576,134 @@
   }, true);
 })();
 
-/* ===== 2026-12-01 点一下「看图」，文字收起、只看整张画面（view191）=====
-   老板发来 Tipsy 的录屏：文字面板压在角色海报上，点一下文字全部收起，露出整张海报；再点一下文字回来。
-   ⇒ 所有剧情 / 聊天页右侧加一个小按钮「🖼」：点了对话、输入框、顶部栏都淡出，只看背景插图 / 海报；点屏幕任意位置恢复。
-   另：自由模式的状态面板（sim190）原来塞在顶部栏里被样式藏掉了，改放到顶部栏下面。 */
+/* ===== 2026-12-01 右滑收起文字、只看整张画面（view191，改版）=====
+   老板发来 Tipsy 的录屏：文字面板压在角色海报上，收起后露出整张海报。
+   第一版是右侧「🖼」按钮；老板：「改成手右滑一下，不是按钮的设计」。
+   ⇒ 剧情 / 聊天页手指向右滑一下：对话、输入框、顶部栏淡出，只看背景插图；向左滑或点一下屏幕回来。
+     从屏幕最左边缘开始的滑动不算（留给系统返回手势）；在输入框里滑动也不算。 */
 (function () {
   "use strict";
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   const css = document.createElement("style");
-  css.textContent = ".view191btn{position:absolute;right:10px;bottom:132px;z-index:30;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,6,16,.45);backdrop-filter:blur(6px);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer}" +
-    "#s-chat.view191 .msgs,#s-chat.view191 .chead,#s-chat.view191 .sim190hud,#s-chat.view191 .composer,#s-chat.view191 .cbar,#s-chat.view191 .inputbar,#s-chat.view191 .sugs,#s-chat.view191 .suggest,#s-chat.view191 .view191btn,#s-chat.view191 [class*=\"input\"],#s-chat.view191 [class*=\"chips\"]{opacity:0!important;pointer-events:none!important;transition:opacity .35s}" +
-    "#s-chat .msgs,#s-chat .chead{transition:opacity .35s}.view191tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:31;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:99px;pointer-events:none}" +
+  css.textContent =
+    "#s-chat.view191 .msgs,#s-chat.view191 .chead,#s-chat.view191 .sim190hud,#s-chat.view191 .composer,#s-chat.view191 .cbar,#s-chat.view191 .inputbar,#s-chat.view191 .sugs,#s-chat.view191 .suggest,#s-chat.view191 [class*=\"input\"],#s-chat.view191 [class*=\"chips\"]{opacity:0!important;pointer-events:none!important;transition:opacity .35s}" +
+    "#s-chat .msgs,#s-chat .chead{transition:opacity .35s}" +
+    ".view191tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:31;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:99px;pointer-events:none;transition:opacity .4s}" +
     "#s-chat .sim190hud{position:relative;z-index:5;margin:6px 12px 2px}";
   document.head.appendChild(css);
-  function paint() {
-    const s = document.getElementById("s-chat"); if (!s || s.querySelector(".view191btn")) return;
+  let tip = null;
+  function hide(s) {
+    if (s.classList.contains("view191")) return;
     if (getComputedStyle(s).position === "static") s.style.position = "relative";
-    const b = document.createElement("button"); b.className = "view191btn"; b.type = "button"; b.textContent = "🖼";
-    b.title = Z() ? "只看画面" : "View the art";
-    b.addEventListener("click", e => {
-      e.preventDefault(); e.stopPropagation();
-      s.classList.add("view191");
-      const tip = document.createElement("div"); tip.className = "view191tip"; tip.textContent = Z() ? "点一下屏幕回到对话" : "Tap anywhere to return"; s.appendChild(tip);
-      setTimeout(() => {
-        const back = ev => { ev.preventDefault(); ev.stopPropagation(); s.classList.remove("view191"); tip.remove(); s.removeEventListener("click", back, true); };
-        s.addEventListener("click", back, true);
-      }, 50);
-    });
-    s.appendChild(b);
+    s.classList.add("view191");
+    tip = document.createElement("div"); tip.className = "view191tip";
+    tip.textContent = Z() ? "向左滑或点一下屏幕回到对话" : "Swipe left or tap to return"; s.appendChild(tip);
+    setTimeout(() => { if (tip) tip.style.opacity = "0"; }, 2200);
   }
-  if (window.UI && typeof UI.add === "function") UI.add("view191", () => { try { paint(); } catch (_) {} });
+  function show(s) { s.classList.remove("view191"); if (tip) { tip.remove(); tip = null; } }
+  function bind() {
+    const s = document.getElementById("s-chat"); if (!s || s.dataset.v191) return;
+    s.dataset.v191 = "1";
+    let x0 = 0, y0 = 0, t0 = 0, ok = false;
+    s.addEventListener("touchstart", e => {
+      const t = e.touches[0]; if (!t || e.touches.length > 1) { ok = false; return; }
+      ok = t.clientX > 28 && !e.target.closest("input,textarea,select,[contenteditable],.sheet,.modal");
+      x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    }, { passive: true });
+    s.addEventListener("touchend", e => {
+      if (!ok) return; ok = false;
+      const t = e.changedTouches[0]; if (!t) return;
+      const dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Date.now() - t0 > 800 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+      if (dx > 0) hide(s); else show(s);
+    }, { passive: true });
+    s.addEventListener("click", e => { if (s.classList.contains("view191")) { e.preventDefault(); e.stopPropagation(); show(s); } }, true);
+  }
+  window.VIEW191 = { hide: () => { const s = document.getElementById("s-chat"); if (s) hide(s); }, show: () => { const s = document.getElementById("s-chat"); if (s) show(s); } };
+  if (window.UI && typeof UI.add === "function") UI.add("view191", () => { try { bind(); } catch (_) {} });
+})();
+
+
+/* ===== 2026-12-01 人物头像 / 背景图对不上的修复（art192）=====
+   老板截图：《五位冠军》详情页「男主」头像是几张不相干的脸；自由模式的背景也是一张不相干的人像；「其他剧本是不是也这样」。
+   查到三个原因：
+   1) 官方剧的素材表要有一份 art/official/<作品ID>.json，新上的《五位冠军》没有 → App 拿不到任何素材，头像和背景全部退回到通用占位图。
+      ⇒ 素材表读不到（或几乎是空的）时，直接用作品自己上传的素材（服务器上的 pack.assets），以后新上的剧不用再另外放 JSON。
+   2) 头像是按「char_ + 剧本里的角色名」去找的，必须一字不差：素材里叫 char_jaxon、剧本里叫 Jaxon（大小写不同）；
+      《急诊夜班》素材叫 char_silas、剧本里叫「西拉斯」 → 找不到就显示占位图。
+      ⇒ 依次试：原名、小写、名字第一段、中文名对照表（西拉斯 → silas）、作品人物卡（leads）里同名角色的 key；「主角 / 你」用 char_heroine。
+   3) 完全没有上传图的配角（例如《五位冠军》的 Marcus / Rosa / Theo），以前会随便配一张通用人像 —— 看起来像「图对错了」。
+      ⇒ 改成显示带名字的字母头像，不再冒充是这个角色。
+   另外，自由模式开局时如果拿到的是占位图，换成这部剧真正的场景图。 */
+(function () {
+  "use strict";
+  if (typeof off94Assets !== "function") return;
+  const cache = {};
+  async function packOf(id) {
+    if (cache[id]) return cache[id];
+    cache[id] = (async () => {
+      try { const j = await (await fetch("/api/works?id=" + encodeURIComponent(id))).json(); const w = j.work || j; const p = (w && w.pack) || {}; return { A: p.assets || {}, leads: (p.meta && p.meta.leads) || [] }; }
+      catch (_) { return { A: {}, leads: [] }; }
+    })();
+    return cache[id];
+  }
+  const ZH = { "西拉斯": "silas", "加布": "gabe", "诺亚": "noah", "玛琳": "marlene", "朴主任": "park", "黑尔": "hale", "莉娜": "lena" };
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const nm = c => { try { return String((c.n94 && (c.n94.zh || c.n94.en)) || c.n || ""); } catch (_) { return ""; } };
+  async function fixArt(id, A) {
+    if (!A || typeof allWorlds !== "function") return;
+    const ws = allWorlds().filter(w => w && w.community === id); if (!ws.length) return;
+    let leads = null, changed = false;
+    for (const w of ws) for (const cid of (w.cast || [])) {
+      const c = ch(cid); if (!c) continue;
+      const n = nm(c); if (!n) continue;
+      const tries = ["char_" + n, "char_" + n.toLowerCase(), "char_" + n.split(/[\s·・]/)[0].toLowerCase()];
+      if (ZH[n]) tries.push("char_" + ZH[n]);
+      if (ME.test(n)) tries.push("char_heroine", "char_you", "char_lead");
+      let url = tries.map(k => A[k]).find(Boolean);
+      if (!url) {
+        if (!leads) leads = (await packOf(id)).leads || [];
+        const L = leads.find(l => l && l.n && [l.n.zh, l.n.en, l.n.ja, l.n.ko, l.n.es].filter(Boolean).some(x => String(x) === n || String(x).toLowerCase() === n.toLowerCase()));
+        if (L) url = L.art || A["char_" + L.key];
+      }
+      if (url && S.art[cid] !== url) { S.art[cid] = url; changed = true; }
+      else if (!url && /^\/art\/inline\//.test(S.art[cid] || "")) { delete S.art[cid]; changed = true; }
+    }
+    if (changed) { try { save(); } catch (_) {} }
+  }
+  const O = off94Assets;
+  off94Assets = async function (id) {
+    let a = null; try { a = await O.apply(this, arguments); } catch (_) {}
+    if (id && (!a || Object.keys(a).length < 3)) {
+      const p = await packOf(id);
+      if (Object.keys(p.A).length) { a = Object.assign({}, p.A, a || {}); try { OFF94.assets[id] = a; } catch (_) {} }
+    }
+    try { await fixArt(id, a); } catch (_) {}
+    return a;
+  };
+  /* 打开 App 后，把已经装在本机的官方剧头像各修一遍（每部剧一次，不阻塞界面） */
+  setTimeout(async () => {
+    try {
+      const ids = [...new Set(allWorlds().filter(w => w && w.community).map(w => w.community))].slice(0, 60);
+      for (const id of ids) { try { await off94Assets(id); } catch (_) {} await new Promise(r => setTimeout(r, 150)); }
+      if (typeof render === "function") { try { render(); } catch (_) {} }
+    } catch (_) {}
+  }, 3000);
+  /* 自由模式：背景如果还是占位图，换成这部剧的场景图 */
+  const isScene = (k, v) => typeof v === "string" && /\.(jpe?g|png|webp)(\?|$)/i.test(v) && !/^(char|cg|avatar|icon|poster|cover|home|vid|m\d+_char)/i.test(k) && !/_cg$|_cg_|char/i.test(k);
+  if (window.UI && typeof UI.add === "function") UI.add("art192", th => {
+    if (!th || !th.sim || th.sim.art192) return;
+    const w = wd(th.sim.wid); if (!w || !w.community) return;
+    th.sim.art192 = 1;
+    off94Assets(w.community).then(A => {
+      const list = Object.keys(A || {}).filter(k => isScene(k, A[k])).sort().map(k => A[k]);
+      if (!list.length) return;
+      th.sim.bgs = list.slice(0, 60);
+      if (!list.includes(th.sim.bg)) {
+        const url = list[0], key = "sim184:" + url; (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+        try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+      }
+      try { save(); if (curT === th.id && typeof renderChat === "function") renderChat(); } catch (_) {}
+    }).catch(() => {});
+  });
 })();
