@@ -233,7 +233,7 @@ function Cast({ p, upd }) {
           <F label="边界"><input value={c.boundary || ''} onChange={e => set(i, 'boundary', e.target.value)} /></F>
           <F label="外貌（用于立绘）"><input value={c.looks || ''} onChange={e => set(i, 'looks', e.target.value)} /></F>
           <F label="单聊开场白"><input value={c.openingLine || ''} onChange={e => set(i, 'openingLine', e.target.value)} /></F>
-          <Eggs c={c} i={i} upd={upd} />
+          <Eggs c={c} i={i} upd={upd} wid={p.id} />
           <div className="prow"><button className="pbtn" disabled={busy === i} onClick={() => fill(i)}>{busy === i ? '补全中…' : '✨ AI 按我想要的角色生成 / 补全 · 💎' + PRICE.card}</button><button className="pbtn ghost sm" onClick={() => fixOld(i)}>剧本里还是旧名字？一键替换</button>{i > 0 && <button className="pbtn ghost" onClick={() => upd(x => (x.cast.splice(i, 1), x))}>删除</button>}</div>
         </div>
       ))}
@@ -244,18 +244,48 @@ function Cast({ p, upd }) {
 
 /* 2026-12-01 老板：彩蛋由创作者在角色卡里设计，玩家付钻解锁，收入和平台五五分；玩家可以买断整个角色卡。
    ⇒ 每个角色卡下面加「🥚 彩蛋」：标题（解锁前玩家能看到）、内容、价格、好感要求；再加一个买断价。发布时跟角色一起进 pack.characters。 */
-function Eggs({ c, i, upd }) {
+function Eggs({ c, i, upd, wid }) {
   const eg = c.eggs || [];
   const put = f => upd(x => { const t = x.cast[i]; t.eggs = (t.eggs || []).map(e => ({ ...e })); f(t); return x; });
   const NEED = ['不限', '熟起来', '暧昧', '摊牌', '在一起'];
+  const [upk, setUpk] = useState(-1);
+  /* 2026-12-01 老板：彩蛋可能是图片，也可能是视频 ⇒ 每个彩蛋可以配一张图或一段视频（跟素材页一样走 /api/pkg：图 ≤4MB；视频 ≤1 分钟、40MB，前 10 秒免费，之后每 10 秒 💎1） */
+  const upMedia = async (k, file) => {
+    if (!file) return; const isVid = /^video\//.test(file.type || ''); if (!isVid && !/^image\//.test(file.type || '')) return toast('请选图片或视频文件');
+    const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
+    try {
+      let sec = 0;
+      if (isVid) {
+        if (file.size > 40 * 1048576) throw new Error('视频不能超过 40MB');
+        sec = await new Promise(ok => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { ok(v.duration || 0); URL.revokeObjectURL(v.src); }; v.onerror = () => ok(0); v.src = URL.createObjectURL(file); });
+        if (!(sec > 0)) throw new Error('读不到视频时长，请换一个 mp4 文件');
+        if (sec > 60.5) throw new Error('视频最长 1 分钟（这段 ' + Math.round(sec) + ' 秒）');
+        const cost = Math.max(0, Math.ceil(sec / 10) - 1);
+        if (cost > 0 && !window.confirm('这段视频 ' + Math.round(sec) + ' 秒：前 10 秒免费，之后每 10 秒 💎1，共 💎' + cost + '。继续上传？')) throw new Error('已取消');
+      } else if (file.size > 4 * 1048576) throw new Error('图片不能超过 4MB');
+      setUpk(k);
+      const slot = (isVid ? 'VID_egg_' : 'CG_egg_') + i + '_' + k + '_' + Date.now().toString(36);
+      const r = await fetch('/api/pkg?work=' + encodeURIComponent(wid || 'draft') + '&slot=' + encodeURIComponent(slot) + '&mime=' + encodeURIComponent(file.type) + '&name=' + encodeURIComponent(file.name) + (isVid ? '&sec=' + sec.toFixed(1) : ''), { method: 'PUT', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': file.type }, body: file });
+      const j = await r.json().catch(() => ({})); const url = j.url || (j.asset && j.asset.url);
+      if (!r.ok || !url) throw new Error(j.error || r.status);
+      put(t => { t.eggs[k].media = { url, type: isVid ? 'video' : 'image' }; });
+      toast('已上传');
+    } catch (e) { toast('上传失败：' + (e.message || e)); }
+    setUpk(-1);
+  };
   return (
     <div className="pbox" style={{ margin: '12px 0', display: 'grid', gap: 8 }}>
       <b>🥚 彩蛋（玩家付钻解锁，收入你和平台五五分）</b>
-      <small className="dim">只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、他手机里那张照片背后的故事……玩家在剧里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。</small>
+      <small className="dim">只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、一张照片、一段视频……玩家在剧里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。</small>
       {eg.map((e, k) => (
         <div key={k} style={{ display: 'grid', gap: 6, padding: '8px 0', borderTop: '1px solid rgba(255,255,255,.08)' }}>
           <input placeholder="标题（解锁前玩家就能看到），例：他钱包里那张旧照片" value={e.title || ''} onChange={ev => { const v = ev.target.value.slice(0, 30); put(t => { t.eggs[k].title = v; }); }} />
           <textarea rows={3} placeholder="内容（付钻解锁后才看到）" value={e.body || ''} onChange={ev => { const v = ev.target.value.slice(0, 1500); put(t => { t.eggs[k].body = v; }); }} />
+          <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+            {e.media && e.media.url ? (e.media.type === 'video' ? <video src={e.media.url} style={{ width: 140, borderRadius: 8 }} muted playsInline controls /> : <img src={e.media.url} alt="" style={{ width: 140, borderRadius: 8 }} />) : <span className="dim">可以配一张图片或一段视频（解锁后才看到）</span>}
+            <label className="pbtn sm" style={{ cursor: 'pointer' }}>{upk === k ? '上传中…' : (e.media && e.media.url ? '换一个' : '＋ 上传图片 / 视频')}<input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" style={{ display: 'none' }} onChange={ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; upMedia(k, f); }} /></label>
+            {e.media && e.media.url && <button className="pbtn ghost sm" onClick={() => put(t => { delete t.eggs[k].media; })}>去掉</button>}
+          </div>
           <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
             <span className="dim">价格 💎</span>
             <input type="number" min="1" max="50" value={e.price || 5} style={{ width: 72 }} onChange={ev => { const v = Math.max(1, Math.min(50, Number(ev.target.value) || 1)); put(t => { t.eggs[k].price = v; }); }} />
@@ -982,7 +1012,7 @@ function Publish({ p, upd, qa, script }) {
     const stale = langs.filter(l => !(p.tr && p.tr[l]) || p.tr[l].src !== script.length);
     if (stale.length && !window.__proForce) { window.__proForce = 1; return toast('这些语言版本还没翻译或剧本改过了：' + stale.map(l => LN[l]).join('、') + '。再点一次「发布」就先不带这些版本发布'); }
     window.__proForce = 0; setBusy('pub');
-    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '', eggs: (c.eggs || []).filter(e => e && e.title && e.body).slice(0, 8).map(e => ({ title: String(e.title).slice(0, 30), body: String(e.body).slice(0, 1500), price: Math.max(1, Math.min(50, Number(e.price) || 5)), need: Math.max(0, Math.min(4, Number(e.need) || 0)) })), buyout: Number(c.buyout) > 0 ? Math.min(500, Math.round(Number(c.buyout))) : undefined })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
+    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '', eggs: (c.eggs || []).filter(e => e && e.title && (e.body || (e.media && e.media.url))).slice(0, 8).map(e => ({ title: String(e.title).slice(0, 30), body: String(e.body || '').slice(0, 1500), media: e.media && e.media.url ? { url: String(e.media.url).slice(0, 600), type: e.media.type === 'video' ? 'video' : 'image' } : undefined, price: Math.max(1, Math.min(50, Number(e.price) || 5)), need: Math.max(0, Math.min(4, Number(e.need) || 0)) })), buyout: Number(c.buyout) > 0 ? Math.min(500, Math.round(Number(c.buyout))) : undefined })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
     langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
     let author = ''; try { author = (P && P.persona && P.persona() || {}).name || ''; } catch (_) {}
     try {
