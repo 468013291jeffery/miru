@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="8b23e10d8b8c 2026-11-30T21:26Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="734541f7cb5a 2026-11-30T21:30Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37476,6 +37476,159 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (a.dataset.sd196add) SD.eggs.push({ title: "", body: "", price: 5, need: 0 }); else SD.eggs.splice(+a.dataset.sd196del, 1);
     try { sdRender(1); } catch (_) {}
   }, true);
+})();
+
+/* ===== 2026-12-01 手机经常「无法打开此网页」（perf197）=====
+   老板截图：iPhone Chrome 打开 miru.plus 经常是「无法打开此网页」那一页 —— 这是页面占内存太多被系统强制关掉，不是服务器挂了。
+   查到：① 每次打开都会下载并执行约 13.7MB 的脚本，其中旧版 36 部剧的五语全文包（content36_packs.js，5.7MB）在启动 8 秒后
+         会在后台自动加载，哪怕玩家根本不玩那些剧；
+         ② 手机本地存档约 4.4MB，接近浏览器 5MB 上限（iPhone 上更紧），其中约 1.8MB 是可以随时重新下载的缓存
+         （首页列表 miru_off94_v1、作品包素材 miru_pk180、人物卡 miru_leads165b），而且每次保存都要整段重写。
+   ⇒ ① 不再后台预加载 36 部旧剧的全文包：真正打开其中一部时才加载（原来的按需加载 PK36() 还在）。
+     ② 本地存档超过 2.4MB 时，先清掉上面三个缓存（下次打开会自动重新下载）；iPhone / iPad 上这三个缓存不再写进本地存档，
+        只在这次打开期间放在内存里。 */
+(function () {
+  "use strict";
+  /* ① 拦掉 content36_packs.js 的后台预加载（PK36() 的同步按需加载不经过这里） */
+  try {
+    const AC = Node.prototype.appendChild;
+    Node.prototype.appendChild = function (n) {
+      try { if (n && n.tagName === "SCRIPT" && /content36_packs\.js/.test(n.src || "") && !window.PACK36_FULL && !window.__pk36want) return n; } catch (_) {}
+      return AC.apply(this, arguments);
+    };
+  } catch (_) {}
+  /* ② 本地存档瘦身 */
+  const CACHE = ["miru_off94_v1", "miru_pk180", "miru_leads165b"];
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const total = () => { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } } catch (_) {} return n; };
+  try {
+    if (IOS || total() > 2400000) CACHE.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+    if (IOS) {
+      const SI = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        if (this === window.localStorage && CACHE.includes(k)) return;
+        return SI.apply(this, arguments);
+      };
+    }
+  } catch (_) {}
+  try { track && track("perf197", { ios: IOS ? 1 : 0, ls: Math.round(total() / 1024) }); } catch (_) {}
+})();
+
+/* ===== 2026-12-01 「以你为主角的定制故事」（dream198）=====
+   老板转来一篇文章：很多女生用 AI 给自己写「以我为主角」的恋爱故事（文章里叫「定制春梦」），这是个大市场，要我们提供。
+   ⇒ 创作页最上面加一张卡「💭 定制我的故事」：写一句他是什么样的人、你们怎么认识，选一下基调，
+     一键生成一个只属于你的原创男主（或女主）+ 开场，直接进入一对一的故事，之后一直往下写。
+   规则：只做原创角色 —— 描述里如果是真实存在的人（明星、网红、现实里认识的人），AI 只取性格类型，换成原创名字和身份。
+   文章里女生们的吐槽，做成这个角色的默认规则：同一个小细节别反复提（冰美式）、名字和设定锁死、要求不要句句照搬、
+   他要有自己的脾气和情绪，不是无限包容。生成成功才扣钻（💎2）。 */
+(function () {
+  "use strict";
+  if (typeof sdNew !== "function" || typeof sdPublish !== "function" || typeof ask !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const PRICE = 2;
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const WHO = () => Z() ? ["冷脸霸总", "温柔竹马", "禁欲医生", "痞帅学长", "危险的黑道少主", "年下小狼狗", "冷淡的大学教授", "毒舌搭档"] : ["Cold CEO", "Childhood friend", "Reserved doctor", "Bad-boy senior", "Dangerous heir", "Younger puppy", "Aloof professor", "Sharp-tongued partner"];
+  const MEET = () => Z() ? ["多年后重逢", "公司新来的上司", "相亲认识", "他是我的保镖", "合租室友", "暗恋多年的人", "一次意外救了我", "前任回来了"] : ["Reunited after years", "My new boss", "A blind date", "He's my bodyguard", "Roommates", "My long-time crush", "He saved me once", "My ex is back"];
+  const TONE = () => [["sweet", T("甜", "Sweet")], ["push", T("拉扯暧昧", "Push & pull")], ["slow", T("慢热", "Slow burn")], ["angst", T("虐一点", "A bit of angst")]];
+  const DEF = "Keep it alive: don't keep bringing back the same small detail, prop or preference — mention such things only when they truly matter, and let old topics fade like real life. Names and established backstory never change. Never apply a style request mechanically to every line; vary how it shows. He has his own moods, pride, jealousy and limits — not endlessly accommodating.";
+
+  /* 生成的角色带 dream198 标记：给 AI 的角色卡里多一段「定制故事规则」 */
+  if (typeof castCard === "function") {
+    const CC = castCard;
+    castCard = function (th, cid) {
+      let s = CC.apply(this, arguments);
+      try { const c = ch(cid); if (c && c.dream198) s += " CUSTOM STORY RULES (the player designed this story with themself as the lead): " + DEF + (c.dream198.tone ? " Tone the player wants: " + c.dream198.tone + "." : ""); } catch (_) {}
+      return s;
+    };
+  }
+
+  const css = document.createElement("style");
+  css.textContent = ".dr198card{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:16px;border-radius:16px;border:1px solid rgba(255,143,177,.35);background:linear-gradient(135deg,rgba(255,143,177,.22),rgba(158,123,255,.16));color:inherit;text-align:left;cursor:pointer}.dr198card b{display:block;font-size:16px}.dr198card small{display:block;opacity:.8;font-size:12.5px;margin-top:3px;line-height:1.5}.dr198card i{font-style:normal;font-size:28px}.dr198card em{margin-left:auto;font-style:normal;opacity:.6}"
+    + ".dr198{display:block;width:100%}.dr198 h3{margin:2px 0 4px;font-size:18px}.dr198 .d8sub{font-size:12.5px;opacity:.7;margin:0 0 12px;line-height:1.55}.d8lab{font-size:13px;font-weight:700;margin:12px 0 6px}.dr198 textarea,.dr198 input{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:10px;font:inherit;font-size:14px}.dr198 textarea{min-height:64px}"
+    + ".d8chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.d8chips button{padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:12.5px}.d8chips button.on{background:rgba(255,143,177,.2);border-color:#FF8FB1;color:#FF8FB1}"
+    + ".d8seg{display:flex;gap:6px}.d8seg button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13px}.d8seg button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}"
+    + ".d8go{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:linear-gradient(90deg,#FF8FB1,#9E7BFF);color:#fff;font-size:16px;font-weight:800}.d8go[disabled]{opacity:.6}.d8note{font-size:11.5px;opacity:.55;margin-top:8px;line-height:1.5}";
+  document.head.appendChild(css);
+
+  let st = { who: "", meet: "", g: "m", tone: "push", me: "" };
+  function sheetHTML() {
+    let myName = ""; try { myName = (persona() || {}).name || ""; } catch (_) {}
+    return '<div class="dr198"><h3>💭 ' + T("定制我的故事", "My custom story") + '</h3><p class="d8sub">' + T("你是主角。写一句他是什么样的人、你们怎么认识，生成一个只属于你的原创角色和开场，之后想怎么写就怎么写。", "You're the lead. Describe who he is and how you met — we create an original character and an opening just for you.") + '</p>'
+      + '<div class="d8lab">' + T("TA 是", "They are") + '</div><div class="d8seg">' + [["m", T("他", "He")], ["f", T("她", "She")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("TA 是什么样的人", "What kind of person") + '</div><textarea data-d8="who" maxlength="300" placeholder="' + E(T("例：表面冷淡、说话很少的外科医生，只在我面前会笑；手很好看，生气时声音会变低", "e.g. a quiet surgeon who only smiles around me")) + '">' + E(st.who) + '</textarea>'
+      + '<div class="d8chips">' + WHO().map(x => '<button data-d8chip="who" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("你们怎么认识 / 现在是什么关系", "How you met / where things stand") + '</div><textarea data-d8="meet" maxlength="300" placeholder="' + E(T("例：高中坐我后排，毕业七年没联系，今天我去医院看病，接诊的是他", "e.g. he sat behind me in high school; seven years later he's my doctor")) + '">' + E(st.meet) + '</textarea>'
+      + '<div class="d8chips">' + MEET().map(x => '<button data-d8chip="meet" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("基调", "Tone") + '</div><div class="d8seg">' + TONE().map(([k, v]) => '<button data-d8tone="' + k + '" class="' + (st.tone === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("你在故事里的名字", "Your name in the story") + '</div><input data-d8="me" maxlength="20" placeholder="' + E(myName || T("留空就用你的昵称", "Leave empty to use your nickname")) + '" value="' + E(st.me) + '">'
+      + '<button class="d8go" data-d8go>' + T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE) + '</button>'
+      + '<p class="d8note">' + T("只生成原创角色：描述里如果是真实存在的人（明星、网红、身边认识的人），会换成原创的名字和身份。生成失败不扣钻。", "Original characters only: real people (celebrities, people you know) become original names and identities. No charge if it fails.") + '</p></div>';
+  }
+  const TONE_EN = { sweet: "sweet and warm", push: "push-and-pull, charged flirting", slow: "slow burn", angst: "a little angst before the sweetness" };
+  async function generate(d) {
+    const who = st.who.trim(), meet = st.meet.trim();
+    if (who.length < 2) { try { toast(T("先写一句 TA 是什么样的人", "Describe them first")); } catch (_) {} return; }
+    if ((S.keys || 0) < PRICE) { try { spend(PRICE, "dream198"); } catch (_) {} return; }
+    let myName = st.me.trim(); if (!myName) { try { myName = (persona() || {}).name || ""; } catch (_) {} }
+    const go = d.querySelector("[data-d8go]"); if (go) { go.disabled = true; go.textContent = T("正在为你写…（约 20 秒）", "Writing your story… (~20s)"); }
+    let r = null;
+    try {
+      r = await ask("Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
+        "\nThe player describes the love interest: \"" + who.slice(0, 300) + "\"" +
+        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"" +
+        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName ? " The player's name in the story: " + myName + "." : "") +
+        "\nIMPORTANT: if the description names or clearly points to a real, identifiable person (a celebrity, influencer, public figure, or someone the player knows in real life), do NOT use their name, likeness or identifying details — create an original character inspired only by the general personality type." +
+        "\nGive them a real flaw and their own wants; not a perfect, endlessly accommodating partner." +
+        "\nReturn JSON only: {\"name\":\"full name\",\"age\":30,\"role\":\"who they are, one line\",\"rel\":\"their relationship to the player, one line\",\"looks\":\"appearance, 1-2 sentences\",\"vibe\":\"personality and contradiction, 2 sentences\",\"tells\":\"3 small habits separated by ' / '\",\"style\":\"how they love, one line\",\"setting\":\"city · place where the story opens\",\"secret\":\"one secret they keep\",\"speech\":\"how they talk, one line\",\"opening\":\"the opening message: *a short action in asterisks* then what they say to the player, 2-4 sentences, ending on a hook\",\"callYou\":\"what they call the player\"}" +
+        "\nWrite every field in " + lang() + ".", { modelTier: "default", timeout: 40000, maxTokens: 1400 });
+    } catch (_) {}
+    if (!r || !r.name || !r.opening) { if (go) { go.disabled = false; go.textContent = T("再试一次 · 💎" + PRICE, "Try again · 💎" + PRICE); } try { toast(T("这次没写出来，没扣钻，再试一次", "Didn't work this time — no charge. Try again")); } catch (_) {} return; }
+    let ok = false; try { ok = spend(PRICE, "dream198"); } catch (_) {}
+    if (!ok) { if (go) { go.disabled = false; go.textContent = T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE); } return; }
+    const S2 = v => String(v == null ? "" : v).slice(0, 600);
+    try {
+      SD = { name: "", age: "", g: "m", callYou: "", role: "", rel: "", style: "", setting: "", looks: "", vibe: "", tells: "", secret: "", opening: "", gong: [], shou: [], pair: "bl", img: null, chat: [], step: 0, filled: {}, ver: 0, edit: null };
+      Object.assign(SD, { name: S2(r.name).slice(0, 30), age: String(Math.max(21, Math.min(45, parseInt(r.age) || 28))), g: st.g, role: S2(r.role), rel: S2(r.rel), looks: S2(r.looks), vibe: S2(r.vibe) + (r.speech ? (Z() ? " 说话方式：" : " How they talk: ") + S2(r.speech) : ""), tells: S2(r.tells), style: S2(r.style), setting: S2(r.setting), secret: S2(r.secret), opening: S2(r.opening), callYou: S2(r.callYou).slice(0, 20), chat: [], step: 99, filled: {} });
+      const before = new Set(Object.keys(S.mine.chars || {}));
+      try { closeSheet(); } catch (_) {}
+      sdPublish();
+      const id = Object.keys(S.mine.chars || {}).find(k => !before.has(k) && S.mine.chars[k].n === SD_nameOf(r));
+      const cid = id || Object.keys(S.mine.chars || {}).filter(k => !before.has(k))[0];
+      if (cid && S.mine.chars[cid]) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
+      try { track && track("dream198", { tone: st.tone, g: st.g }); } catch (_) {}
+      st = { who: "", meet: "", g: st.g, tone: st.tone, me: st.me };
+    } catch (e) { try { console.warn("[dream198]", e); toast(T("出了点问题，请再试一次", "Something went wrong — try again")); } catch (_) {} }
+  }
+  const SD_nameOf = r => String(r.name || "").slice(0, 30);
+  function open() {
+    sheet(sheetHTML(), d => {
+      d.querySelectorAll("[data-d8]").forEach(x => x.addEventListener("input", () => { st[x.dataset.d8] = x.value; }));
+      d.querySelectorAll("[data-d8g]").forEach(b => b.onclick = () => { st.g = b.dataset.d8g; d.querySelectorAll("[data-d8g]").forEach(x => x.classList.toggle("on", x === b)); });
+      d.querySelectorAll("[data-d8tone]").forEach(b => b.onclick = () => { st.tone = b.dataset.d8tone; d.querySelectorAll("[data-d8tone]").forEach(x => x.classList.toggle("on", x === b)); });
+      d.querySelectorAll("[data-d8chip]").forEach(b => b.onclick = () => {
+        const k = b.dataset.d8chip, ta = d.querySelector('[data-d8="' + k + '"]'); if (!ta) return;
+        const v = b.dataset.v; ta.value = ta.value.trim() ? ta.value.trim() + "，" + v : v; st[k] = ta.value; b.classList.add("on");
+      });
+      const go = d.querySelector("[data-d8go]"); if (go) go.onclick = () => generate(d);
+    });
+  }
+  window.DREAM198 = { open };
+  function paint() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    const sec = [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
+    if (!sec) return; const host = sec.closest(".sec"); const root = host && host.parentNode; if (!root || root.querySelector(".dr198card")) return;
+    const b = document.createElement("button"); b.className = "dr198card"; b.type = "button";
+    b.innerHTML = '<i>💭</i><span><b>' + T("定制我的故事", "My custom story") + '</b><small>' + T("你是主角 · 一句话描述 TA，生成只属于你的原创恋人和开场", "You're the lead — describe them in a line, get an original love interest and opening") + '</small></span><em>›</em>';
+    b.onclick = open;
+    root.insertBefore(b, root.firstChild);
+  }
+  if (typeof renderCreate === "function") {
+    const R = renderCreate;
+    renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} setTimeout(() => { try { paint(); } catch (_) {} }, 600); return r; };
+  }
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
