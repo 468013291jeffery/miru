@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="f22e48fb111e 2026-11-30T21:12Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="8b23e10d8b8c 2026-11-30T21:24Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37328,6 +37328,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     + ".e196 .e6btn{padding:7px 12px;border-radius:10px;border:0;background:#F0B77E;color:#1B1520;font-weight:700;font-size:13px;flex:none}.e196 .e6btn[disabled]{opacity:.45}.e196 .e6buy{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#9E7BFF,#FF8FB1);color:#fff;font-size:15px;font-weight:700}.e196 .e6own{text-align:center;font-size:13px;color:#F0B77E;margin-top:6px}";
   document.head.appendChild(css);
 
+  const med = e => e && e.media && e.media.url ? (e.media.type === "video" ? '<video src="' + E(e.media.url) + '" controls playsinline style="width:100%;border-radius:10px;margin:4px 0 8px;background:#000"></video>' : '<img src="' + E(e.media.url) + '" alt="" style="width:100%;border-radius:10px;margin:4px 0 8px">') : "";
   async function open(th, pick) {
     const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有角色档案", "No character files here")); } catch (_) {} return; }
     const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid), wid = workOf(th), name = String(c.n || "");
@@ -37351,9 +37352,9 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       + (secret ? '<div class="e6row"><div class="e6lab">' + T("秘密", "Secret") + '</div>' + (st >= 3 ? '<div class="e6txt">' + E(secret) + '</div>' : '<div class="e6txt" style="opacity:.6">🔒 ' + T("关系到「" + S5[3] + "」自动解锁", "Unlocks when you reach \"" + S5[3] + "\"") + '</div>') + '</div>' : "")
       + '<div class="e6row"><div class="e6lab">🥚 ' + T("彩蛋", "Easter eggs") + (eggs.length ? " · " + eggs.filter((_, k) => has(k)).length + "/" + eggs.length : "") + '</div>'
       + (eggs.length ? eggs.map((e, k) => {
-          if (has(k)) return '<div class="e6egg"><b>' + E(e.title) + '</b><div class="e6txt">' + E(e.body || "") + '</div></div>';
+          if (has(k)) return '<div class="e6egg"><b>' + E(e.title) + '</b>' + med(e) + '<div class="e6txt">' + E(e.body || "") + '</div></div>';
           const need = Math.max(0, Math.min(4, Number(e.need) || 0)), ok = st >= need;
-          return '<div class="e6egg"><b>🔒 ' + E(e.title) + '</b><div class="e6lock"><span>' + (ok ? T("付钻解锁全文", "Unlock with diamonds") : T("好感到「" + S5[need] + "」才能解锁", "Needs \"" + S5[need] + "\"")) + '</span><button class="e6btn" data-e196buy="' + k + '"' + (ok ? "" : " disabled") + '>💎 ' + price(e) + '</button></div></div>';
+          return '<div class="e6egg"><b>🔒 ' + E(e.title) + (e.media && e.media.url ? (e.media.type === "video" ? " · 🎬" : " · 🖼") : "") + '</b><div class="e6lock"><span>' + (ok ? T("付钻解锁全文", "Unlock with diamonds") : T("好感到「" + S5[need] + "」才能解锁", "Needs \"" + S5[need] + "\"")) + '</span><button class="e6btn" data-e196buy="' + k + '"' + (ok ? "" : " disabled") + '>💎 ' + price(e) + '</button></div></div>';
         }).join("")
         + (bought ? '<div class="e6own">✓ ' + T("已买断 · 以后新加的彩蛋也会自动解锁", "Owned — future eggs unlock automatically") + '</div>' : '<button class="e6buy" data-e196all>💎 ' + buyPrice(pc) + " · " + T("买断 TA（全部彩蛋，含以后新增）", "Own them (all eggs, incl. future ones)") + '</button>')
         : '<div class="e6txt" style="opacity:.6">' + T("作者还没给这个角色放彩蛋", "The author hasn't added eggs for this character yet") + '</div>')
@@ -37419,6 +37420,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       + '<div class="sd196"><p class="xs faint" style="margin:0 0 8px;line-height:1.5">' + T("只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、手机里那张照片背后的故事……玩家在聊天里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。", "Hidden content only this character has. Players see the title and price in 📇 Character files and pay to read it. Up to 8.") + '</p>'
       + eg.map((e, k) => '<div class="sd6egg"><input data-sd196="' + k + ':title" maxlength="30" placeholder="' + E(T("标题（解锁前玩家能看到）", "Title (visible before unlocking)")) + '" value="' + E(e.title || "") + '">'
         + '<textarea data-sd196="' + k + ':body" rows="3" maxlength="1500" placeholder="' + E(T("内容（付钻解锁后才看到）", "Content (after unlocking)")) + '">' + E(e.body || "") + '</textarea>'
+        + '<div class="sd6row" style="margin:0 0 8px">' + (e.media && e.media.url ? (e.media.type === "video" ? '<video src="' + E(e.media.url) + '" muted playsinline controls style="width:120px;border-radius:8px"></video>' : '<img src="' + E(e.media.url) + '" style="width:120px;border-radius:8px">') : '<span class="xs faint">' + T("可以配一张图片或一段视频（解锁后才看到）", "Add an image or a video (shown after unlocking)") + '</span>') + '<label class="sd6del" style="margin-left:0;cursor:pointer">' + (e.media && e.media.url ? T("换一个", "Replace") : T("＋ 上传图片 / 视频", "+ Image / video")) + '<input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" data-sd196up="' + k + '" style="display:none"></label>' + (e.media && e.media.url ? '<button class="sd6del" style="margin-left:0" data-sd196rm="' + k + '">' + T("去掉", "Remove") + '</button>' : "") + '</div>'
         + '<div class="sd6row"><span>' + T("价格 💎", "Price 💎") + '</span><input type="number" min="1" max="50" data-sd196="' + k + ':price" value="' + E(e.price || 5) + '"><span>' + T("好感要求", "Needs") + '</span><select data-sd196="' + k + ':need">' + NEED().map((n, j) => '<option value="' + j + '"' + ((+e.need || 0) === j ? " selected" : "") + '>' + n + '</option>').join("") + '</select><button class="sd6del" data-sd196del="' + k + '">' + T("删除", "Delete") + '</button></div></div>').join("")
       + (eg.length < 8 ? '<button class="btn btn-g btn-sm" data-sd196add="1">＋ ' + T("加一个彩蛋", "Add an egg") + '</button>' : "")
       + '<div class="field" style="margin-top:10px"><label>' + T("买断价 💎（玩家一次解锁全部彩蛋，含以后新加的；留空 = 总价 6 折，最少 10）", "Buyout 💎 (all eggs incl. future ones; empty = 60% of total, min 10)") + '</label><input type="number" min="0" max="500" data-sd196="buyout" value="' + E(sd.buyout || "") + '" placeholder="' + E(T("自动", "Auto")) + '"></div></div>';
@@ -37437,6 +37439,36 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   };
   document.addEventListener("input", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
   document.addEventListener("change", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
+  /* 彩蛋配图 / 视频：跟 Pro 编辑器一样走 /api/pkg（图 ≤4MB；视频 ≤1 分钟、40MB，前 10 秒免费，之后每 10 秒 💎1） */
+  document.addEventListener("change", async e => {
+    const x = e.target.closest && e.target.closest("[data-sd196up]"); if (!x || typeof SD === "undefined" || !SD) return;
+    const k = +x.dataset.sd196up, file = x.files && x.files[0]; x.value = ""; if (!file) return;
+    const isVid = /^video\//.test(file.type || ""); if (!isVid && !/^image\//.test(file.type || "")) { try { toast(T("请选图片或视频文件", "Pick an image or a video")); } catch (_) {} return; }
+    let tk = ""; try { tk = cloudInfo().token || ""; } catch (_) {} if (!tk) { try { toast(T("请先登录", "Please sign in first")); } catch (_) {} return; }
+    try {
+      let sec = 0;
+      if (isVid) {
+        if (file.size > 40 * 1048576) throw new Error(T("视频不能超过 40MB", "Video must be under 40MB"));
+        sec = await new Promise(ok => { const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => { ok(v.duration || 0); URL.revokeObjectURL(v.src); }; v.onerror = () => ok(0); v.src = URL.createObjectURL(file); });
+        if (!(sec > 0)) throw new Error(T("读不到视频时长，请换一个 mp4 文件", "Can't read the video length — try an mp4"));
+        if (sec > 60.5) throw new Error(T("视频最长 1 分钟", "Videos can be up to 1 minute"));
+      } else if (file.size > 4 * 1048576) throw new Error(T("图片不能超过 4MB", "Image must be under 4MB"));
+      try { toast(T("上传中…", "Uploading…")); } catch (_) {}
+      const slot = (isVid ? "VID_egg_" : "CG_egg_") + k + "_" + Date.now().toString(36);
+      const r = await fetch("/api/pkg?work=" + encodeURIComponent("studio_" + (SD.edit || "new")) + "&slot=" + encodeURIComponent(slot) + "&mime=" + encodeURIComponent(file.type) + "&name=" + encodeURIComponent(file.name) + (isVid ? "&sec=" + sec.toFixed(1) : ""), { method: "PUT", headers: { Authorization: "Bearer " + tk, "Content-Type": file.type }, body: file });
+      const j = await r.json().catch(() => ({})); const url = j.url || (j.asset && j.asset.url);
+      if (!r.ok || !url) throw new Error(j.error || r.status);
+      SD.eggs = Array.isArray(SD.eggs) ? SD.eggs : []; if (SD.eggs[k]) SD.eggs[k].media = { url, type: isVid ? "video" : "image" };
+      try { toast(T("已上传", "Uploaded")); } catch (_) {}
+      try { sdRender(1); } catch (_) {}
+    } catch (err) { try { toast(T("上传失败：", "Upload failed: ") + (err.message || err)); } catch (_) {} }
+  }, true);
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-sd196rm]"); if (!x || typeof SD === "undefined" || !SD) return;
+    e.preventDefault(); e.stopPropagation();
+    const g = (SD.eggs || [])[+x.dataset.sd196rm]; if (g) delete g.media;
+    try { sdRender(1); } catch (_) {}
+  }, true);
   document.addEventListener("click", e => {
     const a = e.target.closest && e.target.closest("[data-sd196add],[data-sd196del]"); if (!a || typeof SD === "undefined" || !SD) return;
     e.preventDefault(); e.stopPropagation();
