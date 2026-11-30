@@ -830,7 +830,7 @@
   }
 
   /* ---------- 开一局 ---------- */
-  async function start(wid, cont) {
+  async function start(wid, cont, ident) {
     const w = wd(wid); if (!w) return;
     try { closeSheet(); } catch (_) {}
     try { toast(LZ("正在布置这个世界…", "Setting up the world…")); } catch (_) {}
@@ -843,10 +843,13 @@
       sim: { wid, day: 1, evDay: today(), bgs: [], bg: "", place: "", cont: !!cont } };
     cast.forEach(c => { try { loveWrite(th, c, 0, "sim184:init", { absolute: 5 }); } catch (_) {} });
     th.persona = Object.assign({}, p);
+    /* 2026-12-01 选身份（sim190）：我自己 / 剧里的身份 / 自定义 */
+    if (ident && ident.mode === "me") th.you = (p.name || LZ("你自己", "yourself")) + LZ("（玩家本人）", " (the player)");
+    if (ident && ident.mode === "custom") { th.you = ident.name + (ident.you ? LZ("，", ", ") + ident.you : ""); th.persona.name = ident.name; th.sim.ident = ident; }
     let op = null;
     try {
       op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
-        "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(p) : (p.name || "")) +
+        "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(th.persona) : (th.persona.name || "")) + " — role in this world: " + th.you +
         "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
         "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000 });
     } catch (_) {}
@@ -860,6 +863,8 @@
     setBg(th, th.sim.bgs[0]); th.sim.place = th.status.place; save();
     try { track && track("sim184_start", { wid, cont: !!cont }); } catch (_) {}
   }
+
+  SIM.start = start;
 
   /* ---------- 每日事件 ---------- */
   async function dailyEvent(th) {
@@ -883,13 +888,26 @@
       if (!th || !th.sim) return R0.apply(this, arguments);
       try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
       const user = ctx && ctx.kind === "user";
-      if (user) { const c = cnt(); if (!ctx._retry185) c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
+      if (user) {
+        const c = cnt(); if (!ctx._retry185) c.n++;
+        /* 2026-12-01 老板：30 轮用完之后扣钻 ⇒ 每 10 轮 1 💎（这 10 轮里不再扣 AI 次数）；钻不够弹充值，这一轮不回复 */
+        if (c.n > FREE) {
+          const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
+          if (blk >= c.paid) {
+            if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费用完了，之后每 10 轮 1 💎", "Today's " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
+            let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
+            if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
+            c.paid = blk + 1;
+          }
+        }
+        SIM.free = true; save();
+      }
       try { return await R0.apply(this, arguments); }
       finally { SIM.free = false; try { bgForPlace(th); save(); } catch (_) {} }
     };
   }
   if (typeof useUnits === "function") { const U0 = useUnits; useUnits = function () { if (SIM.free) return true; return U0.apply(this, arguments); }; }
-  if (typeof aiGate === "function") { const A0 = aiGate; aiGate = function () { if (SIM.free) return true; try { const th = S.threads[curT]; if (th && th.sim && freeLeft() > 0) return true; } catch (_) {} return A0.apply(this, arguments); }; }
+  if (typeof aiGate === "function") { const A0 = aiGate; aiGate = function () { if (SIM.free) return true; try { const th = S.threads[curT]; if (th && th.sim) return true; /* sim190：自由模式自己收费（免费 30 轮，之后每 10 轮 1 💎） */ } catch (_) {} return A0.apply(this, arguments); }; }
 
   /* ---------- 入口：每部剧的「你想怎么玩？」里加「🎲 自由模式」 ---------- */
   const note = wid => { if (wid) { SIM.wid = wid; SIM.at = Date.now(); } };
@@ -908,7 +926,7 @@
     const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
       '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
       (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
-      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费", "First " + FREE + " turns free every day") + '</small></div>';
+      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费，之后每 10 轮 1 💎", "First " + FREE + " turns free daily, then 1 💎 per 10 turns") + '</small></div>';
     const st = sh.querySelector(".sheet-card .stack");
     if (st) st.insertAdjacentHTML("afterend", html);
     else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
@@ -920,7 +938,7 @@
   document.addEventListener("click", e => {
     const b = e.target.closest && e.target.closest("[data-sim184go]"); if (!b) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    start(b.dataset.sim184go, b.dataset.sim184cont === "1");
+    (SIM.pick || start)(b.dataset.sim184go, b.dataset.sim184cont === "1");
   }, true);
 
   /* ---------- 对话页：状态条 + 背景 + 每日事件 ---------- */
@@ -1353,4 +1371,207 @@
     } catch (_) {}
     return r;
   };
+})();
+
+/* ===== 2026-12-01 自由模式升级成「模拟器」（sim190）=====
+   老板：「自由模式和别人网站的模拟器差距很大」，并点名要做：选身份、关系值、查看记忆、里程碑 / 阶段大事件、30 轮之后扣钻、创作者编辑器。
+   这一块在 sim184 的基础上加：
+   1) 开局先选身份：我自己（我的角色卡）/ 剧里的身份 / 自定义一个身份。
+   2) 状态面板（HUD）：顶部可展开，显示第几天、时间、地点，和每个角色的好感度、关系阶段、此刻心情。
+   3) 世界书：聊到某个人 / 某个地方 / 作者写的关键词时，自动把对应设定放进这一轮的提示词，聊久了也不跑偏。
+      作者在专业版编辑器「模拟器」页写的世界书、规则、事件池（pack.sim）优先使用。
+   4) 回忆录：每 10 轮自动把这段压成一条「卷」，「…」菜单里能翻看（最近动态 + 已完结的卷 + AI 记住的事）。
+   5) 关系里程碑：和某个角色升到新阶段时，解锁一张这部剧的插图（换成背景）并发一张卡。
+   6) 阶段大事件：每 25 轮来一次大转折，并生成一张「你的故事到目前为止」卡片，可以分享。
+   7) 收费：每天前 30 轮免费；之后每 10 轮扣 1 💎（钻不够会弹充值），这 10 轮里不再另扣 AI 次数。 */
+(function () {
+  "use strict";
+  const SIM = window.SIM184; if (!SIM || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const L = o => { try { return Lz(o) || ""; } catch (_) { return typeof o === "string" ? o : ""; } };
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const simOf = w => { try { return (w && w.pack && w.pack.sim) || (w && w.sim190) || null; } catch (_) { return null; } };
+
+  /* ---------- 1) 选身份 ---------- */
+  SIM.pick = function (wid, cont) {
+    const w = wd(wid); if (!w) return;
+    const p = (typeof persona === "function" ? persona() : {}) || {};
+    const def = L(w.you).replace(/\s*·\s*$/, "");
+    const cs = simOf(w), ids = (cs && Array.isArray(cs.identities) ? cs.identities : []).slice(0, 4);
+    const opt = (k, ic, t, d) => '<button class="opt" data-sim190id="' + k + '"><span class="ic">' + ic + '</span><span class="grow"><b>' + E(t) + '</b><span>' + E(d) + '</span></span></button>';
+    sheet('<div class="stack" style="gap:8px"><h3 style="margin:0 0 4px">' + LZ("🎲 你想以谁的身份进入这个世界？", "🎲 Who do you want to be in this world?") + '</h3>' +
+      opt("me", "🙋", LZ("我自己", "Myself"), (p.name ? p.name + " · " : "") + LZ("用我的角色卡（名字、外貌、喜好）", "Use my persona card (name, looks, likes)")) +
+      (def ? opt("story", "📖", LZ("剧里的身份", "The story's role"), def.slice(0, 60)) : "") +
+      ids.map((x, i) => opt("pre" + i, "🎭", L(x.name) || LZ("预设身份", "Preset role"), L(x.desc).slice(0, 60))).join("") +
+      opt("custom", "✏️", LZ("自定义一个身份", "Make up a role"), LZ("自己写名字和一句话身份", "Write a name and a one-line role")) +
+      '<div class="sim190cus" style="display:none;flex-direction:column;gap:8px"><input class="inp" data-sim190n maxlength="20" placeholder="' + LZ("名字", "Name") + '"><input class="inp" data-sim190d maxlength="80" placeholder="' + LZ("一句话身份，例如：新来的私人医生，25 岁", "One line, e.g. the new private doctor, 25") + '"><button class="btn btn-p" data-sim190id="go">' + LZ("用这个身份开始", "Start as this role") + '</button></div></div>',
+      d => { d.dataset.sim190w = wid; d.dataset.sim190c = cont ? "1" : ""; });
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim190id]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const sh = b.closest(".sheet"); if (!sh) return;
+    const wid = sh.dataset.sim190w, cont = sh.dataset.sim190c === "1", k = b.dataset.sim190id, w = wd(wid); if (!w || !SIM.start) return;
+    if (k === "custom") { const c = sh.querySelector(".sim190cus"); if (c) { c.style.display = "flex"; const n = c.querySelector("[data-sim190n]"); n && n.focus(); } return; }
+    let ident = null;
+    if (k === "me") ident = { mode: "me" };
+    else if (k === "story") ident = { mode: "story" };
+    else if (/^pre\d$/.test(k)) { const x = (simOf(w).identities || [])[+k.slice(3)] || {}; ident = { mode: "custom", name: L(x.name), you: L(x.desc) }; }
+    else if (k === "go") {
+      const n = (sh.querySelector("[data-sim190n]") || {}).value || "", d = (sh.querySelector("[data-sim190d]") || {}).value || "";
+      if (!n.trim()) { try { toast(LZ("先写一个名字", "Write a name first")); } catch (_) {} return; }
+      ident = { mode: "custom", name: n.trim().slice(0, 20), you: d.trim().slice(0, 80) };
+    }
+    SIM.start(wid, cont, ident);
+  }, true);
+
+  /* ---------- 3) 世界书 ---------- */
+  function lore(th) {
+    const w = wd(th.sim.wid); const out = [];
+    try { (th.cast || []).forEach(id => { const c = ch(id); if (!c) return; const n = String(c.n || ""); const keys = [n, n.split(/[\s·]/)[0]].filter(x => x && x.length >= 2); out.push({ keys, text: n + ": " + [L(c.role), L(c.p || c.persona || c.bio || "")].filter(Boolean).join(" — ").slice(0, 300) }); }); } catch (_) {}
+    const cs = simOf(w);
+    if (cs && Array.isArray(cs.lore)) cs.lore.slice(0, 60).forEach(x => { const keys = [].concat(x.keys || x.k || []).map(String).filter(Boolean); const text = L(x.text || x.t); if (keys.length && text) out.push({ keys, text: text.slice(0, 400), always: !!x.always }); });
+    return out;
+  }
+  function withLore(th) {
+    const recent = th.msgs.slice(-4).map(m => String(m.txt || "")).join(" ");
+    const hit = lore(th).filter(x => x.always || x.keys.some(k => recent.toLowerCase().includes(String(k).toLowerCase()))).slice(0, 8);
+    const cs = simOf(wd(th.sim.wid));
+    let s = String(th.setting || "").replace(/\n?(LORE \(relevant now\)|CREATOR RULES|EVENT POOL[^:]*):[\s\S]*?(?=\nLANGUAGE:|$)/g, "");
+    const add = [];
+    if (cs && L(cs.rules)) add.push("CREATOR RULES: " + L(cs.rules).slice(0, 1200));
+    if (cs && Array.isArray(cs.events)) { const ev = cs.events.map(x => String(L(x) || "").trim()).filter(Boolean); if (ev.length) add.push("EVENT POOL (when a new day starts or the scene stalls, make one of these happen): " + ev.slice(0, 20).join(" | ")); }
+    if (hit.length) add.push("LORE (relevant now):\n" + hit.map(x => "- " + x.text).join("\n"));
+    if (add.length) s = s.replace(/(\nLANGUAGE:[^\n]*)?$/, m => "\n" + add.join("\n") + (m || ""));
+    th.setting = s;
+  }
+
+  /* ---------- 4) 回忆录：每 10 轮压一卷 ---------- */
+  async function compress(th) {
+    const v = th.sim.vols = th.sim.vols || []; const from = v.length ? v[v.length - 1].to : 0; const to = th.msgs.length;
+    if (to - from < 12) return;
+    let r = null;
+    try {
+      r = await ask("Summarize this stretch of an interactive story as ONE memory entry for the player, 60-120 words, past tense, second person (\"you\"), names kept exactly. Also give a 2-6 word title.\n" +
+        th.msgs.slice(from, to).map(m => (m.who === "me" ? "PLAYER: " : m.who === "n" || m.who === "sys" ? "" : ((ch(m.who) || {}).n || "") + ": ") + String(m.txt || "").slice(0, 200)).join("\n").slice(0, 6000) +
+        "\nReturn JSON {\"title\":\"...\",\"text\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 25000, optional: true });
+    } catch (_) {}
+    if (!r || !r.text) return;
+    v.push({ from, to, at: Date.now(), title: String(r.title || "").slice(0, 40), txt: String(r.text).slice(0, 600) });
+    if (v.length > 30) v.splice(0, v.length - 30);
+    try { save(); } catch (_) {}
+  }
+  function memoirSheet(th) {
+    const v = th.sim.vols || [];
+    const recent = th.msgs.filter(m => m && m.txt && m.who !== "sys").slice(-6).map((m, i) => '<div class="sim190t"><i>' + (m.who === "me" ? LZ("你", "You") : m.who === "n" ? LZ("旁白", "Story") : E((ch(m.who) || {}).n || "")) + '</i><span>' + E(String(m.txt).slice(0, 90)) + '</span></div>').join("");
+    const vols = v.slice().reverse().map((x, i) => '<details' + (i ? '' : ' open') + '><summary>' + LZ("第 " + (v.length - i) + " 卷", "Vol. " + (v.length - i)) + (x.title ? " · " + E(x.title) : "") + '</summary><p>' + E(x.txt) + '</p></details>').join("");
+    const mem = (th.mem || []).slice(-12).map(m => '<li>' + E(typeof m === "string" ? m : (m.t || m.txt || "")) + '</li>').join("");
+    sheet('<div class="sim190mem"><h3>📖 ' + LZ("你的回忆录", "Your memoir") + '</h3>' +
+      '<div class="lab">' + LZ("最近 · 短期记忆", "Recent") + '</div>' + (recent || '<p class="xs faint">—</p>') +
+      '<div class="lab">' + LZ("已完结的卷（每 10 轮自动记一卷）", "Volumes (one every ~10 turns)") + '</div>' + (vols || '<p class="xs faint">' + LZ("再聊几轮就会出现第一卷", "Your first volume appears after a few more turns") + '</p>') +
+      (mem ? '<div class="lab">' + LZ("AI 记住的事", "What the AI remembers") + '</div><ul>' + mem + '</ul>' : '') + '</div>');
+  }
+
+  /* ---------- 5) 里程碑插图 + 6) 阶段大事件 ---------- */
+  async function cgList(th) {
+    if (th.sim.cgs) return th.sim.cgs;
+    let A = {}; const w = wd(th.sim.wid);
+    try { if (w && w.community && typeof off94Assets === "function") A = (await off94Assets(w.community)) || {}; } catch (_) {}
+    th.sim.cgs = Object.keys(A).filter(k => /(^cg|_cg$|_cg_|cg_)/i.test(k) && typeof A[k] === "string").sort().map(k => A[k]).slice(0, 40);
+    return th.sim.cgs;
+  }
+  function showBg(th, url) {
+    const key = "sim184:" + url; (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+    try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+  }
+  async function milestones(th, before) {
+    const up = (th.cast || []).filter(c => typeof stageOf === "function" && stageOf(th, c) > (before[c] || 0));
+    if (!up.length) return;
+    const cgs = await cgList(th); th.sim.cgUsed = th.sim.cgUsed || [];
+    const left = cgs.filter(u => !th.sim.cgUsed.includes(u)); if (!left.length) return;
+    const url = left[0]; th.sim.cgUsed.push(url); showBg(th, url);
+    const n = (ch(up[0]) || {}).n || "";
+    appendMsg(th, { who: "sys", k: "card", title: "🖼 " + LZ("解锁插图", "Scene unlocked"), txt: LZ("你和 " + n + " 的关系更进一步，解锁了一张新插图（已设为背景）。", "You and " + n + " grew closer — a new scene is unlocked (now your background)."), at: Date.now() });
+  }
+  async function bigEvent(th) {
+    let r = null;
+    try {
+      r = await ask("FREE MODE milestone for an interactive romance story.\n" + th.setting + "\nCAST: " + (th.cast || []).map(id => (ch(id) || {}).n).join(", ") +
+        "\nSTORY SO FAR (memoir):\n" + (th.sim.vols || []).map(x => x.txt).join("\n").slice(-2500) +
+        "\nRECENT:\n" + th.msgs.slice(-10).map(m => String(m.txt || "").slice(0, 160)).join("\n") +
+        "\n1) Write a BIG TURNING POINT that happens now (3-4 sentences of narration): a secret comes out, a rival appears, a place is lost, an invitation that changes everything. Do not write the player's actions. End on a hook." +
+        "\n2) Write \"so far\": 3-4 sentences summarizing the player's story so far, second person, warm and shareable." +
+        "\nReturn JSON {\"event\":\"...\",\"sofar\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000, optional: true });
+    } catch (_) {}
+    if (!r || !r.event) return;
+    appendMsg(th, { who: "n", k: "act", txt: "【" + LZ("大事件", "Turning point") + "】" + String(r.event), at: Date.now() });
+    if (r.sofar) appendMsg(th, { who: "sys", k: "card", title: "✨ " + LZ("你的故事到目前为止", "Your story so far"), txt: String(r.sofar), btn: LZ("分享我的故事", "Share my story"), act: "sim190share", at: Date.now() });
+    try { save(); if (curT === th.id) { renderChat(); scrollChat(); } } catch (_) {}
+  }
+  document.addEventListener("click", async e => {
+    const x = e.target.closest && e.target.closest("[data-cardbtn]"); if (!x) return;
+    const th = S.threads[curT], m = th && th.msgs[+x.dataset.cardbtn]; if (!m || m.act !== "sim190share") return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const text = "《" + String(th.title || "").replace(/ · .*$/, "") + "》\n" + m.txt + "\n— MIRU https://miru.plus/?src=sim";
+    try { if (navigator.share) { await navigator.share({ title: "MIRU", text }); return; } } catch (_) {}
+    try { await navigator.clipboard.writeText(text); toast(LZ("已复制，去粘贴分享吧", "Copied — paste it anywhere")); } catch (_) { try { toast(text.slice(0, 80)); } catch (__) {} }
+  }, true);
+
+  /* ---------- 每轮：世界书 + 里程碑 + 回忆录 + 大事件 ---------- */
+  const R0 = reply;
+  reply = async function (th, ctx) {
+    if (!th || !th.sim) return R0.apply(this, arguments);
+    try { withLore(th); } catch (_) {}
+    const before = {}; try { (th.cast || []).forEach(c => { before[c] = typeof stageOf === "function" ? stageOf(th, c) : 0; }); } catch (_) {}
+    const res = await R0.apply(this, arguments);
+    if (ctx && ctx.kind === "user" && res !== false && !ctx._retry185) {
+      th.sim.turns = (th.sim.turns || 0) + 1;
+      try { await milestones(th, before); } catch (_) {}
+      if (th.sim.turns % 10 === 0) compress(th).catch(() => {});
+      if (th.sim.turns % 25 === 0) setTimeout(() => bigEvent(th), 1500);
+      try { save(); } catch (_) {}
+    }
+    return res;
+  };
+
+  /* ---------- 2) 状态面板 HUD ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".sim190hud{margin:6px 0 2px;border-radius:14px;background:rgba(10,6,16,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);font-size:12.5px;overflow:hidden}" +
+    ".sim190hud summary{list-style:none;cursor:pointer;padding:7px 12px;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}.sim190hud summary::-webkit-details-marker{display:none}.sim190hud summary em{margin-left:auto;font-style:normal;opacity:.6}" +
+    ".sim190hud .rows{padding:2px 12px 10px;display:grid;gap:7px}.sim190hud .r{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:8px;align-items:center}.sim190hud .r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".sim190hud .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.sim190hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#a07bff,#ff7fb0)}.sim190hud .md{grid-column:2/4;opacity:.7;font-size:11.5px;margin-top:-4px}" +
+    ".sim190mem h3{margin:0 0 6px}.sim190mem .lab{font-size:11.5px;letter-spacing:.06em;opacity:.65;margin:12px 0 6px}.sim190t{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.12)}.sim190t i{font-style:normal;opacity:.6}.sim190mem details{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:13px}.sim190mem summary{font-weight:600;cursor:pointer}.sim190mem ul{margin:0;padding-left:18px;font-size:13px}";
+  document.head.appendChild(css);
+  let open = false;
+  if (window.UI && typeof UI.add === "function") UI.add("sim190", th => {
+    if (!th || !th.sim) return;
+    const head = document.querySelector("#s-chat .chead"); if (!head) return;
+    const old = head.querySelector(".sim184bar"); if (old) old.style.display = "none";
+    let hud = head.querySelector(".sim190hud");
+    if (!hud) { hud = document.createElement("details"); hud.className = "sim190hud"; hud.addEventListener("toggle", () => { open = hud.open; }); head.appendChild(hud); }
+    hud.open = open;
+    const top = "🎲 " + LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
+    const rows = (th.cast || []).slice(0, 8).map(id => {
+      const c = ch(id) || {}, lv = Math.max(0, Math.min(100, Number((th.love || {})[id]) || 0));
+      let st = ""; try { st = typeof stageOf === "function" ? t("stage." + stageOf(th, id)) : ""; } catch (_) {}
+      const md = th.status && th.status.mood && th.status.mood[id] ? String(th.status.mood[id]) : "";
+      return '<div class="r"><b>' + E(String(c.n || "").split(/[\s·]/)[0]) + '</b><span class="bar"><i style="width:' + lv + '%"></i></span><span>' + lv + '</span>' + ((st || md) ? '<span class="md">' + E([st, md].filter(Boolean).join(" · ")) + '</span>' : '') + '</div>';
+    }).join("");
+    const html = '<summary><span>' + E(top) + '</span><em>' + LZ("状态 ▾", "Status ▾") + '</em></summary><div class="rows">' + rows + '</div>';
+    if (hud.dataset.h !== html) { hud.innerHTML = html; hud.dataset.h = html; }
+  });
+
+  /* ---------- 「…」菜单：回忆录 ---------- */
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim190", "top", function () {
+    const th = S.threads[curT]; if (!th || !th.sim) return "";
+    return '<button class="opt" data-sim190m="memoir" style="margin-bottom:8px"><span class="grow"><b>📖 ' + LZ("回忆录 · 查看记忆", "Memoir · what's remembered") + '</b></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim190m]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads[curT]; if (th && th.sim) memoirSheet(th);
+  }, true);
 })();
