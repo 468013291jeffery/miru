@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="a76b6d569542 2026-11-30T19:51Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="28081358e358 2026-11-30T20:08Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37272,6 +37272,106 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const th = cur(); if (!th) return;
     try { closeSheet(); } catch (_) {}
     setTimeout(() => panel(th), 200);
+  }, true);
+})();
+
+/* ===== 2026-12-01 角色档案卡 + 彩蛋付费解锁 + 买断角色卡（egg196）=====
+   老板定的：彩蛋由创作者在剧本 / 角色卡里设计；玩家付钻解锁，收入创作者和平台五五分；可以买断整个角色卡。
+   ⇒ 剧里「…」菜单加「📇 角色档案」：每个角色一张档案卡 —— 立绘、身份、性格、说话方式、好感阶段、秘密（关系到「摊牌」免费解锁）、
+     创作者放的彩蛋（标题和价格先看到，付钻看全文；可以要求好感到某个阶段才能买）、「买断 TA」一次解锁全部彩蛋（包括以后新加的）。
+   彩蛋数据来自作品包 pack.characters[].eggs（Pro 编辑器「人物卡」里填），买断价 pack.characters[].buyout（没填 = 彩蛋总价 6 折，最少 10 💎）。
+   付钻走 spend()：在剧里花的钻会自动记到这部剧名下（promo use），用来给创作者结算。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const STG = () => [0, 1, 2, 3, 4].map(i => { try { return t("stage." + i); } catch (_) { return String(i); } });
+  const price = e => Math.max(1, Math.min(50, Math.round(Number(e && e.price) || 5)));
+  const cache = {};
+  function packChars(id) {
+    if (!cache[id]) cache[id] = (async () => { try { const r = await fetch("/api/works?id=" + encodeURIComponent(id)); if (!r.ok) return []; const j = await r.json(); const p = (j.work || j).pack || {}; return Array.isArray(p.characters) ? p.characters : []; } catch (_) { return []; } })();
+    return cache[id];
+  }
+  const workOf = th => { try { const w = wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? w.community : null; } catch (_) { return null; } };
+  const own = () => (S.egg196 = S.egg196 || {});
+  const kE = (w, n, k) => w + "|" + n + "|" + k, kB = (w, n) => w + "|" + n + "|*";
+  const buyPrice = pc => { const eg = (pc.eggs || []).filter(e => e && e.title); const sum = eg.reduce((a, e) => a + price(e), 0); return Number(pc.buyout) > 0 ? Math.round(Number(pc.buyout)) : Math.max(10, Math.round(sum * 0.6)); };
+  const castOf = th => { const w = th && th.wid && typeof wd === "function" ? wd(th.wid) : null; const ids = (th && th.cast && th.cast.length) ? th.cast : (w && w.cast) || []; return ids.filter(id => { const c = ch(id); return c && !ME.test(String(c.n || "")) && !c.sup195; }).slice(0, 12); };
+
+  const css = document.createElement("style");
+  css.textContent = ".e196{display:block;width:100%}.e196 .e6who{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.e196 .e6who button{flex:none;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:13px}.e196 .e6who button.on{background:rgba(240,183,126,.2);border-color:#F0B77E;color:#F0B77E}"
+    + ".e196 .e6top{display:flex;gap:14px;align-items:flex-start;margin:0 0 12px}.e196 .e6pic{flex:none;width:96px;height:128px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(240,183,126,.45)}.e196 .e6pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}"
+    + ".e196 .e6nm{font-size:20px;font-weight:800;margin:2px 0 4px}.e196 .e6role{font-size:13px;opacity:.75;line-height:1.5}.e196 .e6stage{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:rgba(255,120,160,.16);color:#FF9DBB;font-size:12.5px}"
+    + ".e196 .e6row{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}.e196 .e6lab{font-size:12px;opacity:.6;margin:0 0 4px;letter-spacing:.04em}.e196 .e6txt{font-size:14px;line-height:1.65;white-space:pre-wrap}"
+    + ".e196 .e6egg{border:1px solid rgba(240,183,126,.3);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:rgba(240,183,126,.05)}.e196 .e6egg b{display:block;font-size:14px;margin:0 0 4px}.e196 .e6egg .e6lock{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;opacity:.85}"
+    + ".e196 .e6btn{padding:7px 12px;border-radius:10px;border:0;background:#F0B77E;color:#1B1520;font-weight:700;font-size:13px;flex:none}.e196 .e6btn[disabled]{opacity:.45}.e196 .e6buy{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#9E7BFF,#FF8FB1);color:#fff;font-size:15px;font-weight:700}.e196 .e6own{text-align:center;font-size:13px;color:#F0B77E;margin-top:6px}";
+  document.head.appendChild(css);
+
+  async function open(th, pick) {
+    const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有角色档案", "No character files here")); } catch (_) {} return; }
+    const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid), wid = workOf(th), name = String(c.n || "");
+    const list = wid ? await packChars(wid) : [];
+    const pc = list.find(o => o && String(o.name || "") === name) || {};
+    const eggs = (Array.isArray(pc.eggs) ? pc.eggs : []).filter(e => e && e.title).slice(0, 8);
+    const st = typeof stageOf === "function" ? stageOf(th, cid) : 0, lv = Math.round((th.love && th.love[cid]) || 0), S5 = STG();
+    const bought = !!(wid && own()[kB(wid, name)]);
+    const has = k => bought || !!(wid && own()[kE(wid, name, k)]);
+    let art = ""; try { art = artSrc(cid); } catch (_) {}
+    const secret = LZs(c.secret);
+    const row = (lab, txt) => txt ? '<div class="e6row"><div class="e6lab">' + lab + '</div><div class="e6txt">' + E(txt) + '</div></div>' : "";
+    const html = '<div class="e196">'
+      + (ids.length > 1 ? '<div class="e6who">' + ids.map(id => '<button data-e196who="' + E(id) + '" class="' + (id === cid ? "on" : "") + '">' + E(String(ch(id).n || "").split(/[\s·]/)[0]) + '</button>').join("") + '</div>' : "")
+      + '<div class="e6top"><div class="e6pic">' + (art ? '<img src="' + E(art) + '" alt="">' : "") + '</div><div style="min-width:0"><div class="e6nm">' + E(name) + '</div><div class="e6role">' + E(LZs(c.role)) + (c.age ? " · " + E(c.age) + T(" 岁", "") : "") + '</div><span class="e6stage">💗 ' + E(S5[st] || "") + " · " + lv + '/100</span></div></div>'
+      + row(T("性格", "Personality"), LZs(c.vibe))
+      + row(T("喜欢", "Likes"), LZs(c.likes))
+      + row(T("说话方式", "How he talks"), c.speech94 || pc.speech || "")
+      + (secret ? '<div class="e6row"><div class="e6lab">' + T("秘密", "Secret") + '</div>' + (st >= 3 ? '<div class="e6txt">' + E(secret) + '</div>' : '<div class="e6txt" style="opacity:.6">🔒 ' + T("关系到「" + S5[3] + "」自动解锁", "Unlocks when you reach \"" + S5[3] + "\"") + '</div>') + '</div>' : "")
+      + '<div class="e6row"><div class="e6lab">🥚 ' + T("彩蛋", "Easter eggs") + (eggs.length ? " · " + eggs.filter((_, k) => has(k)).length + "/" + eggs.length : "") + '</div>'
+      + (eggs.length ? eggs.map((e, k) => {
+          if (has(k)) return '<div class="e6egg"><b>' + E(e.title) + '</b><div class="e6txt">' + E(e.body || "") + '</div></div>';
+          const need = Math.max(0, Math.min(4, Number(e.need) || 0)), ok = st >= need;
+          return '<div class="e6egg"><b>🔒 ' + E(e.title) + '</b><div class="e6lock"><span>' + (ok ? T("付钻解锁全文", "Unlock with diamonds") : T("好感到「" + S5[need] + "」才能解锁", "Needs \"" + S5[need] + "\"")) + '</span><button class="e6btn" data-e196buy="' + k + '"' + (ok ? "" : " disabled") + '>💎 ' + price(e) + '</button></div></div>';
+        }).join("")
+        + (bought ? '<div class="e6own">✓ ' + T("已买断 · 以后新加的彩蛋也会自动解锁", "Owned — future eggs unlock automatically") + '</div>' : '<button class="e6buy" data-e196all>💎 ' + buyPrice(pc) + " · " + T("买断 TA（全部彩蛋，含以后新增）", "Own them (all eggs, incl. future ones)") + '</button>')
+        : '<div class="e6txt" style="opacity:.6">' + T("作者还没给这个角色放彩蛋", "The author hasn't added eggs for this character yet") + '</div>')
+      + '</div></div>';
+    sheet(html, d => {
+      d.querySelectorAll("[data-e196who]").forEach(b => b.onclick = () => open(th, b.dataset.e196who));
+      d.querySelectorAll("[data-e196buy]").forEach(b => b.onclick = () => {
+        const k = +b.dataset.e196buy, e = eggs[k]; if (!e || !wid) return;
+        let ok = false; try { ok = spend(price(e), "egg196"); } catch (_) {}
+        if (!ok) return;
+        own()[kE(wid, name, k)] = Date.now(); try { save(); } catch (_) {}
+        try { track && track("egg196", { w: wid, c: name, k, n: price(e) }); } catch (_) {}
+        try { toast(T("解锁了：", "Unlocked: ") + e.title); } catch (_) {}
+        open(th, cid);
+      });
+      const all = d.querySelector("[data-e196all]"); if (all) all.onclick = () => {
+        if (!wid) return; const n = buyPrice(pc);
+        let ok = false; try { ok = spend(n, "egg196_buy"); } catch (_) {}
+        if (!ok) return;
+        own()[kB(wid, name)] = Date.now(); try { save(); } catch (_) {}
+        try { track && track("egg196_buy", { w: wid, c: name, n }); } catch (_) {}
+        try { toast(T("已买断 " + name, "You own " + name + " now")); } catch (_) {}
+        open(th, cid);
+      };
+    });
+  }
+  window.EGG196 = { open: pick => { const th = S.threads && S.threads[curT]; if (th) open(th, pick); } };
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "egg196", "top", function () {
+    const th = S.threads && S.threads[curT]; if (!th || !castOf(th).length) return "";
+    return '<button class="opt" data-e196open style="margin-bottom:8px"><span class="grow"><b>📇 ' + T("角色档案", "Character files") + '</b><br><small style="opacity:.65">' + T("秘密 · 彩蛋 · 买断角色卡", "Secrets · easter eggs · own the card") + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-e196open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => open(th), 200);
   }, true);
 })();
 
