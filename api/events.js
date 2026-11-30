@@ -24,6 +24,16 @@ function propsFor(p) {
   return s.length <= 2000 ? s : JSON.stringify({ _trunc: 1, wid: (p && p.wid) || null });
 }
 
+/* 2026-11-30 · 老板：后台要能看到用户的 IP、设备、地区。从 UA 粗略认出系统 / 机型 / App 还是网页。 */
+function devOf(ua) {
+  ua = String(ua || '');
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows' : /Macintosh|Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : '其他';
+  const v = (ua.match(/Android ([\d.]+)/) || ua.match(/(?:iPhone|CPU) OS (\d+[_\d]*)/) || [])[1];
+  const m = (ua.match(/Android [\d.]+; ([^;)]+?)(?: Build|\))/) || [])[1];
+  const app = /; wv\)|MIRUApp|Capacitor/i.test(ua) ? 'App' : 'Web';
+  return [os + (v ? ' ' + String(v).replace(/_/g, '.') : ''), m && m.trim() !== 'K' ? m.trim() : '', app].filter(Boolean).join(' · ');
+}
+
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db();
@@ -69,5 +79,7 @@ module.exports = L.wrap(async (req, res) => {
       [u ? u.uid : null, String(e.name || '').slice(0, 40), propsFor(e.props), k]);
     if (k && (!r || !r.length)) dupes++;
   }
+  /* 2026-11-30 · 登录用户每天每个 IP 记一条 seen（IP、地区、设备、UA），同一天同一 IP 只记一次 */
+  if (u) { try { const ip = L.ip(req) || '', ua = String(req.headers['user-agent'] || '').slice(0, 300), day = new Date().toISOString().slice(0, 10); let cc = ''; try { cc = (L.region(req) || {}).code || ''; } catch (_) {} await sql('INSERT INTO events (user_id, name, props, key) VALUES ($1,$2,$3::jsonb,$4) ON CONFLICT (key) DO NOTHING', [u.uid, 'seen', JSON.stringify({ ip, cc, dev: devOf(ua), ua }), ('seen:' + u.uid + ':' + day + ':' + ip).slice(0, 120)]); } catch (_) {} }
   L.send(res, 200, { n: evs.length, dupes });
 });

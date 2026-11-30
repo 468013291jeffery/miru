@@ -9,7 +9,7 @@ const TR = require('./_transcript');
 const PAGE = q => { const size = Math.min(Math.max(Number(q.size) || 20, 1), 200), page = Math.max(Number(q.page) || 1, 1); return { size, page, off: (page - 1) * size }; };
 const like = s => '%' + String(s || '').replace(/[%_\\]/g, m => '\\' + m) + '%';
 const deny = (res) => L.bad(res, '没有权限 / forbidden', 403);
-const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub });
+const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub, ip: (u.seen_last || {}).ip || '', cc: (u.seen_last || {}).cc || '', dev: (u.seen_last || {}).dev || '', ua: (u.seen_last || {}).ua || '', first_ip: (u.seen_first || {}).ip || '' });
 
 async function grant(sql, uid, n, reason) {
   await sql('INSERT INTO wallet (user_id, gems) VALUES ($1, 0) ON CONFLICT DO NOTHING', [uid]);
@@ -134,7 +134,7 @@ module.exports = L.wrap(async (req, res) => {
     if (q.provider) { args.push(String(q.provider)); w += ` AND coalesce(u.provider,'guest') = $${args.length}`; }
     const order = { last_seen: 'u.last_seen DESC NULLS LAST', gems: 'gems DESC NULLS LAST', created: 'u.created_at DESC' }[q.sort] || 'u.created_at DESC';
     const total = (await sql(`SELECT count(*)::int AS n FROM users u WHERE ${w}`, args))[0].n;
-    const rows = await sql(`SELECT u.*, w.gems, (SELECT count(*) FROM works x WHERE x.author=u.id)::int AS works FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE ${w} ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const rows = await sql(`SELECT u.*, w.gems, (SELECT count(*) FROM works x WHERE x.author=u.id)::int AS works, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE ${w} ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
     return L.send(res, 200, { total, rows: rows.map(userOut) });
   }
   /* ---------- one player: gameplay ledger + dialogue export ---------- */
@@ -168,7 +168,7 @@ module.exports = L.wrap(async (req, res) => {
   if (r === 'user') {
     if (req.method === 'GET') {
       if (!need('users')) return; const id = String(q.id || '');
-      const u = (await sql('SELECT u.*, w.gems, w.plus_until FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
+      const u = (await sql('SELECT u.*, w.gems, w.plus_until, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
       if (!u) return L.bad(res, '用户不存在', 404);
       const [ledger, works, assets, orders, reportsBy, st, days] = await Promise.all([
         sql('SELECT id, delta, reason, balance, at FROM ledger WHERE user_id=$1 ORDER BY id DESC LIMIT 100', [id]),
