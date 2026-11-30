@@ -86,7 +86,9 @@ self.addEventListener("fetch", e => {
           const net = fetch(req).then(r => { if (okToStore(r)) c.put(key, r.clone()).catch(() => {}); return r; });
           const hit = await c.match(key);
           if (!hit) return await net;
-          return await Promise.race([net, new Promise(res => setTimeout(() => res(hit), 12000))]);
+          /* 2026-12-01 老板：「手机 App 首页要等很久才能进去」。原来有缓存也要等网络最多 12 秒；网络慢（尤其跨洋）时就一直白等。
+             现在：已经有缓存的话最多等 2.5 秒，网络没回来就先用缓存打开，新版本在后台存好，下次打开就是新的。旧版本的 app.*.js 服务器上都保留着，用缓存页面不会打不开。 */
+          return await Promise.race([net, new Promise(res => setTimeout(() => res(hit), 2500))]);
         } catch (_) {
           const hit = await c.match(key);
           if (hit) return hit;
