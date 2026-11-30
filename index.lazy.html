@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="ad2784086bbc 2026-11-30T18:24Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="aefcda52cd8b 2026-11-30T18:36Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -36769,8 +36769,8 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (!th || !th.sim) return;
     const head = document.querySelector("#s-chat .chead"); if (!head) return;
     const old = head.querySelector(".sim184bar"); if (old) old.style.display = "none";
-    let hud = head.querySelector(".sim190hud");
-    if (!hud) { hud = document.createElement("details"); hud.className = "sim190hud"; hud.addEventListener("toggle", () => { open = hud.open; }); head.appendChild(hud); }
+    let hud = document.querySelector("#s-chat .sim190hud");
+    if (!hud) { hud = document.createElement("details"); hud.className = "sim190hud"; hud.addEventListener("toggle", () => { open = hud.open; }); head.insertAdjacentElement("afterend", hud); }
     hud.open = open;
     const top = "🎲 " + LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
     const rows = (th.cast || []).slice(0, 8).map(id => {
@@ -36793,6 +36793,38 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     e.preventDefault(); e.stopImmediatePropagation();
     const th = S.threads[curT]; if (th && th.sim) memoirSheet(th);
   }, true);
+})();
+
+/* ===== 2026-12-01 点一下「看图」，文字收起、只看整张画面（view191）=====
+   老板发来 Tipsy 的录屏：文字面板压在角色海报上，点一下文字全部收起，露出整张海报；再点一下文字回来。
+   ⇒ 所有剧情 / 聊天页右侧加一个小按钮「🖼」：点了对话、输入框、顶部栏都淡出，只看背景插图 / 海报；点屏幕任意位置恢复。
+   另：自由模式的状态面板（sim190）原来塞在顶部栏里被样式藏掉了，改放到顶部栏下面。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const css = document.createElement("style");
+  css.textContent = ".view191btn{position:absolute;right:10px;bottom:132px;z-index:30;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,6,16,.45);backdrop-filter:blur(6px);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer}" +
+    "#s-chat.view191 .msgs,#s-chat.view191 .chead,#s-chat.view191 .sim190hud,#s-chat.view191 .composer,#s-chat.view191 .cbar,#s-chat.view191 .inputbar,#s-chat.view191 .sugs,#s-chat.view191 .suggest,#s-chat.view191 .view191btn,#s-chat.view191 [class*=\"input\"],#s-chat.view191 [class*=\"chips\"]{opacity:0!important;pointer-events:none!important;transition:opacity .35s}" +
+    "#s-chat .msgs,#s-chat .chead{transition:opacity .35s}.view191tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:31;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:99px;pointer-events:none}" +
+    "#s-chat .sim190hud{position:relative;z-index:5;margin:6px 12px 2px}";
+  document.head.appendChild(css);
+  function paint() {
+    const s = document.getElementById("s-chat"); if (!s || s.querySelector(".view191btn")) return;
+    if (getComputedStyle(s).position === "static") s.style.position = "relative";
+    const b = document.createElement("button"); b.className = "view191btn"; b.type = "button"; b.textContent = "🖼";
+    b.title = Z() ? "只看画面" : "View the art";
+    b.addEventListener("click", e => {
+      e.preventDefault(); e.stopPropagation();
+      s.classList.add("view191");
+      const tip = document.createElement("div"); tip.className = "view191tip"; tip.textContent = Z() ? "点一下屏幕回到对话" : "Tap anywhere to return"; s.appendChild(tip);
+      setTimeout(() => {
+        const back = ev => { ev.preventDefault(); ev.stopPropagation(); s.classList.remove("view191"); tip.remove(); s.removeEventListener("click", back, true); };
+        s.addEventListener("click", back, true);
+      }, 50);
+    });
+    s.appendChild(b);
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("view191", () => { try { paint(); } catch (_) {} });
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
