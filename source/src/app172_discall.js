@@ -1063,3 +1063,53 @@
     return r;
   };
 })();
+
+/* ===== 2026-11-30 搜索结果只放线上真实存在的剧（srch188）=====
+   老板截图：搜「冰场」出来一张《冰場之外》，图片不显示，标签还是老的（#慢熱 #運動戀愛）。
+   原因：搜索会把这台手机以前装过的官方剧也列进去；《冰场之外》已经不在线上（服务器作品列表里没有了），
+   手机里留的是旧副本 —— 封面链接已经失效，标签也是当时的老标签。
+   ⇒ 搜索时：本机装过、但线上已经没有的官方剧不再列出来；线上还在的，用线上最新的封面和标签。
+     已经在玩的进度不受影响（聊天列表里照常能打开）。 */
+(function () {
+  "use strict";
+  if (typeof renderDiscRes !== "function" || typeof allWorlds !== "function") return;
+  let live = null, at = 0, busy = null;
+  function load() {
+    if (live && Date.now() - at < 300000) return Promise.resolve(live);
+    if (busy) return busy;
+    busy = fetch("/api/works?limit=200&alllang=1").then(r => r.ok ? r.json() : null).then(j => {
+      if (j && Array.isArray(j.works)) { live = new Map(j.works.map(w => [w.id, w])); at = Date.now(); }
+      return live;
+    }).catch(() => live).finally(() => { busy = null; });
+    return busy;
+  }
+  load();
+  const official = w => !!(w && w.community && (w.official76 || w.bible98 || w.official));
+  const AW = allWorlds;
+  const R0 = renderDiscRes;
+  renderDiscRes = function () {
+    if (!live) { load().then(() => { try { if (document.getElementById("discRes")) R0.apply(this, arguments); } catch (_) {} }); }
+    const saved = allWorlds;
+    allWorlds = function () {
+      const L = AW.apply(this, arguments);
+      if (!live) return L;
+      return L.filter(w => !official(w) || live.has(w.community)).map(w => {
+        if (!official(w)) return w;
+        const s = live.get(w.community); if (!s) return w;
+        const tags = Array.isArray(s.tags) && s.tags.length ? s.tags : w.tags;
+        return Object.assign(Object.create(Object.getPrototypeOf(w)), w, { tags });
+      });
+    };
+    try { return R0.apply(this, arguments); }
+    finally {
+      allWorlds = saved;
+      try {
+        /* 线上封面：本机副本的封面失效时换成线上封面 */
+        if (live) document.querySelectorAll("#discRes [data-story]").forEach(b => {
+          const w = wd(b.dataset.story), s = w && live.get(w.community), img = b.querySelector(".art img");
+          if (s && s.cover && img && img.getAttribute("src") !== s.cover) img.setAttribute("src", s.cover);
+        });
+      } catch (_) {}
+    }
+  };
+})();
