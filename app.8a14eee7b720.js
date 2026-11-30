@@ -22341,7 +22341,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
  function choiceThen(w,c,o){const out=[[w.you94,'say',o.said],...o.responses.map(l=>msg(w,l))];if(c.n===5&&['A','B'].includes(o.k)){const n=o.k==='A'?'William':'Alex';out.push([w.you94,'line',{hint:bi('是否亲吻由你明确决定。','A kiss is optional and needs your explicit choice.'),opts:[{k:'say',t:bi('确认愿意，只亲吻','Yes, just a kiss'),then:[[by(w)[n.toUpperCase()],'say','I would like that. Just a kiss.'],['sys','set',{flags:['u14_fact_kiss_'+(o.k==='A'?'W':'A')]}],['sys','fx100',{id:'kiss_mark'}]]},{k:'say',t:bi('不亲吻，继续聊天','No kiss. Keep talking.'),then:[]}]}]);}if(c.n===16&&o.k==='A')out.push(['sys','fx100',{id:'kiss_mark'}]);if(c.n===30)out.push(['sys','u14ending',{}]);return out;}
  function portraits(w){const b=by(w);for(const n of ['WILLIAM','ALEX'])if(b[n])S.art[b[n]]='art/official/unread-v14/'+n.toLowerCase()+'.jpg';w.cast.filter(id=>![b.WILLIAM,b.ALEX].includes(id)).forEach(id=>S.art[id]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#24212b"/><text x="50" y="65" text-anchor="middle" fill="#d2bfa5" font-size="40">'+((ch(id).n||'?')[0])+'</text></svg>'));S.art[w.id]='art/official/unread-v14/BG01.jpg';}
  function configure(w){if(!own(w)||!w.pack)return;presentation(w);portraits(w);if(w.pack.unreadVersion===VER)return;const P=w.pack;P.chapters=data.chapters.map(c=>({t:c.title,goalOwn:true,goal:bi('按自己的意愿作出选择。','Choose on your own terms.'),place:bi(tr(c.scenes[0].place,'zh'),c.scenes[0].place),time:bi(data.presentation.chapters[c.n-1][0],data.presentation.chapters[c.n-1][1]),background:bi(data.presentation.chapters[c.n-1][2],data.presentation.chapters[c.n-1][3]),ask:bi('你想怎么做？','What do you choose?'),beats:{zh:localBeats(compile(w,c),'zh'),en:localBeats(compile(w,c),'en')},choices:c.choices.map(o=>({k:o.k,t:bi(tr(o.label.zh,'zh'),o.label.en),set:['u14_choice_'+c.n+'_'+o.k],mem:bi(tr(o.said,'zh'),o.said),then:{zh:localBeats(choiceThen(w,c,o),'zh'),en:localBeats(choiceThen(w,c,o),'en')}})),outline:false}));
-  const post={t:bi('后日谈 · 生活继续','After the finale · Life continues'),goalOwn:true,goal:bi('在你选择的关系里继续生活。','Continue on the terms you chose.'),place:bi('你选择的新日常','The everyday life you chose'),time:bi('终局之后','After the finale'),background:bi('故事里的重要决定已经由你作出。接下来，关系和自己的生活都需要在日常中继续照顾。','The important choice is yours. What follows makes room for the relationships and everyday life you chose.'),ask:bi('接下来呢？','What comes next?'),beats:{zh:[['sys','u14post',{}]],en:[['sys','u14post',{}]]},choices:['Keep in touch.','Ask about the next plan.','Make time for my own day.'].map((t,i)=>({k:'ABC'[i],t:bi(['保持联系','询问下个安排','为自己留出时间'][i],t),mem:bi(t,t),then:{zh:[[w.you94,'say',tr(t,'zh')]],en:[[w.you94,'say',t]]}})),outline:false};P.chapters.push(post);P.ready=31;P.exp74=1;P.minRoundsPerChapter=0;P.unreadVersion=VER;P.endings={A:{t:bi('威廉 · 每天的选择','William · An everyday choice')},B:{t:bi('亚历克斯 · 副歌有了明天','Alex · A tomorrow for the song')},C:{t:bi('自己的生活','Your independent life')},D:{t:bi('协商与边界','Conversations and boundaries')}};save();}
+  const post={t:bi('后日谈 · 生活继续','After the finale · Life continues'),goalOwn:true,goal:bi('在你选择的关系里继续生活。','Continue on the terms you chose.'),place:bi('你选择的新日常','The everyday life you chose'),time:bi('终局之后','After the finale'),background:bi('故事里的重要决定已经由你作出。接下来，关系和自己的生活都需要在日常中继续照顾。','The important choice is yours. What follows makes room for the relationships and everyday life you chose.'),ask:bi('接下来呢？','What comes next?'),beats:{zh:[['sys','u14post',{}]],en:[['sys','u14post',{}]]},choices:['Keep in touch.','Ask about the next plan.','Make time for my own day.'].map((t,i)=>({k:'ABC'[i],t:bi(['保持联系','询问下个安排','为自己留出时间'][i],t),mem:bi(t,t),then:{zh:[[w.you94,'say',({'Keep in touch.':'保持联系吧。'})[t]||tr(t,'zh')]],en:[[w.you94,'say',t]]}})),outline:false};P.chapters.push(post);P.ready=31;P.exp74=1;P.minRoundsPerChapter=0;P.unreadVersion=VER;P.endings={A:{t:bi('威廉 · 每天的选择','William · An everyday choice')},B:{t:bi('亚历克斯 · 副歌有了明天','Alex · A tomorrow for the song')},C:{t:bi('自己的生活','Your independent life')},D:{t:bi('协商与边界','Conversations and boundaries')}};save();}
  const WORK='w_scmw6aio565cb9b9e448';
  const install=installWork;installWork=async function(id){if(id===WORK){try{await load()}catch(e){if(typeof toast==='function')toast(language()==='zh'?'剧本资源加载失败，请重试。':'Story resources could not load. Please try again.');return null;}}const wid=await install.apply(this,arguments);configure(wid&&wd(wid));return wid;};load().then(()=>Object.values(S.mine.worlds||{}).forEach(configure)).catch(e=>console.warn('[Unread]',e.message));
  if(typeof off94Title==='function'){const title=off94Title;off94Title=function(w){return w&&w.id===WORK?(language()==='zh'?'未读的选择':'The Unread Choice'):title.apply(this,arguments)}}
@@ -34282,6 +34282,618 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const now = lang(); if (now === last) return; last = now;
     try { if (S.lastTab === "home" && typeof renderHome === "function" && $("#tabv")) { const f = $("#feed"); if (f) f.querySelectorAll(".off94").forEach(x => x.remove()); renderHome($("#tabv")); } } catch (_) {}
   }, 1500);
+})();
+
+/* ===== 2026-11-30 《未读的选择 The Unread Choice》中文上线（lang182）=====
+   老板：「这一部给翻译成中文上线」。
+   这部剧的中文译文早就在剧本资源里（art/official/unread-v14/runtime.json 的 zh 对照表，正文 792 句全部有中文，
+   界面是中文时剧里自动显示中文），只是作品登记的上线语言只写了 en，所以中文界面的首页 / 发现页把它过滤掉了。
+   ⇒ 这里给作品补登记语言：列表接口取回不过滤的完整列表（alllang=1），再按同一条规则过滤，规则里把这部算作「有中文」。
+   以后还有「剧里已经有某种语言、但登记漏了」的作品，往 EXTRA 里加一行即可。 */
+(function () {
+  "use strict";
+  const EXTRA = { w_scmw6aio565cb9b9e448: ["zh"] };
+  const cur = () => { try { return (typeof CL === "function" ? CL() : "en") || "en"; } catch (_) { return "en"; } };
+  const ok = w => {
+    let L = w && w.langs; if (!Array.isArray(L) || !L.length) return true;
+    if (w && EXTRA[w.id]) L = L.concat(EXTRA[w.id]);
+    return L.indexOf(cur()) >= 0 || (w.lang || "zh") === cur();
+  };
+  window.__langOK194 = ok;
+  const F = window.fetch; if (typeof F !== "function") return;
+  window.fetch = async function (input, init) {
+    let url = ""; try { url = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
+    if (typeof input !== "string" || !/\/api\/works\?(?:[^#]*&)?feed=/.test(url) || /[?&]alllang=1/.test(url)) return F.apply(this, arguments);
+    const res = await F.call(this, url + "&alllang=1", init);
+    try {
+      if (!res.ok) return res;
+      const j = await res.clone().json();
+      const k = Array.isArray(j.works) ? "works" : (Array.isArray(j.rows) ? "rows" : null);
+      if (!k) return res;
+      j[k] = j[k].filter(ok);
+      return new Response(JSON.stringify(j), { status: res.status, statusText: res.statusText, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    } catch (_) { return res; }
+  };
+  /* 已经缓存过的首页列表里没有它：清一下缓存时间，下次进首页 / 发现页重新取 */
+  try { if (typeof OFFF94 !== "undefined") OFFF94.at = 0; if (typeof OFF89 !== "undefined") OFF89.at = 0; } catch (_) {}
+})();
+
+/* ===== 2026-11-30 自由模式 · 模拟器（sim184）=====
+   老板：「按照方案做，所有的剧都支持，以后每上一部剧自动支持」。
+   ⇒ 每部剧的「你想怎么玩？」里都多一个「🎲 自由模式」：没有固定剧本和选项，AI 当旁白兼这部剧的所有角色，玩家想做什么就打什么。
+   · 自动支持：世界设定直接从这部剧现有的资料拼出来（剧名、简介、玩家身份、地点、人物卡、背景图），新上的剧不用另外写任何东西。
+   · 两种开局：从头开始；或接着我的剧本进度（剧本里最近发生的事带进来）。
+   · 一致性：沿用现有的群聊引擎（人物卡、记忆、关系值、时间地点都在提示词里），外加自由模式规则。
+   · 每日事件：每天第一次进来，按这部剧的设定发生一件新事。
+   · 收费：每天前 30 轮自由模式免费（不扣次数）；之后和剧情聊天一样，每轮扣 1 次 AI 次数，不另外扣钻（避免重复收费）。
+   · 「…」菜单：重开一局、回到剧本模式。 */
+(function () {
+  "use strict";
+  const FREE = 30;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const L = o => { try { return Lz(o) || ""; } catch (_) { return typeof o === "string" ? o : ""; } };
+  const SIM = { wid: null, at: 0, free: false };
+  window.SIM184 = SIM;
+
+  /* ---------- 每天免费轮数 ---------- */
+  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  const freeLeft = () => Math.max(0, FREE - cnt().n);
+
+  /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
+  function youId(w) {
+    try { if (w.bible98 && typeof bOf98 === "function" && typeof cid98 === "function") { const b = bOf98(w); if (b && b.player) return cid98(w.id, b.player.key); } } catch (_) {}
+    if (typeof w.you94 === "string") return w.you94;
+    if (w.pack && typeof w.pack.pov === "string" && ch(w.pack.pov)) return w.pack.pov;
+    return null;
+  }
+  function castOf(w) {
+    const me = youId(w), seen = new Set(), out = [];
+    [].concat(w.leads || [], w.cast || []).forEach(id => { if (id && id !== me && !seen.has(id) && ch(id)) { seen.add(id); out.push(id); } });
+    return out.slice(0, 8);
+  }
+  function places(w) {
+    const out = [];
+    try { (w.pack && w.pack.chapters || []).forEach(c => { const p = L(c.place) || L(c.t); if (p) out.push(p); }); } catch (_) {}
+    try { if (w.bible98 && typeof bOf98 === "function") { const b = bOf98(w); (b && b.chapters || []).forEach(c => { const p = L(c.place) || L(c.title); if (p) out.push(p); }); } } catch (_) {}
+    return [...new Set(out)].slice(0, 12);
+  }
+  function storyThread(wid) { return Object.values(S.threads || {}).filter(t => t && t.wid === wid && !t.sim && (t.msgs || []).length).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; }
+  function recap(th) {
+    if (!th) return "";
+    return th.msgs.slice(-16).map(m => { const who = m.who === "me" ? LZ("我", "Me") : m.who === "n" ? "" : ((ch(m.who) || {}).n || ""); return (who ? who + "：" : "") + String(m.txt || "").replace(/\s+/g, " ").slice(0, 120); }).join("\n").slice(0, 1400);
+  }
+  /* 老板：「中文就全中文，英文就全英文」⇒ 按当前界面语言，旁白、台词、动作全部用同一种语言，不许夹别的语言；每轮回复前按当时的界面语言重写这一条 */
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const langRule = () => "LANGUAGE: write EVERY line — speech, actions, inner thoughts and narration — in " + lang() + " ONLY. Never mix in any other language (no English action lines in a Chinese story, no Chinese in an English one).";
+  function setting(w, from) {
+    const pl = places(w);
+    return [
+      "FREE MODE — a sandbox inside the story \"" + L(w.title) + "\". There is NO fixed script and NO choice menu: the player can do or say anything, go anywhere, talk to anyone.",
+      "WORLD: " + L(w.premise),
+      pl.length ? "PLACES IN THIS WORLD: " + pl.join("; ") : "",
+      from ? "WHERE THE STORY ALREADY IS (continue from here, keep these facts):\n" + from : "",
+      "RULES: You are the narrator, the world and every other character. Keep each character's personality, relationships and everything that already happened consistent. Never write the player's words, actions, thoughts or decisions. Every reply moves something: new information, someone arrives, the place or time changes, or a small event happens — then hand the moment back to the player. Do not reveal the original story's ending. Intimacy only when the player clearly asks for it.",
+      langRule()
+    ].filter(Boolean).join("\n");
+  }
+
+  /* ---------- 背景图：用这部剧已有的封面 / 场景图 ---------- */
+  async function bgList(w) {
+    let A = {};
+    try { if (w.community && typeof off94Assets === "function") A = (await off94Assets(w.community)) || {}; } catch (_) {}
+    /* 场景图的命名各剧不一样（bg_ch01_s1 / m128_c01_s01 / BG01…）：凡是图片、又不是人物 / 插图 / 封面的，都当场景图 */
+    const keys = Object.keys(A).filter(k => typeof A[k] === "string" && /\.(jpe?g|png|webp)(\?|$)/i.test(A[k]) && !/^(char|cg|avatar|icon|poster|cover|home)/i.test(k));
+    const list = keys.sort().map(k => A[k]);
+    const cover = A.cover || A.poster || (S.art && S.art[w.id]) || "";
+    if (cover && /^(https?:|\/|art\/|data:)/.test(cover)) list.unshift(cover);
+    return list.filter(Boolean).slice(0, 60);
+  }
+  function setBg(th, url) {
+    if (!url) return; const key = "sim184:" + url;
+    (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+    try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+  }
+  function bgForPlace(th) {
+    const list = th.sim.bgs || []; if (!list.length) return;
+    const p = String(th.status && th.status.place || ""); if (!p || p === th.sim.place) return;
+    th.sim.place = p; let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    setBg(th, list[1 + (h % Math.max(1, list.length - 1))] || list[0]);
+  }
+
+  /* ---------- 开一局 ---------- */
+  async function start(wid, cont) {
+    const w = wd(wid); if (!w) return;
+    try { closeSheet(); } catch (_) {}
+    try { toast(LZ("正在布置这个世界…", "Setting up the world…")); } catch (_) {}
+    const cast = castOf(w); if (!cast.length) { toast(LZ("这部剧的角色还没准备好，请先开始一次剧本模式", "This story's cast isn't ready yet — start it once in story mode first")); return; }
+    const from = cont ? recap(storyThread(wid)) : "";
+    const now = Date.now(), p = (typeof persona === "function" ? persona() : {}) || {};
+    const th = { id: "s:" + wid + ":" + now, kind: "group", wid: null, cast, title: L(w.title) + LZ(" · 自由", " · Free"), msgs: [], love: {}, rounds: 0,
+      status: { time: "", place: "", mood: {} }, tasks: {}, mem: [], created: now, at: now,
+      setting: setting(w, from), you: L(w.you).replace(/\s*·\s*$/, "") || LZ("你自己", "yourself"),
+      sim: { wid, day: 1, evDay: today(), bgs: [], bg: "", place: "", cont: !!cont } };
+    cast.forEach(c => { try { loveWrite(th, c, 0, "sim184:init", { absolute: 5 }); } catch (_) {} });
+    th.persona = Object.assign({}, p);
+    let op = null;
+    try {
+      op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
+        "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(p) : (p.name || "")) +
+        "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
+        "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000 });
+    } catch (_) {}
+    const text = (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
+    if (op && op.time) th.status.time = String(op.time).slice(0, 30);
+    if (op && op.place) th.status.place = String(op.place).slice(0, 40);
+    th.msgs.push({ who: "n", k: "act", txt: text, at: Date.now() });
+    S.threads[th.id] = th; save();
+    try { th.sim.bgs = await bgList(w); } catch (_) {}
+    openThread(th.id);
+    setBg(th, th.sim.bgs[0]); th.sim.place = th.status.place; save();
+    try { track && track("sim184_start", { wid, cont: !!cont }); } catch (_) {}
+  }
+
+  /* ---------- 每日事件 ---------- */
+  async function dailyEvent(th) {
+    const d = today(); if (!th.sim || th.sim.evDay === d) return; th.sim.evDay = d; th.sim.day = (th.sim.day || 1) + 1; save();
+    let r = null;
+    try {
+      r = await ask("FREE MODE daily event for an interactive romance story.\n" + th.setting + "\nCAST: " + th.cast.map(id => (ch(id) || {}).n).join(", ") +
+        "\nRECENT:\n" + th.msgs.slice(-8).map(m => String(m.txt || "").slice(0, 120)).join("\n") +
+        "\nA new day begins. Write ONE short narration (2-3 sentences) of something new that happens today because of this world and these people (a visitor, a secret slipping out, an invitation, trouble). End on a hook. Do not write the player's actions." +
+        "\nReturn JSON {\"event\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 25000, optional: true });
+    } catch (_) {}
+    if (!r || !r.event) return;
+    th.msgs.push({ who: "n", k: "act", txt: LZ("【第 " + th.sim.day + " 天】", "[Day " + th.sim.day + "] ") + String(r.event), at: Date.now() }); th.at = Date.now(); save();
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+  }
+
+  /* ---------- 回复：沿用现有群聊引擎，只管免费轮数和背景 ---------- */
+  if (typeof reply === "function") {
+    const R0 = reply;
+    reply = async function (th, ctx) {
+      if (!th || !th.sim) return R0.apply(this, arguments);
+      try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
+      const user = ctx && ctx.kind === "user";
+      if (user) { const c = cnt(); if (!ctx._retry185) c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
+      try { return await R0.apply(this, arguments); }
+      finally { SIM.free = false; try { bgForPlace(th); save(); } catch (_) {} }
+    };
+  }
+  if (typeof useUnits === "function") { const U0 = useUnits; useUnits = function () { if (SIM.free) return true; return U0.apply(this, arguments); }; }
+  if (typeof aiGate === "function") { const A0 = aiGate; aiGate = function () { if (SIM.free) return true; try { const th = S.threads[curT]; if (th && th.sim && freeLeft() > 0) return true; } catch (_) {} return A0.apply(this, arguments); }; }
+
+  /* ---------- 入口：每部剧的「你想怎么玩？」里加「🎲 自由模式」 ---------- */
+  const note = wid => { if (wid) { SIM.wid = wid; SIM.at = Date.now(); } };
+  if (typeof startSheet === "function") { const s0 = startSheet; startSheet = function (wid) { note(wid); return s0.apply(this, arguments); }; }
+  if (typeof start98 === "function") { const s1 = start98; start98 = function (wid) { note(wid); return s1.apply(this, arguments); }; }
+  if (typeof authoredStartSheet98 === "function") { const s2 = authoredStartSheet98; authoredStartSheet98 = function (wid) { note(wid); return s2.apply(this, arguments); }; }
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-newt],[data-pkstart]"); if (x) note(x.dataset.newt || x.dataset.pkstart); }, true);
+  function inject(sh) {
+    if (!sh || sh.querySelector(".sim184opt")) return;
+    const txt = sh.textContent || "";
+    if (!/你想怎么玩|你想怎麼玩|How do you want to play/.test(txt)) return;
+    let wid = SIM.wid && Date.now() - SIM.at < 15000 ? SIM.wid : null;
+    if (!wid) { const g = sh.querySelector("[data-b98go]"); if (g) wid = g.dataset.b98go.split("|")[0]; }
+    if (!wid || !wd(wid)) return;
+    const has = !!storyThread(wid);
+    const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
+      '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
+      (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
+      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费", "First " + FREE + " turns free every day") + '</small></div>';
+    const st = sh.querySelector(".sheet-card .stack");
+    if (st) st.insertAdjacentHTML("afterend", html);
+    else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
+  }
+  try {
+    const go = () => { const dev = document.getElementById("dev") || document.body; new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList && n.classList.contains("sheet")) setTimeout(() => inject(n), 0); }).observe(dev, { childList: true }); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184go]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    start(b.dataset.sim184go, b.dataset.sim184cont === "1");
+  }, true);
+
+  /* ---------- 对话页：状态条 + 背景 + 每日事件 ---------- */
+  try {
+    if (window.UI && typeof UI.add === "function") UI.add("sim184", th => {
+      if (!th || !th.sim) return;
+      const head = document.querySelector("#s-chat .chead"); if (!head) return;
+      let bar = head.querySelector(".sim184bar");
+      const t = LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
+      if (!bar) { head.insertAdjacentHTML("beforeend", '<div class="sim184bar"></div>'); bar = head.querySelector(".sim184bar"); }
+      if (bar.textContent !== "🎲 " + t) bar.textContent = "🎲 " + t;
+      const box = document.getElementById("cbImg");
+      if (th.sim.bg && box && box.dataset.scene !== th.sim.bg && box.dataset.sceneSrc !== th.sim.bg) setBg(th, th.sim.bg);
+      if (th.sim.evDay !== today()) setTimeout(() => dailyEvent(th), 400);
+    });
+    const st = document.createElement("style");
+    st.textContent = ".sim184bar{font-size:12px;opacity:.8;padding:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* ---------- 「…」菜单 ---------- */
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim184", "top", function () {
+      const th = S.threads[curT]; if (!th || !th.sim) return "";
+      return '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">' +
+        '<button class="opt" data-sim184m="restart"><span class="grow"><b>🎲 ' + LZ("重开一局自由模式", "Start a new free-mode run") + '</b></span></button>' +
+        '<button class="opt" data-sim184m="script"><span class="grow"><b>📖 ' + LZ("回到剧本模式", "Back to story mode") + '</b></span></button></div>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184m]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads[curT]; if (!th || !th.sim) return;
+    try { closeSheet(); } catch (_) {}
+    if (b.dataset.sim184m === "restart") start(th.sim.wid, false);
+    else { try { const ex = storyThread(th.sim.wid); if (ex) openThread(ex.id); else startSheet(th.sim.wid); } catch (_) {} }
+  }, true);
+})();
+
+/* ===== 2026-11-30 回复语言兜底（lang185）=====
+   老板：「中文就全中文，英文就全英文」。实测模型偶尔会在中文回复里夹一句英文动作、甚至一个韩文词（「당연히是我」）。
+   ⇒ 每次 AI 回复完，检查这一轮新出来的角色台词 / 动作 / 旁白：夹了别的语言的那几句，马上让模型按当前界面语言重写一遍再显示。
+   人名（Riven、Lucas…）不算夹杂；只有成句的外语或别的文字才改。所有剧情、聊天、自由模式都生效。 */
+(function () {
+  "use strict";
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const cur = () => { try { return CL() || "en"; } catch (_) { return "en"; } };
+  const HANGUL = /[가-힯]/, KANA = /[぀-ヿ]/, HAN = /[一-鿿]/;
+  const LATIN_SENT = /[A-Za-z]{2,}(?:[\s,'’-]+[A-Za-z]{2,}){3,}/; /* 连着 4 个以上英文单词才算一句英文，单个人名不算 */
+  function bad(txt, l) {
+    const s = String(txt || ""); if (!s) return false;
+    if (l === "zh") return HANGUL.test(s) || KANA.test(s) || LATIN_SENT.test(s);
+    if (l === "ja") return HANGUL.test(s) || (LATIN_SENT.test(s) && !KANA.test(s) && !HAN.test(s));
+    if (l === "ko") return KANA.test(s) || (HAN.test(s) && !HANGUL.test(s)) || (LATIN_SENT.test(s) && !HANGUL.test(s));
+    return HAN.test(s) || HANGUL.test(s) || KANA.test(s); /* en / es */
+  }
+  async function fix(th, from) {
+    const l = cur(), idx = [];
+    th.msgs.slice(from).forEach((m, i) => { if (m && m.who !== "me" && m.who !== "sys" && typeof m.txt === "string" && bad(m.txt, l)) idx.push(from + i); });
+    if (!idx.length) return;
+    let r = null;
+    try {
+      r = await ask("Rewrite each line ENTIRELY in " + (LN[l] || "English") + ". Keep the meaning, tone, the grammatical person (I / he) and every name exactly (names may stay as they are). Do not add or drop anything.\nLINES: " + JSON.stringify(idx.map(i => th.msgs[i].txt)) +
+        "\nReturn JSON {\"lines\":[...]} with the same number of lines in the same order.", { modelTier: "default", timeout: 20000, optional: true });
+    } catch (_) {}
+    const out = r && Array.isArray(r.lines) && r.lines.length === idx.length ? r.lines : null; if (!out) return;
+    let n = 0;
+    idx.forEach((i, k) => { const v = String(out[k] || "").trim(); if (v && !bad(v, l)) { th.msgs[i].txt = v; n++; } });
+    if (!n) return;
+    try { save(); } catch (_) {}
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+    try { track && track("lang185_fix", { n, l }); } catch (_) {}
+  }
+  /* 2026-11-30 老板截图：自由模式里连着三条「回覆暫時失敗，你的話已保留。請點重試。」
+     原因：人多（八位王子）时模型偶尔输出被截断、格式不对，这一轮就判失败。⇒ 失败时先自动再试一次（玩家看不到失败提示），第二次还不行才显示「请点重试」。 */
+  if (typeof reply === "function") {
+    const R0 = reply;
+    const once = async function (self, args) {
+      const th = args[0], from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      try { return await R0.apply(self, args); }
+      finally { try { if (th && Array.isArray(th.msgs) && th.msgs.length > from) fix(th, from); } catch (_) {} }
+    };
+    reply = async function (th, ctx, silent) {
+      const from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      const res = await once(this, arguments);
+      try {
+        const last = th && th.msgs && th.msgs[th.msgs.length - 1];
+        if (res === false && !silent && th.replyFailed && th.msgs.length > from && last && last.who === "sys" && last.k === "warn" && !(ctx && ctx._retry185)) {
+          th.msgs.pop(); th.replyFailed = false;
+          const rb = document.querySelector("[data-reply-retry]"); if (rb) rb.remove();
+          try { save(); if (curT === th.id) renderChat(); } catch (_) {}
+          await new Promise(r => setTimeout(r, 800));
+          try { track && track("reply_autoretry185", { wid: th.wid || (th.sim && th.sim.wid) || "" }); } catch (_) {}
+          return await once(this, [th, Object.assign({}, ctx || {}, { _retry185: 1 }), silent]);
+        }
+      } catch (_) {}
+      return res;
+    };
+  }
+})();
+
+/* ===== 2026-11-30 「我的作品」去掉假数据（real187）=====
+   老板截图：「Adrian Cole · 创建角色 · 47 次游玩 · 已赚 $0.11」问「这是真的吗」。
+   不是真的：老代码按「发布后过了多少分钟 × 1.7」编出游玩次数，再按次数算收益，右上角标着「演示数据」。
+   ⇒ 改成只显示真实数据：作品发布到社区的，显示服务器上的真实游玩次数；没发布的写「还没发布到社区，暂无游玩数据」。
+     不再显示编出来的收益和「演示数据」标签。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  let mine = null, at = 0;
+  async function load() {
+    if (mine && Date.now() - at < 120000) return mine;
+    at = Date.now();
+    /* 没登录 / 网络失败时也要有结果，不能一直显示「加载中」 */
+    try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || mine || []; } catch (_) { mine = mine || []; }
+    return mine || [];
+  }
+  const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
+  function fix() {
+    const scr = document.querySelector("#s-main") || document;
+    scr.querySelectorAll("span.xs.faint").forEach(x => { if (/^(演示数据|演示數據|Demo data|デモ数値|데모 수치|Cifras de demo)$/i.test(x.textContent.trim())) x.remove(); });
+    scr.querySelectorAll(".card p.xs.faint").forEach(p => {
+      if (p.dataset.real187) return;
+      const txt = p.textContent || "";
+      if (!p.dataset.kind187) { if (!/\$\d+\.\d\d\s*$/.test(txt)) return; p.dataset.kind187 = txt.split(" · ")[0]; }
+      const card = p.closest(".card"), title = card && card.querySelector("b") ? card.querySelector("b").textContent : "";
+      const kind = p.dataset.kind187;
+      const pub = (mine || []).find(m => norm(m.title) === norm(title) || norm((m.en && m.en.title) || "") === norm(title));
+      p.textContent = kind + " · " + (pub ? LZ((pub.plays || 0) + " 次游玩", (pub.plays || 0) + " plays") + (pub.status === "private" ? LZ("（🔒 仅自己可见）", " (🔒 only me)") : pub.status && pub.status !== "live" ? LZ("（审核中）", " (in review)") : "")
+        : (mine ? LZ("还没发布到社区，暂无游玩数据", "Not published to the community yet — no plays") : LZ("游玩数据加载中…", "Loading plays…")));
+      if (mine) p.dataset.real187 = "1";
+    });
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { fix(); } catch (_) {}
+    load().then(() => { try { fix(); } catch (_) {} });
+    return r;
+  };
+})();
+
+/* ===== 2026-11-30 搜索结果只放线上真实存在的剧（srch188）=====
+   老板截图：搜「冰场」出来一张《冰場之外》，图片不显示，标签还是老的（#慢熱 #運動戀愛）。
+   原因：搜索会把这台手机以前装过的官方剧也列进去；《冰场之外》已经不在线上（服务器作品列表里没有了），
+   手机里留的是旧副本 —— 封面链接已经失效，标签也是当时的老标签。
+   ⇒ 搜索时：本机装过、但线上已经没有的官方剧不再列出来；线上还在的，用线上最新的封面和标签。
+     已经在玩的进度不受影响（聊天列表里照常能打开）。 */
+(function () {
+  "use strict";
+  if (typeof renderDiscRes !== "function" || typeof allWorlds !== "function") return;
+  let live = null, at = 0, busy = null;
+  function load() {
+    if (live && Date.now() - at < 300000) return Promise.resolve(live);
+    if (busy) return busy;
+    busy = fetch("/api/works?limit=200&alllang=1").then(r => r.ok ? r.json() : null).then(j => {
+      if (j && Array.isArray(j.works)) { live = new Map(j.works.map(w => [w.id, w])); at = Date.now(); }
+      return live;
+    }).catch(() => live).finally(() => { busy = null; });
+    return busy;
+  }
+  load();
+  const official = w => !!(w && w.community && (w.official76 || w.bible98 || w.official));
+  const AW = allWorlds;
+  const R0 = renderDiscRes;
+  renderDiscRes = function () {
+    if (!live) { load().then(() => { try { if (document.getElementById("discRes")) R0.apply(this, arguments); } catch (_) {} }); }
+    const saved = allWorlds;
+    allWorlds = function () {
+      const L = AW.apply(this, arguments);
+      if (!live) return L;
+      return L.filter(w => !official(w) || live.has(w.community)).map(w => {
+        if (!official(w)) return w;
+        const s = live.get(w.community); if (!s) return w;
+        const tags = Array.isArray(s.tags) && s.tags.length ? s.tags : w.tags;
+        return Object.assign(Object.create(Object.getPrototypeOf(w)), w, { tags });
+      });
+    };
+    try { return R0.apply(this, arguments); }
+    finally {
+      allWorlds = saved;
+      try {
+        /* 线上封面：本机副本的封面失效时换成线上封面 */
+        if (live) document.querySelectorAll("#discRes [data-story]").forEach(b => {
+          const w = wd(b.dataset.story), s = w && live.get(w.community), img = b.querySelector(".art img");
+          if (s && s.cover && img && img.getAttribute("src") !== s.cover) img.setAttribute("src", s.cover);
+        });
+      } catch (_) {}
+    }
+  };
+})();
+
+/* ===== 2026-12-01 私密发布（priv190）=====
+   老板：「可以加一个私密发布嘛，方便测试调试一下」。
+   ⇒ 所有「发布到 MIRU」按钮上方加一个勾选框「仅自己可见」。勾上后发布请求带 private:true，服务器把作品存成 status='private'：
+     首页、发现、搜索、排行都只查 status='live'，所以别人看不到；作者自己在「我的作品」里照常能打开、能玩、能测试。
+     想正式公开时，取消勾选再点一次发布就行。勾选状态记在本机。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const on = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const set = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const say = m => { try { if (typeof toast === "function") toast(m); } catch (_) {} };
+  const F = window.fetch;
+  window.fetch = async function (u, o) {
+    try {
+      const url = typeof u === "string" ? u : (u && u.url) || "";
+      if (/\/api\/works(\?|$)/.test(url) && o && String(o.method || "").toUpperCase() === "POST" && typeof o.body === "string" && on()) {
+        const b = JSON.parse(o.body);
+        if (b && b.op === "publish") {
+          b.private = true;
+          const r = await F.call(this, u, Object.assign({}, o, { body: JSON.stringify(b) }));
+          try { r.clone().json().then(j => { if (j && j.status === "private") setTimeout(() => say(Z() ? "🔒 已私密发布：只有你自己能看到，在「我的作品」里打开测试" : "🔒 Published privately — only you can see it. Open it from My Works."), 600); }).catch(() => {}); } catch (_) {}
+          return r;
+        }
+      }
+    } catch (_) {}
+    return F.apply(this, arguments);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".priv190{display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:13px;line-height:1.5;opacity:.92;cursor:pointer;text-align:left}.priv190 input{margin-top:3px;flex:none}";
+  document.head.appendChild(css);
+  function inject() {
+    document.querySelectorAll("button").forEach(b => {
+      if (b.dataset.priv190) return;
+      const t = (b.textContent || "").trim();
+      if (!/(发布到 ?MIRU|發布到 ?MIRU|Publish to MIRU)/i.test(t)) return;
+      b.dataset.priv190 = "1";
+      const lab = document.createElement("label"); lab.className = "priv190";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on(); cb.onchange = () => set(cb.checked);
+      const sp = document.createElement("span");
+      sp.textContent = Z() ? "🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）" : "🔒 Only me (private publish for testing — hidden from Home, Discover and Search)";
+      lab.append(cb, sp);
+      b.parentNode && b.parentNode.insertBefore(lab, b);
+    });
+  }
+  let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(inject, 250); }).observe(document.documentElement, { childList: true, subtree: true });
+  inject();
+})();
+
+/* ===== 2026-12-01 创作页顶部「作者中心」入口（auth190）=====
+   老板截图（创作页）：「这里可以增加一个作者查看我的作品吗，原来在我的那里，是不是放在这里更合适」。
+   ⇒ 创作页最上面加一张「作者中心 · 我的作品」卡：显示发布到社区的作品数（公开 / 仅自己可见 / 审核中）和总游玩次数，
+     点一下滚到下面「我的作品」那一栏。「我的」页原来的入口不动。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  let mine = null, at = 0, busy = null;
+  function load() {
+    if (mine && Date.now() - at < 60000) return Promise.resolve(mine);
+    if (busy) return busy;
+    busy = (async () => { try { const r = await capi("/works?mine=1"); if (r && r.ok && r.j) { mine = r.j.works || []; at = Date.now(); } } catch (_) {} busy = null; return mine; })();
+    return busy;
+  }
+  const css = document.createElement("style");
+  css.textContent = ".auth190{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(158,123,255,.18),rgba(255,140,180,.10));color:inherit;text-align:left;cursor:pointer}.auth190 b{display:block;font-size:15px}.auth190 small{display:block;opacity:.75;font-size:12.5px;margin-top:2px}.auth190 i{font-style:normal;font-size:26px}.auth190 em{margin-left:auto;font-style:normal;opacity:.6}";
+  document.head.appendChild(css);
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
+  }
+  function paint() {
+    const sec = worksSec(); if (!sec) return;
+    const host = sec.closest(".sec"); const root = host && host.parentNode; if (!root || root.querySelector(".auth190")) return;
+    const b = document.createElement("button"); b.className = "auth190"; b.type = "button";
+    const ic = document.createElement("i"); ic.textContent = "📚";
+    const tx = document.createElement("span"); const h = document.createElement("b"); const s = document.createElement("small");
+    h.textContent = Z() ? "作者中心 · 我的作品" : "Creator Center · My Works";
+    const L = mine || [];
+    const pub = L.filter(x => x.status === "live").length, pri = L.filter(x => x.status === "private").length, rev = L.filter(x => x.status !== "live" && x.status !== "private").length;
+    const plays = L.reduce((a, x) => a + (Number(x.plays) || 0), 0);
+    s.textContent = mine == null ? (Z() ? "正在读取你发布的作品…" : "Loading your published works…")
+      : !L.length ? (Z() ? "还没有发布到社区的作品。写好之后点「发布到 MIRU」，可以先选仅自己可见" : "Nothing published yet. You can publish privately first to test.")
+      : (Z() ? ("公开 " + pub + " · 仅自己可见 " + pri + " · 审核中 " + rev + " · 共 " + plays + " 次游玩") : (pub + " public · " + pri + " private · " + rev + " in review · " + plays + " plays"));
+    tx.append(h, s); const em = document.createElement("em"); em.textContent = "›";
+    b.append(ic, tx, em);
+    b.onclick = () => { const x = worksSec(); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    root.insertBefore(b, root.firstChild);
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { paint(); } catch (_) {}
+    load().then(() => { try { const o = document.querySelector(".auth190"); if (o) o.remove(); paint(); } catch (_) {} });
+    return r;
+  };
+})();
+
+/* ===== 2026-12-01 回复长度按剧情自动切换 + 台词加粗短段落（len190）=====
+   老板：参考 Tipsy / 星野这类长回复，「按剧情自动切换：日常对话短、剧情节点中长、高光时刻长」，「排版也按你说的做」，再加一个玩家设置。
+   ⇒ 1) 每次 AI 回复前判断这一轮是什么时刻：
+        日常 → 2～4 段，每段短（聊天的来回感）；
+        剧情节点（刚换场景 / 刚出系统提示 / 玩家写了一大段）→ 4～7 段，旁白可以两三句；
+        高光（告白、吻、真相、分手、结局这类）→ 6～10 段，氛围和情绪写足。
+      2) 「…」菜单里加「回复长度：简短 / 适中 / 沉浸」。简短 = 永远短；适中 = 自动切换（默认）；沉浸 = 自动切换但整体再长一档。
+      3) 排版：角色说的话（引号里的）加粗；很长的旁白每两句断一段，手机上不会一整块。
+      不额外扣钻，只改提示词里的篇幅要求。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function" || typeof reply !== "function") return;
+  const K = "miru_len190";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const mode = () => { try { return localStorage.getItem(K) || "mid"; } catch (_) { return "mid"; } };
+  const setMode = v => { try { localStorage.setItem(K, v); } catch (_) {} };
+  const HL = /(告白|表白|喜欢你|爱你|吻|亲你|亲了|接吻|分手|真相|秘密|结局|求婚|在一起|我愿意|永别|别走|kiss|love you|i love|confess|truth|secret|break up|propose|marry|ending|stay with me|don't go)/i;
+  let cur = null;
+  function level(th) {
+    const m = mode(); if (m === "short") return 0;
+    let lv = 0;
+    try {
+      const L = (th && Array.isArray(th.msgs)) ? th.msgs : [];
+      let me = null, k = L.length - 1; for (; k >= 0; k--) if (L[k] && L[k].who === "me") { me = L[k]; break; }
+      const txt = String((me && me.txt) || "");
+      if (HL.test(txt)) lv = 2;
+      else {
+        const recent = L.slice(Math.max(0, L.length - 6));
+        const sceneTurn = recent.some(x => x && (x.who === "sys" || x.k === "scene" || x.k === "chapter" || x.k === "event"));
+        if (sceneTurn || txt.length >= (Z() ? 40 : 110)) lv = 1;
+      }
+      const tail = L.slice(Math.max(0, L.length - 3)).map(x => String((x && x.txt) || "")).join(" ");
+      if (lv < 2 && /(结局|最终章|ENDING|Ending|【结局)/.test(tail)) lv = 2;
+    } catch (_) {}
+    if (m === "long") lv = Math.min(2, lv + 1);
+    return lv;
+  }
+  const RULE = [
+    "beats: 2 to 4 items, each under 30 words. Keep it light and quick like texting back and forth; one short narration beat at most.",
+    "beats: 4 to 7 items, each under 42 words. This is a scene turn: narration beats may run two or three sentences (one sensory detail, one small physical action, emotion shown through the body).",
+    "beats: 6 to 10 items, each under 60 words. This is a key emotional moment: let it breathe. Rich narration with atmosphere and body language, the character's lines charged with feeling, a pause before the most important line. Still never write the user's actions or feelings."
+  ];
+  const TOK = [1200, 1900, 2700];
+  const A0 = ask;
+  ask = function (prompt, opts) {
+    try {
+      if (typeof prompt === "string" && /"beats"\s*:/.test(prompt) && /beats: \d+ to \d+ items, each under \d+ words;?/.test(prompt)) {
+        const lv = level(cur);
+        prompt = prompt.replace(/beats: \d+ to \d+ items, each under \d+ words;?/, RULE[lv] + " ");
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, TOK[lv]);
+        if (lv === 2) opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+        try { track && track("len190", { lv, m: mode() }); } catch (_) {}
+      }
+    } catch (_) {}
+    return A0.call(this, prompt, opts);
+  };
+  const R0 = reply;
+  reply = async function (th) { cur = th; try { return await R0.apply(this, arguments); } finally { if (cur === th) cur = null; } };
+
+  /* 设置：「…」菜单 */
+  const css = document.createElement("style");
+  css.textContent = ".len190{padding:6px 2px 10px}.len190 .ttl{font-size:12.5px;opacity:.7;margin:0 4px 6px}.len190 .row{display:flex;gap:8px}.len190 button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.len190 button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}.len190 small{display:block;font-size:11.5px;opacity:.65;margin:6px 4px 0}"
+    + "#msgs .bubble b.q190{font-weight:700}#msgs .bubble .p190{display:block;height:.55em}";
+  document.head.appendChild(css);
+  const LBL = () => Z() ? [["short", "简短"], ["mid", "适中"], ["long", "沉浸"]] : [["short", "Short"], ["mid", "Balanced"], ["long", "Immersive"]];
+  const HINT = () => ({ short: Z() ? "每次都短短几句，像聊天一样来回快" : "Always a few quick lines, like texting", mid: Z() ? "日常短、剧情节点中长、告白和结局这种高光时刻写长（推荐）" : "Short for everyday talk, longer at story turns and big moments (recommended)", long: Z() ? "整体更长、更像在看小说" : "Longer overall, more like reading a novel" })[mode()];
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "len190", "top", function () {
+    return '<div class="len190"><div class="ttl">' + (Z() ? "回复长度" : "Reply length") + '</div><div class="row">' +
+      LBL().map(([k, v]) => '<button data-len190="' + k + '" class="' + (mode() === k ? "on" : "") + '">' + v + '</button>').join("") + '</div><small>' + HINT() + '</small></div>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-len190]"); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    setMode(b.dataset.len190);
+    const box = b.closest(".len190"); if (box) { box.querySelectorAll("[data-len190]").forEach(x => x.classList.toggle("on", x === b)); const s = box.querySelector("small"); if (s) s.textContent = HINT(); }
+  }, true);
+
+  /* 排版：引号里的台词加粗；长旁白每两句断一段 */
+  const QRE = /(“[^”]{1,200}”|「[^」]{1,200}」|"[^"\n]{2,200}")/g;
+  function fmt(root) {
+    root.querySelectorAll("#msgs .m-row:not(.me) .bubble:not([data-l190])").forEach(bub => {
+      bub.dataset.l190 = "1";
+      const walker = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode && /^(B|STRONG|SMALL|BUTTON)$/.test(n.parentNode.nodeName)) || n.parentNode.closest(".bubn,.m-who") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(tn => {
+        const s = tn.nodeValue; if (!s || s.length < 4) return;
+        const hasQ = QRE.test(s); QRE.lastIndex = 0;
+        const sents = s.match(/[^。！？!?.…]+[。！？!?.…」”"]*/g) || [s];
+        const long = s.length > (/[一-鿿]/.test(s) ? 90 : 240) && sents.length >= 3;
+        if (!hasQ && !long) return;
+        const frag = document.createDocumentFragment();
+        const chunks = [];
+        if (long) { for (let i = 0; i < sents.length; i += 2) chunks.push(sents.slice(i, i + 2).join("")); } else chunks.push(s);
+        chunks.forEach((c, ci) => {
+          if (ci) frag.appendChild(Object.assign(document.createElement("span"), { className: "p190" }));
+          let last = 0; c.replace(QRE, (m, _g, off) => { if (off > last) frag.appendChild(document.createTextNode(c.slice(last, off))); const b = document.createElement("b"); b.className = "q190"; b.textContent = m; frag.appendChild(b); last = off + m.length; return m; });
+          if (last < c.length) frag.appendChild(document.createTextNode(c.slice(last)));
+        });
+        tn.parentNode.replaceChild(frag, tn);
+      });
+    });
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("len190", () => { try { fmt(document); } catch (_) {} });
+  let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { try { fmt(document); } catch (_) {} }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
