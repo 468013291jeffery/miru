@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="1156dfb2549c 2026-11-30T19:33Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="9a6b9b15149c 2026-11-30T19:41Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37007,7 +37007,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
 
   function castOf(th) {
     const w = th && th.wid && typeof wd === "function" ? wd(th.wid) : null;
-    const ids = (w && w.cast && w.cast.length) ? w.cast : [th && (th.cid || th.c)].filter(Boolean);
+    const ids = (th && th.cast && th.cast.length) ? th.cast : (w && w.cast && w.cast.length) ? w.cast : [th && (th.cid || th.c)].filter(Boolean); /* 自由模式的对话没有 wid，角色在 th.cast */
     return ids.filter(id => { const c = ch(id); return c && !ME.test(String(c.n || "")); }).slice(0, 12);
   }
   function open(th, pick) {
@@ -37135,6 +37135,144 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     return CB.apply(this, arguments);
   };
   if (window.UI && typeof UI.add === "function") UI.add("bg194", th => { try { if (th && th.sim && curT === th.id) { if (Array.isArray(th.sim.bgs) && th.sim.bgs.some(isChar)) th.sim.bgs = th.sim.bgs.filter(u => !isChar(u)); chatBgSet(); } } catch (_) {} });
+})();
+
+/* ===== 2026-12-01 自由模式「这一局的设定」+ 一键开局 + 自己的配角 + 可改的记忆（sim195）=====
+   老板：自由模式和别的平台编辑器比体验不够好 —— 按我说的三点改；另外编辑器里还要能设定「自己的配角，围绕自己转」。
+   1) 开局太慢 ⇒ 选身份弹窗最上面一个大按钮「⚡ 直接开始」，其它身份收进「换个身份」。
+   2) 能调的东西太散 ⇒ 「…」菜单最上面加「🎛 这一局的设定」，一个面板里改：我的身份、回复长度、角色性格、我的配角、
+      剧情走向、永远不能变的设定、TA 必须记住的事、回忆录（可改可删）。保存后从下一句开始生效。
+   3) 记忆不能直接改 ⇒ 回忆录每一卷都能改、能删；可以加「必须记住的事」，也可以写「别再提的事」。
+   另外按「定制春梦」那篇文章里女生们的吐槽加了几条默认规则：同一个小细节别反复提（冰美式）、名字和设定锁死、
+   不要把一句要求机械地套到每一句话上（「无奈又心疼地说」）、角色要有自己的脾气和情绪，不是无限包容。 */
+(function () {
+  "use strict";
+  const SIM = window.SIM184; if (!SIM || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+  const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
+
+  /* ---------- 1) 一键开局 ---------- */
+  if (typeof SIM.pick === "function") {
+    const P0 = SIM.pick;
+    SIM.pick = function (wid, cont) {
+      const r = P0.apply(this, arguments);
+      try {
+        const sh = document.querySelector(".sheet"); if (!sh || sh.querySelector(".s195go")) return r;
+        const box = sh.querySelector(".stack"); if (!box) return r;
+        const hasStory = !!box.querySelector('[data-sim190id="story"]');
+        const opts = [...box.querySelectorAll(".opt, .sim190cus")];
+        const go = document.createElement("button"); go.className = "btn btn-p s195go"; go.dataset.sim190id = hasStory ? "story" : "me";
+        go.style.cssText = "padding:14px;font-size:16px;font-weight:700;margin:4px 0 2px";
+        go.textContent = T("⚡ 直接开始", "⚡ Start now");
+        const more = document.createElement("button"); more.type = "button"; more.className = "s195more";
+        more.style.cssText = "background:none;border:0;color:inherit;opacity:.7;font-size:13.5px;padding:6px;text-decoration:underline";
+        more.textContent = T("换个身份 ▾", "Choose a different role ▾");
+        opts.forEach(o => { o.dataset.s195h = o.style.display || ""; o.style.display = "none"; });
+        const h3 = box.querySelector("h3"); if (h3) h3.textContent = T("🎲 自由模式", "🎲 Free mode");
+        const sub = document.createElement("p"); sub.style.cssText = "margin:0;font-size:13px;opacity:.7"; sub.textContent = T("没有剧本，AI 演整个世界。开始后在「…」→「🎛 这一局的设定」里随时改身份、配角、剧情走向。", "No script — the AI plays the whole world. Change your role, side characters and direction anytime in ⋯ → 🎛 This run's setup.");
+        (h3 || box.firstChild).after(sub); sub.after(go); go.after(more);
+        more.onclick = e => { e.preventDefault(); e.stopPropagation(); opts.forEach(o => { if (!o.classList.contains("sim190cus")) o.style.display = o.dataset.s195h; }); more.remove(); };
+      } catch (_) {}
+      return r;
+    };
+  }
+
+  /* ---------- 2) 设定写进提示词 ---------- */
+  const DEF_RULES = "Keep it alive: don't keep bringing back the same small detail, prop or preference (a favourite drink, a trip the player once mentioned) — mention such things only when they truly matter, and let old topics fade like real life. Names, family facts and established backstory never change. Never apply a style request mechanically to every line (if asked for 'a little helpless and tender', vary how it shows). Characters have their own moods, jealousy, pride and limits — they are not endlessly accommodating.";
+  function setupBlock(th) {
+    const s = th.s195 || {}, out = [];
+    if (s.dir) out.push("Story direction the player wants: " + s.dir);
+    if (s.locks) out.push("FACTS THAT MUST NEVER CHANGE: " + s.locks.split(/\n+/).map(x => x.trim()).filter(Boolean).join(" | "));
+    if (s.pins && s.pins.length) out.push("They must remember: " + s.pins.join(" | "));
+    if (s.forget && s.forget.length) out.push("Never bring these up again: " + s.forget.join(" | "));
+    const sup = (th.cast || []).map(id => ch(id)).filter(c => c && c.sup195);
+    if (sup.length) out.push("Side characters the player added to this world (real people here; bring them in naturally, the story revolves around the player): " + sup.map(c => c.n + " — " + LZs(c.role) + (LZs(c.vibe) ? "; " + LZs(c.vibe) : "")).join(" | "));
+    out.push(DEF_RULES);
+    return "PLAYER SETUP (highest priority): " + out.join(" ");
+  }
+  function inject(th) {
+    let s = String(th.setting || "").replace(/\n?PLAYER SETUP \(highest priority\):[^\n]*/g, "");
+    const b = setupBlock(th);
+    s = /\nLANGUAGE:/.test(s) ? s.replace(/(\nLANGUAGE:)/, "\n" + b + "$1") : s + "\n" + b;
+    th.setting = s;
+  }
+  const R0 = reply;
+  reply = async function (th) { try { if (th && th.sim) inject(th); } catch (_) {} return R0.apply(this, arguments); };
+
+  /* ---------- 3) 面板 ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".s195 h3{margin:2px 0 2px;font-size:17px}.s195 .sub{font-size:12.5px;opacity:.65;margin:0 0 10px}.s195 .sec{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 4px}.s195 .lab{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}.s195 .lab small{font-weight:400;opacity:.6}"
+    + ".s195 input,.s195 textarea,.s195 select{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:9px 10px;font:inherit;font-size:14px;margin:0 0 6px}.s195 textarea{min-height:58px}"
+    + ".s195 .row{display:flex;gap:8px}.s195 .row>*{flex:1}.s195 .seg button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.s195 .seg button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}"
+    + ".s195 .chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin:0 0 6px;font-size:13.5px}.s195 .chip span{flex:1;min-width:0}.s195 .chip button,.s195 .mini{background:none;border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:8px;padding:4px 9px;font-size:12.5px}"
+    + ".s195 .save{position:sticky;bottom:0;padding:10px 0 4px;background:inherit}.s195 .save button{width:100%;padding:13px;border-radius:12px;border:0;background:#9E7BFF;color:#fff;font-size:15px;font-weight:700}";
+  document.head.appendChild(css);
+
+  function panel(th) {
+    const s = th.s195 = th.s195 || {};
+    const lenM = (() => { try { return localStorage.getItem("miru_len190") || "mid"; } catch (_) { return "mid"; } })();
+    const sup = (th.cast || []).map(id => [id, ch(id)]).filter(x => x[1] && x[1].sup195);
+    const vols = (th.sim.vols || []);
+    const html = '<div class="s195"><h3>🎛 ' + T("这一局的设定", "This run's setup") + '</h3><p class="sub">' + T("只改这一局，保存后从下一句开始生效。", "Only this run. Applies from the next reply.") + '</p>'
+      + '<div class="sec"><div class="lab">' + T("我的身份", "My role") + '</div><input data-s195="pn" maxlength="20" placeholder="' + T("名字", "Name") + '" value="' + E((th.persona && th.persona.name) || "") + '"><input data-s195="you" maxlength="120" placeholder="' + T("一句话身份", "One-line role") + '" value="' + E(th.you || "") + '"></div>'
+      + '<div class="sec"><div class="lab">' + T("回复长度", "Reply length") + '</div><div class="row seg">' + [["short", T("简短", "Short")], ["mid", T("适中", "Balanced")], ["long", T("沉浸", "Immersive")]].map(([k, v]) => '<button data-s195len="' + k + '" class="' + (lenM === k ? "on" : "") + '">' + v + '</button>').join("") + '</div></div>'
+      + '<div class="sec"><div class="lab">' + T("角色性格", "Personalities") + '<button class="mini" data-t192open>' + T("调整 ›", "Adjust ›") + '</button></div><p class="sub" style="margin:0">' + T("更温柔、更霸道、更毒舌……每个角色单独调", "Gentler, bolder, sharper… per character") + '</p></div>'
+      + '<div class="sec"><div class="lab">' + T("我的配角", "My side characters") + '<small>' + T("围绕你转的人，最多 4 个", "People around you, up to 4") + '</small></div>'
+      + sup.map(([id, c]) => '<div class="chip"><span><b>' + E(c.n) + '</b> · ' + E(LZs(c.role)) + '</span><button data-s195del="' + E(id) + '">' + T("移除", "Remove") + '</button></div>').join("")
+      + (sup.length < 4 ? '<div class="row"><input data-s195="sn" maxlength="12" placeholder="' + T("名字", "Name") + '"><select data-s195="sg"><option value="f">' + T("女", "F") + '</option><option value="m">' + T("男", "M") + '</option></select></div><input data-s195="sr" maxlength="40" placeholder="' + T("和我的关系，例如：我的闺蜜 / 前男友 / 经纪人", "Relation to me, e.g. my best friend / ex / manager") + '"><input data-s195="sp" maxlength="80" placeholder="' + T("性格一句话，例如：嘴硬心软，总替我出头", "Personality in one line") + '"><button class="mini" data-s195add>＋ ' + T("加入这个配角", "Add this character") + '</button>' : '')
+      + '</div>'
+      + '<div class="sec"><div class="lab">' + T("剧情走向", "Story direction") + '</div><textarea data-s195="dir" maxlength="300" placeholder="' + T("例：慢热，先暧昧拉扯，第 3 天以后才确定关系；多一点吃醋", "e.g. slow burn, flirt first, only together after day 3; more jealousy") + '">' + E(s.dir || "") + '</textarea></div>'
+      + '<div class="sec"><div class="lab">' + T("永远不能变的设定", "Facts that never change") + '<small>' + T("一行一条", "one per line") + '</small></div><textarea data-s195="locks" maxlength="500" placeholder="' + T("例：他父母双亡\n我的名字叫林夏，不许改", "e.g. his parents are gone\nmy name is Lin Xia") + '">' + E(s.locks || "") + '</textarea></div>'
+      + '<div class="sec"><div class="lab">' + T("TA 必须记住的事", "They must remember") + '<small>' + T("一行一条", "one per line") + '</small></div><textarea data-s195="pins" maxlength="500">' + E((s.pins || []).join("\n")) + '</textarea>'
+      + '<div class="lab">' + T("别再提的事", "Never bring up again") + '</div><textarea data-s195="forget" maxlength="300" placeholder="' + T("例：冰美式；去韩国旅行", "e.g. iced americano; the Korea trip") + '">' + E((s.forget || []).join("\n")) + '</textarea></div>'
+      + '<div class="sec"><div class="lab">' + T("回忆录", "Memoir") + '<small>' + T("可以改、可以删", "edit or delete") + '</small></div>'
+      + (vols.length ? vols.map((v, i) => '<div class="lab" style="font-weight:400;font-size:12.5px;margin:4px 0">' + T("第 " + (i + 1) + " 卷", "Vol. " + (i + 1)) + (v.title ? " · " + E(v.title) : "") + '<button class="mini" data-s195vdel="' + i + '">' + T("删除", "Delete") + '</button></div><textarea data-s195vol="' + i + '" maxlength="600">' + E(v.txt || "") + '</textarea>').join("") : '<p class="sub">' + T("每聊 10 轮左右自动记一卷", "A volume is written every ~10 turns") + '</p>')
+      + '</div><div class="save"><button data-s195save>' + T("保存", "Save") + '</button></div></div>';
+    sheet(html, d => {
+      const q = k => d.querySelector('[data-s195="' + k + '"]');
+      const val = k => String((q(k) || {}).value || "").trim();
+      const lines = k => val(k).split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 12);
+      d.querySelectorAll("[data-s195len]").forEach(b => b.onclick = () => { try { localStorage.setItem("miru_len190", b.dataset.s195len); } catch (_) {} d.querySelectorAll("[data-s195len]").forEach(x => x.classList.toggle("on", x === b)); });
+      const keep = () => { s.dir = val("dir"); s.locks = val("locks"); s.pins = lines("pins"); s.forget = lines("forget"); };
+      d.querySelectorAll("[data-s195del]").forEach(b => b.onclick = () => { keep(); th.cast = (th.cast || []).filter(x => x !== b.dataset.s195del); try { save(); } catch (_) {} panel(th); });
+      d.querySelectorAll("[data-s195vdel]").forEach(b => b.onclick = () => { keep(); th.sim.vols.splice(+b.dataset.s195vdel, 1); try { save(); } catch (_) {} panel(th); });
+      const add = d.querySelector("[data-s195add]"); if (add) add.onclick = () => {
+        const n = val("sn"); if (!n) { try { toast(T("先写名字", "Write a name first")); } catch (_) {} return; }
+        keep();
+        const id = "u" + Date.now(), r = val("sr"), p = val("sp"), g = (q("sg") || {}).value === "m" ? "m" : "f";
+        S.mine = S.mine || {}; S.mine.chars = S.mine.chars || {};
+        S.mine.chars[id] = { n, g, age: 24, sup195: true, by: "me", pal: ["#8E7CC3", "#1B1520"], role: { zh: r, en: r }, vibe: { zh: p, en: p }, looks: { zh: "", en: "" }, v: { pitch: 1, rate: 1 } };
+        th.cast = (th.cast || []).concat(id);
+        try { save(); } catch (_) {}
+        try { toast(T(n + " 加入了这个世界", n + " joined this world")); } catch (_) {}
+        panel(th);
+      };
+      const sv = d.querySelector("[data-s195save]"); if (sv) sv.onclick = () => {
+        keep();
+        const pn = val("pn"), you = val("you");
+        th.persona = th.persona || {}; if (pn) th.persona.name = pn; if (you) th.you = you;
+        d.querySelectorAll("[data-s195vol]").forEach(t => { const v = th.sim.vols[+t.dataset.s195vol]; if (v) v.txt = String(t.value || "").slice(0, 600); });
+        try { inject(th); save(); } catch (_) {}
+        try { closeSheet(); toast(T("已保存，从下一句开始生效", "Saved — applies from the next reply")); } catch (_) {}
+        try { track && track("sim195", { sup: (th.cast || []).filter(id => (ch(id) || {}).sup195).length }); } catch (_) {}
+      };
+    });
+  }
+  window.SIM195 = { panel: () => { const th = cur(); if (th) panel(th); } };
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim195", "top", function () {
+    if (!cur()) return "";
+    return '<button class="opt" data-s195open style="margin-bottom:8px"><span class="grow"><b>🎛 ' + T("这一局的设定", "This run's setup") + '</b><br><small style="opacity:.65">' + T("身份、配角、剧情走向、记忆……都在这里改", "Role, side characters, direction, memory — all here") + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-s195open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = cur(); if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => panel(th), 200);
+  }, true);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
