@@ -35403,6 +35403,67 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   }, true);
 })();
 
+/* ===== 2026-12-01 剧本模式里「沉浸」也很短 + 男主头像人脸居中（len193 / face193）=====
+   1) 老板：回复长度选了「沉浸」，剧本里聊还是很短。
+      查到：len190 只认自由聊天提示词里的「beats: N to M items」那一句；剧本模式的自由对话（CTX.talk）写的是「2–4 beats，这条规则优先」，
+      而且那一句早被别的补丁改写过，len190 根本没匹配上 ⇒ 永远 2–4 条。
+      ⇒ len190 没生效的提示词，这里再补一次：把「2–4 beats」换成对应档位，并在最后加一句「玩家自己选的篇幅，优先于前面所有长度规则」。
+   2) 老板：男主一排的头像「人脸要在正中间，能看清整张脸」。
+      查到：头像会在本地找脸再居中（face147），但作品素材放在另一个域名（Vercel Blob），图片没带跨域标记 ⇒ 读不了像素、找不到脸，
+      退回到「按全身立绘」的放大方式，于是只看到额头和眼睛。
+      ⇒ 这类头像换成带跨域标记重新加载一次，找脸就能成功，脸会放到圆圈正中。 */
+(function () {
+  "use strict";
+  /* ---- 1. 剧本模式的篇幅 ---- */
+  if (typeof ask === "function") {
+    const HL = /(告白|表白|喜欢你|爱你|吻|亲你|接吻|分手|真相|秘密|结局|求婚|在一起|我愿意|别走|kiss|love you|confess|truth|secret|break up|propose|ending|don't go)/i;
+    const RULE = [
+      "2 to 4 beats, each under 30 words — light and quick.",
+      "4 to 7 beats; narration beats may run two or three sentences (a sensory detail, a small physical action, emotion shown through the body); dialogue lines carry real feeling.",
+      "6 to 10 beats; rich narration with atmosphere and body language, the character's lines charged with feeling, a pause before the most important line. Still never write the player's actions or feelings."
+    ];
+    const N = ["2–4", "4–7", "6–10"], TOK = [1200, 2000, 2800];
+    const A1 = ask;
+    ask = function (prompt, opts) {
+      try {
+        if (typeof prompt === "string" && /"beats"\s*:/.test(prompt) && !/beats: \d+ to \d+ items, each under \d+ words/.test(prompt)) {
+          let m = "mid"; try { m = localStorage.getItem("miru_len190") || "mid"; } catch (_) {}
+          let lv = 0;
+          try {
+            const th = S.threads && S.threads[curT], L = (th && th.msgs) || [];
+            let me = ""; for (let k = L.length - 1; k >= 0; k--) if (L[k] && L[k].who === "me") { me = String(L[k].txt || ""); break; }
+            lv = HL.test(me) ? 2 : (me.length >= 40 ? 1 : 0);
+          } catch (_) {}
+          if (m === "long") lv = Math.min(2, lv + 1);
+          if (m === "short") lv = 0;
+          if (lv > 0 || m === "short") {
+            prompt = prompt.replace(/\b2[–-]4 beats\b/g, N[lv] + " beats") + "\n\nLENGTH — the player's own setting; this overrides every earlier length rule: " + RULE[lv];
+            opts = Object.assign({}, opts || {});
+            opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, TOK[lv]);
+            if (lv === 2) opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+          }
+        }
+      } catch (_) {}
+      return A1.call(this, prompt, opts);
+    };
+  }
+  /* ---- 2. 头像找脸：跨域图片带上跨域标记重新加载 ---- */
+  const SEL = ".ld101c img, .rkpod .av img, .rrow .av img, .rkbias .av img";
+  function fix(img) {
+    try {
+      if (img.dataset.face193 || img.crossOrigin) return;
+      const u = img.getAttribute("src") || ""; if (!/^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(u)) return;
+      img.dataset.face193 = "1"; img.crossOrigin = "anonymous";
+      img.addEventListener("error", function back() { img.removeEventListener("error", back); img.removeAttribute("crossorigin"); img.src = u; });
+      img.src = u + (u.includes("?") ? "&" : "?") + "cors=1";
+    } catch (_) {}
+  }
+  const scan = () => { try { document.querySelectorAll(SEL).forEach(fix); } catch (_) {} };
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  setTimeout(scan, 600);
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
