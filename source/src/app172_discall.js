@@ -1021,3 +1021,45 @@
     };
   }
 })();
+
+/* ===== 2026-11-30 「我的作品」去掉假数据（real187）=====
+   老板截图：「Adrian Cole · 创建角色 · 47 次游玩 · 已赚 $0.11」问「这是真的吗」。
+   不是真的：老代码按「发布后过了多少分钟 × 1.7」编出游玩次数，再按次数算收益，右上角标着「演示数据」。
+   ⇒ 改成只显示真实数据：作品发布到社区的，显示服务器上的真实游玩次数；没发布的写「还没发布到社区，暂无游玩数据」。
+     不再显示编出来的收益和「演示数据」标签。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  let mine = null, at = 0;
+  async function load() {
+    if (mine && Date.now() - at < 120000) return mine;
+    at = Date.now();
+    try { const r = await capi("/works?mine=1"); if (r && r.ok && r.j) mine = r.j.works || []; } catch (_) {}
+    return mine || [];
+  }
+  const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
+  function fix() {
+    const scr = document.querySelector("#s-main") || document;
+    scr.querySelectorAll("span.xs.faint").forEach(x => { if (/^(演示数据|演示數據|Demo data|デモ数値|데모 수치|Cifras de demo)$/i.test(x.textContent.trim())) x.remove(); });
+    scr.querySelectorAll(".card p.xs.faint").forEach(p => {
+      if (p.dataset.real187) return;
+      const txt = p.textContent || "";
+      if (!p.dataset.kind187) { if (!/\$\d+\.\d\d\s*$/.test(txt)) return; p.dataset.kind187 = txt.split(" · ")[0]; }
+      const card = p.closest(".card"), title = card && card.querySelector("b") ? card.querySelector("b").textContent : "";
+      const kind = p.dataset.kind187;
+      const pub = (mine || []).find(m => norm(m.title) === norm(title) || norm((m.en && m.en.title) || "") === norm(title));
+      p.textContent = kind + " · " + (pub ? LZ((pub.plays || 0) + " 次游玩", (pub.plays || 0) + " plays") + (pub.status && pub.status !== "live" ? LZ("（审核中）", " (in review)") : "")
+        : (mine ? LZ("还没发布到社区，暂无游玩数据", "Not published to the community yet — no plays") : LZ("游玩数据加载中…", "Loading plays…")));
+      if (mine) p.dataset.real187 = "1";
+    });
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { fix(); } catch (_) {}
+    load().then(() => { try { fix(); } catch (_) {} });
+    return r;
+  };
+})();
