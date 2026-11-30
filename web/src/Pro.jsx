@@ -233,10 +233,44 @@ function Cast({ p, upd }) {
           <F label="边界"><input value={c.boundary || ''} onChange={e => set(i, 'boundary', e.target.value)} /></F>
           <F label="外貌（用于立绘）"><input value={c.looks || ''} onChange={e => set(i, 'looks', e.target.value)} /></F>
           <F label="单聊开场白"><input value={c.openingLine || ''} onChange={e => set(i, 'openingLine', e.target.value)} /></F>
+          <Eggs c={c} i={i} upd={upd} />
           <div className="prow"><button className="pbtn" disabled={busy === i} onClick={() => fill(i)}>{busy === i ? '补全中…' : '✨ AI 按我想要的角色生成 / 补全 · 💎' + PRICE.card}</button><button className="pbtn ghost sm" onClick={() => fixOld(i)}>剧本里还是旧名字？一键替换</button>{i > 0 && <button className="pbtn ghost" onClick={() => upd(x => (x.cast.splice(i, 1), x))}>删除</button>}</div>
         </div>
       ))}
       <button className="pbtn" onClick={() => upd(x => (x.cast.push({ ...blank().cast[0], key: 'c' + (x.cast.length + 1), name: '' }), x))}>＋ 添加角色</button>
+    </div>
+  );
+}
+
+/* 2026-12-01 老板：彩蛋由创作者在角色卡里设计，玩家付钻解锁，收入和平台五五分；玩家可以买断整个角色卡。
+   ⇒ 每个角色卡下面加「🥚 彩蛋」：标题（解锁前玩家能看到）、内容、价格、好感要求；再加一个买断价。发布时跟角色一起进 pack.characters。 */
+function Eggs({ c, i, upd }) {
+  const eg = c.eggs || [];
+  const put = f => upd(x => { const t = x.cast[i]; t.eggs = (t.eggs || []).map(e => ({ ...e })); f(t); return x; });
+  const NEED = ['不限', '熟起来', '暧昧', '摊牌', '在一起'];
+  return (
+    <div className="pbox" style={{ margin: '12px 0', display: 'grid', gap: 8 }}>
+      <b>🥚 彩蛋（玩家付钻解锁，收入你和平台五五分）</b>
+      <small className="dim">只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、他手机里那张照片背后的故事……玩家在剧里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。</small>
+      {eg.map((e, k) => (
+        <div key={k} style={{ display: 'grid', gap: 6, padding: '8px 0', borderTop: '1px solid rgba(255,255,255,.08)' }}>
+          <input placeholder="标题（解锁前玩家就能看到），例：他钱包里那张旧照片" value={e.title || ''} onChange={ev => { const v = ev.target.value.slice(0, 30); put(t => { t.eggs[k].title = v; }); }} />
+          <textarea rows={3} placeholder="内容（付钻解锁后才看到）" value={e.body || ''} onChange={ev => { const v = ev.target.value.slice(0, 1500); put(t => { t.eggs[k].body = v; }); }} />
+          <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+            <span className="dim">价格 💎</span>
+            <input type="number" min="1" max="50" value={e.price || 5} style={{ width: 72 }} onChange={ev => { const v = Math.max(1, Math.min(50, Number(ev.target.value) || 1)); put(t => { t.eggs[k].price = v; }); }} />
+            <span className="dim">好感要求</span>
+            <select value={e.need || 0} onChange={ev => { const v = Number(ev.target.value) || 0; put(t => { t.eggs[k].need = v; }); }}>{NEED.map((n, j) => <option key={j} value={j}>{n}</option>)}</select>
+            <button className="pbtn ghost sm" onClick={() => put(t => { t.eggs.splice(k, 1); })}>删除</button>
+          </div>
+        </div>
+      ))}
+      {eg.length < 8 && <div><button className="pbtn sm" onClick={() => put(t => { t.eggs.push({ title: '', body: '', price: 5, need: 0 }); })}>＋ 加一个彩蛋</button></div>}
+      <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+        <span className="dim">买断价 💎</span>
+        <input type="number" min="0" max="500" value={c.buyout || ''} placeholder="自动" style={{ width: 90 }} onChange={ev => { const v = ev.target.value; upd(x => { x.cast[i].buyout = v; return x; }); }} />
+        <small className="dim">玩家一次解锁这个角色的全部彩蛋（包括以后新加的）。留空 = 彩蛋总价 6 折，最少 10 💎。</small>
+      </div>
     </div>
   );
 }
@@ -948,7 +982,7 @@ function Publish({ p, upd, qa, script }) {
     const stale = langs.filter(l => !(p.tr && p.tr[l]) || p.tr[l].src !== script.length);
     if (stale.length && !window.__proForce) { window.__proForce = 1; return toast('这些语言版本还没翻译或剧本改过了：' + stale.map(l => LN[l]).join('、') + '。再点一次「发布」就先不带这些版本发布'); }
     window.__proForce = 0; setBusy('pub');
-    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '' })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
+    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '', eggs: (c.eggs || []).filter(e => e && e.title && e.body).slice(0, 8).map(e => ({ title: String(e.title).slice(0, 30), body: String(e.body).slice(0, 1500), price: Math.max(1, Math.min(50, Number(e.price) || 5)), need: Math.max(0, Math.min(4, Number(e.need) || 0)) })), buyout: Number(c.buyout) > 0 ? Math.min(500, Math.round(Number(c.buyout))) : undefined })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
     langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
     let author = ''; try { author = (P && P.persona && P.persona() || {}).name || ''; } catch (_) {}
     try {
