@@ -2061,7 +2061,8 @@
    ⇒ 剧里「…」菜单加「📇 角色档案」：每个角色一张档案卡 —— 立绘、身份、性格、说话方式、好感阶段、秘密（关系到「摊牌」免费解锁）、
      创作者放的彩蛋（标题和价格先看到，付钻看全文；可以要求好感到某个阶段才能买）、「买断 TA」一次解锁全部彩蛋（包括以后新加的）。
    彩蛋数据来自作品包 pack.characters[].eggs（Pro 编辑器「人物卡」里填），买断价 pack.characters[].buyout（没填 = 彩蛋总价 6 折，最少 10 💎）。
-   付钻走 spend()：在剧里花的钻会自动记到这部剧名下（promo use），用来给创作者结算。 */
+   付钻走服务器 /api/promo {op:'egg'}：价格按作品包里创作者填的来、从钱包扣钻、创作者自动分一半（五五分，官方作品不分）。
+   彩蛋来源（按顺序）：作品包 pack.characters[].eggs（Pro 编辑器）→ 角色卡 studio.eggs（角色工作室）→ 官方剧的 /art/official/<作品ID>.eggs.json。 */
 (function () {
   "use strict";
   if (typeof sheet !== "function") return;
@@ -2076,6 +2077,22 @@
   function packChars(id) {
     if (!cache[id]) cache[id] = (async () => { try { const r = await fetch("/api/works?id=" + encodeURIComponent(id)); if (!r.ok) return []; const j = await r.json(); const p = (j.work || j).pack || {}; return Array.isArray(p.characters) ? p.characters : []; } catch (_) { return []; } })();
     return cache[id];
+  }
+  const offC = {};
+  const offEggs = id => (offC[id] = offC[id] || fetch("/art/official/" + encodeURIComponent(id) + ".eggs.json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  async function buy(wid, name, k, n) {
+    let on = false; try { on = typeof capi === "function" && typeof cloudInfo === "function" && !!cloudInfo().token; } catch (_) {}
+    if (!on) { try { toast(T("登录后才能解锁彩蛋", "Sign in to unlock")); } catch (_) {} return false; }
+    if ((S.keys || 0) < n) { try { spend(n, "egg196"); } catch (_) {} return false; }
+    let r = null; try { r = await capi("/promo", { json: { op: "egg", wid, c: name, k: String(k), n } }); } catch (_) {}
+    const j = r && r.j;
+    if (r && r.ok && j && j.ok) {
+      if (typeof j.gems === "number") { S.keys = j.gems; try { cloudInfo().known = j.gems; } catch (_) {} try { document.querySelectorAll(".chip.num").forEach(x => { x.textContent = "💎 " + S.keys; }); } catch (_) {} }
+      return true;
+    }
+    if (r && r.status === 402) { try { if (typeof paySheet === "function") paySheet(); } catch (_) {} return false; }
+    try { toast(T("解锁没成功，没有扣钻，稍后再试", "Couldn't unlock — no diamonds were taken. Try again later")); } catch (_) {}
+    return false;
   }
   const workOf = th => { try { const w = wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? w.community : null; } catch (_) { return null; } };
   const own = () => (S.egg196 = S.egg196 || {});
@@ -2096,7 +2113,9 @@
     const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有角色档案", "No character files here")); } catch (_) {} return; }
     const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid), wid = workOf(th), name = String(c.n || "");
     const list = wid ? await packChars(wid) : [];
-    const pc = list.find(o => o && String(o.name || "") === name) || {};
+    let pc = list.find(o => o && String(o.name || "") === name) || {};
+    if (!(Array.isArray(pc.eggs) && pc.eggs.length) && c.studio && Array.isArray(c.studio.eggs) && c.studio.eggs.length) pc = { eggs: c.studio.eggs, buyout: c.studio.buyout, speech: pc.speech };
+    if (!(Array.isArray(pc.eggs) && pc.eggs.length) && wid) { const off = await offEggs(wid); if (off[name]) pc = Object.assign({ speech: pc.speech }, off[name]); }
     const eggs = (Array.isArray(pc.eggs) ? pc.eggs : []).filter(e => e && e.title).slice(0, 8);
     const st = typeof stageOf === "function" ? stageOf(th, cid) : 0, lv = Math.round((th.love && th.love[cid]) || 0), S5 = STG();
     const bought = !!(wid && own()[kB(wid, name)]);
@@ -2122,18 +2141,20 @@
       + '</div></div>';
     sheet(html, d => {
       d.querySelectorAll("[data-e196who]").forEach(b => b.onclick = () => open(th, b.dataset.e196who));
-      d.querySelectorAll("[data-e196buy]").forEach(b => b.onclick = () => {
+      d.querySelectorAll("[data-e196buy]").forEach(b => b.onclick = async () => {
         const k = +b.dataset.e196buy, e = eggs[k]; if (!e || !wid) return;
-        let ok = false; try { ok = spend(price(e), "egg196"); } catch (_) {}
+        b.disabled = true;
+        const ok = await buy(wid, name, k, price(e)); b.disabled = false;
         if (!ok) return;
         own()[kE(wid, name, k)] = Date.now(); try { save(); } catch (_) {}
         try { track && track("egg196", { w: wid, c: name, k, n: price(e) }); } catch (_) {}
         try { toast(T("解锁了：", "Unlocked: ") + e.title); } catch (_) {}
         open(th, cid);
       });
-      const all = d.querySelector("[data-e196all]"); if (all) all.onclick = () => {
+      const all = d.querySelector("[data-e196all]"); if (all) all.onclick = async () => {
         if (!wid) return; const n = buyPrice(pc);
-        let ok = false; try { ok = spend(n, "egg196_buy"); } catch (_) {}
+        all.disabled = true;
+        const ok = await buy(wid, name, "*", n); all.disabled = false;
         if (!ok) return;
         own()[kB(wid, name)] = Date.now(); try { save(); } catch (_) {}
         try { track && track("egg196_buy", { w: wid, c: name, n }); } catch (_) {}
@@ -2153,5 +2174,55 @@
     const th = S.threads && S.threads[curT]; if (!th) return;
     try { closeSheet(); } catch (_) {}
     setTimeout(() => open(th), 200);
+  }, true);
+})();
+
+/* ===== 2026-12-01 角色工作室也能放彩蛋（studio196）=====
+   老板：「只在专业模式里不行，很多用户自己会建角色卡，角色卡这边也要添上类似的内容。」
+   ⇒ 角色工作室的「模板」页最下面加「🥚 彩蛋」：标题、内容、价格、好感要求，最多 8 个；再加买断价。
+     跟角色一起存进 studio（发布到社区时一起带上），玩家在「📇 角色档案」里解锁，收入创作者和平台五五分（服务器 /api/promo op:'egg' 结算）。 */
+(function () {
+  "use strict";
+  if (typeof sdTplHTML !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const NEED = () => [T("不限", "Any"), T("熟起来", "Friendly"), T("暧昧", "Flirting"), T("摊牌", "Confession"), T("在一起", "Together")];
+  const css = document.createElement("style");
+  css.textContent = ".sd196{margin-top:4px}.sd196 .sd6egg{border:1px solid rgba(240,183,126,.3);border-radius:12px;padding:10px;margin:0 0 10px;background:rgba(240,183,126,.04)}.sd196 .sd6egg input,.sd196 .sd6egg textarea,.sd196 .sd6egg select{width:100%;box-sizing:border-box;margin:0 0 6px}"
+    + ".sd196 .sd6row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}.sd196 .sd6row input{width:72px!important;margin:0!important}.sd196 .sd6row select{width:auto!important;margin:0!important}.sd196 .sd6del{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:8px;padding:4px 9px;font-size:12px}";
+  document.head.appendChild(css);
+  function html() {
+    if (!window.SD && typeof SD === "undefined") return "";
+    const sd = SD; if (!sd) return "";
+    const eg = Array.isArray(sd.eggs) ? sd.eggs : (sd.eggs = []);
+    return '<div class="sdsec">🥚 ' + T("彩蛋（玩家付钻解锁，收入你和平台五五分）", "Easter eggs (players unlock with diamonds — 50/50 with you)") + '</div>'
+      + '<div class="sd196"><p class="xs faint" style="margin:0 0 8px;line-height:1.5">' + T("只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、手机里那张照片背后的故事……玩家在聊天里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。", "Hidden content only this character has. Players see the title and price in 📇 Character files and pay to read it. Up to 8.") + '</p>'
+      + eg.map((e, k) => '<div class="sd6egg"><input data-sd196="' + k + ':title" maxlength="30" placeholder="' + E(T("标题（解锁前玩家能看到）", "Title (visible before unlocking)")) + '" value="' + E(e.title || "") + '">'
+        + '<textarea data-sd196="' + k + ':body" rows="3" maxlength="1500" placeholder="' + E(T("内容（付钻解锁后才看到）", "Content (after unlocking)")) + '">' + E(e.body || "") + '</textarea>'
+        + '<div class="sd6row"><span>' + T("价格 💎", "Price 💎") + '</span><input type="number" min="1" max="50" data-sd196="' + k + ':price" value="' + E(e.price || 5) + '"><span>' + T("好感要求", "Needs") + '</span><select data-sd196="' + k + ':need">' + NEED().map((n, j) => '<option value="' + j + '"' + ((+e.need || 0) === j ? " selected" : "") + '>' + n + '</option>').join("") + '</select><button class="sd6del" data-sd196del="' + k + '">' + T("删除", "Delete") + '</button></div></div>').join("")
+      + (eg.length < 8 ? '<button class="btn btn-g btn-sm" data-sd196add="1">＋ ' + T("加一个彩蛋", "Add an egg") + '</button>' : "")
+      + '<div class="field" style="margin-top:10px"><label>' + T("买断价 💎（玩家一次解锁全部彩蛋，含以后新加的；留空 = 总价 6 折，最少 10）", "Buyout 💎 (all eggs incl. future ones; empty = 60% of total, min 10)") + '</label><input type="number" min="0" max="500" data-sd196="buyout" value="' + E(sd.buyout || "") + '" placeholder="' + E(T("自动", "Auto")) + '"></div></div>';
+  }
+  const TP = sdTplHTML;
+  sdTplHTML = function () { let h = TP.apply(this, arguments); try { h += html(); } catch (_) {} return h; };
+  const put = (x, v) => {
+    const sd = SD; if (!sd) return; sd.eggs = Array.isArray(sd.eggs) ? sd.eggs : [];
+    const f = x.dataset.sd196;
+    if (f === "buyout") { sd.buyout = Math.max(0, Math.min(500, Math.round(Number(v) || 0))) || ""; return; }
+    const [k, key] = f.split(":"); const e = sd.eggs[+k]; if (!e) return;
+    if (key === "price") e.price = Math.max(1, Math.min(50, Math.round(Number(v) || 1)));
+    else if (key === "need") e.need = Math.max(0, Math.min(4, Number(v) || 0));
+    else if (key === "title") e.title = String(v).slice(0, 30);
+    else if (key === "body") e.body = String(v).slice(0, 1500);
+  };
+  document.addEventListener("input", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
+  document.addEventListener("change", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("[data-sd196add],[data-sd196del]"); if (!a || typeof SD === "undefined" || !SD) return;
+    e.preventDefault(); e.stopPropagation();
+    SD.eggs = Array.isArray(SD.eggs) ? SD.eggs : [];
+    if (a.dataset.sd196add) SD.eggs.push({ title: "", body: "", price: 5, need: 0 }); else SD.eggs.splice(+a.dataset.sd196del, 1);
+    try { sdRender(1); } catch (_) {}
   }, true);
 })();
