@@ -163,7 +163,11 @@ module.exports = L.wrap(async (req, res) => {
       assets: pkgQA ? { coverage: pkgQA.coverage, missing: pkgQA.missing, unused: pkgQA.unused, warnings: pkgQA.warnings } : null,
     } : L.structureQA(w.pack);
     const prev = await sql('SELECT status FROM works WHERE id=$1', [w.id || '']);
-    const status = s.err.length || cfg.community_auto_live === false || (prev[0] && ['rejected', 'takedown'].includes(prev[0].status)) ? 'pending' : 'live';
+    /* 2026-12-01 私密发布（老板：「加一个私密发布，方便测试调试」）：作者勾「仅自己可见」→ status='private'。
+       所有公开列表只查 status='live'，所以私密作品不会出现在首页 / 发现 / 搜索；作者本人在「我的作品」里照常能打开（GET ?id= 允许作者看非 live 作品）。
+       被驳回 / 下架过的作品仍然先进审核。 */
+    const priv = b.private === true || w.private === true;
+    const status = (prev[0] && ['rejected', 'takedown'].includes(prev[0].status)) ? 'pending' : priv ? 'private' : (s.err.length || cfg.community_auto_live === false) ? 'pending' : 'live';
     const me = await sql('SELECT name, email FROM users WHERE id=$1', [u.uid]);
     const author = (b.authorName || (me[0] && (me[0].name || (me[0].email || '').split('@')[0])) || 'creator').slice(0, 40);
     const id = w.id && /^w_[a-z0-9]+$/.test(w.id) ? w.id : L.newId('w_');
