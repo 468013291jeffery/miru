@@ -959,3 +959,47 @@
     else { try { const ex = storyThread(th.sim.wid); if (ex) openThread(ex.id); else startSheet(th.sim.wid); } catch (_) {} }
   }, true);
 })();
+
+/* ===== 2026-11-30 回复语言兜底（lang185）=====
+   老板：「中文就全中文，英文就全英文」。实测模型偶尔会在中文回复里夹一句英文动作、甚至一个韩文词（「당연히是我」）。
+   ⇒ 每次 AI 回复完，检查这一轮新出来的角色台词 / 动作 / 旁白：夹了别的语言的那几句，马上让模型按当前界面语言重写一遍再显示。
+   人名（Riven、Lucas…）不算夹杂；只有成句的外语或别的文字才改。所有剧情、聊天、自由模式都生效。 */
+(function () {
+  "use strict";
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const cur = () => { try { return CL() || "en"; } catch (_) { return "en"; } };
+  const HANGUL = /[가-힯]/, KANA = /[぀-ヿ]/, HAN = /[一-鿿]/;
+  const LATIN_SENT = /[A-Za-z]{2,}(?:[\s,'’-]+[A-Za-z]{2,}){3,}/; /* 连着 4 个以上英文单词才算一句英文，单个人名不算 */
+  function bad(txt, l) {
+    const s = String(txt || ""); if (!s) return false;
+    if (l === "zh") return HANGUL.test(s) || KANA.test(s) || LATIN_SENT.test(s);
+    if (l === "ja") return HANGUL.test(s) || (LATIN_SENT.test(s) && !KANA.test(s) && !HAN.test(s));
+    if (l === "ko") return KANA.test(s) || (HAN.test(s) && !HANGUL.test(s)) || (LATIN_SENT.test(s) && !HANGUL.test(s));
+    return HAN.test(s) || HANGUL.test(s) || KANA.test(s); /* en / es */
+  }
+  async function fix(th, from) {
+    const l = cur(), idx = [];
+    th.msgs.slice(from).forEach((m, i) => { if (m && m.who !== "me" && m.who !== "sys" && typeof m.txt === "string" && bad(m.txt, l)) idx.push(from + i); });
+    if (!idx.length) return;
+    let r = null;
+    try {
+      r = await ask("Rewrite each line ENTIRELY in " + (LN[l] || "English") + ". Keep the meaning, tone and every name exactly (names may stay as they are). Actions and narration in third person. Do not add or drop anything.\nLINES: " + JSON.stringify(idx.map(i => th.msgs[i].txt)) +
+        "\nReturn JSON {\"lines\":[...]} with the same number of lines in the same order.", { modelTier: "default", timeout: 20000, optional: true });
+    } catch (_) {}
+    const out = r && Array.isArray(r.lines) && r.lines.length === idx.length ? r.lines : null; if (!out) return;
+    let n = 0;
+    idx.forEach((i, k) => { const v = String(out[k] || "").trim(); if (v && !bad(v, l)) { th.msgs[i].txt = v; n++; } });
+    if (!n) return;
+    try { save(); } catch (_) {}
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+    try { track && track("lang185_fix", { n, l }); } catch (_) {}
+  }
+  if (typeof reply === "function") {
+    const R0 = reply;
+    reply = async function (th) {
+      const from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      try { return await R0.apply(this, arguments); }
+      finally { try { if (th && Array.isArray(th.msgs) && th.msgs.length > from) fix(th, from); } catch (_) {} }
+    };
+  }
+})();
