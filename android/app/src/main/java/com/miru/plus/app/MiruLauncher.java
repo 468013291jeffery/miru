@@ -76,6 +76,8 @@ public class MiruLauncher extends LauncherActivity {
             if (u != null && u.getQueryParameter("av") == null) u = u.buildUpon().appendQueryParameter("av", String.valueOf(BuildConfig.VERSION_CODE)).build();
             /* 2026-11-28 渠道：play / aptoide。网页按这个决定充值走 Google Play 还是 Aptoide 结算 */
             if (u != null && u.getQueryParameter("st") == null) u = u.buildUpon().appendQueryParameter("st", BuildConfig.STORE).build();
+            /* 2026-12-01 hub=1：这个安装包有原生「App 设置」页（miru-app://settings），网页「我的」里显示入口 */
+            if (u != null && u.getQueryParameter("hub") == null) u = u.buildUpon().appendQueryParameter("hub", "1").build();
         } catch (Throwable ignore) {}
         return u;
     }

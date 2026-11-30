@@ -12,4 +12,11 @@ public class MiruApp extends Application {
         super.attachBaseContext(base);
         try { CrashLog.install(this, base); } catch (Throwable ignore) {}
     }
+
+    /** 2026-12-01 每日剧情提醒：建好通知频道，按玩家设置排好闹钟（默认每天 20:00，可在原生「App 设置」页关掉或改时间） */
+    @Override
+    public void onCreate() {
+        super.onCreate();
+        try { Reminder.ensureChannel(this); Reminder.schedule(this); } catch (Throwable ignore) {}
+    }
 }
