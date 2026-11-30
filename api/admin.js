@@ -168,7 +168,7 @@ module.exports = L.wrap(async (req, res) => {
   if (r === 'user') {
     if (req.method === 'GET') {
       if (!need('users')) return; const id = String(q.id || '');
-      const u = (await sql('SELECT u.*, w.gems, w.plus_until, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
+      const u = (await sql('SELECT u.*, w.gems, w.plus_until, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name=\'seen\' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name=\'seen\' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
       if (!u) return L.bad(res, '用户不存在', 404);
       const [ledger, works, assets, orders, reportsBy, st, days] = await Promise.all([
         sql('SELECT id, delta, reason, balance, at FROM ledger WHERE user_id=$1 ORDER BY id DESC LIMIT 100', [id]),
