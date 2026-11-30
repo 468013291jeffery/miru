@@ -35464,6 +35464,34 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   setTimeout(scan, 600);
 })();
 
+/* ===== 2026-12-01 自由模式背景有黑边（bg194）=====
+   老板截图：《五位冠军》自由模式，背景是 Dante 的立绘，只占左边七成，右边一条黑边。
+   查到：自由模式的对话不算「官方剧」，每次有人说话，背景逻辑就退回到「说话人立绘双人模式」（.duo，图片宽 78%、右侧渐隐 → 黑边），
+   而且旧的自由模式背景列表把 m128_char_… 这类人物立绘也当成了场景图。
+   ⇒ 自由模式的背景只跟场景走：永远用这一局的场景图，不切成说话人立绘；当前背景如果是人物立绘，换成第一张真正的场景图。 */
+(function () {
+  "use strict";
+  if (typeof chatBgSet !== "function" || typeof sceneBg !== "function") return;
+  const isChar = u => /char|portrait|avatar/i.test(String(u || "").split("/").pop());
+  const CB = chatBgSet;
+  chatBgSet = function (who, pose) {
+    const th = S.threads && S.threads[curT];
+    if (th && th.sim) {
+      try {
+        if (!th.sim.bg || isChar(th.sim.bg)) { const alt = (th.sim.bgs || []).find(u => !isChar(u)); if (alt) th.sim.bg = alt; }
+        const k = th.sim.bg ? "sim184:" + th.sim.bg : null;
+        if (k) (window.SCENE_FILES = window.SCENE_FILES || {})[k] = th.sim.bg;
+        const box = document.getElementById("cbImg");
+        if (box && box.classList.contains("duo")) { box.classList.remove("duo"); box.dataset.scene = ""; [...box.children].forEach(x => x.remove()); }
+        sceneBg(th, k);
+      } catch (_) {}
+      return;
+    }
+    return CB.apply(this, arguments);
+  };
+  if (window.UI && typeof UI.add === "function") UI.add("bg194", th => { try { if (th && th.sim && curT === th.id) { if (Array.isArray(th.sim.bgs) && th.sim.bgs.some(isChar)) th.sim.bgs = th.sim.bgs.filter(u => !isChar(u)); chatBgSet(); } } catch (_) {} });
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
