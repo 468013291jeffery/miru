@@ -1295,8 +1295,9 @@
   /* 排版：引号里的台词加粗；长旁白每两句断一段 */
   const QRE = /(“[^”]{1,200}”|「[^」]{1,200}」|"[^"\n]{2,200}")/g;
   function fmt(root) {
-    root.querySelectorAll("#msgs .m-row:not(.me) .bubble:not([data-l190])").forEach(bub => {
+    root.querySelectorAll("#msgs .bubble:not([data-l190])").forEach(bub => {
       bub.dataset.l190 = "1";
+      if (bub.closest(".m-row.me,.pkme")) return; /* 玩家自己的话不动；沉浸阅读模式的旁白框（.m-box.ctx）没有 .m-row 外层，也要处理 */
       const walker = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode && /^(B|STRONG|SMALL|BUTTON)$/.test(n.parentNode.nodeName)) || n.parentNode.closest(".bubn,.m-who") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
       const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
       nodes.forEach(tn => {
