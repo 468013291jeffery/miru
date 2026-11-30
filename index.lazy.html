@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="734541f7cb5a 2026-11-30T21:30Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="540840ac1dcc 2026-11-30T21:46Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37629,6 +37629,61 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const R = renderCreate;
     renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} setTimeout(() => { try { paint(); } catch (_) {} }, 600); return r; };
   }
+})();
+
+/* ===== 2026-12-01 成人内容那边完全不加载 AdSense（ads199）=====
+   AdSense 审核没过（「需要符合 AdSense 计划政策」），原因大概率是站里有 18+ 内容 —— AdSense 不允许广告出现在成人内容旁边。
+   老板定：成人内容那边完全不加载 AdSense。
+   ⇒ 「成人场景」= 正在看 / 玩的作品标了 18+（w.adult76 / w.adult）：剧情聊天、自由模式、作品详情页。
+     · 在成人场景里：AdSense 脚本不加载（等回到全年龄页面再加载）；页面上已有的广告位、自动广告、插页广告全部隐藏；
+       看广告领钻（adBreak）也不弹，直接按「广告没准备好」处理。
+     · 全年龄页面照常。 */
+(function () {
+  "use strict";
+  const isAdultW = w => !!(w && (w.adult76 || w.adult === true || w.adult76 === 1));
+  let lastW = null;
+  ["openStory", "storyPage"].forEach(fn => { try { const F = window[fn] || eval(fn); if (typeof F !== "function") return; const W = function (id) { lastW = id; return F.apply(this, arguments); }; try { eval(fn + " = W"); } catch (_) { window[fn] = W; } } catch (_) {} });
+  const visible = id => { const e = document.getElementById(id); return !!(e && !e.hidden && e.offsetParent !== null); };
+  function adultNow() {
+    try {
+      if (visible("s-chat")) {
+        const th = S.threads && S.threads[curT]; if (!th) return false;
+        if (isAdultW(wd(th.wid || (th.sim && th.sim.wid)))) return true;
+        const c = ch((th.cast || [])[0]); if (c && c.w && isAdultW(wd(c.w))) return true;
+        return false;
+      }
+      if ((visible("s-story") || visible("s-play")) && lastW && isAdultW(wd(lastW))) return true;
+    } catch (_) {}
+    return false;
+  }
+  window.__adultNow199 = adultNow;
+  /* 1) 成人场景里不插 AdSense 脚本；回到全年龄页面再补插 */
+  let pending = null;
+  try {
+    const AC = Node.prototype.appendChild;
+    Node.prototype.appendChild = function (n) {
+      try { if (n && n.tagName === "SCRIPT" && /adsbygoogle\.js/.test(n.src || "") && adultNow()) { pending = { host: this, n }; return n; } } catch (_) {}
+      return AC.apply(this, arguments);
+    };
+    setInterval(() => { try { if (pending && !adultNow()) { const p = pending; pending = null; AC.call(p.host, p.n); } } catch (_) {} }, 1500);
+  } catch (_) {}
+  /* 2) 成人场景里隐藏所有广告元素 */
+  const css = document.createElement("style");
+  css.textContent = "html.noads199 ins.adsbygoogle,html.noads199 .google-auto-placed,html.noads199 iframe[id^='aswift'],html.noads199 iframe[src*='googlesyndication'],html.noads199 iframe[src*='doubleclick'],html.noads199 [id^='google_ads_iframe'],html.noads199 .adsbygoogle-noablate{display:none!important;visibility:hidden!important}";
+  document.head.appendChild(css);
+  const tick = () => { try { document.documentElement.classList.toggle("noads199", adultNow()); } catch (_) {} };
+  setInterval(tick, 1000);
+  if (window.UI && typeof UI.add === "function") UI.add("ads199", tick);
+  /* 3) 成人场景里不弹看广告（插页 / 激励） */
+  const wrap = () => {
+    const B = window.adBreak; if (typeof B !== "function" || B.__ads199) return;
+    const W = function (o) {
+      if (adultNow()) { try { o && typeof o.adBreakDone === "function" && o.adBreakDone({ breakStatus: "notReady", breakType: o.type }); } catch (_) {} return; }
+      return B.apply(this, arguments);
+    };
+    W.__ads199 = 1; window.adBreak = W;
+  };
+  wrap(); setInterval(wrap, 3000);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
