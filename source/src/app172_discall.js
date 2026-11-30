@@ -743,3 +743,214 @@
   /* 已经缓存过的首页列表里没有它：清一下缓存时间，下次进首页 / 发现页重新取 */
   try { if (typeof OFFF94 !== "undefined") OFFF94.at = 0; if (typeof OFF89 !== "undefined") OFF89.at = 0; } catch (_) {}
 })();
+
+/* ===== 2026-11-30 自由模式 · 模拟器（sim184）=====
+   老板：「按照方案做，所有的剧都支持，以后每上一部剧自动支持」。
+   ⇒ 每部剧的「你想怎么玩？」里都多一个「🎲 自由模式」：没有固定剧本和选项，AI 当旁白兼这部剧的所有角色，玩家想做什么就打什么。
+   · 自动支持：世界设定直接从这部剧现有的资料拼出来（剧名、简介、玩家身份、地点、人物卡、背景图），新上的剧不用另外写任何东西。
+   · 两种开局：从头开始；或接着我的剧本进度（剧本里最近发生的事带进来）。
+   · 一致性：沿用现有的群聊引擎（人物卡、记忆、关系值、时间地点都在提示词里），外加自由模式规则。
+   · 每日事件：每天第一次进来，按这部剧的设定发生一件新事。
+   · 收费：每天前 30 轮自由模式免费（不扣次数）；之后和剧情聊天一样，每轮扣 1 次 AI 次数，不另外扣钻（避免重复收费）。
+   · 「…」菜单：重开一局、回到剧本模式。 */
+(function () {
+  "use strict";
+  const FREE = 30;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const L = o => { try { return Lz(o) || ""; } catch (_) { return typeof o === "string" ? o : ""; } };
+  const SIM = { wid: null, at: 0, free: false };
+  window.SIM184 = SIM;
+
+  /* ---------- 每天免费轮数 ---------- */
+  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  const freeLeft = () => Math.max(0, FREE - cnt().n);
+
+  /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
+  function youId(w) {
+    try { if (w.bible98 && typeof bOf98 === "function" && typeof cid98 === "function") { const b = bOf98(w); if (b && b.player) return cid98(w.id, b.player.key); } } catch (_) {}
+    if (typeof w.you94 === "string") return w.you94;
+    if (w.pack && typeof w.pack.pov === "string" && ch(w.pack.pov)) return w.pack.pov;
+    return null;
+  }
+  function castOf(w) {
+    const me = youId(w), seen = new Set(), out = [];
+    [].concat(w.leads || [], w.cast || []).forEach(id => { if (id && id !== me && !seen.has(id) && ch(id)) { seen.add(id); out.push(id); } });
+    return out.slice(0, 8);
+  }
+  function places(w) {
+    const out = [];
+    try { (w.pack && w.pack.chapters || []).forEach(c => { const p = L(c.place) || L(c.t); if (p) out.push(p); }); } catch (_) {}
+    try { if (w.bible98 && typeof bOf98 === "function") { const b = bOf98(w); (b && b.chapters || []).forEach(c => { const p = L(c.place) || L(c.title); if (p) out.push(p); }); } } catch (_) {}
+    return [...new Set(out)].slice(0, 12);
+  }
+  function storyThread(wid) { return Object.values(S.threads || {}).filter(t => t && t.wid === wid && !t.sim && (t.msgs || []).length).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; }
+  function recap(th) {
+    if (!th) return "";
+    return th.msgs.slice(-16).map(m => { const who = m.who === "me" ? LZ("我", "Me") : m.who === "n" ? "" : ((ch(m.who) || {}).n || ""); return (who ? who + "：" : "") + String(m.txt || "").replace(/\s+/g, " ").slice(0, 120); }).join("\n").slice(0, 1400);
+  }
+  function setting(w, from) {
+    const pl = places(w);
+    return [
+      "FREE MODE — a sandbox inside the story \"" + L(w.title) + "\". There is NO fixed script and NO choice menu: the player can do or say anything, go anywhere, talk to anyone.",
+      "WORLD: " + L(w.premise),
+      pl.length ? "PLACES IN THIS WORLD: " + pl.join("; ") : "",
+      from ? "WHERE THE STORY ALREADY IS (continue from here, keep these facts):\n" + from : "",
+      "RULES: You are the narrator, the world and every other character. Keep each character's personality, relationships and everything that already happened consistent. Never write the player's words, actions, thoughts or decisions. Every reply moves something: new information, someone arrives, the place or time changes, or a small event happens — then hand the moment back to the player. Do not reveal the original story's ending. Intimacy only when the player clearly asks for it.",
+      Z() ? "LANGUAGE: write EVERY line — speech, actions and narration — in Simplified Chinese; actions in third person (他…), never in English." : "LANGUAGE: write every line — speech, actions and narration — in English; actions in third person."
+    ].filter(Boolean).join("\n");
+  }
+
+  /* ---------- 背景图：用这部剧已有的封面 / 场景图 ---------- */
+  async function bgList(w) {
+    let A = {};
+    try { if (w.community && typeof off94Assets === "function") A = (await off94Assets(w.community)) || {}; } catch (_) {}
+    /* 场景图的命名各剧不一样（bg_ch01_s1 / m128_c01_s01 / BG01…）：凡是图片、又不是人物 / 插图 / 封面的，都当场景图 */
+    const keys = Object.keys(A).filter(k => typeof A[k] === "string" && /\.(jpe?g|png|webp)(\?|$)/i.test(A[k]) && !/^(char|cg|avatar|icon|poster|cover|home)/i.test(k));
+    const list = keys.sort().map(k => A[k]);
+    const cover = A.cover || A.poster || (S.art && S.art[w.id]) || "";
+    if (cover && /^(https?:|\/|art\/|data:)/.test(cover)) list.unshift(cover);
+    return list.filter(Boolean).slice(0, 60);
+  }
+  function setBg(th, url) {
+    if (!url) return; const key = "sim184:" + url;
+    (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+    try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+  }
+  function bgForPlace(th) {
+    const list = th.sim.bgs || []; if (!list.length) return;
+    const p = String(th.status && th.status.place || ""); if (!p || p === th.sim.place) return;
+    th.sim.place = p; let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    setBg(th, list[1 + (h % Math.max(1, list.length - 1))] || list[0]);
+  }
+
+  /* ---------- 开一局 ---------- */
+  async function start(wid, cont) {
+    const w = wd(wid); if (!w) return;
+    try { closeSheet(); } catch (_) {}
+    try { toast(LZ("正在布置这个世界…", "Setting up the world…")); } catch (_) {}
+    const cast = castOf(w); if (!cast.length) { toast(LZ("这部剧的角色还没准备好，请先开始一次剧本模式", "This story's cast isn't ready yet — start it once in story mode first")); return; }
+    const from = cont ? recap(storyThread(wid)) : "";
+    const now = Date.now(), p = (typeof persona === "function" ? persona() : {}) || {};
+    const th = { id: "s:" + wid + ":" + now, kind: "group", wid: null, cast, title: L(w.title) + LZ(" · 自由", " · Free"), msgs: [], love: {}, rounds: 0,
+      status: { time: "", place: "", mood: {} }, tasks: {}, mem: [], created: now, at: now,
+      setting: setting(w, from), you: L(w.you).replace(/\s*·\s*$/, "") || LZ("你自己", "yourself"),
+      sim: { wid, day: 1, evDay: today(), bgs: [], bg: "", place: "", cont: !!cont } };
+    cast.forEach(c => { try { loveWrite(th, c, 0, "sim184:init", { absolute: 5 }); } catch (_) {} });
+    th.persona = Object.assign({}, p);
+    let op = null;
+    try {
+      op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
+        "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(p) : (p.name || "")) +
+        "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
+        "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + (Z() ? "Simplified Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+    } catch (_) {}
+    const text = (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
+    if (op && op.time) th.status.time = String(op.time).slice(0, 30);
+    if (op && op.place) th.status.place = String(op.place).slice(0, 40);
+    th.msgs.push({ who: "n", k: "act", txt: text, at: Date.now() });
+    S.threads[th.id] = th; save();
+    try { th.sim.bgs = await bgList(w); } catch (_) {}
+    openThread(th.id);
+    setBg(th, th.sim.bgs[0]); th.sim.place = th.status.place; save();
+    try { track && track("sim184_start", { wid, cont: !!cont }); } catch (_) {}
+  }
+
+  /* ---------- 每日事件 ---------- */
+  async function dailyEvent(th) {
+    const d = today(); if (!th.sim || th.sim.evDay === d) return; th.sim.evDay = d; th.sim.day = (th.sim.day || 1) + 1; save();
+    let r = null;
+    try {
+      r = await ask("FREE MODE daily event for an interactive romance story.\n" + th.setting + "\nCAST: " + th.cast.map(id => (ch(id) || {}).n).join(", ") +
+        "\nRECENT:\n" + th.msgs.slice(-8).map(m => String(m.txt || "").slice(0, 120)).join("\n") +
+        "\nA new day begins. Write ONE short narration (2-3 sentences) of something new that happens today because of this world and these people (a visitor, a secret slipping out, an invitation, trouble). End on a hook. Do not write the player's actions." +
+        "\nReturn JSON {\"event\":\"...\"} in " + (Z() ? "Simplified Chinese" : "English") + ".", { modelTier: "default", timeout: 25000, optional: true });
+    } catch (_) {}
+    if (!r || !r.event) return;
+    th.msgs.push({ who: "n", k: "act", txt: LZ("【第 " + th.sim.day + " 天】", "[Day " + th.sim.day + "] ") + String(r.event), at: Date.now() }); th.at = Date.now(); save();
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+  }
+
+  /* ---------- 回复：沿用现有群聊引擎，只管免费轮数和背景 ---------- */
+  if (typeof reply === "function") {
+    const R0 = reply;
+    reply = async function (th, ctx) {
+      if (!th || !th.sim) return R0.apply(this, arguments);
+      const user = ctx && ctx.kind === "user";
+      if (user) { const c = cnt(); c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
+      try { return await R0.apply(this, arguments); }
+      finally { SIM.free = false; try { bgForPlace(th); save(); } catch (_) {} }
+    };
+  }
+  if (typeof useUnits === "function") { const U0 = useUnits; useUnits = function () { if (SIM.free) return true; return U0.apply(this, arguments); }; }
+  if (typeof aiGate === "function") { const A0 = aiGate; aiGate = function () { if (SIM.free) return true; try { const th = S.threads[curT]; if (th && th.sim && freeLeft() > 0) return true; } catch (_) {} return A0.apply(this, arguments); }; }
+
+  /* ---------- 入口：每部剧的「你想怎么玩？」里加「🎲 自由模式」 ---------- */
+  const note = wid => { if (wid) { SIM.wid = wid; SIM.at = Date.now(); } };
+  if (typeof startSheet === "function") { const s0 = startSheet; startSheet = function (wid) { note(wid); return s0.apply(this, arguments); }; }
+  if (typeof start98 === "function") { const s1 = start98; start98 = function (wid) { note(wid); return s1.apply(this, arguments); }; }
+  if (typeof authoredStartSheet98 === "function") { const s2 = authoredStartSheet98; authoredStartSheet98 = function (wid) { note(wid); return s2.apply(this, arguments); }; }
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-newt],[data-pkstart]"); if (x) note(x.dataset.newt || x.dataset.pkstart); }, true);
+  function inject(sh) {
+    if (!sh || sh.querySelector(".sim184opt")) return;
+    const txt = sh.textContent || "";
+    if (!/你想怎么玩|你想怎麼玩|How do you want to play/.test(txt)) return;
+    let wid = SIM.wid && Date.now() - SIM.at < 15000 ? SIM.wid : null;
+    if (!wid) { const g = sh.querySelector("[data-b98go]"); if (g) wid = g.dataset.b98go.split("|")[0]; }
+    if (!wid || !wd(wid)) return;
+    const has = !!storyThread(wid);
+    const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
+      '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
+      (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
+      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费", "First " + FREE + " turns free every day") + '</small></div>';
+    const st = sh.querySelector(".sheet-card .stack");
+    if (st) st.insertAdjacentHTML("afterend", html);
+    else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
+  }
+  try {
+    const go = () => { const dev = document.getElementById("dev") || document.body; new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList && n.classList.contains("sheet")) setTimeout(() => inject(n), 0); }).observe(dev, { childList: true }); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184go]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    start(b.dataset.sim184go, b.dataset.sim184cont === "1");
+  }, true);
+
+  /* ---------- 对话页：状态条 + 背景 + 每日事件 ---------- */
+  try {
+    if (window.UI && typeof UI.add === "function") UI.add("sim184", th => {
+      if (!th || !th.sim) return;
+      const head = document.querySelector("#s-chat .chead"); if (!head) return;
+      let bar = head.querySelector(".sim184bar");
+      const t = LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
+      if (!bar) { head.insertAdjacentHTML("beforeend", '<div class="sim184bar"></div>'); bar = head.querySelector(".sim184bar"); }
+      if (bar.textContent !== "🎲 " + t) bar.textContent = "🎲 " + t;
+      const box = document.getElementById("cbImg");
+      if (th.sim.bg && box && box.dataset.scene !== th.sim.bg && box.dataset.sceneSrc !== th.sim.bg) setBg(th, th.sim.bg);
+      if (th.sim.evDay !== today()) setTimeout(() => dailyEvent(th), 400);
+    });
+    const st = document.createElement("style");
+    st.textContent = ".sim184bar{font-size:12px;opacity:.8;padding:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* ---------- 「…」菜单 ---------- */
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim184", "top", function () {
+      const th = S.threads[curT]; if (!th || !th.sim) return "";
+      return '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">' +
+        '<button class="opt" data-sim184m="restart"><span class="grow"><b>🎲 ' + LZ("重开一局自由模式", "Start a new free-mode run") + '</b></span></button>' +
+        '<button class="opt" data-sim184m="script"><span class="grow"><b>📖 ' + LZ("回到剧本模式", "Back to story mode") + '</b></span></button></div>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184m]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads[curT]; if (!th || !th.sim) return;
+    try { closeSheet(); } catch (_) {}
+    if (b.dataset.sim184m === "restart") start(th.sim.wid, false);
+    else { try { const ex = storyThread(th.sim.wid); if (ex) openThread(ex.id); else startSheet(th.sim.wid); } catch (_) {} }
+  }, true);
+})();
