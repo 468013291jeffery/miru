@@ -127,6 +127,24 @@ async function saveCfg(sql, v, who) {
   return cfg(sql);
 }
 
+/* 2026-12-01 彩蛋 / 买断角色卡：收入创作者和平台五五分（产品定）。
+   玩家解锁彩蛋走服务器 {op:'egg'}：价格按作品包里创作者填的来（不信客户端）、从钱包扣钻、记一条 egg_buy 事件；
+   创作者应得 = 自己作品被买的钻石总数的一半（向下取整，零头留着凑下次），已发的看 ledger 里 key 以 eggshare: 开头的记录，不会重复发。
+   官方作品（作者 miru）和作者自己买自己的不分成。 */
+async function settleEggs(sql, author) {
+  if (!author) return;
+  const s = (await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1", [author]))[0];
+  const due = Math.floor(Number(s && s.n) / 2);
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  const add = due - paid;
+  if (add > 0) await W.apply(sql, author, add, 'egg_share', 'eggshare:' + author + ':' + due);
+}
+async function eggStats(sql, author) {
+  const rows = await sql("SELECT props->>'wid' AS wid, count(*)::int AS sold, COALESCE(sum((props->>'n')::int),0)::int AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1 GROUP BY 1 ORDER BY 3 DESC LIMIT 50", [author]);
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  return { works: rows, sold: rows.reduce((a, r) => a + r.sold, 0), gross: rows.reduce((a, r) => a + r.n, 0), paid };
+}
+
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db();
@@ -165,6 +183,42 @@ module.exports = L.wrap(async (req, res) => {
     const loop = await sql("SELECT 1 FROM events WHERE name='promo_bind' AND user_id=$1 AND props->>'promoter'=$2 LIMIT 1", [promoter, u.uid]); if (loop.length) return L.send(res, 200, { ok: false, why: 'loop' });
     await ev(sql, u.uid, 'promo_bind', { promoter, wid: okWid(b.wid), days: c.days });
     return L.send(res, 200, { ok: true });
+  }
+  if (b.op === 'egg') {
+    const wid = okWid(b.wid), name = String(b.c || '').slice(0, 40), k = String(b.k == null ? '' : b.k).slice(0, 2);
+    if (!wid || !name || !/^(\d|\*)$/.test(k)) return L.bad(res, 'bad egg');
+    const w = (await sql('SELECT author, pack FROM works WHERE id=$1', [wid]))[0];
+    let n = Math.trunc(Number(b.n)), author = null;
+    if (w) {
+      let pk = w.pack; if (typeof pk === 'string') { try { pk = JSON.parse(pk); } catch (_) { pk = {}; } }
+      let pc = ((pk && Array.isArray(pk.characters)) ? pk.characters : []).find(x => x && String(x.name || '') === name);
+      if (!(pc && Array.isArray(pc.eggs) && pc.eggs.length) && pk && pk.chars && typeof pk.chars === 'object') {
+        /* 「角色工作室」发布的角色卡：彩蛋存在角色的 studio 里 */
+        const sc = Object.values(pk.chars).find(x => x && String(x.n || '') === name);
+        if (sc && sc.studio && Array.isArray(sc.studio.eggs)) pc = { eggs: sc.studio.eggs, buyout: sc.studio.buyout };
+      }
+      const eggs = pc && Array.isArray(pc.eggs) ? pc.eggs.filter(e => e && e.title) : [];
+      const pr = e => Math.max(1, Math.min(50, Math.round(Number(e && e.price) || 5)));
+      if (eggs.length) {
+        if (k === '*') n = Number(pc.buyout) > 0 ? Math.min(500, Math.round(Number(pc.buyout))) : Math.max(10, Math.round(eggs.reduce((a, e) => a + pr(e), 0) * 0.6));
+        else { const e = eggs[+k]; if (!e) return L.bad(res, 'no such egg'); n = pr(e); }
+        if (w.author && w.author !== 'miru' && w.author !== u.uid) author = w.author;
+      }
+    }
+    if (!(n > 0 && n <= 500)) return L.bad(res, 'bad price');
+    const r = await W.apply(sql, u.uid, -n, ('egg:' + wid).slice(0, 40), ('egg:' + u.uid + ':' + wid + ':' + name + ':' + k).slice(0, 180));
+    if (!r) { const g = await sql('SELECT gems FROM wallet WHERE user_id=$1', [u.uid]); return L.send(res, 402, { ok: false, error: 'not enough diamonds', gems: g[0] ? g[0].gems : 0 }); }
+    if (r.code) return L.send(res, r.code, Object.assign({ ok: false }, r));
+    if (!r.dup) {
+      await ev(sql, u.uid, 'egg_buy', { wid, c: name, k, n, author });
+      await ev(sql, u.uid, 'promo_use', { wid, n, why: k === '*' ? 'egg196_buy' : 'egg196' });
+      if (author) await settleEggs(sql, author);
+    }
+    return L.send(res, 200, { ok: true, gems: r.gems, dup: !!r.dup, n });
+  }
+  if (req.method === 'GET' && q.r === 'egg') {
+    await settleEggs(sql, u.uid);
+    return L.send(res, 200, Object.assign({ ok: true, share: 0.5 }, await eggStats(sql, u.uid)));
   }
   if (b.op === 'use') {
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 40);
