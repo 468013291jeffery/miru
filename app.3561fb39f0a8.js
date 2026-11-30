@@ -35282,6 +35282,127 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   });
 })();
 
+/* ===== 2026-12-01 说话方式发布后失效 + 玩家调整角色性格（tune192）=====
+   1) 老板：创作者在「说话方式」里写了规则（例如每句前面带【状态：…】【心声：…】状态栏），测试聊天里有效，发布以后玩就没了。
+      查到：发布后安装角色时只带了 性格→vibe、身份→role、开场白→solo，「说话方式」「边界」被丢掉；
+      给 AI 的角色卡（castCard）里也根本没有「说话方式」这一栏；Pro 编辑器的剧本把说话方式拼在 CHAR 描述里，进了「外貌」那一栏。
+      ⇒ 安装后从作品的 pack.characters 把 speech / boundary 补回角色；剧本角色从描述里把「说话方式：…」拆出来；
+        角色卡里加一行「说话方式（创作者规定，格式要求也要照做）」，排在最后、优先级最高。
+   2) 老板：在聊天「…」菜单里加「调整角色性格」。
+      ⇒ 菜单加一行「🎭 调整 TA 的性格」：每个角色可以勾几个方向（更温柔 / 更霸道 / 更毒舌…）+ 自己写一句；
+        只对这一局生效，不改创作者的原始设定，可以随时恢复。 */
+(function () {
+  "use strict";
+  if (typeof castCard !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+
+  /* ---- 1. 说话方式 ---- */
+  function speechOf(c) {
+    if (c.speech94) return c.speech94;
+    const s = LZs(c.looks) + "；" + LZs(c.vibe);
+    const m = s.match(/说话方式[:：]\s*([\s\S]+?)(?=[；;]\s*(?:边界|外貌|性格)[:：]|$)/);
+    return m ? m[1].replace(/[；;]\s*$/, "").trim() : "";
+  }
+  async function fillSpeech() {
+    try {
+      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => w && w.community);
+      const seen = {};
+      for (const w of ws) {
+        if (seen[w.community]) continue; seen[w.community] = 1;
+        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue;
+        let j = null; try { const r = await fetch("/api/works?id=" + encodeURIComponent(w.community)); if (r.ok) j = await r.json(); } catch (_) {}
+        const p = j && ((j.work || j).pack); if (!p) continue;
+        const list = p.characters || [];
+        st[w.community] = 1;
+        if (!list.length) continue;
+        (allWorlds().filter(x => x && x.community === w.community)).forEach(x => (x.cast || []).forEach(cid => {
+          const c = S.mine && S.mine.chars && S.mine.chars[cid]; if (!c) return;
+          const n = String(c.n || "");
+          const k = list.find(o => o && String(o.name || "") === n);
+          if (!k) return;
+          if (k.speech) c.speech94 = String(k.speech).slice(0, 1200);
+          if (k.boundary) c.bound94 = String(k.boundary).slice(0, 400);
+        }));
+        try { save(); } catch (_) {}
+        await new Promise(r => setTimeout(r, 120));
+      }
+    } catch (_) {}
+  }
+  setTimeout(fillSpeech, 4000);
+  try { if (typeof installWork === "function") { const IW = installWork; installWork = async function (id) { const r = await IW.apply(this, arguments); try { if (S.tune192s) delete S.tune192s[id]; fillSpeech(); } catch (_) {} return r; }; } } catch (_) {}
+
+  /* ---- 2. 玩家这一局的性格调整 ---- */
+  const DIRS = () => [["soft", T("更温柔", "Gentler")], ["dom", T("更霸道", "More dominant")], ["tease", T("更毒舌", "Sharper tongue")], ["cling", T("更黏人", "Clingier")], ["cool", T("更克制冷淡", "Cooler, restrained")], ["bold", T("更主动", "Makes the first move")], ["shy", T("更害羞", "Shyer")], ["fun", T("更幽默", "Funnier")]];
+  const DIR_EN = { soft: "gentler and warmer", dom: "more dominant and possessive", tease: "sharper-tongued, more teasing", cling: "clingier, wants more contact", cool: "cooler and more restrained", bold: "takes the initiative more", shy: "shyer, gets flustered", fun: "funnier, more playful" };
+  const tuneOf = (th, cid) => (th && th.tune192 && th.tune192[cid]) || null;
+
+  const CC = castCard;
+  castCard = function (th, cid) {
+    let s = CC.apply(this, arguments);
+    try {
+      const c = ch(cid); if (!c) return s;
+      const sp = speechOf(c);
+      if (sp) s += " How he talks — the creator's rules, follow them exactly every reply, including any required format (status lines, inner-voice tags, brackets, length): " + sp.replace(/\s+/g, " ") + ".";
+      if (c.bound94) s += " Boundaries set by the creator: " + String(c.bound94).replace(/\s+/g, " ") + ".";
+      const t = tuneOf(th, cid);
+      if (t && ((t.d && t.d.length) || t.note)) s += " PLAYER'S ADJUSTMENT for this playthrough (apply it, but stay recognisably the same person with the same history): " + [(t.d || []).map(k => DIR_EN[k]).filter(Boolean).join(", "), t.note ? "\"" + String(t.note).slice(0, 200) + "\"" : ""].filter(Boolean).join("; ") + ".";
+    } catch (_) {}
+    return s;
+  };
+
+  const css = document.createElement("style");
+  css.textContent = ".t192 h3{margin:4px 0 4px;font-size:17px}.t192 .sub{font-size:12.5px;opacity:.65;margin:0 0 12px}.t192 .who{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.t192 .who button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:13px}.t192 .who button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7)}"
+    + ".t192 .base{font-size:12.5px;line-height:1.6;opacity:.75;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;margin:0 0 12px;max-height:96px;overflow:auto}.t192 .dirs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.t192 .dirs button{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.t192 .dirs button.on{background:rgba(240,183,126,.2);border-color:#F0B77E;color:#F0B77E}"
+    + ".t192 textarea{width:100%;box-sizing:border-box;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:10px;font:inherit;font-size:14px}.t192 .row{display:flex;gap:8px;margin-top:12px}.t192 .row button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:14px}.t192 .row .go{background:#9E7BFF;border-color:#9E7BFF;color:#fff;font-weight:600}";
+  document.head.appendChild(css);
+
+  function castOf(th) {
+    const w = th && th.wid && typeof wd === "function" ? wd(th.wid) : null;
+    const ids = (w && w.cast && w.cast.length) ? w.cast : [th && (th.cid || th.c)].filter(Boolean);
+    return ids.filter(id => { const c = ch(id); return c && !ME.test(String(c.n || "")); }).slice(0, 12);
+  }
+  function open(th, pick) {
+    const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有可以调整的角色", "No character to adjust here")); } catch (_) {} return; }
+    const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid);
+    const t = Object.assign({ d: [], note: "" }, tuneOf(th, cid) || {});
+    const base = [LZs(c.vibe), speechOf(c) ? T("说话方式：", "Voice: ") + speechOf(c) : ""].filter(Boolean).join("\n");
+    const html = '<div class="t192"><h3>🎭 ' + T("调整 TA 的性格", "Adjust their personality") + '</h3><p class="sub">' + T("只对这一局生效，不改创作者的原始设定；随时可以恢复。", "Only for this playthrough — the creator's original stays untouched. Reset anytime.") + '</p>'
+      + (ids.length > 1 ? '<div class="who">' + ids.map(id => '<button data-t192who="' + E(id) + '" class="' + (id === cid ? "on" : "") + '">' + E(String(ch(id).n || "").split(/[\s·]/)[0]) + '</button>').join("") + '</div>' : '')
+      + (base ? '<div class="base"><b>' + T("原始设定", "Original") + '</b><br>' + E(base).replace(/\n/g, "<br>") + '</div>' : '')
+      + '<div class="dirs">' + DIRS().map(([k, v]) => '<button data-t192d="' + k + '" class="' + (t.d.includes(k) ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<textarea data-t192note maxlength="200" placeholder="' + T("想让 TA 怎样？例：叫我宝贝；吃醋时别冷战，直接说出来；少说教", "Anything else? e.g. call me babe; say it out loud when jealous; no lecturing") + '">' + E(t.note) + '</textarea>'
+      + '<div class="row"><button data-t192reset>' + T("恢复原设定", "Reset") + '</button><button class="go" data-t192save>' + T("保存", "Save") + '</button></div></div>';
+    sheet(html, root => {
+      const box = (root && root.querySelector) ? root : document;
+      box.querySelectorAll("[data-t192who]").forEach(b => b.onclick = () => open(th, b.dataset.t192who));
+      box.querySelectorAll("[data-t192d]").forEach(b => b.onclick = () => { b.classList.toggle("on"); });
+      const done = (val, msg) => { th.tune192 = th.tune192 || {}; if (val) th.tune192[cid] = val; else delete th.tune192[cid]; try { save(); } catch (_) {} try { closeSheet(); } catch (_) {} try { toast(msg); } catch (_) {} try { track && track("tune192", { on: !!val }); } catch (_) {} };
+      const sv = box.querySelector("[data-t192save]"); if (sv) sv.onclick = () => {
+        const d = [...box.querySelectorAll("[data-t192d].on")].map(b => b.dataset.t192d);
+        const note = String((box.querySelector("[data-t192note]") || {}).value || "").trim().slice(0, 200);
+        done((d.length || note) ? { d, note, at: Date.now() } : null, T("已保存，从下一句开始生效", "Saved — applies from the next reply"));
+      };
+      const rs = box.querySelector("[data-t192reset]"); if (rs) rs.onclick = () => done(null, T("已恢复原设定", "Back to the original"));
+    });
+  }
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "tune192", "top", function () {
+    const th = S.threads && S.threads[curT]; if (!th || !castOf(th).length) return "";
+    const n = th.tune192 ? Object.keys(th.tune192).length : 0;
+    return '<button class="opt" data-t192open style="margin-bottom:8px"><span class="grow"><b>🎭 ' + T("调整 TA 的性格", "Adjust their personality") + '</b><br><small style="opacity:.65">' + (n ? T("已调整 " + n + " 个角色 · 只对这一局生效", n + " adjusted · this playthrough only") : T("更温柔、更霸道、更毒舌……只对这一局生效", "Gentler, bolder, sharper… this playthrough only")) + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-t192open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => open(th), 220);
+  }, true);
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
