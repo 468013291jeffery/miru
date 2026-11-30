@@ -884,6 +884,8 @@ function Publish({ p, upd, qa, script }) {
   const [busy, setBusy] = useState(''), [prog, setProg] = useState(0), [res, setRes] = useState(null);
   /* 2026-11-28 创作者协议：发布前必须勾选同意（协议全文 /creator-terms.html，版本 2）；同意记录跟作品一起上传 pack.meta.original */
   const [agree, setAgree] = useState(p.agreed === 2), [terms, setTerms] = useState(false);
+  /* 2026-12-01 私密发布：勾上「仅自己可见」→ 服务器存成 status='private'，只有作者自己能看到和游玩，方便测试 */
+  const [priv, setPriv] = useState(!!p.priv);
   const price = 1;
   const langs = [...new Set(['en'].concat(p.langs || []))].filter(l => l !== p.lang);
   const toggle = l => upd(x => { const s = new Set(x.langs || []); s.has(l) ? s.delete(l) : s.add(l); x.langs = [...s]; return x; });
@@ -904,10 +906,10 @@ function Publish({ p, upd, qa, script }) {
     langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
     let author = ''; try { author = (P && P.persona && P.persona() || {}).name || ''; } catch (_) {}
     try {
-      const r = await fetch('/api/works', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'publish', authorName: author, work: { id: p.cloudId, title: p.title, hook: p.hook, lang: p.lang, orient: p.orient, tags: p.tags, cover: p.cover || null, pack } }) });
+      const r = await fetch('/api/works', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'publish', private: priv, authorName: author, work: { id: p.cloudId, title: p.title, hook: p.hook, lang: p.lang, orient: p.orient, tags: p.tags, cover: p.cover || null, pack } }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || (j.reasons || []).join(', ') || r.status);
-      upd(x => snap(Object.assign(x, { cloudId: j.id }), '发布 · ' + (j.status === 'live' ? '已上线' : '审核中'))); setRes(j); toast(j.status === 'live' ? '🌐 已上线，所有人都能玩' : '🌐 已提交，审核通过后上线');
+      upd(x => snap(Object.assign(x, { cloudId: j.id }), '发布 · ' + (j.status === 'live' ? '已上线' : '审核中'))); setRes(j); toast(j.status === 'private' ? '🔒 已私密发布：只有你自己能看到和游玩，正式公开前取消勾选再发布一次' : j.status === 'live' ? '🌐 已上线，所有人都能玩' : '🌐 已提交，审核通过后上线');
     } catch (e) { toast('发布没成功：' + (e.message || e)); }
     setBusy('');
   };
@@ -941,6 +943,7 @@ function Publish({ p, upd, qa, script }) {
           <iframe title="creator-terms" src="/creator-terms.html#zh" style={{ flex: 1, border: 0, width: '100%' }} />
         </div>
       </div>}
+      <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '0 0 10px', fontSize: 13.5, cursor: 'pointer' }}><input type="checkbox" checked={priv} style={{ marginTop: 4 }} onChange={e => { const v = e.target.checked; setPriv(v); upd(x => { x.priv = v; return x; }); }} /><span>🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）</span></label>
       <button className="pbtn primary big" disabled={busy === 'pub'} onClick={publish}>{busy === 'pub' ? '发布中…' : p.cloudId ? '🌐 更新已发布的作品' : '🌐 发布到 MIRU'}</button>
       <div className="prow pwr" style={{ marginTop: 12 }}>
         <button className="pbtn" onClick={() => { const b = new Blob([script], { type: 'text/markdown' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (p.title || 'script') + '.md'; a.click(); }}>⇩ 下载剧本 .md</button>
