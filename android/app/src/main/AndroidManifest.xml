@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 2026-12-01 每日剧情提醒（原生通知）：Android 13+ 要通知权限；重启后重新排闹钟 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application
         android:name=".MiruApp"
         android:label="@string/app_name"
@@ -55,6 +58,8 @@
             <meta-data android:name="android.support.customtabs.trusted.ADDITIONAL_TRUSTED_ORIGINS" android:resource="@array/additional_trusted_origins" />
             <!-- 没有支持 TWA 的浏览器时用 WebView 兜底（白屏问题就出在这条路径上） -->
             <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="webview" />
+            <!-- 2026-12-01 长按桌面图标的快捷入口（继续故事 / App 设置） -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -63,6 +68,26 @@
                 <data android:scheme="https" android:host="www.miru.plus" />
             </intent-filter>
         </activity>
+
+        <!-- 2026-12-01 原生「App 设置」页：每日剧情提醒、固定到桌面、系统分享、网络状态、版本。网页里点 miru-app://settings 打开 -->
+        <activity
+            android:name=".NativeHub"
+            android:label="@string/sc_settings_long"
+            android:theme="@style/MiruLaunch"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="miru-app" android:host="settings" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- 2026-11-26 没有支持 TWA 的浏览器时，FALLBACK_STRATEGY=webview 会打开这个页面；之前没在这里声明，走到兜底路径就直接闪退 -->
         <!-- 2026-11-28 非 Chrome 手机直接用 App 自带 WebView 打开（MiruLauncher 决定），没有浏览器工具栏 / 顶部进度条 -->
