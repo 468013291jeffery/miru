@@ -34896,6 +34896,38 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { try { fmt(document); } catch (_) {} }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 
+/* ===== 2026-12-01 「我的」页加原生「App 设置与每日提醒」入口（hub190）=====
+   Uptodown 审核：「只是网页壳」不收。新安装包里加了原生设置页（每日剧情提醒通知、固定到桌面、系统分享、离线状态）。
+   新安装包启动网址带 hub=1 → 记下来；只有在这样的安装包里，「我的」页才显示这个入口（网页版和旧安装包都不显示）。点了跳 miru-app://settings。 */
+(function () {
+  "use strict";
+  try { if (new URLSearchParams(location.search).get("hub") === "1") localStorage.setItem("miru_hub", "1"); } catch (_) {}
+  if (typeof renderMe !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const css = document.createElement("style");
+  css.textContent = ".hub190{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;text-decoration:none}.hub190 i{font-style:normal;font-size:22px}.hub190 b{display:block;font-size:15px}.hub190 small{display:block;opacity:.7;font-size:12.5px}.hub190 em{margin-left:auto;font-style:normal;opacity:.6}";
+  document.head.appendChild(css);
+  const R = renderMe;
+  renderMe = function (v) {
+    const r = R.apply(this, arguments);
+    try {
+      let on = false; try { on = localStorage.getItem("miru_hub") === "1"; } catch (_) {}
+      const sc = v && v.querySelector && v.querySelector(".scroll");
+      if (on && sc && !sc.querySelector(".hub190")) {
+        const a = document.createElement("a"); a.className = "hub190"; a.href = "miru-app://settings";
+        const i = document.createElement("i"); i.textContent = "🔔";
+        const s = document.createElement("span"); const b = document.createElement("b"); const m = document.createElement("small");
+        b.textContent = Z() ? "App 设置与每日提醒" : "App settings & daily reminder";
+        m.textContent = Z() ? "每天提醒你回来看下一章 · 固定到桌面 · 分享" : "Daily story reminder · pin to home screen · share";
+        s.append(b, m); const e = document.createElement("em"); e.textContent = "›";
+        a.append(i, s, e);
+        sc.insertBefore(a, sc.children[1] || null);
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
