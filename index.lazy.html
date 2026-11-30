@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="93f27b1b5bba 2026-11-30T16:45Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="b8f859b20202 2026-11-30T17:33Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -36270,7 +36270,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       const card = p.closest(".card"), title = card && card.querySelector("b") ? card.querySelector("b").textContent : "";
       const kind = p.dataset.kind187;
       const pub = (mine || []).find(m => norm(m.title) === norm(title) || norm((m.en && m.en.title) || "") === norm(title));
-      p.textContent = kind + " · " + (pub ? LZ((pub.plays || 0) + " 次游玩", (pub.plays || 0) + " plays") + (pub.status && pub.status !== "live" ? LZ("（审核中）", " (in review)") : "")
+      p.textContent = kind + " · " + (pub ? LZ((pub.plays || 0) + " 次游玩", (pub.plays || 0) + " plays") + (pub.status === "private" ? LZ("（🔒 仅自己可见）", " (🔒 only me)") : pub.status && pub.status !== "live" ? LZ("（审核中）", " (in review)") : "")
         : (mine ? LZ("还没发布到社区，暂无游玩数据", "Not published to the community yet — no plays") : LZ("游玩数据加载中…", "Loading plays…")));
       if (mine) p.dataset.real187 = "1";
     });
@@ -36331,6 +36331,105 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
         });
       } catch (_) {}
     }
+  };
+})();
+
+/* ===== 2026-12-01 私密发布（priv190）=====
+   老板：「可以加一个私密发布嘛，方便测试调试一下」。
+   ⇒ 所有「发布到 MIRU」按钮上方加一个勾选框「仅自己可见」。勾上后发布请求带 private:true，服务器把作品存成 status='private'：
+     首页、发现、搜索、排行都只查 status='live'，所以别人看不到；作者自己在「我的作品」里照常能打开、能玩、能测试。
+     想正式公开时，取消勾选再点一次发布就行。勾选状态记在本机。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const on = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const set = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const say = m => { try { if (typeof toast === "function") toast(m); } catch (_) {} };
+  const F = window.fetch;
+  window.fetch = async function (u, o) {
+    try {
+      const url = typeof u === "string" ? u : (u && u.url) || "";
+      if (/\/api\/works(\?|$)/.test(url) && o && String(o.method || "").toUpperCase() === "POST" && typeof o.body === "string" && on()) {
+        const b = JSON.parse(o.body);
+        if (b && b.op === "publish") {
+          b.private = true;
+          const r = await F.call(this, u, Object.assign({}, o, { body: JSON.stringify(b) }));
+          try { r.clone().json().then(j => { if (j && j.status === "private") setTimeout(() => say(Z() ? "🔒 已私密发布：只有你自己能看到，在「我的作品」里打开测试" : "🔒 Published privately — only you can see it. Open it from My Works."), 600); }).catch(() => {}); } catch (_) {}
+          return r;
+        }
+      }
+    } catch (_) {}
+    return F.apply(this, arguments);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".priv190{display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:13px;line-height:1.5;opacity:.92;cursor:pointer;text-align:left}.priv190 input{margin-top:3px;flex:none}";
+  document.head.appendChild(css);
+  function inject() {
+    document.querySelectorAll("button").forEach(b => {
+      if (b.dataset.priv190) return;
+      const t = (b.textContent || "").trim();
+      if (!/(发布到 ?MIRU|發布到 ?MIRU|Publish to MIRU)/i.test(t)) return;
+      b.dataset.priv190 = "1";
+      const lab = document.createElement("label"); lab.className = "priv190";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on(); cb.onchange = () => set(cb.checked);
+      const sp = document.createElement("span");
+      sp.textContent = Z() ? "🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）" : "🔒 Only me (private publish for testing — hidden from Home, Discover and Search)";
+      lab.append(cb, sp);
+      b.parentNode && b.parentNode.insertBefore(lab, b);
+    });
+  }
+  let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(inject, 250); }).observe(document.documentElement, { childList: true, subtree: true });
+  inject();
+})();
+
+/* ===== 2026-12-01 创作页顶部「作者中心」入口（auth190）=====
+   老板截图（创作页）：「这里可以增加一个作者查看我的作品吗，原来在我的那里，是不是放在这里更合适」。
+   ⇒ 创作页最上面加一张「作者中心 · 我的作品」卡：显示发布到社区的作品数（公开 / 仅自己可见 / 审核中）和总游玩次数，
+     点一下滚到下面「我的作品」那一栏。「我的」页原来的入口不动。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  let mine = null, at = 0, busy = null;
+  function load() {
+    if (mine && Date.now() - at < 60000) return Promise.resolve(mine);
+    if (busy) return busy;
+    busy = (async () => { try { const r = await capi("/works?mine=1"); if (r && r.ok && r.j) { mine = r.j.works || []; at = Date.now(); } } catch (_) {} busy = null; return mine; })();
+    return busy;
+  }
+  const css = document.createElement("style");
+  css.textContent = ".auth190{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(158,123,255,.18),rgba(255,140,180,.10));color:inherit;text-align:left;cursor:pointer}.auth190 b{display:block;font-size:15px}.auth190 small{display:block;opacity:.75;font-size:12.5px;margin-top:2px}.auth190 i{font-style:normal;font-size:26px}.auth190 em{margin-left:auto;font-style:normal;opacity:.6}";
+  document.head.appendChild(css);
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
+  }
+  function paint() {
+    const sec = worksSec(); if (!sec) return;
+    const host = sec.closest(".sec"); const root = host && host.parentNode; if (!root || root.querySelector(".auth190")) return;
+    const b = document.createElement("button"); b.className = "auth190"; b.type = "button";
+    const ic = document.createElement("i"); ic.textContent = "📚";
+    const tx = document.createElement("span"); const h = document.createElement("b"); const s = document.createElement("small");
+    h.textContent = Z() ? "作者中心 · 我的作品" : "Creator Center · My Works";
+    const L = mine || [];
+    const pub = L.filter(x => x.status === "live").length, pri = L.filter(x => x.status === "private").length, rev = L.filter(x => x.status !== "live" && x.status !== "private").length;
+    const plays = L.reduce((a, x) => a + (Number(x.plays) || 0), 0);
+    s.textContent = mine == null ? (Z() ? "正在读取你发布的作品…" : "Loading your published works…")
+      : !L.length ? (Z() ? "还没有发布到社区的作品。写好之后点「发布到 MIRU」，可以先选仅自己可见" : "Nothing published yet. You can publish privately first to test.")
+      : (Z() ? ("公开 " + pub + " · 仅自己可见 " + pri + " · 审核中 " + rev + " · 共 " + plays + " 次游玩") : (pub + " public · " + pri + " private · " + rev + " in review · " + plays + " plays"));
+    tx.append(h, s); const em = document.createElement("em"); em.textContent = "›";
+    b.append(ic, tx, em);
+    b.onclick = () => { const x = worksSec(); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    root.insertBefore(b, root.firstChild);
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { paint(); } catch (_) {}
+    load().then(() => { try { const o = document.querySelector(".auth190"); if (o) o.remove(); paint(); } catch (_) {} });
+    return r;
   };
 })();
 
