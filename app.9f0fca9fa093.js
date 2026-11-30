@@ -34367,7 +34367,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   /* 老板：「中文就全中文，英文就全英文」⇒ 按当前界面语言，旁白、台词、动作全部用同一种语言，不许夹别的语言；每轮回复前按当时的界面语言重写这一条 */
   const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
   const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
-  const langRule = () => "LANGUAGE: write EVERY line — speech, actions, inner thoughts and narration — in " + lang() + " ONLY. Never mix in any other language (no English action lines in a Chinese story, no Chinese in an English one). Actions in third person.";
+  const langRule = () => "LANGUAGE: write EVERY line — speech, actions, inner thoughts and narration — in " + lang() + " ONLY. Never mix in any other language (no English action lines in a Chinese story, no Chinese in an English one).";
   function setting(w, from) {
     const pl = places(w);
     return [
@@ -34457,7 +34457,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       if (!th || !th.sim) return R0.apply(this, arguments);
       try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
       const user = ctx && ctx.kind === "user";
-      if (user) { const c = cnt(); c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
+      if (user) { const c = cnt(); if (!ctx._retry185) c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
       try { return await R0.apply(this, arguments); }
       finally { SIM.free = false; try { bgForPlace(th); save(); } catch (_) {} }
     };
@@ -34557,7 +34557,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (!idx.length) return;
     let r = null;
     try {
-      r = await ask("Rewrite each line ENTIRELY in " + (LN[l] || "English") + ". Keep the meaning, tone and every name exactly (names may stay as they are). Actions and narration in third person. Do not add or drop anything.\nLINES: " + JSON.stringify(idx.map(i => th.msgs[i].txt)) +
+      r = await ask("Rewrite each line ENTIRELY in " + (LN[l] || "English") + ". Keep the meaning, tone, the grammatical person (I / he) and every name exactly (names may stay as they are). Do not add or drop anything.\nLINES: " + JSON.stringify(idx.map(i => th.msgs[i].txt)) +
         "\nReturn JSON {\"lines\":[...]} with the same number of lines in the same order.", { modelTier: "default", timeout: 20000, optional: true });
     } catch (_) {}
     const out = r && Array.isArray(r.lines) && r.lines.length === idx.length ? r.lines : null; if (!out) return;
@@ -34568,12 +34568,30 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
     try { track && track("lang185_fix", { n, l }); } catch (_) {}
   }
+  /* 2026-11-30 老板截图：自由模式里连着三条「回覆暫時失敗，你的話已保留。請點重試。」
+     原因：人多（八位王子）时模型偶尔输出被截断、格式不对，这一轮就判失败。⇒ 失败时先自动再试一次（玩家看不到失败提示），第二次还不行才显示「请点重试」。 */
   if (typeof reply === "function") {
     const R0 = reply;
-    reply = async function (th) {
-      const from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
-      try { return await R0.apply(this, arguments); }
+    const once = async function (self, args) {
+      const th = args[0], from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      try { return await R0.apply(self, args); }
       finally { try { if (th && Array.isArray(th.msgs) && th.msgs.length > from) fix(th, from); } catch (_) {} }
+    };
+    reply = async function (th, ctx, silent) {
+      const from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      const res = await once(this, arguments);
+      try {
+        const last = th && th.msgs && th.msgs[th.msgs.length - 1];
+        if (res === false && !silent && th.replyFailed && th.msgs.length > from && last && last.who === "sys" && last.k === "warn" && !(ctx && ctx._retry185)) {
+          th.msgs.pop(); th.replyFailed = false;
+          const rb = document.querySelector("[data-reply-retry]"); if (rb) rb.remove();
+          try { save(); if (curT === th.id) renderChat(); } catch (_) {}
+          await new Promise(r => setTimeout(r, 800));
+          try { track && track("reply_autoretry185", { wid: th.wid || (th.sim && th.sim.wid) || "" }); } catch (_) {}
+          return await once(this, [th, Object.assign({}, ctx || {}, { _retry185: 1 }), silent]);
+        }
+      } catch (_) {}
+      return res;
     };
   }
 })();
