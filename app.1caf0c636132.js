@@ -34610,7 +34610,8 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   async function load() {
     if (mine && Date.now() - at < 120000) return mine;
     at = Date.now();
-    try { const r = await capi("/works?mine=1"); if (r && r.ok && r.j) mine = r.j.works || []; } catch (_) {}
+    /* 没登录 / 网络失败时也要有结果，不能一直显示「加载中」 */
+    try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || mine || []; } catch (_) { mine = mine || []; }
     return mine || [];
   }
   const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
