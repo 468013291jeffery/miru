@@ -95,7 +95,7 @@ function List({ db, setDb, open }) {
 }
 
 /* 2026-11-30 老板定：顺序改成 先写完（设定→人物→剧本→素材→小游戏→音乐）再检查，版本放在发布之前。以前「检查」排在小游戏前面，一进去全是「没有小游戏」的红字。 */
-const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['assets', '④ 素材'], ['games', '⑤ 小游戏'], ['music', '⑥ 音乐'], ['qa', '⑦ 检查'], ['ver', '⑧ 版本'], ['pub', '⑨ 语言与发布']];
+const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['assets', '④ 素材'], ['games', '⑤ 小游戏'], ['sim', '🎲 模拟器'], ['music', '⑥ 音乐'], ['qa', '⑦ 检查'], ['ver', '⑧ 版本'], ['pub', '⑨ 语言与发布']];
 
 function Editor({ p, upd, back }) {
   const [tab, setTab] = useState('set'); /* 2026-11-28 打开剧本默认停在第一个标签「① 设定」（原来是第三个「③ 剧本」） */
@@ -122,6 +122,7 @@ function Editor({ p, upd, back }) {
       {tab === 'music' && <Music p={p} upd={upd} />}
       {tab === 'assets' && <Assets p={p} upd={upd} script={script} />}
       {tab === 'games' && <Games p={p} upd={upd} />}
+      {tab === 'sim' && <Sim p={p} upd={upd} />}
       {tab === 'ver' && <Versions p={p} upd={upd} />}
       {tab === 'pub' && <Publish p={p} upd={upd} qa={qa} script={script} />}
       {/* 2026-11-28 每一页最下面加「下一步」，按顺序走到下一个标签；最后一页没有 */}
@@ -553,6 +554,51 @@ function AddSlot({ p, upd, kind, onUpload, onGen, imgPrice, busy }) {
   </div>;
 }
 
+/* 2026-12-01 老板：「自由模式和别人网站的模拟器差距很大」，要做「创作者编辑器」。
+   ⇒ 作者可以给自己的剧配一个「模拟器」：模拟器规则、世界书（关键词触发的设定）、可选身份、每日事件池。
+   发布时跟作品一起上传（pack.sim）；App 的自由模式（sim184 / sim190）优先用这些。全部可以不填，不填就用剧本自带的资料。 */
+function Sim({ p, upd }) {
+  const s = p.sim || {};
+  const put = f => upd(x => { x.sim = Object.assign({ rules: '', lore: [], identities: [], events: [] }, x.sim || {}); f(x.sim); return x; });
+  const lore = s.lore || [], ids = s.identities || [], ev = s.events || [];
+  return (
+    <div className="ppanel">
+      <h3>🎲 自由模式 · 模拟器</h3>
+      <p className="dim">每部剧都自带自由模式：没有剧本和选项，AI 演整个世界和所有角色。这里写的内容会让你的剧的自由模式更像一个「模拟器」：聊到某个关键词时自动带出对应设定，开局可以选身份，每天发生的事从你写的事件池里挑。全部可以不填。</p>
+      <F label="模拟器规则" hint="例：这是一座海岛度假村，每晚 12 点会停电；所有角色都不知道玩家的真实身份；好感度到 60 以上角色才会提起过去">
+        <textarea rows={4} value={s.rules || ''} onChange={e => { const v = e.target.value.slice(0, 1500); put(o => { o.rules = v; }); }} />
+      </F>
+      <h4>世界书（关键词触发）</h4>
+      <p className="dim">玩家或角色提到「关键词」时，这条设定才放进 AI 的提示词，聊得再久也不跑偏。勾「常驻」就每一轮都带上。最多 60 条。</p>
+      {lore.map((x, i) => (
+        <div key={i} className="pbox" style={{ display: 'grid', gap: 8, marginBottom: 10 }}>
+          <input value={(x.keys || []).join('，')} placeholder="关键词，用逗号隔开，例如：灯塔，北门，旧钥匙" onChange={e => { const v = e.target.value; put(o => { o.lore[i].keys = v.split(/[,，、]+/).map(k => k.trim()).filter(Boolean).slice(0, 8); }); }} />
+          <textarea rows={2} value={x.text || ''} placeholder="设定内容，例如：灯塔在岛的最北端，三十年前那场火之后就没人上去过" onChange={e => { const v = e.target.value.slice(0, 400); put(o => { o.lore[i].text = v; }); }} />
+          <div className="prow" style={{ gap: 12 }}>
+            <label className="dim"><input type="checkbox" checked={!!x.always} onChange={e => { const v = e.target.checked; put(o => { o.lore[i].always = v; }); }} /> 常驻</label>
+            <button className="pbtn ghost sm" onClick={() => put(o => { o.lore.splice(i, 1); })}>删除这一条</button>
+          </div>
+        </div>
+      ))}
+      <button className="pbtn sm" disabled={lore.length >= 60} onClick={() => put(o => { o.lore.push({ keys: [], text: '' }); })}>＋ 加一条世界书</button>
+      <h4 style={{ marginTop: 22 }}>可选身份</h4>
+      <p className="dim">玩家进入自由模式时，除了「我自己」「剧里的身份」「自定义」，还能选你写的这些身份。最多 4 个。</p>
+      {ids.map((x, i) => (
+        <div key={i} className="pbox" style={{ display: 'grid', gap: 8, marginBottom: 10 }}>
+          <input value={x.name || ''} placeholder="身份名字，例如：新来的船医" onChange={e => { const v = e.target.value.slice(0, 20); put(o => { o.identities[i].name = v; }); }} />
+          <input value={x.desc || ''} placeholder="一句话：这个身份是谁、和角色们什么关系" onChange={e => { const v = e.target.value.slice(0, 80); put(o => { o.identities[i].desc = v; }); }} />
+          <button className="pbtn ghost sm" onClick={() => put(o => { o.identities.splice(i, 1); })}>删除</button>
+        </div>
+      ))}
+      <button className="pbtn sm" disabled={ids.length >= 4} onClick={() => put(o => { o.identities.push({ name: '', desc: '' }); })}>＋ 加一个身份</button>
+      <F label="每日事件池（一行一件事）" hint="每天第一次进入、或者剧情停滞时，AI 会从这里挑一件事发生。例：有人在门口留下一封没署名的信">
+        <textarea rows={5} value={ev.join('\n')} onChange={e => { const v = e.target.value.split('\n').map(x => x.slice(0, 160)).slice(0, 40); put(o => { o.events = v; }); }} />
+      </F>
+      <p className="dim">发布或更新作品后生效。玩家在剧本详情里点「🎲 自由模式」就能玩到。</p>
+    </div>
+  );
+}
+
 function Games({ p, upd }) {
   const [q, setQ] = useState(''), [ci, setCi] = useState(0), [busy, setBusy] = useState(false);
   const lib = useMemo(() => { try { return libList(P && P.MG100); } catch (_) { return []; } }, []);
@@ -902,7 +948,7 @@ function Publish({ p, upd, qa, script }) {
     const stale = langs.filter(l => !(p.tr && p.tr[l]) || p.tr[l].src !== script.length);
     if (stale.length && !window.__proForce) { window.__proForce = 1; return toast('这些语言版本还没翻译或剧本改过了：' + stale.map(l => LN[l]).join('、') + '。再点一次「发布」就先不带这些版本发布'); }
     window.__proForce = 0; setBusy('pub');
-    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '' })), games: p.games || [], opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
+    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '' })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
     langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
     let author = ''; try { author = (P && P.persona && P.persona() || {}).name || ''; } catch (_) {}
     try {
