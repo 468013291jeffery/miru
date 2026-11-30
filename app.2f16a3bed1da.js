@@ -34364,6 +34364,10 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     if (!th) return "";
     return th.msgs.slice(-16).map(m => { const who = m.who === "me" ? LZ("我", "Me") : m.who === "n" ? "" : ((ch(m.who) || {}).n || ""); return (who ? who + "：" : "") + String(m.txt || "").replace(/\s+/g, " ").slice(0, 120); }).join("\n").slice(0, 1400);
   }
+  /* 老板：「中文就全中文，英文就全英文」⇒ 按当前界面语言，旁白、台词、动作全部用同一种语言，不许夹别的语言；每轮回复前按当时的界面语言重写这一条 */
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const langRule = () => "LANGUAGE: write EVERY line — speech, actions, inner thoughts and narration — in " + lang() + " ONLY. Never mix in any other language (no English action lines in a Chinese story, no Chinese in an English one). Actions in third person.";
   function setting(w, from) {
     const pl = places(w);
     return [
@@ -34372,7 +34376,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       pl.length ? "PLACES IN THIS WORLD: " + pl.join("; ") : "",
       from ? "WHERE THE STORY ALREADY IS (continue from here, keep these facts):\n" + from : "",
       "RULES: You are the narrator, the world and every other character. Keep each character's personality, relationships and everything that already happened consistent. Never write the player's words, actions, thoughts or decisions. Every reply moves something: new information, someone arrives, the place or time changes, or a small event happens — then hand the moment back to the player. Do not reveal the original story's ending. Intimacy only when the player clearly asks for it.",
-      Z() ? "LANGUAGE: write EVERY line — speech, actions and narration — in Simplified Chinese; actions in third person (他…), never in English." : "LANGUAGE: write every line — speech, actions and narration — in English; actions in third person."
+      langRule()
     ].filter(Boolean).join("\n");
   }
 
@@ -34418,7 +34422,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
         "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(p) : (p.name || "")) +
         "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
-        "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + (Z() ? "Simplified Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+        "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000 });
     } catch (_) {}
     const text = (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
     if (op && op.time) th.status.time = String(op.time).slice(0, 30);
@@ -34439,7 +34443,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       r = await ask("FREE MODE daily event for an interactive romance story.\n" + th.setting + "\nCAST: " + th.cast.map(id => (ch(id) || {}).n).join(", ") +
         "\nRECENT:\n" + th.msgs.slice(-8).map(m => String(m.txt || "").slice(0, 120)).join("\n") +
         "\nA new day begins. Write ONE short narration (2-3 sentences) of something new that happens today because of this world and these people (a visitor, a secret slipping out, an invitation, trouble). End on a hook. Do not write the player's actions." +
-        "\nReturn JSON {\"event\":\"...\"} in " + (Z() ? "Simplified Chinese" : "English") + ".", { modelTier: "default", timeout: 25000, optional: true });
+        "\nReturn JSON {\"event\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 25000, optional: true });
     } catch (_) {}
     if (!r || !r.event) return;
     th.msgs.push({ who: "n", k: "act", txt: LZ("【第 " + th.sim.day + " 天】", "[Day " + th.sim.day + "] ") + String(r.event), at: Date.now() }); th.at = Date.now(); save();
@@ -34451,6 +34455,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const R0 = reply;
     reply = async function (th, ctx) {
       if (!th || !th.sim) return R0.apply(this, arguments);
+      try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
       const user = ctx && ctx.kind === "user";
       if (user) { const c = cnt(); c.n++; SIM.free = c.n <= FREE; save(); if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费自由模式用完了，之后和剧情聊天一样按次数计算", "Today's " + FREE + " free turns are used — further turns count like normal story chat")); } catch (_) {} } }
       try { return await R0.apply(this, arguments); }
