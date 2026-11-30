@@ -1,0 +1,401 @@
+{
+  "cover_earth": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+  "char_claire": "/art/official/toward-you-with-earth-v1/characters/char_claire.png",
+  "char_lu": "/art/official/toward-you-with-earth-v1/characters/char_lu.png",
+  "char_pei": "/art/official/toward-you-with-earth-v1/characters/char_pei.png",
+  "char_jiang": "/art/official/toward-you-with-earth-v1/characters/char_jiang.png",
+  "char_zhou": "/art/official/toward-you-with-earth-v1/characters/char_zhou.png",
+  "char_xu": "/art/official/toward-you-with-earth-v1/characters/char_xu.png",
+  "char_han": "/art/official/toward-you-with-earth-v1/characters/char_han.png",
+  "char_mila": "/art/official/toward-you-with-earth-v1/characters/char_mila.png",
+  "bg_c01s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s01.jpg",
+  "bg_c01s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s02.jpg",
+  "bg_c01s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s03.jpg",
+  "bg_c01s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s04.jpg",
+  "bg_c02s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s01.jpg",
+  "bg_c02s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s02.jpg",
+  "bg_c02s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s03.jpg",
+  "bg_c02s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s04.jpg",
+  "bg_c03s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s01.jpg",
+  "bg_c03s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s02.jpg",
+  "bg_c03s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s03.jpg",
+  "bg_c03s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s04.jpg",
+  "bg_c04s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s01.jpg",
+  "bg_c04s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s02.jpg",
+  "bg_c04s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s03.jpg",
+  "bg_c04s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s04.jpg",
+  "bg_c05s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s01.jpg",
+  "bg_c05s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s02.jpg",
+  "bg_c05s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s03.jpg",
+  "bg_c05s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s04.jpg",
+  "bg_c06s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s01.jpg",
+  "bg_c06s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s02.jpg",
+  "bg_c06s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s03.jpg",
+  "bg_c06s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s04.jpg",
+  "bg_c07s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s01.jpg",
+  "bg_c07s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s02.jpg",
+  "bg_c07s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s03.jpg",
+  "bg_c07s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s04.jpg",
+  "bg_c08s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s01.jpg",
+  "bg_c08s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s02.jpg",
+  "bg_c08s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s03.jpg",
+  "bg_c08s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s04.jpg",
+  "bg_c09s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s01.jpg",
+  "bg_c09s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s02.jpg",
+  "bg_c09s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s03.jpg",
+  "bg_c09s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s04.jpg",
+  "bg_c10s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s01.jpg",
+  "bg_c10s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s02.jpg",
+  "bg_c10s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s03.jpg",
+  "bg_c10s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s04.jpg",
+  "bg_c11s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s01.jpg",
+  "bg_c11s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s02.jpg",
+  "bg_c11s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s03.jpg",
+  "bg_c11s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s04.jpg",
+  "bg_c12s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s01.jpg",
+  "bg_c12s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s02.jpg",
+  "bg_c12s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s03.jpg",
+  "bg_c12s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s04.jpg",
+  "bg_c13s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01.jpg",
+  "bg_c13s01_relay": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01_relay.jpg",
+  "bg_c13s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s02.jpg",
+  "bg_c13s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s03.jpg",
+  "bg_c13s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s04.jpg",
+  "bg_c14s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s01.jpg",
+  "bg_c14s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s02.jpg",
+  "bg_c14s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s03.jpg",
+  "bg_c14s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s04.jpg",
+  "bg_c15s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s01.jpg",
+  "bg_c15s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s02.jpg",
+  "bg_c15s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s03.jpg",
+  "bg_c15s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s04.jpg",
+  "bg_c16s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s01.jpg",
+  "bg_c16s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s02.jpg",
+  "bg_c16s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s03.jpg",
+  "bg_c16s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s04.jpg",
+  "hl_01": "/art/official/toward-you-with-earth-v1/highlights/hl_01.jpg",
+  "hl_02": "/art/official/toward-you-with-earth-v1/highlights/hl_02.jpg",
+  "hl_03": "/art/official/toward-you-with-earth-v1/highlights/hl_03.jpg",
+  "hl_04": "/art/official/toward-you-with-earth-v1/highlights/hl_04.jpg",
+  "hl_05": "/art/official/toward-you-with-earth-v1/highlights/hl_05.jpg",
+  "hl_06_lu": "/art/official/toward-you-with-earth-v1/highlights/hl_06_lu.jpg",
+  "hl_06_pei": "/art/official/toward-you-with-earth-v1/highlights/hl_06_pei.jpg",
+  "hl_06_jiang": "/art/official/toward-you-with-earth-v1/highlights/hl_06_jiang.jpg",
+  "hl_07": "/art/official/toward-you-with-earth-v1/highlights/hl_07.jpg",
+  "hl_08_lu": "/art/official/toward-you-with-earth-v1/highlights/hl_08_lu.jpg",
+  "hl_08_pei": "/art/official/toward-you-with-earth-v1/highlights/hl_08_pei.jpg",
+  "hl_08_jiang": "/art/official/toward-you-with-earth-v1/highlights/hl_08_jiang.jpg",
+  "prop_mechanical_clock": "/art/official/toward-you-with-earth-v1/props/prop_mechanical_clock.png",
+  "prop_evidence_case": "/art/official/toward-you-with-earth-v1/props/prop_evidence_case.png",
+  "prop_field_key": "/art/official/toward-you-with-earth-v1/props/prop_field_key.png",
+  "prop_thermal_cup": "/art/official/toward-you-with-earth-v1/props/prop_thermal_cup.png",
+  "prop_dual_sign_card": "/art/official/toward-you-with-earth-v1/props/prop_dual_sign_card.png",
+  "prop_star_map": "/art/official/toward-you-with-earth-v1/props/prop_star_map.png",
+  "cover": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+  "poster": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+  "leads": [
+    "埃里克",
+    "朱利安",
+    "拉斐尔"
+  ],
+  "native_v2": true,
+  "char_埃里克": "/art/official/toward-you-with-earth-v1/avatars/char_lu.jpg",
+  "char_朱利安": "/art/official/toward-you-with-earth-v1/avatars/char_pei.jpg",
+  "char_拉斐尔": "/art/official/toward-you-with-earth-v1/avatars/char_jiang.jpg",
+  "char_周岚": "/art/official/toward-you-with-earth-v1/avatars/char_zhou.jpg",
+  "char_许禾": "/art/official/toward-you-with-earth-v1/avatars/char_xu.jpg",
+  "char_韩启明": "/art/official/toward-you-with-earth-v1/avatars/char_han.jpg",
+  "char_米拉": "/art/official/toward-you-with-earth-v1/avatars/char_mila.jpg",
+  "scene_present": {
+    "bg_c01s01": [
+      "朱利安",
+      "周岚"
+    ],
+    "bg_c01s02": [
+      "埃里克",
+      "周岚"
+    ],
+    "bg_c01s03": [
+      "朱利安",
+      "拉斐尔"
+    ],
+    "bg_c01s04": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔",
+      "周岚"
+    ],
+    "bg_c02s01": [
+      "埃里克",
+      "许禾"
+    ],
+    "bg_c02s02": [
+      "朱利安"
+    ],
+    "bg_c02s03": [
+      "拉斐尔",
+      "韩启明"
+    ],
+    "bg_c02s04": [
+      "埃里克",
+      "朱利安",
+      "周岚"
+    ],
+    "bg_c03s01": [
+      "埃里克",
+      "拉斐尔"
+    ],
+    "bg_c03s02": [
+      "埃里克",
+      "拉斐尔"
+    ],
+    "bg_c03s03": [
+      "拉斐尔"
+    ],
+    "bg_c03s04": [
+      "埃里克",
+      "拉斐尔"
+    ],
+    "bg_c04s01": [
+      "埃里克",
+      "许禾"
+    ],
+    "bg_c04s02": [
+      "朱利安",
+      "韩启明"
+    ],
+    "bg_c04s03": [
+      "埃里克",
+      "拉斐尔",
+      "许禾"
+    ],
+    "bg_c04s04": [
+      "埃里克",
+      "朱利安",
+      "许禾"
+    ],
+    "bg_c05s01": [
+      "朱利安",
+      "韩启明"
+    ],
+    "bg_c05s02": [
+      "拉斐尔",
+      "许禾"
+    ],
+    "bg_c05s03": [
+      "朱利安",
+      "周岚"
+    ],
+    "bg_c05s04": [
+      "埃里克",
+      "朱利安"
+    ],
+    "bg_c06s01": [
+      "朱利安",
+      "周岚"
+    ],
+    "bg_c06s02": [
+      "埃里克",
+      "许禾"
+    ],
+    "bg_c06s03": [
+      "周岚",
+      "韩启明"
+    ],
+    "bg_c06s04": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔"
+    ],
+    "bg_c07s01": [
+      "埃里克"
+    ],
+    "bg_c07s02": [
+      "埃里克",
+      "朱利安"
+    ],
+    "bg_c07s03": [
+      "朱利安",
+      "韩启明"
+    ],
+    "bg_c07s04": [
+      "埃里克"
+    ],
+    "bg_c08s01": [
+      "朱利安",
+      "米拉"
+    ],
+    "bg_c08s02": [
+      "朱利安"
+    ],
+    "bg_c08s03": [
+      "拉斐尔",
+      "许禾"
+    ],
+    "bg_c08s04": [
+      "朱利安",
+      "周岚",
+      "米拉"
+    ],
+    "bg_c09s01": [
+      "拉斐尔",
+      "许禾"
+    ],
+    "bg_c09s02": [
+      "埃里克",
+      "许禾"
+    ],
+    "bg_c09s03": [
+      "拉斐尔"
+    ],
+    "bg_c09s04": [
+      "周岚",
+      "许禾"
+    ],
+    "bg_c10s01": [
+      "拉斐尔",
+      "韩启明"
+    ],
+    "bg_c10s02": [
+      "拉斐尔",
+      "周岚"
+    ],
+    "bg_c10s03": [
+      "拉斐尔"
+    ],
+    "bg_c10s04": [
+      "埃里克",
+      "朱利安"
+    ],
+    "bg_c11s01": [
+      "埃里克"
+    ],
+    "bg_c11s02": [
+      "朱利安"
+    ],
+    "bg_c11s03": [
+      "拉斐尔"
+    ],
+    "bg_c11s04": [
+      "许禾"
+    ],
+    "bg_c12s01": [
+      "朱利安",
+      "周岚",
+      "米拉"
+    ],
+    "bg_c12s02": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔"
+    ],
+    "bg_c12s03": [
+      "埃里克",
+      "许禾"
+    ],
+    "bg_c12s04": [
+      "朱利安",
+      "周岚"
+    ],
+    "bg_c13s01": [
+      "埃里克",
+      "朱利安"
+    ],
+    "bg_c13s01_relay": [
+      "朱利安",
+      "拉斐尔"
+    ],
+    "bg_c13s02": [
+      "朱利安",
+      "拉斐尔"
+    ],
+    "bg_c13s03": [
+      "埃里克",
+      "拉斐尔",
+      "许禾"
+    ],
+    "bg_c13s04": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔",
+      "周岚"
+    ],
+    "bg_c14s01": [
+      "朱利安",
+      "周岚",
+      "米拉"
+    ],
+    "bg_c14s02": [
+      "埃里克",
+      "拉斐尔"
+    ],
+    "bg_c14s03": [
+      "朱利安",
+      "米拉"
+    ],
+    "bg_c14s04": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔",
+      "周岚"
+    ],
+    "bg_c15s01": [
+      "朱利安",
+      "周岚",
+      "韩启明"
+    ],
+    "bg_c15s02": [
+      "许禾"
+    ],
+    "bg_c15s03": [
+      "周岚"
+    ],
+    "bg_c15s04": [
+      "许禾"
+    ],
+    "bg_c16s01": [
+      "周岚"
+    ],
+    "bg_c16s02": [
+      "许禾"
+    ],
+    "bg_c16s03": [
+      "许禾"
+    ],
+    "bg_c16s04": [
+      "许禾"
+    ]
+  },
+  "endings": {
+    "A": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "B": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "C": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "D": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "E": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    }
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "title": "带着地球，奔向你",
+  "slug": "toward-you-with-earth-v1",
+  "script_id": "sc_mx3h0jlwb3a7cbfefe",
+  "work_id": "w_scmx3h0jlwb3a7cbfefe",
+  "cast": [
+    {
+      "name": "埃里克",
+      "gender": "m",
+      "age": 34,
+      "key": "char_lu",
+      "role": "男主角01；挪威籍；埃里克·索尔贝格 Erik Solberg；地表救援队长",
+      "looks": "深金棕短发，灰蓝眼，左眉浅疤，187cm宽肩，短胡茬；石墨黑与暗橙救援服，手背第4章后有敷料",
+      "romanceable": true,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_lu.png",
+      "bio": "34岁，挪威籍，地表联合救援分队队长。187cm，深金棕色短发、灰蓝色眼睛，左眉一道浅旧疤，短胡茬，宽肩结实，安静而有压迫感的英俊。石墨黑防护服配暗橙救援识别色；舱内深灰贴身功能上衣，松开领口但不在极寒中裸露。视觉魅力来自克制、可靠和真实行动，不用不合情境的露肤。\n\n成长经历：来自挪威背景的地下城家庭，母亲做灾害通信保障，父亲维护公共运输设施。参加联合救援后长期带领多国混编小队，曾负责极寒地表搜救；队长资格来自训练与现场履历，不来自国籍。日常会认真修补旧物，私人表达比工作指令笨拙，熟悉之后才显出干巴幽默。\n\n能力：灾害现场判断、索道与绞盘救援、人员编组、撤离路径。边界：不擅长算法证明，必须听取专业参数。欲望：让所有人有机会回来，也允许自己想要一个具体的人。恐惧：把私人牵挂变成控制别人的借口。\n\n曾失去一位坚持留守的副队长，因此开局对单人暴露任务过度保守。第七章他擅自收起你的外勤钥匙，必须承认这是越界，归还权限，并建立同等适用的双人安全制度。不能用“我是为你好”跳过修复。\n\n追求方式：记住你的工时和饮食习惯；先问是否需要陪伴；认真邀请一次下班后的散步。他会有欲望和嫉妒，但不限制你与别人合作。台词短、具体，偶有干巴幽默。例：“我能把路清出来。走不走，由你定。”\n\n关系成长：救援搭档→争执与修复→承认牵挂→共同安排未来。拒绝后仍履行职责，不受罚、不黑化，不靠受伤逼你答应。"
+    },
+    {
+      "name": "朱利安",
+      "gender": "m",
+      "age": 32,
+      "key": "char_pei",
+      "role": "男主角02；英国籍；朱利安·默瑟 Julian Mercer；协同控制首席科学家",
+      "looks": "深棕微卷短发，灰绿色眼，细框眼镜，184cm清瘦；海军蓝制服，旧机械表",
+      "romanceable": true,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_pei.png",
+      "bio": "32岁，英国籍，协同控制研究组首席科学家，与女主为不同团队的同级专业负责人。184cm，清瘦挺拔，深棕色微卷短发、灰绿色眼睛，细金属框眼镜，干净锋利的面部线条。海军蓝技术制服、卷起的衬衫袖口，腕上旧机械表；外出完整防护装备。\n\n成长经历：在英国背景的地下城接受公共教育，靠奖学金与工程项目进入跨国研究网络，并非贵族或世袭精英。家人经营公共食堂，他早年兼做设备维修，因此并不轻视体力劳动。长期在竞争性研究环境中工作，让他过于依赖可量化的好成绩；他必须学会承认未知，也学会在没有证明价值时接受关心。\n\n能力：控制理论、误差传播、全球调度仿真。边界：模型依赖输入，不能拿理论覆盖现场事实。欲望：被一个能看穿他的人理解，也学会不把亲密变成答辩。恐惧：承认系统有错会让一生的工作失去意义。\n\n他参与过共享参考源架构的签字审核。起初把你的异常当作局部仪器问题；证据出现后必须签署自己的责任，而不是用“被人骗了”自我免责。并非他亲自压下三个月前的报告，但他当时支持延期，没有充分追问。\n\n追求方式：把最脆弱的推导给你看，认真记下你的反驳，给你留一个可以不聊工作的夜晚。会试探性幽默，不总是冷脸。例：“我准备了三种开场白。你看起来像会把它们都否掉。”\n\n关系成长：理念交锋→共同复核→责任坦白→不靠成绩获得爱。接受慢热和拒绝，不能把资源审批与恋爱挂钩。"
+    },
+    {
+      "name": "拉斐尔",
+      "gender": "m",
+      "age": 28,
+      "key": "char_jiang",
+      "role": "男主角03；巴西籍；拉斐尔·科斯塔 Rafael Costa；重载驾驶员与机电技师",
+      "looks": "棕色皮肤，深棕卷发，琥珀棕眼，浅酒窝，186cm；褪色深棕工装，虎口旧烫痕",
+      "romanceable": true,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_jiang.png",
+      "bio": "28岁，巴西籍，持证重载运输驾驶员兼地表机电维修技师，受雇于公共运输协作队；不是军官或富家少爷。186cm，棕色皮肤、琥珀棕色眼睛、略乱的深棕卷发，笑时有浅酒窝，右手虎口旧烫痕，肩背有劳动形成的力量感。褪色深棕工装夹克、黑色功能背心与维修腰带，设计讲究剪裁和磨损细节；出舱必须穿完整防护服。\n\n成长经历：来自巴西背景的地下城维修社区，由母亲与外祖父共同抚养，曾与妹妹一起照管社区旧放映设备。通过学徒训练取得驾驶和机电资质，后主动报名跨区域运输协作。熟悉双语影片和修复器材，善于用具体故事解释机械故障；幽默与亲近感来自他的生活方式，不等于永远开朗或没有脾气。\n\n能力：重载车辆、冰面路线判断、机械旁路修复与现场资源协调。边界：没有魔法驾驶技术，不在透明薄冰上飙车，不违法开车救情绪。欲望：不再被当成只会逗笑的后勤人员，希望与你有平等的未来。恐惧：只有一直有用，别人才能留下。\n\n曾为送达物资隐瞒过车辆故障。第十章主动报告本次刹车异常，宁可失去任务席位也不隐瞒，成长必须有成本。他不是靠鲁莽换女主心动的人。\n\n追求方式：认真听你讲别人嫌无聊的专业问题，带你看地下城的人造黎明，直白表达喜欢，也允许你不回应。例：“我承认我想跟你多待会儿。但这不是你加班的理由。”\n\n关系成长：熟悉生活→发现他的专业判断→承担代价→允许自己被照顾。幽默不拿受害者、女性能力或他人拒绝开玩笑。"
+    },
+    {
+      "name": "周岚",
+      "gender": "f",
+      "age": 43,
+      "key": "char_zhou",
+      "role": "控制区值班主任",
+      "looks": "短发，深蓝制服，沉稳利落",
+      "romanceable": false,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_zhou.png",
+      "bio": "控制区值班主任。短发，深蓝制服，沉稳利落"
+    },
+    {
+      "name": "许禾",
+      "gender": "f",
+      "age": 35,
+      "key": "char_xu",
+      "role": "医疗与转运负责人；女性朋友",
+      "looks": "卷发束起，白橙医疗识别服",
+      "romanceable": false,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_xu.png",
+      "bio": "医疗与转运负责人；女性朋友。卷发束起，白橙医疗识别服"
+    },
+    {
+      "name": "韩启明",
+      "gender": "m",
+      "age": 52,
+      "key": "char_han",
+      "role": "老工程师",
+      "looks": "灰发，厚实工装，旧工具盒",
+      "romanceable": false,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_han.png",
+      "bio": "老工程师。灰发，厚实工装，旧工具盒"
+    },
+    {
+      "name": "米拉",
+      "gender": "f",
+      "age": 38,
+      "key": "char_mila",
+      "role": "轨道观测工程师；远程协作",
+      "looks": "棕发，蓝灰舱内服，只通过通信画面出现在地面场景",
+      "romanceable": false,
+      "art": "/art/official/toward-you-with-earth-v1/characters/char_mila.png",
+      "bio": "轨道观测工程师；远程协作。棕发，蓝灰舱内服，只通过通信画面出现在地面场景"
+    }
+  ],
+  "player": "克莱尔·贝内特",
+  "player_age": 29,
+  "assets": {
+    "cover_earth": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+    "char_claire": "/art/official/toward-you-with-earth-v1/characters/char_claire.png",
+    "char_lu": "/art/official/toward-you-with-earth-v1/characters/char_lu.png",
+    "char_pei": "/art/official/toward-you-with-earth-v1/characters/char_pei.png",
+    "char_jiang": "/art/official/toward-you-with-earth-v1/characters/char_jiang.png",
+    "char_zhou": "/art/official/toward-you-with-earth-v1/characters/char_zhou.png",
+    "char_xu": "/art/official/toward-you-with-earth-v1/characters/char_xu.png",
+    "char_han": "/art/official/toward-you-with-earth-v1/characters/char_han.png",
+    "char_mila": "/art/official/toward-you-with-earth-v1/characters/char_mila.png",
+    "bg_c01s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s01.jpg",
+    "bg_c01s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s02.jpg",
+    "bg_c01s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s03.jpg",
+    "bg_c01s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s04.jpg",
+    "bg_c02s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s01.jpg",
+    "bg_c02s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s02.jpg",
+    "bg_c02s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s03.jpg",
+    "bg_c02s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s04.jpg",
+    "bg_c03s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s01.jpg",
+    "bg_c03s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s02.jpg",
+    "bg_c03s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s03.jpg",
+    "bg_c03s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s04.jpg",
+    "bg_c04s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s01.jpg",
+    "bg_c04s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s02.jpg",
+    "bg_c04s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s03.jpg",
+    "bg_c04s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s04.jpg",
+    "bg_c05s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s01.jpg",
+    "bg_c05s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s02.jpg",
+    "bg_c05s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s03.jpg",
+    "bg_c05s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s04.jpg",
+    "bg_c06s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s01.jpg",
+    "bg_c06s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s02.jpg",
+    "bg_c06s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s03.jpg",
+    "bg_c06s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s04.jpg",
+    "bg_c07s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s01.jpg",
+    "bg_c07s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s02.jpg",
+    "bg_c07s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s03.jpg",
+    "bg_c07s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s04.jpg",
+    "bg_c08s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s01.jpg",
+    "bg_c08s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s02.jpg",
+    "bg_c08s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s03.jpg",
+    "bg_c08s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s04.jpg",
+    "bg_c09s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s01.jpg",
+    "bg_c09s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s02.jpg",
+    "bg_c09s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s03.jpg",
+    "bg_c09s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s04.jpg",
+    "bg_c10s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s01.jpg",
+    "bg_c10s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s02.jpg",
+    "bg_c10s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s03.jpg",
+    "bg_c10s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s04.jpg",
+    "bg_c11s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s01.jpg",
+    "bg_c11s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s02.jpg",
+    "bg_c11s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s03.jpg",
+    "bg_c11s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s04.jpg",
+    "bg_c12s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s01.jpg",
+    "bg_c12s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s02.jpg",
+    "bg_c12s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s03.jpg",
+    "bg_c12s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s04.jpg",
+    "bg_c13s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01.jpg",
+    "bg_c13s01_relay": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01_relay.jpg",
+    "bg_c13s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s02.jpg",
+    "bg_c13s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s03.jpg",
+    "bg_c13s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s04.jpg",
+    "bg_c14s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s01.jpg",
+    "bg_c14s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s02.jpg",
+    "bg_c14s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s03.jpg",
+    "bg_c14s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s04.jpg",
+    "bg_c15s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s01.jpg",
+    "bg_c15s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s02.jpg",
+    "bg_c15s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s03.jpg",
+    "bg_c15s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s04.jpg",
+    "bg_c16s01": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s01.jpg",
+    "bg_c16s02": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s02.jpg",
+    "bg_c16s03": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s03.jpg",
+    "bg_c16s04": "/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s04.jpg",
+    "hl_01": "/art/official/toward-you-with-earth-v1/highlights/hl_01.jpg",
+    "hl_02": "/art/official/toward-you-with-earth-v1/highlights/hl_02.jpg",
+    "hl_03": "/art/official/toward-you-with-earth-v1/highlights/hl_03.jpg",
+    "hl_04": "/art/official/toward-you-with-earth-v1/highlights/hl_04.jpg",
+    "hl_05": "/art/official/toward-you-with-earth-v1/highlights/hl_05.jpg",
+    "hl_06_lu": "/art/official/toward-you-with-earth-v1/highlights/hl_06_lu.jpg",
+    "hl_06_pei": "/art/official/toward-you-with-earth-v1/highlights/hl_06_pei.jpg",
+    "hl_06_jiang": "/art/official/toward-you-with-earth-v1/highlights/hl_06_jiang.jpg",
+    "hl_07": "/art/official/toward-you-with-earth-v1/highlights/hl_07.jpg",
+    "hl_08_lu": "/art/official/toward-you-with-earth-v1/highlights/hl_08_lu.jpg",
+    "hl_08_pei": "/art/official/toward-you-with-earth-v1/highlights/hl_08_pei.jpg",
+    "hl_08_jiang": "/art/official/toward-you-with-earth-v1/highlights/hl_08_jiang.jpg",
+    "prop_mechanical_clock": "/art/official/toward-you-with-earth-v1/props/prop_mechanical_clock.png",
+    "prop_evidence_case": "/art/official/toward-you-with-earth-v1/props/prop_evidence_case.png",
+    "prop_field_key": "/art/official/toward-you-with-earth-v1/props/prop_field_key.png",
+    "prop_thermal_cup": "/art/official/toward-you-with-earth-v1/props/prop_thermal_cup.png",
+    "prop_dual_sign_card": "/art/official/toward-you-with-earth-v1/props/prop_dual_sign_card.png",
+    "prop_star_map": "/art/official/toward-you-with-earth-v1/props/prop_star_map.png",
+    "cover": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+    "poster": "/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+    "leads": [
+      "埃里克",
+      "朱利安",
+      "拉斐尔"
+    ],
+    "native_v2": true,
+    "char_埃里克": "/art/official/toward-you-with-earth-v1/avatars/char_lu.jpg",
+    "char_朱利安": "/art/official/toward-you-with-earth-v1/avatars/char_pei.jpg",
+    "char_拉斐尔": "/art/official/toward-you-with-earth-v1/avatars/char_jiang.jpg",
+    "char_周岚": "/art/official/toward-you-with-earth-v1/avatars/char_zhou.jpg",
+    "char_许禾": "/art/official/toward-you-with-earth-v1/avatars/char_xu.jpg",
+    "char_韩启明": "/art/official/toward-you-with-earth-v1/avatars/char_han.jpg",
+    "char_米拉": "/art/official/toward-you-with-earth-v1/avatars/char_mila.jpg",
+    "scene_present": {
+      "bg_c01s01": [
+        "朱利安",
+        "周岚"
+      ],
+      "bg_c01s02": [
+        "埃里克",
+        "周岚"
+      ],
+      "bg_c01s03": [
+        "朱利安",
+        "拉斐尔"
+      ],
+      "bg_c01s04": [
+        "埃里克",
+        "朱利安",
+        "拉斐尔",
+        "周岚"
+      ],
+      "bg_c02s01": [
+        "埃里克",
+        "许禾"
+      ],
+      "bg_c02s02": [
+        "朱利安"
+      ],
+      "bg_c02s03": [
+        "拉斐尔",
+        "韩启明"
+      ],
+      "bg_c02s04": [
+        "埃里克",
+        "朱利安",
+        "周岚"
+      ],
+      "bg_c03s01": [
+        "埃里克",
+        "拉斐尔"
+      ],
+      "bg_c03s02": [
+        "埃里克",
+        "拉斐尔"
+      ],
+      "bg_c03s03": [
+        "拉斐尔"
+      ],
+      "bg_c03s04": [
+        "埃里克",
+        "拉斐尔"
+      ],
+      "bg_c04s01": [
+        "埃里克",
+        "许禾"
+      ],
+      "bg_c04s02": [
+        "朱利安",
+        "韩启明"
+      ],
+      "bg_c04s03": [
+        "埃里克",
+        "拉斐尔",
+        "许禾"
+      ],
+      "bg_c04s04": [
+        "埃里克",
+        "朱利安",
+        "许禾"
+      ],
+      "bg_c05s01": [
+        "朱利安",
+        "韩启明"
+      ],
+      "bg_c05s02": [
+        "拉斐尔",
+        "许禾"
+      ],
+      "bg_c05s03": [
+        "朱利安",
+        "周岚"
+      ],
+      "bg_c05s04": [
+        "埃里克",
+        "朱利安"
+      ],
+      "bg_c06s01": [
+        "朱利安",
+        "周岚"
+      ],
+      "bg_c06s02": [
+        "埃里克",
+        "许禾"
+      ],
+      "bg_c06s03": [
+        "周岚",
+        "韩启明"
+      ],
+      "bg_c06s04": [
+        "埃里克",
+        "朱利安",
+        "拉斐尔"
+      ],
+      "bg_c07s01": [
+        "埃里克"
+      ],
+      "bg_c07s02": [
+        "埃里克",
+        "朱利安"
+      ],
+      "bg_c07s03": [
+        "朱利安",
+        "韩启明"
+      ],
+      "bg_c07s04": [
+        "埃里克"
+      ],
+      "bg_c08s01": [
+        "朱利安",
+        "米拉"
+      ],
+      "bg_c08s02": [
+        "朱利安"
+      ],
+      "bg_c08s03": [
+        "拉斐尔",
+        "许禾"
+      ],
+      "bg_c08s04": [
+        "朱利安",
+        "周岚",
+        "米拉"
+      ],
+      "bg_c09s01": [
+        "拉斐尔",
+        "许禾"
+      ],
+      "bg_c09s02": [
+        "埃里克",
+        "许禾"
+      ],
+      "bg_c09s03": [
+        "拉斐尔"
+      ],
+      "bg_c09s04": [
+        "周岚",
+        "许禾"
+      ],
+      "bg_c10s01": [
+        "拉斐尔",
+        "韩启明"
+      ],
+      "bg_c10s02": [
+        "拉斐尔",
+        "周岚"
+      ],
+      "bg_c10s03": [
+        "拉斐尔"
+      ],
+      "bg_c10s04": [
+        "埃里克",
+        "朱利安"
+      ],
+      "bg_c11s01": [
+        "埃里克"
+      ],
+      "bg_c11s02": [
+        "朱利安"
+      ],
+      "bg_c11s03": [
+        "拉斐尔"
+      ],
+      "bg_c11s04": [
+        "许禾"
+      ],
+      "bg_c12s01": [
+        "朱利安",
+        "周岚",
+        "米拉"
+      ],
+      "bg_c12s02": [
+        "埃里克",
+        "朱利安",
+        "拉斐尔"
+      ],
+      "bg_c12s03": [
+        "埃里克",
+        "许禾"
+      ],
+      "bg_c12s04": [
+        "朱利安",
+        "周岚"
+      ],
+      "bg_c13s01": [
+        "埃里克",
+        "朱利安"
+      ],
+      "bg_c13s01_relay": [
+        "朱利安",
+        "拉斐尔"
+      ],
+      "bg_c13s02": [
+        "朱利安",
+        "拉斐尔"
+      ],
+      "bg_c13s03": [
+        "埃里克",
+        "拉斐尔",
+        "许禾"
+      ],
+      "bg_c13s04": [
+        "埃里克",
+        "朱利安",
+        "拉斐尔",
+        "周岚"
+      ],
+      "bg_c14s01": [
+        "朱利安",
+        "周岚",
+        "米拉"
+      ],
+      "bg_c14s02": [
+        "埃里克",
+        "拉斐尔"
+      ],
+      "bg_c14s03": [
+        "朱利安",
+        "米拉"
+      ],
+      "bg_c14s04": [
+        "埃里克",
+        "朱利安",
+        "拉斐尔",
+        "周岚"
+      ],
+      "bg_c15s01": [
+        "朱利安",
+        "周岚",
+        "韩启明"
+      ],
+      "bg_c15s02": [
+        "许禾"
+      ],
+      "bg_c15s03": [
+        "周岚"
+      ],
+      "bg_c15s04": [
+        "许禾"
+      ],
+      "bg_c16s01": [
+        "周岚"
+      ],
+      "bg_c16s02": [
+        "许禾"
+      ],
+      "bg_c16s03": [
+        "许禾"
+      ],
+      "bg_c16s04": [
+        "许禾"
+      ]
+    },
+    "endings": {
+      "A": {
+        "t": {
+          "zh": "故事告一段落，生活继续",
+          "en": "The Story Continues in Life"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "故事告一段落，生活继续",
+          "en": "The Story Continues in Life"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "故事告一段落，生活继续",
+          "en": "The Story Continues in Life"
+        }
+      },
+      "D": {
+        "t": {
+          "zh": "故事告一段落，生活继续",
+          "en": "The Story Continues in Life"
+        }
+      },
+      "E": {
+        "t": {
+          "zh": "故事告一段落，生活继续",
+          "en": "The Story Continues in Life"
+        }
+      }
+    }
+  },
+  "chapters": 16,
+  "scene_declarations": 65,
+  "logical_scenes": 64,
+  "media_count": 92,
+  "you": "你是29岁的美国女性克莱尔·贝内特，联合政府行星发动机网络系统工程师，具备地表作业资质。你负责提出判断和决定自己的关系、职业与亲密边界。",
+  "games": [
+    {
+      "id": "g_toward_you_with_earth_v1_c16_1",
+      "zh": "现场核对·终点之前的暖灯",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．最后一次会面的内容，等待你亲口决定。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：最后一次会面的内容，等待你亲口决定。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c16_2",
+      "zh": "现场核对·地球继续向前",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．而你，拥有决定自己走向何处的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：而你，拥有决定自己走向何处的时间。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c15_1",
+      "zh": "现场核对·私人会面安排台",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．没有人会把你的沉默写成同意。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：没有人会把你的沉默写成同意。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c15_2",
+      "zh": "现场核对·公共交通平台",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．结束追求的意愿被接受，不会有人把它改写成欲擒故纵。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：结束追求的意愿被接受，不会有人把它改写成欲擒故纵。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c14_1",
+      "zh": "现场核对·独立观测席",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．本区可按新参考重同步，但仍需连续稳定观测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：本区可按新参考重同步，但仍需连续稳定观测。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c14_2",
+      "zh": "现场核对·主控舱观察窗",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．地球没有立刻抵达新太阳，但人们又有了继续前行的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：地球没有立刻抵达新太阳，但人们又有了继续前行的时间。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c13_1",
+      "zh": "现场核对·撤离车队接应端",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．双通道签字与撤离回执同时齐备，正式执行条件满足。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：双通道签字与撤离回执同时齐备，正式执行条件满足。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c13_2",
+      "zh": "现场核对·安全控制舱",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c12_1",
+      "zh": "现场核对·最后撤离核验点",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．两份独立签字抵达后，试验区才具备加载资格。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：两份独立签字抵达后，试验区才具备加载资格。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c12_2",
+      "zh": "现场核对·预演控制间",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．正式窗口尚有准备时间，可再做岗位口述或工具核验。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：正式窗口尚有准备时间，可再做岗位口述或工具核验。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c11_1",
+      "zh": "现场核对·暖舱公共观景窗",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．窗外看不见星星，只有远处发动机照亮的雪。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：窗外看不见星星，只有远处发动机照亮的雪。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c11_2",
+      "zh": "现场核对·个人休息舱门前",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．门可从内侧上锁，所有人都需敲门等待回应。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：门可从内侧上锁，所有人都需敲门等待回应。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c10_1",
+      "zh": "现场核对·运输站暖棚",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．旁边的热水机冒着白汽，远处传来换班铃。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：旁边的热水机冒着白汽，远处传来换班铃。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c10_2",
+      "zh": "现场核对·中继站物资接收舱",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．下一步需要验证设备状态，或先组织全员交接。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：下一步需要验证设备状态，或先组织全员交接。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c09_1",
+      "zh": "现场核对·人造黎明步道",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．他没有把公共照明说成只为你准备的奇迹。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：他没有把公共照明说成只为你准备的奇迹。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c09_2",
+      "zh": "现场核对·地下城调度室",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．总表等待你说明调度依据，并公开尚未消除的风险。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：总表等待你说明调度依据，并公开尚未消除的风险。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c08_1",
+      "zh": "现场核对·控制区休息走廊",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．接下来两小时由其他值班工程组接手监测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：接下来两小时由其他值班工程组接手监测。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c08_2",
+      "zh": "现场核对·联席技术会",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．会议等待你提出推广顺序与回退底线。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：会议等待你提出推广顺序与回退底线。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c07_1",
+      "zh": "现场核对·旁路接线间",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．局部孤岛在批准范围内稳定，仍不能直接推广全球。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：局部孤岛在批准范围内稳定，仍不能直接推广全球。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c07_2",
+      "zh": "现场核对·控制井出口",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．他留着你能独自离开的通道，没有伸手拦住。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：他留着你能独自离开的通道，没有伸手拦住。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c06_1",
+      "zh": "现场核对·试验权限核验台",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．现场摄像端口与低压探测端口都可确认开关位置。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：现场摄像端口与低压探测端口都可确认开关位置。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c06_2",
+      "zh": "现场核对·控制井入口",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．旁路通信与外部操控位都可用，但需要确定你的岗位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：旁路通信与外部操控位都可用，但需要确定你的岗位。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c05_1",
+      "zh": "现场核对·控制区证据室",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．桌面两份封面分别写着具名技术说明与受保护审计。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：桌面两份封面分别写着具名技术说明与受保护审计。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c05_2",
+      "zh": "现场核对·控制区玻璃走廊",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．两人都留在原地，等待你安排交接与自己的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：两人都留在原地，等待你安排交接与自己的时间。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c04_1",
+      "zh": "现场核对·测站撤离坡道",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．医疗、路况和载荷记录同时送到你的终端。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：医疗、路况和载荷记录同时送到你的终端。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c04_2",
+      "zh": "现场核对·移动医疗舱",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．他在你旁边坐下，隔着一个足够你自由起身的空位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：他在你旁边坐下，隔着一个足够你自由起身的空位。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c03_1",
+      "zh": "现场核对·运输车驾驶舱",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．广播催促车队提速，前方弯道仍在限速区。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：广播催促车队提速，前方弯道仍在限速区。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c03_2",
+      "zh": "现场核对·旧测站外缘",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．舱门内传来两次有规律的敲击。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：舱门内传来两次有规律的敲击。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c02_1",
+      "zh": "现场核对·车库侧试验位",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．测试台留有保护负载，能在接触发动机前验证回退。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：测试台留有保护负载，能在接触发动机前验证回退。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c02_2",
+      "zh": "现场核对·联合值勤室",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．你的签字栏还空着，队伍在等你说明是否需要补项。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：你的签字栏还空着，队伍在等你说明是否需要补项。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c01_1",
+      "zh": "现场核对·地下运输车库",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．一份来自控制网之外的证据，终于与旧报告相互印证。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：一份来自控制网之外的证据，终于与旧报告相互印证。"
+      }
+    },
+    {
+      "id": "g_toward_you_with_earth_v1_c01_2",
+      "zh": "现场核对·控制区出发闸门",
+      "en": "Evidence Check",
+      "tpl": "rescue_checks",
+      "spec": {
+        "title": "现场证据核对",
+        "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+        "options": "1．旧测站的自动求援灯，在闸门外的地图上亮起。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+        "answer": "1：旧测站的自动求援灯，在闸门外的地图上亮起。"
+      }
+    }
+  ]
+}

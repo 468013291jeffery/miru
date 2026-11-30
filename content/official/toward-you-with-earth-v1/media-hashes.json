@@ -1,0 +1,398 @@
+[
+  {
+    "path": "art/official/toward-you-with-earth-v1/cover/cover_earth.jpg",
+    "sha256": "a595dedfc62930a4007694d555051d8a84c3a0f50f7d96222d335a4488e2ca32"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_claire.png",
+    "sha256": "630486d72b834a7cea28efeae84841f8a4cd6e18382f802489376395ea39be1c"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_lu.png",
+    "sha256": "8e1bd8feb247463e2f9699a623fd86e981c928c090feccf28020de971ee0aae7"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_pei.png",
+    "sha256": "24022ca18fb98e8d5e5e93cdacd8dcd47b18dca75982efae0ef1945d4c60302a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_jiang.png",
+    "sha256": "c3c71953d3443e1c58697daff8c6ba33d4482083f01318a2f5a4e23d267f0145"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_zhou.png",
+    "sha256": "bc9b11589a87777f06371a9fafdbe6f629eb2a730446dc690e8693049e1eea56"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_xu.png",
+    "sha256": "fa77e2f91655a42d4186dfa43bfdacd9b18ec95d449e27ca60763974a458a9fd"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_han.png",
+    "sha256": "27be061cf9e20578ab15a74ce251d17ffc5393737e59f6d7831c276226c244ef"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/characters/char_mila.png",
+    "sha256": "b8edd6168792b9d4c6da1f80f26b202817e3c89b5793ca88a776c16fe3d5efe0"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c01s01.jpg",
+    "sha256": "811235e0c9e2cc6a0555900a08fef4582c9151c893dcc2acedf71236f8aa51e9"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c01s02.jpg",
+    "sha256": "d8dc474cf9e9e1e833533dc546072f1aae92e334c9bbf3847fdeeaf05e68d33e"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c01s03.jpg",
+    "sha256": "4cc5843187c8db97d68c2413b027a24bcbd71464906737516f4995a5726c348d"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c01s04.jpg",
+    "sha256": "1e688e97edda47a1f975c3fdf66f4a7eecce545a689c797e16ec8e1531d62dbc"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c02s01.jpg",
+    "sha256": "d870215ec2ade9c9025c046982927a24d914238e47c5554d3715ad07a813c391"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c02s02.jpg",
+    "sha256": "ddf7731faa36fedfe4f87b7a1648db06b40ed8015fc383787a91c449d79fa86a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c02s03.jpg",
+    "sha256": "70ab424617b089b72df9ec8720fa96a7aeb3e8339a57362a4f2d783004d1340f"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c02s04.jpg",
+    "sha256": "b4c20ae209ba9fb5f9e630ec02f9880cdabefd3996ea09c98998790b47f724c1"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c03s01.jpg",
+    "sha256": "1f02d0128e89ac9e94b2adc306f0bfbdc25760ba34ead71091c4bb45c972e7aa"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c03s02.jpg",
+    "sha256": "a85ba1e093ccf543fb67aa3560ba387f4df19ba0874cf6661ed6e397a6ea08d9"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c03s03.jpg",
+    "sha256": "7ad875b75f0f2b0d93e2409497789e6e14b3807b33b23c919d61439278f48985"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c03s04.jpg",
+    "sha256": "68d0c165944fac1541ad070afc466853402e4b762b75ef8cdb35891b4d7670ac"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c04s01.jpg",
+    "sha256": "19369d02a708b53cc99f83ffada735871f6917a2302568f3ba63ee5886186953"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c04s02.jpg",
+    "sha256": "54c754b2fe0ccfa17f2fdef66d74964e2697e9c3aaef7bace56efd0bcc20ff57"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c04s03.jpg",
+    "sha256": "6934ec4165b043fa1d5f64667ba4f1676544fbf9e5dc4f8ae182598633a33670"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c04s04.jpg",
+    "sha256": "0eb066f93db4de77c299af7151d568528d5c222d099f8216f6cf4b3548b9bb31"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c05s01.jpg",
+    "sha256": "72c0f42245a74d2e0b088358bc89d4d589b7d6e7bb805095a294515a29c76fe6"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c05s02.jpg",
+    "sha256": "26c5c8953253d8c5bdbe901cbbf9f85b674f75e93bb5e23b5a78621690172db2"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c05s03.jpg",
+    "sha256": "dacf9fac5695aab61818b23b8fe9546546967981967e32781239806fd61e6fef"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c05s04.jpg",
+    "sha256": "6641c5cd3e74f3fe240b5f9c00e399ae99268ae2376bc06d48254c3bc6d273be"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c06s01.jpg",
+    "sha256": "e469e04ae257213e3a5e3b2f0e85d74484c480844741ce90b2db6186135e535a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c06s02.jpg",
+    "sha256": "482f903e1c5fc379310719d2cb3943eae1bc7ef3fd249af607efba87a99a1fdc"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c06s03.jpg",
+    "sha256": "d47347aa552887c798c047a798cc59be332595a10410b3f8a088d50f24cac5f2"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c06s04.jpg",
+    "sha256": "04763cd093d1b61644b41198e8dbb720194dc5b0151d60d2c6ae473541bdec66"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c07s01.jpg",
+    "sha256": "71c5fc4cd35e2cfa557a34a0847d0fbf509c72c8e8967cc224ad0052ed52e5e2"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c07s02.jpg",
+    "sha256": "ba19c1707af88c74ffad51c6829587c52e66208cbad89cfa5d7c91d5fa3d8791"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c07s03.jpg",
+    "sha256": "63ad9d8004f0aab8c0a39e75663065727c864e4446ff997d0b4b616defa33a8a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c07s04.jpg",
+    "sha256": "a1b4c97f176b58f7977aa103ac31067f70f71f5b24aa41c6035996f98a69799f"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c08s01.jpg",
+    "sha256": "010e3d45fecc6bd4336e039f3a0bf1652e393b7267706faecf2f02fe9dcbd38b"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c08s02.jpg",
+    "sha256": "b44d7af211d6d3c1dfe83d61b030f7573f861b0494e2f3b669d147b481a5ef0d"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c08s03.jpg",
+    "sha256": "0e93be55480805725317e6eef96243c989bbf59f6397c49439ab1505b3e6a45b"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c08s04.jpg",
+    "sha256": "fffd2cace904c6db19c2a08d0bdc215b089ca8a1bfead0206c3d358987f9fd93"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c09s01.jpg",
+    "sha256": "77399b66de3cad4a7b8c738ba0b3c22f46dbf93418b2cc0d8b75012830b6fe8a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c09s02.jpg",
+    "sha256": "1e7517abf3aa3b8aefe0c7802388cb9f085743781fc318f963cd65cf2ebf9ab8"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c09s03.jpg",
+    "sha256": "8bfe2216bd04e86a002d0eb746d09cacdd1448f8e8444533fc77d3ad4a3cbde3"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c09s04.jpg",
+    "sha256": "fb712b56da7e0e6cf8c661d7f77100adba9b7c3d0b62f190594b01b7e7d3dc34"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c10s01.jpg",
+    "sha256": "827f4999f5bc1f09450e6b55ac30e2a1ba8415dd07718805b2c778add38281d1"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c10s02.jpg",
+    "sha256": "6561d8ac9c4cb965652d678b7921c8154b221f61afdd00ef83c8de6837c17af5"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c10s03.jpg",
+    "sha256": "1694157e837bf88d0562241df00668ba0452751a8873e50f742a79af4ed97e56"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c10s04.jpg",
+    "sha256": "30f2e50056a2e77b3071b2906d25bd5da699e369e847c24deb2c8288948275f0"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c11s01.jpg",
+    "sha256": "72411d27e1dbdac5dcb369da7f5b3c73a693cb67d91ba8b64aa22b856618b7fb"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c11s02.jpg",
+    "sha256": "a8885a33e7c5143d0bbf06759824f4c5cb53c2a48b9a1a3d8bf3a62a707c7324"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c11s03.jpg",
+    "sha256": "d4cb852e855082a74afde1fa40d1383dbb68fdfb2ffda82405a5d0db7228e580"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c11s04.jpg",
+    "sha256": "7c3a491795e4c7915ed5220d5396f416a40da36ba40953e2a20e5d872392f127"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c12s01.jpg",
+    "sha256": "a9361ffa8b3f2a9a5f72c47a035875f9cbcb9acdf9e94a11eac41b77a2be5f01"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c12s02.jpg",
+    "sha256": "f07b0c0be4ea0c6a8309a43749c6ed0a6adafca2a2cde3d13bcaeab8e30668ca"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c12s03.jpg",
+    "sha256": "186881f7841a2d1e2921f8d24486808e8cdf893d3368cd16568a8c173554de41"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c12s04.jpg",
+    "sha256": "7f62440966740e57d492dcec21cdccdd242f88f74bde9f1b471ef07b0215f053"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01.jpg",
+    "sha256": "cb652faa3fad001173d884c2dd4ec6c21e9ee2e53171d9fb92a1383d289f513e"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01_relay.jpg",
+    "sha256": "fb51afa66bbb2a8d432de1ffc1e5d411c30a978cdfcd4502834d62757f8ca8e9"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c13s02.jpg",
+    "sha256": "5493ca2425d27f44d820e9bc170c99da4ae28f56855bd213f0054b7b7dd4d6f5"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c13s03.jpg",
+    "sha256": "951526821576d936cc5a33af517351957cf0e0c2424ba66205a7048bdadc9b6d"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c13s04.jpg",
+    "sha256": "15ed175df0aa2728ae7fde197854a3b3acfe3218c05946e14e201dc8c987b87f"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c14s01.jpg",
+    "sha256": "08a9a3eb8982286e0cee5e0426a571092577c6389affcfdabbcec52f509dd297"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c14s02.jpg",
+    "sha256": "52e5d42d7b8b51892ed8967411fe960af218b7440268016f9fdd7a55091347ff"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c14s03.jpg",
+    "sha256": "8b5d89591adc3cde8268a5ea9e77a8c2004d6ae2faf52d8a587ab4c21528f510"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c14s04.jpg",
+    "sha256": "27c60b0a543e31a36f9f0544546ed5ab7eaa83a05dddbc3645594f226ac3fab9"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c15s01.jpg",
+    "sha256": "8500f70e50546250419c8761a7fdfd9878d301d4f66fba44a735b3c55b2102df"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c15s02.jpg",
+    "sha256": "bf4b65d35530bcb9982b58049df09cb4235d72f6913e7fce3dfd662cb9a7851e"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c15s03.jpg",
+    "sha256": "a0a6146e2d58d4b4e5c7b88c6b84e52fdcab3909849315110affa05d12b3a0ad"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c15s04.jpg",
+    "sha256": "2e0991c9a27b66fb2d2ea9079014cab93d1f582623ac7f5872f771a02947b18e"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c16s01.jpg",
+    "sha256": "c335a87457fd9dec46dde7eaf76a941a5281a486a838ef3029ba566fa9d21ccc"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c16s02.jpg",
+    "sha256": "1903fcf432c803ecb0e16c5f7632666be11a7c3c1c25e21d785e67f1ba85d235"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c16s03.jpg",
+    "sha256": "676bf67f96a76f307f63cac4b1bbf140115e76dfa86d7cf40179461f7faa4198"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/backgrounds/bg_c16s04.jpg",
+    "sha256": "2c9a0475f704afb1d393face50e79118b256d572dd965f8589a03671e0de134f"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_01.jpg",
+    "sha256": "c713275efc0f3eb7a9d65baac8a7ff75d2718af7b9455c2f5d95ef879f2c0a6f"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_02.jpg",
+    "sha256": "16d77f724ad6d3b0105d73c19fd565327da37526d289e98fa16cd5032812a087"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_03.jpg",
+    "sha256": "bddc145b1987d14b52807723b791046c3a1b50d5b3305b41cf2345995d224514"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_04.jpg",
+    "sha256": "cb517d94aa4783072deaeb60ea24700ada4d2e5caa58c381b87fa2f559b60806"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_05.jpg",
+    "sha256": "c7a7be1b4192a3bd91c461a8b1e447a1bc17b8c7689d3d275794156d4cfcbe0d"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_06_lu.jpg",
+    "sha256": "ef4a8bb47d999f90d855adb198bc4f6c1536e7f904dc9cfb0c419ac432465c6a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_06_pei.jpg",
+    "sha256": "bd860f53a6f9354ecf06a05a8bc4de980fd8b4c0d194bfacecbcb223b4873a5c"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_06_jiang.jpg",
+    "sha256": "54f26d735b25833420583ca8ca6b280fedde4bfa528cefbae20d1483079c49e4"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_07.jpg",
+    "sha256": "0cb18e2f7accb84669e9bfc8b978f6c754bb338eacc39baf47a2473f8ce5b484"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_08_lu.jpg",
+    "sha256": "54d9704e8f386b20b83bfe1ab1567840204a5a0858e03f3dc6e5197513860f75"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_08_pei.jpg",
+    "sha256": "4e0653f27ff29910b5cfce50ccd17661069a9810f1d55a7a82fea0958fa4dbc2"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/highlights/hl_08_jiang.jpg",
+    "sha256": "2495f1f4ebd38988fd37f3d71a1ec954c681a0f7ffd9a33b56609d57b3ddc4af"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_mechanical_clock.png",
+    "sha256": "bb88ab902983bafd1448f930fd222c29307e5d727018d6bd18d2c8aa30f0a079"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_evidence_case.png",
+    "sha256": "4cb472e2be8cc1ceda86a0771867a0a435bca7d9a05d4b3a632fd79ea6dbbb48"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_field_key.png",
+    "sha256": "865799a1bd423099b62e47a5a6922b4f85fa69bf53cfc7f319b5ab0e40aa75df"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_thermal_cup.png",
+    "sha256": "7f28c917d4aed15780e1d59d822b1b231b76b3587ac899ef1fa74bcde27ae60d"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_dual_sign_card.png",
+    "sha256": "7f8bd4e14178574621afb95210942d66251ce04f1f0d30a2c78e82cefcf2528a"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/props/prop_star_map.png",
+    "sha256": "6004454294917b55edc2e218dda32a89204b2cfd06df439a55f5d0c6f0b4bde6"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_lu.jpg",
+    "sha256": "33bf62dec7ee6c21e5f512abef49e0d0181e3d75e14e714b7445abf2f00ef812"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_pei.jpg",
+    "sha256": "a6cd61151d437ce74e547d38c6682ca6b51899f6a5b911058d2d20ac86b2312e"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_jiang.jpg",
+    "sha256": "eaa34959aa9fdb64fdb17e8695d751d0aca7586464213e0540091eed82872ee6"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_zhou.jpg",
+    "sha256": "310e8b7164c812df1bba67258e487c122a316ce62ce82eeb71d44f4c7f6321af"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_xu.jpg",
+    "sha256": "27d64fe43696a575012890f7d7eb0a8e643f15fc2a6358a2697084d3a4594518"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_han.jpg",
+    "sha256": "be0190baefebdf219a5b3d320fc4514741b5f56cbe58c6ca3649082d68c3d5d2"
+  },
+  {
+    "path": "art/official/toward-you-with-earth-v1/avatars/char_mila.jpg",
+    "sha256": "61c2a070cb1fab1634bf865a740ade25c922c9f2680f5039c5dca3fcb60f3a0f"
+  }
+]

@@ -75,7 +75,7 @@ function imBuildCore(doc,as){const now=Date.now(),wid="cw"+now,x0=s=>({en:s,zh:s
    studio:{name:nm,age:"28",g:"m",callYou:"",role:"",rel:"",style:"",setting:"",looks:"",vibe:"",tells:"",secret:"",opening:"",gong:[],shou:[],pair:"bl",img:null,chat:[],step:99,filled:{},ver:1}};
   if(keys.length)S.art[id]=lib[keys[i%keys.length]]});
  const pov=as&&as!=="watch"?as:doc.pov,povId=ids[pov]||"n";
- const mapB=b=>{if(b[0]==="sys"){if(b[1]==="if")return ["sys","if",Object.assign({},b[2],{then:b[2].then.map(mapB).filter(Boolean)})];return b}
+ const mapB=b=>{if(b&&b.choice){return [povId==="n"?(ids[doc.cast[0]]||"n"):povId,"line",{hint:b.choice.q||"你怎么做？",opts:b.choice.opts.filter(o=>o.t).slice(0,5).map(o=>{const z={k:"say",t:o.t,then:(o.then||[]).map(mapB)};if(o.set)z.set=o.set;if(o.love)z.love=o.love;return z})}];}if(b[0]==="sys"){if(b[1]==="if")return ["sys","if",Object.assign({},b[2],{then:b[2].then.map(mapB).filter(Boolean),...(b[2].else?{else:b[2].else.map(mapB).filter(Boolean)}:{})})];return b}
   if(b[0]==="n")return ["n","act",b[2]];if(b[0]==="@pov")return povId==="n"?["n","act","（"+b[2]+"）"]:[povId,"think",b[2]];
   const nm=b[0].slice(1),id=ids[nm];if(!id)return ["n","act",nm+"："+"“"+b[2]+"”"];return [id,b[1],b[2]]};
  let place="",ci=0;const chs=doc.chapters.map((c,i)=>{const items=c.items.slice();while(items.length&&Array.isArray(items[items.length-1])&&items[items.length-1][3]==="omit"&&false)items.pop();

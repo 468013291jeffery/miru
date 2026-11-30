@@ -163,7 +163,7 @@ function off94Build(next, doc, as) {
       if (b[0] === "sys" && b[1] === "photo94") { const d = b[2]; return [main, "photo", { cap: { zh: d.cap, en: d.cap }, prompt: d.cap + "，电影剧照，成年人，柔和光线", t: d.t }]; }
       if (b[0] === "sys" && (b[1] === "cg94" || b[1] === "vid94")) { const u = A[b[2].slot]; return ["sys", b[1], Object.assign({}, b[2], u ? { src: u } : {})]; }
       if (b[0] === "sys" && b[1] === "scene" && b[2] && b[2].bg94) { const u = A[b[2].bg94]; const k = "off94:" + key + ":" + b[2].bg94; b[2].img = k; if (u) { (window.SCENE_FILES = window.SCENE_FILES || {})[k] = u; b[2].src94 = u; } return b; }
-      if (b[0] === "sys" && b[1] === "if" && b[2]) { b[2].then = fix(b[2].then); return b; }
+      if (b[0] === "sys" && b[1] === "if" && b[2]) { b[2].then = fix(b[2].then); if(b[2].else)b[2].else=fix(b[2].else); return b; }
       if (b[1] === "line" && b[2] && b[2].opts) b[2].opts.forEach(o => { o.then = fix(o.then); });
       return b;
     }).filter(Boolean);

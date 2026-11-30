@@ -1,0 +1,430 @@
+[
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c01s01.jpg",
+    "sha256": "daf1b266d554afd1b052f7749cc1a0c1a7e6b9838fbe57a57b814483c354b5c0"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c01s02.jpg",
+    "sha256": "2bb3c3430b672096d95b0063f461d257a7ccb48c5edb16bcbe2b7127aba48a16"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c01s03.jpg",
+    "sha256": "771dfab72139063d9768321776536fdd390b19154676aaed2c8499640685df7d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c01s04.jpg",
+    "sha256": "6a4dd37b54e7a0fb60fe4119db421d16e92757258d09f6e2698ddce42811d1ce"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c02s01.jpg",
+    "sha256": "0109a86f61b3c141ec6fdf1f8afde46d497bb52745d41124ab3af72ad12c9597"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c02s02.jpg",
+    "sha256": "b84544e59c11d634e7401f51e46f5411df7525b2ab048d5cf6f2222da4059690"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c02s03.jpg",
+    "sha256": "44faee917f44bf15364f2ca4b7cdfccbc3bb7423a2091271df7b66a7f749c042"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c02s04.jpg",
+    "sha256": "1792b29ede822e44178d8e4ebdbb30abd63881b601f28e98a8ac37f2f0685d5d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c03s01.jpg",
+    "sha256": "547e815939935f857e27edf5703eab505fc45e58eaf3cc31adddce682a172ea2"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c03s02.jpg",
+    "sha256": "632a9c07cfe3abff5a69050474b6cc1eceb4c56aad8b299ec12d975a9fc42d2e"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c03s03.jpg",
+    "sha256": "5cb4b9653f60cc592e4801c00ea23b0a82ceccc89e1e93f62558d85bb4376f70"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c03s04.jpg",
+    "sha256": "d26ab05e8948b2a9893cd244a8575a93154be6d723c901241bb65ea41156cafe"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c04s01.jpg",
+    "sha256": "2e54493c8272354cbbfb2e914fc09fb2b9a701a60f5cde2b951efdd560daf42a"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c04s02.jpg",
+    "sha256": "5ef185ce4724932173408df2db32639c4919f6c33163e4caa21608d3077e70c8"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c04s03.jpg",
+    "sha256": "78290bd7da8cd53acea30f0730174fff381df8aabde67cc744f28a77164a9363"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c04s04.jpg",
+    "sha256": "0d51d6de4e2b0b41e50b7d493424ec21bdb39bda661749a18d85b9e6a013c9cc"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01.jpg",
+    "sha256": "8abab3ac16052fef35db88e14d3e4aae311dca520847df8a659401858194a93a"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01_alt.jpg",
+    "sha256": "f738e2a7ddf5f906d814a2c1e7e2ff0c159f92907723b84debda7769bd78f1eb"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c05s02.jpg",
+    "sha256": "ceaf32265fe02dfa5a4ef0f82aae0c082be42c19ece0c5334a5fe6b3e9fc423d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c05s03.jpg",
+    "sha256": "480cfd6af8b214c6b01d3668ca4d7d5833756de92d343348a7b9f8a0e92783b9"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c05s04.jpg",
+    "sha256": "f8f7780fa99961fd9f85347a5aa4f2061116ad87295b5cd07f76ef4893f101ba"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c06s01.jpg",
+    "sha256": "9fbc0aa74b6e8751ad07c0cf41c850ff0993f52b9f0154ba901a62710fe59417"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c06s02.jpg",
+    "sha256": "04ad38ec6ecb095425539ea785dd2d0a518c4bca020588e1ada038e7a2e8908e"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c06s03.jpg",
+    "sha256": "401579c540fc672d2e3f899f42c14d962e5b9cdb2a4685af580677ed84c2d1fe"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c06s04.jpg",
+    "sha256": "43b3ad3835b48b7e51a7540caca6122f07628aa178e4f1d47aaccaf9abecbc80"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c07s01.jpg",
+    "sha256": "18f8d2483acc27ec4f4228b52de74b83acb3aaa3d4119dfcef7bd59c702bd59d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c07s02.jpg",
+    "sha256": "eb636daed7a496e116adba73ff78b9a3cca9d81cbacebcf59ea56f68e5e1e201"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c07s03.jpg",
+    "sha256": "f9f0077495abf624a5cc1c7d1d59fd49a7e85ded72d2add1253955226b4546af"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c07s04.jpg",
+    "sha256": "4e86093a48336fcce779bf150aefbf95dd262bb19e24fbcc88500269d53a8b64"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c08s01.jpg",
+    "sha256": "0228975c22600b9dc83bea2649656b63bcceee58c2371685885ef09835b247d6"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c08s02.jpg",
+    "sha256": "2b43dbb05b3297aebdae4e73df9c62034f39a3e42b7295f0cce05f05fda8a72e"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c08s03.jpg",
+    "sha256": "c211d0d43261de499e8846a20236695a476d215d3283cb12154127cf6ccff131"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c08s04.jpg",
+    "sha256": "e131cf4779aff9cd8bd279620a5170c5b99a597ef2a5844985f639dc376da923"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c09s01.jpg",
+    "sha256": "ed189c2211f487186e3d91ac3dca1bb6f0ef4dd62ab9bcacffa536def3e24608"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02.jpg",
+    "sha256": "6e03d11a4866b7525349ce2a9b551cae5c3a9ae321279aed22a87a3b4eca0227"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02_alt.jpg",
+    "sha256": "6948a9a491b1ec072848ecabd1d0bcac3bb0bf957d444b747a5bd469adf9d537"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c09s03.jpg",
+    "sha256": "5eee26314a5066b3c70cf854a5c853d1126ab140d46c592a0f3fb94cc8315ed1"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c09s04.jpg",
+    "sha256": "f8e10735550b47374c575af360c22cbe28179a03f7d988089cb06f6285661ae3"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c10s01.jpg",
+    "sha256": "95fc3811cff45814be9110133d0e86ab6c812311f19e54828dc8d95aaffd89cd"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c10s02.jpg",
+    "sha256": "efa0a1efab50bcc3170dca853ce5289c561a897afd047a37cf2e7f7907147225"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c10s03.jpg",
+    "sha256": "5cfd1bfdc432023c50e39b9b1f7462c49ff4ba90d26236e97cc14a2992a21d07"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c10s04.jpg",
+    "sha256": "ea262431516aa6d2c62723b15dad5e6f12ce6274ab0d07fc3f0959bb4deebe06"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c11s01.jpg",
+    "sha256": "6a805ed909471fb61153d2b771162d2afd6fc2156bb6f0b42afc8faca0ad57f4"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c11s02.jpg",
+    "sha256": "441622371579180acc756610bd8179a154bc49405b6b9c4bca792be6d8ef17ca"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c11s03.jpg",
+    "sha256": "d071da3e6af3a67d9fb08995b97ac5c6347fa2d00b9a9d22593826e8d04adcc9"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c11s04.jpg",
+    "sha256": "0dedf2aecbdacf02857c35450db0acc604da9d3affdcb1e29570c23469333a73"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c12s01.jpg",
+    "sha256": "54881c1cdfde106933b1a8c669889f6680d78fb43d1d69dd7c8578f1338e922e"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c12s02.jpg",
+    "sha256": "b79a117fd90b8c6cdbe483e7e5d46720747d6e1cafd0395f1f78f81c76b9a8fe"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c12s03.jpg",
+    "sha256": "d8d16500ba7ca1723e262d1e8129510de4da8820b495a5f48c5f745fb76ba305"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c12s04.jpg",
+    "sha256": "75f2e618ab593d48fc228465af913fb81a71748c470c1e0300efa59300a37364"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01.jpg",
+    "sha256": "01940dc196a1c67edfbe0b72f41ae14439abbe52cc7aa24f537ac3c2d7d58a7c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01_alt.jpg",
+    "sha256": "122db38c2c1a62640678ce160c6d523f8654785846ef6c7b3b3c5f224619a44c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c13s02.jpg",
+    "sha256": "86788c068949de9ad06c5ea18aa7ce05c025e99e73d5738972b8b9b037186ff5"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c13s03.jpg",
+    "sha256": "66613d07c9dec378c9b29b585888488920cc740683af8550c3f42876e2d27f32"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c13s04.jpg",
+    "sha256": "95bde4d8cd6dc3e1ede99dc68d56f4e677a940b9a0588925d9947d4dc5f68843"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c14s01.jpg",
+    "sha256": "5c5e275b1d2cfd0eb2b38950ae2edd7227b3af7433e3a5b4a26d68bbe9702613"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c14s02.jpg",
+    "sha256": "a163f25f50e08c4dc23894ba0d02579282dc19f698430ba00df68514e0bdcb1f"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c14s03.jpg",
+    "sha256": "8d2bd85106184730349ce65984613ed1ef281ad13782eb1c88758f281e1c2faf"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c14s04.jpg",
+    "sha256": "efba5784a068574c9fa666383ac4b1017c9e0d7ccd0514af0f046513663339a6"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c15s01.jpg",
+    "sha256": "642e2df3caff22ab30332836bd312d63f3a9ac42ee29f5e2374471dbf583ba22"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c15s02.jpg",
+    "sha256": "afcd32d2d5d91aa65a16c5f44fa63cab42b7085e2a0310e97d3ffadbf66a87e7"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c15s03.jpg",
+    "sha256": "1786d37fcaba7f07f88f0d1183bac708cdd3cc6be1034b1c703a6114de86d2c6"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c15s04.jpg",
+    "sha256": "cec64c34b895959b6ec9462c7ecf5b6e163cd9755c6408f5164a1209bd113fa1"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c16s01.jpg",
+    "sha256": "2a533e47d44be09ac0c13d85421fa66a31ef1207d2f5d71f48103048984b0d52"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c16s02.jpg",
+    "sha256": "9a483d19127744a07a16d552568986fc934803afbd0c78df8738d9ee01d0b034"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c16s03.jpg",
+    "sha256": "8d37f5f3bf5322c65b893b5592b771511803767ed40d75b7e83fbd5f26012948"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/backgrounds/bg_c16s04.jpg",
+    "sha256": "c8029276ea4894a7c925e65e3c1112db7bf636a46e8d6bf2a12b2112363a4e0f"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_tony.png",
+    "sha256": "720773b293a787545513b4ea2ec5e3efa44c3399884ff00ea31489dad5dcabf8"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_pepper.png",
+    "sha256": "1bb2f5d6c88e803a799365e2f11cb8ed5c2a2fcc6e80cdb050e282831d58e8af"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_natasha.png",
+    "sha256": "24a1d15a3d82fb0249e58879d09b98648d51565329c471ceb9a7d466337c2809"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_steve.png",
+    "sha256": "2d883e902cc6f61892f7e124187f0b014075a84ec3da32c681eb0c39ed35ed7c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_thor.png",
+    "sha256": "b7800eb80d8e96bdfab7bcb4bb7aef07a3903c281fa32c50cbed60d656acc619"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_bruce.png",
+    "sha256": "126b61941c91a9aaf21acc452a53e8b31571ad534966041525ad8a5b9c7a66e0"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_rhodey.png",
+    "sha256": "351fdb2ecda9795be5aa8c60fa1f55fc7e72434f8d4b7016b98b753805ddb714"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_strange.png",
+    "sha256": "58d32a83a0e8b4d8d09f1d3013dc70b243a37e5c960c69a9d63038a606128b74"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_loki.png",
+    "sha256": "41bed917ced25e13aaafbfec079eeb5f4d374d04eeb0e3222574737bd343a7ca"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_fury.png",
+    "sha256": "e6d4db2e1090f4acd84e2250f9cfea048aac196dad3d68883e3b861f8af33e2c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_friday.png",
+    "sha256": "e70e63e2d941419ca05efc0760e54b184052706457e407e55eab2535d921b01f"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_vale.png",
+    "sha256": "9cd3ce0fa4ea3c0f29f3b72bb58154f08db8f465c5c0cd377b0d01fadfc7e29e"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/cover/cover.jpg",
+    "sha256": "27a8f017d9d792ef2f69ec669ea01e18ded36ffcf13d239508576908f11178a5"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_01.jpg",
+    "sha256": "2060b7a8cd683d3def2c7750c937a0e4a208d1dcf7af99aa64962fd5c5028879"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_02.jpg",
+    "sha256": "ba3035b2ae01b879704f068b0cfaec9450dba02cdf3289841936404fc38fc271"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_03.jpg",
+    "sha256": "248c2364c036e916289f0aed6b0b0eb361e91f8bde919eac7cf97e7a8ab8211b"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_04.jpg",
+    "sha256": "8054afea901bf4cfc5d7319f3f9e348d558e1219e0046fb1fe9d1a2b09c50b0d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_05.jpg",
+    "sha256": "0663e64faac1db9100a12005a4afeed24e8e06bb49f8baffe14198d008142832"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_06.jpg",
+    "sha256": "cf14f6556cae9c57cbaa193716d926813374b25f206c322bc218cc0043c194ae"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_07.jpg",
+    "sha256": "9113c4597880b1af81b155bcccc5f417c696abc17144074eece9871b6120b4b0"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/highlights/hl_08.jpg",
+    "sha256": "952b546cae60d4145b129e92e665fd77419c6b201829fdf4c37d1c37d6276779"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_phase_sample.png",
+    "sha256": "3d060ebf584a16aa9a361fd6ab39271a2599f93a205e68af73121045bb65abbd"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_audit_core.png",
+    "sha256": "032df660d9c99599b918d07b4de449d0cfbf821c2bf511d9dd23f5cfaea1b1ff"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_three_keys.png",
+    "sha256": "cc0db3f2333c008ebbb8b3d6907af41c6369f2fd8216ee3bdaa92f8b950d4363"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_admin_key.png",
+    "sha256": "93044085d7c42d217dfe22fcf31095c9ec1dac5735aa1377cdc2c20de55d7724"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_blank_reservation.png",
+    "sha256": "a35aa968984ea66eb6427fa6df8d38e1c5abdcaad7fbef3efb14a8153e3892a4"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/props/prop_movie_tickets.png",
+    "sha256": "351b33375d98252c98ee6dcded8954e1c74ee652121d08e8ed6bd7facda9f83d"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/characters/char_nora.png",
+    "sha256": "3dbd6fca13acd7522ccb9439963720820ad7d988ec1d5c6a8f91e89122992b65"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_tony.jpg",
+    "sha256": "3ae68ae8e7897b011b361e67e6ff477f1516dfb221fc04622dc7e925ce45c8fd"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_pepper.jpg",
+    "sha256": "ba140a7d5b5c88fbd5fe80e54ef41545524bed7b5c1c4eb144217f40d0c66048"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_natasha.jpg",
+    "sha256": "800b774b1fc43c902eae3cd3ce09a74ac8ff117b091a03ff6213c0aead7d3a34"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_steve.jpg",
+    "sha256": "e7632de605c4aaeac4a0ed8d1c759a772bb9550ca9b4bc138ab117dc31f75121"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_thor.jpg",
+    "sha256": "8a7c262d3e4d05218c0c39341c9c7113a1d2b62d2650d24c71d05a7e0fdbfa1f"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_bruce.jpg",
+    "sha256": "7a5aa9dd46f3e2d93d8768cfae59873daa08ed62ae0f943ce42e05ed1ae9f90c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg",
+    "sha256": "14958353f8b1a95cbe6ff373afc31b8bea3e129c16571a9d112b71fd0a2113ca"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_strange.jpg",
+    "sha256": "f08ec83606b8034e8551f76163915c3e25233efdaf4008f4270127bc4299af61"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_loki.jpg",
+    "sha256": "8f413eb7466366686853d2e29118fa27bb1b5e58a4157b2ab73d95268be66fbf"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_fury.jpg",
+    "sha256": "4f3570799ae3d008244e1e65b89e5fc405e0b43a240fa787c122f9720242d793"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_vale.jpg",
+    "sha256": "6a9457d754456065337751de9b15493c7903c938592178bd42f7802d1082146c"
+  },
+  {
+    "path": "art/official/save-world-then-dinner-v1/avatars/char_friday.jpg",
+    "sha256": "77644f474afbd794c3fde0970b7c06dbb6aa5d6efbf189f3f1b4899edee72359"
+  }
+]

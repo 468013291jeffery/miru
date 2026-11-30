@@ -75,3 +75,5 @@ execFileSync(process.execPath,['tools/three-stories-v22-selftest.cjs'],{cwd:root
 execFileSync(process.execPath,['content/official/miru-three-stories-v2-2/acceptance/multilingual-runtime.cjs'],{cwd:root,stdio:'inherit'});
 
 for(const name of ['night-parse-selftest.cjs','night-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,["tools/rescue-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
