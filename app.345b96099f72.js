@@ -36958,6 +36958,71 @@ window.JOURNEY_RUNTIME={configure,finish};
   } catch (_) {}
 })();
 
+/* ===== 2026-12-02 AI 引导创作最后一步没有「发布」（pub220）=====
+   老板截图：AI 引导创作走到最后一步「结局发布」，只有「保存并继续」，没有发布按钮，也选不了「仅自己可见 / 公开」。
+   查到：发布按钮只藏在「故事编辑」里的检查页，问答流程本身走完也看不到。
+   ⇒ 在「结局发布」这一步、以及问答全部填完的「故事配置完成了」页面，直接加一块「发布到 MIRU」：
+     · 两个选项：🌐 公开发布（审核通过后出现在首页、发现、搜索）/ 🔒 仅自己可见（只有自己能玩，适合先测试）；
+     · 「🚀 发布作品」按钮走原来的发布流程（结构检查 → 确认 → 发布并开始玩），选的是哪种就按哪种发；
+     · 和其它地方的「仅自己可见」勾选框是同一个设置，改一处其它地方跟着变。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const priv = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const setPriv = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const CSS = ".pub220{margin:14px 0 6px;padding:16px;border-radius:18px;border:1px solid rgba(244,170,140,.45);background:linear-gradient(160deg,rgba(244,170,140,.10),rgba(236,120,160,.06))}"
+    + ".pub220 h4{margin:0 0 4px;font-size:16px}.pub220 p.s{margin:0 0 12px;font-size:12.5px;opacity:.7;line-height:1.6}"
+    + ".pub220 .o{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);margin-bottom:8px;cursor:pointer;text-align:left;width:100%;background:rgba(255,255,255,.03);color:inherit;font:inherit}"
+    + ".pub220 .o.on{border-color:rgba(244,170,140,.9);background:rgba(244,170,140,.14)}"
+    + ".pub220 .o i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);margin-top:2px;box-sizing:border-box}"
+    + ".pub220 .o.on i{border-color:#f4aa8c;background:radial-gradient(#f4aa8c 45%,transparent 50%)}"
+    + ".pub220 .o b{display:block;font-size:14px}.pub220 .o small{display:block;font-size:12px;opacity:.7;margin-top:2px;line-height:1.5}"
+    + ".pub220 .go{width:100%;margin-top:6px}";
+  function html() {
+    const p = priv();
+    return '<h4>🚀 发布到 MIRU</h4><p class="s">发布后会变成一部能玩的剧，出现在「我的作品」里；之后还能回来改，再发布一次就会更新。</p>'
+      + '<button type="button" class="o' + (p ? "" : " on") + '" data-pub220="0"><i></i><span><b>🌐 公开发布</b><small>审核通过后出现在首页、发现和搜索里，所有人都能玩</small></span></button>'
+      + '<button type="button" class="o' + (p ? " on" : "") + '" data-pub220="1"><i></i><span><b>🔒 仅自己可见</b><small>只有你自己能玩，别人看不到，适合先测试效果</small></span></button>'
+      + '<button class="btn primary go" data-action="publish">🚀 发布作品</button>';
+  }
+  function inject(doc) {
+    try {
+      if (!doc.getElementById("pub220css")) { const s = doc.createElement("style"); s.id = "pub220css"; s.textContent = CSS; (doc.head || doc.documentElement).appendChild(s); }
+      const ph = [...doc.querySelectorAll(".wizardPhase")];
+      const last = ph.length ? ph[ph.length - 1] : null;
+      const onLast = !!(last && last.classList.contains("active"));
+      const ready = /STORY READY/i.test((doc.querySelector(".wizardShell") || doc.body).innerText || "") && !doc.querySelector(".wizardBottom [data-action=wizard-next]");
+      let box = doc.querySelector(".pub220");
+      if (!onLast && !ready) { if (box) box.remove(); return; }
+      if (box && box.isConnected) {
+        const p = priv();
+        box.querySelectorAll("[data-pub220]").forEach(b => b.classList.toggle("on", (b.getAttribute("data-pub220") === "1") === p));
+        return;
+      }
+      box = doc.createElement("div"); box.className = "pub220"; box.innerHTML = html();
+      const bottom = doc.querySelector(".wizardBottom");
+      if (bottom && bottom.parentNode) bottom.parentNode.insertBefore(box, bottom);
+      else { const sh = doc.querySelector(".wizardShell"); if (!sh) return; sh.appendChild(box); }
+      box.addEventListener("click", e => {
+        const o = e.target.closest("[data-pub220]"); if (!o) return;
+        e.preventDefault(); e.stopPropagation();
+        setPriv(o.getAttribute("data-pub220") === "1");
+        box.querySelectorAll("[data-pub220]").forEach(b => b.classList.toggle("on", b === o));
+        doc.querySelectorAll(".priv215 input").forEach(x => { x.checked = priv(); });
+      });
+    } catch (_) {}
+  }
+  const seen = new WeakSet();
+  setInterval(() => {
+    try {
+      const f = document.querySelector("#crx iframe"); if (!f) return;
+      const doc = f.contentDocument; if (!doc || !doc.body) return;
+      inject(doc);
+      if (!seen.has(doc)) { seen.add(doc); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => inject(doc), 200); }).observe(doc.body, { childList: true, subtree: true }); }
+    } catch (_) {}
+  }, 1200);
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
