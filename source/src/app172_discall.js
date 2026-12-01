@@ -3056,3 +3056,79 @@
     return r;
   };
 })();
+
+/* ===== 2026-12-02 「我的故事」= 我创作的故事（mys213）=====
+   老板：「我的故事，指的是我创作的故事，你误会了。」
+   ⇒ 「我的」页点「📖 我的故事」打开的是**自己创作的作品**，不是玩过的剧：
+     · 已发布：服务器上我发布的作品（公开 / 仅自己可见 / 审核中）+ 这台设备上「我的作品」里的；每个都有「✏️ 编辑」「打开」；
+     · 草稿：专业版里还没发布的工程、剧本工坊里没发布的作品，点「继续写」回到原来的编辑器；
+       完全空白的「未命名」工程不列出来。
+     「编辑」沿用 fix210 的逻辑（打开原工程；找不到就从发布的版本还原），改完是更新原作品，不会多出新作品。
+     卡片说明改成「我创作的故事 · 已发布 N 部 · 草稿 M 个」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  let mine = null, at = 0;
+  async function loadMine() { if (mine && Date.now() - at < 60000) return mine; at = Date.now(); try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || mine || []; } catch (_) { mine = mine || []; } return mine; }
+  const proProjects = () => ((J(lsGet("miru_pro_v1")) || {}).projects || []).filter(p => p && p.id);
+  const hasContent = p => !!(String(p.title || "").trim() || String(p.hook || "").trim() || (p.chapters || []).some(c => c && String(c.body || "").trim()));
+  function data() {
+    const pub = [], seen = new Set();
+    (mine || []).forEach(w => { if (!w || seen.has(w.id)) return; seen.add(w.id); pub.push({ id: w.id, title: w.title, st: w.status, plays: w.plays || 0, cover: w.cover || "" }); });
+    (S.works || []).forEach(w => { if (!w || seen.has(w.id)) return; seen.add(w.id); pub.push({ id: w.id, title: w.title, st: "local", kind: w.kind, at: w.at }); });
+    const drafts = [];
+    proProjects().forEach(p => { if (p.cloudId && seen.has(p.cloudId)) return; if (!hasContent(p)) return; drafts.push({ pro: p.id, title: p.title, at: p.updated || 0, cover: p.cover || "" }); });
+    const shelf = J(lsGet("miru.creator.v2.works")) || {}, crm = S.crmap || {};
+    Object.keys(shelf).forEach(pid => { const w = shelf[pid]; if (!w || (crm[pid] && seen.has(crm[pid]))) return; const pr = w.project || {}; const tt = pr.title || w.title || ""; if (!tt && !pr.premise) return; drafts.push({ cr: pid, title: tt, at: w.at || w.updated || pr.updated || 0 }); });
+    drafts.sort((a, b) => (b.at || 0) - (a.at || 0));
+    return { pub, drafts };
+  }
+  const ago = t => { if (!t) return ""; const d = (Date.now() - t) / 1000; if (d < 3600) return Z() ? Math.max(1, Math.round(d / 60)) + " 分钟前" : Math.max(1, Math.round(d / 60)) + "m ago"; if (d < 86400) return Z() ? Math.round(d / 3600) + " 小时前" : Math.round(d / 3600) + "h ago"; return Z() ? Math.round(d / 86400) + " 天前" : Math.round(d / 86400) + "d ago"; };
+  const stTxt = s => s === "live" ? (Z() ? "已公开" : "Public") : s === "private" ? (Z() ? "🔒 仅自己可见" : "🔒 Only me") : s === "local" ? (Z() ? "这台设备上的作品" : "On this device") : (Z() ? "审核中" : "In review");
+  const untitled = () => Z() ? "未命名" : "Untitled";
+  function render() {
+    const { pub, drafts } = data();
+    const img = c => c ? '<img src="' + ES(c) + '" alt="" loading="lazy">' : '<div class="ph">✍️</div>';
+    const rowP = w => '<div class="mys208r">' + img(w.cover) + '<div class="tx"><b>' + ES(w.title || untitled()) + '</b><small>' + stTxt(w.st) + (w.st !== "local" ? " · " + (Z() ? w.plays + " 次游玩" : w.plays + " plays") : "") + '</small></div><div class="bt"><button class="btn btn-sm" data-wedit210="' + ES(w.id) + '">' + (Z() ? "✏️ 编辑" : "✏️ Edit") + '</button><button class="btn btn-g btn-sm" data-wopen210="' + ES(w.id) + '">' + (Z() ? "打开" : "Open") + '</button></div></div>';
+    const rowD = d => '<div class="mys208r">' + img(d.cover) + '<div class="tx"><b>' + ES(d.title || untitled()) + '</b><small>' + (Z() ? "草稿" : "Draft") + (d.at ? " · " + ago(d.at) : "") + (d.pro ? (Z() ? " · 专业版" : " · Studio Pro") : (Z() ? " · 剧本工坊" : " · Workshop")) + '</small></div><div class="bt"><button class="btn btn-sm" ' + (d.pro ? 'data-pro213="' + ES(d.pro) + '"' : 'data-cr213="' + ES(d.cr) + '"') + '>' + (Z() ? "继续写" : "Continue") + '</button></div></div>';
+    const h4 = t => '<h4 style="margin:14px 2px 4px;font-size:12.5px;opacity:.65">' + t + '</h4>';
+    return '<div class="mys208 mys213"><h3>📖 ' + (Z() ? "我的故事" : "My stories") + '</h3>' +
+      (mine == null ? '<p class="faint" style="padding:6px 2px">' + (Z() ? "正在读取你发布的作品…" : "Loading your published works…") + '</p>' : "") +
+      (pub.length ? h4((Z() ? "已发布 " : "Published ") + pub.length) + pub.map(rowP).join("") : "") +
+      (drafts.length ? h4((Z() ? "草稿 " : "Drafts ") + drafts.length) + drafts.map(rowD).join("") : "") +
+      (!pub.length && !drafts.length && mine != null ? '<p class="faint" style="padding:18px 2px">' + (Z() ? "还没有创作的故事。去「创作」页写一个吧。" : "You haven't created any stories yet. Start one from Create.") + '</p>' : "") +
+      '<button class="btn btn-p btn-block" style="margin-top:14px" data-new213="1">＋ ' + (Z() ? "写一个新故事" : "Write a new story") + '</button></div>';
+  }
+  function open() {
+    try { sheet(render()); } catch (_) {}
+    loadMine().then(() => { const box = document.querySelector(".mys213"); if (box) box.outerHTML = render(); fix(); });
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const card = t.closest(".me-packs");
+    if (card && !t.closest("[data-units]") && !t.closest(".rail2")) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); open(); return; }
+    const p = t.closest("[data-pro213]");
+    if (p) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { localStorage.setItem("miru_pro_open", p.getAttribute("data-pro213")); } catch (_) {} try { (window.openStudioPro || openStudioPro)(); } catch (_) {} return; }
+    const c = t.closest("[data-cr213]");
+    if (c) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { crOpenWork(c.getAttribute("data-cr213"), "pro"); } catch (_) {} return; }
+    if (t.closest("[data-new213]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { const b = [...document.querySelectorAll('[data-tab="create"]')].find(x => x.offsetParent); if (b) b.click(); } catch (_) {} return; }
+    if (t.closest(".mys213 [data-wedit210], .mys213 [data-wopen210]")) { try { closeSheet(); } catch (_) {} }
+  }, true);
+  function fix() {
+    try {
+      const { pub, drafts } = data();
+      document.querySelectorAll(".me-packs .grow p").forEach(p => {
+        const key = "213|" + pub.length + "|" + drafts.length + "|" + (mine ? 1 : 0) + "|" + (Z() ? 1 : 0);
+        if (p.dataset.mys213 === key && /已[发發]布|published/i.test(p.textContent || "")) return;
+        p.dataset.mys213 = key;
+        p.textContent = Z() ? "我创作的故事 · 已发布 " + pub.length + " 部 · 草稿 " + drafts.length + " 个 ›" : "Stories I made · " + pub.length + " published · " + drafts.length + " drafts ›";
+      });
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mys213", fix);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) { fix(); if (!mine) loadMine().then(fix); } }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
