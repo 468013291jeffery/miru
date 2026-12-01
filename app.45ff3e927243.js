@@ -35231,6 +35231,7 @@ window.RESCUE_RUNTIME={configure};
   "use strict";
   if (typeof off94Assets !== "function") return;
   const cache = {};
+  const hot = id => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return !!(w && w.community === id); } catch (_) { return false; } }; /* perf201：只给当前打开的这部剧去下整包查人物卡 */
   async function packOf(id) {
     if (cache[id]) return cache[id];
     cache[id] = (async () => {
@@ -35253,7 +35254,7 @@ window.RESCUE_RUNTIME={configure};
       if (ZH[n]) tries.push("char_" + ZH[n]);
       if (ME.test(n)) tries.push("char_heroine", "char_you", "char_lead");
       let url = tries.map(k => A[k]).find(Boolean);
-      if (!url) {
+      if (!url && hot(id)) {
         if (!leads) leads = (await packOf(id)).leads || [];
         const L = leads.find(l => l && l.n && [l.n.zh, l.n.en, l.n.ja, l.n.ko, l.n.es].filter(Boolean).some(x => String(x) === n || String(x).toLowerCase() === n.toLowerCase()));
         if (L) url = L.art || A["char_" + L.key];
@@ -35276,7 +35277,7 @@ window.RESCUE_RUNTIME={configure};
   /* 打开 App 后，把已经装在本机的官方剧头像各修一遍（每部剧一次，不阻塞界面） */
   setTimeout(async () => {
     try {
-      const ids = [...new Set(allWorlds().filter(w => w && w.community).map(w => w.community))].slice(0, 60);
+      const ids = (() => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? [w.community] : []; } catch (_) { return []; } })(); /* perf201：以前开 App 就把本机所有官方剧的整包各下载一遍（50 多个、约 10MB），手机会卡死；现在只修当前打开的这部 */
       for (const id of ids) { try { await off94Assets(id); } catch (_) {} await new Promise(r => setTimeout(r, 150)); }
       if (typeof render === "function") { try { render(); } catch (_) {} }
     } catch (_) {}
@@ -35327,11 +35328,11 @@ window.RESCUE_RUNTIME={configure};
   }
   async function fillSpeech() {
     try {
-      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => w && w.community);
+      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => { try { const th = S.threads && S.threads[curT]; const cw = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community && cw && cw.community === w.community; } catch (_) { return false; } }); /* perf201：只补当前打开的这部剧 */
       const seen = {};
       for (const w of ws) {
         if (seen[w.community]) continue; seen[w.community] = 1;
-        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue;
+        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue; st[w.community] = 1;
         let j = null; try { const r = await fetch("/api/works?id=" + encodeURIComponent(w.community)); if (r.ok) j = await r.json(); } catch (_) {}
         const p = j && ((j.work || j).pack); if (!p) continue;
         const list = p.characters || [];
@@ -35350,7 +35351,8 @@ window.RESCUE_RUNTIME={configure};
       }
     } catch (_) {}
   }
-  setTimeout(fillSpeech, 4000);
+  /* perf201：不再开 App 就把所有剧的整包下一遍；打开哪部剧时补哪部 */
+  if (window.UI && typeof UI.add === "function") UI.add("tune192fill", () => { try { fillSpeech(); } catch (_) {} });
   try { if (typeof installWork === "function") { const IW = installWork; installWork = async function (id) { const r = await IW.apply(this, arguments); try { if (S.tune192s) delete S.tune192s[id]; fillSpeech(); } catch (_) {} return r; }; } } catch (_) {}
 
   /* ---- 2. 玩家这一局的性格调整 ---- */
