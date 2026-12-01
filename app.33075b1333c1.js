@@ -36827,6 +36827,958 @@ window.JOURNEY_RUNTIME={configure,finish};
   }, 1200);
 })();
 
+/* ===== 2026-12-02 「沉浸」下还是看不到角色状态（stat218）=====
+   老板手机截图：《六个坏男孩》里还是没有「角色状态」卡。
+   查到两处会让人看不到：
+     1) 菜单里有两个都叫「沉浸」的东西：🧘「沉浸模式」（只留最新几句的简洁画面，默认就开着）和「回复长度：沉浸」。
+        角色状态以前只跟「回复长度：沉浸」走，开的是 🧘 那个就不会有状态卡 —— 名字一样，很容易以为开了。
+     2) 开着自动朗读时，台词是读完一句才出下一句，状态卡等「台词出完」的时间不够，偶尔没挂上就放弃了。
+   ⇒ 1) 🧘 那个改名「简洁画面」，不再和回复长度的「沉浸」撞名；
+      2) 聊天「…」菜单里加一个单独的开关「◈ 角色状态」：回复长度选「沉浸」时自动开；也可以单独开 / 关，
+         单独开时回复长度不变，只是每次回复下面多一张状态卡（同一次回复里一起生成，不多扣钻）；
+      3) 状态卡等台词出完：至少等到这一轮出了第一句，最长等 2 分钟（朗读慢也能挂上）。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const K = "miru_stat218";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsS = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const isLong = () => (lsG("miru_len190") || "mid") === "long";
+  const statOn = () => { const v = lsG(K); return v === "1" ? true : v === "0" ? false : isLong(); };
+  const RULE = [
+    'ALSO add one more top-level key to the same JSON: "card206":{"who":"<cast id of the character the player is mainly interacting with this turn>","outer":"...","body":"...","feel":"...","os":"..."} — a character status panel shown under the reply.',
+    "outer = how they look right now (expression, eyes, hair, clothes, posture), 1–2 vivid sentences.",
+    "body = their physical state right now (breath, heartbeat, temperature, tension, what their hands are doing), 1–2 sentences, matching this story's heat level.",
+    "feel = in a few words, how they feel about the player right now and why (no numbers).",
+    "os = their inner monologue, first person, raw and fragmented, may trail off with …… ; it may reveal what they would never say aloud, but never a secret they don't know yet.",
+    "Write it in the same language as the beats. In intimate moments the character's state always reflects willing, mutual desire — never fear, pain or being forced; if the character is upset, it shows the scene slowing down.",
+  ].join("\n");
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0, want = false;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    try {
+      const beats = typeof prompt === "string" && /"beats"\s*:/.test(prompt);
+      if (beats && lsG(K) === "0" && isLong()) {
+        prompt = prompt + "\n(no card206 this turn)";
+      } else if (beats && statOn() && prompt.indexOf("card206") < 0) {
+        want = true;
+        prompt = prompt + "\n\nSTATUS PANEL — " + RULE;
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, isLong() ? 3300 : 2200);
+        opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+      } else if (beats && statOn()) want = true;
+    } catch (_) {}
+    const r = await A0.call(this, prompt, opts);
+    try {
+      if (r && r.card206 && lsG(K) === "0") delete r.card206;
+      const c = r && r.card206;
+      if (want && c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          const got = L.slice(n0).some(m => m && m.who !== "me" && m.who !== "sys");
+          if ((!got || stable < 4) && tries < 240) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s218"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat218", { ok: 1, tries }); } catch (_) {}
+        };
+        setTimeout(tick, 1000);
+      }
+    } catch (_) {}
+    return r;
+  };
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "stat218", "bottom", function () {
+      const on = statOn();
+      return '<button class="opt" data-st218="1"><span class="ic">◈</span><span class="grow"><b>' + (Z() ? "角色状态" : "Character status") + '</b><span>'
+        + (Z() ? "每次回复下面附一张卡：外在、身体、好感度、内心OS" : "A card under each reply: looks, body, affection, inner voice")
+        + '</span></span><span class="check' + (on ? " on" : "") + '">' + (on ? "✓" : "") + '</span></button>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-st218]")) return;
+    lsS(K, statOn() ? "0" : "1");
+    try { closeSheet(); } catch (_) {}
+    try { toast && toast(statOn() ? (Z() ? "角色状态已打开，下一次回复开始显示" : "Character status on — shows from the next reply") : (Z() ? "角色状态已关闭" : "Character status off")); } catch (_) {}
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('[data-len190="long"],[data-s195len="long"]');
+    if (b) lsS(K, "1");
+  }, true);
+  function rename() {
+    try {
+      document.querySelectorAll("[data-cleantog] .grow b").forEach(b => {
+        const t = b.textContent || "";
+        if (/沉浸模式/.test(t)) b.textContent = t.replace(/沉浸模式/, "简洁画面");
+        else if (/^Clean screen$/i.test(t.trim()) && Z()) b.textContent = "简洁画面";
+      });
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; rename(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 电脑网页很卡、偶尔整个浏览器卡死（perf219）=====
+   老板：电脑端网页真的好卡，而且经常会让整个浏览器死机。
+   查到：首页推荐流一次放了 70 张作品卡，每张都是整屏大小的视频封面 + 一直在慢慢放大的「镜头推进」动画，
+         70 个动画同时跑（屏幕外的也在跑）。浏览器要给每张卡单独开一块显存图层，电脑屏幕越大、分辨率越高越吃显存，
+         显卡内存吃满时整个浏览器都会卡住甚至崩掉。
+   ⇒ 只有屏幕上看得到的那 1～2 张卡跑「镜头推进」动画；屏幕外的卡停掉动画，并且浏览器不去画它们（滑到附近才画）。
+      看起来和以前一模一样，只是屏幕外不再白白耗显卡。 */
+(function () {
+  "use strict";
+  const css = document.createElement("style");
+  css.textContent = ".feed>.fcard{content-visibility:auto;contain-intrinsic-size:auto 720px}"
+    + ".fcard:not(.vis219) .fvid,.fcard:not(.vis219) .fimg,.fcard:not(.vis219) .fimg2{animation:none!important}";
+  document.head.appendChild(css);
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.target.classList.toggle("vis219", e.isIntersecting));
+  }, { rootMargin: "0px", threshold: 0.01 });
+  const seen = new WeakSet();
+  function scan() {
+    try { document.querySelectorAll(".fcard").forEach(c => { if (!seen.has(c)) { seen.add(c); io.observe(c); } }); } catch (_) {}
+  }
+  scan();
+  let q = 0;
+  try {
+    new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; scan(); }, 400); })
+      .observe(document.body, { childList: true, subtree: true });
+  } catch (_) {}
+})();
+
+/* ===== 2026-12-02 AI 引导创作最后一步没有「发布」（pub220）=====
+   老板截图：AI 引导创作走到最后一步「结局发布」，只有「保存并继续」，没有发布按钮，也选不了「仅自己可见 / 公开」。
+   查到：发布按钮只藏在「故事编辑」里的检查页，问答流程本身走完也看不到。
+   ⇒ 在「结局发布」这一步、以及问答全部填完的「故事配置完成了」页面，直接加一块「发布到 MIRU」：
+     · 两个选项：🌐 公开发布（审核通过后出现在首页、发现、搜索）/ 🔒 仅自己可见（只有自己能玩，适合先测试）；
+     · 「🚀 发布作品」按钮走原来的发布流程（结构检查 → 确认 → 发布并开始玩），选的是哪种就按哪种发；
+     · 和其它地方的「仅自己可见」勾选框是同一个设置，改一处其它地方跟着变。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const priv = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const setPriv = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const CSS = ".pub220{margin:14px 0 6px;padding:16px;border-radius:18px;border:1px solid rgba(244,170,140,.45);background:linear-gradient(160deg,rgba(244,170,140,.10),rgba(236,120,160,.06))}"
+    + ".pub220 h4{margin:0 0 4px;font-size:16px}.pub220 p.s{margin:0 0 12px;font-size:12.5px;opacity:.7;line-height:1.6}"
+    + ".pub220 .o{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);margin-bottom:8px;cursor:pointer;text-align:left;width:100%;background:rgba(255,255,255,.03);color:inherit;font:inherit}"
+    + ".pub220 .o.on{border-color:rgba(244,170,140,.9);background:rgba(244,170,140,.14)}"
+    + ".pub220 .o i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);margin-top:2px;box-sizing:border-box}"
+    + ".pub220 .o.on i{border-color:#f4aa8c;background:radial-gradient(#f4aa8c 45%,transparent 50%)}"
+    + ".pub220 .o b{display:block;font-size:14px}.pub220 .o small{display:block;font-size:12px;opacity:.7;margin-top:2px;line-height:1.5}"
+    + ".pub220 .go{width:100%;margin-top:6px}";
+  function html() {
+    const p = priv();
+    return '<h4>🚀 发布到 MIRU</h4><p class="s">发布后会变成一部能玩的剧，出现在「我的作品」里；之后还能回来改，再发布一次就会更新。</p>'
+      + '<button type="button" class="o' + (p ? "" : " on") + '" data-pub220="0"><i></i><span><b>🌐 公开发布</b><small>审核通过后出现在首页、发现和搜索里，所有人都能玩</small></span></button>'
+      + '<button type="button" class="o' + (p ? " on" : "") + '" data-pub220="1"><i></i><span><b>🔒 仅自己可见</b><small>只有你自己能玩，别人看不到，适合先测试效果</small></span></button>'
+      + '<button class="btn primary go" data-action="publish">🚀 发布作品</button>';
+  }
+  function inject(doc) {
+    try {
+      if (!doc.getElementById("pub220css")) { const s = doc.createElement("style"); s.id = "pub220css"; s.textContent = CSS; (doc.head || doc.documentElement).appendChild(s); }
+      const ph = [...doc.querySelectorAll(".wizardPhase")];
+      const last = ph.length ? ph[ph.length - 1] : null;
+      const onLast = !!(last && last.classList.contains("active"));
+      const ready = /STORY READY/i.test((doc.querySelector(".wizardShell") || doc.body).innerText || "") && !doc.querySelector(".wizardBottom [data-action=wizard-next]");
+      let box = doc.querySelector(".pub220");
+      if (!onLast && !ready) { if (box) box.remove(); return; }
+      if (box && box.isConnected) {
+        const p = priv();
+        box.querySelectorAll("[data-pub220]").forEach(b => b.classList.toggle("on", (b.getAttribute("data-pub220") === "1") === p));
+        return;
+      }
+      box = doc.createElement("div"); box.className = "pub220"; box.innerHTML = html();
+      const bottom = doc.querySelector(".wizardBottom");
+      if (bottom && bottom.parentNode) bottom.parentNode.insertBefore(box, bottom);
+      else { const sh = doc.querySelector(".wizardShell"); if (!sh) return; sh.appendChild(box); }
+      box.addEventListener("click", e => {
+        const o = e.target.closest("[data-pub220]"); if (!o) return;
+        e.preventDefault(); e.stopPropagation();
+        setPriv(o.getAttribute("data-pub220") === "1");
+        box.querySelectorAll("[data-pub220]").forEach(b => b.classList.toggle("on", b === o));
+        doc.querySelectorAll(".priv215 input").forEach(x => { x.checked = priv(); });
+      });
+    } catch (_) {}
+  }
+  const seen = new WeakSet();
+  setInterval(() => {
+    try {
+      const f = document.querySelector("#crx iframe"); if (!f) return;
+      const doc = f.contentDocument; if (!doc || !doc.body) return;
+      inject(doc);
+      if (!seen.has(doc)) { seen.add(doc); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => inject(doc), 200); }).observe(doc.body, { childList: true, subtree: true }); }
+    } catch (_) {}
+  }, 1200);
+})();
+
+/* ===== 2026-12-02 上传的剧本 / AI 引导的作品都能进专业版，人物自动识别（imp221）=====
+   老板反馈：
+     1) 传了自己写的剧本文档（里面写好了人物设定），角色还得一个个重新输入；
+     2) 点「编辑」时，AI 引导做的回 AI 引导没问题，但也想能直接进专业版调整 —— 旁边加一个「专业版」按钮；
+        上传文档做的，点编辑也要进专业版；
+     3) 找不到封面的入口。
+   ⇒ 1) 人物自动识别：剧本里的「人物设定 / 角色介绍」段落（「- 林夜：男，27岁，……」这类写法）、⟦CHAR⟧ 标记、
+        以及所有说过台词的人（「名字：“……”」），都自动变成专业版里的角色：名字、性别、年龄、身份、外貌、性格，
+        第一句台词当开场白。AI 引导做的作品，主角 / 配角 / 其他角色也原样带过去。
+      2) 「我的作品」「我的故事」里每部作品的「✏️ 编辑」旁边加「⌘ 专业版」：
+        · 已经有专业版工程的直接打开；
+        · 发布过的作品从发布版本还原成工程（章节 + 人物 + 素材），改完点「更新已发布的作品」覆盖原作品；
+        · AI 引导还没发布的，把设定和人物带进专业版。
+        以前那个「🛠 专业版」打开的其实是 AI 引导里的结构编辑器，名字撞了，收起来（结构编辑器在 AI 引导里照样能进）。
+      3) 上传剧本的结果页加「⌘ 用专业版继续编辑」；上传后直接发布的，也会自动存一份专业版工程，
+        以后点「编辑」就进专业版，人物都在。封面、立绘在专业版「素材」页最上面的「封面与人物立绘」里上传或 AI 生成。
+      4) 打开专业版时，如果某个工程一个有名字的角色都没有，但正文里有人物，就自动补上。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsS = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } };
+  const T = (z, e) => Z() ? z : e;
+  const proDB = () => J(lsG("miru_pro_v1")) || { projects: [] };
+  const saveDB = db => lsS("miru_pro_v1", JSON.stringify(db));
+  const uid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const BASE = () => ({ key: "lead", name: "", gender: "m", age: "28", identity: "", personality: "", speech: "", boundary: "", openingLine: "", looks: "", portrait: "" });
+  const NOT_CHAR = /^(旁白|旁白音|你|我|您|玩家|主角你|pov|narrator|you|me|系统|系統|字幕|画外音|畫外音|众人|眾人|所有人|全体|全體|【心理】|心理|os|内心|內心|提示|注|备注|備註|场景|場景|时间|時間|地点|地點|人物|标题|標題|简介|簡介|章节|章節|选项|選項)$/i;
+  const LOOKS = /发|髮|眼|瞳|眸|身高|cm|公分|穿|长相|長相|皮肤|皮膚|疤|纹身|紋身|身材|五官|脸|臉|胡|鬍|戴|西装|西裝|外套|肌肉|个子|個子/;
+  const PERS = /性格|冷|暖|温柔|溫柔|傲|嘴硬|寡言|开朗|開朗|腹黑|毒舌|心软|心軟|偏执|偏執|霸道|阳光|陽光|沉稳|沉穩|忠诚|忠誠|骄|驕|善良|狠|痞|safe|kind|cold|warm|shy|cocky|loyal|gentle/i;
+  function parseDesc(c, desc) {
+    const d = String(desc || "").trim();
+    if (!d) return;
+    if (/(^|[，,；;\s(（])(男|男性|male|man)([，,；;\s)）]|$)/i.test(d)) c.gender = "m";
+    else if (/(^|[，,；;\s(（])(女|女性|female|woman)([，,；;\s)）]|$)/i.test(d)) c.gender = "f";
+    const ag = d.match(/(\d{1,3})\s*(岁|歲|y\/?o|years?)/i) || d.match(/age\s*[:：]?\s*(\d{1,3})/i);
+    if (ag) c.age = ag[1];
+    const parts = d.split(/[，,；;。]/).map(s => s.trim()).filter(s => s && !/^(男|女|男性|女性|male|female)$/i.test(s) && !/^\d{1,3}\s*(岁|歲)$/.test(s));
+    const looks = [], pers = [], idn = [];
+    parts.forEach(s => { const x = s.replace(/^(身份|职业|職業|外貌|外表|长相|長相|性格|个性|個性)\s*[:：]\s*/, ""); if (/^(外貌|外表|长相|長相)\s*[:：]/.test(s) || LOOKS.test(s)) looks.push(x); else if (/^(性格|个性|個性)\s*[:：]/.test(s) || PERS.test(s)) pers.push(x); else idn.push(x); });
+    if (!c.identity && idn.length) c.identity = idn.slice(0, 2).join("，").slice(0, 120);
+    if (!c.looks && looks.length) c.looks = looks.join("，").slice(0, 160);
+    if (!c.personality) c.personality = (pers.length ? pers : idn.slice(2)).join("，").slice(0, 160);
+  }
+  function castFromText(md, extra) {
+    const L = String(md || "").replace(/\r/g, "").split("\n");
+    const out = [], by = {};
+    const add = (name, o) => {
+      name = String(name || "").replace(/[*_\x60#]/g, "").replace(/^[-•·\d.、)\s]+/, "").trim();
+      if (!name || name.length > 12 || NOT_CHAR.test(name) || /[，。,.!?！？]/.test(name)) return null;
+      if (!by[name]) { by[name] = Object.assign(BASE(), { key: "", age: "", name, _n: 0, _set: 0 }); out.push(by[name]); }
+      const c = by[name]; Object.keys(o || {}).forEach(k => { if (o[k] && !c[k]) c[k] = o[k]; }); return c;
+    };
+    (extra || []).forEach(x => { const c = add(x.name, x); if (c) c._set = 1; });
+    L.forEach(l => { const m = l.trim().match(/^⟦CHAR\|([^⟧]*)⟧/); if (m) { const a = m[1].split("|"); const c = add(a[0], { gender: a[1] === "f" ? "f" : a[1] === "m" ? "m" : "", age: a[2] || "", identity: a[4] || "", personality: a[5] || "" }); if (c) c._set = 1; } });
+    let inSec = false;
+    for (const raw of L) {
+      const l = raw.trim(); if (!l) continue;
+      const head = l.replace(/^#{1,6}\s*/, "").replace(/^[【\[]|[】\]]$/g, "").replace(/[:：]\s*$/, "").trim();
+      if (/^(主要)?(人物|角色|登场人物|登場人物)(设定|設定|介绍|介紹|表|小传|小傳|档案|檔案|关系|關係)?$/.test(head) || /^(characters?|cast|main characters)$/i.test(head)) { inSec = true; continue; }
+      if (inSec && (/^#{1,6}\s/.test(l) || /^第\s*[0-9一二三四五六七八九十百]+\s*[章幕场場集]/.test(l) || /^(CHAPTER|SCENE)\b/i.test(l))) inSec = false;
+      if (!inSec) continue;
+      const m = l.match(/^[-*•·\d.、)\s]*\**([^：:（(，,\s*]{1,12})\**\s*(?:[（(]([^）)]*)[）)])?\s*[：:，,—-]\s*(.+)$/);
+      if (!m) continue;
+      const c = add(m[1], {}); if (c) { c._set = 1; parseDesc(c, (m[2] ? m[2] + "，" : "") + m[3]); }
+    }
+    L.forEach(l => {
+      const s = l.trim(); const m = s.match(/^([^\s：:“”"「」#⟦【\[(（]{1,12})\s*(?:[（(][^）)]{0,12}[）)])?\s*[：:]\s*[“"「]/);
+      if (!m) return; const c = add(m[1], {}); if (!c) return; c._n++;
+      if (!c.openingLine) { const i = s.search(/[“"「]/); c.openingLine = s.slice(i + 1).replace(/[”"」]\s*$/, "").slice(0, 80); }
+    });
+    const keep = out.filter(c => c._set || c._n > 0);
+    keep.sort((a, b) => (b._set - a._set) || (b._n - a._n));
+    return keep.slice(0, 12).map((c, i) => { const o = Object.assign({}, c, { key: "c" + (i + 1) }); delete o._n; delete o._set; if (!o.age) o.age = "28"; return o; });
+  }
+  function chaptersFrom(md) {
+    const src = String(md || "").replace(/\r/g, "");
+    const L = src.split("\n"), ch = []; let cur = null;
+    for (const raw of L) {
+      const l = raw.trim();
+      let m = l.match(/^#+\s*CHAPTER\s*\d+\s*[｜|:：]?\s*(.*)$/i) || l.match(/^#*\s*第\s*[0-9一二三四五六七八九十百]+\s*[章幕集]\s*[｜|:：]?\s*(.*)$/);
+      if (m) { cur = { t: (m[1] || "").trim(), goal: "", body: [] }; ch.push(cur); continue; }
+      if (!cur) continue;
+      const g = l.match(/^⟦GOAL\|([^|⟧]*)/); if (g && !cur.goal) { cur.goal = g[1]; continue; }
+      if (/^⟦CHAR\|/.test(l)) continue;
+      cur.body.push(raw);
+    }
+    if (!ch.length) return [{ t: "", goal: "", body: src.trim() }];
+    return ch.map(c => ({ t: c.t, goal: c.goal, body: c.body.join("\n").replace(/^\n+|\n+$/g, "") }));
+  }
+  function projFromScript(md, meta, chars) {
+    const m = meta || {};
+    const extra = (chars || []).map(c => ({ name: c.name, gender: c.gender, age: String(c.age || ""), identity: c.identity || c.role || "", personality: c.personality || c.desc || "", looks: c.looks || "", speech: c.speech || c.voice || "", openingLine: c.openingLine || "", portrait: c.portrait || "" }));
+    const cast = castFromText(md, extra);
+    const title = m.title || ((String(md).match(/^#\s+(?!CHAPTER|SCENE|CHOICE)(.+)$/im) || [])[1] || "").trim();
+    return { id: uid(), title, hook: m.hook || "", premise: m.premise || "", you: m.you || "", orient: (m.orient && m.orient !== "all") ? m.orient : "bg", lang: m.lang || "zh", langs: ["en"], tags: m.tags || [], cast: cast.length ? cast : [BASE()], chapters: chaptersFrom(md), assets: Object.assign({}, m.assets || {}), cover: m.cover || "", games: m.games || [], tr: {}, cloudId: m.cloudId || undefined, updated: Date.now() };
+  }
+  function projFromGuide(g, cloudId) {
+    const p = projFromScript("", { title: g.title || "", hook: g.hook || "", premise: [g.premise, g.world, g.conflict].filter(Boolean).join("\n"), cloudId });
+    const list = [g.lead].concat(g.support ? [g.support] : [], Array.isArray(g.extraCast) ? g.extraCast : []).filter(x => x && x.name);
+    if (list.length) p.cast = list.slice(0, 12).map((x, i) => Object.assign(BASE(), { key: i ? "c" + (i + 1) : "lead", name: x.name, identity: x.role || x.identity || "", personality: [x.personality, x.goal ? T("目标：", "Goal: ") + x.goal : ""].filter(Boolean).join("；"), speech: x.voice || "", boundary: x.boundary || "" }));
+    const sc = g.advanced && Array.isArray(g.advanced.scenes) ? g.advanced.scenes : [];
+    if (sc.length) p.chapters = sc.slice(0, 30).map(s => { const o = s || {}; return { t: String(o.title || o.name || ""), goal: String(o.goal || ""), body: String(o.body || o.text || o.summary || o.desc || "") }; });
+    return p;
+  }
+  function openPro(pid, msg) {
+    lsS("miru_pro_open", pid);
+    try { closeSheet(); } catch (_) {}
+    try { (window.openStudioPro || openStudioPro)(); } catch (_) {}
+    if (msg) try { toast(msg); } catch (_) {}
+  }
+  function addProj(p) { const db = proDB(); db.projects = [p].concat(db.projects || []); if (!saveDB(db)) { try { toast(T("这台设备的存储满了，专业版工程存不下", "Storage is full on this device")); } catch (_) {} return false; } try { save(); } catch (_) {} return true; }
+  const named = p => (p.cast || []).some(c => c && String(c.name || "").trim());
+  const nCast = p => (p.cast || []).filter(c => c && String(c.name || "").trim()).length;
+  async function toPro(id) {
+    const db = proDB();
+    const ex = (db.projects || []).find(x => x && x.cloudId === id);
+    if (ex) return openPro(ex.id);
+    const pid = Object.keys(S.crmap || {}).find(k => S.crmap[k] === id);
+    const shelf = J(lsG("miru.creator.v2.works")) || {};
+    const g = pid && shelf[pid] && shelf[pid].project;
+    try { toast(T("正在整理成专业版工程…", "Preparing a Studio Pro project…")); } catch (_) {}
+    let w = null;
+    if (!/^cw/.test(id)) { try { const r = await capi("/works?id=" + encodeURIComponent(id)); if (r && r.ok && r.j && r.j.pack) w = r.j; } catch (_) {} }
+    if (w && w.pack && w.pack.script) {
+      const pk = w.pack;
+      const chars = (pk.characters || []).concat(g ? [g.lead].concat(g.support ? [g.support] : [], g.extraCast || []).filter(x => x && x.name).map(x => ({ name: x.name, identity: x.role, personality: x.personality, speech: x.voice })) : []);
+      const p = projFromScript(pk.script, { title: w.title, hook: w.hook, premise: pk.meta && pk.meta.premise, you: pk.meta && pk.meta.you, orient: w.orient, lang: w.lang, tags: w.tags, assets: pk.assets, cover: w.cover || (pk.assets && pk.assets.cover) || "", games: pk.games, cloudId: id }, chars);
+      if (!addProj(p)) return;
+      return openPro(p.id, T("已从发布的版本整理成专业版工程，认出 " + nCast(p) + " 个人物；改完点「更新已发布的作品」覆盖原作品", "Restored as a Studio Pro project with " + nCast(p) + " characters"));
+    }
+    if (g) {
+      const p = projFromGuide(g, /^cw/.test(id) ? undefined : id);
+      if (!addProj(p)) return;
+      return openPro(p.id, T("已把 AI 引导的设定和 " + nCast(p) + " 个人物带进专业版", "Brought the setup and " + nCast(p) + " characters into Studio Pro"));
+    }
+    try { toast(T("这个作品没有能带进专业版的内容", "Nothing to bring into Studio Pro for this work")); } catch (_) {}
+  }
+  const css = document.createElement("style");
+  css.textContent = "[data-crpro]{display:none!important}.pro221{margin-right:6px}.impro221{margin-top:8px}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      document.querySelectorAll("[data-wedit210]").forEach(b => {
+        const id = b.getAttribute("data-wedit210");
+        if (b.parentNode.querySelector('[data-pro221="' + CSS.escape(id) + '"]')) return;
+        const x = document.createElement("button");
+        x.className = (b.className || "btn btn-sm").replace(/\bbtn-p\b/, "") + " btn-g pro221";
+        x.setAttribute("data-pro221", id); x.textContent = T("⌘ 专业版", "⌘ Pro");
+        b.insertAdjacentElement("afterend", x);
+      });
+      const pub = document.querySelector("[data-impub]");
+      if (pub && typeof IM !== "undefined" && IM && IM.text && !document.querySelector("[data-impro221]")) {
+        const x = document.createElement("button");
+        x.className = "btn btn-g btn-block impro221"; x.setAttribute("data-impro221", "1");
+        x.textContent = T("⌘ 用专业版继续编辑（人物自动识别，可加封面、立绘）", "⌘ Continue in Studio Pro (characters detected, add a cover)");
+        pub.insertAdjacentElement("afterend", x);
+      }
+    } catch (_) {}
+  }
+  function fromUpload() {
+    try {
+      if (typeof IM === "undefined" || !IM || !IM.text) return null;
+      const m = IM.pkg && IM.pkg.manifest, d = IM.doc || {};
+      const ti = document.querySelector("#imTitle");
+      return projFromScript(IM.text, { title: (ti && ti.value.trim()) || d.title || "", hook: m && m.work && m.work.hook, premise: m && m.work && m.work.premise, you: m && m.work && m.work.you, lang: (m && m.work && m.work.lang) || (Z() ? "zh" : "en"), tags: m && m.work && m.work.tags, cloudId: IM.pkgId || undefined }, (m && m.characters) || []);
+    } catch (_) { return null; }
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const b = t.closest("[data-pro221]");
+    if (b) { e.preventDefault(); e.stopImmediatePropagation(); try { closeSheet(); } catch (_) {} toPro(b.getAttribute("data-pro221")); return; }
+    if (t.closest("[data-impro221]")) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const db = proDB(), ex = IM && IM.pkgId && (db.projects || []).find(x => x && x.cloudId === IM.pkgId);
+      if (ex) return openPro(ex.id);
+      const p = fromUpload(); if (!p || !addProj(p)) return;
+      try { IM._pro221 = p.id; } catch (_) {}
+      openPro(p.id, T("已转成专业版工程：" + p.chapters.length + " 章，认出 " + nCast(p) + " 个人物。封面和立绘在「素材」页上传或 AI 生成", "Converted: " + p.chapters.length + " chapters, " + nCast(p) + " characters"));
+    }
+  }, true);
+  if (typeof imPublish === "function") {
+    const P0 = imPublish;
+    imPublish = async function () {
+      const r = await P0.apply(this, arguments);
+      try {
+        if (IM && IM.pkgId && IM.text) {
+          const db = proDB();
+          let p = (db.projects || []).find(x => x && (x.cloudId === IM.pkgId || (IM._pro221 && x.id === IM._pro221)));
+          if (p) { if (!p.cloudId) { p.cloudId = IM.pkgId; saveDB(db); } }
+          else { p = fromUpload(); if (p) { p.cloudId = IM.pkgId; addProj(p); } }
+        }
+      } catch (_) {}
+      return r;
+    };
+  }
+  function fillAll(db) {
+    let ch = 0;
+    (db.projects || []).forEach(p => {
+      if (!p || named(p) || p._cast221) return;
+      const md = (p.chapters || []).map(c => c && c.body || "").join("\n");
+      if (!md.trim()) return;
+      const cast = castFromText(md); p._cast221 = 1; ch++;
+      if (cast.length) p.cast = cast;
+    });
+    return ch;
+  }
+  if (typeof window.openStudioPro === "function") {
+    const O = window.openStudioPro;
+    const wrapped = async function () {
+      const args = arguments, self = this;
+      try {
+        const db = proDB(); let ch = fillAll(db);
+        const want = lsG("miru_pro_open"), p = want && (db.projects || []).find(x => x && x.id === want);
+        if (p && p.cloudId && !named(p) && !p._pack221) {
+          p._pack221 = 1; ch++;
+          const r = await Promise.race([capi("/works?id=" + encodeURIComponent(p.cloudId)), new Promise(res => setTimeout(() => res(null), 3500))]);
+          const pk = r && r.ok && r.j && r.j.pack;
+          if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; }
+        }
+        if (ch) saveDB(db);
+      } catch (_) {}
+      return O.apply(self, args);
+    };
+    window.openStudioPro = wrapped;
+    try { openStudioPro = wrapped; } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("imp221", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MIRU_CAST221 = castFromText;
+  window.MIRU_CH221 = chaptersFrom;
+})();
+
+/* ===== 2026-12-02 选了「沉浸」回复还是不长（len223）=====
+   老板截图：《星铃学院》回复长度选了「沉浸」、角色状态也开了，回复还是一句一句很短。
+   查到：剧本 / 自由对话里「沉浸」现在只是比「适中」多一档：4～7 条、每条一两句，整轮加起来两百来字，
+         而且提示词里前面还有好几条「每条少于 N 个词」的旧规则，模型照旧写短句。
+   ⇒ 选「沉浸」时，在发给模型的最后加一条「篇幅以这条为准」：6～10 条，整轮约 450～700 字；
+     旁白每条 2～4 句（环境、光线、声音、气味、小动作、身体反应），角色台词每条 2～4 句（有潜台词、停顿、反问）；
+     除了一处刻意的停顿，不写一行就完的短句。仍然不替玩家写动作和感受。
+     这条加在所有其它规则后面（模型最后看到的那一句），不会被前面的长度限制盖掉；回复上限也放宽，免得写一半被截断。 */
+(function () {
+  "use strict";
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
+  const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
+  const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
+  const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__l223) return;
+  const J0 = SAMPLE.json;
+  SAMPLE.json = function (input, opts) {
+    try {
+      if (isLong() && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(len223)") < 0) {
+        input = input + "\n\n" + RULE;
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3600);
+      }
+    } catch (_) {}
+    return J0.call(this, input, opts);
+  };
+  SAMPLE.json.__l223 = 1; };
+  setInterval(inst223, 700); inst223();
+})();
+
+/* ===== 2026-12-02 一句话里同时写台词、动作、内心OS（mix224）=====
+   反馈表 03：台词、动作和内心 OS 不能同时描写，不支持混合输入。
+   查到：输入框一次只能是一种（台词 / 动作 / 心声），整句被当成一种发出去；写「*推开门* 你好（他好帅）」会整句变成台词。
+   ⇒ 一条消息里可以混着写，发出去时自动拆开、按顺序变成几条：
+       *动作* 或 ✱动作✱ → 动作；（心声）或 (心声) 或 【心声】 → 内心OS；「台词」“台词” 或没加符号的部分 → 台词（按当前模式）。
+     例：*推开门* 「你还好吗？」（他看起来好虚弱）→ 动作 + 台词 + 心声，角色这一轮会把三样都看到再回应，只回一次。
+     输入框上方加一行小提示，告诉玩家可以这样混写。 */
+(function () {
+  "use strict";
+  if (typeof doSend !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const RX = /(\*[^*\n]+\*|✱[^✱\n]+✱|（[^）\n]+）|\([^)\n]+\)|【[^】\n]+】|「[^」\n]+」|“[^”\n]+”)/g;
+  function split(text, dflt) {
+    const s = String(text || "").trim(); if (!s) return [];
+    const out = []; let last = 0, m;
+    RX.lastIndex = 0;
+    while ((m = RX.exec(s))) {
+      const pre = s.slice(last, m.index).trim(); if (pre) out.push({ k: dflt, t: pre });
+      const tok = m[0], a = tok.charAt(0);
+      const k = (a === "*" || a === "✱") ? "act" : (a === "（" || a === "(" || a === "【") ? "think" : "say";
+      const inner = tok.slice(1, -1).trim(); if (inner) out.push({ k, t: inner });
+      last = m.index + tok.length;
+    }
+    const tail = s.slice(last).trim(); if (tail) out.push({ k: dflt, t: tail });
+    const merged = [];
+    out.forEach(x => { const p = merged[merged.length - 1]; if (p && p.k === x.k) p.t += (x.k === "act" ? "，" : " ") + x.t; else merged.push({ k: x.k, t: x.t }); });
+    return merged;
+  }
+  const D0 = doSend;
+  doSend = function (txt, mode, typed, echoed) {
+    try {
+      if (typeof txt === "string" && !echoed) {
+        let raw = txt.trim(), md = mode || (typeof cmode !== "undefined" ? cmode : "say");
+        if (md !== "dir") {
+          const pairs = [["「", "」"], ["*", "*"], ["（", "）"]];
+          for (const [a, b] of pairs) if (raw.startsWith(a) && raw.endsWith(b) && raw.length > 2) { const inner = raw.slice(1, -1); if (RX.test(inner)) { raw = inner; } RX.lastIndex = 0; break; }
+          const parts = split(raw, md === "act" || md === "think" ? md : "say");
+          const kinds = new Set(parts.map(p => p.k));
+          if (parts.length >= 2 && kinds.size >= 2) {
+            const th = S.threads && S.threads[curT];
+            if (th && Array.isArray(th.msgs)) {
+              parts.slice(0, -1).forEach(p => th.msgs.push({ who: "me", k: p.k, txt: p.t, at: Date.now() }));
+              const lastP = parts[parts.length - 1];
+              try { track && track("mix224", { n: parts.length }); } catch (_) {}
+              return D0.call(this, lastP.t, lastP.k, typed, echoed);
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return D0.apply(this, arguments);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".mix224{font-size:11.5px;opacity:.55;padding:0 14px 4px;line-height:1.5;pointer-events:none}";
+  document.head.appendChild(css);
+  function hint() {
+    try {
+      const c = document.querySelector("#s-chat .composer"); if (!c || c.querySelector(".mix224")) return;
+      const d = document.createElement("div"); d.className = "mix224";
+      d.textContent = Z() ? "可以混着写：*动作*「台词」（内心OS）—— 一次发出去" : "Mix it: *action* \"line\" (inner thought) — sent together";
+      c.insertBefore(d, c.firstChild);
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mix224", hint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; hint(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MIRU_MIX224 = split;
+})();
+
+/* ===== 2026-12-02 创作导览 + 真机试玩（guide225）=====
+   老板：别人（Storvia）的创作文档、导览做得很好，我们没有导览，也得有。
+         反馈表 02：预览和正式发布效果不一致，创作者感知不到玩家体验。
+   ⇒ 1) 「创作」页最上面加「📘 创作导览」：点开是一份分步骤的说明 ——
+        先选写法（AI 引导 / 上传剧本 / 专业版 / 角色卡）→ 每种写法怎么一步步做 → 剧本写法规则 →
+        专业版九个步骤各是干什么的 → 模拟器（自由模式）怎么配 → 怎么试玩、怎么发布 → 写得好看的小技巧。
+        第一次进创作页时，导览按钮会轻轻闪一下提醒。
+      2) 真机试玩：专业版「⑨ 语言与发布」里加「▶ 真机试玩」—— 用和玩家完全一样的播放器打开（背景、插图、
+         选项、小游戏、角色状态都一样），试玩版只有自己能看到，不影响已发布的作品。这里提供主站这一侧的打开方法。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  window.MIRU_TESTPLAY225 = async function (cid) {
+    try {
+      S.off76 = S.off76 || {};
+      const old = S.off76[cid];
+      if (old && old.wid && S.mine && S.mine.worlds && S.mine.worlds[old.wid]) { delete S.mine.worlds[old.wid]; }
+      delete S.off76[cid];
+      const wid = await installWork(cid);
+      if (!wid) return false;
+      try { save(); } catch (_) {}
+      try { closeStudioPro && closeStudioPro(); } catch (_) {}
+      setTimeout(() => { try { openStory(wid); } catch (_) {} }, 300);
+      return true;
+    } catch (_) { return false; }
+  };
+  const SEC = [
+    ["① 先选一种写法", [
+      "<b>✨ AI 引导创作</b>：一步步回答问题（每一步都能点「AI 帮我想」），AI 帮你把故事、人物、世界、互动、素材、结局都配好。最适合第一次写。",
+      "<b>📄 上传剧本文件</b>：已经有写好的稿子（.md / .txt / .docx / .doc / .pdf），上传后按 MIRU 规则直接变成能玩的剧，免费。",
+      "<b>⌘ 专业版（Studio Pro）</b>：和官方剧同一套编辑器，章节、选项、条件分支、插图、视频、来电、小游戏、多语言都能精细控制。",
+      "<b>🎭 角色卡</b>：只做一个可以聊天的角色，不写剧情。",
+      "三种写法可以互通：AI 引导或上传的作品，在「我的故事」里点「⌘ 专业版」就能继续精修，人物会自动带过去。"
+    ]],
+    ["② AI 引导创作怎么走", [
+      "一共 6 个阶段：<b>故事灵感 → 人物关系 → 世界剧情 → 剧情互动 → 素材音视频 → 结局发布</b>。",
+      "每个问题都可以直接选、自己写，或点「✨ AI 帮我想」（免费）；「其他要求」里可以补充任何想法，比如「必须发生在纽约、同时出现三个男主」。",
+      "随时可以点「跳过」或「总览」，所有设置都保存在当前作品里，下次从「我的故事 → 草稿 → 继续写」回来接着写。",
+      "最后一步「结局发布」里选 <b>🌐 公开发布</b> 或 <b>🔒 仅自己可见</b>，再点「🚀 发布作品」。"
+    ]],
+    ["③ 上传剧本：怎么写最省事", [
+      "<code># CHAPTER 1｜标题</code> 或 <code>第1章 标题</code> → 一章",
+      "<code># SCENE｜地点</code> → 换场景",
+      "<code>名字：“台词”</code> → 角色说话；<code>【心理】“……”</code> → 内心独白；没有名字的段落 → 旁白",
+      "<code># CHOICE｜问题</code> 加 <code>#### A｜选项</code> → 选择题，选项下面写这个选项之后的内容",
+      "开头写一段 <b>人物设定</b>（例：<code>- 林夜：男，27岁，受伤的吸血鬼，银发红瞳，冷淡寡言</code>），转进专业版时会自动变成人物卡：名字、性别、年龄、身份、外貌、性格都会填好。",
+      "上传后的结果页可以直接发布，也可以点「⌘ 用专业版继续编辑」加封面、立绘、小游戏。"
+    ]],
+    ["④ 专业版的九个步骤", [
+      "<b>① 设定</b>：标题、一句话简介（发现页卡片上显示）、故事前提、玩家扮演谁、向（男主向 / 女主向等）、标签。",
+      "<b>② 人物卡</b>：每个角色的名字、性别、年龄、身份、外貌、性格、说话方式、边界、开场白；还可以设计 🥚 彩蛋（玩家付钻解锁，收入五五分）。",
+      "<b>③ 剧本</b>：按章写正文，上方有快捷插入：场景、旁白、台词、你说、自由回复、选择、插图、视频、照片、来电、音乐、特效、记一笔（变量）。",
+      "<b>④ 素材</b>：最上面是 <b>封面与人物立绘</b>，下面是每个场景的背景、插图、视频位置；都可以上传或 AI 生成。",
+      "<b>⑤ 小游戏</b>：每章可以放小游戏，从游戏库里挑或按剧情定制。",
+      "<b>🎲 模拟器</b>：给这部剧配「自由模式」—— 见下一节。",
+      "<b>⑥ 音乐</b>：逐场选背景音乐，点一首可以试听。",
+      "<b>⑦ 检查</b>：和发布审查同一套规则，红色的必须改，黄色的是建议。",
+      "<b>⑧ 版本</b>：每次发布自动存一个版本，改大段前也可以手动存；可以对比、恢复。",
+      "<b>⑨ 语言与发布</b>：翻译成其他语言、<b>▶ 真机试玩</b>、发布 / 更新已发布的作品。"
+    ]],
+    ["⑤ 模拟器（自由模式）怎么配", [
+      "在专业版「🎲 模拟器」里填：<b>模拟器规则</b>（这个世界怎么运转、玩家能做什么）、<b>世界书</b>（关键词触发的设定，提到某个词时 AI 才会想起来）、<b>可选身份</b>（玩家开局可以选的身份）、<b>每日事件池</b>（每天随机发生的事）。",
+      "全部可以不填，不填就用剧本自带的人物和世界；发布或更新后生效，玩家在作品详情里点「🎲 自由模式」就能玩到。"
+    ]],
+    ["⑥ 试玩和发布", [
+      "<b>真机试玩</b>：专业版「⑨ 语言与发布」里点「▶ 真机试玩」，用和玩家一模一样的播放器打开，背景、插图、选项、小游戏、角色状态都和正式上线后一样。试玩版只有你自己能看到。",
+      "AI 引导创作里想看真实效果：选「🔒 仅自己可见」发布，点「发布并开始玩」。",
+      "<b>🔒 仅自己可见</b>：别人在首页、发现、搜索里都看不到，适合先测试；确认没问题后取消勾选，再发布一次就公开。",
+      "<b>改了再发布</b>：从「我的故事」点「✏️ 编辑」或「⌘ 专业版」打开原作品，改完点「更新已发布的作品」，会覆盖原作品，不会多出一部。",
+      "公开发布会先做内容审核（成年角色、无露骨内容、无侵权），通过后上线。"
+    ]],
+    ["⑦ 让作品更好看的小技巧", [
+      "每章写一个 <b>本章目标</b>，玩家会更有方向感，知道这一章要做成什么。",
+      "给每个主要角色写 <b>开场白</b> 和 <b>说话方式</b>，AI 演出来更像他。",
+      "玩家那一侧可以在聊天「…」菜单里选 <b>回复长度：沉浸</b>、打开 <b>◈ 角色状态</b>（外在、身体、好感度、内心OS），这些对所有作品都生效，不用作者另外设置。",
+      "玩家输入可以混着写：<code>*推开门*「你还好吗？」（他好虚弱）</code> —— 写剧本时也可以这样设计选项。"
+    ]]
+  ];
+  function html() {
+    const zh = Z();
+    return '<div class="g225"><h3>📘 ' + (zh ? "创作导览" : "Creator guide") + '</h3><p class="s">' + (zh ? "3 分钟看懂怎么在 MIRU 写一部互动剧。点标题展开。" : "How to make an interactive story on MIRU. Tap a title to expand.") + '</p>'
+      + SEC.map((s, i) => '<details' + (i === 0 ? " open" : "") + '><summary>' + s[0] + '</summary><ul>' + s[1].map(x => "<li>" + x + "</li>").join("") + '</ul></details>').join("")
+      + '<button class="btn btn-p btn-block" data-g225go="1" style="margin-top:12px">' + (zh ? "开始写一部 →" : "Start writing →") + '</button></div>';
+  }
+  const css = document.createElement("style");
+  css.textContent = ".g225card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(240,183,126,.45);background:linear-gradient(135deg,rgba(240,183,126,.14),rgba(236,120,160,.08));color:inherit;font:inherit;cursor:pointer}"
+    + ".g225card i{font-style:normal;font-size:24px}.g225card b{display:block;font-size:15px}.g225card small{display:block;opacity:.7;font-size:12px;margin-top:2px}.g225card em{margin-left:auto;font-style:normal;color:var(--gold,#f0b77e)}"
+    + ".g225card.pulse{animation:g225p 1.6s ease-in-out 3}@keyframes g225p{50%{box-shadow:0 0 0 6px rgba(240,183,126,.25)}}"
+    + ".g225 h3{margin:0 0 4px}.g225 .s{opacity:.7;font-size:12.5px;margin:0 0 10px}.g225 details{border-top:1px solid var(--line,rgba(255,255,255,.1));padding:10px 0}"
+    + ".g225 summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}.g225 summary::-webkit-details-marker{display:none}.g225 summary::after{content:'＋';float:right;opacity:.5}.g225 details[open] summary::after{content:'－'}"
+    + ".g225 ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.g225 li{font-size:13px;line-height:1.65;opacity:.92}.g225 code{font-size:12px;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      const host = document.querySelector(".cre172"); if (!host || host.querySelector(".g225card")) return;
+      const b = document.createElement("button"); b.className = "g225card"; b.setAttribute("data-g225", "1");
+      b.innerHTML = "<i>📘</i><span><b>" + (Z() ? "创作导览" : "Creator guide") + "</b><small>" + (Z() ? "3 分钟看懂：选哪种写法、每一步做什么、怎么试玩和发布" : "Which way to write, each step, testing and publishing") + "</small></span><em>›</em>";
+      let seen = false; try { seen = localStorage.getItem("miru_g225") === "1"; } catch (_) {}
+      if (!seen) b.classList.add("pulse");
+      const first = host.firstElementChild;
+      if (first && first.nextSibling) host.insertBefore(b, first.nextSibling); else host.appendChild(b);
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-g225]")) { e.preventDefault(); e.stopPropagation(); try { localStorage.setItem("miru_g225", "1"); } catch (_) {} document.querySelectorAll(".g225card.pulse").forEach(x => x.classList.remove("pulse")); try { sheet(html()); } catch (_) {} try { track && track("guide225", { open: 1 }); } catch (_) {} return; }
+    if (t.closest("[data-g225go]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { if (typeof crHub === "function") crHub(); } catch (_) {} }
+  }, true);
+  if (window.UI && typeof UI.add === "function") UI.add("guide225", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 角色状态卡可以自己改，并影响剧情（edit228）=====
+   老板：角色状态卡，用户要求可以自己进行编辑，并因此影响剧情。
+   ⇒ 状态卡标题右边加「✏️ 改」：外在、身体、对你的感觉、内心OS 都可以直接改。
+     改完点「保存」：
+       · 这张卡换成你写的内容（标一个「已改」）；
+       · 接下来两轮，角色会把你写的状态当成「此刻的真实状态」来演 —— 他的动作、台词、情绪都从这个状态出发，
+         下一张状态卡也接着你写的往下变，不会突然跳回去。
+     好感度数字是游戏里真实累计的值，不能直接改；想让关系变化，改「对你的感觉」和「内心OS」，剧情会顺着走。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (z, e) => Z() ? z : e;
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); } };
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const css = document.createElement("style");
+  css.textContent = ".st206 .h .e228{margin-left:auto;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid rgba(74,63,143,.35);background:transparent;color:#4a3f8f;cursor:pointer}"
+    + ".st206 .h .e228+i{margin-left:10px!important}.st206 .tag228{font-size:11px;font-weight:600;color:#b0572f;margin-left:6px}"
+    + ".f228{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px}.f228 label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:#4a3f8f}"
+    + ".f228 textarea{font:inherit;font-size:13.5px;line-height:1.6;color:#1f2230;background:#fff;border:1px solid rgba(40,50,90,.2);border-radius:10px;padding:7px 9px;resize:vertical;min-height:44px}"
+    + ".f228 .r{display:flex;gap:8px;justify-content:flex-end}.f228 .r button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid rgba(40,50,90,.25);background:#fff;color:#1f2230;cursor:pointer}"
+    + ".f228 .r .ok{background:#4a3f8f;color:#fff;border-color:#4a3f8f}.f228 small{font-size:11.5px;opacity:.6;line-height:1.5}";
+  document.head.appendChild(css);
+  function decorate() {
+    try {
+      document.querySelectorAll(".st206").forEach(card => {
+        const h = card.querySelector(".h"); if (!h || h.querySelector(".e228")) return;
+        const th = S.threads && S.threads[curT]; const m = th && th.msgs && th.msgs[+card.getAttribute("data-st206")];
+        const b = document.createElement("button"); b.className = "e228"; b.setAttribute("data-e228", "1"); b.textContent = T("✏️ 改", "✏️ Edit");
+        const i = h.querySelector("i"); h.insertBefore(b, i || null);
+        if (m && m.card206 && m.card206.edited && !h.querySelector(".tag228")) { const s = document.createElement("span"); s.className = "tag228"; s.textContent = T("已改", "edited"); h.insertBefore(s, b); }
+      });
+    } catch (_) {}
+  }
+  function openEdit(card) {
+    const th = S.threads && S.threads[curT]; const mi = +card.getAttribute("data-st206"); const m = th && th.msgs && th.msgs[mi];
+    if (!m || !m.card206) return;
+    const c = m.card206, body = card.querySelector(".b"); if (!body) return;
+    card.classList.remove("cl");
+    const f = document.createElement("div"); f.className = "f228";
+    const fld = (k, lab, v, rows) => '<label>' + lab + '<textarea data-k228="' + k + '" rows="' + rows + '">' + ES(v || "") + '</textarea></label>';
+    f.innerHTML = '<small>' + T("改成你想要的样子，保存后接下来两轮，" + ES(nm(c.who)) + " 会按这个状态来演。", "Rewrite it the way you want — for the next two turns " + ES(nm(c.who)) + " will act from this state.") + '</small>'
+      + fld("outer", T("外在", "Looks"), c.outer, 2) + fld("body", T("身体", "Body"), c.body, 2)
+      + fld("feel", T("对你的感觉（好感度数字不能改，写感觉和原因）", "How they feel about you (the number can't be edited)"), c.feel, 2)
+      + fld("os", T("内心OS", "Inner voice"), c.os, 3)
+      + '<div class="r"><button data-x228="1">' + T("取消", "Cancel") + '</button><button class="ok" data-s228="1">' + T("保存", "Save") + '</button></div>';
+    body.style.display = "none"; body.insertAdjacentElement("afterend", f);
+    const ta = f.querySelector("textarea"); if (ta) ta.focus();
+  }
+  function saveEdit(card) {
+    const th = S.threads && S.threads[curT]; const mi = +card.getAttribute("data-st206"); const m = th && th.msgs && th.msgs[mi];
+    const f = card.querySelector(".f228"); if (!m || !m.card206 || !f) return;
+    const v = k => { const x = f.querySelector('[data-k228="' + k + '"]'); return x ? String(x.value || "").trim() : ""; };
+    const c = m.card206;
+    c.outer = v("outer").slice(0, 300); c.body = v("body").slice(0, 300); c.feel = v("feel").slice(0, 160); c.os = v("os").slice(0, 300); c.edited = 1;
+    th.st228 = { who: c.who, outer: c.outer, body: c.body, feel: c.feel, os: c.os, left: 2, at: Date.now() };
+    try { save(); } catch (_) {}
+    card.remove();
+    try { toast(T("改好了。接下来 " + nm(c.who) + " 会按你写的状态来演", "Saved — " + nm(c.who) + " will act from this state")); } catch (_) {}
+    try { track && track("edit228", { ok: 1 }); } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const card = t.closest(".st206"); if (!card) return;
+    if (t.closest("[data-e228]")) { e.preventDefault(); e.stopImmediatePropagation(); if (!card.querySelector(".f228")) openEdit(card); return; }
+    if (t.closest("[data-s228]")) { e.preventDefault(); e.stopImmediatePropagation(); saveEdit(card); return; }
+    if (t.closest("[data-x228]")) { e.preventDefault(); e.stopImmediatePropagation(); const f = card.querySelector(".f228"); if (f) f.remove(); const b = card.querySelector(".b"); if (b) b.style.display = ""; return; }
+    if (t.closest(".f228")) { e.stopImmediatePropagation(); }
+  }, true);
+  const inst228 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__e228) return;
+    const J0 = SAMPLE.json;
+    SAMPLE.json = function (input, opts) {
+      try {
+        const th = S.threads && S.threads[curT], st = th && th.st228;
+        if (st && st.left > 0 && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(edit228)") < 0) {
+          const who = nm(st.who);
+          input += "\n\nPLAYER-SET CHARACTER STATE (edit228) — the player rewrote " + who + "'s current state. Treat it as true right now and let it drive this turn: "
+            + who + "'s behaviour, body language, lines and emotional direction must follow from it, and any card206 you write continues from it (it may evolve, but never jump back to the old state)."
+            + (st.outer ? "\nLooks: " + st.outer : "") + (st.body ? "\nBody: " + st.body : "") + (st.feel ? "\nFeeling toward the player: " + st.feel : "") + (st.os ? "\nInner thoughts: " + st.os : "");
+          st.left--; if (st.left <= 0) delete th.st228;
+          try { save(); } catch (_) {}
+        }
+      } catch (_) {}
+      return J0.call(this, input, opts);
+    };
+    SAMPLE.json.__e228 = 1; };
+  setInterval(inst228, 700); inst228();
+  if (window.UI && typeof UI.add === "function") UI.add("edit228", decorate);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 自由模式做成「真正的模拟器」第一步（sim229）=====
+   老板：去玩 Storvia、Rubii 的模拟器，咱们做的不好，要学人家做真正的模拟器。
+   试玩下来，它们和我们差在这几样（我们已有：选身份、顶部时间地点、好感、世界书、回忆录、里程碑）：
+     · 玩家自己有一套会变的数值：体力、伤势、金钱、声望……每轮按剧情加减，面板里能看到「-2」这种变化；
+     · 每个出场角色都有一张卡：好感、戒备、此刻穿着、内心OS、正在做什么，随剧情变化；
+     · 人物羁绊：角色和你之间的信任、交情；
+     · 随身行囊：剧情里拿到的东西自动收进去，用掉自动减；
+     · 每一轮结尾都给「你打算做什么？」+ 4 个带动作和台词的选项，也可以直接输入；
+     · 一排快捷指令：剧情加速、制造暧昧、触发修罗场、到新地点、推进到结局；
+     · 面板有更新时，入口上亮一个小红点；第一次进来有一步步的新手导览。
+   ⇒ 这一版在自由模式里全部加上：
+     1) 输入框上方一排入口：🧍 我的状态 · 👥 局中人物 · 🕸 人物羁绊 · 🎒 随身行囊（有变化亮红点），点开是面板；
+     2) AI 每轮在同一次回复里顺带更新这些数值和卡片（不多调一次模型、不多扣钻）；
+     3) 每轮最后一张「你打算做什么？」卡：4 个选项一点就发；下面一排快捷指令；
+     4) 第一次进自由模式有 5 步新手导览，「…」菜单里能重看。
+     作者以后可以在专业版「🎲 模拟器」里自己定义数值（下一步做）；现在先按通用的四项：体力、心情、金钱、声望。 */
+(function () {
+  "use strict";
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const DEF = () => Z()
+    ? [{ k: "体力", max: 100, v: 100 }, { k: "心情", max: 100, v: 60 }, { k: "金钱", max: 0, v: 200 }, { k: "声望", max: 100, v: 10 }]
+    : [{ k: "Stamina", max: 100, v: 100 }, { k: "Mood", max: 100, v: 60 }, { k: "Money", max: 0, v: 200 }, { k: "Reputation", max: 100, v: 10 }];
+  function st(th) {
+    if (!th.s229) {
+      let tpl = null;
+      try { const w = wd(th.sim && th.sim.wid); const s = w && w.pack && w.pack.sim; if (s && Array.isArray(s.stats) && s.stats.length) tpl = s.stats.slice(0, 8).map(x => ({ k: String(x.k || x.name || "").slice(0, 8), max: Number(x.max) || 0, v: Number(x.v != null ? x.v : x.init) || 0 })).filter(x => x.k); } catch (_) {}
+      th.s229 = { me: { stats: tpl || DEF(), outfit: "", os: "", now: "" }, chars: {}, rel: {}, bag: {}, upd: {}, choices: null };
+    }
+    return th.s229;
+  }
+  function rule(th) {
+    const s = st(th), cast = (th.cast || []).slice(0, 8);
+    const meLine = s.me.stats.map(x => x.k + "=" + x.v + (x.max ? "/" + x.max : "")).join(", ");
+    const chars = cast.map(id => { const c = s.chars[id]; return '"' + id + '" ' + nm(id) + (c ? " (affection " + (c.aff || 0) + ", guard " + (c.guard || 0) + ")" : ""); }).join("; ");
+    const bag = Object.keys(s.bag).map(g => g + ": " + Object.keys(s.bag[g]).map(n => n + "×" + (s.bag[g][n].n || 1)).join(", ")).join(" | ") || "(empty)";
+    return "\n\nSIMULATOR STATE (sim229) — this free-mode session is a life simulator with visible numbers. Current player stats: " + meLine + ". Characters: " + chars + ". Player's bag: " + bag + "."
+      + "\nAdd ONE more top-level key to the same JSON: \"sim229\":{"
+      + "\"me\":{\"d\":{\"<stat name>\":<integer change this turn, e.g. -2>},\"outfit\":\"what the player is wearing now (short)\",\"now\":\"what the player is doing now (short)\"},"
+      + "\"chars\":{\"<cast id>\":{\"aff\":<affection toward the player 0-100>,\"guard\":<wariness 0-100>,\"outfit\":\"...\",\"os\":\"their inner thought, first person, one line\",\"now\":\"what they are doing now\"}},"
+      + "\"rel\":[{\"to\":\"<cast id>\",\"trust\":<0-100 how much they trust the player>,\"bond\":<0-100 closeness>}],"
+      + "\"bag\":{\"add\":[{\"g\":\"group\",\"n\":\"item name\",\"c\":1,\"d\":\"short description\"}],\"use\":[{\"n\":\"item name\",\"c\":1}]},"
+      + "\"q\":\"one short question to the player, e.g. 你打算怎么做？\",\"opts\":[\"(an action) “a line the player could say”\", \"...\", \"...\", \"...\"]}"
+      + "\nRules: only include characters who appeared this turn in chars/rel. Stat changes must follow what actually happened (running costs stamina, buying costs money, being praised raises reputation); most turns change 0–2 stats by small amounts. Items only enter the bag when the player actually gets them in the story. opts: exactly 4 different moves the PLAYER could make next (one safe, one bold, one emotional, one that changes the scene), each an action in parentheses plus a short line, in the story's language. Never write the player's choice for them in the beats.";
+  }
+  function apply(th, x) {
+    if (!x || typeof x !== "object") return;
+    const s = st(th), up = s.upd;
+    try {
+      if (x.me && typeof x.me === "object") {
+        const d = x.me.d || {}; let ch0 = false;
+        s.me.stats.forEach(o => { const v = Number(d[o.k]); if (isFinite(v) && v) { o.v = o.max ? clamp(o.v + Math.round(v), 0, o.max) : Math.max(0, o.v + Math.round(v)); o.last = Math.round(v); ch0 = true; } else delete o.last; });
+        if (x.me.outfit) s.me.outfit = String(x.me.outfit).slice(0, 120);
+        if (x.me.now) s.me.now = String(x.me.now).slice(0, 120);
+        if (ch0) up.me = 1;
+      }
+      if (x.chars && typeof x.chars === "object") Object.keys(x.chars).forEach(id => {
+        if (!(th.cast || []).includes(id)) return;
+        const c = x.chars[id] || {}, o = s.chars[id] || (s.chars[id] = { aff: Number(c.aff) || 30, guard: Number(c.guard) || 40 });
+        ["aff", "guard"].forEach(k => { const v = Number(c[k]); if (isFinite(v)) { o["d_" + k] = Math.round(v) - (o[k] || 0); o[k] = clamp(Math.round(v), 0, 100); } });
+        ["outfit", "os", "now"].forEach(k => { if (c[k]) o[k] = String(c[k]).slice(0, 160); });
+        up.chars = 1;
+      });
+      if (Array.isArray(x.rel)) x.rel.slice(0, 8).forEach(r => {
+        if (!r || !(th.cast || []).includes(r.to)) return;
+        const o = s.rel[r.to] || (s.rel[r.to] = {});
+        ["trust", "bond"].forEach(k => { const v = Number(r[k]); if (isFinite(v)) o[k] = clamp(Math.round(v), 0, 100); });
+        up.rel = 1;
+      });
+      if (x.bag && typeof x.bag === "object") {
+        (Array.isArray(x.bag.add) ? x.bag.add : []).slice(0, 5).forEach(i => { if (!i || !i.n) return; const g = String(i.g || T("杂物", "Misc")).slice(0, 12), n = String(i.n).slice(0, 20); const G = s.bag[g] || (s.bag[g] = {}); const o = G[n] || (G[n] = { n: 0, d: "" }); o.n += Math.max(1, Number(i.c) || 1); if (i.d) o.d = String(i.d).slice(0, 80); up.bag = 1; });
+        (Array.isArray(x.bag.use) ? x.bag.use : []).slice(0, 5).forEach(i => { if (!i || !i.n) return; Object.keys(s.bag).forEach(g => { const o = s.bag[g][i.n]; if (o) { o.n -= Math.max(1, Number(i.c) || 1); if (o.n <= 0) delete s.bag[g][i.n]; if (!Object.keys(s.bag[g]).length) delete s.bag[g]; up.bag = 1; } }); });
+      }
+      if (Array.isArray(x.opts) && x.opts.length) s.choices = { q: String(x.q || "").slice(0, 60), opts: x.opts.slice(0, 4).map(o => String(o || "").slice(0, 90)).filter(Boolean), at: th.msgs.length };
+    } catch (_) {}
+  }
+  const inst229 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__s229) return;
+  const J0 = SAMPLE.json;
+  SAMPLE.json = async function (input, opts) {
+    const th = cur();
+    let on = false;
+    try {
+      if (th && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(sim229)") < 0) {
+        input += rule(th); on = true;
+        opts = Object.assign({}, opts || {}); opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3800);
+      }
+    } catch (_) { on = false; }
+    const r = await J0.call(this, input, opts);
+    try { if (on && r && r.sim229) { apply(th, r.sim229); try { save(); } catch (_) {} setTimeout(paint, 400); } } catch (_) {}
+    return r;
+  };
+  SAMPLE.json.__s229 = 1; };
+  setInterval(inst229, 700); inst229();
+  const css = document.createElement("style");
+  css.textContent = ".s229bar{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none}.s229bar::-webkit-scrollbar{display:none}"
+    + ".s229bar button{flex:none;position:relative;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(20,16,28,.72);color:inherit;cursor:pointer;backdrop-filter:blur(8px)}"
+    + ".s229bar button i{position:absolute;top:1px;right:3px;width:7px;height:7px;border-radius:50%;background:#ff5d73}"
+    + ".s229p h3{margin:0 0 10px}.s229p .sec{margin:12px 0 4px;font-size:12px;opacity:.6;font-weight:600}.s229p .bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}"
+    + ".s229p .bar b{width:56px;flex:none}.s229p .bar .tr{flex:1;height:8px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden}.s229p .bar .tr span{display:block;height:100%;background:linear-gradient(90deg,#f0b77e,#ec78a0)}"
+    + ".s229p .bar em{font-style:normal;font-variant-numeric:tabular-nums;min-width:70px;text-align:right;font-size:12.5px}.s229p .dn{color:#ff7b8b}.s229p .uq{color:#7be0a6}"
+    + ".s229p .kv{font-size:13px;line-height:1.65;margin:3px 0}.s229p .kv b{opacity:.65;font-weight:600;margin-right:4px}.s229p .card{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line,rgba(255,255,255,.1));margin:8px 0}"
+    + ".s229p .card h4{margin:0 0 6px;font-size:14.5px}.s229p .empty{opacity:.6;font-size:13px;padding:10px 0}.s229p .it{display:flex;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.08))}.s229p .it b{flex:none}.s229p .it small{opacity:.65}"
+    + ".s229c{margin:10px 12px 14px;padding:14px;border-radius:16px;background:rgba(120,80,190,.18);border:1px solid rgba(190,150,255,.28);backdrop-filter:blur(10px)}"
+    + ".s229c .q{font-weight:700;font-size:14px;margin-bottom:10px}.s229c .o{display:block;width:100%;text-align:left;font:inherit;font-size:13.5px;line-height:1.55;padding:9px 12px;margin:0 0 8px;border-radius:12px;border:1px solid rgba(190,150,255,.3);background:rgba(120,80,190,.22);color:inherit;cursor:pointer}"
+    + ".s229c .tip{font-size:12px;opacity:.6;margin:2px 0 8px}.s229c .cmd{display:flex;flex-wrap:wrap;gap:6px}.s229c .cmd button{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer}"
+    + ".s229g{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}.s229g .bx{max-width:420px;width:100%;margin-bottom:90px;padding:18px;border-radius:18px;background:#1b1626;border:1px solid rgba(190,150,255,.35);color:#fff}"
+    + ".s229g .bx b{display:block;font-size:16px;margin-bottom:6px}.s229g .bx p{margin:0 0 14px;font-size:13.5px;line-height:1.65;opacity:.9}.s229g .r{display:flex;justify-content:space-between;align-items:center}.s229g .r small{opacity:.55}.s229g .r button{font:inherit;padding:7px 16px;border-radius:999px;border:0;background:#8b5cf6;color:#fff;cursor:pointer}.s229g .r .sk{background:transparent;color:#bbb}";
+  document.head.appendChild(css);
+  const TABS = () => [["me", T("🧍 我的状态", "🧍 Me")], ["chars", T("👥 局中人物", "👥 People")], ["rel", T("🕸 人物羁绊", "🕸 Bonds")], ["bag", T("🎒 随身行囊", "🎒 Bag")]];
+  function paint() {
+    try {
+      const th = cur(), comp = document.querySelector("#s-chat .composer");
+      document.querySelectorAll(".s229bar").forEach(b => { if (!th || !comp || !comp.contains(b)) b.remove(); });
+      if (!th || !comp) return;
+      const s = st(th);
+      let bar = comp.querySelector(".s229bar");
+      if (!bar) { bar = document.createElement("div"); bar.className = "s229bar"; comp.insertBefore(bar, comp.firstChild); }
+      const html = TABS().map(([k, t]) => '<button data-s229="' + k + '">' + t + (s.upd[k] ? "<i></i>" : "") + "</button>").join("");
+      if (bar.innerHTML !== html) bar.innerHTML = html;
+      const box = document.getElementById("msgs");
+      const old = box && box.querySelector(".s229c");
+      const c = s.choices;
+      const busyNow = (typeof busy !== "undefined" && busy);
+      if (!box || !c || !c.opts || !c.opts.length || th.msgs.length - c.at > 12 || busyNow || (th.msgs.length && th.msgs[th.msgs.length - 1].who === "me")) { if (old) old.remove(); return; }
+      const key = c.at + "|" + c.opts.join("|");
+      if (old && old.dataset.k === key) return;
+      if (old) old.remove();
+      const d = document.createElement("div"); d.className = "s229c"; d.dataset.k = key;
+      const CMD = Z() ? [["剧情加速", "（剧情加速：跳过平淡的部分，直接推进到下一个关键事件）"], ["制造暧昧", "（制造一个暧昧的契机，让我和在场的人之间多一点心跳）"], ["触发修罗场", "（触发修罗场：让几个在意我的人同时出现、互相较劲）"], ["到新地点", "（换一个新的地点，开启新的场景）"], ["推进到结局", "（把故事推向这一段的结局）"]]
+        : [["Speed up", "(Skip the slow part and jump to the next key event)"], ["Spark romance", "(Create a charged, flirty moment)"], ["Love triangle", "(Have the people who care about me clash in the same scene)"], ["New place", "(Move to a new location and open a new scene)"], ["Push to ending", "(Push this arc toward its ending)"]];
+      d.innerHTML = '<div class="q">' + E(c.q || T("你打算怎么做？", "What do you do?")) + "</div>" + c.opts.map((o, i) => '<button class="o" data-s229o="' + E(o) + '">' + (i + 1) + ". " + E(o) + "</button>").join("")
+        + '<div class="tip">' + T("也可以直接在下面输入你想做的事", "Or type anything you want to do") + '</div><div class="cmd">' + CMD.map(x => '<button data-s229d="' + E(x[1]) + '">' + E(x[0]) + "</button>").join("") + "</div>";
+      box.appendChild(d);
+    } catch (_) {}
+  }
+  function bars(list) {
+    return list.map(o => { const pct = o.max ? Math.round(o.v / o.max * 100) : 100; const dl = o.last ? '<span class="' + (o.last < 0 ? "dn" : "uq") + '"> (' + (o.last > 0 ? "+" : "") + o.last + ")</span>" : ""; return '<div class="bar"><b>' + E(o.k) + '</b><div class="tr"><span style="width:' + clamp(pct, 0, 100) + '%"></span></div><em>' + o.v + (o.max ? "/" + o.max : "") + dl + "</em></div>"; }).join("");
+  }
+  function panel(k) {
+    const th = cur(); if (!th) return; const s = st(th); delete s.upd[k]; try { save(); } catch (_) {}
+    let h = '<div class="s229p">';
+    const hud = th.status || {};
+    if (k === "me") {
+      let who = ""; try { who = (th.persona && th.persona.name) || (typeof me === "function" ? me() : "") || T("你", "You"); } catch (_) { who = T("你", "You"); }
+      h += "<h3>🧍 " + E(who) + "</h3>" + '<div class="kv"><b>' + T("第", "Day ") + (th.sim.day || 1) + T(" 天", "") + "</b>" + E([hud.time, hud.place].filter(Boolean).join(" · ")) + "</div>"
+        + '<div class="sec">' + T("数值", "Stats") + "</div>" + bars(s.me.stats)
+        + '<div class="sec">' + T("实时状态", "Right now") + "</div>"
+        + (s.me.outfit ? '<div class="kv"><b>' + T("服装", "Wearing") + "</b>" + E(s.me.outfit) + "</div>" : "")
+        + (s.me.now ? '<div class="kv"><b>' + T("当前状态", "Doing") + "</b>" + E(s.me.now) + "</div>" : "")
+        + (!s.me.outfit && !s.me.now ? '<div class="empty">' + T("聊一轮之后，这里会显示你此刻的样子。", "After a turn, your current state shows here.") + "</div>" : "");
+    } else if (k === "chars") {
+      const ids = (th.cast || []).filter(id => s.chars[id]);
+      h += "<h3>👥 " + T("局中人物", "People") + "</h3>" + (ids.length ? ids.map(id => { const c = s.chars[id], mood = (hud.mood || {})[id];
+        return '<div class="card"><h4>' + E(nm(id)) + (mood ? ' <small style="opacity:.6;font-weight:400">· ' + E(mood) + "</small>" : "") + "</h4>"
+          + bars([{ k: T("好感", "Affection"), v: c.aff || 0, max: 100, last: c.d_aff || 0 }, { k: T("戒备", "Wariness"), v: c.guard || 0, max: 100, last: c.d_guard || 0 }])
+          + (c.outfit ? '<div class="kv"><b>' + T("服装", "Wearing") + "</b>" + E(c.outfit) + "</div>" : "") + (c.now ? '<div class="kv"><b>' + T("当前状态", "Doing") + "</b>" + E(c.now) + "</div>" : "") + (c.os ? '<div class="kv"><b>' + T("内心OS", "Thinking") + "</b><i>" + E(c.os) + "</i></div>" : "") + "</div>"; }).join("")
+        : '<div class="empty">' + T("角色出场后，这里会显示他们的好感、戒备、穿着和内心OS。", "Characters show up here once they appear.") + "</div>");
+    } else if (k === "rel") {
+      const ids = Object.keys(s.rel);
+      h += "<h3>🕸 " + T("人物羁绊", "Bonds") + "</h3>" + (ids.length ? ids.map(id => { const r = s.rel[id];
+        return '<div class="card"><h4>' + E(nm(id)) + " → " + T("你", "you") + "</h4>" + bars([{ k: T("信任", "Trust"), v: r.trust || 0, max: 100 }, { k: T("交情", "Bond"), v: r.bond || 0, max: 100 }]) + "</div>"; }).join("")
+        : '<div class="empty">' + T("和人有了来往之后，这里会显示他们对你的信任和交情。", "Bonds appear once you interact with people.") + "</div>");
+    } else if (k === "bag") {
+      const gs = Object.keys(s.bag);
+      h += "<h3>🎒 " + T("随身行囊", "Bag") + "</h3>" + (gs.length ? gs.map(g => '<div class="sec">' + E(g) + "</div>" + Object.keys(s.bag[g]).map(n => { const o = s.bag[g][n]; return '<div class="it"><b>' + E(n) + " ×" + o.n + "</b><small>" + E(o.d || "") + "</small></div>"; }).join("")).join("")
+        : '<div class="empty">' + T("剧情里拿到的东西都会自动收在这里，用掉会自动减少。", "Things you get in the story are kept here automatically.") + "</div>");
+    }
+    h += "</div>";
+    try { sheet(h); } catch (_) {}
+    paint();
+  }
+  const GUIDE = () => [
+    [T("这是模拟器模式", "This is simulator mode"), T("没有固定剧本：你说什么、做什么，世界就怎么变。顶部是第几天、时间和地点。", "No fixed script — the world reacts to whatever you say or do. The top shows the day, time and place.")],
+    [T("🧍 我的状态", "🧍 Me"), T("体力、心情、金钱、声望会随剧情变化，变化会标出「-2」「+5」。输入框上方这排入口亮红点，就是有新变化。", "Your stats change with the story. A red dot means something changed.")],
+    [T("👥 局中人物 · 🕸 人物羁绊", "👥 People · 🕸 Bonds"), T("每个出场的人都有好感、戒备、穿着和内心OS；羁绊里看他们对你的信任和交情。", "Everyone who appears has affection, wariness, outfit and inner thoughts; Bonds show trust and closeness.")],
+    [T("🎒 随身行囊", "🎒 Bag"), T("剧情里拿到的东西自动收进来，用掉自动减少。", "Things you get are stored automatically and used up as you go.")],
+    [T("选项和快捷指令", "Choices and shortcuts"), T("每一轮最后有 4 个选项，一点就发；也可以直接输入。下面一排「剧情加速 / 制造暧昧 / 触发修罗场 / 到新地点 / 推进到结局」随时可用。「…」菜单里能重看这份导览。", "Each turn ends with 4 choices, or type your own. Shortcuts below are always there. Reopen this guide from the … menu.")]
+  ];
+  function guide(i) {
+    document.querySelectorAll(".s229g").forEach(x => x.remove());
+    const G = GUIDE(); if (i >= G.length) { try { localStorage.setItem("miru_s229g", "1"); } catch (_) {} return; }
+    const d = document.createElement("div"); d.className = "s229g";
+    d.innerHTML = '<div class="bx"><b>' + E(G[i][0]) + "</b><p>" + E(G[i][1]) + '</p><div class="r"><button class="sk" data-s229gx="1">' + T("跳过", "Skip") + "</button><small>" + (i + 1) + " / " + G.length + '</small><button data-s229gn="' + (i + 1) + '">' + (i + 1 < G.length ? T("下一步", "Next") : T("开始玩", "Start")) + "</button></div></div>";
+    document.body.appendChild(d);
+  }
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim229", "top", function () {
+      return cur() ? '<button class="opt" data-s229g0="1"><span class="ic">🧭</span><span class="grow"><b>' + T("模拟器新手导览", "Simulator guide") + "</b><span>" + T("状态、人物、羁绊、行囊、选项怎么用", "How stats, people, bonds, bag and choices work") + "</span></span></button>" : "";
+    });
+  } catch (_) {}
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    let x;
+    if ((x = t.closest("[data-s229]"))) { e.preventDefault(); e.stopPropagation(); panel(x.getAttribute("data-s229")); return; }
+    if ((x = t.closest("[data-s229o]"))) { e.preventDefault(); e.stopPropagation(); const v = x.getAttribute("data-s229o"); const c = x.closest(".s229c"); if (c) c.remove(); try { doSend(v); } catch (_) {} return; }
+    if ((x = t.closest("[data-s229d]"))) { e.preventDefault(); e.stopPropagation(); const v = x.getAttribute("data-s229d"); const c = x.closest(".s229c"); if (c) c.remove(); try { doSend(v, "dir"); } catch (_) { try { doSend(v); } catch (__) {} } return; }
+    if ((x = t.closest("[data-s229gn]"))) { e.preventDefault(); e.stopPropagation(); guide(+x.getAttribute("data-s229gn")); return; }
+    if (t.closest("[data-s229gx]")) { e.preventDefault(); e.stopPropagation(); guide(99); return; }
+    if (t.closest("[data-s229g0]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} guide(0); return; }
+  }, true);
+  let lastT = null;
+  function tick() {
+    paint();
+    const th = cur();
+    if (th && th.id !== lastT) { lastT = th.id; let seen = false; try { seen = localStorage.getItem("miru_s229g") === "1"; } catch (_) {} if (!seen) setTimeout(() => { if (cur()) guide(0); }, 1200); }
+    if (!th) lastT = null;
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("sim229", tick);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  setInterval(paint, 1500);   /* 这一轮朗读 / 出字结束后（不一定有页面变化）也能把选项卡挂上 */
+  window.SIM229 = { st, apply, panel, guide };
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
