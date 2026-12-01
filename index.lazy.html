@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="d066d7aa9831 2026-12-01T20:45Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="3c8f243ed640 2026-12-01T20:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -38915,7 +38915,15 @@ window.JOURNEY_RUNTIME={configure,finish};
   "use strict";
   /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
-  const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
+  /* novel235（老板发来 Rubii 的回复做样板：一整段小说式长文 —— 开头一行「所在 / 时辰 / 在场」，然后几大段第三人称叙述，
+     台词嵌在叙述里，写足动作、微表情、身体反应、内心挣扎和口是心非，结尾留一个让玩家接话的钩子）。沉浸模式按这个写。 */
+  const RULE = "IMMERSIVE LENGTH (len223, novel235) — the player chose the longest, novel-like replies. This is the final word on length and form and overrides every beat count or word limit given above.\n"
+    + "Write this turn like a chapter of a romance web novel, about 700–1100 Chinese characters in total (or 450–700 words in English), in 6 to 10 beats:\n"
+    + "1) The FIRST beat is a narration beat that is only a scene header on one line: 📍 place · 🕒 time and weather · 👥 who is present.\n"
+    + "2) Then mostly NARRATION beats that are full paragraphs of 3–6 sentences each (100–220 Chinese characters): what the character does with his hands and body, micro-expressions, breathing, heartbeat, a blush spreading to the ears, the light and sounds of the place, and his inner struggle in third person (what he wants to say vs. what he actually says, the tsundere gap).\n"
+    + "3) Dialogue beats carry his actual lines (1–3 sentences, may be short and clipped for contrast); put the most important line after a pause.\n"
+    + "4) Show, don't tell; react specifically to exactly what the player just said or did; end on a small action or line that hands the moment back to the player (a hook), never a question menu.\n"
+    + "Still never write the player's own actions, words or feelings; stay in the story's language; keep his established personality.";
   const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__l223) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = function (input, opts) {
