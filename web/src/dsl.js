@@ -6,6 +6,16 @@ export const KNOWN = new Set(['CHAR', 'BGM', 'TIME', 'BG', 'CG', 'VIDEO', 'PHOTO
 export const RE_DIR = /^⟦([A-Z/]+)((?:\|[^|⟧]*)*)⟧$/;
 const clean = s => String(s == null ? '' : s).replace(/[|⟦⟧\n\r]/g, ' ').trim();
 
+/* dir236：作者或 AI 改稿常把指令写成 『BG|…』【BG|…】「BG|…」[BG|…] 或用全角竖线 ｜，检查就报「SCENE 下一行必须是 ⟦BG⟧」。
+   拼剧本时自动改成标准写法 ⟦BG|…⟧；BG 的槽位如果写成了中文（『BG|室内·夜|暖黄玄关灯』），自动换成 bg_c章s场，原来的文字并进说明。编辑框里的原文不动。 */
+const DIRK = 'BG|CG|VIDEO|PHOTO|BGM|FX|SFX|MG|GOAL|FREE|CALL|/CALL|SET|IF|/IF|LORE|OPT|ITEM|CHAR';
+const RE_LOOSE = new RegExp('^(\\s*)[『【「\\[⟦〖]\\s*(' + DIRK + ')\\s*([|｜].*?)?\\s*[』】」\\]⟧〗]\\s*$');
+function fixDir(line, ch, sc) {
+  const m = String(line).match(RE_LOOSE); if (!m) return line;
+  const k = m[2]; let args = (m[3] || '').replace(/｜/g, '|').split('|').slice(1).map(s => s.trim());
+  if (k === 'BG' && args.length && !/^[A-Za-z0-9_]+$/.test(args[0])) { const d = args.filter(Boolean).join(' · '); args = ['bg_c' + ch + 's' + Math.max(1, sc), d]; }
+  return m[1] + '⟦' + k + (args.length ? '|' + args.join('|') : '') + '⟧';
+}
 /* 项目 → 完整剧本 */
 export function charLine(c) {
   return '⟦CHAR|' + [clean(c.name), clean(c.gender || 'm').charAt(0), clean(c.age || ''), '', clean(c.identity), clean([c.personality, c.speech && ('说话方式：' + c.speech), c.boundary && ('边界：' + c.boundary)].filter(Boolean).join('；'))].join('|') + '⟧';
@@ -19,7 +29,8 @@ export function assemble(p) {
       (p.cast || []).filter(x => x.name).forEach(x => out.push(charLine(x)));
     }
     if (c.goal) out.push('⟦GOAL|' + clean(c.goal) + '⟧');
-    String(c.body || '').replace(/\r\n?/g, '\n').split('\n').forEach(l => out.push(l));
+    let sc = 0;
+    String(c.body || '').replace(/\r\n?/g, '\n').split('\n').forEach(l => { if (/^#\s*SCENE/i.test(l.trim())) sc++; out.push(fixDir(l, i + 1, sc)); });
     out.push('');
   });
   return out.join('\n').replace(/\n{3,}/g, '\n\n');
