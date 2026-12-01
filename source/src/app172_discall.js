@@ -2785,3 +2785,163 @@
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) fix(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
+
+/* ===== 2026-12-02 会议反馈：已发布作品不能再改 + 网页端重新登录后草稿丢失（fix210）=====
+   1) 「我的作品」每一行只有「分享」，没有编辑入口 ⇒ 创作者只能一遍遍重新上传（剧本二、剧本三…），同一个角色冒出好几个版本。
+      ⇒ 每一行加「✏️ 编辑」：
+         · 专业版做的（工程里记着 cloudId）→ 直接打开专业版里那个工程，改完点「🌐 更新已发布的作品」覆盖原作品，不会多出新作品；
+         · 剧本工坊做的 → 打开原工程；角色卡 → 打开角色工作室「打磨角色」；
+         · 这台设备上找不到工程（换了设备 / 清过浏览器）→ 从服务器上已发布的版本还原成专业版工程再打开，cloudId 不变，改完照样是更新原作品。
+      另外在「我的作品」上面列出「已发布到社区」的作品（服务器上的，含专业版发布的），每个都有「编辑」。
+   2) 网页端隔天重新登录，草稿箱的角色、上传的剧本、没写完的工程都不见了。
+      查到：· 登录时会用「账号里的进度」整个替换这台设备上的进度 —— 登录前在这台设备上做的草稿直接被盖掉；
+            · 专业版工程、剧本工坊的草稿只存在浏览器本地（localStorage），从来没有同步到账号。
+      ⇒ · 登录时先把本机的作品、角色、世界、草稿记下来，账号进度拉回来以后再合并回去（同一个按 id 去重，不覆盖账号里的）；
+        · 专业版 / 剧本工坊的草稿也随账号进度一起存到云端（大图另存、不放进去），在别的设备、隔天重新登录都能找回；
+        · 本地草稿有改动时（专业版里改了也算），30 秒内同步一次。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const KEYS = ["miru_pro_v1", "miru.creator.v2.works", "miru.creator.v2.project", "miru.creator.v2.wizard"];
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const strip = o => { if (!o || typeof o !== "object") return o; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === "string" && v.length > 40000 && /^data:/.test(v)) o[k] = ""; else if (v && typeof v === "object") strip(v); } return o; };
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const ls = {}; let tot = 0;
+      KEYS.forEach(k => { const v = lsGet(k); if (!v) return; const o = J(v); const s = o ? JSON.stringify(strip(o)) : v; if (tot + s.length > 600000) return; ls[k] = s; tot += s.length; });
+      c.ls210 = ls;
+    } catch (_) {}
+    return c;
+  };
+  function mergeLS(k, localV, cloudV) {
+    if (!cloudV) return localV; if (!localV) return cloudV;
+    const a = J(localV), b = J(cloudV); if (!a || !b) return localV;
+    if (k === "miru_pro_v1") {
+      const m = {}; (b.projects || []).concat(a.projects || []).forEach(p => { if (!p || !p.id) return; if (!m[p.id] || (p.updated || 0) >= (m[p.id].updated || 0)) m[p.id] = p; });
+      return JSON.stringify(Object.assign({}, b, a, { projects: Object.values(m).sort((x, y) => (y.updated || 0) - (x.updated || 0)) }));
+    }
+    if (k === "miru.creator.v2.works") {
+      const m = Object.assign({}, b); Object.keys(a).forEach(id => { const x = a[id], y = m[id]; const t = o => (o && (o.updated || o.at || (o.project && o.project.updated))) || 0; if (!y || t(x) >= t(y)) m[id] = x; });
+      return JSON.stringify(m);
+    }
+    return localV;
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    let snap = null;
+    try {
+      snap = JSON.parse(JSON.stringify({ works: S.works || [], mine: S.mine || null, crmap: S.crmap || null, personas: S.personas || [] }));
+      snap.art = {}; const ids = Object.keys((S.mine && S.mine.chars) || {}); ids.forEach(id => { if (S.art && S.art[id]) snap.art[id] = S.art[id]; });
+      snap.ls = {}; KEYS.forEach(k => { snap.ls[k] = lsGet(k); });
+    } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      if (snap) {
+        S.works = Array.isArray(S.works) ? S.works : [];
+        const have = new Set(S.works.map(w => w && w.id));
+        snap.works.slice().reverse().forEach(w => { if (w && w.id && !have.has(w.id)) S.works.unshift(w); });
+        if (snap.mine) { S.mine = S.mine || {}; Object.keys(snap.mine).forEach(k => { const lv = snap.mine[k]; if (lv && typeof lv === "object" && !Array.isArray(lv)) { S.mine[k] = S.mine[k] || {}; Object.keys(lv).forEach(id => { if (!(id in S.mine[k])) S.mine[k][id] = lv[id]; }); } else if (!(k in S.mine)) S.mine[k] = lv; }); }
+        if (snap.crmap) { S.crmap = S.crmap || {}; Object.keys(snap.crmap).forEach(k => { if (!(k in S.crmap)) S.crmap[k] = snap.crmap[k]; }); }
+        S.art = S.art || {}; Object.keys(snap.art).forEach(id => { if (!S.art[id]) S.art[id] = snap.art[id]; });
+        if (Array.isArray(snap.personas) && Array.isArray(S.personas)) { const pids = new Set(S.personas.map(p => p && p.id)); snap.personas.forEach(p => { if (p && p.id && !pids.has(p.id)) S.personas.push(p); }); }
+      }
+      const cl = S.ls210 || {}; delete S.ls210;
+      KEYS.forEach(k => { const v = mergeLS(k, snap && snap.ls ? snap.ls[k] : lsGet(k), cl[k]); if (v) lsSet(k, v); });
+      try { save(); } catch (_) {}
+      try { track && track("fix210", { merged: 1 }); } catch (_) {}
+    } catch (_) {}
+    return r;
+  };
+  try { if (S.ls210) { const cl = S.ls210; delete S.ls210; KEYS.forEach(k => { const v = mergeLS(k, lsGet(k), cl[k]); if (v) lsSet(k, v); }); } } catch (_) {}
+  let lastSig = "";
+  setInterval(() => {
+    try {
+      if (!CL0.on) return;
+      let sig = ""; KEYS.forEach(k => { const v = lsGet(k) || ""; sig += v.length + ":" + v.slice(-48) + "|"; });
+      if (sig !== lastSig) { lastSig = sig; save(); }
+    } catch (_) {}
+  }, 30000);
+  const proDB = () => J(lsGet("miru_pro_v1")) || { projects: [] };
+  function openPro(pid) { lsSet("miru_pro_open", pid); try { (window.openStudioPro || openStudioPro)(); } catch (_) { try { toast(Z() ? "专业版打不开，请稍后再试" : "Couldn't open Studio Pro"); } catch (__) {} } }
+  function fromPack(w) {
+    const pk = w.pack || {}, md = String(pk.script || "");
+    const parts = md.split(/^#\s*CHAPTER\s*\d+\s*[｜|]\s*/m).slice(1);
+    const chapters = parts.map(s => { const nl = s.indexOf("\n"); const t = (nl < 0 ? s : s.slice(0, nl)).trim(); let rest = nl < 0 ? "" : s.slice(nl + 1); const g = (rest.match(/^⟦GOAL\|([^|⟧]*)/m) || [])[1] || ""; rest = rest.replace(/^⟦(CHAR|GOAL)\|.*$/gm, "").trim(); return { t, goal: g, body: rest }; });
+    const base = { key: "lead", name: "", gender: "m", age: "28", identity: "", personality: "", speech: "", boundary: "", openingLine: "", looks: "", portrait: "" };
+    const cast = (pk.characters || []).map(c => Object.assign({}, base, c, { age: String((c && c.age) || "") }));
+    const A = Object.assign({}, pk.assets || {});
+    return { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: w.title || "", hook: w.hook || "", premise: (pk.meta && pk.meta.premise) || "", you: (pk.meta && pk.meta.you) || "", orient: w.orient || "bg", lang: w.lang || "zh", langs: ["en"], tags: w.tags || [], cast: cast.length ? cast : [base], chapters: chapters.length ? chapters : [{ t: "", goal: "", body: md }], assets: A, cover: w.cover || A.cover || "", games: pk.games || [], tr: {}, cloudId: w.id, updated: Date.now() };
+  }
+  async function editWork(id) {
+    const db = proDB();
+    const p = (db.projects || []).find(x => x && x.cloudId === id);
+    if (p) return openPro(p.id);
+    const pid = Object.keys(S.crmap || {}).find(k => S.crmap[k] === id);
+    if (pid && typeof crOpenWork === "function") { try { return crOpenWork(pid, "pro"); } catch (_) {} }
+    try {
+      const wk = (S.works || []).find(w => w.id === id) || {};
+      let cid = null;
+      if (wk.kind === "char" && ch(id)) cid = id;
+      else { const w = wd(id); const cs = w && (w.cast || w.chars || []); if (Array.isArray(cs)) cid = cs.find(c => { const x = ch(c); return x && x.studio; }) || null; }
+      if (cid && typeof createStudio === "function") return createStudio(cid);
+    } catch (_) {}
+    try {
+      const r = await capi("/works?id=" + encodeURIComponent(id));
+      if (r && r.ok && r.j && r.j.pack && r.j.pack.script) {
+        const np = fromPack(r.j); db.projects = [np].concat(db.projects || []); lsSet("miru_pro_v1", JSON.stringify(db));
+        try { save(); } catch (_) {}
+        toast(Z() ? "已从发布的版本还原成工程，改完点「🌐 更新已发布的作品」就会覆盖原作品" : "Restored from the published version — edit, then tap “Update published work”");
+        return openPro(np.id);
+      }
+    } catch (_) {}
+    toast(Z() ? "这个作品在这台设备上没有可编辑的工程（可能是很早以前在别的设备上做的）" : "No editable project for this work on this device");
+  }
+  let mine = null, at = 0;
+  async function loadMine() { if (mine && Date.now() - at < 60000) return mine; at = Date.now(); try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || []; } catch (_) { mine = mine || []; } return mine; }
+  const css = document.createElement("style");
+  css.textContent = ".pub210{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}.pub210 h4{margin:6px 2px 0;font-size:12.5px;opacity:.65;font-weight:600}.pub210 .card .row{gap:8px}";
+  document.head.appendChild(css);
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => { const x = (e.textContent || "").trim(); return x === w || /^(我的作品|我的作品|My works|My Works)$/.test(x); });
+  }
+  function paint() {
+    const local = new Set((S.works || []).map(w => w && w.id));
+    document.querySelectorAll("button[data-share]").forEach(b => {
+      const id = b.getAttribute("data-share"); if (!local.has(id)) return;
+      if (b.parentNode.querySelector("[data-wedit210]")) return;
+      const e = document.createElement("button"); e.className = "btn btn-sm"; e.setAttribute("data-wedit210", id); e.textContent = Z() ? "✏️ 编辑" : "✏️ Edit"; e.style.marginRight = "6px";
+      b.parentNode.insertBefore(e, b);
+    });
+    const sec = worksSec(); if (!sec || !mine) return;
+    const host = sec.closest(".sec"); if (!host) return;
+    const extra = mine.filter(w => w && !local.has(w.id));
+    const key = extra.map(w => w.id + w.status).join(",");
+    let box = host.parentNode.querySelector(".pub210");
+    if (box && box.dataset.k === key) return;
+    if (box) box.remove();
+    if (!extra.length) return;
+    box = document.createElement("div"); box.className = "pub210"; box.dataset.k = key;
+    const st = s => s === "live" ? (Z() ? "已公开" : "Public") : s === "private" ? (Z() ? "🔒 仅自己可见" : "🔒 Only me") : (Z() ? "审核中" : "In review");
+    box.innerHTML = '<h4>' + (Z() ? "已发布到社区" : "Published to the community") + '</h4>' + extra.map(w => '<div class="card"><div class="row"><div class="grow"><b>' + ES(w.title) + '</b><p class="xs faint" style="margin-top:3px">' + st(w.status) + ' · ' + (Z() ? (w.plays || 0) + " 次游玩" : (w.plays || 0) + " plays") + '</p></div><button class="btn btn-sm" data-wedit210="' + ES(w.id) + '">' + (Z() ? "✏️ 编辑" : "✏️ Edit") + '</button><button class="btn btn-g btn-sm" data-wopen210="' + ES(w.id) + '">' + (Z() ? "打开" : "Open") + '</button></div></div>').join("");
+    host.insertAdjacentElement("afterend", box);
+  }
+  document.addEventListener("click", e => {
+    const t = e.target, a = t.closest && t.closest("[data-wedit210]");
+    if (a) { e.preventDefault(); e.stopPropagation(); editWork(a.getAttribute("data-wedit210")); return; }
+    const o = t.closest && t.closest("[data-wopen210]");
+    if (o) { e.preventDefault(); e.stopPropagation(); try { openStory(o.getAttribute("data-wopen210")); } catch (_) {} }
+  }, true);
+  if (typeof renderCreate === "function") {
+    const R = renderCreate;
+    renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} loadMine().then(() => { try { paint(); } catch (_) {} }); return r; };
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("button[data-share]")) { try { paint(); } catch (_) {} if (!mine) loadMine().then(() => { try { paint(); } catch (_) {} }); } }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
