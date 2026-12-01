@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="51bd936c4f79 2026-12-01T17:09Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="b1bdcdcd2c2b 2026-12-01T17:35Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -38470,6 +38470,108 @@ window.JOURNEY_RUNTIME={configure,finish};
       if (!seen.has(doc)) { seen.add(doc); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => inject(doc), 250); }).observe(doc.body, { childList: true, subtree: true }); }
     } catch (_) {}
   }, 1200);
+})();
+
+/* ===== 2026-12-02 「沉浸」下还是看不到角色状态（stat218）=====
+   老板手机截图：《六个坏男孩》里还是没有「角色状态」卡。
+   查到两处会让人看不到：
+     1) 菜单里有两个都叫「沉浸」的东西：🧘「沉浸模式」（只留最新几句的简洁画面，默认就开着）和「回复长度：沉浸」。
+        角色状态以前只跟「回复长度：沉浸」走，开的是 🧘 那个就不会有状态卡 —— 名字一样，很容易以为开了。
+     2) 开着自动朗读时，台词是读完一句才出下一句，状态卡等「台词出完」的时间不够，偶尔没挂上就放弃了。
+   ⇒ 1) 🧘 那个改名「简洁画面」，不再和回复长度的「沉浸」撞名；
+      2) 聊天「…」菜单里加一个单独的开关「◈ 角色状态」：回复长度选「沉浸」时自动开；也可以单独开 / 关，
+         单独开时回复长度不变，只是每次回复下面多一张状态卡（同一次回复里一起生成，不多扣钻）；
+      3) 状态卡等台词出完：至少等到这一轮出了第一句，最长等 2 分钟（朗读慢也能挂上）。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const K = "miru_stat218";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsS = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const isLong = () => (lsG("miru_len190") || "mid") === "long";
+  const statOn = () => { const v = lsG(K); return v === "1" ? true : v === "0" ? false : isLong(); };
+  const RULE = [
+    'ALSO add one more top-level key to the same JSON: "card206":{"who":"<cast id of the character the player is mainly interacting with this turn>","outer":"...","body":"...","feel":"...","os":"..."} — a character status panel shown under the reply.',
+    "outer = how they look right now (expression, eyes, hair, clothes, posture), 1–2 vivid sentences.",
+    "body = their physical state right now (breath, heartbeat, temperature, tension, what their hands are doing), 1–2 sentences, matching this story's heat level.",
+    "feel = in a few words, how they feel about the player right now and why (no numbers).",
+    "os = their inner monologue, first person, raw and fragmented, may trail off with …… ; it may reveal what they would never say aloud, but never a secret they don't know yet.",
+    "Write it in the same language as the beats. In intimate moments the character's state always reflects willing, mutual desire — never fear, pain or being forced; if the character is upset, it shows the scene slowing down.",
+  ].join("\n");
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0, want = false;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    try {
+      const beats = typeof prompt === "string" && /"beats"\s*:/.test(prompt);
+      if (beats && lsG(K) === "0" && isLong()) {
+        prompt = prompt + "\n(no card206 this turn)";
+      } else if (beats && statOn() && prompt.indexOf("card206") < 0) {
+        want = true;
+        prompt = prompt + "\n\nSTATUS PANEL — " + RULE;
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, isLong() ? 3300 : 2200);
+        opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+      } else if (beats && statOn()) want = true;
+    } catch (_) {}
+    const r = await A0.call(this, prompt, opts);
+    try {
+      if (r && r.card206 && lsG(K) === "0") delete r.card206;
+      const c = r && r.card206;
+      if (want && c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          const got = L.slice(n0).some(m => m && m.who !== "me" && m.who !== "sys");
+          if ((!got || stable < 4) && tries < 240) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s218"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat218", { ok: 1, tries }); } catch (_) {}
+        };
+        setTimeout(tick, 1000);
+      }
+    } catch (_) {}
+    return r;
+  };
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "stat218", "bottom", function () {
+      const on = statOn();
+      return '<button class="opt" data-st218="1"><span class="ic">◈</span><span class="grow"><b>' + (Z() ? "角色状态" : "Character status") + '</b><span>'
+        + (Z() ? "每次回复下面附一张卡：外在、身体、好感度、内心OS" : "A card under each reply: looks, body, affection, inner voice")
+        + '</span></span><span class="check' + (on ? " on" : "") + '">' + (on ? "✓" : "") + '</span></button>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-st218]")) return;
+    lsS(K, statOn() ? "0" : "1");
+    try { closeSheet(); } catch (_) {}
+    try { toast && toast(statOn() ? (Z() ? "角色状态已打开，下一次回复开始显示" : "Character status on — shows from the next reply") : (Z() ? "角色状态已关闭" : "Character status off")); } catch (_) {}
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('[data-len190="long"],[data-s195len="long"]');
+    if (b) lsS(K, "1");
+  }, true);
+  function rename() {
+    try {
+      document.querySelectorAll("[data-cleantog] .grow b").forEach(b => {
+        const t = b.textContent || "";
+        if (/沉浸模式/.test(t)) b.textContent = t.replace(/沉浸模式/, "简洁画面");
+        else if (/^Clean screen$/i.test(t.trim()) && Z()) b.textContent = "简洁画面";
+      });
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; rename(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */

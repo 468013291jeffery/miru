@@ -31995,6 +31995,38 @@ const previousResult=mgResult;mgResult=function(th,d,status){const r=release(wd(
 window.RESCUE_RUNTIME={configure};
 })();
 
+var JOURNEY_RELEASES=[{"title":"下一站，别替我决定","slug":"dont-pick-my-next-stop-v1","script_id":"sc_mx4utnche0d1e07001","work_id":"w_scmx4utnche0d1e07001","cast":[{"name":"诺亚","gender":"m","age":36,"key":"char_noah","role":"36岁，美国人，修车师、共同养育女儿的父亲","looks":"宽肩、深金短发、靛蓝工装；有话少、替人多做一步的习惯，学会先问","bio":"36岁，美国人，修车师、共同养育女儿的父亲。宽肩、深金短发、靛蓝工装；有话少、替人多做一步的习惯，学会先问","romanceable":true,"art":"/art/official/dont-pick-my-next-stop-v1/char_noah.png"},{"name":"马特奥","gender":"m","age":30,"key":"char_mateo","role":"30岁，墨西哥人，纪录片摄影师","looks":"黑卷发、暖棕皮肤、旧帆布夹克；争取真实镜头，也愿意为不拍付出代价","bio":"30岁，墨西哥人，纪录片摄影师。黑卷发、暖棕皮肤、旧帆布夹克；争取真实镜头，也愿意为不拍付出代价","romanceable":true,"art":"/art/official/dont-pick-my-next-stop-v1/char_mateo.png"},{"name":"贾斯珀","gender":"m","age":28,"key":"char_jasper","role":"28岁，爱尔兰人，巡演贝斯手兼音响维修","looks":"铜棕碎发、黑丝绒演出夹克；拿幽默遮住失约史，开始给出具体日程","bio":"28岁，爱尔兰人，巡演贝斯手兼音响维修。铜棕碎发、黑丝绒演出夹克；拿幽默遮住失约史，开始给出具体日程","romanceable":true,"art":"/art/official/dont-pick-my-next-stop-v1/char_jasper.png"},{"name":"西拉斯","gender":"m","age":34,"key":"char_silas","role":"34岁，加拿大人，山地志愿救援员兼林业技术员","looks":"深褐寸发、橄榄绿防雨衣；擅长让别人停下，自己也得学着交班","bio":"34岁，加拿大人，山地志愿救援员兼林业技术员。深褐寸发、橄榄绿防雨衣；擅长让别人停下，自己也得学着交班","romanceable":true,"art":"/art/official/dont-pick-my-next-stop-v1/char_silas.png"},{"name":"朱利安","gender":"m","age":37,"key":"char_julien","role":"37岁，法国人，海岸渡船船长","looks":"黑发带少许灰、藏蓝防风短外套；习惯靠班表掌控生活，学会给改期和重逢留余地","bio":"37岁，法国人，海岸渡船船长。黑发带少许灰、藏蓝防风短外套；习惯靠班表掌控生活，学会给改期和重逢留余地","romanceable":true,"art":"/art/official/dont-pick-my-next-stop-v1/char_julien.png"},{"name":"艾达","gender":"f","age":58,"key":"char_ada","role":"58岁，美国人，受访者与社区档案志愿者","looks":"银发、红色雨衣；保留撤回与再授权的权利","bio":"58岁，美国人，受访者与社区档案志愿者。银发、红色雨衣；保留撤回与再授权的权利","romanceable":false,"art":"/art/official/dont-pick-my-next-stop-v1/char_ada.png"}],"player":"艾薇·沃德","player_age":29,"you":"你是29岁的美国独立电台主持人艾薇·沃德，负责社区录音授权、交付与告别直播。职业、学业和恋爱分别决定。","assets":{"cover_road":"/art/official/dont-pick-my-next-stop-v1/cover_road.png","char_ivy":"/art/official/dont-pick-my-next-stop-v1/char_ivy.png","char_noah":"/art/official/dont-pick-my-next-stop-v1/char_noah.png","char_mateo":"/art/official/dont-pick-my-next-stop-v1/char_mateo.png","char_jasper":"/art/official/dont-pick-my-next-stop-v1/char_jasper.png","char_silas":"/art/official/dont-pick-my-next-stop-v1/char_silas.png","char_julien":"/art/official/dont-pick-my-next-stop-v1/char_julien.png","char_ada":"/art/official/dont-pick-my-next-stop-v1/char_ada.png","bg_road_c01s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c01s01.jpg","bg_road_c01s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c01s02.jpg","bg_road_c01s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c01s03.jpg","bg_road_c02s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c02s01.jpg","bg_road_c02s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c02s02.jpg","bg_road_c02s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c02s03.jpg","hl_road_02":"/art/official/dont-pick-my-next-stop-v1/hl_road_02.jpg","bg_road_c03s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c03s01.jpg","bg_road_c03s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c03s02.jpg","bg_road_c03s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c03s03.jpg","bg_road_c04s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c04s01.jpg","bg_road_c04s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c04s02.jpg","bg_road_c04s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c04s03.jpg","hl_road_04":"/art/official/dont-pick-my-next-stop-v1/hl_road_04.jpg","bg_road_c05s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c05s01.jpg","bg_road_c05s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c05s02.jpg","bg_road_c05s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c05s03.jpg","bg_road_c06s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c06s01.jpg","bg_road_c06s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c06s02.jpg","bg_road_c06s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c06s03.jpg","bg_road_c07s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c07s01.jpg","bg_road_c07s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c07s02.jpg","bg_road_c07s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c07s03.jpg","bg_road_c08s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c08s01.jpg","bg_road_c08s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c08s02.jpg","bg_road_c08s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c08s03.jpg","hl_road_08":"/art/official/dont-pick-my-next-stop-v1/hl_road_08.jpg","bg_road_c09s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c09s01.jpg","bg_road_c09s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c09s02.jpg","bg_road_c09s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c09s03.jpg","bg_road_c10s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c10s01.jpg","bg_road_c10s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c10s02.jpg","bg_road_c10s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c10s03.jpg","hl_road_10":"/art/official/dont-pick-my-next-stop-v1/hl_road_10.jpg","bg_road_c11s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c11s01.jpg","bg_road_c11s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c11s02.jpg","bg_road_c11s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c11s03.jpg","bg_road_c12s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c12s01.jpg","bg_road_c12s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c12s02.jpg","bg_road_c12s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c12s03.jpg","hl_road_12":"/art/official/dont-pick-my-next-stop-v1/hl_road_12.jpg","bg_road_c13s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c13s01.jpg","bg_road_c13s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c13s02.jpg","bg_road_c13s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c13s03.jpg","bg_road_c14s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c14s01.jpg","bg_road_c14s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c14s02.jpg","bg_road_c14s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c14s03.jpg","hl_road_14":"/art/official/dont-pick-my-next-stop-v1/hl_road_14.jpg","bg_road_c15s01":"/art/official/dont-pick-my-next-stop-v1/bg_road_c15s01.jpg","bg_road_c15s02":"/art/official/dont-pick-my-next-stop-v1/bg_road_c15s02.jpg","bg_road_c15s03":"/art/official/dont-pick-my-next-stop-v1/bg_road_c15s03.jpg","hl_road_15":"/art/official/dont-pick-my-next-stop-v1/hl_road_15.jpg","ending_road_noah":"/art/official/dont-pick-my-next-stop-v1/ending_road_noah.jpg","ending_road_mateo":"/art/official/dont-pick-my-next-stop-v1/ending_road_mateo.jpg","ending_road_jasper":"/art/official/dont-pick-my-next-stop-v1/ending_road_jasper.jpg","ending_road_silas":"/art/official/dont-pick-my-next-stop-v1/ending_road_silas.jpg","ending_road_julien":"/art/official/dont-pick-my-next-stop-v1/ending_road_julien.jpg","ending_road_open":"/art/official/dont-pick-my-next-stop-v1/ending_road_open.jpg","ending_road_solo":"/art/official/dont-pick-my-next-stop-v1/ending_road_solo.jpg","prop_road_01":"/art/official/dont-pick-my-next-stop-v1/prop_road_01.png","prop_road_02":"/art/official/dont-pick-my-next-stop-v1/prop_road_02.png","prop_road_03":"/art/official/dont-pick-my-next-stop-v1/prop_road_03.png","prop_road_04":"/art/official/dont-pick-my-next-stop-v1/prop_road_04.png","prop_road_05":"/art/official/dont-pick-my-next-stop-v1/prop_road_05.png","prop_road_06":"/art/official/dont-pick-my-next-stop-v1/prop_road_06.png","cover":"/art/official/dont-pick-my-next-stop-v1/cover_road.png","poster":"/art/official/dont-pick-my-next-stop-v1/cover_road.png","native_v2":true,"leads":["诺亚","马特奥","贾斯珀","西拉斯","朱利安"],"scene_present":{"bg_road_c01s03":["诺亚"],"bg_road_c01s02":["诺亚"],"bg_road_c01s01":["诺亚"],"bg_road_c02s03":["艾达"],"bg_road_c02s02":["诺亚"],"bg_road_c02s01":["诺亚"],"bg_road_c03s03":["马特奥"],"bg_road_c03s02":["马特奥"],"bg_road_c03s01":["马特奥"],"bg_road_c04s03":["马特奥"],"bg_road_c04s02":["马特奥"],"bg_road_c04s01":["马特奥"],"bg_road_c05s03":["贾斯珀"],"bg_road_c05s02":["贾斯珀"],"bg_road_c05s01":["贾斯珀"],"bg_road_c06s03":["贾斯珀"],"bg_road_c06s02":["贾斯珀"],"bg_road_c06s01":["马特奥","贾斯珀"],"bg_road_c07s03":["西拉斯"],"bg_road_c07s02":["西拉斯"],"bg_road_c07s01":["西拉斯"],"bg_road_c08s03":["诺亚"],"bg_road_c08s02":["西拉斯"],"bg_road_c08s01":["诺亚","西拉斯"],"bg_road_c09s03":["朱利安"],"bg_road_c09s02":["朱利安"],"bg_road_c09s01":["朱利安"],"bg_road_c10s03":["朱利安"],"bg_road_c10s02":["马特奥"],"bg_road_c10s01":["马特奥","朱利安"],"bg_road_c11s03":["诺亚","马特奥","贾斯珀","西拉斯","朱利安"],"bg_road_c11s02":["西拉斯","朱利安"],"bg_road_c11s01":["诺亚","马特奥","贾斯珀"],"bg_road_c12s03":["朱利安"],"bg_road_c12s02":["马特奥","贾斯珀"],"bg_road_c12s01":["诺亚","西拉斯"],"bg_road_c13s03":["西拉斯","朱利安"],"bg_road_c13s02":["马特奥","贾斯珀"],"bg_road_c13s01":["诺亚","艾达"],"bg_road_c14s03":["诺亚","马特奥","贾斯珀","西拉斯","朱利安"],"bg_road_c14s02":["贾斯珀","艾达"],"bg_road_c14s01":["艾达"],"bg_road_c15s03":["艾达"],"bg_road_c15s02":["诺亚","马特奥","贾斯珀","西拉斯","朱利安"],"bg_road_c15s01":["艾达"]},"endings":{"A":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"B":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"C":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"D":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"E":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}}},"char_诺亚":"/art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg","char_马特奥":"/art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg","char_贾斯珀":"/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg","char_西拉斯":"/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg","char_朱利安":"/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg","char_艾达":"/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg"},"chapters":15,"scene_declarations":45,"logical_scenes":45,"games":[{"id":"g_road_c01_s3","zh":"现场核对·旧便利站","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．新胎装好。柜台上有一张受访者寄来的撤回单。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：新胎装好。柜台上有一张受访者寄来的撤回单。"}},{"id":"g_road_c01_s1","zh":"现场核对·租车棚·加州外缘","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．你是艾薇，29岁，独立电台主持人。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：你是艾薇，29岁，独立电台主持人。"}},{"id":"g_road_c02_s3","zh":"现场核对·旧邮务所","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．旧邮务所是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：旧邮务所是当前会面的地点。"}},{"id":"g_road_c02_s1","zh":"现场核对·盐谷加油站","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．分摊保住一晚住宿费，同行范围只到盐谷。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：分摊保住一晚住宿费，同行范围只到盐谷。"}},{"id":"g_road_c03_s3","zh":"现场核对·县集市卸货口","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．工作人员确认封路仍有效，并盖下路线核验章。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：工作人员确认封路仍有效，并盖下路线核验章。"}},{"id":"g_road_c03_s1","zh":"现场核对·戈壁候车站","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他是自由纪录片摄影师，下一站约好了拍县集市。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他是自由纪录片摄影师，下一站约好了拍县集市。"}},{"id":"g_road_c04_s3","zh":"现场核对·暖棚","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他举起掌心示意问候，等你决定碰杯还是只点头。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他举起掌心示意问候，等你决定碰杯还是只点头。"}},{"id":"g_road_c04_s1","zh":"现场核对·县集市服务台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他把镜头朝窗外，私人语音和车牌退出拍摄范围。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他把镜头朝窗外，私人语音和车牌退出拍摄范围。"}},{"id":"g_road_c05_s3","zh":"现场核对·露天停车位","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．误传来自宣传商发给地方活动的试听片，并非你的档案原件。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：误传来自宣传商发给地方活动的试听片，并非你的档案原件。"}},{"id":"g_road_c05_s1","zh":"现场核对·沙漠餐车","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他是巡演乐手，能修老音响，不能替你签录音授权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他是巡演乐手，能修老音响，不能替你签录音授权。"}},{"id":"g_road_c06_s3","zh":"现场核对·空点唱亭","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．主办方签收勘误，署名和匿名要求分别写入表格。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：主办方签收勘误，署名和匿名要求分别写入表格。"}},{"id":"g_road_c06_s1","zh":"现场核对·河谷露天舞台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．交接仅采用时间证据，私人镜头留在本地。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：交接仅采用时间证据，私人镜头留在本地。"}},{"id":"g_road_c07_s3","zh":"现场核对·公用暖屋","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．替代路线已由值班员核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：替代路线已由值班员核验。"}},{"id":"g_road_c07_s1","zh":"现场核对·林线服务站","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他要去山口交救援物资，你的路线与他重合四十公里。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他要去山口交救援物资，你的路线与他重合四十公里。"}},{"id":"g_road_c08_s3","zh":"现场核对·高处避险点","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．乘客和物资已经按批准车位清点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：乘客和物资已经按批准车位清点。"}},{"id":"g_road_c08_s1","zh":"现场核对·山雾路障","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．行程拆分并分别留有退出与休息时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：行程拆分并分别留有退出与休息时间。"}},{"id":"g_road_c09_s3","zh":"现场核对·海堤步行入口","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．公开步道与寄存窗口已核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：公开步道与寄存窗口已核验。"}},{"id":"g_road_c09_s1","zh":"现场核对·海堤镇小码头","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。"}},{"id":"g_road_c10_s3","zh":"现场核对·空银幕下","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。"}},{"id":"g_road_c10_s1","zh":"现场核对·汽车影院入口","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．朱利安推托运车与你同行，沿途可聊他为何回到渡口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：朱利安推托运车与你同行，沿途可聊他为何回到渡口。"}},{"id":"g_road_c11_s3","zh":"现场核对·餐馆公共露台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．同行清单和私人意愿被明确分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：同行清单和私人意愿被明确分开。"}},{"id":"g_road_c11_s1","zh":"现场核对·公路餐馆门口","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．勘误进入现场广播，匿名新内容待授权复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：勘误进入现场广播，匿名新内容待授权复核。"}},{"id":"g_road_c12_s3","zh":"现场核对·公共通讯站","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．获准播出的素材版号与授权书已经对应。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：获准播出的素材版号与授权书已经对应。"}},{"id":"g_road_c12_s1","zh":"现场核对·潮湿的维修停靠区","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。"}},{"id":"g_road_c13_s3","zh":"现场核对·海堤台阶","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．职业意向各有代价，电台明天会等你亲口作答。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：职业意向各有代价，电台明天会等你亲口作答。"}},{"id":"g_road_c13_s1","zh":"现场核对·海边停车带","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．艾达签下撤回回执，未获授权的部分从节目单剔除。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：艾达签下撤回回执，未获授权的部分从节目单剔除。"}},{"id":"g_road_c14_s3","zh":"现场核对·电台外的观海人行道","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．短时段播出完成，电台保留下一轮公开制作招募。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：短时段播出完成，电台保留下一轮公开制作招募。"}},{"id":"g_road_c14_s1","zh":"现场核对·十七号候播室","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．电台先收到可播副本，原件由你带至次日返还。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：电台先收到可播副本，原件由你带至次日返还。"}},{"id":"g_road_c15_s3","zh":"现场核对·清晨海堤","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．路边电台开始重播节目，音量很轻。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：路边电台开始重播节目，音量很轻。"}},{"id":"g_road_c15_s1","zh":"现场核对·电台交接门厅","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．试用邀约入档，保留作者署名和外部合作权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：试用邀约入档，保留作者署名和外部合作权。"}}],"endings":{"noah":"诺亚带了两张盐谷球赛票，也把和女儿的既定安排先告诉你。他等你提一个你真正有空的日子。","mateo":"马特奥在海边把相机留在车上。你们先决定散步多久，再讨论下一次工作要不要一起做。","jasper":"贾斯珀发来真正的演出日程。你们挑出一晚两个人都不用赶场，他请你听完最后一首。","silas":"西拉斯交完值班包，带来两只茶杯。天气允许时走海边，天气不好就改期，他把两种安排都留给你看。","julien":"朱利安交完班，在防波堤外把两杯外带咖啡递过来。渡船汽笛响了一次。他问你愿不愿意在下一次早班结束后再见。","open":"你给彼此留下一次可改期的见面，按自己的工作线出发。","solo":"你独自驶过海堤，电台播完最后的片尾。方向盘边夹着你的下一期选题。"},"ending_keys":["noah","mateo","jasper","silas","julien"],"choices":[{"chapter":1,"intent":"换胎并接受诺亚分摊至盐谷","flags":["share_noah"]},{"chapter":1,"intent":"换胎并自付，按各自路线到盐谷","flags":["solo_first"]},{"chapter":2,"intent":"封存涉事原件并请母女分别确认","flags":["ada_signed"]},{"chapter":2,"intent":"整盘先退出节目，另征艾达的新访谈","flags":["ada_new"]},{"chapter":3,"intent":"允许马特奥同行，只授权拍风景","flags":["landscape_only"]},{"chapter":3,"intent":"接受分开抵达并交换公开路况","flags":["mateo_separate"]},{"chapter":4,"intent":"请马特奥提供画面时间，公开只用救援信息","flags":["mateo_credit"]},{"chapter":4,"intent":"要求所有画面封存，用名单与广播完成交接","flags":["mateo_private"]},{"chapter":5,"intent":"请他共同签维修记录并保留原始录音","flags":["jasper_worker"]},{"chapter":5,"intent":"用独立检测复核，邀请他保留私人邀约","flags":["jasper_date"]},{"chapter":6,"intent":"公开只讲误传来源与更正，不播放私人录音","flags":["live_correction"]},{"chapter":6,"intent":"要求书面撤稿，保留演出的原有节目","flags":["quiet_correction"]},{"chapter":7,"intent":"接受分段同行并设两次休息","flags":["silas_drive"]},{"chapter":7,"intent":"共同等公共接驳并保留私人空间","flags":["silas_wait"]},{"chapter":8,"intent":"自己跟第二趟并留在站点办理交接","flags":["cross_noah_wait"]},{"chapter":8,"intent":"随头车核对落点，授权站员办第二趟","flags":["cross_noah_first"]},{"chapter":9,"intent":"接受朱利安同行，到高堤寄存点取带","flags":["jules_walk"]},{"chapter":9,"intent":"独立走高堤，与他约定影院交接","flags":["jules_meet"]},{"chapter":10,"intent":"邀请受访者参加匿名试听并接收反馈","flags":["small_screening"]},{"chapter":10,"intent":"闭门技术复核，向受访者发送摘要","flags":["closed_screening"]},{"chapter":11,"intent":"定下共同聚餐边界和以后单独联系规则","flags":["table_boundary"]},{"chapter":11,"intent":"选一位谈清兴趣或拒绝，其余保持开放","flags":["one_talk"]},{"chapter":12,"intent":"远程交付授权副本，保留当面交还原件","flags":["remote_master"]},{"chapter":12,"intent":"分站交接并由自己带到最后一程","flags":["hand_master"]},{"chapter":13,"intent":"申请驻站主持并独立制作，明确署名和预算","flags":["career_station"]},{"chapter":13,"intent":"提出巡回项目或休整计划，保留节目权利","flags":["career_open"]},{"chapter":14,"intent":"用自述串联节目，私事留在双方约定范围","flags":["public_voice"]},{"chapter":14,"intent":"以沿线声音收束，不用自述","flags":["quiet_voice"]},{"chapter":15,"intent":"明确邀约一位男主并讨论彼此行程","flags":["road_romance_intent"]},{"chapter":15,"intent":"先独行或保持开放，说明各自联系边界","flags":["road_own_way"]}]},{"title":"星铃学院：三位灵兽选了我","slug":"star-bell-academy-v1","script_id":"sc_mx4utndk7303207b9b","work_id":"w_scmx4utndk7303207b9b","cast":[{"name":"布兰","gender":"m","age":32,"key":"char_bran","role":"32岁，岩熊，前冠军组防护员","looks":"灰棕岩熊与宽肩棕发男子，旧伤在左掌；容易把牺牲误认成可靠","bio":"32岁，岩熊，前冠军组防护员。灰棕岩熊与宽肩棕发男子，旧伤在左掌；容易把牺牲误认成可靠","romanceable":true,"art":"/art/official/star-bell-academy-v1/char_bran.png"},{"name":"洛恩","gender":"m","age":27,"key":"char_lorne","role":"27岁，赤尾狐，交换生","looks":"颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧","bio":"27岁，赤尾狐，交换生。颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧","romanceable":true,"art":"/art/official/star-bell-academy-v1/char_lorne.png"},{"name":"莱昂","gender":"m","age":30,"key":"char_leon","role":"30岁，金鬃狮，原冠军组队长","looks":"有金色鬃缘的狮子与金发成年男子，墨蓝练习服；习惯承担别人的决定","bio":"30岁，金鬃狮，原冠军组队长。有金色鬃缘的狮子与金发成年男子，墨蓝练习服；习惯承担别人的决定","romanceable":true,"art":"/art/official/star-bell-academy-v1/char_leon.png"},{"name":"瑟琳","gender":"f","age":25,"key":"char_celine","role":"25岁，速度赛强敌","looks":"银金短发、珐琅式礼服制服；争资助也对莱昂有好感，愿承担举证成本","bio":"25岁，速度赛强敌。银金短发、珐琅式礼服制服；争资助也对莱昂有好感，愿承担举证成本","romanceable":false,"art":"/art/official/star-bell-academy-v1/char_celine.png"},{"name":"薇娅","gender":"f","age":24,"key":"char_via","role":"24岁，药园与路线赛对手","looks":"黑卷发、暖金护目镜、剪裁工装；强在路线推演，讨厌贡献被夺走","bio":"24岁，药园与路线赛对手。黑卷发、暖金护目镜、剪裁工装；强在路线推演，讨厌贡献被夺走","romanceable":false,"art":"/art/official/star-bell-academy-v1/char_via.png"},{"name":"奥黛尔","gender":"f","age":49,"key":"char_odelle","role":"49岁，照护教师","looks":"银灰卷发、学院医护制服；能主持照护流程，不能代替学生签名","bio":"49岁，照护教师。银灰卷发、学院医护制服；能主持照护流程，不能代替学生签名","romanceable":false,"art":"/art/official/star-bell-academy-v1/char_odelle.png"},{"name":"艾琳","gender":"f","age":43,"key":"char_eileen","role":"43岁，赛事赞助顾问","looks":"栗发低髻、精致深蓝披肩；保住资助的动机真实，为隐瞒与重启承担责任","bio":"43岁，赛事赞助顾问。栗发低髻、精致深蓝披肩；保住资助的动机真实，为隐瞒与重启承担责任","romanceable":false,"art":"/art/official/star-bell-academy-v1/char_eileen.png"},{"name":"奈芙","gender":"f","age":39,"key":"char_neve","role":"39岁，灵界守钟人","looks":"深蓝卷发、淡银斗篷、双岸钟徽；负责灵界侧撤离与授权，掌握自身辖域的停手权","bio":"39岁，灵界守钟人。深蓝卷发、淡银斗篷、双岸钟徽；负责灵界侧撤离与授权，掌握自身辖域的停手权","romanceable":false,"art":"/art/official/star-bell-academy-v1/char_neve.png"}],"player":"艾拉·维恩","player_age":24,"you":"你是24岁的成年女性精灵艾拉·维恩，星铃学院转学生，要完成照护实修和双冠赛，保住助学名额。职业、学业和恋爱分别决定。","assets":{"cover_bell":"/art/official/star-bell-academy-v1/cover_bell.png","char_ella":"/art/official/star-bell-academy-v1/char_ella.png","char_celine":"/art/official/star-bell-academy-v1/char_celine.png","char_via":"/art/official/star-bell-academy-v1/char_via.png","char_eileen":"/art/official/star-bell-academy-v1/char_eileen.png","char_neve":"/art/official/star-bell-academy-v1/char_neve.png","form_bran":"/art/official/star-bell-academy-v1/form_bran.png","bg_bell_c01s01":"/art/official/star-bell-academy-v1/bg_bell_c01s01.jpg","bg_bell_c01s02":"/art/official/star-bell-academy-v1/bg_bell_c01s02.jpg","bg_bell_c01s03":"/art/official/star-bell-academy-v1/bg_bell_c01s03.jpg","bg_bell_c02s01":"/art/official/star-bell-academy-v1/bg_bell_c02s01.jpg","bg_bell_c02_training":"/art/official/star-bell-academy-v1/bg_bell_c02_training.jpg","bg_bell_c02s02":"/art/official/star-bell-academy-v1/bg_bell_c02s02.jpg","hl_bell_02":"/art/official/star-bell-academy-v1/hl_bell_02.jpg","bg_bell_c02s03":"/art/official/star-bell-academy-v1/bg_bell_c02s03.jpg","bg_bell_c03s01":"/art/official/star-bell-academy-v1/bg_bell_c03s01.jpg","bg_bell_c03s02":"/art/official/star-bell-academy-v1/bg_bell_c03s02.jpg","hl_bell_03":"/art/official/star-bell-academy-v1/hl_bell_03.jpg","bg_bell_c03s03":"/art/official/star-bell-academy-v1/bg_bell_c03s03.jpg","bg_bell_c04s01":"/art/official/star-bell-academy-v1/bg_bell_c04s01.jpg","bg_bell_c04s02":"/art/official/star-bell-academy-v1/bg_bell_c04s02.jpg","hl_bell_04":"/art/official/star-bell-academy-v1/hl_bell_04.jpg","bg_bell_c04s03":"/art/official/star-bell-academy-v1/bg_bell_c04s03.jpg","bg_bell_c05s01":"/art/official/star-bell-academy-v1/bg_bell_c05s01.jpg","bg_bell_c05_training":"/art/official/star-bell-academy-v1/bg_bell_c05_training.jpg","bg_bell_c05s02":"/art/official/star-bell-academy-v1/bg_bell_c05s02.jpg","bg_bell_c05s03":"/art/official/star-bell-academy-v1/bg_bell_c05s03.jpg","bg_bell_c06s01":"/art/official/star-bell-academy-v1/bg_bell_c06s01.jpg","bg_bell_c06_training":"/art/official/star-bell-academy-v1/bg_bell_c06_training.jpg","bg_bell_c06s02":"/art/official/star-bell-academy-v1/bg_bell_c06s02.jpg","bg_bell_c06s03":"/art/official/star-bell-academy-v1/bg_bell_c06s03.jpg","bg_bell_c07s01":"/art/official/star-bell-academy-v1/bg_bell_c07s01.jpg","bg_bell_c07s02":"/art/official/star-bell-academy-v1/bg_bell_c07s02.jpg","bg_bell_c07s03":"/art/official/star-bell-academy-v1/bg_bell_c07s03.jpg","bg_bell_c08s01":"/art/official/star-bell-academy-v1/bg_bell_c08s01.jpg","bg_bell_c08s02":"/art/official/star-bell-academy-v1/bg_bell_c08s02.jpg","bg_bell_c08s03":"/art/official/star-bell-academy-v1/bg_bell_c08s03.jpg","bg_bell_c09s01":"/art/official/star-bell-academy-v1/bg_bell_c09s01.jpg","bg_bell_c09s02":"/art/official/star-bell-academy-v1/bg_bell_c09s02.jpg","bg_bell_c09_training":"/art/official/star-bell-academy-v1/bg_bell_c09_training.jpg","bg_bell_c09s03":"/art/official/star-bell-academy-v1/bg_bell_c09s03.jpg","bg_bell_c10s01":"/art/official/star-bell-academy-v1/bg_bell_c10s01.jpg","bg_bell_c10s02":"/art/official/star-bell-academy-v1/bg_bell_c10s02.jpg","bg_bell_c10s03":"/art/official/star-bell-academy-v1/bg_bell_c10s03.jpg","bg_bell_c11s01":"/art/official/star-bell-academy-v1/bg_bell_c11s01.jpg","bg_bell_c11_training":"/art/official/star-bell-academy-v1/bg_bell_c11_training.jpg","bg_bell_c11s02":"/art/official/star-bell-academy-v1/bg_bell_c11s02.jpg","bg_bell_c11s03":"/art/official/star-bell-academy-v1/bg_bell_c11s03.jpg","bg_bell_c12s01":"/art/official/star-bell-academy-v1/bg_bell_c12s01.jpg","bg_bell_c12s02":"/art/official/star-bell-academy-v1/bg_bell_c12s02.jpg","hl_bell_12":"/art/official/star-bell-academy-v1/hl_bell_12.jpg","bg_bell_c12s03":"/art/official/star-bell-academy-v1/bg_bell_c12s03.jpg","bg_bell_c13s01":"/art/official/star-bell-academy-v1/bg_bell_c13s01.jpg","bg_bell_c13s02":"/art/official/star-bell-academy-v1/bg_bell_c13s02.jpg","bg_bell_c13s03":"/art/official/star-bell-academy-v1/bg_bell_c13s03.jpg","bg_bell_c16s01":"/art/official/star-bell-academy-v1/bg_bell_c16s01.jpg","bg_bell_c16s02":"/art/official/star-bell-academy-v1/bg_bell_c16s02.jpg","hl_bell_16":"/art/official/star-bell-academy-v1/hl_bell_16.jpg","bg_bell_c16s03":"/art/official/star-bell-academy-v1/bg_bell_c16s03.jpg","bg_bell_c17s01":"/art/official/star-bell-academy-v1/bg_bell_c17s01.jpg","bg_bell_c17s02":"/art/official/star-bell-academy-v1/bg_bell_c17s02.jpg","hl_bell_17":"/art/official/star-bell-academy-v1/hl_bell_17.png","bg_bell_c17s03":"/art/official/star-bell-academy-v1/bg_bell_c17s03.jpg","bg_bell_c18s01":"/art/official/star-bell-academy-v1/bg_bell_c18s01.jpg","bg_bell_c18s02":"/art/official/star-bell-academy-v1/bg_bell_c18s02.jpg","hl_bell_18":"/art/official/star-bell-academy-v1/hl_bell_18.jpg","bg_bell_c18s03":"/art/official/star-bell-academy-v1/bg_bell_c18s03.jpg","bg_bell_c14s01":"/art/official/star-bell-academy-v1/bg_bell_c14s01.jpg","bg_bell_c14s02":"/art/official/star-bell-academy-v1/bg_bell_c14s02.jpg","hl_bell_14":"/art/official/star-bell-academy-v1/hl_bell_14.jpg","bg_bell_c14s03":"/art/official/star-bell-academy-v1/bg_bell_c14s03.jpg","bg_bell_c15s01":"/art/official/star-bell-academy-v1/bg_bell_c15s01.jpg","bg_bell_c15s02":"/art/official/star-bell-academy-v1/bg_bell_c15s02.jpg","hl_bell_15":"/art/official/star-bell-academy-v1/hl_bell_15.jpg","bg_bell_c15s03":"/art/official/star-bell-academy-v1/bg_bell_c15s03.jpg","ending_bell_bran":"/art/official/star-bell-academy-v1/ending_bell_bran.jpg","ending_bell_lorne":"/art/official/star-bell-academy-v1/ending_bell_lorne.jpg","ending_bell_leon":"/art/official/star-bell-academy-v1/ending_bell_leon.jpg","ending_bell_open":"/art/official/star-bell-academy-v1/ending_bell_open.jpg","ending_bell_solo":"/art/official/star-bell-academy-v1/ending_bell_solo.jpg","prop_bell_02":"/art/official/star-bell-academy-v1/prop_bell_02.png","prop_bell_03":"/art/official/star-bell-academy-v1/prop_bell_03.png","prop_bell_04":"/art/official/star-bell-academy-v1/prop_bell_04.png","char_bran":"/art/official/star-bell-academy-v1/char_bran.png","char_lorne":"/art/official/star-bell-academy-v1/char_lorne.png","char_leon":"/art/official/star-bell-academy-v1/char_leon.png","char_odelle":"/art/official/star-bell-academy-v1/char_odelle.png","form_lorne":"/art/official/star-bell-academy-v1/form_lorne.png","form_leon":"/art/official/star-bell-academy-v1/form_leon.png","hl_bell_07":"/art/official/star-bell-academy-v1/hl_bell_07.png","prop_bell_01":"/art/official/star-bell-academy-v1/prop_bell_01.png","prop_bell_05":"/art/official/star-bell-academy-v1/prop_bell_05.png","prop_bell_06":"/art/official/star-bell-academy-v1/prop_bell_06.png","cover":"/art/official/star-bell-academy-v1/cover_bell.png","poster":"/art/official/star-bell-academy-v1/cover_bell.png","native_v2":true,"leads":["布兰","洛恩","莱昂"],"scene_present":{"bg_bell_c01s03":["奥黛尔"],"bg_bell_c01s02":["布兰","奥黛尔"],"bg_bell_c01s01":["瑟琳","奥黛尔"],"bg_bell_c02s03":["布兰"],"bg_bell_c02s02":["布兰"],"bg_bell_c02_training":["布兰","奥黛尔"],"bg_bell_c02s01":["布兰","奥黛尔"],"bg_bell_c03s03":["洛恩","薇娅"],"bg_bell_c03s02":["洛恩"],"bg_bell_c03s01":["洛恩","薇娅"],"bg_bell_c04s03":["莱昂","瑟琳"],"bg_bell_c04s02":["莱昂"],"bg_bell_c04s01":["莱昂","瑟琳"],"bg_bell_c05s03":["莱昂","瑟琳"],"bg_bell_c05s02":["洛恩"],"bg_bell_c05_training":["布兰","瑟琳"],"bg_bell_c05s01":["布兰","薇娅"],"bg_bell_c06s03":["薇娅"],"bg_bell_c06s02":["洛恩"],"bg_bell_c06_training":["洛恩","薇娅"],"bg_bell_c06s01":["洛恩","薇娅"],"bg_bell_c07s03":["奥黛尔"],"bg_bell_c07s02":["瑟琳","薇娅"],"bg_bell_c07s01":["布兰","洛恩","莱昂"],"bg_bell_c08s03":["瑟琳","奥黛尔"],"bg_bell_c08s02":["布兰","洛恩","莱昂"],"bg_bell_c08s01":["瑟琳","艾琳"],"bg_bell_c09s03":["洛恩","莱昂"],"bg_bell_c09_training":["莱昂","奥黛尔"],"bg_bell_c09s02":["布兰","奥黛尔"],"bg_bell_c09s01":["布兰","莱昂"],"bg_bell_c10s03":["瑟琳","艾琳"],"bg_bell_c10s02":["薇娅"],"bg_bell_c10s01":["瑟琳"],"bg_bell_c11s03":["瑟琳","奥黛尔"],"bg_bell_c11s02":["布兰","薇娅"],"bg_bell_c11_training":["布兰","洛恩","莱昂"],"bg_bell_c11s01":["莱昂","瑟琳"],"bg_bell_c12s03":["瑟琳","薇娅"],"bg_bell_c12s02":["布兰","洛恩"],"bg_bell_c12s01":["莱昂","艾琳"],"bg_bell_c13s03":["瑟琳","薇娅"],"bg_bell_c13s02":["奥黛尔","艾琳"],"bg_bell_c13s01":["布兰","洛恩","莱昂"],"bg_bell_c16s03":["布兰","奈芙"],"bg_bell_c16s02":["洛恩","奈芙"],"bg_bell_c16s01":["洛恩","奈芙"],"bg_bell_c17s03":["莱昂","奈芙"],"bg_bell_c17s02":["洛恩","薇娅"],"bg_bell_c17s01":["布兰","瑟琳"],"bg_bell_c18s03":["奥黛尔","奈芙"],"bg_bell_c18s02":["洛恩","莱昂","瑟琳"],"bg_bell_c18s01":["布兰","奈芙"],"bg_bell_c14s03":["布兰","洛恩","莱昂"],"bg_bell_c14s02":["薇娅","艾琳"],"bg_bell_c14s01":["瑟琳","奥黛尔"],"bg_bell_c15s03":["奥黛尔"],"bg_bell_c15s02":["布兰","洛恩","莱昂"],"bg_bell_c15s01":["瑟琳","薇娅"]},"endings":{"A":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"B":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"C":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"D":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}},"E":{"t":{"zh":"这一程完成，未来由你继续","en":"A Chapter Ends, Your Life Continues"}}},"char_布兰":"/art/official/star-bell-academy-v1/char_bran_avatar.jpg","char_洛恩":"/art/official/star-bell-academy-v1/char_lorne_avatar.jpg","char_莱昂":"/art/official/star-bell-academy-v1/char_leon_avatar.jpg","char_瑟琳":"/art/official/star-bell-academy-v1/char_celine_avatar.jpg","char_薇娅":"/art/official/star-bell-academy-v1/char_via_avatar.jpg","char_奥黛尔":"/art/official/star-bell-academy-v1/char_odelle_avatar.jpg","char_艾琳":"/art/official/star-bell-academy-v1/char_eileen_avatar.jpg","char_奈芙":"/art/official/star-bell-academy-v1/char_neve_avatar.jpg"},"chapters":18,"scene_declarations":59,"logical_scenes":59,"games":[{"id":"g_bell_c01_s3","zh":"现场核对·认养复核台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．兽医核查伤势。布兰看过临时照护条件，按下同意印记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：兽医核查伤势。布兰看过临时照护条件，按下同意印记。"}},{"id":"g_bell_c01_s1","zh":"现场核对·精灵学院认养厅","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．你是艾拉，24岁，精灵学院的成年转学生。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：你是艾拉，24岁，精灵学院的成年转学生。"}},{"id":"g_bell_c02_s4","zh":"现场核对·空练习廊","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．照护登记仍由医师管理，双方已各存一份。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：照护登记仍由医师管理，双方已各存一份。"}},{"id":"g_bell_c02_s1","zh":"现场核对·休养舍清晨","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．布兰先获得独立休养位，问询安排在复查后。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：布兰先获得独立休养位，问询安排在复查后。"}},{"id":"g_bell_c03_s3","zh":"现场核对·器材分发室","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．器材分发室是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：器材分发室是当前会面的地点。"}},{"id":"g_bell_c03_s1","zh":"现场核对·镜面药园","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．红狐叼来一张更正纸条，指向真正的药园出口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：红狐叼来一张更正纸条，指向真正的药园出口。"}},{"id":"g_bell_c04_s3","zh":"现场核对·金穹空看台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．他接受一次单项联合训练，赛季名册照程序另审。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：他接受一次单项联合训练，赛季名册照程序另审。"}},{"id":"g_bell_c04_s1","zh":"现场核对·金穹试炼场","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．洛恩提供原件，薇娅记录发放偏差。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：洛恩提供原件，薇娅记录发放偏差。"}},{"id":"g_bell_c05_s4","zh":"现场核对·阶梯广场","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．两榜正式拆开，你的组取得资格分。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：两榜正式拆开，你的组取得资格分。"}},{"id":"g_bell_c05_s1","zh":"现场核对·晴庭训练区","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．照护榜要求恢复与信任，观赛榜却只记戏剧效果。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：照护榜要求恢复与信任，观赛榜却只记戏剧效果。"}},{"id":"g_bell_c06_s4","zh":"现场核对·登记柜台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．两个组独立找到真门，复核路线通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：两个组独立找到真门，复核路线通过。"}},{"id":"g_bell_c06_s1","zh":"现场核对·浮桥图书塔","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：观众仍可投人气，资格赛只采用可查的实修指标。"}},{"id":"g_bell_c07_s3","zh":"现场核对·独立露台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。"}},{"id":"g_bell_c07_s1","zh":"现场核对·暖灯露台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．暖灯露台是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：暖灯露台是当前会面的地点。"}},{"id":"g_bell_c08_s3","zh":"现场核对·旁听席出口","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．见证与原件经校方独立核实，指控撤销。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：见证与原件经校方独立核实，指控撤销。"}},{"id":"g_bell_c08_s1","zh":"现场核对·公开听证室","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．扣分规则被暂存质疑，伤者隐私进入密封档案。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：扣分规则被暂存质疑，伤者隐私进入密封档案。"}},{"id":"g_bell_c09_s4","zh":"现场核对·星池柳岸","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．三人均已能独立退出搭档协议，比赛名额互不绑定。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：三人均已能独立退出搭档协议，比赛名额互不绑定。"}},{"id":"g_bell_c09_s1","zh":"现场核对·野外实习桥","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．旧誓离开选手控制台，委员会公开受理。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：旧誓离开选手控制台，委员会公开受理。"}},{"id":"g_bell_c10_s3","zh":"现场核对·往届纪念廊","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．往届纪念廊是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：往届纪念廊是当前会面的地点。"}},{"id":"g_bell_c10_s1","zh":"现场核对·瑟琳的筹备间","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．赛场公告撤销指控，公开更正与密封原件分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：赛场公告撤销指控，公开更正与密封原件分开。"}},{"id":"g_bell_c11_s4","zh":"现场核对·候场间","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．瑟琳领到速度项第一，你的队凭防护得分进入总评。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：瑟琳领到速度项第一，你的队凭防护得分进入总评。"}},{"id":"g_bell_c11_s1","zh":"现场核对·银沙竞技场","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：观众仍可投人气，资格赛只采用可查的实修指标。"}},{"id":"g_bell_c12_s3","zh":"现场核对·星门值守台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．两队报告一致，疏散点完成全部编号核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：两队报告一致，疏散点完成全部编号核验。"}},{"id":"g_bell_c12_s1","zh":"现场核对·赛场外环","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．资格分与耗损表一起提交，队友保留决赛恢复时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：资格分与耗损表一起提交，队友保留决赛恢复时间。"}},{"id":"g_bell_c13_s3","zh":"现场核对·星池观测楼","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．星门停止读取临时照护印形，备用引导正常。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：星门停止读取临时照护印形，备用引导正常。"}},{"id":"g_bell_c13_s1","zh":"现场核对·备用通廊","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．现场名单及时交给外院，你接收隔离审签。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：现场名单及时交给外院，你接收隔离审签。"}},{"id":"g_bell_c14_s3","zh":"现场核对·灵界第一渡村","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．灵界第一渡村是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：灵界第一渡村是当前会面的地点。"}},{"id":"g_bell_c14_s1","zh":"现场核对·星池背面","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．布兰等人的停手权写入新制度，参与者取得实际工时记录。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：布兰等人的停手权写入新制度，参与者取得实际工时记录。"}},{"id":"g_bell_c15_s3","zh":"现场核对·双界钟架","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．双界钟架是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：双界钟架是当前会面的地点。"}},{"id":"g_bell_c15_s1","zh":"现场核对·学院返照庭","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．学院开放临时客房，奈芙负责本界同意与登记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：学院开放临时客房，奈芙负责本界同意与登记。"}},{"id":"g_bell_c16_s3","zh":"现场核对·星铃交界塔","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．星铃交界塔是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：星铃交界塔是当前会面的地点。"}},{"id":"g_bell_c16_s1","zh":"现场核对·灵界潮岸","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．实际解锁的技能进入主站，瑟琳与奈芙接替过载者。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：实际解锁的技能进入主站，瑟琳与奈芙接替过载者。"}},{"id":"g_bell_c17_s3","zh":"现场核对·奖后庭院","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．奖后庭院是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：奖后庭院是当前会面的地点。"}},{"id":"g_bell_c17_s1","zh":"现场核对·拱顶授勋台","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．双界各保留一把管理钥匙，开放与暂停都要两岸复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：双界各保留一把管理钥匙，开放与暂停都要两岸复核。"}},{"id":"g_bell_c18_s3","zh":"现场核对·学院门前","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．你拿到通知书、课程钥和留有休息日的日历。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：你拿到通知书、课程钥和留有休息日的日历。"}},{"id":"g_bell_c18_s1","zh":"现场核对·清晨训练场","en":"Scene Check","tpl":"journey_checks","spec":{"question":"哪一项有当前现场已展示的信息支持？","options":"1．学院公布轮值，三位同伴可自愿参与。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。","answer":"1：学院公布轮值，三位同伴可自愿参与。"}}],"endings":{"bran":"布兰用人形赴约，带来一把他自己留下的工作钥匙。他想约下周休息日见面，等你选地点。","lorne":"洛恩用人形在月台等你。他把两张票放在桌上，问你想坐下一班，还是坐在这儿多聊十分钟。","leon":"莱昂用人形站在空看台下。他摘下队长徽章，问你这一回想跟他并肩走到哪里。","open":"你们把邀约延到赛季之后，各自完成见习和比赛，保留可再次见面的联系方式。","solo":"你把守护奖章别上工作服，带第一堂课的新生去重新认识认养大厅最底层的灯。"},"ending_keys":["bran","lorne","leon"],"choices":[{"chapter":1,"intent":"请医师见证后走安静通道","flags":["quiet_den"]},{"chapter":1,"intent":"在公开台把期限和退出条款读清","flags":["public_den"]},{"chapter":2,"intent":"先按布兰意愿调整暖垫与铃声，再请他说明停手信号","flags":["care_bear"]},{"chapter":2,"intent":"提交异常扣分复核，同时保留布兰匿名","flags":["bear_anonymous"]},{"chapter":2,"intent":"经布兰明确同意共同具名申诉","flags":["bear_named"]},{"chapter":3,"intent":"与洛恩同查并邀请薇娅独立见证","flags":["fox_witness"]},{"chapter":3,"intent":"将两份图交给校方，约洛恩另就失物单谈","flags":["fox_private"]},{"chapter":4,"intent":"支持暂停并以安全委员会复核旧誓","flags":["lion_safety"]},{"chapter":4,"intent":"与瑟琳共同递交缺签原件并申请重签","flags":["lion_joint"]},{"chapter":5,"intent":"按砂线变化发出停手信号，确认布兰本人同意再完成短盾","flags":["skill_bear"]},{"chapter":5,"intent":"保留两榜并公布评价依据","flags":["two_boards"]},{"chapter":5,"intent":"要求旧成绩重新算分并给所有组申诉","flags":["recount_rank"]},{"chapter":6,"intent":"用第二声与另一名观察者的确认找出真门","flags":["skill_fox"]},{"chapter":6,"intent":"先让全队口述标记再过真门","flags":["fox_team"]},{"chapter":6,"intent":"分成两组验证门框并采用短路线","flags":["fox_pairs"]},{"chapter":7,"intent":"邀请玩家点名的一位成年同伴短舞","flags":["dance_invite"]},{"chapter":7,"intent":"独自听乐或与女性同学交谈","flags":["dance_own"]},{"chapter":8,"intent":"申请公开更正并遮盖医疗信息","flags":["audit_public"]},{"chapter":8,"intent":"先封存个人证词，公开调查流程","flags":["audit_sealed"]},{"chapter":9,"intent":"画出一段导向与一段回息区并请莱昂自选练习节奏","flags":["skill_lion"]},{"chapter":9,"intent":"只确认实习职责，把私人答复留到赛后","flags":["independent_first"]},{"chapter":9,"intent":"分别回应想了解的对象并可明确拒绝","flags":["personal_reply"]},{"chapter":10,"intent":"和瑟琳共同交正式保护申请","flags":["rival_alliance"]},{"chapter":10,"intent":"由薇娅独立提交审计，受影响队伍侧面见证","flags":["rival_audit"]},{"chapter":11,"intent":"按三人的状态安排轮休和一次无负担补练","flags":["rest_plan"]},{"chapter":11,"intent":"保住防护强项并公布完整耗损","flags":["keep_guard"]},{"chapter":11,"intent":"轮换队员，用备用方案追回部分精度分","flags":["rotate_guard"]},{"chapter":12,"intent":"先安排瑟琳带队去外院，你留守授权台","flags":["gate_station"]},{"chapter":12,"intent":"自己护送外院接诊，由瑟琳留守授权台","flags":["gate_yard"]},{"chapter":13,"intent":"隔离后完成现场复盘再恢复训练","flags":["gate_review"]},{"chapter":13,"intent":"委托独立组复盘，优先接回受惊灵兽","flags":["gate_rehab"]},{"chapter":14,"intent":"与奈芙同编两岸分流名单，接收愿意跨界的人","flags":["realm_receive"]},{"chapter":14,"intent":"先替灵界开往高地的路线，学院保留跨界通道","flags":["realm_highground"]},{"chapter":15,"intent":"由已通过复测的伙伴主站，双界班组轮换","flags":["guard_direct"]},{"chapter":15,"intent":"由两岸熟练守望组担任主站，你负责界线和编排","flags":["guard_rotate"]},{"chapter":16,"intent":"与灵界共同保留白天开放的渡口","flags":["covenant_crossing"]},{"chapter":16,"intent":"先休养一季，只保留医护和通信通道","flags":["covenant_recovery"]},{"chapter":17,"intent":"接受奖章并组建面向全院的开放照护班","flags":["award_open_clinic"]},{"chapter":17,"intent":"接受奖章并留出毕业实习或休整时间","flags":["award_own_clinic"]},{"chapter":18,"intent":"明确约一位成年化形同伴确认恋爱意愿","flags":["bond_romance_intent"]},{"chapter":18,"intent":"暂缓关系或选择独立毕业计划","flags":["bond_own_way"]}]}];
+
+/* Imported rescue stories: fixed player identity and scoped cast metadata. */
+(function(){'use strict';
+const release=w=>JOURNEY_RELEASES.find(r=>r.work_id===w?.community);
+function configure(w,r){if(!w?.pack||!r)return;w.pack.nativeV2=1;w.pack.authoredContract=1;w.pack.minRoundsPerChapter=0;w.leads=[];for(const id of w.cast||[]){const c=ch(id),x=r.cast.find(x=>x.name===(c?.n94?.zh||c?.n));if(!x)continue;c.g=x.gender;c.age=x.age;c.romanceable=x.romanceable;S.art[id]=r.assets['char_'+x.name];if(x.romanceable)w.leads.push(id);}if(w.you94){const c=ch(w.you94);c.n='你';c.n94={zh:'你',en:'You'};c.age=r.player_age;c.g='f';c.romanceable=false;}w.pack.endings=r.assets.endings;
+function walk(bs){for(const b of bs||[]){const v=b?.[2];if(b?.[0]==='sys'&&b[1]==='scene'&&v){const names=r.assets.scene_present[v.bg94];if(names)v.nativePresent=names.map(n=>(w.cast||[]).find(id=>{const c=ch(id);return (c?.n94?.zh||c?.n)===n;})).filter(Boolean);}if(v&&typeof v==='object'){walk(v.then);walk(v.else);for(const o of v.opts||[])walk(o.then);}}}for(const c of w.pack.chapters){walk(c.beats.zh);for(const o of c.choices||[])walk(o.then?.zh);}}
+
+PARSE.use('journey:metadata',{build(next,doc,as){const out=next(doc,as),w=wd(out?.wid||out),r=JOURNEY_RELEASES.find(r=>r.work_id===OFF94.cur?.id);if(r)configure(w,r);return out;}});
+const opened=packOpen;packOpen=function(th){const w=wd(th.wid),r=release(w);if(r)configure(w,r);return opened.apply(this,arguments);};
+const prompt=packPrompt;packPrompt=function(th){const out=prompt.apply(this,arguments),r=release(wd(th.wid));if(!r)return out;return out+'\n本作中文。星铃学院的三位灵裔均有成年的人类心智，浪漫互动仅限成年的人形，且不处于照护权力关系中。兽形只用于非性化的诊疗、训练与守护。'+r.you+'唯一可发展恋爱的角色：'+r.cast.filter(c=>c.romanceable).map(c=>c.name).join('、')+'。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。';};
+if(typeof authoredDialogue142==='function'){const prior=authoredDialogue142;authoredDialogue142=function(th,id){const s=prior.apply(this,arguments),r=release(wd(th.wid)),c=ch(id),x=r?.cast.find(x=>x.name===(c?.n94?.zh||c?.n));return x?s+'\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\n'+x.bio:s;};}
+MG_T.journey_checks=MG_T.bride_cards;
+for(const r of JOURNEY_RELEASES)for(const g of r.games)MG100.push(g);
+const previousResult=mgResult;mgResult=function(th,d,status){const r=release(wd(th.wid));if(!r?.games.some(g=>g.id===d.id))return previousResult.apply(this,arguments);const receipts=th.pk.journeyGames||(th.pk.journeyGames={});if(receipts[d.id])return [];receipts[d.id]=status;save();return [['n','act',status==='win'?'现场记录已核对，可以继续。':'必要线索仍保留，可以继续。']];};
+
+const setBefore=pkSet;pkSet=function(th,flags){const r=release(wd(th.wid));if(!r)return setBefore.apply(this,arguments);const incoming=Array.isArray(flags)?flags:[flags];th.pk.journey=th.pk.journey||{};const z=th.pk.journey;
+if(incoming.some(f=>typeof f==='string'&&f.startsWith('authored~')))z.lastChoice=incoming.slice();const out=setBefore.apply(this,arguments);
+for(const f of incoming){if(typeof f!=='string')continue;if(f.startsWith('journey_group~'))for(const key of f.split('~').slice(1))if(!(z.lastChoice||[]).includes(key))delete th.pk.flags[key];if(f==='journey_ending_offer'&&!z.ending)z.phase='select';}return out;};
+const resolveBefore=stopResolve;let resolving=false;stopResolve=function(th){if(release(wd(th.wid))&&th.pk.journey?.phase&&!resolving)return;return resolveBefore.apply(this,arguments);};
+function finish(th,r,key){const z=th.pk.journey;if(z.ending)return;const prefix=r.slug.startsWith('dont')?'road':'bond';delete th.pk.flags[prefix+'_romance_intent'];delete th.pk.flags[prefix+'_own_way'];th.pk.flags[prefix+(r.ending_keys.includes(key)?'_romance_intent':'_own_way')]=1;z.ending=key;delete z.phase;delete z.candidate;for(const k of Object.keys(r.endings))delete th.pk.flags['journey_end_'+k];th.pk.flags['journey_end_'+key]=1;appendMsg(th,{who:'n',k:'act',txt:r.endings[key],at:Date.now()});resolving=true;try{stopResolve(th,[]);}finally{resolving=false;}save();}
+const replyBefore=reply,pending=new Set();reply=async function(th,ctx){const r=release(wd(th.wid)),z=th.pk?.journey;if(!r||!z?.phase||ctx?.kind!=='user'||!ctx.txt||!th.pk.stop)return replyBefore.apply(this,arguments);if(pending.has(th.id))return;pending.add(th.id);try{
+const text=String(ctx.txt).trim();if(z.phase==='confirm'){
+if(/^(不|否|拒绝|取消|算了|不要|停止)/.test(text)){z.phase='select';delete z.candidate;appendMsg(th,{who:'n',k:'act',txt:'邀约暂缓。你可以改选慢慢了解、独行，或重新说明想联系谁。',at:Date.now()});save();return;}
+const answer=await authoredMatch('确认刚才点名对象的这一次交往邀约；只同意会面，不含身体接触。',[{t:{zh:'我明确确认刚才点名对象与具体会面安排'},set:[]},{t:{zh:'我还未决定，先保持开放慢慢了解'},set:[]}],text);if(answer===0)return finish(th,r,z.candidate);if(answer===1)return finish(th,r,'open');
+}else{
+const opts=r.ending_keys.map((key,i)=>({t:{zh:'点名'+r.assets.leads[i]+'，愿意与其继续交往并安排会面'},set:[]})).concat([{t:{zh:'暂缓关系，保持开放，慢慢了解'},set:[]},{t:{zh:'独行，独立生活，结束追求'},set:[]}]);const n=await authoredMatch('请确认玩家点名的对象；不凭好感或先前合作推定恋爱。',opts,text);if(n===r.ending_keys.length)return finish(th,r,'open');if(n===r.ending_keys.length+1)return finish(th,r,'solo');if(n>=0&&n<r.ending_keys.length){z.candidate=r.ending_keys[n];z.phase='confirm';appendMsg(th,{who:'n',k:'act',txt:r.assets.leads[n]+'回复了你的邀约，愿意按彼此空闲的时间见面。你愿意确认这次安排，还是先慢慢了解？身体接触仍需当时另行同意。',at:Date.now()});save();return;}}
+appendMsg(th,{who:'n',k:'act',txt:'请说清希望联系谁、暂缓，或独行；尚未表达的选择保持空白。',at:Date.now()});save();
+}finally{pending.delete(th.id);}};
+window.JOURNEY_RUNTIME={configure,finish};
+})();
+
 /* ===== app157 · 阅读节奏（2026-11-21）=====
    玩家：「剧本的文字回复太快，而且太乱，来不及阅读。」
 
@@ -36538,6 +36570,363 @@ window.RESCUE_RUNTIME={configure};
   }
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("button[data-share]")) { try { paint(); } catch (_) {} if (!mine) loadMine().then(() => { try { paint(); } catch (_) {} }); } }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 云端存档一直没存上（fit211）=====
+   接着查「重新登录后草稿丢失」时发现真正的根：老板账号这台设备要上传的进度有 2.9MB，
+   其中 1.9MB 是「已经装进来的官方剧 / 社区作品」整本剧本（每部 10～66 万字），服务器收不下（413），
+   于是云端存档停在很久以前那一版（ver 68）——每次重新登录，拉回来的就是那一版，之后做的东西全没了。
+   ⇒ 1) 上传云端时，官方剧 / 社区作品只记「作品编号」，不带整本剧本（这些随时能从服务器重新下载）；
+        对话的「回到这里」存档点只留在本机（不上传），对话记录太长时只带最近的部分。整份控制在 80 万字以内，保证能存上。
+      2) 登录拉回进度后：这台设备上本来就有的剧本直接接回去；没有的，在后台按作品编号重新下载，
+        仍然挂在原来那个故事上，原来的对话、进度都接得上。
+      3) 「我的故事」里封面图加载失败时，换成占位图，不再显示破图。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const LIM = 800000;
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const W = c.mine && c.mine.worlds;
+      if (W) Object.keys(W).forEach(id => { const w = W[id]; if (w && w.community && !w.mine && w.pack) { w.pack = null; w._ref211 = w.community; } });
+      Object.values(c.threads || {}).forEach(th => { if (th && th.cps) delete th.cps; });
+      let n = JSON.stringify(c).length;
+      for (const keep of [60, 30, 12]) {
+        if (n <= LIM) break;
+        Object.values(c.threads || {}).forEach(th => { if (th && Array.isArray(th.msgs) && th.msgs.length > keep) th.msgs = th.msgs.slice(-keep); });
+        n = JSON.stringify(c).length;
+      }
+      if (n > LIM) { delete c.daily; delete c.off94L; delete c._dataGap; delete c._voiceLog; delete c._pkTrace; }
+    } catch (_) {}
+    return c;
+  };
+  async function rehydrate() {
+    const W = (S.mine && S.mine.worlds) || {};
+    const need = Object.keys(W).filter(id => { const w = W[id]; return w && w._ref211 && !w.pack; });
+    for (const wid of need) {
+      const w = W[wid], cid = w._ref211;
+      try {
+        S.off76 = S.off76 || {};
+        const old = S.off76[cid]; delete S.off76[cid];
+        const nw = await installWork(cid);
+        if (nw && nw !== wid && S.mine.worlds[nw] && S.mine.worlds[nw].pack) {
+          w.pack = S.mine.worlds[nw].pack; delete w._ref211;
+          delete S.mine.worlds[nw];
+          S.off76[cid] = Object.assign({}, S.off76[cid] || old || {}, { wid });
+        } else if (old) S.off76[cid] = old;
+      } catch (_) {}
+    }
+    if (need.length) { try { save(); } catch (_) {} try { track && track("fit211", { rehydrated: need.length }); } catch (_) {} }
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    const keep = {}, cps = {};
+    try { const W = (S.mine && S.mine.worlds) || {}; Object.keys(W).forEach(id => { if (W[id] && W[id].pack) keep[id] = W[id].pack; }); } catch (_) {}
+    try { Object.values(S.threads || {}).forEach(th => { if (th && th.id && th.cps) cps[th.id] = th.cps; }); } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      const W = (S.mine && S.mine.worlds) || {};
+      Object.keys(W).forEach(id => { const w = W[id]; if (w && !w.pack && keep[id]) { w.pack = keep[id]; delete w._ref211; } });
+      Object.values(S.threads || {}).forEach(th => { if (th && th.id && !th.cps && cps[th.id]) th.cps = cps[th.id]; });
+      save();
+      setTimeout(() => { rehydrate(); }, 1500);
+    } catch (_) {}
+    return r;
+  };
+  setTimeout(() => { try { rehydrate(); } catch (_) {} }, 6000);
+  document.addEventListener("error", e => {
+    const t = e.target; if (!t || t.tagName !== "IMG" || !t.closest || !t.closest(".mys208r")) return;
+    const d = document.createElement("div"); d.className = "ph"; d.textContent = "📖"; t.replaceWith(d);
+  }, true);
+})();
+
+/* ===== 2026-12-02 剧本里选了「沉浸」也看不到角色状态（stat212）=====
+   老板截图：《六个坏男孩》里回复长度选了「沉浸」，回复下面没有「角色状态」卡。
+   查到：模型那边已经把状态写回来了，但剧本模式的回复不走 stat206 包的那一层 reply()（别的模块更早就拿走了原来的函数），
+         所以状态卡生成了却没有挂到消息上。
+   ⇒ 不再依赖 reply()：只要模型这一轮给了状态，就等这一轮的台词全部出完（消息数 1.5 秒不再变），
+     挂到这一轮最后一条角色消息下面。已经挂上的不重复挂。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    const r = await A0.apply(this, arguments);
+    try {
+      const c = r && r.card206;
+      if (c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          if (stable < 3 && tries < 80) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s212"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat212", { ok: 1 }); } catch (_) {}
+        };
+        setTimeout(tick, 800);
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
+
+/* ===== 2026-12-02 「我的故事」= 我创作的故事（mys213）=====
+   老板：「我的故事，指的是我创作的故事，你误会了。」
+   ⇒ 「我的」页点「📖 我的故事」打开的是**自己创作的作品**，不是玩过的剧：
+     · 已发布：服务器上我发布的作品（公开 / 仅自己可见 / 审核中）+ 这台设备上「我的作品」里的；每个都有「✏️ 编辑」「打开」；
+     · 草稿：专业版里还没发布的工程、剧本工坊里没发布的作品，点「继续写」回到原来的编辑器；
+       完全空白的「未命名」工程不列出来。
+     「编辑」沿用 fix210 的逻辑（打开原工程；找不到就从发布的版本还原），改完是更新原作品，不会多出新作品。
+     卡片说明改成「我创作的故事 · 已发布 N 部 · 草稿 M 个」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  let mine = null, at = 0;
+  async function loadMine() { if (mine && Date.now() - at < 60000) return mine; at = Date.now(); try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || mine || []; } catch (_) { mine = mine || []; } return mine; }
+  const proProjects = () => ((J(lsGet("miru_pro_v1")) || {}).projects || []).filter(p => p && p.id);
+  const hasContent = p => !!(String(p.title || "").trim() || String(p.hook || "").trim() || (p.chapters || []).some(c => c && String(c.body || "").trim()));
+  function data() {
+    const pub = [], seen = new Set();
+    (mine || []).forEach(w => { if (!w || seen.has(w.id)) return; seen.add(w.id); pub.push({ id: w.id, title: w.title, st: w.status, plays: w.plays || 0, cover: w.cover || "" }); });
+    (S.works || []).forEach(w => { if (!w || seen.has(w.id)) return; seen.add(w.id); pub.push({ id: w.id, title: w.title, st: "local", kind: w.kind, at: w.at }); });
+    const drafts = [];
+    proProjects().forEach(p => { if (p.cloudId && seen.has(p.cloudId)) return; if (!hasContent(p)) return; drafts.push({ pro: p.id, title: p.title, at: p.updated || 0, cover: p.cover || "" }); });
+    const shelf = J(lsGet("miru.creator.v2.works")) || {}, crm = S.crmap || {};
+    Object.keys(shelf).forEach(pid => { const w = shelf[pid]; if (!w || (crm[pid] && seen.has(crm[pid]))) return; const pr = w.project || {}; const tt = pr.title || w.title || ""; if (!tt && !pr.premise) return; drafts.push({ cr: pid, title: tt, at: w.at || w.updated || pr.updated || 0 }); });
+    drafts.sort((a, b) => (b.at || 0) - (a.at || 0));
+    return { pub, drafts };
+  }
+  const ago = t => { if (!t) return ""; const d = (Date.now() - t) / 1000; if (d < 3600) return Z() ? Math.max(1, Math.round(d / 60)) + " 分钟前" : Math.max(1, Math.round(d / 60)) + "m ago"; if (d < 86400) return Z() ? Math.round(d / 3600) + " 小时前" : Math.round(d / 3600) + "h ago"; return Z() ? Math.round(d / 86400) + " 天前" : Math.round(d / 86400) + "d ago"; };
+  const stTxt = s => s === "live" ? (Z() ? "已公开" : "Public") : s === "private" ? (Z() ? "🔒 仅自己可见" : "🔒 Only me") : s === "local" ? (Z() ? "这台设备上的作品" : "On this device") : (Z() ? "审核中" : "In review");
+  const untitled = () => Z() ? "未命名" : "Untitled";
+  function render() {
+    const { pub, drafts } = data();
+    const img = c => c ? '<img src="' + ES(c) + '" alt="" loading="lazy">' : '<div class="ph">✍️</div>';
+    const rowP = w => '<div class="mys208r">' + img(w.cover) + '<div class="tx"><b>' + ES(w.title || untitled()) + '</b><small>' + stTxt(w.st) + (w.st !== "local" ? " · " + (Z() ? w.plays + " 次游玩" : w.plays + " plays") : "") + '</small></div><div class="bt"><button class="btn btn-sm" data-wedit210="' + ES(w.id) + '">' + (Z() ? "✏️ 编辑" : "✏️ Edit") + '</button><button class="btn btn-g btn-sm" data-wopen210="' + ES(w.id) + '">' + (Z() ? "打开" : "Open") + '</button></div></div>';
+    const rowD = d => '<div class="mys208r">' + img(d.cover) + '<div class="tx"><b>' + ES(d.title || untitled()) + '</b><small>' + (Z() ? "草稿" : "Draft") + (d.at ? " · " + ago(d.at) : "") + (d.pro ? (Z() ? " · 专业版" : " · Studio Pro") : (Z() ? " · 剧本工坊" : " · Workshop")) + '</small></div><div class="bt"><button class="btn btn-sm" ' + (d.pro ? 'data-pro213="' + ES(d.pro) + '"' : 'data-cr213="' + ES(d.cr) + '"') + '>' + (Z() ? "继续写" : "Continue") + '</button></div></div>';
+    const h4 = t => '<h4 style="margin:14px 2px 4px;font-size:12.5px;opacity:.65">' + t + '</h4>';
+    return '<div class="mys208 mys213"><h3>📖 ' + (Z() ? "我的故事" : "My stories") + '</h3>' +
+      (mine == null ? '<p class="faint" style="padding:6px 2px">' + (Z() ? "正在读取你发布的作品…" : "Loading your published works…") + '</p>' : "") +
+      (pub.length ? h4((Z() ? "已发布 " : "Published ") + pub.length) + pub.map(rowP).join("") : "") +
+      (drafts.length ? h4((Z() ? "草稿 " : "Drafts ") + drafts.length) + drafts.map(rowD).join("") : "") +
+      (!pub.length && !drafts.length && mine != null ? '<p class="faint" style="padding:18px 2px">' + (Z() ? "还没有创作的故事。去「创作」页写一个吧。" : "You haven't created any stories yet. Start one from Create.") + '</p>' : "") +
+      '<button class="btn btn-p btn-block" style="margin-top:14px" data-new213="1">＋ ' + (Z() ? "写一个新故事" : "Write a new story") + '</button></div>';
+  }
+  function open() {
+    try { sheet(render()); } catch (_) {}
+    loadMine().then(() => { const box = document.querySelector(".mys213"); if (box) box.outerHTML = render(); fix(); });
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const card = t.closest(".me-packs");
+    if (card && !t.closest("[data-units]") && !t.closest(".rail2")) { e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation(); open(); return; }
+    const p = t.closest("[data-pro213]");
+    if (p) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { localStorage.setItem("miru_pro_open", p.getAttribute("data-pro213")); } catch (_) {} try { (window.openStudioPro || openStudioPro)(); } catch (_) {} return; }
+    const c = t.closest("[data-cr213]");
+    if (c) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { crOpenWork(c.getAttribute("data-cr213"), "pro"); } catch (_) {} return; }
+    if (t.closest("[data-new213]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { const b = [...document.querySelectorAll('[data-tab="create"]')].find(x => x.offsetParent); if (b) b.click(); } catch (_) {} return; }
+    if (t.closest(".mys213 [data-wedit210], .mys213 [data-wopen210]")) { try { closeSheet(); } catch (_) {} }
+  }, true);
+  function fix() {
+    try {
+      const { pub, drafts } = data();
+      document.querySelectorAll(".me-packs .grow p").forEach(p => {
+        const key = "213|" + pub.length + "|" + drafts.length + "|" + (mine ? 1 : 0) + "|" + (Z() ? 1 : 0);
+        if (p.dataset.mys213 === key && /已[发發]布|published/i.test(p.textContent || "")) return;
+        p.dataset.mys213 = key;
+        p.textContent = Z() ? "我创作的故事 · 已发布 " + pub.length + " 部 · 草稿 " + drafts.length + " 个 ›" : "Stories I made · " + pub.length + " published · " + drafts.length + " drafts ›";
+      });
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mys213", fix);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) { fix(); if (!mine) loadMine().then(fix); } }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 「编辑」打开错了编辑器 + 作品行挤成一条（ed214）=====
+   老板截图：用「简单版」（剧本工坊一步步问答）做的《深夜有个受伤的吸血鬼敲门》，点「✏️ 编辑」却进了专业版；
+           而且一行塞了 4 个按钮，标题被挤成一个字一行。
+   ⇒ 1) 「编辑」「继续写」按作品原来用的编辑器打开：剧本工坊问答做的 → 回到剧本工坊继续改；专业版做的 → 专业版。
+        行里单独的「🛠 专业版」按钮照旧是进专业版。
+      2) 作品行改成两层：上面标题和说明占满一行，下面一排按钮，按钮多了自动换行。 */
+(function () {
+  "use strict";
+  if (typeof crOpenWork !== "function") return;
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  function modeOf(pid) {
+    try { const w = (J(localStorage.getItem("miru.creator.v2.works")) || {})[pid]; if (w && w.wizard && Array.isArray(w.wizard.answers) && w.wizard.answers.length) return "guide"; } catch (_) {}
+    return "pro";
+  }
+  let forcePro = 0;
+  window.addEventListener("click", e => { if (e.target && e.target.closest && e.target.closest("[data-crpro]")) { forcePro = 1; setTimeout(() => { forcePro = 0; }, 0); } }, true);
+  const O = crOpenWork;
+  crOpenWork = function (pid, tab) {
+    if (tab === "pro" && !forcePro) tab = modeOf(pid);
+    return O.call(this, pid, tab);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".card>.row:has(>[data-share]){flex-wrap:wrap;gap:8px}.card>.row:has(>[data-share])>.grow{flex:1 0 100%;min-width:0}.card>.row:has(>[data-share])>.btn{flex:0 0 auto}";
+  document.head.appendChild(css);
+})();
+
+/* ===== 2026-12-02 AI 引导创作里找不到「仅自己可见」（priv215）=====
+   老板截图：AI 引导创作里没看到私密发布的勾选框。
+   查到：AI 引导创作是一层单独的编辑器页面（iframe），priv190 只在 App 主页面里找「发布到 MIRU」按钮，
+         编辑器里的「🚀 发布到 MIRU」「发布并开始玩」按钮上方就没有勾选框（勾了也能生效，只是看不到入口）。
+   ⇒ 编辑器打开后，在它里面的发布按钮上方同样加「🔒 仅自己可见」勾选框，和主页面共用同一个设置；
+     发布请求是从主页面发出去的，priv190 会按这个设置带上 private:true。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const on = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const set = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const RX = /(发布到 ?MIRU|發布到 ?MIRU|发布并开始玩|發布並開始玩|Publish to MIRU)/i;
+  function inject(doc) {
+    try {
+      if (!doc.getElementById("priv215css")) { const s = doc.createElement("style"); s.id = "priv215css"; s.textContent = ".priv215{display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:13px;line-height:1.5;opacity:.92;cursor:pointer;text-align:left;color:inherit}.priv215 input{margin-top:3px;flex:none}"; (doc.head || doc.documentElement).appendChild(s); }
+      doc.querySelectorAll("button").forEach(b => {
+        if (b.dataset.priv215) return;
+        if (!RX.test((b.textContent || "").trim())) return;
+        const prev = b.previousElementSibling; if (prev && prev.classList && prev.classList.contains("priv215")) { b.dataset.priv215 = "1"; return; }
+        b.dataset.priv215 = "1";
+        const lab = doc.createElement("label"); lab.className = "priv215";
+        const cb = doc.createElement("input"); cb.type = "checkbox"; cb.checked = on();
+        cb.onchange = () => { set(cb.checked); doc.querySelectorAll(".priv215 input").forEach(x => { x.checked = cb.checked; }); };
+        const sp = doc.createElement("span");
+        sp.textContent = Z() ? "🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）" : "🔒 Only me (private publish for testing — hidden from Home, Discover and Search)";
+        lab.append(cb, sp);
+        b.parentNode && b.parentNode.insertBefore(lab, b);
+      });
+    } catch (_) {}
+  }
+  const seen = new WeakSet();
+  setInterval(() => {
+    try {
+      const f = document.querySelector("#crx iframe"); if (!f) return;
+      const doc = f.contentDocument; if (!doc || !doc.body) return;
+      inject(doc);
+      if (!seen.has(doc)) { seen.add(doc); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => inject(doc), 250); }).observe(doc.body, { childList: true, subtree: true }); }
+    } catch (_) {}
+  }, 1200);
+})();
+
+/* ===== 2026-12-02 「沉浸」下还是看不到角色状态（stat218）=====
+   老板手机截图：《六个坏男孩》里还是没有「角色状态」卡。
+   查到两处会让人看不到：
+     1) 菜单里有两个都叫「沉浸」的东西：🧘「沉浸模式」（只留最新几句的简洁画面，默认就开着）和「回复长度：沉浸」。
+        角色状态以前只跟「回复长度：沉浸」走，开的是 🧘 那个就不会有状态卡 —— 名字一样，很容易以为开了。
+     2) 开着自动朗读时，台词是读完一句才出下一句，状态卡等「台词出完」的时间不够，偶尔没挂上就放弃了。
+   ⇒ 1) 🧘 那个改名「简洁画面」，不再和回复长度的「沉浸」撞名；
+      2) 聊天「…」菜单里加一个单独的开关「◈ 角色状态」：回复长度选「沉浸」时自动开；也可以单独开 / 关，
+         单独开时回复长度不变，只是每次回复下面多一张状态卡（同一次回复里一起生成，不多扣钻）；
+      3) 状态卡等台词出完：至少等到这一轮出了第一句，最长等 2 分钟（朗读慢也能挂上）。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const K = "miru_stat218";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsS = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const isLong = () => (lsG("miru_len190") || "mid") === "long";
+  const statOn = () => { const v = lsG(K); return v === "1" ? true : v === "0" ? false : isLong(); };
+  const RULE = [
+    'ALSO add one more top-level key to the same JSON: "card206":{"who":"<cast id of the character the player is mainly interacting with this turn>","outer":"...","body":"...","feel":"...","os":"..."} — a character status panel shown under the reply.',
+    "outer = how they look right now (expression, eyes, hair, clothes, posture), 1–2 vivid sentences.",
+    "body = their physical state right now (breath, heartbeat, temperature, tension, what their hands are doing), 1–2 sentences, matching this story's heat level.",
+    "feel = in a few words, how they feel about the player right now and why (no numbers).",
+    "os = their inner monologue, first person, raw and fragmented, may trail off with …… ; it may reveal what they would never say aloud, but never a secret they don't know yet.",
+    "Write it in the same language as the beats. In intimate moments the character's state always reflects willing, mutual desire — never fear, pain or being forced; if the character is upset, it shows the scene slowing down.",
+  ].join("\n");
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0, want = false;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    try {
+      const beats = typeof prompt === "string" && /"beats"\s*:/.test(prompt);
+      if (beats && lsG(K) === "0" && isLong()) {
+        prompt = prompt + "\n(no card206 this turn)";
+      } else if (beats && statOn() && prompt.indexOf("card206") < 0) {
+        want = true;
+        prompt = prompt + "\n\nSTATUS PANEL — " + RULE;
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, isLong() ? 3300 : 2200);
+        opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+      } else if (beats && statOn()) want = true;
+    } catch (_) {}
+    const r = await A0.call(this, prompt, opts);
+    try {
+      if (r && r.card206 && lsG(K) === "0") delete r.card206;
+      const c = r && r.card206;
+      if (want && c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          const got = L.slice(n0).some(m => m && m.who !== "me" && m.who !== "sys");
+          if ((!got || stable < 4) && tries < 240) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s218"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat218", { ok: 1, tries }); } catch (_) {}
+        };
+        setTimeout(tick, 1000);
+      }
+    } catch (_) {}
+    return r;
+  };
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "stat218", "bottom", function () {
+      const on = statOn();
+      return '<button class="opt" data-st218="1"><span class="ic">◈</span><span class="grow"><b>' + (Z() ? "角色状态" : "Character status") + '</b><span>'
+        + (Z() ? "每次回复下面附一张卡：外在、身体、好感度、内心OS" : "A card under each reply: looks, body, affection, inner voice")
+        + '</span></span><span class="check' + (on ? " on" : "") + '">' + (on ? "✓" : "") + '</span></button>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-st218]")) return;
+    lsS(K, statOn() ? "0" : "1");
+    try { closeSheet(); } catch (_) {}
+    try { toast && toast(statOn() ? (Z() ? "角色状态已打开，下一次回复开始显示" : "Character status on — shows from the next reply") : (Z() ? "角色状态已关闭" : "Character status off")); } catch (_) {}
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest('[data-len190="long"],[data-s195len="long"]');
+    if (b) lsS(K, "1");
+  }, true);
+  function rename() {
+    try {
+      document.querySelectorAll("[data-cleantog] .grow b").forEach(b => {
+        const t = b.textContent || "";
+        if (/沉浸模式/.test(t)) b.textContent = t.replace(/沉浸模式/, "简洁画面");
+        else if (/^Clean screen$/i.test(t.trim()) && Z()) b.textContent = "简洁画面";
+      });
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; rename(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
