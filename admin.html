@@ -173,7 +173,21 @@ function chart(el, option) { if (!el) return; const c = echarts.getInstanceByDom
 /* ================= pages ================= */
 const Dashboard = {
   setup() {
-    const d = ref(null), c1 = ref(), c2 = ref(), c3 = ref(), c4 = ref(), c5 = ref();
+    const d = ref(null), c1 = ref(), c2 = ref(), c3 = ref(), c4 = ref(), c5 = ref(), c6 = ref();
+    /* 2026-12-02 · 全球用户分布图（geo232）：世界地图按国家上色，颜色越深人越多；地图数据第一次打开时从 jsDelivr 取一次 */
+    const WN = { KR: 'Korea', KP: 'Dem. Rep. Korea', TR: 'Turkey', MM: 'Myanmar', LA: 'Lao PDR', CZ: 'Czech Rep.', CD: 'Dem. Rep. Congo', CG: 'Congo', SS: 'S. Sudan', CI: "Côte d'Ivoire", BA: 'Bosnia and Herz.', MK: 'Macedonia', DO: 'Dominican Rep.', CF: 'Central African Rep.', GQ: 'Eq. Guinea', SZ: 'Swaziland', CV: 'Cape Verde', TL: 'Timor-Leste', EH: 'W. Sahara', FK: 'Falkland Is.', SB: 'Solomon Is.', PS: 'Palestine' };
+    async function worldMap() {
+      const G = d.value && d.value.geo; if (!G || !c6.value) return;
+      if (!window.__world232) { try { window.__world232 = await fetch('https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/world.json').then(r => r.json()); echarts.registerMap('world', window.__world232); } catch (_) { window.__world232 = null; return; } }
+      let dn = null; try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (_) {}
+      const names = new Set((window.__world232.features || []).map(f => f.properties && f.properties.name));
+      const data = [], off = [];
+      (G.all || []).forEach(x => { if (!x.cc || x.cc === '?') return; const n = WN[x.cc] || (dn ? dn.of(x.cc) : x.cc); if (names.has(n)) data.push({ name: n, value: x.n, cc: x.cc }); else off.push(ccName(x.cc) + ' ' + x.n); });
+      offMap.value = off.join('、');
+      const max = Math.max(1, ...data.map(x => x.value));
+      chart(c6.value, { tooltip: { trigger: 'item', formatter: p => p.data ? (ccName(p.data.cc) + '：' + p.data.value + ' 人（' + (G.total ? Math.round(p.data.value * 1000 / G.total) / 10 : 0) + '%）') : (p.name + '：0 人') }, visualMap: { min: 0, max, left: 16, bottom: 16, text: ['多', '少'], calculable: true, inRange: { color: ['#fde2ea', '#EE6F97', '#7b3fa0'] } }, series: [{ type: 'map', map: 'world', roam: true, zoom: 1.15, emphasis: { label: { show: false }, itemStyle: { areaColor: '#F0B77E' } }, itemStyle: { areaColor: '#eef0f4', borderColor: '#c9ced8' }, data }] });
+    }
+    const offMap = ref('');
     /* 2026-12-02 · 用户地区分布（geo230） */
     const ccName = cc => { if (!cc || cc === '?') return '未知'; try { return new Intl.DisplayNames(['zh-CN'], { type: 'region' }).of(cc) || cc; } catch (_) { return cc; } };
     const geoRows = () => { const G = d.value && d.value.geo; if (!G) return []; const m30 = {}; (G.d30 || []).forEach(x => { m30[x.cc] = x.n; }); return (G.all || []).map(x => ({ name: ccName(x.cc) + (x.cc && x.cc !== '?' ? ' (' + x.cc + ')' : ''), n: x.n, p: G.total ? (Math.round(x.n * 1000 / G.total) / 10) + '%' : '—', n30: m30[x.cc] || 0 })); };
@@ -187,11 +201,12 @@ const Dashboard = {
       const f = d.value.funnel.filter(x => x.users > 0 || ['app_open', 'login', 'story_start', 'purchase'].includes(x.name));
       chart(c3.value, { tooltip: { formatter: p => p.name + '：' + p.value + ' 人' }, series: [{ type: 'funnel', sort: 'none', left: 20, right: 20, top: 10, bottom: 10, minSize: '8%', label: { formatter: p => p.name + '  ' + p.value }, data: f.map(x => ({ name: L.event[x.name] || x.name, value: x.users })) }], color: ['#EE6F97', '#F0B77E', '#7b6ad8', '#67c23a', '#409eff', '#e6a23c', '#909399', '#f56c6c', '#36cfc9', '#9254de', '#73d13d'] });
       { const G = d.value.geo; if (G && c5.value) { const top = (G.all || []).slice(0, 8), rest = (G.all || []).slice(8).reduce((s, x) => s + x.n, 0); chart(c5.value, { tooltip: { trigger: 'item', formatter: '{b}：{c} 人（{d}%）' }, legend: { type: 'scroll', bottom: 0 }, series: [{ type: 'pie', radius: ['40%', '68%'], data: top.map(x => ({ name: ccName(x.cc), value: x.n })).concat(rest ? [{ name: '其他', value: rest }] : []) }], color: ['#EE6F97', '#7b6ad8', '#F0B77E', '#409eff', '#67c23a', '#e6a23c', '#36cfc9', '#9254de', '#c0c4cc'] }); } }
+      setTimeout(worldMap, 50);
       chart(c4.value, { tooltip: { trigger: 'item' }, legend: { bottom: 0 }, series: [{ type: 'pie', radius: ['40%', '68%'], data: d.value.providers.map(x => ({ name: L.provider[x.provider] || x.provider, value: x.n })) }], color: ['#c0c4cc', '#409eff', '#EE6F97', '#1f2329'] });
     }
     onMounted(load);
     const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '—';
-    return { d, c1, c2, c3, c4, c5, geoRows, money, pct, fmtD, load, can };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
+    return { d, c1, c2, c3, c4, c5, c6, offMap, geoRows, money, pct, fmtD, load, can };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
   },
   template: `<div v-if="d">
     <div class="kpis">
@@ -216,6 +231,8 @@ const Dashboard = {
         <el-table :data="geoRows()" size="small" max-height="280" empty-text="还没有 IP 记录"><el-table-column prop="name" label="国家 / 地区" /><el-table-column prop="n" label="用户" width="70" /><el-table-column prop="p" label="占比" width="80" /><el-table-column prop="n30" label="近 30 天新增" width="110" /></el-table>
         <div style="font-size:12px;color:#999;margin-top:6px;line-height:1.6">共 {{d.geo.total}} 位用户有 IP 记录，认出国家的 {{d.geo.known}} 位；近 30 天新注册 {{d.geo.t30}} 位。<span v-if="!d.geo.db">（服务器上的 IP 地区库还没装好，暂时只统计已有的地区记录）</span> IP 地区数据来自 DB-IP.com（CC BY 4.0）。</div></div>
     </div>
+    <div class="panel" v-if="d.geo" style="margin-bottom:16px"><h3>全球用户分布图</h3><div ref="c6" style="height:460px;width:100%"></div>
+      <div style="font-size:12px;color:#999;line-height:1.6">按每位用户第一次登录的 IP 统计，颜色越深人越多；可以滚轮缩放、拖动。<span v-if="offMap">地图上没有单独区块的地区：{{offMap}}。</span>具体数字见上面「用户地区分布」表。</div></div>
     <div class="grid2">
       <div class="panel"><h3>新用户留存</h3>
         <el-table :data="d.retention.slice().reverse()" size="small" max-height="320"><el-table-column label="注册日" :formatter="r=>fmtD(r.day)" /><el-table-column prop="cohort" label="新增" width="70" /><el-table-column label="次日留存" :formatter="r=>r.cohort?pct(r.d1,r.cohort)+' ('+r.d1+')':'—'" /><el-table-column label="7 日留存" :formatter="r=>r.cohort?pct(r.d7,r.cohort)+' ('+r.d7+')':'—'" /></el-table></div>
