@@ -3015,3 +3015,44 @@
     const d = document.createElement("div"); d.className = "ph"; d.textContent = "📖"; t.replaceWith(d);
   }, true);
 })();
+
+/* ===== 2026-12-02 剧本里选了「沉浸」也看不到角色状态（stat212）=====
+   老板截图：《六个坏男孩》里回复长度选了「沉浸」，回复下面没有「角色状态」卡。
+   查到：模型那边已经把状态写回来了，但剧本模式的回复不走 stat206 包的那一层 reply()（别的模块更早就拿走了原来的函数），
+         所以状态卡生成了却没有挂到消息上。
+   ⇒ 不再依赖 reply()：只要模型这一轮给了状态，就等这一轮的台词全部出完（消息数 1.5 秒不再变），
+     挂到这一轮最后一条角色消息下面。已经挂上的不重复挂。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    const r = await A0.apply(this, arguments);
+    try {
+      const c = r && r.card206;
+      if (c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          if (stable < 3 && tries < 80) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s212"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat212", { ok: 1 }); } catch (_) {}
+        };
+        setTimeout(tick, 800);
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
