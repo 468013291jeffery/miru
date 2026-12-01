@@ -37284,6 +37284,188 @@ window.JOURNEY_RUNTIME={configure,finish};
   };
 })();
 
+/* ===== 2026-12-02 一句话里同时写台词、动作、内心OS（mix224）=====
+   反馈表 03：台词、动作和内心 OS 不能同时描写，不支持混合输入。
+   查到：输入框一次只能是一种（台词 / 动作 / 心声），整句被当成一种发出去；写「*推开门* 你好（他好帅）」会整句变成台词。
+   ⇒ 一条消息里可以混着写，发出去时自动拆开、按顺序变成几条：
+       *动作* 或 ✱动作✱ → 动作；（心声）或 (心声) 或 【心声】 → 内心OS；「台词」“台词” 或没加符号的部分 → 台词（按当前模式）。
+     例：*推开门* 「你还好吗？」（他看起来好虚弱）→ 动作 + 台词 + 心声，角色这一轮会把三样都看到再回应，只回一次。
+     输入框上方加一行小提示，告诉玩家可以这样混写。 */
+(function () {
+  "use strict";
+  if (typeof doSend !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const RX = /(\*[^*\n]+\*|✱[^✱\n]+✱|（[^）\n]+）|\([^)\n]+\)|【[^】\n]+】|「[^」\n]+」|“[^”\n]+”)/g;
+  function split(text, dflt) {
+    const s = String(text || "").trim(); if (!s) return [];
+    const out = []; let last = 0, m;
+    RX.lastIndex = 0;
+    while ((m = RX.exec(s))) {
+      const pre = s.slice(last, m.index).trim(); if (pre) out.push({ k: dflt, t: pre });
+      const tok = m[0], a = tok.charAt(0);
+      const k = (a === "*" || a === "✱") ? "act" : (a === "（" || a === "(" || a === "【") ? "think" : "say";
+      const inner = tok.slice(1, -1).trim(); if (inner) out.push({ k, t: inner });
+      last = m.index + tok.length;
+    }
+    const tail = s.slice(last).trim(); if (tail) out.push({ k: dflt, t: tail });
+    const merged = [];
+    out.forEach(x => { const p = merged[merged.length - 1]; if (p && p.k === x.k) p.t += (x.k === "act" ? "，" : " ") + x.t; else merged.push({ k: x.k, t: x.t }); });
+    return merged;
+  }
+  const D0 = doSend;
+  doSend = function (txt, mode, typed, echoed) {
+    try {
+      if (typeof txt === "string" && !echoed) {
+        let raw = txt.trim(), md = mode || (typeof cmode !== "undefined" ? cmode : "say");
+        if (md !== "dir") {
+          const pairs = [["「", "」"], ["*", "*"], ["（", "）"]];
+          for (const [a, b] of pairs) if (raw.startsWith(a) && raw.endsWith(b) && raw.length > 2) { const inner = raw.slice(1, -1); if (RX.test(inner)) { raw = inner; } RX.lastIndex = 0; break; }
+          const parts = split(raw, md === "act" || md === "think" ? md : "say");
+          const kinds = new Set(parts.map(p => p.k));
+          if (parts.length >= 2 && kinds.size >= 2) {
+            const th = S.threads && S.threads[curT];
+            if (th && Array.isArray(th.msgs)) {
+              parts.slice(0, -1).forEach(p => th.msgs.push({ who: "me", k: p.k, txt: p.t, at: Date.now() }));
+              const lastP = parts[parts.length - 1];
+              try { track && track("mix224", { n: parts.length }); } catch (_) {}
+              return D0.call(this, lastP.t, lastP.k, typed, echoed);
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    return D0.apply(this, arguments);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".mix224{font-size:11.5px;opacity:.55;padding:0 14px 4px;line-height:1.5;pointer-events:none}";
+  document.head.appendChild(css);
+  function hint() {
+    try {
+      const c = document.querySelector("#s-chat .composer"); if (!c || c.querySelector(".mix224")) return;
+      const d = document.createElement("div"); d.className = "mix224";
+      d.textContent = Z() ? "可以混着写：*动作*「台词」（内心OS）—— 一次发出去" : "Mix it: *action* \"line\" (inner thought) — sent together";
+      c.insertBefore(d, c.firstChild);
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mix224", hint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; hint(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MIRU_MIX224 = split;
+})();
+
+/* ===== 2026-12-02 创作导览 + 真机试玩（guide225）=====
+   老板：别人（Storvia）的创作文档、导览做得很好，我们没有导览，也得有。
+         反馈表 02：预览和正式发布效果不一致，创作者感知不到玩家体验。
+   ⇒ 1) 「创作」页最上面加「📘 创作导览」：点开是一份分步骤的说明 ——
+        先选写法（AI 引导 / 上传剧本 / 专业版 / 角色卡）→ 每种写法怎么一步步做 → 剧本写法规则 →
+        专业版九个步骤各是干什么的 → 模拟器（自由模式）怎么配 → 怎么试玩、怎么发布 → 写得好看的小技巧。
+        第一次进创作页时，导览按钮会轻轻闪一下提醒。
+      2) 真机试玩：专业版「⑨ 语言与发布」里加「▶ 真机试玩」—— 用和玩家完全一样的播放器打开（背景、插图、
+         选项、小游戏、角色状态都一样），试玩版只有自己能看到，不影响已发布的作品。这里提供主站这一侧的打开方法。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  window.MIRU_TESTPLAY225 = async function (cid) {
+    try {
+      S.off76 = S.off76 || {};
+      const old = S.off76[cid];
+      if (old && old.wid && S.mine && S.mine.worlds && S.mine.worlds[old.wid]) { delete S.mine.worlds[old.wid]; }
+      delete S.off76[cid];
+      const wid = await installWork(cid);
+      if (!wid) return false;
+      try { save(); } catch (_) {}
+      try { closeStudioPro && closeStudioPro(); } catch (_) {}
+      setTimeout(() => { try { openStory(wid); } catch (_) {} }, 300);
+      return true;
+    } catch (_) { return false; }
+  };
+  const SEC = [
+    ["① 先选一种写法", [
+      "<b>✨ AI 引导创作</b>：一步步回答问题（每一步都能点「AI 帮我想」），AI 帮你把故事、人物、世界、互动、素材、结局都配好。最适合第一次写。",
+      "<b>📄 上传剧本文件</b>：已经有写好的稿子（.md / .txt / .docx / .doc / .pdf），上传后按 MIRU 规则直接变成能玩的剧，免费。",
+      "<b>⌘ 专业版（Studio Pro）</b>：和官方剧同一套编辑器，章节、选项、条件分支、插图、视频、来电、小游戏、多语言都能精细控制。",
+      "<b>🎭 角色卡</b>：只做一个可以聊天的角色，不写剧情。",
+      "三种写法可以互通：AI 引导或上传的作品，在「我的故事」里点「⌘ 专业版」就能继续精修，人物会自动带过去。"
+    ]],
+    ["② AI 引导创作怎么走", [
+      "一共 6 个阶段：<b>故事灵感 → 人物关系 → 世界剧情 → 剧情互动 → 素材音视频 → 结局发布</b>。",
+      "每个问题都可以直接选、自己写，或点「✨ AI 帮我想」（免费）；「其他要求」里可以补充任何想法，比如「必须发生在纽约、同时出现三个男主」。",
+      "随时可以点「跳过」或「总览」，所有设置都保存在当前作品里，下次从「我的故事 → 草稿 → 继续写」回来接着写。",
+      "最后一步「结局发布」里选 <b>🌐 公开发布</b> 或 <b>🔒 仅自己可见</b>，再点「🚀 发布作品」。"
+    ]],
+    ["③ 上传剧本：怎么写最省事", [
+      "<code># CHAPTER 1｜标题</code> 或 <code>第1章 标题</code> → 一章",
+      "<code># SCENE｜地点</code> → 换场景",
+      "<code>名字：“台词”</code> → 角色说话；<code>【心理】“……”</code> → 内心独白；没有名字的段落 → 旁白",
+      "<code># CHOICE｜问题</code> 加 <code>#### A｜选项</code> → 选择题，选项下面写这个选项之后的内容",
+      "开头写一段 <b>人物设定</b>（例：<code>- 林夜：男，27岁，受伤的吸血鬼，银发红瞳，冷淡寡言</code>），转进专业版时会自动变成人物卡：名字、性别、年龄、身份、外貌、性格都会填好。",
+      "上传后的结果页可以直接发布，也可以点「⌘ 用专业版继续编辑」加封面、立绘、小游戏。"
+    ]],
+    ["④ 专业版的九个步骤", [
+      "<b>① 设定</b>：标题、一句话简介（发现页卡片上显示）、故事前提、玩家扮演谁、向（男主向 / 女主向等）、标签。",
+      "<b>② 人物卡</b>：每个角色的名字、性别、年龄、身份、外貌、性格、说话方式、边界、开场白；还可以设计 🥚 彩蛋（玩家付钻解锁，收入五五分）。",
+      "<b>③ 剧本</b>：按章写正文，上方有快捷插入：场景、旁白、台词、你说、自由回复、选择、插图、视频、照片、来电、音乐、特效、记一笔（变量）。",
+      "<b>④ 素材</b>：最上面是 <b>封面与人物立绘</b>，下面是每个场景的背景、插图、视频位置；都可以上传或 AI 生成。",
+      "<b>⑤ 小游戏</b>：每章可以放小游戏，从游戏库里挑或按剧情定制。",
+      "<b>🎲 模拟器</b>：给这部剧配「自由模式」—— 见下一节。",
+      "<b>⑥ 音乐</b>：逐场选背景音乐，点一首可以试听。",
+      "<b>⑦ 检查</b>：和发布审查同一套规则，红色的必须改，黄色的是建议。",
+      "<b>⑧ 版本</b>：每次发布自动存一个版本，改大段前也可以手动存；可以对比、恢复。",
+      "<b>⑨ 语言与发布</b>：翻译成其他语言、<b>▶ 真机试玩</b>、发布 / 更新已发布的作品。"
+    ]],
+    ["⑤ 模拟器（自由模式）怎么配", [
+      "在专业版「🎲 模拟器」里填：<b>模拟器规则</b>（这个世界怎么运转、玩家能做什么）、<b>世界书</b>（关键词触发的设定，提到某个词时 AI 才会想起来）、<b>可选身份</b>（玩家开局可以选的身份）、<b>每日事件池</b>（每天随机发生的事）。",
+      "全部可以不填，不填就用剧本自带的人物和世界；发布或更新后生效，玩家在作品详情里点「🎲 自由模式」就能玩到。"
+    ]],
+    ["⑥ 试玩和发布", [
+      "<b>真机试玩</b>：专业版「⑨ 语言与发布」里点「▶ 真机试玩」，用和玩家一模一样的播放器打开，背景、插图、选项、小游戏、角色状态都和正式上线后一样。试玩版只有你自己能看到。",
+      "AI 引导创作里想看真实效果：选「🔒 仅自己可见」发布，点「发布并开始玩」。",
+      "<b>🔒 仅自己可见</b>：别人在首页、发现、搜索里都看不到，适合先测试；确认没问题后取消勾选，再发布一次就公开。",
+      "<b>改了再发布</b>：从「我的故事」点「✏️ 编辑」或「⌘ 专业版」打开原作品，改完点「更新已发布的作品」，会覆盖原作品，不会多出一部。",
+      "公开发布会先做内容审核（成年角色、无露骨内容、无侵权），通过后上线。"
+    ]],
+    ["⑦ 让作品更好看的小技巧", [
+      "每章写一个 <b>本章目标</b>，玩家会更有方向感，知道这一章要做成什么。",
+      "给每个主要角色写 <b>开场白</b> 和 <b>说话方式</b>，AI 演出来更像他。",
+      "玩家那一侧可以在聊天「…」菜单里选 <b>回复长度：沉浸</b>、打开 <b>◈ 角色状态</b>（外在、身体、好感度、内心OS），这些对所有作品都生效，不用作者另外设置。",
+      "玩家输入可以混着写：<code>*推开门*「你还好吗？」（他好虚弱）</code> —— 写剧本时也可以这样设计选项。"
+    ]]
+  ];
+  function html() {
+    const zh = Z();
+    return '<div class="g225"><h3>📘 ' + (zh ? "创作导览" : "Creator guide") + '</h3><p class="s">' + (zh ? "3 分钟看懂怎么在 MIRU 写一部互动剧。点标题展开。" : "How to make an interactive story on MIRU. Tap a title to expand.") + '</p>'
+      + SEC.map((s, i) => '<details' + (i === 0 ? " open" : "") + '><summary>' + s[0] + '</summary><ul>' + s[1].map(x => "<li>" + x + "</li>").join("") + '</ul></details>').join("")
+      + '<button class="btn btn-p btn-block" data-g225go="1" style="margin-top:12px">' + (zh ? "开始写一部 →" : "Start writing →") + '</button></div>';
+  }
+  const css = document.createElement("style");
+  css.textContent = ".g225card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(240,183,126,.45);background:linear-gradient(135deg,rgba(240,183,126,.14),rgba(236,120,160,.08));color:inherit;font:inherit;cursor:pointer}"
+    + ".g225card i{font-style:normal;font-size:24px}.g225card b{display:block;font-size:15px}.g225card small{display:block;opacity:.7;font-size:12px;margin-top:2px}.g225card em{margin-left:auto;font-style:normal;color:var(--gold,#f0b77e)}"
+    + ".g225card.pulse{animation:g225p 1.6s ease-in-out 3}@keyframes g225p{50%{box-shadow:0 0 0 6px rgba(240,183,126,.25)}}"
+    + ".g225 h3{margin:0 0 4px}.g225 .s{opacity:.7;font-size:12.5px;margin:0 0 10px}.g225 details{border-top:1px solid var(--line,rgba(255,255,255,.1));padding:10px 0}"
+    + ".g225 summary{font-weight:700;font-size:14.5px;cursor:pointer;list-style:none}.g225 summary::-webkit-details-marker{display:none}.g225 summary::after{content:'＋';float:right;opacity:.5}.g225 details[open] summary::after{content:'－'}"
+    + ".g225 ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.g225 li{font-size:13px;line-height:1.65;opacity:.92}.g225 code{font-size:12px;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:5px}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      const host = document.querySelector(".cre172"); if (!host || host.querySelector(".g225card")) return;
+      const b = document.createElement("button"); b.className = "g225card"; b.setAttribute("data-g225", "1");
+      b.innerHTML = "<i>📘</i><span><b>" + (Z() ? "创作导览" : "Creator guide") + "</b><small>" + (Z() ? "3 分钟看懂：选哪种写法、每一步做什么、怎么试玩和发布" : "Which way to write, each step, testing and publishing") + "</small></span><em>›</em>";
+      let seen = false; try { seen = localStorage.getItem("miru_g225") === "1"; } catch (_) {}
+      if (!seen) b.classList.add("pulse");
+      const first = host.firstElementChild;
+      if (first && first.nextSibling) host.insertBefore(b, first.nextSibling); else host.appendChild(b);
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-g225]")) { e.preventDefault(); e.stopPropagation(); try { localStorage.setItem("miru_g225", "1"); } catch (_) {} document.querySelectorAll(".g225card.pulse").forEach(x => x.classList.remove("pulse")); try { sheet(html()); } catch (_) {} try { track && track("guide225", { open: 1 }); } catch (_) {} return; }
+    if (t.closest("[data-g225go]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { if (typeof crHub === "function") crHub(); } catch (_) {} }
+  }, true);
+  if (window.UI && typeof UI.add === "function") UI.add("guide225", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
