@@ -3997,7 +3997,7 @@
       }
       if (x.chars && typeof x.chars === "object") Object.keys(x.chars).forEach(id => {
         if (!(th.cast || []).includes(id)) return;
-        const c = x.chars[id] || {}, o = s.chars[id] || (s.chars[id] = { aff: 30, guard: 40 });
+        const c = x.chars[id] || {}, o = s.chars[id] || (s.chars[id] = { aff: Number(c.aff) || 30, guard: Number(c.guard) || 40 });
         ["aff", "guard"].forEach(k => { const v = Number(c[k]); if (isFinite(v)) { o["d_" + k] = Math.round(v) - (o[k] || 0); o[k] = clamp(Math.round(v), 0, 100); } });
         ["outfit", "os", "now"].forEach(k => { if (c[k]) o[k] = String(c[k]).slice(0, 160); });
         up.chars = 1;
@@ -4149,5 +4149,6 @@
   if (window.UI && typeof UI.add === "function") UI.add("sim229", tick);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  setInterval(paint, 1500);   /* 这一轮朗读 / 出字结束后（不一定有页面变化）也能把选项卡挂上 */
   window.SIM229 = { st, apply, panel, guide };
 })();
