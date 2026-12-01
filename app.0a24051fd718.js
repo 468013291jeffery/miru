@@ -37466,6 +37466,96 @@ window.JOURNEY_RUNTIME={configure,finish};
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
+/* ===== 2026-12-02 角色状态卡可以自己改，并影响剧情（edit228）=====
+   老板：角色状态卡，用户要求可以自己进行编辑，并因此影响剧情。
+   ⇒ 状态卡标题右边加「✏️ 改」：外在、身体、对你的感觉、内心OS 都可以直接改。
+     改完点「保存」：
+       · 这张卡换成你写的内容（标一个「已改」）；
+       · 接下来两轮，角色会把你写的状态当成「此刻的真实状态」来演 —— 他的动作、台词、情绪都从这个状态出发，
+         下一张状态卡也接着你写的往下变，不会突然跳回去。
+     好感度数字是游戏里真实累计的值，不能直接改；想让关系变化，改「对你的感觉」和「内心OS」，剧情会顺着走。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (z, e) => Z() ? z : e;
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); } };
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const css = document.createElement("style");
+  css.textContent = ".st206 .h .e228{margin-left:auto;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid rgba(74,63,143,.35);background:transparent;color:#4a3f8f;cursor:pointer}"
+    + ".st206 .h .e228+i{margin-left:10px!important}.st206 .tag228{font-size:11px;font-weight:600;color:#b0572f;margin-left:6px}"
+    + ".f228{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px}.f228 label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;color:#4a3f8f}"
+    + ".f228 textarea{font:inherit;font-size:13.5px;line-height:1.6;color:#1f2230;background:#fff;border:1px solid rgba(40,50,90,.2);border-radius:10px;padding:7px 9px;resize:vertical;min-height:44px}"
+    + ".f228 .r{display:flex;gap:8px;justify-content:flex-end}.f228 .r button{font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid rgba(40,50,90,.25);background:#fff;color:#1f2230;cursor:pointer}"
+    + ".f228 .r .ok{background:#4a3f8f;color:#fff;border-color:#4a3f8f}.f228 small{font-size:11.5px;opacity:.6;line-height:1.5}";
+  document.head.appendChild(css);
+  function decorate() {
+    try {
+      document.querySelectorAll(".st206").forEach(card => {
+        const h = card.querySelector(".h"); if (!h || h.querySelector(".e228")) return;
+        const th = S.threads && S.threads[curT]; const m = th && th.msgs && th.msgs[+card.getAttribute("data-st206")];
+        const b = document.createElement("button"); b.className = "e228"; b.setAttribute("data-e228", "1"); b.textContent = T("✏️ 改", "✏️ Edit");
+        const i = h.querySelector("i"); h.insertBefore(b, i || null);
+        if (m && m.card206 && m.card206.edited && !h.querySelector(".tag228")) { const s = document.createElement("span"); s.className = "tag228"; s.textContent = T("已改", "edited"); h.insertBefore(s, b); }
+      });
+    } catch (_) {}
+  }
+  function openEdit(card) {
+    const th = S.threads && S.threads[curT]; const mi = +card.getAttribute("data-st206"); const m = th && th.msgs && th.msgs[mi];
+    if (!m || !m.card206) return;
+    const c = m.card206, body = card.querySelector(".b"); if (!body) return;
+    card.classList.remove("cl");
+    const f = document.createElement("div"); f.className = "f228";
+    const fld = (k, lab, v, rows) => '<label>' + lab + '<textarea data-k228="' + k + '" rows="' + rows + '">' + ES(v || "") + '</textarea></label>';
+    f.innerHTML = '<small>' + T("改成你想要的样子，保存后接下来两轮，" + ES(nm(c.who)) + " 会按这个状态来演。", "Rewrite it the way you want — for the next two turns " + ES(nm(c.who)) + " will act from this state.") + '</small>'
+      + fld("outer", T("外在", "Looks"), c.outer, 2) + fld("body", T("身体", "Body"), c.body, 2)
+      + fld("feel", T("对你的感觉（好感度数字不能改，写感觉和原因）", "How they feel about you (the number can't be edited)"), c.feel, 2)
+      + fld("os", T("内心OS", "Inner voice"), c.os, 3)
+      + '<div class="r"><button data-x228="1">' + T("取消", "Cancel") + '</button><button class="ok" data-s228="1">' + T("保存", "Save") + '</button></div>';
+    body.style.display = "none"; body.insertAdjacentElement("afterend", f);
+    const ta = f.querySelector("textarea"); if (ta) ta.focus();
+  }
+  function saveEdit(card) {
+    const th = S.threads && S.threads[curT]; const mi = +card.getAttribute("data-st206"); const m = th && th.msgs && th.msgs[mi];
+    const f = card.querySelector(".f228"); if (!m || !m.card206 || !f) return;
+    const v = k => { const x = f.querySelector('[data-k228="' + k + '"]'); return x ? String(x.value || "").trim() : ""; };
+    const c = m.card206;
+    c.outer = v("outer").slice(0, 300); c.body = v("body").slice(0, 300); c.feel = v("feel").slice(0, 160); c.os = v("os").slice(0, 300); c.edited = 1;
+    th.st228 = { who: c.who, outer: c.outer, body: c.body, feel: c.feel, os: c.os, left: 2, at: Date.now() };
+    try { save(); } catch (_) {}
+    card.remove();
+    try { toast(T("改好了。接下来 " + nm(c.who) + " 会按你写的状态来演", "Saved — " + nm(c.who) + " will act from this state")); } catch (_) {}
+    try { track && track("edit228", { ok: 1 }); } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const card = t.closest(".st206"); if (!card) return;
+    if (t.closest("[data-e228]")) { e.preventDefault(); e.stopImmediatePropagation(); if (!card.querySelector(".f228")) openEdit(card); return; }
+    if (t.closest("[data-s228]")) { e.preventDefault(); e.stopImmediatePropagation(); saveEdit(card); return; }
+    if (t.closest("[data-x228]")) { e.preventDefault(); e.stopImmediatePropagation(); const f = card.querySelector(".f228"); if (f) f.remove(); const b = card.querySelector(".b"); if (b) b.style.display = ""; return; }
+    if (t.closest(".f228")) { e.stopImmediatePropagation(); }
+  }, true);
+  if (typeof SAMPLE === "function" && typeof SAMPLE.json === "function") {
+    const J0 = SAMPLE.json;
+    SAMPLE.json = function (input, opts) {
+      try {
+        const th = S.threads && S.threads[curT], st = th && th.st228;
+        if (st && st.left > 0 && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(edit228)") < 0) {
+          const who = nm(st.who);
+          input += "\n\nPLAYER-SET CHARACTER STATE (edit228) — the player rewrote " + who + "'s current state. Treat it as true right now and let it drive this turn: "
+            + who + "'s behaviour, body language, lines and emotional direction must follow from it, and any card206 you write continues from it (it may evolve, but never jump back to the old state)."
+            + (st.outer ? "\nLooks: " + st.outer : "") + (st.body ? "\nBody: " + st.body : "") + (st.feel ? "\nFeeling toward the player: " + st.feel : "") + (st.os ? "\nInner thoughts: " + st.os : "");
+          st.left--; if (st.left <= 0) delete th.st228;
+          try { save(); } catch (_) {}
+        }
+      } catch (_) {}
+      return J0.call(this, input, opts);
+    };
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("edit228", decorate);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
