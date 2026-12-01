@@ -1005,6 +1005,25 @@ function Publish({ p, upd, qa, script }) {
     catch (_) { toast('翻译没完成，没扣钻'); try { P && (P.S.keys += price, P.save()); } catch (__) {} }
     setBusy('');
   };
+  /* 2026-12-02 反馈表 02「预览和正式发布效果不一致」：真机试玩 —— 生成一份只有自己能看到的试玩版（单独的作品，不碰已发布的），
+     用主站和玩家完全一样的播放器打开（背景、插图、选项、小游戏、角色状态都一样）。每次试玩覆盖同一份试玩版。 */
+  const testPlay = async () => {
+    const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
+    if (!qa.ok) return toast('还有 ' + qa.err.length + ' 个必须修的问题，先到「⑦ 检查」里改，再试玩');
+    setBusy('test');
+    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '', eggs: (c.eggs || []).filter(e => e && e.title && (e.body || (e.media && e.media.url))).slice(0, 8).map(e => ({ title: String(e.title).slice(0, 30), body: String(e.body || '').slice(0, 1500), media: e.media && e.media.url ? { url: String(e.media.url).slice(0, 600), type: e.media.type === 'video' ? 'video' : 'image' } : undefined, price: Math.max(1, Math.min(50, Number(e.price) || 5)), need: Math.max(0, Math.min(4, Number(e.need) || 0)) })), buyout: Number(c.buyout) > 0 ? Math.min(500, Math.round(Number(c.buyout))) : undefined })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
+    langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
+    try {
+      const r = await fetch('/api/works', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'publish', private: true, authorName: '', work: { id: p.testId, title: '【试玩】' + (p.title || '未命名'), hook: p.hook, lang: p.lang, orient: p.orient, tags: p.tags, cover: p.cover || null, pack } }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || (j.reasons || []).join(', ') || r.status);
+      upd(x => Object.assign(x, { testId: j.id }));
+      const W = window.parent;
+      const ok = W && W !== window && W.MIRU_TESTPLAY225 ? await W.MIRU_TESTPLAY225(j.id) : false;
+      toast(ok ? '▶ 已用真实播放器打开试玩版：和玩家看到的完全一样，只有你自己能看到' : '试玩版已生成（只有你自己能看到），到「我的故事」里找「【试玩】' + (p.title || '未命名') + '」');
+    } catch (e) { toast('试玩没成功：' + (e.message || e)); }
+    setBusy('');
+  };
   const publish = async () => {
     if (!qa.ok) return toast('还有 ' + qa.err.length + ' 个必须修的问题，先到「⑦ 检查」里改');
     if (!agree) return toast('请先勾选同意《MIRU 创作者协议》');
@@ -1054,7 +1073,7 @@ function Publish({ p, upd, qa, script }) {
         </div>
       </div>}
       <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '0 0 10px', fontSize: 13.5, cursor: 'pointer' }}><input type="checkbox" checked={priv} style={{ marginTop: 4 }} onChange={e => { const v = e.target.checked; setPriv(v); upd(x => { x.priv = v; return x; }); }} /><span>🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）</span></label>
-      <button className="pbtn primary big" disabled={busy === 'pub'} onClick={publish}>{busy === 'pub' ? '发布中…' : p.cloudId ? '🌐 更新已发布的作品' : '🌐 发布到 MIRU'}</button>
+      <button className="pbtn big" disabled={busy === 'test'} onClick={testPlay} style={{ marginBottom: 8, width: '100%' }}>{busy === 'test' ? '正在生成试玩版…' : '▶ 真机试玩（和玩家看到的完全一样，只有你自己能看到）'}</button><button className="pbtn primary big" disabled={busy === 'pub'} onClick={publish}>{busy === 'pub' ? '发布中…' : p.cloudId ? '🌐 更新已发布的作品' : '🌐 发布到 MIRU'}</button>
       <div className="prow pwr" style={{ marginTop: 12 }}>
         <button className="pbtn" onClick={() => { const b = new Blob([script], { type: 'text/markdown' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (p.title || 'script') + '.md'; a.click(); }}>⇩ 下载剧本 .md</button>
       </div>
