@@ -1,0 +1,406 @@
+[
+  {
+    "path": "art/official/star-bell-academy-v1/cover_bell.png",
+    "sha256": "8b747edab8cb97c0201cedfe1f478cb16d0fdbb6fc04bd709ea88564b34c0c41"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_ella.png",
+    "sha256": "ce9a6adf5b4766facd823de920e5420b02f3969a3d71ce9903913e53aeb81186"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_celine.png",
+    "sha256": "55f03e48c6bcad2c0d6440d1de4d655e18e33aeb1c3d057545e1d974a86de227"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_via.png",
+    "sha256": "65109c035077e9db9a12d0f1f31e3eeb642c37aaef834437a177c4bbc7da6696"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_eileen.png",
+    "sha256": "3192cbd5624bce47feff5f52d01babdc8b0b8afbdc089bc19286242e532ca5c9"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_neve.png",
+    "sha256": "79506a9f9a921310946ed751e99bcaf82e6d2448c8d080a10ce9d742b5c1e830"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/form_bran.png",
+    "sha256": "6de0c066a565c68fc2711a4aa0a1aebd88e1f3482c3393fc196e2bec58d0664b"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c01s01.jpg",
+    "sha256": "d2bdced593718af310642f9b3b4a0b979896802249106044880970d9050e3b1c"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c01s02.jpg",
+    "sha256": "780d60c4b466ae95cfa793ac3a5bf5cca991cf291b24f0ad938e4672b17a0a5f"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c01s03.jpg",
+    "sha256": "3e33724564734681895130208f4b509c93c3f15b265ed813a61331f4aafd88e7"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c02s01.jpg",
+    "sha256": "de8045887fbbec015d24160d44d2f5efa96b9b2e862568bf306ca7c96b088541"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c02_training.jpg",
+    "sha256": "5d52d20223377c3079e26229e0780bae66133db8f62d8bdfc16d72a65efffc7b"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c02s02.jpg",
+    "sha256": "78a3de7657720b370b62deb47afdfa58f841e5a6f87ae6ff43ec35f46e81cea1"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_02.jpg",
+    "sha256": "ca23e7e77851b433e85da1ad28d23a582446754cefdb1bd45130bc48352e78a5"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c02s03.jpg",
+    "sha256": "f060bc3899993a7adde4ff4b3b529b52978e1070ce72608e244201d90c903f1c"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c03s01.jpg",
+    "sha256": "af5c24b1f8683c1200057946fb37f29b1f8366032361077f564ea110cb963eed"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c03s02.jpg",
+    "sha256": "c4d0c0abf6cbd93a4454bb9578c2c0f74e536b7b6b816f3e7f3d42801b19af1c"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_03.jpg",
+    "sha256": "2db7037c612f84f9b6aff74d99b73fe25034aa2999b21e07ebbeab1ef2eedb3b"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c03s03.jpg",
+    "sha256": "392047f112508f3acae28918616463e825f9d0c72320af465c88a15479c0e22e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c04s01.jpg",
+    "sha256": "af16062a7ea02bf310b8f1e3974e41f1667ce8a7b5137a915ca0f7e259f2d7a3"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c04s02.jpg",
+    "sha256": "6c3cc18c5bde7804a53ef7fd4ee7ee523f405bca6df6aee94e7257399949c618"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_04.jpg",
+    "sha256": "cd1445769611c5b0f6f18c19c48f40fc72a9526a8f142e6d835d04540de448bc"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c04s03.jpg",
+    "sha256": "acbf642a873ba6819ab575990e1e6a4ea40f5814d28fee66448de8633f8435bc"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c05s01.jpg",
+    "sha256": "95da9cf768be3d4b8406820c61e6de6a92284ee0904abe44e6ceb55b5778023e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c05_training.jpg",
+    "sha256": "6ce16f3d69825d0efb9066ab2a575e0e8178caa42379df8351c5c888c384376e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c05s02.jpg",
+    "sha256": "0ed544369105e05b242552adfdbca5d87c4aa428e7c64005a68f30a73bf8fa5a"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c05s03.jpg",
+    "sha256": "4ab61816a38254f2cad2d10dc97571d7f038094eceb7ce07517c64f1db1201ee"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c06s01.jpg",
+    "sha256": "e0a57e1363c5363463a887fc597b9742a13161c864ebe28f33402e785ee3c4b0"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c06_training.jpg",
+    "sha256": "3c7b643c8a87a083791edd6111d815739e93a591d4938e20da31e18d29f36393"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c06s02.jpg",
+    "sha256": "d8aa1749abaa132b457e2c7b17ace40d6d70931a6a129efe87a7a9a635019423"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c06s03.jpg",
+    "sha256": "f776effa19dd52a0cd40cb390eba66aca0736f8c04a75089668bebd6ddacd08c"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c07s01.jpg",
+    "sha256": "6f11bbd9b446d2303e0753810bb4b18b4a7873ae877efa30d35dd708724c5ea1"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c07s02.jpg",
+    "sha256": "c45ea5aafbc8e28705932ffd9afad40d9f05bce235e8cdc6913583160ea47813"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c07s03.jpg",
+    "sha256": "0e2b57562d26f178f0d7fe3cd76a5d8f9a12691c8de392d5802f128ff017091a"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c08s01.jpg",
+    "sha256": "11589f0c1abf47af43debc2d27b71f56dd85b7317b6b7eef37f766af6b69d44b"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c08s02.jpg",
+    "sha256": "b8ee467bed8954fb4eea381bab58deeada5b5527ee618d0f1ef972db986355b9"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c08s03.jpg",
+    "sha256": "91b3fcfb2944e21bc103d5d97b72ebabaa818649c8c0c520e505205d747a58db"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c09s01.jpg",
+    "sha256": "96e3304a3d5211301e336f22ab9281879cbb0efa50c3fb9158c2c1dce32b4112"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c09s02.jpg",
+    "sha256": "a3f31b9ecb905931d6e74be16c83934bd690b84fd38eaf235bb3295813664abd"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c09_training.jpg",
+    "sha256": "7a2e8624657e5b579babaa95c8c7d1e3bf3ca357e4534a8ce7c480ebd8a0e621"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c09s03.jpg",
+    "sha256": "d04db770a63a34c9e88aae1d1b77b57938d74b8786be537911f31b331f96cc20"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c10s01.jpg",
+    "sha256": "b18576bd063d69f7ede05e4b7b2b96ad243ef70d85e40fedd51ea97ea4698b51"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c10s02.jpg",
+    "sha256": "3a35498be5ecb08cf419955f4d7f3be1c5db1a61974af629b727ed63da77a0a6"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c10s03.jpg",
+    "sha256": "3991a5e1cdb120133baddbc8242284bc28b18b3eef07f5c90e3d1feed936e8d2"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c11s01.jpg",
+    "sha256": "685b2ef4d44d3b5c5aee5b7f37de3aac3b843c4af88d6879bf351cdd0ed144bb"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c11_training.jpg",
+    "sha256": "ee0ec28ccdc288dd8b7e237f8ffa488a7e1b96106c4433f7b503c2642e93a4d7"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c11s02.jpg",
+    "sha256": "38e86d6ef3c21fc2da170566e5f2845c070e4df9db41c598b4ae91304472328f"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c11s03.jpg",
+    "sha256": "18647083f516c05e2e3d489388056145cf1029a688a33b34d7643598ae98529f"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c12s01.jpg",
+    "sha256": "1fb17ed9c8df412c9879a8e035c3ce643681ac7f0b58aca9095e93844a1f85cb"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c12s02.jpg",
+    "sha256": "8c02c085544ebff2a39f0a132cb67ce773259f72d5e06121bbb5343ca954911e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_12.jpg",
+    "sha256": "a8b2dd5ed5b613a98e52510c2c56904535b352e7c55897737d8000e03c3ae964"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c12s03.jpg",
+    "sha256": "30164c788dbeaf7a6107b9fbb0126989d58a1b14b536118824c46337a988181d"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c13s01.jpg",
+    "sha256": "2bfc99defdeb2d8c2cb35ef040a8e8e88cf0bda69e5a652ca58ca5b65cf217f3"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c13s02.jpg",
+    "sha256": "972b4c14af34304944529cd532103a1e55d6fed37675324763a84fcaf97d92ab"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c13s03.jpg",
+    "sha256": "8633bf9aae0365d444fa18c76ba0d48efd7fe78134537068c371c2d422b5313d"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c16s01.jpg",
+    "sha256": "fecf7e6832e13de8bc5b6053e259f26d3126eb5f372bef880d46a5f366addacf"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c16s02.jpg",
+    "sha256": "2020cfdad9a0159a0b8213edf770ce5d1250e518660c1c0746b85f1bfcb69ab4"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_16.jpg",
+    "sha256": "39b6dbc38108a807f723a251eacfeef6b5739a1812d50f1f148eab3a0b40b17d"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c16s03.jpg",
+    "sha256": "6506eb7a58a72b6f4af55c8135dfbbdefd0632d18bc9b8b08bd2ea8bf4917ce0"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c17s01.jpg",
+    "sha256": "1f9711986ef3abc560ff0ef06b3e6fd8b1ff0d785c50cf28ae30397bfa4f1bb3"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c17s02.jpg",
+    "sha256": "a73030eedc743441b373aba49e00d90ebdbdfc974fc34e6526d83a29409f4022"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_17.png",
+    "sha256": "68c498172ea0cb75b329ac183805862f6729df2f6ac3bf35053efde436122e19"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c17s03.jpg",
+    "sha256": "5a3d73b0781a332142938702f9a7f5a386404b4b84d9724133a04574d6cfbffd"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c18s01.jpg",
+    "sha256": "0094531279e9f042eb69f4966d2f42654887744745e5f96b74edc695b7c5efc5"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c18s02.jpg",
+    "sha256": "2b30d6fb624551ebb22d2760e2c82820f7c3bfb5d4aa0a965ba9663f192b480f"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_18.jpg",
+    "sha256": "a0095ac1850e656b226aff64b3f8faef93ecb8f88a559fc41fa6761ac63a1312"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c18s03.jpg",
+    "sha256": "78908f4e18a49bdca4fcee21cfe710640cfca377a1c2136399d30c3c4b3f5761"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c14s01.jpg",
+    "sha256": "db2738ce6c9d03ec23840ffe59011f03070b75ae242ff54a2733c260468e5c7f"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c14s02.jpg",
+    "sha256": "49e7c5d06500836c69a5fb5562e5e15fa98bb4a4936bf96f0b2bc3f60ea565ee"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_14.jpg",
+    "sha256": "1656cc5d3d8a67751635b4d8b627602926ec716d6878df35d19ea284d6f0e4d0"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c14s03.jpg",
+    "sha256": "d28df6d37a8aef8e7180696743274d454e50da8d03c7a525c65f95c9e2454e49"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c15s01.jpg",
+    "sha256": "193d1ff6f0b846042c9e0e88d1203257642c766ada9abc921364489d115ff953"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c15s02.jpg",
+    "sha256": "228f26e690506c097daa835b04486b39b9f9796225660a11073215bf94106d00"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_15.jpg",
+    "sha256": "c08a90db2c1f0dce01f8f3ff52de8570a70ac42c99f9cf06517aa0288c325d6e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/bg_bell_c15s03.jpg",
+    "sha256": "39bd8cf478af00a449f59e1f6ddca6c1aabf1e4debd7329d5030a4911e85b750"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/ending_bell_bran.jpg",
+    "sha256": "ef95ebb8f8076c68814a5807b8d4381a94d212ee005af25d2ee9acea78acaf8e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/ending_bell_lorne.jpg",
+    "sha256": "fc4ea3753eaf484024ddf6577055be78e70c31d14a1ade70c79a37223590a9cf"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/ending_bell_leon.jpg",
+    "sha256": "eef4bf6d311c05de07436012b1042e6f4e13b4f96d870bcd76cac1f18ab4191e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/ending_bell_open.jpg",
+    "sha256": "d94713d4bf1ee87e9b1f0560b8b0a491db97cd7c30f9dc4d3549b50189692499"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/ending_bell_solo.jpg",
+    "sha256": "cd64d6c3cf49ff91517f1f0a75d5049039407f9e2db1dfd8bdfc811d946579db"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_02.png",
+    "sha256": "37bfa8fd5a76aee8f3304ebe2596ab6963d4cc8db7057110ab2b22ff0a7c54df"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_03.png",
+    "sha256": "1fe344df5e61a73d0fe0dfd801a606fe90759f5b31a3038c189e06da922584dd"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_04.png",
+    "sha256": "80966289c9db5da4afa5f857de9c2626e44bb0290b999ee6bb1f942eb24c940a"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_bran.png",
+    "sha256": "4fab4b8174b97bbb23138c6619bf88a7bca871b509e012e490f6f94fedf4d7ce"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_lorne.png",
+    "sha256": "15b5ffcce99d5960d74ff30566ff803a06ce302aa9587010a34705a8fa25875d"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_leon.png",
+    "sha256": "f65f7cd1fb85180c3bf2123c4dce60c3f402d5039ea04a6ed2b38e400e6c36e6"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_odelle.png",
+    "sha256": "1506f934dd551fc8e5ff159a038357c5a576e290aed39f61dc7b847a5e49c7cc"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/form_lorne.png",
+    "sha256": "ea457ca38c60f084e197a596f4d98404d794084a1237356918997d068281d043"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/form_leon.png",
+    "sha256": "995ec6e264524265c846e26d6c275d993e2bcb0ba7938d6689e61e933e8592c8"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/hl_bell_07.png",
+    "sha256": "ab177fb3e34a043cdf1d8dcddd641970b18808b59b0aa32de3b06b6725cb88eb"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_01.png",
+    "sha256": "c32b4e18871301eba546ea5cc479650aa019d8f64649b243c03a399f8b712a96"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_05.png",
+    "sha256": "4e672b3e03e87112fb66d2f506d072fef78bea485dc53872baf3f69e34bad5a3"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/prop_bell_06.png",
+    "sha256": "46fe8a26ebc7b2755a5acc6a4ab0ca49c450b976fb0ef7c49d995943cab04996"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_bran_avatar.jpg",
+    "sha256": "5da2a110854831c9a76ce357e45131b69e0f6bf446ff1f63351bf0948ea68f15"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_lorne_avatar.jpg",
+    "sha256": "6571e1e033650893ce4f86fcaac6ca8ba703150aa3ae67eb37510e2985968066"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_leon_avatar.jpg",
+    "sha256": "129af318849bff7be11c4ae7b7d471731b0d35702c76d88e6624641e14bac30e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_celine_avatar.jpg",
+    "sha256": "5e21daad29dbe7cb1f3df5679dde5782e33ae08b850bbc6c8d036b3dc66b08c0"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_via_avatar.jpg",
+    "sha256": "053404bd2a1f91a915e34df68b7f74f191a7dba98de82e44449365dcc29dfe66"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
+    "sha256": "e3dd8a10d514cd416d67b53fb161c80e162a34940c7dcc116086fe561c276fa5"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
+    "sha256": "c240eea54c0e1bc6fa9527ecd44e6940efd561b5a03c4748b112f6041f1da31e"
+  },
+  {
+    "path": "art/official/star-bell-academy-v1/char_neve_avatar.jpg",
+    "sha256": "43b2da1aa2200a4e1c512ffe3330b741b0ea3cc9066c130d4ef4722320539479"
+  }
+]

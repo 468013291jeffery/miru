@@ -1,0 +1,318 @@
+[
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/cover_road.png",
+    "sha256": "afb388ff36bec2e513fc9c5e1426b201c55f056ee9f53024c8afc922a11a2298"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_ivy.png",
+    "sha256": "6b900977f76c982c7aa3ef2d678ff2f3f3a791b0b95b36787a890aa357a7119b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_noah.png",
+    "sha256": "1aa3db6d3c60031d89f8f78251ff22f0dc30b38ba982c31c5fbb32138fdb489a"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_mateo.png",
+    "sha256": "41407537df2ff8b6d5fc9f8397e1e1df64e7fe80b6fed849e093505e8a180ae4"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_jasper.png",
+    "sha256": "8a357f3d64714e5d53f315b47f0b4b8e215121ee858a380fdc2cdeaadaa6aa51"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_silas.png",
+    "sha256": "20d2f788c47976c810494b8e69ac6ff1bf7b251298fabbf83f256516855d0a4f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_julien.png",
+    "sha256": "8491d8bd0a09c7ef0214f53d427752fab945122100988814218d3e054545ebd5"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_ada.png",
+    "sha256": "832aa6eff9b41e1181e482385aff3d884105f20a8be484a8d216f58b0dd89c05"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c01s01.jpg",
+    "sha256": "5140bf7ab94a499e089f9e739cb0abb4290c27580825e2083097972a4bfd42a3"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c01s02.jpg",
+    "sha256": "7506b2b17321d8723c551c3738bde27c12d2dd03221b0eb1d10a63ec64c7937b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c01s03.jpg",
+    "sha256": "7fb871b2d73582b8c0aee3a21d0ad7a3450526f85aefd536f64aa51f75b59531"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c02s01.jpg",
+    "sha256": "a995c5d9376633a72596a4247fa3162ba6ed78f3eca4ff68754e7fa265a98751"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c02s02.jpg",
+    "sha256": "c2bc00089f4f1633f498287f8757c0ae47a70d0731bebc8c7066059c18435dec"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c02s03.jpg",
+    "sha256": "523b214df9e48f7a09775bbe20185cced81210c5293b504bf1ad47d35a792091"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_02.jpg",
+    "sha256": "61f2f2273f6c9560396834ee55bd7b70b1311205876fc620e32ab1bca0c184fb"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c03s01.jpg",
+    "sha256": "5723ef18faa4b1a4764b3fa959fe77c15b5b2f6082566f14d93e9eb1d5f4096d"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c03s02.jpg",
+    "sha256": "eaba4536c7df27ba115796fe5bd4d7d69bcc44aa1d1f3536bb1fc27321ea6fd7"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c03s03.jpg",
+    "sha256": "e9972a647f33b0f08e4be12ec0fcde59370262a0b385be141a611406dd9c13c3"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c04s01.jpg",
+    "sha256": "c76d6863e40080386fcfd0b415da4d7ac1c3085b3eff4f9deff58caa172b5581"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c04s02.jpg",
+    "sha256": "a821f50a6a2775345a9ae1981029a02ba3d48d46de0e5031ae57c2a54a107799"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c04s03.jpg",
+    "sha256": "8f5aa8d010ed37ac085b72bf22f8db6a5efee21a82b5e83a3ee76a061db5ff46"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_04.jpg",
+    "sha256": "47e49ee99dd1c9843d7c904879b29a904b014218f55833ec8c1274f0dcb465c8"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c05s01.jpg",
+    "sha256": "5df204a0459d5c9317019b9813d9214aa41de6fc0d244cabe6d20967cff30d1a"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c05s02.jpg",
+    "sha256": "5c17d7ce747998b206c56fe5b9d4fe0d5c5d59bd013f130100c601a982ed63e6"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c05s03.jpg",
+    "sha256": "c4619c0d9bfb6bb4c3061c2331a9abc800c6cf7202cf5af0bcc3f37c7857c8a0"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c06s01.jpg",
+    "sha256": "88a4f7b0fb43d8660bd0086f259c2c03818a3d2086bbad99675eeeb66372faec"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c06s02.jpg",
+    "sha256": "eb253de0035f22632840b4d4faae7c8370e9b1ddf6895b53b1e7fde4549fdfbb"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c06s03.jpg",
+    "sha256": "6629461cd796bb39aa8ad823db8b9d2dd19d917736c665a58e55e05afa9fb640"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c07s01.jpg",
+    "sha256": "4c24562e7e4b27a3dea42d7ed71895b275b99f8287816aea575089ab1e0053c1"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c07s02.jpg",
+    "sha256": "9ba111bd4971a448bc490afd8535de2a251747f24d7ce5f64c5c58aa8db2b382"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c07s03.jpg",
+    "sha256": "b3f390279e7e00d5f3c6470f58ca4eedec0909e7126f55977f1977fd947ef7cb"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c08s01.jpg",
+    "sha256": "88992f44979eec9a2ad80336984786f29c7015d961a111b4ed8efd762d41cd95"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c08s02.jpg",
+    "sha256": "c4d74efd4a57fe77885b4a83cc759d0d37012daeece9dfeb9d07a5c8f4d8e66c"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c08s03.jpg",
+    "sha256": "d82a545b82c554fcce4ace486f662b7a66f7e9c8a0d6eb3a2ddd6c4ef584d238"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_08.jpg",
+    "sha256": "2ca99643d24d2067aa0563c577f93c95f1f00943a786b544d95bcf39be71e7ff"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c09s01.jpg",
+    "sha256": "31358998c3d711c4e20a101774c4f89f423541c07588a665a968f8d243802dee"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c09s02.jpg",
+    "sha256": "bc95eed593993f279ad8efd351d395f39e14be90fc066dc7413c00154d02c0d8"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c09s03.jpg",
+    "sha256": "20daf7c109d898d0e45c49c6cfb32b076aa6b9d5a104a1e866f24987b50fca6f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c10s01.jpg",
+    "sha256": "23df18e04ce58637d75196f9a9f7d862d1e1bce57bf15a83e00e4515b25ae060"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c10s02.jpg",
+    "sha256": "791fd4467bce7d69fbfaf79b70c5dfc513882dc1a3dc7eab68849d1ecd8436dd"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c10s03.jpg",
+    "sha256": "6a047fff49989bb3ea2d433492979836bcc6854713ef90ac1d7b426604cf7180"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_10.jpg",
+    "sha256": "c711be19f11f64b89ba164978ed59765d440fa0b7c22cb2400b49b56f1d1a6b7"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c11s01.jpg",
+    "sha256": "c6a4a8a0bf923cae166117179395aa52a1c79f35fd4a3800a22e926f165da06b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c11s02.jpg",
+    "sha256": "d9bb996c386bc0347c6c240b4e15070f4fdbf9347361ef23819d440c26c6ed0c"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c11s03.jpg",
+    "sha256": "97fa1cd4011fb6ab7a72377d792a2b1497dbc6a0ee0a634caebf09f235c69638"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c12s01.jpg",
+    "sha256": "683fb521c49b3105bb3304167a07238fb4c31164aa3b7b8411dfef7646701124"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c12s02.jpg",
+    "sha256": "c01b5617df7636104484ed01c63d5eeb7b95e902f0dc628309219d792efb97ec"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c12s03.jpg",
+    "sha256": "8e3e431534ace31efe0d26ea3aef38d307db916e6f81a00f81c4bce50ce8f50b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_12.jpg",
+    "sha256": "49e01ed17d17abd265614c4d29f682b6cd60eeff293c7f7ca55edb4bcc69d2c9"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c13s01.jpg",
+    "sha256": "5e915058f1e160f1a5cfe28430579771baee0b222b7380ade028afc5a0fcd44d"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c13s02.jpg",
+    "sha256": "e82adef90ac405865f3477f3b222cb3fd1b06c95af8c02e5bde111bdf1bc7181"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c13s03.jpg",
+    "sha256": "701294df5b2a3bfff8f070a49f29b3c7f6cd8002119a6a2df10743a6f34e86c9"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c14s01.jpg",
+    "sha256": "c5139ec9ece5db59f1de4ba4752445b3defd41074417c52cbaec4ddd9e929a8f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c14s02.jpg",
+    "sha256": "69c5c12829f815efe6ec17ae9e3905ed46e3c7e3088363f150ba77f75cb9b224"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c14s03.jpg",
+    "sha256": "cc734fe5cee2ac42afe2b3b977b3a2b0793a3a20a894ad9d9700a2d7b8b838e0"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_14.jpg",
+    "sha256": "3e404a24e822434a0cd7747c350844b0822dee0b3d50b1686c76cf71f0a3bb25"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c15s01.jpg",
+    "sha256": "b1e42fb2436bb73e1d47d4b82b05d0b02c98403217e4daacc29580b1504220b9"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c15s02.jpg",
+    "sha256": "c75d297b16b6644b9568984e71b3f9941eeccaca9f42e01e3aa78ad1db28bdd9"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/bg_road_c15s03.jpg",
+    "sha256": "b5abdeb382a30b91783caed9298824313bb53d7b103d43f7d83edca271648037"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/hl_road_15.jpg",
+    "sha256": "f4c87f2c0ce95c109dd8c58756a51a6789911457c9e8046d0fa07e5477377c6f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_noah.jpg",
+    "sha256": "7bce80eefa1c0b430e8092bac22be12b7b973bbadc57e986f40ade8df537ddcd"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_mateo.jpg",
+    "sha256": "22f6217b65aef830846b1d3277750fc612c42cd3a4974e51ac3834135f50b783"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_jasper.jpg",
+    "sha256": "260a2039fd000b4242d020f90394af66c202bc352c5a8281622b4ea696976b70"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_silas.jpg",
+    "sha256": "f64ae6ea9f06db64adda948f4db7d71e819f8226832fd93aabd77f5c589be96e"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_julien.jpg",
+    "sha256": "778a603be523bff0987f3d940290afa4968ef4e20ba63bc9b597aacc1c6dc0c1"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_open.jpg",
+    "sha256": "68b86702d8bbbe3ce11f6066655e8777b354aac02bf8c971fb518ad67b37612b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/ending_road_solo.jpg",
+    "sha256": "0ba45b335a5b6ecdc47fabfde558b2a35e193dacce4600c0c3a750040013ad9e"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_01.png",
+    "sha256": "4205b928bfd055934d193c8711ef068eaad72cb04833da6c3a277573bf7b460b"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_02.png",
+    "sha256": "6d16c15bec9da804c38be85cadee4d3434d4d1d79c5c1c2edec6b1849ecfa6c2"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_03.png",
+    "sha256": "936e7274ccdae3f5e4bb4c734330a67ed4898088849ce907dd63d813401d377e"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_04.png",
+    "sha256": "46c20f82c62ba0156db521e6e4a646c2c411f8a7269af42346ac52ff637d42d7"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_05.png",
+    "sha256": "d93a9b4a6acf4547ab5773602b06cecd7704514aa010755a1300f5c7292603bb"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/prop_road_06.png",
+    "sha256": "3a5fc714388b0cbc67a5323db87b5fa432cf96462b2f6ed30b788233b4380e8f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg",
+    "sha256": "32477a52d5f45f1f6f91fcfffef67ff6c2e79ca9a55fdff54b87de537974c7f3"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg",
+    "sha256": "dac5c8d76d918335e9c08d015e94ca73bdc6f0a6c27870a9ec51bc0bf7a94804"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
+    "sha256": "6401141dd9a5b23706f3d6ed12524e6377cb97d6b1d761baae3dd886ebe16e4f"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
+    "sha256": "ebd59a2b33fcf178936c1b1c27317fa5fc381df1431029be3fb25a1b98e312d0"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
+    "sha256": "18cff1b741f1b66054ee2ae775c25c1a7d63e393bed95c4a64c6e576f65f2576"
+  },
+  {
+    "path": "art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg",
+    "sha256": "a728c3593038fa0023d5ef6934c51fc40dbbac7604e920577e49d02c241b326b"
+  }
+]

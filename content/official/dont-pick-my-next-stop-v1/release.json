@@ -1,0 +1,924 @@
+{
+  "title": "下一站，别替我决定",
+  "slug": "dont-pick-my-next-stop-v1",
+  "script_id": "sc_mx4utnche0d1e07001",
+  "work_id": "w_scmx4utnche0d1e07001",
+  "cast": [
+    {
+      "name": "诺亚",
+      "gender": "m",
+      "age": 36,
+      "key": "char_noah",
+      "role": "36岁，美国人，修车师、共同养育女儿的父亲",
+      "looks": "宽肩、深金短发、靛蓝工装；有话少、替人多做一步的习惯，学会先问",
+      "bio": "36岁，美国人，修车师、共同养育女儿的父亲。宽肩、深金短发、靛蓝工装；有话少、替人多做一步的习惯，学会先问",
+      "romanceable": true,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_noah.png"
+    },
+    {
+      "name": "马特奥",
+      "gender": "m",
+      "age": 30,
+      "key": "char_mateo",
+      "role": "30岁，墨西哥人，纪录片摄影师",
+      "looks": "黑卷发、暖棕皮肤、旧帆布夹克；争取真实镜头，也愿意为不拍付出代价",
+      "bio": "30岁，墨西哥人，纪录片摄影师。黑卷发、暖棕皮肤、旧帆布夹克；争取真实镜头，也愿意为不拍付出代价",
+      "romanceable": true,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_mateo.png"
+    },
+    {
+      "name": "贾斯珀",
+      "gender": "m",
+      "age": 28,
+      "key": "char_jasper",
+      "role": "28岁，爱尔兰人，巡演贝斯手兼音响维修",
+      "looks": "铜棕碎发、黑丝绒演出夹克；拿幽默遮住失约史，开始给出具体日程",
+      "bio": "28岁，爱尔兰人，巡演贝斯手兼音响维修。铜棕碎发、黑丝绒演出夹克；拿幽默遮住失约史，开始给出具体日程",
+      "romanceable": true,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_jasper.png"
+    },
+    {
+      "name": "西拉斯",
+      "gender": "m",
+      "age": 34,
+      "key": "char_silas",
+      "role": "34岁，加拿大人，山地志愿救援员兼林业技术员",
+      "looks": "深褐寸发、橄榄绿防雨衣；擅长让别人停下，自己也得学着交班",
+      "bio": "34岁，加拿大人，山地志愿救援员兼林业技术员。深褐寸发、橄榄绿防雨衣；擅长让别人停下，自己也得学着交班",
+      "romanceable": true,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_silas.png"
+    },
+    {
+      "name": "朱利安",
+      "gender": "m",
+      "age": 37,
+      "key": "char_julien",
+      "role": "37岁，法国人，海岸渡船船长",
+      "looks": "黑发带少许灰、藏蓝防风短外套；习惯靠班表掌控生活，学会给改期和重逢留余地",
+      "bio": "37岁，法国人，海岸渡船船长。黑发带少许灰、藏蓝防风短外套；习惯靠班表掌控生活，学会给改期和重逢留余地",
+      "romanceable": true,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_julien.png"
+    },
+    {
+      "name": "艾达",
+      "gender": "f",
+      "age": 58,
+      "key": "char_ada",
+      "role": "58岁，美国人，受访者与社区档案志愿者",
+      "looks": "银发、红色雨衣；保留撤回与再授权的权利",
+      "bio": "58岁，美国人，受访者与社区档案志愿者。银发、红色雨衣；保留撤回与再授权的权利",
+      "romanceable": false,
+      "art": "/art/official/dont-pick-my-next-stop-v1/char_ada.png"
+    }
+  ],
+  "player": "艾薇·沃德",
+  "player_age": 29,
+  "you": "你是29岁的美国独立电台主持人艾薇·沃德，负责社区录音授权、交付与告别直播。职业、学业和恋爱分别决定。",
+  "assets": {
+    "cover_road": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+    "char_ivy": "/art/official/dont-pick-my-next-stop-v1/char_ivy.png",
+    "char_noah": "/art/official/dont-pick-my-next-stop-v1/char_noah.png",
+    "char_mateo": "/art/official/dont-pick-my-next-stop-v1/char_mateo.png",
+    "char_jasper": "/art/official/dont-pick-my-next-stop-v1/char_jasper.png",
+    "char_silas": "/art/official/dont-pick-my-next-stop-v1/char_silas.png",
+    "char_julien": "/art/official/dont-pick-my-next-stop-v1/char_julien.png",
+    "char_ada": "/art/official/dont-pick-my-next-stop-v1/char_ada.png",
+    "bg_road_c01s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s01.jpg",
+    "bg_road_c01s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s02.jpg",
+    "bg_road_c01s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s03.jpg",
+    "bg_road_c02s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s01.jpg",
+    "bg_road_c02s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s02.jpg",
+    "bg_road_c02s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s03.jpg",
+    "hl_road_02": "/art/official/dont-pick-my-next-stop-v1/hl_road_02.jpg",
+    "bg_road_c03s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s01.jpg",
+    "bg_road_c03s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s02.jpg",
+    "bg_road_c03s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s03.jpg",
+    "bg_road_c04s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s01.jpg",
+    "bg_road_c04s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s02.jpg",
+    "bg_road_c04s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s03.jpg",
+    "hl_road_04": "/art/official/dont-pick-my-next-stop-v1/hl_road_04.jpg",
+    "bg_road_c05s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s01.jpg",
+    "bg_road_c05s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s02.jpg",
+    "bg_road_c05s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s03.jpg",
+    "bg_road_c06s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s01.jpg",
+    "bg_road_c06s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s02.jpg",
+    "bg_road_c06s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s03.jpg",
+    "bg_road_c07s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s01.jpg",
+    "bg_road_c07s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s02.jpg",
+    "bg_road_c07s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s03.jpg",
+    "bg_road_c08s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s01.jpg",
+    "bg_road_c08s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s02.jpg",
+    "bg_road_c08s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s03.jpg",
+    "hl_road_08": "/art/official/dont-pick-my-next-stop-v1/hl_road_08.jpg",
+    "bg_road_c09s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s01.jpg",
+    "bg_road_c09s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s02.jpg",
+    "bg_road_c09s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s03.jpg",
+    "bg_road_c10s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s01.jpg",
+    "bg_road_c10s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s02.jpg",
+    "bg_road_c10s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s03.jpg",
+    "hl_road_10": "/art/official/dont-pick-my-next-stop-v1/hl_road_10.jpg",
+    "bg_road_c11s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s01.jpg",
+    "bg_road_c11s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s02.jpg",
+    "bg_road_c11s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s03.jpg",
+    "bg_road_c12s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s01.jpg",
+    "bg_road_c12s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s02.jpg",
+    "bg_road_c12s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s03.jpg",
+    "hl_road_12": "/art/official/dont-pick-my-next-stop-v1/hl_road_12.jpg",
+    "bg_road_c13s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s01.jpg",
+    "bg_road_c13s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s02.jpg",
+    "bg_road_c13s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s03.jpg",
+    "bg_road_c14s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s01.jpg",
+    "bg_road_c14s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s02.jpg",
+    "bg_road_c14s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s03.jpg",
+    "hl_road_14": "/art/official/dont-pick-my-next-stop-v1/hl_road_14.jpg",
+    "bg_road_c15s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s01.jpg",
+    "bg_road_c15s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s02.jpg",
+    "bg_road_c15s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s03.jpg",
+    "hl_road_15": "/art/official/dont-pick-my-next-stop-v1/hl_road_15.jpg",
+    "ending_road_noah": "/art/official/dont-pick-my-next-stop-v1/ending_road_noah.jpg",
+    "ending_road_mateo": "/art/official/dont-pick-my-next-stop-v1/ending_road_mateo.jpg",
+    "ending_road_jasper": "/art/official/dont-pick-my-next-stop-v1/ending_road_jasper.jpg",
+    "ending_road_silas": "/art/official/dont-pick-my-next-stop-v1/ending_road_silas.jpg",
+    "ending_road_julien": "/art/official/dont-pick-my-next-stop-v1/ending_road_julien.jpg",
+    "ending_road_open": "/art/official/dont-pick-my-next-stop-v1/ending_road_open.jpg",
+    "ending_road_solo": "/art/official/dont-pick-my-next-stop-v1/ending_road_solo.jpg",
+    "prop_road_01": "/art/official/dont-pick-my-next-stop-v1/prop_road_01.png",
+    "prop_road_02": "/art/official/dont-pick-my-next-stop-v1/prop_road_02.png",
+    "prop_road_03": "/art/official/dont-pick-my-next-stop-v1/prop_road_03.png",
+    "prop_road_04": "/art/official/dont-pick-my-next-stop-v1/prop_road_04.png",
+    "prop_road_05": "/art/official/dont-pick-my-next-stop-v1/prop_road_05.png",
+    "prop_road_06": "/art/official/dont-pick-my-next-stop-v1/prop_road_06.png",
+    "cover": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+    "poster": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+    "native_v2": true,
+    "leads": [
+      "诺亚",
+      "马特奥",
+      "贾斯珀",
+      "西拉斯",
+      "朱利安"
+    ],
+    "scene_present": {
+      "bg_road_c01s03": [
+        "诺亚"
+      ],
+      "bg_road_c01s02": [
+        "诺亚"
+      ],
+      "bg_road_c01s01": [
+        "诺亚"
+      ],
+      "bg_road_c02s03": [
+        "艾达"
+      ],
+      "bg_road_c02s02": [
+        "诺亚"
+      ],
+      "bg_road_c02s01": [
+        "诺亚"
+      ],
+      "bg_road_c03s03": [
+        "马特奥"
+      ],
+      "bg_road_c03s02": [
+        "马特奥"
+      ],
+      "bg_road_c03s01": [
+        "马特奥"
+      ],
+      "bg_road_c04s03": [
+        "马特奥"
+      ],
+      "bg_road_c04s02": [
+        "马特奥"
+      ],
+      "bg_road_c04s01": [
+        "马特奥"
+      ],
+      "bg_road_c05s03": [
+        "贾斯珀"
+      ],
+      "bg_road_c05s02": [
+        "贾斯珀"
+      ],
+      "bg_road_c05s01": [
+        "贾斯珀"
+      ],
+      "bg_road_c06s03": [
+        "贾斯珀"
+      ],
+      "bg_road_c06s02": [
+        "贾斯珀"
+      ],
+      "bg_road_c06s01": [
+        "马特奥",
+        "贾斯珀"
+      ],
+      "bg_road_c07s03": [
+        "西拉斯"
+      ],
+      "bg_road_c07s02": [
+        "西拉斯"
+      ],
+      "bg_road_c07s01": [
+        "西拉斯"
+      ],
+      "bg_road_c08s03": [
+        "诺亚"
+      ],
+      "bg_road_c08s02": [
+        "西拉斯"
+      ],
+      "bg_road_c08s01": [
+        "诺亚",
+        "西拉斯"
+      ],
+      "bg_road_c09s03": [
+        "朱利安"
+      ],
+      "bg_road_c09s02": [
+        "朱利安"
+      ],
+      "bg_road_c09s01": [
+        "朱利安"
+      ],
+      "bg_road_c10s03": [
+        "朱利安"
+      ],
+      "bg_road_c10s02": [
+        "马特奥"
+      ],
+      "bg_road_c10s01": [
+        "马特奥",
+        "朱利安"
+      ],
+      "bg_road_c11s03": [
+        "诺亚",
+        "马特奥",
+        "贾斯珀",
+        "西拉斯",
+        "朱利安"
+      ],
+      "bg_road_c11s02": [
+        "西拉斯",
+        "朱利安"
+      ],
+      "bg_road_c11s01": [
+        "诺亚",
+        "马特奥",
+        "贾斯珀"
+      ],
+      "bg_road_c12s03": [
+        "朱利安"
+      ],
+      "bg_road_c12s02": [
+        "马特奥",
+        "贾斯珀"
+      ],
+      "bg_road_c12s01": [
+        "诺亚",
+        "西拉斯"
+      ],
+      "bg_road_c13s03": [
+        "西拉斯",
+        "朱利安"
+      ],
+      "bg_road_c13s02": [
+        "马特奥",
+        "贾斯珀"
+      ],
+      "bg_road_c13s01": [
+        "诺亚",
+        "艾达"
+      ],
+      "bg_road_c14s03": [
+        "诺亚",
+        "马特奥",
+        "贾斯珀",
+        "西拉斯",
+        "朱利安"
+      ],
+      "bg_road_c14s02": [
+        "贾斯珀",
+        "艾达"
+      ],
+      "bg_road_c14s01": [
+        "艾达"
+      ],
+      "bg_road_c15s03": [
+        "艾达"
+      ],
+      "bg_road_c15s02": [
+        "诺亚",
+        "马特奥",
+        "贾斯珀",
+        "西拉斯",
+        "朱利安"
+      ],
+      "bg_road_c15s01": [
+        "艾达"
+      ]
+    },
+    "endings": {
+      "A": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "D": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "E": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      }
+    },
+    "char_诺亚": "/art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg",
+    "char_马特奥": "/art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg",
+    "char_贾斯珀": "/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
+    "char_西拉斯": "/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
+    "char_朱利安": "/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
+    "char_艾达": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg"
+  },
+  "chapters": 15,
+  "scene_declarations": 45,
+  "logical_scenes": 45,
+  "games": [
+    {
+      "id": "g_road_c01_s3",
+      "zh": "现场核对·旧便利站",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．新胎装好。柜台上有一张受访者寄来的撤回单。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：新胎装好。柜台上有一张受访者寄来的撤回单。"
+      }
+    },
+    {
+      "id": "g_road_c01_s1",
+      "zh": "现场核对·租车棚·加州外缘",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．你是艾薇，29岁，独立电台主持人。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：你是艾薇，29岁，独立电台主持人。"
+      }
+    },
+    {
+      "id": "g_road_c02_s3",
+      "zh": "现场核对·旧邮务所",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．旧邮务所是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：旧邮务所是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_road_c02_s1",
+      "zh": "现场核对·盐谷加油站",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．分摊保住一晚住宿费，同行范围只到盐谷。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：分摊保住一晚住宿费，同行范围只到盐谷。"
+      }
+    },
+    {
+      "id": "g_road_c03_s3",
+      "zh": "现场核对·县集市卸货口",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．工作人员确认封路仍有效，并盖下路线核验章。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：工作人员确认封路仍有效，并盖下路线核验章。"
+      }
+    },
+    {
+      "id": "g_road_c03_s1",
+      "zh": "现场核对·戈壁候车站",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他是自由纪录片摄影师，下一站约好了拍县集市。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他是自由纪录片摄影师，下一站约好了拍县集市。"
+      }
+    },
+    {
+      "id": "g_road_c04_s3",
+      "zh": "现场核对·暖棚",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他举起掌心示意问候，等你决定碰杯还是只点头。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他举起掌心示意问候，等你决定碰杯还是只点头。"
+      }
+    },
+    {
+      "id": "g_road_c04_s1",
+      "zh": "现场核对·县集市服务台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他把镜头朝窗外，私人语音和车牌退出拍摄范围。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他把镜头朝窗外，私人语音和车牌退出拍摄范围。"
+      }
+    },
+    {
+      "id": "g_road_c05_s3",
+      "zh": "现场核对·露天停车位",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．误传来自宣传商发给地方活动的试听片，并非你的档案原件。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：误传来自宣传商发给地方活动的试听片，并非你的档案原件。"
+      }
+    },
+    {
+      "id": "g_road_c05_s1",
+      "zh": "现场核对·沙漠餐车",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他是巡演乐手，能修老音响，不能替你签录音授权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他是巡演乐手，能修老音响，不能替你签录音授权。"
+      }
+    },
+    {
+      "id": "g_road_c06_s3",
+      "zh": "现场核对·空点唱亭",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．主办方签收勘误，署名和匿名要求分别写入表格。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：主办方签收勘误，署名和匿名要求分别写入表格。"
+      }
+    },
+    {
+      "id": "g_road_c06_s1",
+      "zh": "现场核对·河谷露天舞台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．交接仅采用时间证据，私人镜头留在本地。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：交接仅采用时间证据，私人镜头留在本地。"
+      }
+    },
+    {
+      "id": "g_road_c07_s3",
+      "zh": "现场核对·公用暖屋",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．替代路线已由值班员核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：替代路线已由值班员核验。"
+      }
+    },
+    {
+      "id": "g_road_c07_s1",
+      "zh": "现场核对·林线服务站",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他要去山口交救援物资，你的路线与他重合四十公里。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他要去山口交救援物资，你的路线与他重合四十公里。"
+      }
+    },
+    {
+      "id": "g_road_c08_s3",
+      "zh": "现场核对·高处避险点",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．乘客和物资已经按批准车位清点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：乘客和物资已经按批准车位清点。"
+      }
+    },
+    {
+      "id": "g_road_c08_s1",
+      "zh": "现场核对·山雾路障",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．行程拆分并分别留有退出与休息时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：行程拆分并分别留有退出与休息时间。"
+      }
+    },
+    {
+      "id": "g_road_c09_s3",
+      "zh": "现场核对·海堤步行入口",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．公开步道与寄存窗口已核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：公开步道与寄存窗口已核验。"
+      }
+    },
+    {
+      "id": "g_road_c09_s1",
+      "zh": "现场核对·海堤镇小码头",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。"
+      }
+    },
+    {
+      "id": "g_road_c10_s3",
+      "zh": "现场核对·空银幕下",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。"
+      }
+    },
+    {
+      "id": "g_road_c10_s1",
+      "zh": "现场核对·汽车影院入口",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．朱利安推托运车与你同行，沿途可聊他为何回到渡口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：朱利安推托运车与你同行，沿途可聊他为何回到渡口。"
+      }
+    },
+    {
+      "id": "g_road_c11_s3",
+      "zh": "现场核对·餐馆公共露台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．同行清单和私人意愿被明确分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：同行清单和私人意愿被明确分开。"
+      }
+    },
+    {
+      "id": "g_road_c11_s1",
+      "zh": "现场核对·公路餐馆门口",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．勘误进入现场广播，匿名新内容待授权复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：勘误进入现场广播，匿名新内容待授权复核。"
+      }
+    },
+    {
+      "id": "g_road_c12_s3",
+      "zh": "现场核对·公共通讯站",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．获准播出的素材版号与授权书已经对应。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：获准播出的素材版号与授权书已经对应。"
+      }
+    },
+    {
+      "id": "g_road_c12_s1",
+      "zh": "现场核对·潮湿的维修停靠区",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。"
+      }
+    },
+    {
+      "id": "g_road_c13_s3",
+      "zh": "现场核对·海堤台阶",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．职业意向各有代价，电台明天会等你亲口作答。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：职业意向各有代价，电台明天会等你亲口作答。"
+      }
+    },
+    {
+      "id": "g_road_c13_s1",
+      "zh": "现场核对·海边停车带",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．艾达签下撤回回执，未获授权的部分从节目单剔除。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：艾达签下撤回回执，未获授权的部分从节目单剔除。"
+      }
+    },
+    {
+      "id": "g_road_c14_s3",
+      "zh": "现场核对·电台外的观海人行道",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．短时段播出完成，电台保留下一轮公开制作招募。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：短时段播出完成，电台保留下一轮公开制作招募。"
+      }
+    },
+    {
+      "id": "g_road_c14_s1",
+      "zh": "现场核对·十七号候播室",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．电台先收到可播副本，原件由你带至次日返还。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：电台先收到可播副本，原件由你带至次日返还。"
+      }
+    },
+    {
+      "id": "g_road_c15_s3",
+      "zh": "现场核对·清晨海堤",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．路边电台开始重播节目，音量很轻。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：路边电台开始重播节目，音量很轻。"
+      }
+    },
+    {
+      "id": "g_road_c15_s1",
+      "zh": "现场核对·电台交接门厅",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．试用邀约入档，保留作者署名和外部合作权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：试用邀约入档，保留作者署名和外部合作权。"
+      }
+    }
+  ],
+  "endings": {
+    "noah": "诺亚带了两张盐谷球赛票，也把和女儿的既定安排先告诉你。他等你提一个你真正有空的日子。",
+    "mateo": "马特奥在海边把相机留在车上。你们先决定散步多久，再讨论下一次工作要不要一起做。",
+    "jasper": "贾斯珀发来真正的演出日程。你们挑出一晚两个人都不用赶场，他请你听完最后一首。",
+    "silas": "西拉斯交完值班包，带来两只茶杯。天气允许时走海边，天气不好就改期，他把两种安排都留给你看。",
+    "julien": "朱利安交完班，在防波堤外把两杯外带咖啡递过来。渡船汽笛响了一次。他问你愿不愿意在下一次早班结束后再见。",
+    "open": "你给彼此留下一次可改期的见面，按自己的工作线出发。",
+    "solo": "你独自驶过海堤，电台播完最后的片尾。方向盘边夹着你的下一期选题。"
+  },
+  "ending_keys": [
+    "noah",
+    "mateo",
+    "jasper",
+    "silas",
+    "julien"
+  ],
+  "choices": [
+    {
+      "chapter": 1,
+      "intent": "换胎并接受诺亚分摊至盐谷",
+      "flags": [
+        "share_noah"
+      ]
+    },
+    {
+      "chapter": 1,
+      "intent": "换胎并自付，按各自路线到盐谷",
+      "flags": [
+        "solo_first"
+      ]
+    },
+    {
+      "chapter": 2,
+      "intent": "封存涉事原件并请母女分别确认",
+      "flags": [
+        "ada_signed"
+      ]
+    },
+    {
+      "chapter": 2,
+      "intent": "整盘先退出节目，另征艾达的新访谈",
+      "flags": [
+        "ada_new"
+      ]
+    },
+    {
+      "chapter": 3,
+      "intent": "允许马特奥同行，只授权拍风景",
+      "flags": [
+        "landscape_only"
+      ]
+    },
+    {
+      "chapter": 3,
+      "intent": "接受分开抵达并交换公开路况",
+      "flags": [
+        "mateo_separate"
+      ]
+    },
+    {
+      "chapter": 4,
+      "intent": "请马特奥提供画面时间，公开只用救援信息",
+      "flags": [
+        "mateo_credit"
+      ]
+    },
+    {
+      "chapter": 4,
+      "intent": "要求所有画面封存，用名单与广播完成交接",
+      "flags": [
+        "mateo_private"
+      ]
+    },
+    {
+      "chapter": 5,
+      "intent": "请他共同签维修记录并保留原始录音",
+      "flags": [
+        "jasper_worker"
+      ]
+    },
+    {
+      "chapter": 5,
+      "intent": "用独立检测复核，邀请他保留私人邀约",
+      "flags": [
+        "jasper_date"
+      ]
+    },
+    {
+      "chapter": 6,
+      "intent": "公开只讲误传来源与更正，不播放私人录音",
+      "flags": [
+        "live_correction"
+      ]
+    },
+    {
+      "chapter": 6,
+      "intent": "要求书面撤稿，保留演出的原有节目",
+      "flags": [
+        "quiet_correction"
+      ]
+    },
+    {
+      "chapter": 7,
+      "intent": "接受分段同行并设两次休息",
+      "flags": [
+        "silas_drive"
+      ]
+    },
+    {
+      "chapter": 7,
+      "intent": "共同等公共接驳并保留私人空间",
+      "flags": [
+        "silas_wait"
+      ]
+    },
+    {
+      "chapter": 8,
+      "intent": "自己跟第二趟并留在站点办理交接",
+      "flags": [
+        "cross_noah_wait"
+      ]
+    },
+    {
+      "chapter": 8,
+      "intent": "随头车核对落点，授权站员办第二趟",
+      "flags": [
+        "cross_noah_first"
+      ]
+    },
+    {
+      "chapter": 9,
+      "intent": "接受朱利安同行，到高堤寄存点取带",
+      "flags": [
+        "jules_walk"
+      ]
+    },
+    {
+      "chapter": 9,
+      "intent": "独立走高堤，与他约定影院交接",
+      "flags": [
+        "jules_meet"
+      ]
+    },
+    {
+      "chapter": 10,
+      "intent": "邀请受访者参加匿名试听并接收反馈",
+      "flags": [
+        "small_screening"
+      ]
+    },
+    {
+      "chapter": 10,
+      "intent": "闭门技术复核，向受访者发送摘要",
+      "flags": [
+        "closed_screening"
+      ]
+    },
+    {
+      "chapter": 11,
+      "intent": "定下共同聚餐边界和以后单独联系规则",
+      "flags": [
+        "table_boundary"
+      ]
+    },
+    {
+      "chapter": 11,
+      "intent": "选一位谈清兴趣或拒绝，其余保持开放",
+      "flags": [
+        "one_talk"
+      ]
+    },
+    {
+      "chapter": 12,
+      "intent": "远程交付授权副本，保留当面交还原件",
+      "flags": [
+        "remote_master"
+      ]
+    },
+    {
+      "chapter": 12,
+      "intent": "分站交接并由自己带到最后一程",
+      "flags": [
+        "hand_master"
+      ]
+    },
+    {
+      "chapter": 13,
+      "intent": "申请驻站主持并独立制作，明确署名和预算",
+      "flags": [
+        "career_station"
+      ]
+    },
+    {
+      "chapter": 13,
+      "intent": "提出巡回项目或休整计划，保留节目权利",
+      "flags": [
+        "career_open"
+      ]
+    },
+    {
+      "chapter": 14,
+      "intent": "用自述串联节目，私事留在双方约定范围",
+      "flags": [
+        "public_voice"
+      ]
+    },
+    {
+      "chapter": 14,
+      "intent": "以沿线声音收束，不用自述",
+      "flags": [
+        "quiet_voice"
+      ]
+    },
+    {
+      "chapter": 15,
+      "intent": "明确邀约一位男主并讨论彼此行程",
+      "flags": [
+        "road_romance_intent"
+      ]
+    },
+    {
+      "chapter": 15,
+      "intent": "先独行或保持开放，说明各自联系边界",
+      "flags": [
+        "road_own_way"
+      ]
+    }
+  ]
+}

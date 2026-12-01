@@ -1,0 +1,1177 @@
+{
+  "title": "星铃学院：三位灵兽选了我",
+  "slug": "star-bell-academy-v1",
+  "script_id": "sc_mx4utndk7303207b9b",
+  "work_id": "w_scmx4utndk7303207b9b",
+  "cast": [
+    {
+      "name": "布兰",
+      "gender": "m",
+      "age": 32,
+      "key": "char_bran",
+      "role": "32岁，岩熊，前冠军组防护员",
+      "looks": "灰棕岩熊与宽肩棕发男子，旧伤在左掌；容易把牺牲误认成可靠",
+      "bio": "32岁，岩熊，前冠军组防护员。灰棕岩熊与宽肩棕发男子，旧伤在左掌；容易把牺牲误认成可靠",
+      "romanceable": true,
+      "art": "/art/official/star-bell-academy-v1/char_bran.png"
+    },
+    {
+      "name": "洛恩",
+      "gender": "m",
+      "age": 27,
+      "key": "char_lorne",
+      "role": "27岁，赤尾狐，交换生",
+      "looks": "颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "bio": "27岁，赤尾狐，交换生。颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "romanceable": true,
+      "art": "/art/official/star-bell-academy-v1/char_lorne.png"
+    },
+    {
+      "name": "莱昂",
+      "gender": "m",
+      "age": 30,
+      "key": "char_leon",
+      "role": "30岁，金鬃狮，原冠军组队长",
+      "looks": "有金色鬃缘的狮子与金发成年男子，墨蓝练习服；习惯承担别人的决定",
+      "bio": "30岁，金鬃狮，原冠军组队长。有金色鬃缘的狮子与金发成年男子，墨蓝练习服；习惯承担别人的决定",
+      "romanceable": true,
+      "art": "/art/official/star-bell-academy-v1/char_leon.png"
+    },
+    {
+      "name": "瑟琳",
+      "gender": "f",
+      "age": 25,
+      "key": "char_celine",
+      "role": "25岁，速度赛强敌",
+      "looks": "银金短发、珐琅式礼服制服；争资助也对莱昂有好感，愿承担举证成本",
+      "bio": "25岁，速度赛强敌。银金短发、珐琅式礼服制服；争资助也对莱昂有好感，愿承担举证成本",
+      "romanceable": false,
+      "art": "/art/official/star-bell-academy-v1/char_celine.png"
+    },
+    {
+      "name": "薇娅",
+      "gender": "f",
+      "age": 24,
+      "key": "char_via",
+      "role": "24岁，药园与路线赛对手",
+      "looks": "黑卷发、暖金护目镜、剪裁工装；强在路线推演，讨厌贡献被夺走",
+      "bio": "24岁，药园与路线赛对手。黑卷发、暖金护目镜、剪裁工装；强在路线推演，讨厌贡献被夺走",
+      "romanceable": false,
+      "art": "/art/official/star-bell-academy-v1/char_via.png"
+    },
+    {
+      "name": "奥黛尔",
+      "gender": "f",
+      "age": 49,
+      "key": "char_odelle",
+      "role": "49岁，照护教师",
+      "looks": "银灰卷发、学院医护制服；能主持照护流程，不能代替学生签名",
+      "bio": "49岁，照护教师。银灰卷发、学院医护制服；能主持照护流程，不能代替学生签名",
+      "romanceable": false,
+      "art": "/art/official/star-bell-academy-v1/char_odelle.png"
+    },
+    {
+      "name": "艾琳",
+      "gender": "f",
+      "age": 43,
+      "key": "char_eileen",
+      "role": "43岁，赛事赞助顾问",
+      "looks": "栗发低髻、精致深蓝披肩；保住资助的动机真实，为隐瞒与重启承担责任",
+      "bio": "43岁，赛事赞助顾问。栗发低髻、精致深蓝披肩；保住资助的动机真实，为隐瞒与重启承担责任",
+      "romanceable": false,
+      "art": "/art/official/star-bell-academy-v1/char_eileen.png"
+    },
+    {
+      "name": "奈芙",
+      "gender": "f",
+      "age": 39,
+      "key": "char_neve",
+      "role": "39岁，灵界守钟人",
+      "looks": "深蓝卷发、淡银斗篷、双岸钟徽；负责灵界侧撤离与授权，掌握自身辖域的停手权",
+      "bio": "39岁，灵界守钟人。深蓝卷发、淡银斗篷、双岸钟徽；负责灵界侧撤离与授权，掌握自身辖域的停手权",
+      "romanceable": false,
+      "art": "/art/official/star-bell-academy-v1/char_neve.png"
+    }
+  ],
+  "player": "艾拉·维恩",
+  "player_age": 24,
+  "you": "你是24岁的成年女性精灵艾拉·维恩，星铃学院转学生，要完成照护实修和双冠赛，保住助学名额。职业、学业和恋爱分别决定。",
+  "assets": {
+    "cover_bell": "/art/official/star-bell-academy-v1/cover_bell.png",
+    "char_ella": "/art/official/star-bell-academy-v1/char_ella.png",
+    "char_celine": "/art/official/star-bell-academy-v1/char_celine.png",
+    "char_via": "/art/official/star-bell-academy-v1/char_via.png",
+    "char_eileen": "/art/official/star-bell-academy-v1/char_eileen.png",
+    "char_neve": "/art/official/star-bell-academy-v1/char_neve.png",
+    "form_bran": "/art/official/star-bell-academy-v1/form_bran.png",
+    "bg_bell_c01s01": "/art/official/star-bell-academy-v1/bg_bell_c01s01.jpg",
+    "bg_bell_c01s02": "/art/official/star-bell-academy-v1/bg_bell_c01s02.jpg",
+    "bg_bell_c01s03": "/art/official/star-bell-academy-v1/bg_bell_c01s03.jpg",
+    "bg_bell_c02s01": "/art/official/star-bell-academy-v1/bg_bell_c02s01.jpg",
+    "bg_bell_c02_training": "/art/official/star-bell-academy-v1/bg_bell_c02_training.jpg",
+    "bg_bell_c02s02": "/art/official/star-bell-academy-v1/bg_bell_c02s02.jpg",
+    "hl_bell_02": "/art/official/star-bell-academy-v1/hl_bell_02.jpg",
+    "bg_bell_c02s03": "/art/official/star-bell-academy-v1/bg_bell_c02s03.jpg",
+    "bg_bell_c03s01": "/art/official/star-bell-academy-v1/bg_bell_c03s01.jpg",
+    "bg_bell_c03s02": "/art/official/star-bell-academy-v1/bg_bell_c03s02.jpg",
+    "hl_bell_03": "/art/official/star-bell-academy-v1/hl_bell_03.jpg",
+    "bg_bell_c03s03": "/art/official/star-bell-academy-v1/bg_bell_c03s03.jpg",
+    "bg_bell_c04s01": "/art/official/star-bell-academy-v1/bg_bell_c04s01.jpg",
+    "bg_bell_c04s02": "/art/official/star-bell-academy-v1/bg_bell_c04s02.jpg",
+    "hl_bell_04": "/art/official/star-bell-academy-v1/hl_bell_04.jpg",
+    "bg_bell_c04s03": "/art/official/star-bell-academy-v1/bg_bell_c04s03.jpg",
+    "bg_bell_c05s01": "/art/official/star-bell-academy-v1/bg_bell_c05s01.jpg",
+    "bg_bell_c05_training": "/art/official/star-bell-academy-v1/bg_bell_c05_training.jpg",
+    "bg_bell_c05s02": "/art/official/star-bell-academy-v1/bg_bell_c05s02.jpg",
+    "bg_bell_c05s03": "/art/official/star-bell-academy-v1/bg_bell_c05s03.jpg",
+    "bg_bell_c06s01": "/art/official/star-bell-academy-v1/bg_bell_c06s01.jpg",
+    "bg_bell_c06_training": "/art/official/star-bell-academy-v1/bg_bell_c06_training.jpg",
+    "bg_bell_c06s02": "/art/official/star-bell-academy-v1/bg_bell_c06s02.jpg",
+    "bg_bell_c06s03": "/art/official/star-bell-academy-v1/bg_bell_c06s03.jpg",
+    "bg_bell_c07s01": "/art/official/star-bell-academy-v1/bg_bell_c07s01.jpg",
+    "bg_bell_c07s02": "/art/official/star-bell-academy-v1/bg_bell_c07s02.jpg",
+    "bg_bell_c07s03": "/art/official/star-bell-academy-v1/bg_bell_c07s03.jpg",
+    "bg_bell_c08s01": "/art/official/star-bell-academy-v1/bg_bell_c08s01.jpg",
+    "bg_bell_c08s02": "/art/official/star-bell-academy-v1/bg_bell_c08s02.jpg",
+    "bg_bell_c08s03": "/art/official/star-bell-academy-v1/bg_bell_c08s03.jpg",
+    "bg_bell_c09s01": "/art/official/star-bell-academy-v1/bg_bell_c09s01.jpg",
+    "bg_bell_c09s02": "/art/official/star-bell-academy-v1/bg_bell_c09s02.jpg",
+    "bg_bell_c09_training": "/art/official/star-bell-academy-v1/bg_bell_c09_training.jpg",
+    "bg_bell_c09s03": "/art/official/star-bell-academy-v1/bg_bell_c09s03.jpg",
+    "bg_bell_c10s01": "/art/official/star-bell-academy-v1/bg_bell_c10s01.jpg",
+    "bg_bell_c10s02": "/art/official/star-bell-academy-v1/bg_bell_c10s02.jpg",
+    "bg_bell_c10s03": "/art/official/star-bell-academy-v1/bg_bell_c10s03.jpg",
+    "bg_bell_c11s01": "/art/official/star-bell-academy-v1/bg_bell_c11s01.jpg",
+    "bg_bell_c11_training": "/art/official/star-bell-academy-v1/bg_bell_c11_training.jpg",
+    "bg_bell_c11s02": "/art/official/star-bell-academy-v1/bg_bell_c11s02.jpg",
+    "bg_bell_c11s03": "/art/official/star-bell-academy-v1/bg_bell_c11s03.jpg",
+    "bg_bell_c12s01": "/art/official/star-bell-academy-v1/bg_bell_c12s01.jpg",
+    "bg_bell_c12s02": "/art/official/star-bell-academy-v1/bg_bell_c12s02.jpg",
+    "hl_bell_12": "/art/official/star-bell-academy-v1/hl_bell_12.jpg",
+    "bg_bell_c12s03": "/art/official/star-bell-academy-v1/bg_bell_c12s03.jpg",
+    "bg_bell_c13s01": "/art/official/star-bell-academy-v1/bg_bell_c13s01.jpg",
+    "bg_bell_c13s02": "/art/official/star-bell-academy-v1/bg_bell_c13s02.jpg",
+    "bg_bell_c13s03": "/art/official/star-bell-academy-v1/bg_bell_c13s03.jpg",
+    "bg_bell_c16s01": "/art/official/star-bell-academy-v1/bg_bell_c16s01.jpg",
+    "bg_bell_c16s02": "/art/official/star-bell-academy-v1/bg_bell_c16s02.jpg",
+    "hl_bell_16": "/art/official/star-bell-academy-v1/hl_bell_16.jpg",
+    "bg_bell_c16s03": "/art/official/star-bell-academy-v1/bg_bell_c16s03.jpg",
+    "bg_bell_c17s01": "/art/official/star-bell-academy-v1/bg_bell_c17s01.jpg",
+    "bg_bell_c17s02": "/art/official/star-bell-academy-v1/bg_bell_c17s02.jpg",
+    "hl_bell_17": "/art/official/star-bell-academy-v1/hl_bell_17.png",
+    "bg_bell_c17s03": "/art/official/star-bell-academy-v1/bg_bell_c17s03.jpg",
+    "bg_bell_c18s01": "/art/official/star-bell-academy-v1/bg_bell_c18s01.jpg",
+    "bg_bell_c18s02": "/art/official/star-bell-academy-v1/bg_bell_c18s02.jpg",
+    "hl_bell_18": "/art/official/star-bell-academy-v1/hl_bell_18.jpg",
+    "bg_bell_c18s03": "/art/official/star-bell-academy-v1/bg_bell_c18s03.jpg",
+    "bg_bell_c14s01": "/art/official/star-bell-academy-v1/bg_bell_c14s01.jpg",
+    "bg_bell_c14s02": "/art/official/star-bell-academy-v1/bg_bell_c14s02.jpg",
+    "hl_bell_14": "/art/official/star-bell-academy-v1/hl_bell_14.jpg",
+    "bg_bell_c14s03": "/art/official/star-bell-academy-v1/bg_bell_c14s03.jpg",
+    "bg_bell_c15s01": "/art/official/star-bell-academy-v1/bg_bell_c15s01.jpg",
+    "bg_bell_c15s02": "/art/official/star-bell-academy-v1/bg_bell_c15s02.jpg",
+    "hl_bell_15": "/art/official/star-bell-academy-v1/hl_bell_15.jpg",
+    "bg_bell_c15s03": "/art/official/star-bell-academy-v1/bg_bell_c15s03.jpg",
+    "ending_bell_bran": "/art/official/star-bell-academy-v1/ending_bell_bran.jpg",
+    "ending_bell_lorne": "/art/official/star-bell-academy-v1/ending_bell_lorne.jpg",
+    "ending_bell_leon": "/art/official/star-bell-academy-v1/ending_bell_leon.jpg",
+    "ending_bell_open": "/art/official/star-bell-academy-v1/ending_bell_open.jpg",
+    "ending_bell_solo": "/art/official/star-bell-academy-v1/ending_bell_solo.jpg",
+    "prop_bell_02": "/art/official/star-bell-academy-v1/prop_bell_02.png",
+    "prop_bell_03": "/art/official/star-bell-academy-v1/prop_bell_03.png",
+    "prop_bell_04": "/art/official/star-bell-academy-v1/prop_bell_04.png",
+    "char_bran": "/art/official/star-bell-academy-v1/char_bran.png",
+    "char_lorne": "/art/official/star-bell-academy-v1/char_lorne.png",
+    "char_leon": "/art/official/star-bell-academy-v1/char_leon.png",
+    "char_odelle": "/art/official/star-bell-academy-v1/char_odelle.png",
+    "form_lorne": "/art/official/star-bell-academy-v1/form_lorne.png",
+    "form_leon": "/art/official/star-bell-academy-v1/form_leon.png",
+    "hl_bell_07": "/art/official/star-bell-academy-v1/hl_bell_07.png",
+    "prop_bell_01": "/art/official/star-bell-academy-v1/prop_bell_01.png",
+    "prop_bell_05": "/art/official/star-bell-academy-v1/prop_bell_05.png",
+    "prop_bell_06": "/art/official/star-bell-academy-v1/prop_bell_06.png",
+    "cover": "/art/official/star-bell-academy-v1/cover_bell.png",
+    "poster": "/art/official/star-bell-academy-v1/cover_bell.png",
+    "native_v2": true,
+    "leads": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "scene_present": {
+      "bg_bell_c01s03": [
+        "奥黛尔"
+      ],
+      "bg_bell_c01s02": [
+        "布兰",
+        "奥黛尔"
+      ],
+      "bg_bell_c01s01": [
+        "瑟琳",
+        "奥黛尔"
+      ],
+      "bg_bell_c02s03": [
+        "布兰"
+      ],
+      "bg_bell_c02s02": [
+        "布兰"
+      ],
+      "bg_bell_c02_training": [
+        "布兰",
+        "奥黛尔"
+      ],
+      "bg_bell_c02s01": [
+        "布兰",
+        "奥黛尔"
+      ],
+      "bg_bell_c03s03": [
+        "洛恩",
+        "薇娅"
+      ],
+      "bg_bell_c03s02": [
+        "洛恩"
+      ],
+      "bg_bell_c03s01": [
+        "洛恩",
+        "薇娅"
+      ],
+      "bg_bell_c04s03": [
+        "莱昂",
+        "瑟琳"
+      ],
+      "bg_bell_c04s02": [
+        "莱昂"
+      ],
+      "bg_bell_c04s01": [
+        "莱昂",
+        "瑟琳"
+      ],
+      "bg_bell_c05s03": [
+        "莱昂",
+        "瑟琳"
+      ],
+      "bg_bell_c05s02": [
+        "洛恩"
+      ],
+      "bg_bell_c05_training": [
+        "布兰",
+        "瑟琳"
+      ],
+      "bg_bell_c05s01": [
+        "布兰",
+        "薇娅"
+      ],
+      "bg_bell_c06s03": [
+        "薇娅"
+      ],
+      "bg_bell_c06s02": [
+        "洛恩"
+      ],
+      "bg_bell_c06_training": [
+        "洛恩",
+        "薇娅"
+      ],
+      "bg_bell_c06s01": [
+        "洛恩",
+        "薇娅"
+      ],
+      "bg_bell_c07s03": [
+        "奥黛尔"
+      ],
+      "bg_bell_c07s02": [
+        "瑟琳",
+        "薇娅"
+      ],
+      "bg_bell_c07s01": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c08s03": [
+        "瑟琳",
+        "奥黛尔"
+      ],
+      "bg_bell_c08s02": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c08s01": [
+        "瑟琳",
+        "艾琳"
+      ],
+      "bg_bell_c09s03": [
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c09_training": [
+        "莱昂",
+        "奥黛尔"
+      ],
+      "bg_bell_c09s02": [
+        "布兰",
+        "奥黛尔"
+      ],
+      "bg_bell_c09s01": [
+        "布兰",
+        "莱昂"
+      ],
+      "bg_bell_c10s03": [
+        "瑟琳",
+        "艾琳"
+      ],
+      "bg_bell_c10s02": [
+        "薇娅"
+      ],
+      "bg_bell_c10s01": [
+        "瑟琳"
+      ],
+      "bg_bell_c11s03": [
+        "瑟琳",
+        "奥黛尔"
+      ],
+      "bg_bell_c11s02": [
+        "布兰",
+        "薇娅"
+      ],
+      "bg_bell_c11_training": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c11s01": [
+        "莱昂",
+        "瑟琳"
+      ],
+      "bg_bell_c12s03": [
+        "瑟琳",
+        "薇娅"
+      ],
+      "bg_bell_c12s02": [
+        "布兰",
+        "洛恩"
+      ],
+      "bg_bell_c12s01": [
+        "莱昂",
+        "艾琳"
+      ],
+      "bg_bell_c13s03": [
+        "瑟琳",
+        "薇娅"
+      ],
+      "bg_bell_c13s02": [
+        "奥黛尔",
+        "艾琳"
+      ],
+      "bg_bell_c13s01": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c16s03": [
+        "布兰",
+        "奈芙"
+      ],
+      "bg_bell_c16s02": [
+        "洛恩",
+        "奈芙"
+      ],
+      "bg_bell_c16s01": [
+        "洛恩",
+        "奈芙"
+      ],
+      "bg_bell_c17s03": [
+        "莱昂",
+        "奈芙"
+      ],
+      "bg_bell_c17s02": [
+        "洛恩",
+        "薇娅"
+      ],
+      "bg_bell_c17s01": [
+        "布兰",
+        "瑟琳"
+      ],
+      "bg_bell_c18s03": [
+        "奥黛尔",
+        "奈芙"
+      ],
+      "bg_bell_c18s02": [
+        "洛恩",
+        "莱昂",
+        "瑟琳"
+      ],
+      "bg_bell_c18s01": [
+        "布兰",
+        "奈芙"
+      ],
+      "bg_bell_c14s03": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c14s02": [
+        "薇娅",
+        "艾琳"
+      ],
+      "bg_bell_c14s01": [
+        "瑟琳",
+        "奥黛尔"
+      ],
+      "bg_bell_c15s03": [
+        "奥黛尔"
+      ],
+      "bg_bell_c15s02": [
+        "布兰",
+        "洛恩",
+        "莱昂"
+      ],
+      "bg_bell_c15s01": [
+        "瑟琳",
+        "薇娅"
+      ]
+    },
+    "endings": {
+      "A": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "D": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      },
+      "E": {
+        "t": {
+          "zh": "这一程完成，未来由你继续",
+          "en": "A Chapter Ends, Your Life Continues"
+        }
+      }
+    },
+    "char_布兰": "/art/official/star-bell-academy-v1/char_bran_avatar.jpg",
+    "char_洛恩": "/art/official/star-bell-academy-v1/char_lorne_avatar.jpg",
+    "char_莱昂": "/art/official/star-bell-academy-v1/char_leon_avatar.jpg",
+    "char_瑟琳": "/art/official/star-bell-academy-v1/char_celine_avatar.jpg",
+    "char_薇娅": "/art/official/star-bell-academy-v1/char_via_avatar.jpg",
+    "char_奥黛尔": "/art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
+    "char_艾琳": "/art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
+    "char_奈芙": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg"
+  },
+  "chapters": 18,
+  "scene_declarations": 59,
+  "logical_scenes": 59,
+  "games": [
+    {
+      "id": "g_bell_c01_s3",
+      "zh": "现场核对·认养复核台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．兽医核查伤势。布兰看过临时照护条件，按下同意印记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：兽医核查伤势。布兰看过临时照护条件，按下同意印记。"
+      }
+    },
+    {
+      "id": "g_bell_c01_s1",
+      "zh": "现场核对·精灵学院认养厅",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．你是艾拉，24岁，精灵学院的成年转学生。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：你是艾拉，24岁，精灵学院的成年转学生。"
+      }
+    },
+    {
+      "id": "g_bell_c02_s4",
+      "zh": "现场核对·空练习廊",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．照护登记仍由医师管理，双方已各存一份。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：照护登记仍由医师管理，双方已各存一份。"
+      }
+    },
+    {
+      "id": "g_bell_c02_s1",
+      "zh": "现场核对·休养舍清晨",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．布兰先获得独立休养位，问询安排在复查后。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：布兰先获得独立休养位，问询安排在复查后。"
+      }
+    },
+    {
+      "id": "g_bell_c03_s3",
+      "zh": "现场核对·器材分发室",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．器材分发室是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：器材分发室是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c03_s1",
+      "zh": "现场核对·镜面药园",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．红狐叼来一张更正纸条，指向真正的药园出口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：红狐叼来一张更正纸条，指向真正的药园出口。"
+      }
+    },
+    {
+      "id": "g_bell_c04_s3",
+      "zh": "现场核对·金穹空看台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．他接受一次单项联合训练，赛季名册照程序另审。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：他接受一次单项联合训练，赛季名册照程序另审。"
+      }
+    },
+    {
+      "id": "g_bell_c04_s1",
+      "zh": "现场核对·金穹试炼场",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．洛恩提供原件，薇娅记录发放偏差。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：洛恩提供原件，薇娅记录发放偏差。"
+      }
+    },
+    {
+      "id": "g_bell_c05_s4",
+      "zh": "现场核对·阶梯广场",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．两榜正式拆开，你的组取得资格分。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：两榜正式拆开，你的组取得资格分。"
+      }
+    },
+    {
+      "id": "g_bell_c05_s1",
+      "zh": "现场核对·晴庭训练区",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．照护榜要求恢复与信任，观赛榜却只记戏剧效果。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：照护榜要求恢复与信任，观赛榜却只记戏剧效果。"
+      }
+    },
+    {
+      "id": "g_bell_c06_s4",
+      "zh": "现场核对·登记柜台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．两个组独立找到真门，复核路线通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：两个组独立找到真门，复核路线通过。"
+      }
+    },
+    {
+      "id": "g_bell_c06_s1",
+      "zh": "现场核对·浮桥图书塔",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：观众仍可投人气，资格赛只采用可查的实修指标。"
+      }
+    },
+    {
+      "id": "g_bell_c07_s3",
+      "zh": "现场核对·独立露台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。"
+      }
+    },
+    {
+      "id": "g_bell_c07_s1",
+      "zh": "现场核对·暖灯露台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．暖灯露台是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：暖灯露台是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c08_s3",
+      "zh": "现场核对·旁听席出口",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．见证与原件经校方独立核实，指控撤销。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：见证与原件经校方独立核实，指控撤销。"
+      }
+    },
+    {
+      "id": "g_bell_c08_s1",
+      "zh": "现场核对·公开听证室",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．扣分规则被暂存质疑，伤者隐私进入密封档案。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：扣分规则被暂存质疑，伤者隐私进入密封档案。"
+      }
+    },
+    {
+      "id": "g_bell_c09_s4",
+      "zh": "现场核对·星池柳岸",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．三人均已能独立退出搭档协议，比赛名额互不绑定。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：三人均已能独立退出搭档协议，比赛名额互不绑定。"
+      }
+    },
+    {
+      "id": "g_bell_c09_s1",
+      "zh": "现场核对·野外实习桥",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．旧誓离开选手控制台，委员会公开受理。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：旧誓离开选手控制台，委员会公开受理。"
+      }
+    },
+    {
+      "id": "g_bell_c10_s3",
+      "zh": "现场核对·往届纪念廊",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．往届纪念廊是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：往届纪念廊是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c10_s1",
+      "zh": "现场核对·瑟琳的筹备间",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．赛场公告撤销指控，公开更正与密封原件分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：赛场公告撤销指控，公开更正与密封原件分开。"
+      }
+    },
+    {
+      "id": "g_bell_c11_s4",
+      "zh": "现场核对·候场间",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．瑟琳领到速度项第一，你的队凭防护得分进入总评。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：瑟琳领到速度项第一，你的队凭防护得分进入总评。"
+      }
+    },
+    {
+      "id": "g_bell_c11_s1",
+      "zh": "现场核对·银沙竞技场",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：观众仍可投人气，资格赛只采用可查的实修指标。"
+      }
+    },
+    {
+      "id": "g_bell_c12_s3",
+      "zh": "现场核对·星门值守台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．两队报告一致，疏散点完成全部编号核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：两队报告一致，疏散点完成全部编号核验。"
+      }
+    },
+    {
+      "id": "g_bell_c12_s1",
+      "zh": "现场核对·赛场外环",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．资格分与耗损表一起提交，队友保留决赛恢复时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：资格分与耗损表一起提交，队友保留决赛恢复时间。"
+      }
+    },
+    {
+      "id": "g_bell_c13_s3",
+      "zh": "现场核对·星池观测楼",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．星门停止读取临时照护印形，备用引导正常。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：星门停止读取临时照护印形，备用引导正常。"
+      }
+    },
+    {
+      "id": "g_bell_c13_s1",
+      "zh": "现场核对·备用通廊",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．现场名单及时交给外院，你接收隔离审签。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：现场名单及时交给外院，你接收隔离审签。"
+      }
+    },
+    {
+      "id": "g_bell_c14_s3",
+      "zh": "现场核对·灵界第一渡村",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．灵界第一渡村是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：灵界第一渡村是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c14_s1",
+      "zh": "现场核对·星池背面",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．布兰等人的停手权写入新制度，参与者取得实际工时记录。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：布兰等人的停手权写入新制度，参与者取得实际工时记录。"
+      }
+    },
+    {
+      "id": "g_bell_c15_s3",
+      "zh": "现场核对·双界钟架",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．双界钟架是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：双界钟架是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c15_s1",
+      "zh": "现场核对·学院返照庭",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．学院开放临时客房，奈芙负责本界同意与登记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：学院开放临时客房，奈芙负责本界同意与登记。"
+      }
+    },
+    {
+      "id": "g_bell_c16_s3",
+      "zh": "现场核对·星铃交界塔",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．星铃交界塔是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：星铃交界塔是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c16_s1",
+      "zh": "现场核对·灵界潮岸",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．实际解锁的技能进入主站，瑟琳与奈芙接替过载者。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：实际解锁的技能进入主站，瑟琳与奈芙接替过载者。"
+      }
+    },
+    {
+      "id": "g_bell_c17_s3",
+      "zh": "现场核对·奖后庭院",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．奖后庭院是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：奖后庭院是当前会面的地点。"
+      }
+    },
+    {
+      "id": "g_bell_c17_s1",
+      "zh": "现场核对·拱顶授勋台",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．双界各保留一把管理钥匙，开放与暂停都要两岸复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：双界各保留一把管理钥匙，开放与暂停都要两岸复核。"
+      }
+    },
+    {
+      "id": "g_bell_c18_s3",
+      "zh": "现场核对·学院门前",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．你拿到通知书、课程钥和留有休息日的日历。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：你拿到通知书、课程钥和留有休息日的日历。"
+      }
+    },
+    {
+      "id": "g_bell_c18_s1",
+      "zh": "现场核对·清晨训练场",
+      "en": "Scene Check",
+      "tpl": "journey_checks",
+      "spec": {
+        "question": "哪一项有当前现场已展示的信息支持？",
+        "options": "1．学院公布轮值，三位同伴可自愿参与。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+        "answer": "1：学院公布轮值，三位同伴可自愿参与。"
+      }
+    }
+  ],
+  "endings": {
+    "bran": "布兰用人形赴约，带来一把他自己留下的工作钥匙。他想约下周休息日见面，等你选地点。",
+    "lorne": "洛恩用人形在月台等你。他把两张票放在桌上，问你想坐下一班，还是坐在这儿多聊十分钟。",
+    "leon": "莱昂用人形站在空看台下。他摘下队长徽章，问你这一回想跟他并肩走到哪里。",
+    "open": "你们把邀约延到赛季之后，各自完成见习和比赛，保留可再次见面的联系方式。",
+    "solo": "你把守护奖章别上工作服，带第一堂课的新生去重新认识认养大厅最底层的灯。"
+  },
+  "ending_keys": [
+    "bran",
+    "lorne",
+    "leon"
+  ],
+  "choices": [
+    {
+      "chapter": 1,
+      "intent": "请医师见证后走安静通道",
+      "flags": [
+        "quiet_den"
+      ]
+    },
+    {
+      "chapter": 1,
+      "intent": "在公开台把期限和退出条款读清",
+      "flags": [
+        "public_den"
+      ]
+    },
+    {
+      "chapter": 2,
+      "intent": "先按布兰意愿调整暖垫与铃声，再请他说明停手信号",
+      "flags": [
+        "care_bear"
+      ]
+    },
+    {
+      "chapter": 2,
+      "intent": "提交异常扣分复核，同时保留布兰匿名",
+      "flags": [
+        "bear_anonymous"
+      ]
+    },
+    {
+      "chapter": 2,
+      "intent": "经布兰明确同意共同具名申诉",
+      "flags": [
+        "bear_named"
+      ]
+    },
+    {
+      "chapter": 3,
+      "intent": "与洛恩同查并邀请薇娅独立见证",
+      "flags": [
+        "fox_witness"
+      ]
+    },
+    {
+      "chapter": 3,
+      "intent": "将两份图交给校方，约洛恩另就失物单谈",
+      "flags": [
+        "fox_private"
+      ]
+    },
+    {
+      "chapter": 4,
+      "intent": "支持暂停并以安全委员会复核旧誓",
+      "flags": [
+        "lion_safety"
+      ]
+    },
+    {
+      "chapter": 4,
+      "intent": "与瑟琳共同递交缺签原件并申请重签",
+      "flags": [
+        "lion_joint"
+      ]
+    },
+    {
+      "chapter": 5,
+      "intent": "按砂线变化发出停手信号，确认布兰本人同意再完成短盾",
+      "flags": [
+        "skill_bear"
+      ]
+    },
+    {
+      "chapter": 5,
+      "intent": "保留两榜并公布评价依据",
+      "flags": [
+        "two_boards"
+      ]
+    },
+    {
+      "chapter": 5,
+      "intent": "要求旧成绩重新算分并给所有组申诉",
+      "flags": [
+        "recount_rank"
+      ]
+    },
+    {
+      "chapter": 6,
+      "intent": "用第二声与另一名观察者的确认找出真门",
+      "flags": [
+        "skill_fox"
+      ]
+    },
+    {
+      "chapter": 6,
+      "intent": "先让全队口述标记再过真门",
+      "flags": [
+        "fox_team"
+      ]
+    },
+    {
+      "chapter": 6,
+      "intent": "分成两组验证门框并采用短路线",
+      "flags": [
+        "fox_pairs"
+      ]
+    },
+    {
+      "chapter": 7,
+      "intent": "邀请玩家点名的一位成年同伴短舞",
+      "flags": [
+        "dance_invite"
+      ]
+    },
+    {
+      "chapter": 7,
+      "intent": "独自听乐或与女性同学交谈",
+      "flags": [
+        "dance_own"
+      ]
+    },
+    {
+      "chapter": 8,
+      "intent": "申请公开更正并遮盖医疗信息",
+      "flags": [
+        "audit_public"
+      ]
+    },
+    {
+      "chapter": 8,
+      "intent": "先封存个人证词，公开调查流程",
+      "flags": [
+        "audit_sealed"
+      ]
+    },
+    {
+      "chapter": 9,
+      "intent": "画出一段导向与一段回息区并请莱昂自选练习节奏",
+      "flags": [
+        "skill_lion"
+      ]
+    },
+    {
+      "chapter": 9,
+      "intent": "只确认实习职责，把私人答复留到赛后",
+      "flags": [
+        "independent_first"
+      ]
+    },
+    {
+      "chapter": 9,
+      "intent": "分别回应想了解的对象并可明确拒绝",
+      "flags": [
+        "personal_reply"
+      ]
+    },
+    {
+      "chapter": 10,
+      "intent": "和瑟琳共同交正式保护申请",
+      "flags": [
+        "rival_alliance"
+      ]
+    },
+    {
+      "chapter": 10,
+      "intent": "由薇娅独立提交审计，受影响队伍侧面见证",
+      "flags": [
+        "rival_audit"
+      ]
+    },
+    {
+      "chapter": 11,
+      "intent": "按三人的状态安排轮休和一次无负担补练",
+      "flags": [
+        "rest_plan"
+      ]
+    },
+    {
+      "chapter": 11,
+      "intent": "保住防护强项并公布完整耗损",
+      "flags": [
+        "keep_guard"
+      ]
+    },
+    {
+      "chapter": 11,
+      "intent": "轮换队员，用备用方案追回部分精度分",
+      "flags": [
+        "rotate_guard"
+      ]
+    },
+    {
+      "chapter": 12,
+      "intent": "先安排瑟琳带队去外院，你留守授权台",
+      "flags": [
+        "gate_station"
+      ]
+    },
+    {
+      "chapter": 12,
+      "intent": "自己护送外院接诊，由瑟琳留守授权台",
+      "flags": [
+        "gate_yard"
+      ]
+    },
+    {
+      "chapter": 13,
+      "intent": "隔离后完成现场复盘再恢复训练",
+      "flags": [
+        "gate_review"
+      ]
+    },
+    {
+      "chapter": 13,
+      "intent": "委托独立组复盘，优先接回受惊灵兽",
+      "flags": [
+        "gate_rehab"
+      ]
+    },
+    {
+      "chapter": 14,
+      "intent": "与奈芙同编两岸分流名单，接收愿意跨界的人",
+      "flags": [
+        "realm_receive"
+      ]
+    },
+    {
+      "chapter": 14,
+      "intent": "先替灵界开往高地的路线，学院保留跨界通道",
+      "flags": [
+        "realm_highground"
+      ]
+    },
+    {
+      "chapter": 15,
+      "intent": "由已通过复测的伙伴主站，双界班组轮换",
+      "flags": [
+        "guard_direct"
+      ]
+    },
+    {
+      "chapter": 15,
+      "intent": "由两岸熟练守望组担任主站，你负责界线和编排",
+      "flags": [
+        "guard_rotate"
+      ]
+    },
+    {
+      "chapter": 16,
+      "intent": "与灵界共同保留白天开放的渡口",
+      "flags": [
+        "covenant_crossing"
+      ]
+    },
+    {
+      "chapter": 16,
+      "intent": "先休养一季，只保留医护和通信通道",
+      "flags": [
+        "covenant_recovery"
+      ]
+    },
+    {
+      "chapter": 17,
+      "intent": "接受奖章并组建面向全院的开放照护班",
+      "flags": [
+        "award_open_clinic"
+      ]
+    },
+    {
+      "chapter": 17,
+      "intent": "接受奖章并留出毕业实习或休整时间",
+      "flags": [
+        "award_own_clinic"
+      ]
+    },
+    {
+      "chapter": 18,
+      "intent": "明确约一位成年化形同伴确认恋爱意愿",
+      "flags": [
+        "bond_romance_intent"
+      ]
+    },
+    {
+      "chapter": 18,
+      "intent": "暂缓关系或选择独立毕业计划",
+      "flags": [
+        "bond_own_way"
+      ]
+    }
+  ]
+}

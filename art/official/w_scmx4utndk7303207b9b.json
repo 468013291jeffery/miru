@@ -1,0 +1,376 @@
+{
+  "cover_bell": "/art/official/star-bell-academy-v1/cover_bell.png",
+  "char_ella": "/art/official/star-bell-academy-v1/char_ella.png",
+  "char_celine": "/art/official/star-bell-academy-v1/char_celine.png",
+  "char_via": "/art/official/star-bell-academy-v1/char_via.png",
+  "char_eileen": "/art/official/star-bell-academy-v1/char_eileen.png",
+  "char_neve": "/art/official/star-bell-academy-v1/char_neve.png",
+  "form_bran": "/art/official/star-bell-academy-v1/form_bran.png",
+  "bg_bell_c01s01": "/art/official/star-bell-academy-v1/bg_bell_c01s01.jpg",
+  "bg_bell_c01s02": "/art/official/star-bell-academy-v1/bg_bell_c01s02.jpg",
+  "bg_bell_c01s03": "/art/official/star-bell-academy-v1/bg_bell_c01s03.jpg",
+  "bg_bell_c02s01": "/art/official/star-bell-academy-v1/bg_bell_c02s01.jpg",
+  "bg_bell_c02_training": "/art/official/star-bell-academy-v1/bg_bell_c02_training.jpg",
+  "bg_bell_c02s02": "/art/official/star-bell-academy-v1/bg_bell_c02s02.jpg",
+  "hl_bell_02": "/art/official/star-bell-academy-v1/hl_bell_02.jpg",
+  "bg_bell_c02s03": "/art/official/star-bell-academy-v1/bg_bell_c02s03.jpg",
+  "bg_bell_c03s01": "/art/official/star-bell-academy-v1/bg_bell_c03s01.jpg",
+  "bg_bell_c03s02": "/art/official/star-bell-academy-v1/bg_bell_c03s02.jpg",
+  "hl_bell_03": "/art/official/star-bell-academy-v1/hl_bell_03.jpg",
+  "bg_bell_c03s03": "/art/official/star-bell-academy-v1/bg_bell_c03s03.jpg",
+  "bg_bell_c04s01": "/art/official/star-bell-academy-v1/bg_bell_c04s01.jpg",
+  "bg_bell_c04s02": "/art/official/star-bell-academy-v1/bg_bell_c04s02.jpg",
+  "hl_bell_04": "/art/official/star-bell-academy-v1/hl_bell_04.jpg",
+  "bg_bell_c04s03": "/art/official/star-bell-academy-v1/bg_bell_c04s03.jpg",
+  "bg_bell_c05s01": "/art/official/star-bell-academy-v1/bg_bell_c05s01.jpg",
+  "bg_bell_c05_training": "/art/official/star-bell-academy-v1/bg_bell_c05_training.jpg",
+  "bg_bell_c05s02": "/art/official/star-bell-academy-v1/bg_bell_c05s02.jpg",
+  "bg_bell_c05s03": "/art/official/star-bell-academy-v1/bg_bell_c05s03.jpg",
+  "bg_bell_c06s01": "/art/official/star-bell-academy-v1/bg_bell_c06s01.jpg",
+  "bg_bell_c06_training": "/art/official/star-bell-academy-v1/bg_bell_c06_training.jpg",
+  "bg_bell_c06s02": "/art/official/star-bell-academy-v1/bg_bell_c06s02.jpg",
+  "bg_bell_c06s03": "/art/official/star-bell-academy-v1/bg_bell_c06s03.jpg",
+  "bg_bell_c07s01": "/art/official/star-bell-academy-v1/bg_bell_c07s01.jpg",
+  "bg_bell_c07s02": "/art/official/star-bell-academy-v1/bg_bell_c07s02.jpg",
+  "bg_bell_c07s03": "/art/official/star-bell-academy-v1/bg_bell_c07s03.jpg",
+  "bg_bell_c08s01": "/art/official/star-bell-academy-v1/bg_bell_c08s01.jpg",
+  "bg_bell_c08s02": "/art/official/star-bell-academy-v1/bg_bell_c08s02.jpg",
+  "bg_bell_c08s03": "/art/official/star-bell-academy-v1/bg_bell_c08s03.jpg",
+  "bg_bell_c09s01": "/art/official/star-bell-academy-v1/bg_bell_c09s01.jpg",
+  "bg_bell_c09s02": "/art/official/star-bell-academy-v1/bg_bell_c09s02.jpg",
+  "bg_bell_c09_training": "/art/official/star-bell-academy-v1/bg_bell_c09_training.jpg",
+  "bg_bell_c09s03": "/art/official/star-bell-academy-v1/bg_bell_c09s03.jpg",
+  "bg_bell_c10s01": "/art/official/star-bell-academy-v1/bg_bell_c10s01.jpg",
+  "bg_bell_c10s02": "/art/official/star-bell-academy-v1/bg_bell_c10s02.jpg",
+  "bg_bell_c10s03": "/art/official/star-bell-academy-v1/bg_bell_c10s03.jpg",
+  "bg_bell_c11s01": "/art/official/star-bell-academy-v1/bg_bell_c11s01.jpg",
+  "bg_bell_c11_training": "/art/official/star-bell-academy-v1/bg_bell_c11_training.jpg",
+  "bg_bell_c11s02": "/art/official/star-bell-academy-v1/bg_bell_c11s02.jpg",
+  "bg_bell_c11s03": "/art/official/star-bell-academy-v1/bg_bell_c11s03.jpg",
+  "bg_bell_c12s01": "/art/official/star-bell-academy-v1/bg_bell_c12s01.jpg",
+  "bg_bell_c12s02": "/art/official/star-bell-academy-v1/bg_bell_c12s02.jpg",
+  "hl_bell_12": "/art/official/star-bell-academy-v1/hl_bell_12.jpg",
+  "bg_bell_c12s03": "/art/official/star-bell-academy-v1/bg_bell_c12s03.jpg",
+  "bg_bell_c13s01": "/art/official/star-bell-academy-v1/bg_bell_c13s01.jpg",
+  "bg_bell_c13s02": "/art/official/star-bell-academy-v1/bg_bell_c13s02.jpg",
+  "bg_bell_c13s03": "/art/official/star-bell-academy-v1/bg_bell_c13s03.jpg",
+  "bg_bell_c16s01": "/art/official/star-bell-academy-v1/bg_bell_c16s01.jpg",
+  "bg_bell_c16s02": "/art/official/star-bell-academy-v1/bg_bell_c16s02.jpg",
+  "hl_bell_16": "/art/official/star-bell-academy-v1/hl_bell_16.jpg",
+  "bg_bell_c16s03": "/art/official/star-bell-academy-v1/bg_bell_c16s03.jpg",
+  "bg_bell_c17s01": "/art/official/star-bell-academy-v1/bg_bell_c17s01.jpg",
+  "bg_bell_c17s02": "/art/official/star-bell-academy-v1/bg_bell_c17s02.jpg",
+  "hl_bell_17": "/art/official/star-bell-academy-v1/hl_bell_17.png",
+  "bg_bell_c17s03": "/art/official/star-bell-academy-v1/bg_bell_c17s03.jpg",
+  "bg_bell_c18s01": "/art/official/star-bell-academy-v1/bg_bell_c18s01.jpg",
+  "bg_bell_c18s02": "/art/official/star-bell-academy-v1/bg_bell_c18s02.jpg",
+  "hl_bell_18": "/art/official/star-bell-academy-v1/hl_bell_18.jpg",
+  "bg_bell_c18s03": "/art/official/star-bell-academy-v1/bg_bell_c18s03.jpg",
+  "bg_bell_c14s01": "/art/official/star-bell-academy-v1/bg_bell_c14s01.jpg",
+  "bg_bell_c14s02": "/art/official/star-bell-academy-v1/bg_bell_c14s02.jpg",
+  "hl_bell_14": "/art/official/star-bell-academy-v1/hl_bell_14.jpg",
+  "bg_bell_c14s03": "/art/official/star-bell-academy-v1/bg_bell_c14s03.jpg",
+  "bg_bell_c15s01": "/art/official/star-bell-academy-v1/bg_bell_c15s01.jpg",
+  "bg_bell_c15s02": "/art/official/star-bell-academy-v1/bg_bell_c15s02.jpg",
+  "hl_bell_15": "/art/official/star-bell-academy-v1/hl_bell_15.jpg",
+  "bg_bell_c15s03": "/art/official/star-bell-academy-v1/bg_bell_c15s03.jpg",
+  "ending_bell_bran": "/art/official/star-bell-academy-v1/ending_bell_bran.jpg",
+  "ending_bell_lorne": "/art/official/star-bell-academy-v1/ending_bell_lorne.jpg",
+  "ending_bell_leon": "/art/official/star-bell-academy-v1/ending_bell_leon.jpg",
+  "ending_bell_open": "/art/official/star-bell-academy-v1/ending_bell_open.jpg",
+  "ending_bell_solo": "/art/official/star-bell-academy-v1/ending_bell_solo.jpg",
+  "prop_bell_02": "/art/official/star-bell-academy-v1/prop_bell_02.png",
+  "prop_bell_03": "/art/official/star-bell-academy-v1/prop_bell_03.png",
+  "prop_bell_04": "/art/official/star-bell-academy-v1/prop_bell_04.png",
+  "char_bran": "/art/official/star-bell-academy-v1/char_bran.png",
+  "char_lorne": "/art/official/star-bell-academy-v1/char_lorne.png",
+  "char_leon": "/art/official/star-bell-academy-v1/char_leon.png",
+  "char_odelle": "/art/official/star-bell-academy-v1/char_odelle.png",
+  "form_lorne": "/art/official/star-bell-academy-v1/form_lorne.png",
+  "form_leon": "/art/official/star-bell-academy-v1/form_leon.png",
+  "hl_bell_07": "/art/official/star-bell-academy-v1/hl_bell_07.png",
+  "prop_bell_01": "/art/official/star-bell-academy-v1/prop_bell_01.png",
+  "prop_bell_05": "/art/official/star-bell-academy-v1/prop_bell_05.png",
+  "prop_bell_06": "/art/official/star-bell-academy-v1/prop_bell_06.png",
+  "cover": "/art/official/star-bell-academy-v1/cover_bell.png",
+  "poster": "/art/official/star-bell-academy-v1/cover_bell.png",
+  "native_v2": true,
+  "leads": [
+    "布兰",
+    "洛恩",
+    "莱昂"
+  ],
+  "scene_present": {
+    "bg_bell_c01s03": [
+      "奥黛尔"
+    ],
+    "bg_bell_c01s02": [
+      "布兰",
+      "奥黛尔"
+    ],
+    "bg_bell_c01s01": [
+      "瑟琳",
+      "奥黛尔"
+    ],
+    "bg_bell_c02s03": [
+      "布兰"
+    ],
+    "bg_bell_c02s02": [
+      "布兰"
+    ],
+    "bg_bell_c02_training": [
+      "布兰",
+      "奥黛尔"
+    ],
+    "bg_bell_c02s01": [
+      "布兰",
+      "奥黛尔"
+    ],
+    "bg_bell_c03s03": [
+      "洛恩",
+      "薇娅"
+    ],
+    "bg_bell_c03s02": [
+      "洛恩"
+    ],
+    "bg_bell_c03s01": [
+      "洛恩",
+      "薇娅"
+    ],
+    "bg_bell_c04s03": [
+      "莱昂",
+      "瑟琳"
+    ],
+    "bg_bell_c04s02": [
+      "莱昂"
+    ],
+    "bg_bell_c04s01": [
+      "莱昂",
+      "瑟琳"
+    ],
+    "bg_bell_c05s03": [
+      "莱昂",
+      "瑟琳"
+    ],
+    "bg_bell_c05s02": [
+      "洛恩"
+    ],
+    "bg_bell_c05_training": [
+      "布兰",
+      "瑟琳"
+    ],
+    "bg_bell_c05s01": [
+      "布兰",
+      "薇娅"
+    ],
+    "bg_bell_c06s03": [
+      "薇娅"
+    ],
+    "bg_bell_c06s02": [
+      "洛恩"
+    ],
+    "bg_bell_c06_training": [
+      "洛恩",
+      "薇娅"
+    ],
+    "bg_bell_c06s01": [
+      "洛恩",
+      "薇娅"
+    ],
+    "bg_bell_c07s03": [
+      "奥黛尔"
+    ],
+    "bg_bell_c07s02": [
+      "瑟琳",
+      "薇娅"
+    ],
+    "bg_bell_c07s01": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c08s03": [
+      "瑟琳",
+      "奥黛尔"
+    ],
+    "bg_bell_c08s02": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c08s01": [
+      "瑟琳",
+      "艾琳"
+    ],
+    "bg_bell_c09s03": [
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c09_training": [
+      "莱昂",
+      "奥黛尔"
+    ],
+    "bg_bell_c09s02": [
+      "布兰",
+      "奥黛尔"
+    ],
+    "bg_bell_c09s01": [
+      "布兰",
+      "莱昂"
+    ],
+    "bg_bell_c10s03": [
+      "瑟琳",
+      "艾琳"
+    ],
+    "bg_bell_c10s02": [
+      "薇娅"
+    ],
+    "bg_bell_c10s01": [
+      "瑟琳"
+    ],
+    "bg_bell_c11s03": [
+      "瑟琳",
+      "奥黛尔"
+    ],
+    "bg_bell_c11s02": [
+      "布兰",
+      "薇娅"
+    ],
+    "bg_bell_c11_training": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c11s01": [
+      "莱昂",
+      "瑟琳"
+    ],
+    "bg_bell_c12s03": [
+      "瑟琳",
+      "薇娅"
+    ],
+    "bg_bell_c12s02": [
+      "布兰",
+      "洛恩"
+    ],
+    "bg_bell_c12s01": [
+      "莱昂",
+      "艾琳"
+    ],
+    "bg_bell_c13s03": [
+      "瑟琳",
+      "薇娅"
+    ],
+    "bg_bell_c13s02": [
+      "奥黛尔",
+      "艾琳"
+    ],
+    "bg_bell_c13s01": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c16s03": [
+      "布兰",
+      "奈芙"
+    ],
+    "bg_bell_c16s02": [
+      "洛恩",
+      "奈芙"
+    ],
+    "bg_bell_c16s01": [
+      "洛恩",
+      "奈芙"
+    ],
+    "bg_bell_c17s03": [
+      "莱昂",
+      "奈芙"
+    ],
+    "bg_bell_c17s02": [
+      "洛恩",
+      "薇娅"
+    ],
+    "bg_bell_c17s01": [
+      "布兰",
+      "瑟琳"
+    ],
+    "bg_bell_c18s03": [
+      "奥黛尔",
+      "奈芙"
+    ],
+    "bg_bell_c18s02": [
+      "洛恩",
+      "莱昂",
+      "瑟琳"
+    ],
+    "bg_bell_c18s01": [
+      "布兰",
+      "奈芙"
+    ],
+    "bg_bell_c14s03": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c14s02": [
+      "薇娅",
+      "艾琳"
+    ],
+    "bg_bell_c14s01": [
+      "瑟琳",
+      "奥黛尔"
+    ],
+    "bg_bell_c15s03": [
+      "奥黛尔"
+    ],
+    "bg_bell_c15s02": [
+      "布兰",
+      "洛恩",
+      "莱昂"
+    ],
+    "bg_bell_c15s01": [
+      "瑟琳",
+      "薇娅"
+    ]
+  },
+  "endings": {
+    "A": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "B": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "C": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "D": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "E": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    }
+  },
+  "char_布兰": "/art/official/star-bell-academy-v1/char_bran_avatar.jpg",
+  "char_洛恩": "/art/official/star-bell-academy-v1/char_lorne_avatar.jpg",
+  "char_莱昂": "/art/official/star-bell-academy-v1/char_leon_avatar.jpg",
+  "char_瑟琳": "/art/official/star-bell-academy-v1/char_celine_avatar.jpg",
+  "char_薇娅": "/art/official/star-bell-academy-v1/char_via_avatar.jpg",
+  "char_奥黛尔": "/art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
+  "char_艾琳": "/art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
+  "char_奈芙": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg"
+}
