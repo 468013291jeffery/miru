@@ -3631,3 +3631,29 @@
   window.MIRU_CAST221 = castFromText;
   window.MIRU_CH221 = chaptersFrom;
 })();
+
+/* ===== 2026-12-02 选了「沉浸」回复还是不长（len223）=====
+   老板截图：《星铃学院》回复长度选了「沉浸」、角色状态也开了，回复还是一句一句很短。
+   查到：剧本 / 自由对话里「沉浸」现在只是比「适中」多一档：4～7 条、每条一两句，整轮加起来两百来字，
+         而且提示词里前面还有好几条「每条少于 N 个词」的旧规则，模型照旧写短句。
+   ⇒ 选「沉浸」时，在发给模型的最后加一条「篇幅以这条为准」：6～10 条，整轮约 450～700 字；
+     旁白每条 2～4 句（环境、光线、声音、气味、小动作、身体反应），角色台词每条 2～4 句（有潜台词、停顿、反问）；
+     除了一处刻意的停顿，不写一行就完的短句。仍然不替玩家写动作和感受。
+     这条加在所有其它规则后面（模型最后看到的那一句），不会被前面的长度限制盖掉；回复上限也放宽，免得写一半被截断。 */
+(function () {
+  "use strict";
+  if (typeof SAMPLE !== "function" || typeof SAMPLE.json !== "function") return;
+  const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
+  const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
+  const J0 = SAMPLE.json;
+  SAMPLE.json = function (input, opts) {
+    try {
+      if (isLong() && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(len223)") < 0) {
+        input = input + "\n\n" + RULE;
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3600);
+      }
+    } catch (_) {}
+    return J0.call(this, input, opts);
+  };
+})();
