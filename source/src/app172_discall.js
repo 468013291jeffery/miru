@@ -2945,3 +2945,73 @@
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("button[data-share]")) { try { paint(); } catch (_) {} if (!mine) loadMine().then(() => { try { paint(); } catch (_) {} }); } }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
+
+/* ===== 2026-12-02 云端存档一直没存上（fit211）=====
+   接着查「重新登录后草稿丢失」时发现真正的根：老板账号这台设备要上传的进度有 2.9MB，
+   其中 1.9MB 是「已经装进来的官方剧 / 社区作品」整本剧本（每部 10～66 万字），服务器收不下（413），
+   于是云端存档停在很久以前那一版（ver 68）——每次重新登录，拉回来的就是那一版，之后做的东西全没了。
+   ⇒ 1) 上传云端时，官方剧 / 社区作品只记「作品编号」，不带整本剧本（这些随时能从服务器重新下载）；
+        对话的「回到这里」存档点只留在本机（不上传），对话记录太长时只带最近的部分。整份控制在 80 万字以内，保证能存上。
+      2) 登录拉回进度后：这台设备上本来就有的剧本直接接回去；没有的，在后台按作品编号重新下载，
+        仍然挂在原来那个故事上，原来的对话、进度都接得上。
+      3) 「我的故事」里封面图加载失败时，换成占位图，不再显示破图。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const LIM = 800000;
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const W = c.mine && c.mine.worlds;
+      if (W) Object.keys(W).forEach(id => { const w = W[id]; if (w && w.community && !w.mine && w.pack) { w.pack = null; w._ref211 = w.community; } });
+      Object.values(c.threads || {}).forEach(th => { if (th && th.cps) delete th.cps; });
+      let n = JSON.stringify(c).length;
+      for (const keep of [60, 30, 12]) {
+        if (n <= LIM) break;
+        Object.values(c.threads || {}).forEach(th => { if (th && Array.isArray(th.msgs) && th.msgs.length > keep) th.msgs = th.msgs.slice(-keep); });
+        n = JSON.stringify(c).length;
+      }
+      if (n > LIM) { delete c.daily; delete c.off94L; delete c._dataGap; delete c._voiceLog; delete c._pkTrace; }
+    } catch (_) {}
+    return c;
+  };
+  async function rehydrate() {
+    const W = (S.mine && S.mine.worlds) || {};
+    const need = Object.keys(W).filter(id => { const w = W[id]; return w && w._ref211 && !w.pack; });
+    for (const wid of need) {
+      const w = W[wid], cid = w._ref211;
+      try {
+        S.off76 = S.off76 || {};
+        const old = S.off76[cid]; delete S.off76[cid];
+        const nw = await installWork(cid);
+        if (nw && nw !== wid && S.mine.worlds[nw] && S.mine.worlds[nw].pack) {
+          w.pack = S.mine.worlds[nw].pack; delete w._ref211;
+          delete S.mine.worlds[nw];
+          S.off76[cid] = Object.assign({}, S.off76[cid] || old || {}, { wid });
+        } else if (old) S.off76[cid] = old;
+      } catch (_) {}
+    }
+    if (need.length) { try { save(); } catch (_) {} try { track && track("fit211", { rehydrated: need.length }); } catch (_) {} }
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    const keep = {}, cps = {};
+    try { const W = (S.mine && S.mine.worlds) || {}; Object.keys(W).forEach(id => { if (W[id] && W[id].pack) keep[id] = W[id].pack; }); } catch (_) {}
+    try { Object.values(S.threads || {}).forEach(th => { if (th && th.id && th.cps) cps[th.id] = th.cps; }); } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      const W = (S.mine && S.mine.worlds) || {};
+      Object.keys(W).forEach(id => { const w = W[id]; if (w && !w.pack && keep[id]) { w.pack = keep[id]; delete w._ref211; } });
+      Object.values(S.threads || {}).forEach(th => { if (th && th.id && !th.cps && cps[th.id]) th.cps = cps[th.id]; });
+      save();
+      setTimeout(() => { rehydrate(); }, 1500);
+    } catch (_) {}
+    return r;
+  };
+  setTimeout(() => { try { rehydrate(); } catch (_) {} }, 6000);
+  document.addEventListener("error", e => {
+    const t = e.target; if (!t || t.tagName !== "IMG" || !t.closest || !t.closest(".mys208r")) return;
+    const d = document.createElement("div"); d.className = "ph"; d.textContent = "📖"; t.replaceWith(d);
+  }, true);
+})();
