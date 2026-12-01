@@ -1024,6 +1024,15 @@ function Publish({ p, upd, qa, script }) {
     } catch (e) { toast('试玩没成功：' + (e.message || e)); }
     setBusy('');
   };
+  /* draft237：检查没通过、发布不了的时候，也要能先存起来 —— 编辑时本来就自动存在这台设备上，
+     这里再立刻同步到账号云端（换设备、清缓存、无痕模式关掉都不丢），在「我的 → 我的故事 → 草稿」里能找到。 */
+  const saveDraft = async () => {
+    upd(x => x);
+    const W = window.parent;
+    if (!token()) return toast('已存在这台设备上。登录后会同步到云端草稿箱，换设备、清缓存都不会丢（无痕模式关掉后会清空，请先登录）');
+    try { if (W && W !== window && typeof W.save === 'function') W.save(); if (W && typeof W.cloudPush === 'function') await W.cloudPush(); toast('💾 已存入草稿箱（云端）。在「我的 → 我的故事 → 草稿」里点「继续写」就能接着改'); }
+    catch (_) { toast('已存在这台设备上；云端同步稍后会自动再试'); }
+  };
   const publish = async () => {
     if (!qa.ok) return toast('还有 ' + qa.err.length + ' 个必须修的问题，先到「⑦ 检查」里改');
     if (!agree) return toast('请先勾选同意《MIRU 创作者协议》');
@@ -1075,6 +1084,7 @@ function Publish({ p, upd, qa, script }) {
       <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '0 0 10px', fontSize: 13.5, cursor: 'pointer' }}><input type="checkbox" checked={priv} style={{ marginTop: 4 }} onChange={e => { const v = e.target.checked; setPriv(v); upd(x => { x.priv = v; return x; }); }} /><span>🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）</span></label>
       <button className="pbtn big" disabled={busy === 'test'} onClick={testPlay} style={{ marginBottom: 8, width: '100%' }}>{busy === 'test' ? '正在生成试玩版…' : '▶ 真机试玩（和玩家看到的完全一样，只有你自己能看到）'}</button><button className="pbtn primary big" disabled={busy === 'pub'} onClick={publish}>{busy === 'pub' ? '发布中…' : p.cloudId ? '🌐 更新已发布的作品' : '🌐 发布到 MIRU'}</button>
       <div className="prow pwr" style={{ marginTop: 12 }}>
+        <button className="pbtn primary" onClick={saveDraft}>💾 存入草稿箱</button>
         <button className="pbtn" onClick={() => { const b = new Blob([script], { type: 'text/markdown' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (p.title || 'script') + '.md'; a.click(); }}>⇩ 下载剧本 .md</button>
       </div>
       {res && <div className="pbox"><b>{res.status === 'live' ? '已上线' : '审核中'}</b><p className="dim">作品 ID：{res.id}{res.qa && res.qa.assets ? ' · 素材覆盖：背景 ' + res.qa.assets.coverage.bg.have + '/' + res.qa.assets.coverage.bg.total + '，插图 ' + res.qa.assets.coverage.cg.have + '/' + res.qa.assets.coverage.cg.total : ''}</p>{res.qa && res.qa.warn && res.qa.warn.length > 0 && <ul className="pqa">{res.qa.warn.slice(0, 8).map((s, i) => <li key={i} className="y">{s}</li>)}</ul>}</div>}
