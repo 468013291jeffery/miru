@@ -2690,3 +2690,46 @@
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); hint(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
+
+/* ===== 2026-12-01 专业版打开太慢（pro207）=====
+   老板：点「专业版」要转好几秒圈。
+   实测（桌面、美国机房）：从点下去到编辑器出来约 5.2 秒 ——
+     编辑器页面 0.3～1.7 秒 → 再下载 256KB 的编辑器程序 1.5～2.4 秒 → 解析运行 → 最后才出界面；
+     而且编辑器程序每次都要重新跟服务器确认一遍（服务器给的是 no-cache），国内网络每确认一次就是一个来回。
+   ⇒ 用户一进「创作」页，就在后台悄悄把编辑器页面、程序和样式先下好（只下一次，约 260KB）；
+     真点「专业版」时直接从缓存拿，基本只剩解析的时间。
+     （服务器那边同时把带版本号的编辑器文件改成长期缓存，见部署说明。） */
+(function () {
+  "use strict";
+  let done = false;
+  function warm() {
+    if (done) return; done = true;
+    try {
+      const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
+    } catch (_) {}
+    fetch("/web/dist/index.html", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(h => {
+      const urls = []; h.replace(/(?:src|href)="(\/web\/dist\/assets\/[^"]+\.(?:js|css))"/g, (_, u) => { urls.push(u); return _; });
+      urls.forEach(u => {
+        if (document.querySelector('link[data-pro207="' + u + '"]')) return;
+        const l = document.createElement("link"); l.rel = "prefetch"; l.href = u; l.setAttribute("data-pro207", u);
+        if (/\.js$/.test(u)) l.as = "script"; else l.as = "style";
+        l.crossOrigin = "anonymous";
+        document.head.appendChild(l);
+        /* Safari 不认 prefetch：再用普通请求拉一次进缓存 */
+        try { fetch(u, { credentials: "same-origin", mode: "cors", priority: "low" }).catch(() => {}); } catch (_) {}
+      });
+      try { track && track("pro207", { warm: urls.length }); } catch (_) {}
+    }).catch(() => {});
+  }
+  const onCreate = () => { const s = document.querySelector("[data-cretopic]"); return !!(s && s.offsetParent !== null); };
+  try {
+    if (typeof renderCreate === "function") {
+      const R = renderCreate;
+      renderCreate = function () { const r = R.apply(this, arguments); setTimeout(warm, 800); return r; };
+    }
+  } catch (_) {}
+  /* 兜底：创作页已经可见、或者鼠标移到「专业版」按钮上，也先热起来 */
+  const iv = setInterval(() => { if (done) return clearInterval(iv); if (onCreate()) warm(); }, 1500);
+  document.addEventListener("pointerover", e => { const t = e.target; if (!done && t && t.closest && t.closest("[data-pro],[data-studio-pro],.pro-entry,[onclick*='openStudioPro']")) warm(); }, { passive: true });
+  document.addEventListener("touchstart", () => { if (!done && onCreate()) warm(); }, { passive: true });
+})();
