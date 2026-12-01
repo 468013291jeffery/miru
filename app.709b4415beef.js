@@ -36113,6 +36113,16 @@ window.RESCUE_RUNTIME={configure};
   }, true);
 })();
 
+/* ===== 2026-12-01 老板：把引导页最下方的「我已有帳號」删掉（ob204）===== */
+(function () {
+  "use strict";
+  const css = document.createElement("style");
+  css.textContent = "#obLogin{display:none!important}";
+  document.head.appendChild(css);
+  const rm = () => { try { const b = document.getElementById("obLogin"); if (b) b.remove(); } catch (_) {} };
+  rm(); setInterval(rm, 1500);
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
