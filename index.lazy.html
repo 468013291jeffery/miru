@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="a8284f9d0a5b 2026-12-01T13:04Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d8b8bea244ea 2026-12-01T13:10Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37766,6 +37766,45 @@ window.RESCUE_RUNTIME={configure};
   document.head.appendChild(css);
   const rm = () => { try { const b = document.getElementById("obLogin"); if (b) b.remove(); } catch (_) {} };
   rm(); setInterval(rm, 1500);
+})();
+
+/* ===== 2026-12-01 老板：点「专业版」整页黑、像卡死（pro205）=====
+   专业版是一个单独的编辑器页面，用一层全屏黑底的框打开；框里的编辑器还没加载出来（或加载失败）时，用户只看到一整页黑，没有任何提示，也关不掉。
+   ⇒ 打开时黑底上显示「正在打开专业版…」和右上角「✕ 关闭」；编辑器画出来以后这些自动隐藏；
+     12 秒还没出来，就提示「打开得有点慢」，给「重新打开」和「关闭」两个按钮。 */
+(function () {
+  "use strict";
+  if (typeof window.openStudioPro !== "function") return;
+  const O = window.openStudioPro;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  window.openStudioPro = function () {
+    const r = O.apply(this, arguments);
+    try {
+      const d = document.getElementById("prox"); if (!d || d.querySelector(".pro205")) return r;
+      const f = d.querySelector("iframe"); if (f) { f.style.position = "relative"; f.style.zIndex = "1"; }
+      const ov = document.createElement("div"); ov.className = "pro205";
+      ov.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:15px system-ui,sans-serif;background:#0e0b14";
+      ov.innerHTML = '<div class="pro205s" style="width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#FF8FB1;animation:pro205 .9s linear infinite"></div><div class="pro205t">' + (Z() ? "正在打开专业版…" : "Opening Studio Pro…") + '</div><div class="pro205b" style="display:none;gap:10px"><button data-pro205="re" style="padding:10px 18px;border-radius:12px;border:0;background:#9E7BFF;color:#fff;font-size:14px">' + (Z() ? "重新打开" : "Retry") + '</button><button data-pro205="x" style="padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:14px">' + (Z() ? "关闭" : "Close") + '</button></div>';
+      const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("data-pro205", "x");
+      x.style.cssText = "position:absolute;top:10px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:16px";
+      if (!document.getElementById("pro205k")) { const k = document.createElement("style"); k.id = "pro205k"; k.textContent = "@keyframes pro205{to{transform:rotate(360deg)}}"; document.head.appendChild(k); }
+      d.append(ov, x);
+      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; return !!(b && (b.innerText || "").trim().length > 20); } catch (_) { return false; } };
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if (!document.body.contains(d)) { clearInterval(iv); return; }
+        if (ready()) { clearInterval(iv); ov.remove(); x.style.display = "none"; return; }
+        if (Date.now() - t0 > 12000) { const t = ov.querySelector(".pro205t"); if (t) t.textContent = Z() ? "打开得有点慢，网络可能不太好" : "This is taking a while — the network may be slow"; const b = ov.querySelector(".pro205b"); if (b) b.style.display = "flex"; const s = ov.querySelector(".pro205s"); if (s) s.style.display = "none"; }
+      }, 300);
+      d.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-pro205]"); if (!b) return;
+        clearInterval(iv); d.remove();
+        if (b.dataset.pro205 === "re") setTimeout(() => window.openStudioPro(), 50);
+      });
+      try { track && track("pro205", { open: 1 }); } catch (_) {}
+    } catch (_) {}
+    return r;
+  };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
