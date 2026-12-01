@@ -3302,3 +3302,32 @@
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; rename(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
+
+/* ===== 2026-12-02 电脑网页很卡、偶尔整个浏览器卡死（perf219）=====
+   老板：电脑端网页真的好卡，而且经常会让整个浏览器死机。
+   查到：首页推荐流一次放了 70 张作品卡，每张都是整屏大小的视频封面 + 一直在慢慢放大的「镜头推进」动画，
+         70 个动画同时跑（屏幕外的也在跑）。浏览器要给每张卡单独开一块显存图层，电脑屏幕越大、分辨率越高越吃显存，
+         显卡内存吃满时整个浏览器都会卡住甚至崩掉。
+   ⇒ 只有屏幕上看得到的那 1～2 张卡跑「镜头推进」动画；屏幕外的卡停掉动画，并且浏览器不去画它们（滑到附近才画）。
+      看起来和以前一模一样，只是屏幕外不再白白耗显卡。 */
+(function () {
+  "use strict";
+  const css = document.createElement("style");
+  css.textContent = ".feed>.fcard{content-visibility:auto;contain-intrinsic-size:auto 720px}"
+    + ".fcard:not(.vis219) .fvid,.fcard:not(.vis219) .fimg,.fcard:not(.vis219) .fimg2{animation:none!important}";
+  document.head.appendChild(css);
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => e.target.classList.toggle("vis219", e.isIntersecting));
+  }, { rootMargin: "0px", threshold: 0.01 });
+  const seen = new WeakSet();
+  function scan() {
+    try { document.querySelectorAll(".fcard").forEach(c => { if (!seen.has(c)) { seen.add(c); io.observe(c); } }); } catch (_) {}
+  }
+  scan();
+  let q = 0;
+  try {
+    new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; scan(); }, 400); })
+      .observe(document.body, { childList: true, subtree: true });
+  } catch (_) {}
+})();
