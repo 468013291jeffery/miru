@@ -95,7 +95,7 @@ function List({ db, setDb, open }) {
 }
 
 /* 2026-11-30 老板定：顺序改成 先写完（设定→人物→剧本→素材→小游戏→音乐）再检查，版本放在发布之前。以前「检查」排在小游戏前面，一进去全是「没有小游戏」的红字。 */
-const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['assets', '④ 素材'], ['games', '⑤ 小游戏'], ['music', '⑥ 音乐'], ['qa', '⑦ 检查'], ['ver', '⑧ 版本'], ['pub', '⑨ 语言与发布']];
+const TABS = [['set', '① 设定'], ['cast', '② 人物卡'], ['write', '③ 剧本'], ['assets', '④ 素材'], ['games', '⑤ 小游戏'], ['sim', '🎲 模拟器'], ['music', '⑥ 音乐'], ['qa', '⑦ 检查'], ['ver', '⑧ 版本'], ['pub', '⑨ 语言与发布']];
 
 function Editor({ p, upd, back }) {
   const [tab, setTab] = useState('set'); /* 2026-11-28 打开剧本默认停在第一个标签「① 设定」（原来是第三个「③ 剧本」） */
@@ -122,6 +122,7 @@ function Editor({ p, upd, back }) {
       {tab === 'music' && <Music p={p} upd={upd} />}
       {tab === 'assets' && <Assets p={p} upd={upd} script={script} />}
       {tab === 'games' && <Games p={p} upd={upd} />}
+      {tab === 'sim' && <Sim p={p} upd={upd} />}
       {tab === 'ver' && <Versions p={p} upd={upd} />}
       {tab === 'pub' && <Publish p={p} upd={upd} qa={qa} script={script} />}
       {/* 2026-11-28 每一页最下面加「下一步」，按顺序走到下一个标签；最后一页没有 */}
@@ -232,10 +233,74 @@ function Cast({ p, upd }) {
           <F label="边界"><input value={c.boundary || ''} onChange={e => set(i, 'boundary', e.target.value)} /></F>
           <F label="外貌（用于立绘）"><input value={c.looks || ''} onChange={e => set(i, 'looks', e.target.value)} /></F>
           <F label="单聊开场白"><input value={c.openingLine || ''} onChange={e => set(i, 'openingLine', e.target.value)} /></F>
+          <Eggs c={c} i={i} upd={upd} wid={p.id} />
           <div className="prow"><button className="pbtn" disabled={busy === i} onClick={() => fill(i)}>{busy === i ? '补全中…' : '✨ AI 按我想要的角色生成 / 补全 · 💎' + PRICE.card}</button><button className="pbtn ghost sm" onClick={() => fixOld(i)}>剧本里还是旧名字？一键替换</button>{i > 0 && <button className="pbtn ghost" onClick={() => upd(x => (x.cast.splice(i, 1), x))}>删除</button>}</div>
         </div>
       ))}
       <button className="pbtn" onClick={() => upd(x => (x.cast.push({ ...blank().cast[0], key: 'c' + (x.cast.length + 1), name: '' }), x))}>＋ 添加角色</button>
+    </div>
+  );
+}
+
+/* 2026-12-01 老板：彩蛋由创作者在角色卡里设计，玩家付钻解锁，收入和平台五五分；玩家可以买断整个角色卡。
+   ⇒ 每个角色卡下面加「🥚 彩蛋」：标题（解锁前玩家能看到）、内容、价格、好感要求；再加一个买断价。发布时跟角色一起进 pack.characters。 */
+function Eggs({ c, i, upd, wid }) {
+  const eg = c.eggs || [];
+  const put = f => upd(x => { const t = x.cast[i]; t.eggs = (t.eggs || []).map(e => ({ ...e })); f(t); return x; });
+  const NEED = ['不限', '熟起来', '暧昧', '摊牌', '在一起'];
+  const [upk, setUpk] = useState(-1);
+  /* 2026-12-01 老板：彩蛋可能是图片，也可能是视频 ⇒ 每个彩蛋可以配一张图或一段视频（跟素材页一样走 /api/pkg：图 ≤4MB；视频 ≤1 分钟、40MB，前 10 秒免费，之后每 10 秒 💎1） */
+  const upMedia = async (k, file) => {
+    if (!file) return; const isVid = /^video\//.test(file.type || ''); if (!isVid && !/^image\//.test(file.type || '')) return toast('请选图片或视频文件');
+    const tk = token(); if (!tk) return toast('请先在 MIRU 登录');
+    try {
+      let sec = 0;
+      if (isVid) {
+        if (file.size > 40 * 1048576) throw new Error('视频不能超过 40MB');
+        sec = await new Promise(ok => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { ok(v.duration || 0); URL.revokeObjectURL(v.src); }; v.onerror = () => ok(0); v.src = URL.createObjectURL(file); });
+        if (!(sec > 0)) throw new Error('读不到视频时长，请换一个 mp4 文件');
+        if (sec > 60.5) throw new Error('视频最长 1 分钟（这段 ' + Math.round(sec) + ' 秒）');
+        const cost = Math.max(0, Math.ceil(sec / 10) - 1);
+        if (cost > 0 && !window.confirm('这段视频 ' + Math.round(sec) + ' 秒：前 10 秒免费，之后每 10 秒 💎1，共 💎' + cost + '。继续上传？')) throw new Error('已取消');
+      } else if (file.size > 4 * 1048576) throw new Error('图片不能超过 4MB');
+      setUpk(k);
+      const slot = (isVid ? 'VID_egg_' : 'CG_egg_') + i + '_' + k + '_' + Date.now().toString(36);
+      const r = await fetch('/api/pkg?work=' + encodeURIComponent(wid || 'draft') + '&slot=' + encodeURIComponent(slot) + '&mime=' + encodeURIComponent(file.type) + '&name=' + encodeURIComponent(file.name) + (isVid ? '&sec=' + sec.toFixed(1) : ''), { method: 'PUT', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': file.type }, body: file });
+      const j = await r.json().catch(() => ({})); const url = j.url || (j.asset && j.asset.url);
+      if (!r.ok || !url) throw new Error(j.error || r.status);
+      put(t => { t.eggs[k].media = { url, type: isVid ? 'video' : 'image' }; });
+      toast('已上传');
+    } catch (e) { toast('上传失败：' + (e.message || e)); }
+    setUpk(-1);
+  };
+  return (
+    <div className="pbox" style={{ margin: '12px 0', display: 'grid', gap: 8 }}>
+      <b>🥚 彩蛋（玩家付钻解锁，收入你和平台五五分）</b>
+      <small className="dim">只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、一张照片、一段视频……玩家在剧里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。</small>
+      {eg.map((e, k) => (
+        <div key={k} style={{ display: 'grid', gap: 6, padding: '8px 0', borderTop: '1px solid rgba(255,255,255,.08)' }}>
+          <input placeholder="标题（解锁前玩家就能看到），例：他钱包里那张旧照片" value={e.title || ''} onChange={ev => { const v = ev.target.value.slice(0, 30); put(t => { t.eggs[k].title = v; }); }} />
+          <textarea rows={3} placeholder="内容（付钻解锁后才看到）" value={e.body || ''} onChange={ev => { const v = ev.target.value.slice(0, 1500); put(t => { t.eggs[k].body = v; }); }} />
+          <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+            {e.media && e.media.url ? (e.media.type === 'video' ? <video src={e.media.url} style={{ width: 140, borderRadius: 8 }} muted playsInline controls /> : <img src={e.media.url} alt="" style={{ width: 140, borderRadius: 8 }} />) : <span className="dim">可以配一张图片或一段视频（解锁后才看到）</span>}
+            <label className="pbtn sm" style={{ cursor: 'pointer' }}>{upk === k ? '上传中…' : (e.media && e.media.url ? '换一个' : '＋ 上传图片 / 视频')}<input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" style={{ display: 'none' }} onChange={ev => { const f = ev.target.files && ev.target.files[0]; ev.target.value = ''; upMedia(k, f); }} /></label>
+            {e.media && e.media.url && <button className="pbtn ghost sm" onClick={() => put(t => { delete t.eggs[k].media; })}>去掉</button>}
+          </div>
+          <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+            <span className="dim">价格 💎</span>
+            <input type="number" min="1" max="50" value={e.price || 5} style={{ width: 72 }} onChange={ev => { const v = Math.max(1, Math.min(50, Number(ev.target.value) || 1)); put(t => { t.eggs[k].price = v; }); }} />
+            <span className="dim">好感要求</span>
+            <select value={e.need || 0} onChange={ev => { const v = Number(ev.target.value) || 0; put(t => { t.eggs[k].need = v; }); }}>{NEED.map((n, j) => <option key={j} value={j}>{n}</option>)}</select>
+            <button className="pbtn ghost sm" onClick={() => put(t => { t.eggs.splice(k, 1); })}>删除</button>
+          </div>
+        </div>
+      ))}
+      {eg.length < 8 && <div><button className="pbtn sm" onClick={() => put(t => { t.eggs.push({ title: '', body: '', price: 5, need: 0 }); })}>＋ 加一个彩蛋</button></div>}
+      <div className="prow pwr" style={{ gap: 10, alignItems: 'center' }}>
+        <span className="dim">买断价 💎</span>
+        <input type="number" min="0" max="500" value={c.buyout || ''} placeholder="自动" style={{ width: 90 }} onChange={ev => { const v = ev.target.value; upd(x => { x.cast[i].buyout = v; return x; }); }} />
+        <small className="dim">玩家一次解锁这个角色的全部彩蛋（包括以后新加的）。留空 = 彩蛋总价 6 折，最少 10 💎。</small>
+      </div>
     </div>
   );
 }
@@ -551,6 +616,51 @@ function AddSlot({ p, upd, kind, onUpload, onGen, imgPrice, busy }) {
     </div>
     <small className="dim">一次可以选很多张，每张自动排进第 {i + 1} 章（放在本章选择之前），文件名会当成画面说明；上传不扣钻。「先空着」= 只在剧本里留个位置、暂时不放图，之后再补。</small>
   </div>;
+}
+
+/* 2026-12-01 老板：「自由模式和别人网站的模拟器差距很大」，要做「创作者编辑器」。
+   ⇒ 作者可以给自己的剧配一个「模拟器」：模拟器规则、世界书（关键词触发的设定）、可选身份、每日事件池。
+   发布时跟作品一起上传（pack.sim）；App 的自由模式（sim184 / sim190）优先用这些。全部可以不填，不填就用剧本自带的资料。 */
+function Sim({ p, upd }) {
+  const s = p.sim || {};
+  const put = f => upd(x => { x.sim = Object.assign({ rules: '', lore: [], identities: [], events: [] }, x.sim || {}); f(x.sim); return x; });
+  const lore = s.lore || [], ids = s.identities || [], ev = s.events || [];
+  return (
+    <div className="ppanel">
+      <h3>🎲 自由模式 · 模拟器</h3>
+      <p className="dim">每部剧都自带自由模式：没有剧本和选项，AI 演整个世界和所有角色。这里写的内容会让你的剧的自由模式更像一个「模拟器」：聊到某个关键词时自动带出对应设定，开局可以选身份，每天发生的事从你写的事件池里挑。全部可以不填。</p>
+      <F label="模拟器规则" hint="例：这是一座海岛度假村，每晚 12 点会停电；所有角色都不知道玩家的真实身份；好感度到 60 以上角色才会提起过去">
+        <textarea rows={4} value={s.rules || ''} onChange={e => { const v = e.target.value.slice(0, 1500); put(o => { o.rules = v; }); }} />
+      </F>
+      <h4>世界书（关键词触发）</h4>
+      <p className="dim">玩家或角色提到「关键词」时，这条设定才放进 AI 的提示词，聊得再久也不跑偏。勾「常驻」就每一轮都带上。最多 60 条。</p>
+      {lore.map((x, i) => (
+        <div key={i} className="pbox" style={{ display: 'grid', gap: 8, marginBottom: 10 }}>
+          <input value={(x.keys || []).join('，')} placeholder="关键词，用逗号隔开，例如：灯塔，北门，旧钥匙" onChange={e => { const v = e.target.value; put(o => { o.lore[i].keys = v.split(/[,，、]+/).map(k => k.trim()).filter(Boolean).slice(0, 8); }); }} />
+          <textarea rows={2} value={x.text || ''} placeholder="设定内容，例如：灯塔在岛的最北端，三十年前那场火之后就没人上去过" onChange={e => { const v = e.target.value.slice(0, 400); put(o => { o.lore[i].text = v; }); }} />
+          <div className="prow" style={{ gap: 12 }}>
+            <label className="dim"><input type="checkbox" checked={!!x.always} onChange={e => { const v = e.target.checked; put(o => { o.lore[i].always = v; }); }} /> 常驻</label>
+            <button className="pbtn ghost sm" onClick={() => put(o => { o.lore.splice(i, 1); })}>删除这一条</button>
+          </div>
+        </div>
+      ))}
+      <button className="pbtn sm" disabled={lore.length >= 60} onClick={() => put(o => { o.lore.push({ keys: [], text: '' }); })}>＋ 加一条世界书</button>
+      <h4 style={{ marginTop: 22 }}>可选身份</h4>
+      <p className="dim">玩家进入自由模式时，除了「我自己」「剧里的身份」「自定义」，还能选你写的这些身份。最多 4 个。</p>
+      {ids.map((x, i) => (
+        <div key={i} className="pbox" style={{ display: 'grid', gap: 8, marginBottom: 10 }}>
+          <input value={x.name || ''} placeholder="身份名字，例如：新来的船医" onChange={e => { const v = e.target.value.slice(0, 20); put(o => { o.identities[i].name = v; }); }} />
+          <input value={x.desc || ''} placeholder="一句话：这个身份是谁、和角色们什么关系" onChange={e => { const v = e.target.value.slice(0, 80); put(o => { o.identities[i].desc = v; }); }} />
+          <button className="pbtn ghost sm" onClick={() => put(o => { o.identities.splice(i, 1); })}>删除</button>
+        </div>
+      ))}
+      <button className="pbtn sm" disabled={ids.length >= 4} onClick={() => put(o => { o.identities.push({ name: '', desc: '' }); })}>＋ 加一个身份</button>
+      <F label="每日事件池（一行一件事）" hint="每天第一次进入、或者剧情停滞时，AI 会从这里挑一件事发生。例：有人在门口留下一封没署名的信">
+        <textarea rows={5} value={ev.join('\n')} onChange={e => { const v = e.target.value.split('\n').map(x => x.slice(0, 160)).slice(0, 40); put(o => { o.events = v; }); }} />
+      </F>
+      <p className="dim">发布或更新作品后生效。玩家在剧本详情里点「🎲 自由模式」就能玩到。</p>
+    </div>
+  );
 }
 
 function Games({ p, upd }) {
@@ -884,6 +994,8 @@ function Publish({ p, upd, qa, script }) {
   const [busy, setBusy] = useState(''), [prog, setProg] = useState(0), [res, setRes] = useState(null);
   /* 2026-11-28 创作者协议：发布前必须勾选同意（协议全文 /creator-terms.html，版本 2）；同意记录跟作品一起上传 pack.meta.original */
   const [agree, setAgree] = useState(p.agreed === 2), [terms, setTerms] = useState(false);
+  /* 2026-12-01 私密发布：勾上「仅自己可见」→ 服务器存成 status='private'，只有作者自己能看到和游玩，方便测试 */
+  const [priv, setPriv] = useState(!!p.priv);
   const price = 1;
   const langs = [...new Set(['en'].concat(p.langs || []))].filter(l => l !== p.lang);
   const toggle = l => upd(x => { const s = new Set(x.langs || []); s.has(l) ? s.delete(l) : s.add(l); x.langs = [...s]; return x; });
@@ -900,14 +1012,14 @@ function Publish({ p, upd, qa, script }) {
     const stale = langs.filter(l => !(p.tr && p.tr[l]) || p.tr[l].src !== script.length);
     if (stale.length && !window.__proForce) { window.__proForce = 1; return toast('这些语言版本还没翻译或剧本改过了：' + stale.map(l => LN[l]).join('、') + '。再点一次「发布」就先不带这些版本发布'); }
     window.__proForce = 0; setBusy('pub');
-    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '' })), games: p.games || [], opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
+    const pack = { script, assets: Object.assign({}, p.assets, p.cover ? { cover: p.cover } : {}), characters: p.cast.filter(c => c.name).map((c, i) => ({ key: (c.key && /^[a-z0-9_]+$/.test(c.key) ? c.key : 'c' + (i + 1)), name: c.name, gender: c.gender, age: Number(c.age) || 21, identity: c.identity, looks: c.looks, personality: c.personality, speech: c.speech, boundary: c.boundary, openingLine: c.openingLine, sellingPoint: c.sellingPoint, portrait: p.assets['char_' + (c.key || c.name)] || '', eggs: (c.eggs || []).filter(e => e && e.title && (e.body || (e.media && e.media.url))).slice(0, 8).map(e => ({ title: String(e.title).slice(0, 30), body: String(e.body || '').slice(0, 1500), media: e.media && e.media.url ? { url: String(e.media.url).slice(0, 600), type: e.media.type === 'video' ? 'video' : 'image' } : undefined, price: Math.max(1, Math.min(50, Number(e.price) || 5)), need: Math.max(0, Math.min(4, Number(e.need) || 0)) })), buyout: Number(c.buyout) > 0 ? Math.min(500, Math.round(Number(c.buyout))) : undefined })), games: p.games || [], sim: p.sim || undefined, opening_video: p.assets.opening_video || undefined, ver: Date.now(), meta: { langs: [p.lang].concat(langs.filter(l => p.tr && p.tr[l] && p.tr[l].src === script.length)), premise: p.premise, you: p.you, studio: 'pro', original: { v: 2, at: new Date().toISOString() } } };
     langs.forEach(l => { if (p.tr && p.tr[l] && p.tr[l].src === script.length) pack['script_' + l] = p.tr[l].script; });
     let author = ''; try { author = (P && P.persona && P.persona() || {}).name || ''; } catch (_) {}
     try {
-      const r = await fetch('/api/works', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'publish', authorName: author, work: { id: p.cloudId, title: p.title, hook: p.hook, lang: p.lang, orient: p.orient, tags: p.tags, cover: p.cover || null, pack } }) });
+      const r = await fetch('/api/works', { method: 'POST', headers: { Authorization: 'Bearer ' + tk, 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'publish', private: priv, authorName: author, work: { id: p.cloudId, title: p.title, hook: p.hook, lang: p.lang, orient: p.orient, tags: p.tags, cover: p.cover || null, pack } }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || (j.reasons || []).join(', ') || r.status);
-      upd(x => snap(Object.assign(x, { cloudId: j.id }), '发布 · ' + (j.status === 'live' ? '已上线' : '审核中'))); setRes(j); toast(j.status === 'live' ? '🌐 已上线，所有人都能玩' : '🌐 已提交，审核通过后上线');
+      upd(x => snap(Object.assign(x, { cloudId: j.id }), '发布 · ' + (j.status === 'live' ? '已上线' : '审核中'))); setRes(j); toast(j.status === 'private' ? '🔒 已私密发布：只有你自己能看到和游玩，正式公开前取消勾选再发布一次' : j.status === 'live' ? '🌐 已上线，所有人都能玩' : '🌐 已提交，审核通过后上线');
     } catch (e) { toast('发布没成功：' + (e.message || e)); }
     setBusy('');
   };
@@ -941,6 +1053,7 @@ function Publish({ p, upd, qa, script }) {
           <iframe title="creator-terms" src="/creator-terms.html#zh" style={{ flex: 1, border: 0, width: '100%' }} />
         </div>
       </div>}
+      <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '0 0 10px', fontSize: 13.5, cursor: 'pointer' }}><input type="checkbox" checked={priv} style={{ marginTop: 4 }} onChange={e => { const v = e.target.checked; setPriv(v); upd(x => { x.priv = v; return x; }); }} /><span>🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）</span></label>
       <button className="pbtn primary big" disabled={busy === 'pub'} onClick={publish}>{busy === 'pub' ? '发布中…' : p.cloudId ? '🌐 更新已发布的作品' : '🌐 发布到 MIRU'}</button>
       <div className="prow pwr" style={{ marginTop: 12 }}>
         <button className="pbtn" onClick={() => { const b = new Blob([script], { type: 'text/markdown' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = (p.title || 'script') + '.md'; a.click(); }}>⇩ 下载剧本 .md</button>

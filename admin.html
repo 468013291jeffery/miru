@@ -289,6 +289,8 @@ const Users = {
       <el-table-column prop="lang" label="语言" width="70" />
       <el-table-column label="注册时间" width="170" :formatter="r=>fmt(r.created_at)" />
       <el-table-column label="最近活跃" width="170" :formatter="r=>fmt(r.last_seen)" />
+      <el-table-column label="最近 IP · 地区" width="190" :formatter="r=>(r.ip||'—')+(r.cc?' · '+r.cc:'')" />
+      <el-table-column label="设备" min-width="190" :formatter="r=>r.dev||'—'" />
     </el-table>
     <div class="pager"><el-pagination background layout="total, sizes, prev, pager, next" :total="st.total" v-model:current-page="st.page" v-model:page-size="st.size" @current-change="load()" @size-change="load(1)" /></div>
   </div>
@@ -315,6 +317,10 @@ const Users = {
         <el-descriptions-item label="钻石余额"><b>{{det.user.gems}}</b><span v-if="det.user.plus_until" class="muted"> · 会员至 {{fmt(det.user.plus_until)}}</span></el-descriptions-item>
         <el-descriptions-item label="注册时间">{{fmt(det.user.created_at)}}</el-descriptions-item>
         <el-descriptions-item label="最近活跃">{{fmt(det.user.last_seen)}} · 活跃 {{det.user.active_days}} 天</el-descriptions-item>
+        <el-descriptions-item label="最近 IP · 地区">{{(det.user.ip||'—')+(det.user.cc?' · '+det.user.cc:'')}}</el-descriptions-item>
+        <el-descriptions-item label="首次记录 IP">{{det.user.first_ip||'—'}}</el-descriptions-item>
+        <el-descriptions-item label="设备">{{det.user.dev||'—'}}</el-descriptions-item>
+        <el-descriptions-item label="浏览器 UA"><span style="font-size:12px;word-break:break-all">{{det.user.ua||'—'}}</span></el-descriptions-item>
         <el-descriptions-item label="语言 / 平台">{{det.user.lang||'—'}} / {{det.user.platform||'—'}}</el-descriptions-item>
         <el-descriptions-item label="云存档">{{det.state?('v'+det.state.ver+' · '+size(det.state.bytes)+' · '+fmt(det.state.updated_at)):'无'}}</el-descriptions-item>
         <el-descriptions-item label="后台备注" :span="2">{{det.user.note||'—'}}</el-descriptions-item>

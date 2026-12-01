@@ -8,4 +8,9 @@
     <string-array name="additional_trusted_origins">
         <item>https://www.miru.plus</item>
     </string-array>
+    <!-- 2026-12-01 桌面快捷方式 / 原生设置页标题 -->
+    <string name="sc_continue">Continue</string>
+    <string name="sc_continue_long">Continue my story</string>
+    <string name="sc_settings">Reminders</string>
+    <string name="sc_settings_long">MIRU app settings</string>
 </resources>

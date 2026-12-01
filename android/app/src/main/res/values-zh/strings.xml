@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_continue">继续故事</string>
+    <string name="sc_continue_long">继续我的故事</string>
+    <string name="sc_settings">每日提醒</string>
+    <string name="sc_settings_long">MIRU · App 设置</string>
+</resources>
