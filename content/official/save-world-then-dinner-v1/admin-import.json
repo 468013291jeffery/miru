@@ -1065,7 +1065,11 @@
             "answer": "1：佩珀把临时调查权限放到你面前。"
           }
         }
-      ]
+      ],
+      "en": {
+        "title": "Save the World, Then Dinner",
+        "hook": "A city trapped in a rescue network, an engineer with independent evidence, and Tony Stark learning to make it home for dinner."
+      }
     },
     "chapters": [
       {

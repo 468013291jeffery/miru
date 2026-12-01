@@ -948,7 +948,11 @@
             "answer": "1：旧测站的自动求援灯，在闸门外的地图上亮起。"
           }
         }
-      ]
+      ],
+      "en": {
+        "title": "Toward You, With Earth",
+        "hook": "An impossible engine signal threatens humanity’s journey. As engineer Claire Bennett, uncover the truth, lead the rescue, and choose who shares your life beyond the crisis."
+      }
     },
     "chapters": [
       {
