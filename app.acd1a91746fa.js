@@ -36328,6 +36328,329 @@ window.RESCUE_RUNTIME={configure};
   document.addEventListener("touchstart", () => { if (!done && onCreate()) warm(); }, { passive: true });
 })();
 
+/* ===== 2026-12-02 「我的」页点「📖 我的故事」没反应（mys208）=====
+   老板截图：点「我的故事」那一栏毫无反应。
+   查到：那一栏原来只是一张统计卡（故事包数 / 结局数），本身不可点；而且只统计老的「故事包」，
+         官方剧、自建作品玩过的都不算，所以永远显示「0 个故事包」。
+   ⇒ 整张卡可点：打开「我的故事」列表 —— 玩过的每一部作品（按最近游玩排序）：封面、名字、第几章、上次时间，
+     「继续」回到原来的对话，「重新开始」从作品页重开；已拥有的故事包也列在里面。
+     卡片说明改成「玩过 N 部 · 已收集 M 个结局」。右边的 ✦ 按钮保持原样。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  const lang = () => { try { return CL(); } catch (_) { return "zh"; } };
+  const titleOf = (wid, th) => { let w = null; try { w = wd(wid); } catch (_) {} const t = w && (w.t || w.title || w.n); if (t && typeof t === "object") return t[lang()] || t.zh || t.en || (th && th.title) || wid; return t || (th && th.title) || wid; };
+  const coverOf = wid => { try { const w = wd(wid) || {}; return w.cover || w.img || w.poster || ""; } catch (_) { return ""; } };
+  function list() {
+    const by = {};
+    try { Object.values(S.threads || {}).forEach(th => { if (!th || !th.wid || !Array.isArray(th.msgs) || !th.msgs.length) return; const at = th.at || th.created || 0; if (!by[th.wid] || at > by[th.wid].at) by[th.wid] = { wid: th.wid, th, at }; }); } catch (_) {}
+    try { (typeof packWorlds === "function" ? packWorlds() : []).forEach(w => { if (owns(w.id) && !by[w.id]) by[w.id] = { wid: w.id, th: null, at: 0, pack: 1 }; }); } catch (_) {}
+    return Object.values(by).sort((a, b) => b.at - a.at);
+  }
+  const ago = at => { if (!at) return ""; const d = (Date.now() - at) / 1000; if (d < 3600) return Z() ? Math.max(1, Math.round(d / 60)) + " 分钟前" : Math.max(1, Math.round(d / 60)) + "m ago"; if (d < 86400) return Z() ? Math.round(d / 3600) + " 小时前" : Math.round(d / 3600) + "h ago"; return Z() ? Math.round(d / 86400) + " 天前" : Math.round(d / 86400) + "d ago"; };
+  const endN = () => { try { return Object.values(S.packs || {}).reduce((n, p) => n + Object.keys((p && p.end) || {}).length, 0); } catch (_) { return 0; } };
+  function open() {
+    const L = list();
+    const row = x => { const th = x.th, ch = th && ((th.pk && th.pk.ch) || th.ch), cv = coverOf(x.wid);
+      return '<div class="mys208r">' + (cv ? '<img src="' + ES(cv) + '" alt="" loading="lazy">' : '<div class="ph">📖</div>') +
+        '<div class="tx"><b>' + ES(titleOf(x.wid, th)) + '</b><small>' + [ch ? (Z() ? "第 " + ch + " 章" : "Ch. " + ch) : "", x.pack ? (Z() ? "已拥有" : "Owned") : "", ago(x.at)].filter(Boolean).join(" · ") + '</small></div>' +
+        '<div class="bt">' + (th ? '<button class="btn btn-sm" data-mys208c="' + ES(th.id) + '">' + (Z() ? "继续" : "Continue") + '</button>' : '') +
+        '<button class="btn btn-g btn-sm" data-mys208o="' + ES(x.wid) + '">' + (th ? (Z() ? "重新开始" : "Restart") : (Z() ? "打开" : "Open")) + '</button></div></div>'; };
+    const html = '<div class="mys208"><h3>📖 ' + (Z() ? "我的故事" : "My stories") + '</h3>' + (L.length ? L.map(row).join("") : '<p class="faint" style="padding:18px 0">' + (Z() ? "还没有玩过任何故事。去首页挑一部开始吧。" : "No stories yet. Pick one from Home to start.") + '</p>') + '</div>';
+    try { sheet(html); } catch (_) {}
+  }
+  const css = document.createElement("style");
+  css.textContent = ".me-packs{cursor:pointer}.mys208 h3{margin:4px 2px 12px;font-size:17px}.mys208r{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid rgba(255,255,255,.08)}.mys208r img,.mys208r .ph{width:48px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:rgba(255,255,255,.06);display:grid;place-items:center}.mys208r .tx{flex:1;min-width:0}.mys208r .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mys208r .tx small{opacity:.6;font-size:12px}.mys208r .bt{display:flex;gap:6px;flex:none}";
+  document.head.appendChild(css);
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const c = t.closest && t.closest("[data-mys208c]");
+    if (c) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openThread(c.getAttribute("data-mys208c")); } catch (_) {} return; }
+    const o = t.closest && t.closest("[data-mys208o]");
+    if (o) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openStory(o.getAttribute("data-mys208o")); } catch (_) {} return; }
+    const card = t.closest && t.closest(".me-packs");
+    if (card && !(t.closest("[data-units]") || t.closest(".rail2"))) { e.preventDefault(); e.stopPropagation(); open(); }
+  }, true);
+  function fix() {
+    try { document.querySelectorAll(".me-packs .grow p").forEach(p => { const n = list().length, m = endN(), key = n + "|" + m + "|" + lang(); if (p.dataset.mys208 === key) return; p.dataset.mys208 = key; p.textContent = Z() ? "玩过 " + n + " 部 · 已收集 " + m + " 个结局 ›" : n + " played · " + m + " endings ›"; }); } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mys208", fix);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) fix(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 会议反馈：已发布作品不能再改 + 网页端重新登录后草稿丢失（fix210）=====
+   1) 「我的作品」每一行只有「分享」，没有编辑入口 ⇒ 创作者只能一遍遍重新上传（剧本二、剧本三…），同一个角色冒出好几个版本。
+      ⇒ 每一行加「✏️ 编辑」：
+         · 专业版做的（工程里记着 cloudId）→ 直接打开专业版里那个工程，改完点「🌐 更新已发布的作品」覆盖原作品，不会多出新作品；
+         · 剧本工坊做的 → 打开原工程；角色卡 → 打开角色工作室「打磨角色」；
+         · 这台设备上找不到工程（换了设备 / 清过浏览器）→ 从服务器上已发布的版本还原成专业版工程再打开，cloudId 不变，改完照样是更新原作品。
+      另外在「我的作品」上面列出「已发布到社区」的作品（服务器上的，含专业版发布的），每个都有「编辑」。
+   2) 网页端隔天重新登录，草稿箱的角色、上传的剧本、没写完的工程都不见了。
+      查到：· 登录时会用「账号里的进度」整个替换这台设备上的进度 —— 登录前在这台设备上做的草稿直接被盖掉；
+            · 专业版工程、剧本工坊的草稿只存在浏览器本地（localStorage），从来没有同步到账号。
+      ⇒ · 登录时先把本机的作品、角色、世界、草稿记下来，账号进度拉回来以后再合并回去（同一个按 id 去重，不覆盖账号里的）；
+        · 专业版 / 剧本工坊的草稿也随账号进度一起存到云端（大图另存、不放进去），在别的设备、隔天重新登录都能找回；
+        · 本地草稿有改动时（专业版里改了也算），30 秒内同步一次。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const KEYS = ["miru_pro_v1", "miru.creator.v2.works", "miru.creator.v2.project", "miru.creator.v2.wizard"];
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const strip = o => { if (!o || typeof o !== "object") return o; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === "string" && v.length > 40000 && /^data:/.test(v)) o[k] = ""; else if (v && typeof v === "object") strip(v); } return o; };
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const ls = {}; let tot = 0;
+      KEYS.forEach(k => { const v = lsGet(k); if (!v) return; const o = J(v); const s = o ? JSON.stringify(strip(o)) : v; if (tot + s.length > 600000) return; ls[k] = s; tot += s.length; });
+      c.ls210 = ls;
+    } catch (_) {}
+    return c;
+  };
+  function mergeLS(k, localV, cloudV) {
+    if (!cloudV) return localV; if (!localV) return cloudV;
+    const a = J(localV), b = J(cloudV); if (!a || !b) return localV;
+    if (k === "miru_pro_v1") {
+      const m = {}; (b.projects || []).concat(a.projects || []).forEach(p => { if (!p || !p.id) return; if (!m[p.id] || (p.updated || 0) >= (m[p.id].updated || 0)) m[p.id] = p; });
+      return JSON.stringify(Object.assign({}, b, a, { projects: Object.values(m).sort((x, y) => (y.updated || 0) - (x.updated || 0)) }));
+    }
+    if (k === "miru.creator.v2.works") {
+      const m = Object.assign({}, b); Object.keys(a).forEach(id => { const x = a[id], y = m[id]; const t = o => (o && (o.updated || o.at || (o.project && o.project.updated))) || 0; if (!y || t(x) >= t(y)) m[id] = x; });
+      return JSON.stringify(m);
+    }
+    return localV;
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    let snap = null;
+    try {
+      snap = JSON.parse(JSON.stringify({ works: S.works || [], mine: S.mine || null, crmap: S.crmap || null, personas: S.personas || [] }));
+      snap.art = {}; const ids = Object.keys((S.mine && S.mine.chars) || {}); ids.forEach(id => { if (S.art && S.art[id]) snap.art[id] = S.art[id]; });
+      snap.ls = {}; KEYS.forEach(k => { snap.ls[k] = lsGet(k); });
+    } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      if (snap) {
+        S.works = Array.isArray(S.works) ? S.works : [];
+        const have = new Set(S.works.map(w => w && w.id));
+        snap.works.slice().reverse().forEach(w => { if (w && w.id && !have.has(w.id)) S.works.unshift(w); });
+        if (snap.mine) { S.mine = S.mine || {}; Object.keys(snap.mine).forEach(k => { const lv = snap.mine[k]; if (lv && typeof lv === "object" && !Array.isArray(lv)) { S.mine[k] = S.mine[k] || {}; Object.keys(lv).forEach(id => { if (!(id in S.mine[k])) S.mine[k][id] = lv[id]; }); } else if (!(k in S.mine)) S.mine[k] = lv; }); }
+        if (snap.crmap) { S.crmap = S.crmap || {}; Object.keys(snap.crmap).forEach(k => { if (!(k in S.crmap)) S.crmap[k] = snap.crmap[k]; }); }
+        S.art = S.art || {}; Object.keys(snap.art).forEach(id => { if (!S.art[id]) S.art[id] = snap.art[id]; });
+        if (Array.isArray(snap.personas) && Array.isArray(S.personas)) { const pids = new Set(S.personas.map(p => p && p.id)); snap.personas.forEach(p => { if (p && p.id && !pids.has(p.id)) S.personas.push(p); }); }
+      }
+      const cl = S.ls210 || {}; delete S.ls210;
+      KEYS.forEach(k => { const v = mergeLS(k, snap && snap.ls ? snap.ls[k] : lsGet(k), cl[k]); if (v) lsSet(k, v); });
+      try { save(); } catch (_) {}
+      try { track && track("fix210", { merged: 1 }); } catch (_) {}
+    } catch (_) {}
+    return r;
+  };
+  try { if (S.ls210) { const cl = S.ls210; delete S.ls210; KEYS.forEach(k => { const v = mergeLS(k, lsGet(k), cl[k]); if (v) lsSet(k, v); }); } } catch (_) {}
+  let lastSig = "";
+  setInterval(() => {
+    try {
+      if (!CL0.on) return;
+      let sig = ""; KEYS.forEach(k => { const v = lsGet(k) || ""; sig += v.length + ":" + v.slice(-48) + "|"; });
+      if (sig !== lastSig) { lastSig = sig; save(); }
+    } catch (_) {}
+  }, 30000);
+  const proDB = () => J(lsGet("miru_pro_v1")) || { projects: [] };
+  function openPro(pid) { lsSet("miru_pro_open", pid); try { (window.openStudioPro || openStudioPro)(); } catch (_) { try { toast(Z() ? "专业版打不开，请稍后再试" : "Couldn't open Studio Pro"); } catch (__) {} } }
+  function fromPack(w) {
+    const pk = w.pack || {}, md = String(pk.script || "");
+    const parts = md.split(/^#\s*CHAPTER\s*\d+\s*[｜|]\s*/m).slice(1);
+    const chapters = parts.map(s => { const nl = s.indexOf("\n"); const t = (nl < 0 ? s : s.slice(0, nl)).trim(); let rest = nl < 0 ? "" : s.slice(nl + 1); const g = (rest.match(/^⟦GOAL\|([^|⟧]*)/m) || [])[1] || ""; rest = rest.replace(/^⟦(CHAR|GOAL)\|.*$/gm, "").trim(); return { t, goal: g, body: rest }; });
+    const base = { key: "lead", name: "", gender: "m", age: "28", identity: "", personality: "", speech: "", boundary: "", openingLine: "", looks: "", portrait: "" };
+    const cast = (pk.characters || []).map(c => Object.assign({}, base, c, { age: String((c && c.age) || "") }));
+    const A = Object.assign({}, pk.assets || {});
+    return { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: w.title || "", hook: w.hook || "", premise: (pk.meta && pk.meta.premise) || "", you: (pk.meta && pk.meta.you) || "", orient: w.orient || "bg", lang: w.lang || "zh", langs: ["en"], tags: w.tags || [], cast: cast.length ? cast : [base], chapters: chapters.length ? chapters : [{ t: "", goal: "", body: md }], assets: A, cover: w.cover || A.cover || "", games: pk.games || [], tr: {}, cloudId: w.id, updated: Date.now() };
+  }
+  async function editWork(id) {
+    const db = proDB();
+    const p = (db.projects || []).find(x => x && x.cloudId === id);
+    if (p) return openPro(p.id);
+    const pid = Object.keys(S.crmap || {}).find(k => S.crmap[k] === id);
+    if (pid && typeof crOpenWork === "function") { try { return crOpenWork(pid, "pro"); } catch (_) {} }
+    try {
+      const wk = (S.works || []).find(w => w.id === id) || {};
+      let cid = null;
+      if (wk.kind === "char" && ch(id)) cid = id;
+      else { const w = wd(id); const cs = w && (w.cast || w.chars || []); if (Array.isArray(cs)) cid = cs.find(c => { const x = ch(c); return x && x.studio; }) || null; }
+      if (cid && typeof createStudio === "function") return createStudio(cid);
+    } catch (_) {}
+    try {
+      const r = await capi("/works?id=" + encodeURIComponent(id));
+      if (r && r.ok && r.j && r.j.pack && r.j.pack.script) {
+        const np = fromPack(r.j); db.projects = [np].concat(db.projects || []); lsSet("miru_pro_v1", JSON.stringify(db));
+        try { save(); } catch (_) {}
+        toast(Z() ? "已从发布的版本还原成工程，改完点「🌐 更新已发布的作品」就会覆盖原作品" : "Restored from the published version — edit, then tap “Update published work”");
+        return openPro(np.id);
+      }
+    } catch (_) {}
+    toast(Z() ? "这个作品在这台设备上没有可编辑的工程（可能是很早以前在别的设备上做的）" : "No editable project for this work on this device");
+  }
+  let mine = null, at = 0;
+  async function loadMine() { if (mine && Date.now() - at < 60000) return mine; at = Date.now(); try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || []; } catch (_) { mine = mine || []; } return mine; }
+  const css = document.createElement("style");
+  css.textContent = ".pub210{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}.pub210 h4{margin:6px 2px 0;font-size:12.5px;opacity:.65;font-weight:600}.pub210 .card .row{gap:8px}";
+  document.head.appendChild(css);
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => { const x = (e.textContent || "").trim(); return x === w || /^(我的作品|我的作品|My works|My Works)$/.test(x); });
+  }
+  function paint() {
+    const local = new Set((S.works || []).map(w => w && w.id));
+    document.querySelectorAll("button[data-share]").forEach(b => {
+      const id = b.getAttribute("data-share"); if (!local.has(id)) return;
+      if (b.parentNode.querySelector("[data-wedit210]")) return;
+      const e = document.createElement("button"); e.className = "btn btn-sm"; e.setAttribute("data-wedit210", id); e.textContent = Z() ? "✏️ 编辑" : "✏️ Edit"; e.style.marginRight = "6px";
+      b.parentNode.insertBefore(e, b);
+    });
+    const sec = worksSec(); if (!sec || !mine) return;
+    const host = sec.closest(".sec"); if (!host) return;
+    const extra = mine.filter(w => w && !local.has(w.id));
+    const key = extra.map(w => w.id + w.status).join(",");
+    let box = host.parentNode.querySelector(".pub210");
+    if (box && box.dataset.k === key) return;
+    if (box) box.remove();
+    if (!extra.length) return;
+    box = document.createElement("div"); box.className = "pub210"; box.dataset.k = key;
+    const st = s => s === "live" ? (Z() ? "已公开" : "Public") : s === "private" ? (Z() ? "🔒 仅自己可见" : "🔒 Only me") : (Z() ? "审核中" : "In review");
+    box.innerHTML = '<h4>' + (Z() ? "已发布到社区" : "Published to the community") + '</h4>' + extra.map(w => '<div class="card"><div class="row"><div class="grow"><b>' + ES(w.title) + '</b><p class="xs faint" style="margin-top:3px">' + st(w.status) + ' · ' + (Z() ? (w.plays || 0) + " 次游玩" : (w.plays || 0) + " plays") + '</p></div><button class="btn btn-sm" data-wedit210="' + ES(w.id) + '">' + (Z() ? "✏️ 编辑" : "✏️ Edit") + '</button><button class="btn btn-g btn-sm" data-wopen210="' + ES(w.id) + '">' + (Z() ? "打开" : "Open") + '</button></div></div>').join("");
+    host.insertAdjacentElement("afterend", box);
+  }
+  document.addEventListener("click", e => {
+    const t = e.target, a = t.closest && t.closest("[data-wedit210]");
+    if (a) { e.preventDefault(); e.stopPropagation(); editWork(a.getAttribute("data-wedit210")); return; }
+    const o = t.closest && t.closest("[data-wopen210]");
+    if (o) { e.preventDefault(); e.stopPropagation(); try { openStory(o.getAttribute("data-wopen210")); } catch (_) {} }
+  }, true);
+  if (typeof renderCreate === "function") {
+    const R = renderCreate;
+    renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} loadMine().then(() => { try { paint(); } catch (_) {} }); return r; };
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("button[data-share]")) { try { paint(); } catch (_) {} if (!mine) loadMine().then(() => { try { paint(); } catch (_) {} }); } }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 云端存档一直没存上（fit211）=====
+   接着查「重新登录后草稿丢失」时发现真正的根：老板账号这台设备要上传的进度有 2.9MB，
+   其中 1.9MB 是「已经装进来的官方剧 / 社区作品」整本剧本（每部 10～66 万字），服务器收不下（413），
+   于是云端存档停在很久以前那一版（ver 68）——每次重新登录，拉回来的就是那一版，之后做的东西全没了。
+   ⇒ 1) 上传云端时，官方剧 / 社区作品只记「作品编号」，不带整本剧本（这些随时能从服务器重新下载）；
+        对话的「回到这里」存档点只留在本机（不上传），对话记录太长时只带最近的部分。整份控制在 80 万字以内，保证能存上。
+      2) 登录拉回进度后：这台设备上本来就有的剧本直接接回去；没有的，在后台按作品编号重新下载，
+        仍然挂在原来那个故事上，原来的对话、进度都接得上。
+      3) 「我的故事」里封面图加载失败时，换成占位图，不再显示破图。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const LIM = 800000;
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const W = c.mine && c.mine.worlds;
+      if (W) Object.keys(W).forEach(id => { const w = W[id]; if (w && w.community && !w.mine && w.pack) { w.pack = null; w._ref211 = w.community; } });
+      Object.values(c.threads || {}).forEach(th => { if (th && th.cps) delete th.cps; });
+      let n = JSON.stringify(c).length;
+      for (const keep of [60, 30, 12]) {
+        if (n <= LIM) break;
+        Object.values(c.threads || {}).forEach(th => { if (th && Array.isArray(th.msgs) && th.msgs.length > keep) th.msgs = th.msgs.slice(-keep); });
+        n = JSON.stringify(c).length;
+      }
+      if (n > LIM) { delete c.daily; delete c.off94L; delete c._dataGap; delete c._voiceLog; delete c._pkTrace; }
+    } catch (_) {}
+    return c;
+  };
+  async function rehydrate() {
+    const W = (S.mine && S.mine.worlds) || {};
+    const need = Object.keys(W).filter(id => { const w = W[id]; return w && w._ref211 && !w.pack; });
+    for (const wid of need) {
+      const w = W[wid], cid = w._ref211;
+      try {
+        S.off76 = S.off76 || {};
+        const old = S.off76[cid]; delete S.off76[cid];
+        const nw = await installWork(cid);
+        if (nw && nw !== wid && S.mine.worlds[nw] && S.mine.worlds[nw].pack) {
+          w.pack = S.mine.worlds[nw].pack; delete w._ref211;
+          delete S.mine.worlds[nw];
+          S.off76[cid] = Object.assign({}, S.off76[cid] || old || {}, { wid });
+        } else if (old) S.off76[cid] = old;
+      } catch (_) {}
+    }
+    if (need.length) { try { save(); } catch (_) {} try { track && track("fit211", { rehydrated: need.length }); } catch (_) {} }
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    const keep = {}, cps = {};
+    try { const W = (S.mine && S.mine.worlds) || {}; Object.keys(W).forEach(id => { if (W[id] && W[id].pack) keep[id] = W[id].pack; }); } catch (_) {}
+    try { Object.values(S.threads || {}).forEach(th => { if (th && th.id && th.cps) cps[th.id] = th.cps; }); } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      const W = (S.mine && S.mine.worlds) || {};
+      Object.keys(W).forEach(id => { const w = W[id]; if (w && !w.pack && keep[id]) { w.pack = keep[id]; delete w._ref211; } });
+      Object.values(S.threads || {}).forEach(th => { if (th && th.id && !th.cps && cps[th.id]) th.cps = cps[th.id]; });
+      save();
+      setTimeout(() => { rehydrate(); }, 1500);
+    } catch (_) {}
+    return r;
+  };
+  setTimeout(() => { try { rehydrate(); } catch (_) {} }, 6000);
+  document.addEventListener("error", e => {
+    const t = e.target; if (!t || t.tagName !== "IMG" || !t.closest || !t.closest(".mys208r")) return;
+    const d = document.createElement("div"); d.className = "ph"; d.textContent = "📖"; t.replaceWith(d);
+  }, true);
+})();
+
+/* ===== 2026-12-02 剧本里选了「沉浸」也看不到角色状态（stat212）=====
+   老板截图：《六个坏男孩》里回复长度选了「沉浸」，回复下面没有「角色状态」卡。
+   查到：模型那边已经把状态写回来了，但剧本模式的回复不走 stat206 包的那一层 reply()（别的模块更早就拿走了原来的函数），
+         所以状态卡生成了却没有挂到消息上。
+   ⇒ 不再依赖 reply()：只要模型这一轮给了状态，就等这一轮的台词全部出完（消息数 1.5 秒不再变），
+     挂到这一轮最后一条角色消息下面。已经挂上的不重复挂。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function") return;
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let th0 = null, n0 = 0;
+    try { th0 = S.threads && S.threads[curT]; n0 = th0 && Array.isArray(th0.msgs) ? th0.msgs.length : 0; } catch (_) {}
+    const r = await A0.apply(this, arguments);
+    try {
+      const c = r && r.card206;
+      if (c && typeof c === "object" && th0) {
+        const th = th0; let last = -1, stable = 0, tries = 0;
+        const tick = () => {
+          tries++;
+          const L = th.msgs || [], n = L.length;
+          if (n === last) stable++; else { stable = 0; last = n; }
+          if (stable < 3 && tries < 80) return setTimeout(tick, 500);
+          for (let i = n - 1; i >= n0; i--) if (L[i] && L[i].card206) return;
+          let i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys" && m.who !== "n") break; }
+          if (i < n0) { i = n - 1; for (; i >= n0; i--) { const m = L[i]; if (m && m.who !== "me" && m.who !== "sys") break; } }
+          if (i < n0) return;
+          let who = String(c.who || "");
+          try { if (!ch(who)) { const cs = th.cast || []; who = cs.find(x => { const y = ch(x); return y && String(y.n || "").toLowerCase().indexOf(String(c.who || "").toLowerCase()) >= 0; }) || (L[i].who !== "n" ? L[i].who : cs[0]) || ""; } } catch (_) {}
+          L[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+          try { save(); } catch (_) {}
+          try { const x = document.createComment("s212"); document.body.appendChild(x); setTimeout(() => x.remove(), 50); } catch (_) {}
+          try { track && track("stat212", { ok: 1 }); } catch (_) {}
+        };
+        setTimeout(tick, 800);
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
