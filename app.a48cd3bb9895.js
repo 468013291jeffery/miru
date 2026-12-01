@@ -37023,6 +37023,241 @@ window.JOURNEY_RUNTIME={configure,finish};
   }, 1200);
 })();
 
+/* ===== 2026-12-02 上传的剧本 / AI 引导的作品都能进专业版，人物自动识别（imp221）=====
+   老板反馈：
+     1) 传了自己写的剧本文档（里面写好了人物设定），角色还得一个个重新输入；
+     2) 点「编辑」时，AI 引导做的回 AI 引导没问题，但也想能直接进专业版调整 —— 旁边加一个「专业版」按钮；
+        上传文档做的，点编辑也要进专业版；
+     3) 找不到封面的入口。
+   ⇒ 1) 人物自动识别：剧本里的「人物设定 / 角色介绍」段落（「- 林夜：男，27岁，……」这类写法）、⟦CHAR⟧ 标记、
+        以及所有说过台词的人（「名字：“……”」），都自动变成专业版里的角色：名字、性别、年龄、身份、外貌、性格，
+        第一句台词当开场白。AI 引导做的作品，主角 / 配角 / 其他角色也原样带过去。
+      2) 「我的作品」「我的故事」里每部作品的「✏️ 编辑」旁边加「⌘ 专业版」：
+        · 已经有专业版工程的直接打开；
+        · 发布过的作品从发布版本还原成工程（章节 + 人物 + 素材），改完点「更新已发布的作品」覆盖原作品；
+        · AI 引导还没发布的，把设定和人物带进专业版。
+        以前那个「🛠 专业版」打开的其实是 AI 引导里的结构编辑器，名字撞了，收起来（结构编辑器在 AI 引导里照样能进）。
+      3) 上传剧本的结果页加「⌘ 用专业版继续编辑」；上传后直接发布的，也会自动存一份专业版工程，
+        以后点「编辑」就进专业版，人物都在。封面、立绘在专业版「素材」页最上面的「封面与人物立绘」里上传或 AI 生成。
+      4) 打开专业版时，如果某个工程一个有名字的角色都没有，但正文里有人物，就自动补上。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const lsG = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsS = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } };
+  const T = (z, e) => Z() ? z : e;
+  const proDB = () => J(lsG("miru_pro_v1")) || { projects: [] };
+  const saveDB = db => lsS("miru_pro_v1", JSON.stringify(db));
+  const uid = () => "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const BASE = () => ({ key: "lead", name: "", gender: "m", age: "28", identity: "", personality: "", speech: "", boundary: "", openingLine: "", looks: "", portrait: "" });
+  const NOT_CHAR = /^(旁白|旁白音|你|我|您|玩家|主角你|pov|narrator|you|me|系统|系統|字幕|画外音|畫外音|众人|眾人|所有人|全体|全體|【心理】|心理|os|内心|內心|提示|注|备注|備註|场景|場景|时间|時間|地点|地點|人物|标题|標題|简介|簡介|章节|章節|选项|選項)$/i;
+  const LOOKS = /发|髮|眼|瞳|眸|身高|cm|公分|穿|长相|長相|皮肤|皮膚|疤|纹身|紋身|身材|五官|脸|臉|胡|鬍|戴|西装|西裝|外套|肌肉|个子|個子/;
+  const PERS = /性格|冷|暖|温柔|溫柔|傲|嘴硬|寡言|开朗|開朗|腹黑|毒舌|心软|心軟|偏执|偏執|霸道|阳光|陽光|沉稳|沉穩|忠诚|忠誠|骄|驕|善良|狠|痞|safe|kind|cold|warm|shy|cocky|loyal|gentle/i;
+  function parseDesc(c, desc) {
+    const d = String(desc || "").trim();
+    if (!d) return;
+    if (/(^|[，,；;\s(（])(男|男性|male|man)([，,；;\s)）]|$)/i.test(d)) c.gender = "m";
+    else if (/(^|[，,；;\s(（])(女|女性|female|woman)([，,；;\s)）]|$)/i.test(d)) c.gender = "f";
+    const ag = d.match(/(\d{1,3})\s*(岁|歲|y\/?o|years?)/i) || d.match(/age\s*[:：]?\s*(\d{1,3})/i);
+    if (ag) c.age = ag[1];
+    const parts = d.split(/[，,；;。]/).map(s => s.trim()).filter(s => s && !/^(男|女|男性|女性|male|female)$/i.test(s) && !/^\d{1,3}\s*(岁|歲)$/.test(s));
+    const looks = [], pers = [], idn = [];
+    parts.forEach(s => { const x = s.replace(/^(身份|职业|職業|外貌|外表|长相|長相|性格|个性|個性)\s*[:：]\s*/, ""); if (/^(外貌|外表|长相|長相)\s*[:：]/.test(s) || LOOKS.test(s)) looks.push(x); else if (/^(性格|个性|個性)\s*[:：]/.test(s) || PERS.test(s)) pers.push(x); else idn.push(x); });
+    if (!c.identity && idn.length) c.identity = idn.slice(0, 2).join("，").slice(0, 120);
+    if (!c.looks && looks.length) c.looks = looks.join("，").slice(0, 160);
+    if (!c.personality) c.personality = (pers.length ? pers : idn.slice(2)).join("，").slice(0, 160);
+  }
+  function castFromText(md, extra) {
+    const L = String(md || "").replace(/\r/g, "").split("\n");
+    const out = [], by = {};
+    const add = (name, o) => {
+      name = String(name || "").replace(/[*_\x60#]/g, "").replace(/^[-•·\d.、)\s]+/, "").trim();
+      if (!name || name.length > 12 || NOT_CHAR.test(name) || /[，。,.!?！？]/.test(name)) return null;
+      if (!by[name]) { by[name] = Object.assign(BASE(), { key: "", age: "", name, _n: 0, _set: 0 }); out.push(by[name]); }
+      const c = by[name]; Object.keys(o || {}).forEach(k => { if (o[k] && !c[k]) c[k] = o[k]; }); return c;
+    };
+    (extra || []).forEach(x => { const c = add(x.name, x); if (c) c._set = 1; });
+    L.forEach(l => { const m = l.trim().match(/^⟦CHAR\|([^⟧]*)⟧/); if (m) { const a = m[1].split("|"); const c = add(a[0], { gender: a[1] === "f" ? "f" : a[1] === "m" ? "m" : "", age: a[2] || "", identity: a[4] || "", personality: a[5] || "" }); if (c) c._set = 1; } });
+    let inSec = false;
+    for (const raw of L) {
+      const l = raw.trim(); if (!l) continue;
+      const head = l.replace(/^#{1,6}\s*/, "").replace(/^[【\[]|[】\]]$/g, "").replace(/[:：]\s*$/, "").trim();
+      if (/^(主要)?(人物|角色|登场人物|登場人物)(设定|設定|介绍|介紹|表|小传|小傳|档案|檔案|关系|關係)?$/.test(head) || /^(characters?|cast|main characters)$/i.test(head)) { inSec = true; continue; }
+      if (inSec && (/^#{1,6}\s/.test(l) || /^第\s*[0-9一二三四五六七八九十百]+\s*[章幕场場集]/.test(l) || /^(CHAPTER|SCENE)\b/i.test(l))) inSec = false;
+      if (!inSec) continue;
+      const m = l.match(/^[-*•·\d.、)\s]*\**([^：:（(，,\s*]{1,12})\**\s*(?:[（(]([^）)]*)[）)])?\s*[：:，,—-]\s*(.+)$/);
+      if (!m) continue;
+      const c = add(m[1], {}); if (c) { c._set = 1; parseDesc(c, (m[2] ? m[2] + "，" : "") + m[3]); }
+    }
+    L.forEach(l => {
+      const s = l.trim(); const m = s.match(/^([^\s：:“”"「」#⟦【\[(（]{1,12})\s*(?:[（(][^）)]{0,12}[）)])?\s*[：:]\s*[“"「]/);
+      if (!m) return; const c = add(m[1], {}); if (!c) return; c._n++;
+      if (!c.openingLine) { const i = s.search(/[“"「]/); c.openingLine = s.slice(i + 1).replace(/[”"」]\s*$/, "").slice(0, 80); }
+    });
+    const keep = out.filter(c => c._set || c._n > 0);
+    keep.sort((a, b) => (b._set - a._set) || (b._n - a._n));
+    return keep.slice(0, 12).map((c, i) => { const o = Object.assign({}, c, { key: "c" + (i + 1) }); delete o._n; delete o._set; if (!o.age) o.age = "28"; return o; });
+  }
+  function chaptersFrom(md) {
+    const src = String(md || "").replace(/\r/g, "");
+    const L = src.split("\n"), ch = []; let cur = null;
+    for (const raw of L) {
+      const l = raw.trim();
+      let m = l.match(/^#+\s*CHAPTER\s*\d+\s*[｜|:：]?\s*(.*)$/i) || l.match(/^#*\s*第\s*[0-9一二三四五六七八九十百]+\s*[章幕集]\s*[｜|:：]?\s*(.*)$/);
+      if (m) { cur = { t: (m[1] || "").trim(), goal: "", body: [] }; ch.push(cur); continue; }
+      if (!cur) continue;
+      const g = l.match(/^⟦GOAL\|([^|⟧]*)/); if (g && !cur.goal) { cur.goal = g[1]; continue; }
+      if (/^⟦CHAR\|/.test(l)) continue;
+      cur.body.push(raw);
+    }
+    if (!ch.length) return [{ t: "", goal: "", body: src.trim() }];
+    return ch.map(c => ({ t: c.t, goal: c.goal, body: c.body.join("\n").replace(/^\n+|\n+$/g, "") }));
+  }
+  function projFromScript(md, meta, chars) {
+    const m = meta || {};
+    const extra = (chars || []).map(c => ({ name: c.name, gender: c.gender, age: String(c.age || ""), identity: c.identity || c.role || "", personality: c.personality || c.desc || "", looks: c.looks || "", speech: c.speech || c.voice || "", openingLine: c.openingLine || "", portrait: c.portrait || "" }));
+    const cast = castFromText(md, extra);
+    const title = m.title || ((String(md).match(/^#\s+(?!CHAPTER|SCENE|CHOICE)(.+)$/im) || [])[1] || "").trim();
+    return { id: uid(), title, hook: m.hook || "", premise: m.premise || "", you: m.you || "", orient: (m.orient && m.orient !== "all") ? m.orient : "bg", lang: m.lang || "zh", langs: ["en"], tags: m.tags || [], cast: cast.length ? cast : [BASE()], chapters: chaptersFrom(md), assets: Object.assign({}, m.assets || {}), cover: m.cover || "", games: m.games || [], tr: {}, cloudId: m.cloudId || undefined, updated: Date.now() };
+  }
+  function projFromGuide(g, cloudId) {
+    const p = projFromScript("", { title: g.title || "", hook: g.hook || "", premise: [g.premise, g.world, g.conflict].filter(Boolean).join("\n"), cloudId });
+    const list = [g.lead].concat(g.support ? [g.support] : [], Array.isArray(g.extraCast) ? g.extraCast : []).filter(x => x && x.name);
+    if (list.length) p.cast = list.slice(0, 12).map((x, i) => Object.assign(BASE(), { key: i ? "c" + (i + 1) : "lead", name: x.name, identity: x.role || x.identity || "", personality: [x.personality, x.goal ? T("目标：", "Goal: ") + x.goal : ""].filter(Boolean).join("；"), speech: x.voice || "", boundary: x.boundary || "" }));
+    const sc = g.advanced && Array.isArray(g.advanced.scenes) ? g.advanced.scenes : [];
+    if (sc.length) p.chapters = sc.slice(0, 30).map(s => { const o = s || {}; return { t: String(o.title || o.name || ""), goal: String(o.goal || ""), body: String(o.body || o.text || o.summary || o.desc || "") }; });
+    return p;
+  }
+  function openPro(pid, msg) {
+    lsS("miru_pro_open", pid);
+    try { closeSheet(); } catch (_) {}
+    try { (window.openStudioPro || openStudioPro)(); } catch (_) {}
+    if (msg) try { toast(msg); } catch (_) {}
+  }
+  function addProj(p) { const db = proDB(); db.projects = [p].concat(db.projects || []); if (!saveDB(db)) { try { toast(T("这台设备的存储满了，专业版工程存不下", "Storage is full on this device")); } catch (_) {} return false; } try { save(); } catch (_) {} return true; }
+  const named = p => (p.cast || []).some(c => c && String(c.name || "").trim());
+  const nCast = p => (p.cast || []).filter(c => c && String(c.name || "").trim()).length;
+  async function toPro(id) {
+    const db = proDB();
+    const ex = (db.projects || []).find(x => x && x.cloudId === id);
+    if (ex) return openPro(ex.id);
+    const pid = Object.keys(S.crmap || {}).find(k => S.crmap[k] === id);
+    const shelf = J(lsG("miru.creator.v2.works")) || {};
+    const g = pid && shelf[pid] && shelf[pid].project;
+    try { toast(T("正在整理成专业版工程…", "Preparing a Studio Pro project…")); } catch (_) {}
+    let w = null;
+    if (!/^cw/.test(id)) { try { const r = await capi("/works?id=" + encodeURIComponent(id)); if (r && r.ok && r.j && r.j.pack) w = r.j; } catch (_) {} }
+    if (w && w.pack && w.pack.script) {
+      const pk = w.pack;
+      const chars = (pk.characters || []).concat(g ? [g.lead].concat(g.support ? [g.support] : [], g.extraCast || []).filter(x => x && x.name).map(x => ({ name: x.name, identity: x.role, personality: x.personality, speech: x.voice })) : []);
+      const p = projFromScript(pk.script, { title: w.title, hook: w.hook, premise: pk.meta && pk.meta.premise, you: pk.meta && pk.meta.you, orient: w.orient, lang: w.lang, tags: w.tags, assets: pk.assets, cover: w.cover || (pk.assets && pk.assets.cover) || "", games: pk.games, cloudId: id }, chars);
+      if (!addProj(p)) return;
+      return openPro(p.id, T("已从发布的版本整理成专业版工程，认出 " + nCast(p) + " 个人物；改完点「更新已发布的作品」覆盖原作品", "Restored as a Studio Pro project with " + nCast(p) + " characters"));
+    }
+    if (g) {
+      const p = projFromGuide(g, /^cw/.test(id) ? undefined : id);
+      if (!addProj(p)) return;
+      return openPro(p.id, T("已把 AI 引导的设定和 " + nCast(p) + " 个人物带进专业版", "Brought the setup and " + nCast(p) + " characters into Studio Pro"));
+    }
+    try { toast(T("这个作品没有能带进专业版的内容", "Nothing to bring into Studio Pro for this work")); } catch (_) {}
+  }
+  const css = document.createElement("style");
+  css.textContent = "[data-crpro]{display:none!important}.pro221{margin-right:6px}.impro221{margin-top:8px}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      document.querySelectorAll("[data-wedit210]").forEach(b => {
+        const id = b.getAttribute("data-wedit210");
+        if (b.parentNode.querySelector('[data-pro221="' + CSS.escape(id) + '"]')) return;
+        const x = document.createElement("button");
+        x.className = (b.className || "btn btn-sm").replace(/\bbtn-p\b/, "") + " btn-g pro221";
+        x.setAttribute("data-pro221", id); x.textContent = T("⌘ 专业版", "⌘ Pro");
+        b.insertAdjacentElement("afterend", x);
+      });
+      const pub = document.querySelector("[data-impub]");
+      if (pub && typeof IM !== "undefined" && IM && IM.text && !document.querySelector("[data-impro221]")) {
+        const x = document.createElement("button");
+        x.className = "btn btn-g btn-block impro221"; x.setAttribute("data-impro221", "1");
+        x.textContent = T("⌘ 用专业版继续编辑（人物自动识别，可加封面、立绘）", "⌘ Continue in Studio Pro (characters detected, add a cover)");
+        pub.insertAdjacentElement("afterend", x);
+      }
+    } catch (_) {}
+  }
+  function fromUpload() {
+    try {
+      if (typeof IM === "undefined" || !IM || !IM.text) return null;
+      const m = IM.pkg && IM.pkg.manifest, d = IM.doc || {};
+      const ti = document.querySelector("#imTitle");
+      return projFromScript(IM.text, { title: (ti && ti.value.trim()) || d.title || "", hook: m && m.work && m.work.hook, premise: m && m.work && m.work.premise, you: m && m.work && m.work.you, lang: (m && m.work && m.work.lang) || (Z() ? "zh" : "en"), tags: m && m.work && m.work.tags, cloudId: IM.pkgId || undefined }, (m && m.characters) || []);
+    } catch (_) { return null; }
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const b = t.closest("[data-pro221]");
+    if (b) { e.preventDefault(); e.stopImmediatePropagation(); try { closeSheet(); } catch (_) {} toPro(b.getAttribute("data-pro221")); return; }
+    if (t.closest("[data-impro221]")) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const db = proDB(), ex = IM && IM.pkgId && (db.projects || []).find(x => x && x.cloudId === IM.pkgId);
+      if (ex) return openPro(ex.id);
+      const p = fromUpload(); if (!p || !addProj(p)) return;
+      try { IM._pro221 = p.id; } catch (_) {}
+      openPro(p.id, T("已转成专业版工程：" + p.chapters.length + " 章，认出 " + nCast(p) + " 个人物。封面和立绘在「素材」页上传或 AI 生成", "Converted: " + p.chapters.length + " chapters, " + nCast(p) + " characters"));
+    }
+  }, true);
+  if (typeof imPublish === "function") {
+    const P0 = imPublish;
+    imPublish = async function () {
+      const r = await P0.apply(this, arguments);
+      try {
+        if (IM && IM.pkgId && IM.text) {
+          const db = proDB();
+          let p = (db.projects || []).find(x => x && (x.cloudId === IM.pkgId || (IM._pro221 && x.id === IM._pro221)));
+          if (p) { if (!p.cloudId) { p.cloudId = IM.pkgId; saveDB(db); } }
+          else { p = fromUpload(); if (p) { p.cloudId = IM.pkgId; addProj(p); } }
+        }
+      } catch (_) {}
+      return r;
+    };
+  }
+  function fillAll(db) {
+    let ch = 0;
+    (db.projects || []).forEach(p => {
+      if (!p || named(p) || p._cast221) return;
+      const md = (p.chapters || []).map(c => c && c.body || "").join("\n");
+      if (!md.trim()) return;
+      const cast = castFromText(md); p._cast221 = 1; ch++;
+      if (cast.length) p.cast = cast;
+    });
+    return ch;
+  }
+  if (typeof window.openStudioPro === "function") {
+    const O = window.openStudioPro;
+    const wrapped = async function () {
+      const args = arguments, self = this;
+      try {
+        const db = proDB(); let ch = fillAll(db);
+        const want = lsG("miru_pro_open"), p = want && (db.projects || []).find(x => x && x.id === want);
+        if (p && p.cloudId && !named(p) && !p._pack221) {
+          p._pack221 = 1; ch++;
+          const r = await Promise.race([capi("/works?id=" + encodeURIComponent(p.cloudId)), new Promise(res => setTimeout(() => res(null), 3500))]);
+          const pk = r && r.ok && r.j && r.j.pack;
+          if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; }
+        }
+        if (ch) saveDB(db);
+      } catch (_) {}
+      return O.apply(self, args);
+    };
+    window.openStudioPro = wrapped;
+    try { openStudioPro = wrapped; } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("imp221", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MIRU_CAST221 = castFromText;
+  window.MIRU_CH221 = chaptersFrom;
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
