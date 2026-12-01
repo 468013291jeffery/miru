@@ -2733,3 +2733,55 @@
   document.addEventListener("pointerover", e => { const t = e.target; if (!done && t && t.closest && t.closest("[data-pro],[data-studio-pro],.pro-entry,[onclick*='openStudioPro']")) warm(); }, { passive: true });
   document.addEventListener("touchstart", () => { if (!done && onCreate()) warm(); }, { passive: true });
 })();
+
+/* ===== 2026-12-02 「我的」页点「📖 我的故事」没反应（mys208）=====
+   老板截图：点「我的故事」那一栏毫无反应。
+   查到：那一栏原来只是一张统计卡（故事包数 / 结局数），本身不可点；而且只统计老的「故事包」，
+         官方剧、自建作品玩过的都不算，所以永远显示「0 个故事包」。
+   ⇒ 整张卡可点：打开「我的故事」列表 —— 玩过的每一部作品（按最近游玩排序）：封面、名字、第几章、上次时间，
+     「继续」回到原来的对话，「重新开始」从作品页重开；已拥有的故事包也列在里面。
+     卡片说明改成「玩过 N 部 · 已收集 M 个结局」。右边的 ✦ 按钮保持原样。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  const lang = () => { try { return CL(); } catch (_) { return "zh"; } };
+  const titleOf = (wid, th) => { let w = null; try { w = wd(wid); } catch (_) {} const t = w && (w.t || w.title || w.n); if (t && typeof t === "object") return t[lang()] || t.zh || t.en || (th && th.title) || wid; return t || (th && th.title) || wid; };
+  const coverOf = wid => { try { const w = wd(wid) || {}; return w.cover || w.img || w.poster || ""; } catch (_) { return ""; } };
+  function list() {
+    const by = {};
+    try { Object.values(S.threads || {}).forEach(th => { if (!th || !th.wid || !Array.isArray(th.msgs) || !th.msgs.length) return; const at = th.at || th.created || 0; if (!by[th.wid] || at > by[th.wid].at) by[th.wid] = { wid: th.wid, th, at }; }); } catch (_) {}
+    try { (typeof packWorlds === "function" ? packWorlds() : []).forEach(w => { if (owns(w.id) && !by[w.id]) by[w.id] = { wid: w.id, th: null, at: 0, pack: 1 }; }); } catch (_) {}
+    return Object.values(by).sort((a, b) => b.at - a.at);
+  }
+  const ago = at => { if (!at) return ""; const d = (Date.now() - at) / 1000; if (d < 3600) return Z() ? Math.max(1, Math.round(d / 60)) + " 分钟前" : Math.max(1, Math.round(d / 60)) + "m ago"; if (d < 86400) return Z() ? Math.round(d / 3600) + " 小时前" : Math.round(d / 3600) + "h ago"; return Z() ? Math.round(d / 86400) + " 天前" : Math.round(d / 86400) + "d ago"; };
+  const endN = () => { try { return Object.values(S.packs || {}).reduce((n, p) => n + Object.keys((p && p.end) || {}).length, 0); } catch (_) { return 0; } };
+  function open() {
+    const L = list();
+    const row = x => { const th = x.th, ch = th && ((th.pk && th.pk.ch) || th.ch), cv = coverOf(x.wid);
+      return '<div class="mys208r">' + (cv ? '<img src="' + ES(cv) + '" alt="" loading="lazy">' : '<div class="ph">📖</div>') +
+        '<div class="tx"><b>' + ES(titleOf(x.wid, th)) + '</b><small>' + [ch ? (Z() ? "第 " + ch + " 章" : "Ch. " + ch) : "", x.pack ? (Z() ? "已拥有" : "Owned") : "", ago(x.at)].filter(Boolean).join(" · ") + '</small></div>' +
+        '<div class="bt">' + (th ? '<button class="btn btn-sm" data-mys208c="' + ES(th.id) + '">' + (Z() ? "继续" : "Continue") + '</button>' : '') +
+        '<button class="btn btn-g btn-sm" data-mys208o="' + ES(x.wid) + '">' + (th ? (Z() ? "重新开始" : "Restart") : (Z() ? "打开" : "Open")) + '</button></div></div>'; };
+    const html = '<div class="mys208"><h3>📖 ' + (Z() ? "我的故事" : "My stories") + '</h3>' + (L.length ? L.map(row).join("") : '<p class="faint" style="padding:18px 0">' + (Z() ? "还没有玩过任何故事。去首页挑一部开始吧。" : "No stories yet. Pick one from Home to start.") + '</p>') + '</div>';
+    try { sheet(html); } catch (_) {}
+  }
+  const css = document.createElement("style");
+  css.textContent = ".me-packs{cursor:pointer}.mys208 h3{margin:4px 2px 12px;font-size:17px}.mys208r{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid rgba(255,255,255,.08)}.mys208r img,.mys208r .ph{width:48px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:rgba(255,255,255,.06);display:grid;place-items:center}.mys208r .tx{flex:1;min-width:0}.mys208r .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mys208r .tx small{opacity:.6;font-size:12px}.mys208r .bt{display:flex;gap:6px;flex:none}";
+  document.head.appendChild(css);
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const c = t.closest && t.closest("[data-mys208c]");
+    if (c) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openThread(c.getAttribute("data-mys208c")); } catch (_) {} return; }
+    const o = t.closest && t.closest("[data-mys208o]");
+    if (o) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openStory(o.getAttribute("data-mys208o")); } catch (_) {} return; }
+    const card = t.closest && t.closest(".me-packs");
+    if (card && !(t.closest("[data-units]") || t.closest(".rail2"))) { e.preventDefault(); e.stopPropagation(); open(); }
+  }, true);
+  function fix() {
+    try { document.querySelectorAll(".me-packs .grow p").forEach(p => { const n = list().length, m = endN(), key = n + "|" + m + "|" + lang(); if (p.dataset.mys208 === key) return; p.dataset.mys208 = key; p.textContent = Z() ? "玩过 " + n + " 部 · 已收集 " + m + " 个结局 ›" : n + " played · " + m + " endings ›"; }); } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mys208", fix);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) fix(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
