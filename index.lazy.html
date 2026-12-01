@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="80ca23030d30 2026-12-01T20:33Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d066d7aa9831 2026-12-01T20:45Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -38916,11 +38916,13 @@ window.JOURNEY_RUNTIME={configure,finish};
   /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
   const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
-  const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__l223) return;
+  const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__l223) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = function (input, opts) {
     try {
       if (isLong() && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(len223)") < 0) {
+        /* fix234：前面规则里的「每条少于 N 个词」「2–4 / 4–7 条」会把模型压短，沉浸模式下直接改掉 */
+        input = input.replace(/each under \d+ words/gi, "each 2–4 full sentences").replace(/\b(2|4)[–-](4|7) beats\b/g, "6–10 beats").replace(/beats: (2|4) to (4|7) items/g, "beats: 6 to 10 items");
         input = input + "\n\n" + RULE;
         opts = Object.assign({}, opts || {});
         opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3600);
@@ -38928,7 +38930,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     } catch (_) {}
     return J0.call(this, input, opts);
   };
-  SAMPLE.json.__l223 = 1; };
+  SAMPLE.__l223 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
   setInterval(inst223, 700); inst223();
 })();
 
@@ -39182,7 +39184,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     if (t.closest("[data-x228]")) { e.preventDefault(); e.stopImmediatePropagation(); const f = card.querySelector(".f228"); if (f) f.remove(); const b = card.querySelector(".b"); if (b) b.style.display = ""; return; }
     if (t.closest(".f228")) { e.stopImmediatePropagation(); }
   }, true);
-  const inst228 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__e228) return;
+  const inst228 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__e228) return;
     const J0 = SAMPLE.json;
     SAMPLE.json = function (input, opts) {
       try {
@@ -39198,7 +39200,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       } catch (_) {}
       return J0.call(this, input, opts);
     };
-    SAMPLE.json.__e228 = 1; };
+    SAMPLE.__e228 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
   setInterval(inst228, 700); inst228();
   if (window.UI && typeof UI.add === "function") UI.add("edit228", decorate);
   let q = 0;
@@ -39286,7 +39288,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       if (Array.isArray(x.opts) && x.opts.length) s.choices = { q: String(x.q || "").slice(0, 60), opts: x.opts.slice(0, 4).map(o => String(o || "").slice(0, 90)).filter(Boolean), at: th.msgs.length };
     } catch (_) {}
   }
-  const inst229 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__s229) return;
+  const inst229 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__s229) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = async function (input, opts) {
     const th = cur();
@@ -39301,7 +39303,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     try { if (on && r && r.sim229) { apply(th, r.sim229); try { save(); } catch (_) {} setTimeout(paint, 400); } } catch (_) {}
     return r;
   };
-  SAMPLE.json.__s229 = 1; };
+  SAMPLE.__s229 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
   setInterval(inst229, 700); inst229();
   const css = document.createElement("style");
   css.textContent = ".s229bar{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none}.s229bar::-webkit-scrollbar{display:none}"
