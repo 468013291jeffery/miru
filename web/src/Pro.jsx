@@ -53,7 +53,7 @@ const INSERTS = [
 
 export default function Pro() {
   const [db, setDb] = useState(load);
-  const [cur, setCur] = useState(null);
+  const [cur, setCur] = useState(() => { /* fix210：从「我的作品 → 编辑」直接打开指定工程 */ try { const x = localStorage.getItem('miru_pro_open'); if (x) { localStorage.removeItem('miru_pro_open'); return x; } } catch (_) {} return null; });
   useEffect(() => persist(db), [db]);
   const proj = db.projects.find(p => p.id === cur);
   const upd = fn => setDb(d => ({ ...d, projects: d.projects.map(p => p.id === cur ? { ...fn(JSON.parse(JSON.stringify(p))), updated: Date.now() } : p) }));
