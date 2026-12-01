@@ -3132,3 +3132,29 @@
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) { fix(); if (!mine) loadMine().then(fix); } }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
+
+/* ===== 2026-12-02 「编辑」打开错了编辑器 + 作品行挤成一条（ed214）=====
+   老板截图：用「简单版」（剧本工坊一步步问答）做的《深夜有个受伤的吸血鬼敲门》，点「✏️ 编辑」却进了专业版；
+           而且一行塞了 4 个按钮，标题被挤成一个字一行。
+   ⇒ 1) 「编辑」「继续写」按作品原来用的编辑器打开：剧本工坊问答做的 → 回到剧本工坊继续改；专业版做的 → 专业版。
+        行里单独的「🛠 专业版」按钮照旧是进专业版。
+      2) 作品行改成两层：上面标题和说明占满一行，下面一排按钮，按钮多了自动换行。 */
+(function () {
+  "use strict";
+  if (typeof crOpenWork !== "function") return;
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  function modeOf(pid) {
+    try { const w = (J(localStorage.getItem("miru.creator.v2.works")) || {})[pid]; if (w && w.wizard && Array.isArray(w.wizard.answers) && w.wizard.answers.length) return "guide"; } catch (_) {}
+    return "pro";
+  }
+  let forcePro = 0;
+  window.addEventListener("click", e => { if (e.target && e.target.closest && e.target.closest("[data-crpro]")) { forcePro = 1; setTimeout(() => { forcePro = 0; }, 0); } }, true);
+  const O = crOpenWork;
+  crOpenWork = function (pid, tab) {
+    if (tab === "pro" && !forcePro) tab = modeOf(pid);
+    return O.call(this, pid, tab);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".card>.row:has(>[data-share]){flex-wrap:wrap;gap:8px}.card>.row:has(>[data-share])>.grow{flex:1 0 100%;min-width:0}.card>.row:has(>[data-share])>.btn{flex:0 0 auto}";
+  document.head.appendChild(css);
+})();
