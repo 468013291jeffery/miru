@@ -715,7 +715,7 @@ function Games({ p, upd }) {
   };
   return (
     <div className="ppanel">
-      <details className="pnote"><summary>每章 2 个小游戏 · 规范说明</summary><p className="dim">规范：每章 2 个小游戏（检查里少于 2 个会拦），放在剧情里「你」正在做这件事的地方，都可以跳过；游戏文字支持中、英、日、韩、西五种语言。MIRU 游戏库一共 912 个、53 种玩法：其中 {lib.length} 个是通用的现成游戏，任何剧都能直接用；其余是官方剧按自己剧情写的题，题面绑定那部剧的人物，不能原样搬，但它们的玩法可以换上你的剧情再用（现在开放 11 种纯文字玩法，找不同、拖拽定位这类要配专门图片的，等生图接口接好再开放）。</p></details>
+      <details className="pnote"><summary>每章 2 个小游戏 · 规范说明</summary><p className="dim">建议：每章 2 个小游戏（少于 2 个检查里会黄色提醒，不挡发布），放在剧情里「你」正在做这件事的地方，都可以跳过；游戏文字支持中、英、日、韩、西五种语言。MIRU 游戏库一共 912 个、53 种玩法：其中 {lib.length} 个是通用的现成游戏，任何剧都能直接用；其余是官方剧按自己剧情写的题，题面绑定那部剧的人物，不能原样搬，但它们的玩法可以换上你的剧情再用（现在开放 11 种纯文字玩法，找不同、拖拽定位这类要配专门图片的，等生图接口接好再开放）。</p></details>
       <div className="pbox"><b>AI 自动配（库里优先，没有合适的再定制）</b><p className="dim">AI 读完每一章：库里有贴剧情的现成游戏就直接用；没有的，用 11 种玩法（选一个 / 排顺序 / 分类 / 圈出可疑处 / 连线 / 找相同 / 心意选择 / 试开关 / 写约定 / 按住稳住 / 敲暗号）按这一章剧情定制，中英日韩西五种语言。每个小游戏 💎1，配上几个扣几个；下面自己从游戏库挑的不扣钻。</p><button className="pbtn primary" disabled={busy} onClick={design}>{busy ? '配游戏中…' : '✨ AI 给每章配 2 个小游戏 · 每个 💎1'}</button></div>
       {(p.games || []).length > 0 && <><h3>已定制（{p.games.length}）</h3><ul className="pqa">{p.games.map(g => <li key={g.id} className="g"><b>{g.zh}</b> · {TPL_NAME[g.tpl] || g.tpl} · <span className="dim">{g.pz}</span> <button className="pbtn ghost sm" onClick={() => upd(x => { x.games = x.games.filter(y => y.id !== g.id); x.chapters.forEach(c => { c.body = c.body.split('\n').filter(l => l.trim() !== '⟦MG|' + g.id + '⟧').join('\n'); }); return x; })}>删除</button></li>)}</ul></>}
       <h3>自己从游戏库挑（{lib.length} 个通用游戏）</h3>
