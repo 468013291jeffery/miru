@@ -3642,9 +3642,10 @@
      这条加在所有其它规则后面（模型最后看到的那一句），不会被前面的长度限制盖掉；回复上限也放宽，免得写一半被截断。 */
 (function () {
   "use strict";
-  if (typeof SAMPLE !== "function" || typeof SAMPLE.json !== "function") return;
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
   const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
+  const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__l223) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = function (input, opts) {
     try {
@@ -3656,6 +3657,8 @@
     } catch (_) {}
     return J0.call(this, input, opts);
   };
+  SAMPLE.json.__l223 = 1; };
+  setInterval(inst223, 700); inst223();
 })();
 
 /* ===== 2026-12-02 一句话里同时写台词、动作、内心OS（mix224）=====
@@ -3908,7 +3911,7 @@
     if (t.closest("[data-x228]")) { e.preventDefault(); e.stopImmediatePropagation(); const f = card.querySelector(".f228"); if (f) f.remove(); const b = card.querySelector(".b"); if (b) b.style.display = ""; return; }
     if (t.closest(".f228")) { e.stopImmediatePropagation(); }
   }, true);
-  if (typeof SAMPLE === "function" && typeof SAMPLE.json === "function") {
+  const inst228 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__e228) return;
     const J0 = SAMPLE.json;
     SAMPLE.json = function (input, opts) {
       try {
@@ -3924,7 +3927,8 @@
       } catch (_) {}
       return J0.call(this, input, opts);
     };
-  }
+    SAMPLE.json.__e228 = 1; };
+  setInterval(inst228, 700); inst228();
   if (window.UI && typeof UI.add === "function") UI.add("edit228", decorate);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
@@ -3948,7 +3952,7 @@
      作者以后可以在专业版「🎲 模拟器」里自己定义数值（下一步做）；现在先按通用的四项：体力、心情、金钱、声望。 */
 (function () {
   "use strict";
-  if (typeof SAMPLE !== "function" || typeof SAMPLE.json !== "function") return;
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   const T = (a, b) => Z() ? a : b;
   const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -4011,6 +4015,7 @@
       if (Array.isArray(x.opts) && x.opts.length) s.choices = { q: String(x.q || "").slice(0, 60), opts: x.opts.slice(0, 4).map(o => String(o || "").slice(0, 90)).filter(Boolean), at: th.msgs.length };
     } catch (_) {}
   }
+  const inst229 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.json.__s229) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = async function (input, opts) {
     const th = cur();
@@ -4025,6 +4030,8 @@
     try { if (on && r && r.sim229) { apply(th, r.sim229); try { save(); } catch (_) {} setTimeout(paint, 400); } } catch (_) {}
     return r;
   };
+  SAMPLE.json.__s229 = 1; };
+  setInterval(inst229, 700); inst229();
   const css = document.createElement("style");
   css.textContent = ".s229bar{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none}.s229bar::-webkit-scrollbar{display:none}"
     + ".s229bar button{flex:none;position:relative;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(20,16,28,.72);color:inherit;cursor:pointer;backdrop-filter:blur(8px)}"
