@@ -2567,3 +2567,126 @@
     return r;
   };
 })();
+
+/* ===== 2026-12-01 长回复（沉浸）附「角色状态」栏（stat206）=====
+   老板：长回复要做成「角色状态栏」那种 —— 当前互动的角色、外在、身体、对玩家的好感度（带原因）、内心OS。
+         所有剧本、自由模式、用户自建作品、用户自建角色卡、快速 / 专业编辑器做出来的剧本都要有。
+   ⇒ 这些地方的聊天都走同一个 reply() / ask()，所以在这里统一加：
+     · 回复长度选「沉浸」时，让模型在同一次回复里多给一个 card206 字段（不多调一次模型、不扣钻）；
+     · 好感度数字用游戏里真实的好感值（th.love），模型只写「为什么是这个感觉」，前后不会对不上；
+     · 卡片存进那条消息（m.card206），翻聊天记录、重开 App 都还在；点标题可以折叠。
+     · 尺度跟作品本身的尺度走；亲密场景里角色的状态只写你情我愿，不写恐惧、痛苦、被强迫。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function" || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const on = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); } };
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : ""; } catch (_) { return ""; } };
+  const meName = () => { try { return me() || (Z() ? "你" : "you"); } catch (_) { return Z() ? "你" : "you"; } };
+  let cur = null, pend = null;
+  const RULE = () => [
+    'ALSO add one more top-level key to the same JSON: "card206":{"who":"<cast id of the character the player is mainly interacting with this turn>","outer":"...","body":"...","feel":"...","os":"..."} — a character status panel shown under the reply.',
+    "outer = how they look right now (expression, eyes, hair, clothes, posture), 1–2 vivid sentences.",
+    "body = their physical state right now (breath, heartbeat, temperature, tension, what their hands are doing), 1–2 sentences, matching this story's heat level.",
+    "feel = in a few words, how they feel about the player right now and why (no numbers).",
+    "os = their inner monologue, first person, raw and fragmented, may trail off with …… ; it may reveal what they would never say aloud, but never a secret they don't know yet.",
+    "Write it in the same language as the beats. In intimate moments the character's state always reflects willing, mutual desire — never fear, pain or being forced; if the character is upset, it shows the scene slowing down.",
+  ].join("\n");
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let want = false;
+    try {
+      if (on() && typeof prompt === "string" && /"beats"\s*:/.test(prompt) && prompt.indexOf("card206") < 0) {
+        want = true;
+        prompt = prompt + "\n\nSTATUS PANEL — " + RULE();
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3300);
+        opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+      }
+    } catch (_) { want = false; }
+    const r = await A0.call(this, prompt, opts);
+    try { if (want && r && r.card206 && typeof r.card206 === "object") pend = r.card206; } catch (_) {}
+    return r;
+  };
+  const R0 = reply;
+  reply = async function (th) {
+    cur = th; pend = null;
+    const n0 = (th && Array.isArray(th.msgs)) ? th.msgs.length : 0;
+    let ok;
+    try { ok = await R0.apply(this, arguments); }
+    finally {
+      try {
+        const c = pend; pend = null;
+        if (c && th && Array.isArray(th.msgs) && th.msgs.length > n0) {
+          let i = th.msgs.length - 1;
+          for (; i >= n0; i--) { const m = th.msgs[i]; if (m && m.who !== "me" && m.who !== "sys") break; }
+          if (i >= n0) {
+            let who = String(c.who || "");
+            if (!nm(who)) { try { who = (typeof mainOf === "function" ? mainOf(th) : "") || (th.cast || [])[0] || ""; } catch (_) { who = (th.cast || [])[0] || ""; } }
+            th.msgs[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+            try { save(); } catch (_) {}
+            try { track && track("stat206", { ok: 1 }); } catch (_) {}
+            setTimeout(paint, 60);
+          }
+        }
+      } catch (_) {}
+      if (cur === th) cur = null;
+    }
+    return ok;
+  };
+
+  const css = document.createElement("style");
+  css.textContent = ".st206{margin:6px 12px 12px 46px;max-width:560px;border-radius:14px;background:rgba(250,250,253,.94);color:#1f2230;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:14px;line-height:1.75;overflow:hidden}"
+    + ".st206 .h{display:flex;align-items:center;gap:8px;padding:11px 16px 9px;font-weight:700;font-size:14.5px;border-bottom:1px solid rgba(40,50,90,.14);cursor:pointer;user-select:none}"
+    + ".st206 .h i{font-style:normal;margin-left:auto;font-weight:400;font-size:12px;opacity:.5}"
+    + ".st206 .b{padding:10px 16px 14px;display:flex;flex-direction:column;gap:4px}.st206 .b p{margin:0}.st206 .b b{font-weight:600;color:#4a3f8f}"
+    + ".st206 .lv{font-variant-numeric:tabular-nums;font-weight:700}.st206.cl .b{display:none}"
+    + ".st206 .os{color:#5b5f73;font-style:italic}";
+  document.head.appendChild(css);
+  const L = () => Z() ? { t: "角色状态", who: "当前主要互动的角色", outer: "外在", body: "身体", aff: "对{u}好感度", os: "内心OS", fold: "收起", open: "展开" }
+                      : { t: "Character status", who: "Interacting with", outer: "Looks", body: "Body", aff: "Affection for {u}", os: "Inner voice", fold: "hide", open: "show" };
+  const html = (c, mi) => {
+    const l = L(), n = nm(c.who) || c.who || "";
+    const row = (k, v, cls) => v ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + ES(k) + (Z() ? "：" : ": ") + '</b>' + ES(v) + '</p>' : "";
+    return '<div class="st206" data-st206="' + mi + '"><div class="h">◈ ' + ES(l.t) + '<i>' + ES(l.fold) + '</i></div><div class="b">'
+      + row(l.who, n) + row(l.outer, c.outer) + row(l.body, c.body)
+      + '<p><b>' + ES(l.aff.replace("{u}", meName())) + (Z() ? "：" : ": ") + '</b><span class="lv">' + (Number(c.love) || 0) + '</span>' + (c.feel ? (Z() ? "（" : " (") + ES(c.feel) + (Z() ? "）" : ")") : "") + '</p>'
+      + row(l.os, c.os, "os") + '</div></div>';
+  };
+  function paint() {
+    try {
+      const box = document.getElementById("msgs"); if (!box) return;
+      const th = S.threads && S.threads[curT]; if (!th || !Array.isArray(th.msgs)) return;
+      box.querySelectorAll(".m-row[data-mi]").forEach(row => {
+        const mi = row.getAttribute("data-mi"), m = th.msgs[+mi];
+        if (!m || !m.card206) return;
+        let nx = row.nextElementSibling;
+        while (nx && !nx.classList.contains("m-row") && !nx.classList.contains("st206")) nx = nx.nextElementSibling;
+        if (nx && nx.classList.contains("st206") && nx.getAttribute("data-st206") === mi) return;
+        if (box.querySelector('.st206[data-st206="' + mi + '"]')) return;
+        row.insertAdjacentHTML("afterend", html(m.card206, mi));
+      });
+    } catch (_) {}
+  }
+  document.addEventListener("click", e => {
+    const h = e.target.closest && e.target.closest(".st206 .h"); if (!h) return;
+    const card = h.parentNode; card.classList.toggle("cl");
+    const i = h.querySelector("i"); if (i) i.textContent = card.classList.contains("cl") ? L().open : L().fold;
+  }, true);
+  /* 「回复长度」里说明一下：沉浸 = 长回复 + 角色状态栏 */
+  function hint() {
+    try {
+      document.querySelectorAll(".len190").forEach(b => {
+        let s = b.querySelector(".st206n");
+        if (!s) { s = document.createElement("small"); s.className = "st206n"; b.appendChild(s); }
+        const tx = on() ? (Z() ? "◈ 沉浸模式下，每次回复下面会附上「角色状态」：外在、身体、好感度、内心OS" : "◈ Immersive adds a character status panel under each reply") : "";
+        if (s.textContent !== tx) s.textContent = tx;
+      });
+    } catch (_) {}
+  }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-len190]")) setTimeout(hint, 30); });
+  if (window.UI && typeof UI.add === "function") UI.add("stat206", () => { paint(); hint(); });
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); hint(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
