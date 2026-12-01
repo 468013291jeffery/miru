@@ -32471,7 +32471,9 @@ window.RESCUE_RUNTIME={configure};
       loading = false;
       if (isZh()) start();
     };
-    s.onerror = () => { loading = false; };
+    /* 2026-12-01 词库下载失败（例如服务器部署时少了这个文件、手机网络断开）以前每秒重下一次、永远不停，还在页面里堆了几百个 <script>，手机会卡死。
+       ⇒ 失败后等 5 秒、10 秒、15 秒……最多 1 分钟再试；失败的 <script> 删掉。 */
+    s.onerror = () => { try { s.remove(); } catch (_) {} load.fails = (load.fails || 0) + 1; setTimeout(() => { loading = false; }, Math.min(60000, load.fails * 5000)); };
     document.head.appendChild(s);
   }
 
