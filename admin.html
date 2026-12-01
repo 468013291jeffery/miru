@@ -173,7 +173,10 @@ function chart(el, option) { if (!el) return; const c = echarts.getInstanceByDom
 /* ================= pages ================= */
 const Dashboard = {
   setup() {
-    const d = ref(null), c1 = ref(), c2 = ref(), c3 = ref(), c4 = ref();
+    const d = ref(null), c1 = ref(), c2 = ref(), c3 = ref(), c4 = ref(), c5 = ref();
+    /* 2026-12-02 · 用户地区分布（geo230） */
+    const ccName = cc => { if (!cc || cc === '?') return '未知'; try { return new Intl.DisplayNames(['zh-CN'], { type: 'region' }).of(cc) || cc; } catch (_) { return cc; } };
+    const geoRows = () => { const G = d.value && d.value.geo; if (!G) return []; const m30 = {}; (G.d30 || []).forEach(x => { m30[x.cc] = x.n; }); return (G.all || []).map(x => ({ name: ccName(x.cc) + (x.cc && x.cc !== '?' ? ' (' + x.cc + ')' : ''), n: x.n, p: G.total ? (Math.round(x.n * 1000 / G.total) / 10) + '%' : '—', n30: m30[x.cc] || 0 })); };
     async function load() {
       /* 2026-10-31：没有看板权限的角色（writer）在默认 hash 下会先挂上这个页面试着取数，
          结果每次登录都闪一条「没有权限 / forbidden」。这里先拦住；这一页本来就不在他的菜单里。 */
@@ -183,11 +186,12 @@ const Dashboard = {
       chart(c2.value, { tooltip: { trigger: 'axis' }, legend: { data: ['钻石消耗', '收入 (USD)'] }, grid: { left: 50, right: 50, top: 40, bottom: 30 }, xAxis: { type: 'category', data: days }, yAxis: [{ type: 'value', name: '💎' }, { type: 'value', name: '$' }], series: [{ name: '钻石消耗', type: 'bar', data: s.map(x => (x.gems_spent || 0)), color: '#F0B77E' }, { name: '收入 (USD)', type: 'line', yAxisIndex: 1, data: s.map(x => (x.revenue || 0) / 100), color: '#67c23a' }] });
       const f = d.value.funnel.filter(x => x.users > 0 || ['app_open', 'login', 'story_start', 'purchase'].includes(x.name));
       chart(c3.value, { tooltip: { formatter: p => p.name + '：' + p.value + ' 人' }, series: [{ type: 'funnel', sort: 'none', left: 20, right: 20, top: 10, bottom: 10, minSize: '8%', label: { formatter: p => p.name + '  ' + p.value }, data: f.map(x => ({ name: L.event[x.name] || x.name, value: x.users })) }], color: ['#EE6F97', '#F0B77E', '#7b6ad8', '#67c23a', '#409eff', '#e6a23c', '#909399', '#f56c6c', '#36cfc9', '#9254de', '#73d13d'] });
+      { const G = d.value.geo; if (G && c5.value) { const top = (G.all || []).slice(0, 8), rest = (G.all || []).slice(8).reduce((s, x) => s + x.n, 0); chart(c5.value, { tooltip: { trigger: 'item', formatter: '{b}：{c} 人（{d}%）' }, legend: { type: 'scroll', bottom: 0 }, series: [{ type: 'pie', radius: ['40%', '68%'], data: top.map(x => ({ name: ccName(x.cc), value: x.n })).concat(rest ? [{ name: '其他', value: rest }] : []) }], color: ['#EE6F97', '#7b6ad8', '#F0B77E', '#409eff', '#67c23a', '#e6a23c', '#36cfc9', '#9254de', '#c0c4cc'] }); } }
       chart(c4.value, { tooltip: { trigger: 'item' }, legend: { bottom: 0 }, series: [{ type: 'pie', radius: ['40%', '68%'], data: d.value.providers.map(x => ({ name: L.provider[x.provider] || x.provider, value: x.n })) }], color: ['#c0c4cc', '#409eff', '#EE6F97', '#1f2329'] });
     }
     onMounted(load);
     const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '—';
-    return { d, c1, c2, c3, c4, money, pct, fmtD, load, can };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
+    return { d, c1, c2, c3, c4, c5, geoRows, money, pct, fmtD, load, can };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
   },
   template: `<div v-if="d">
     <div class="kpis">
@@ -208,6 +212,9 @@ const Dashboard = {
       <div class="panel" v-if="can('orders') || can('gems')"><h3>钻石消耗与收入（14 天）</h3><div ref="c2" class="chart"></div></div>
       <div class="panel"><h3>转化漏斗（近 7 天，按人数）</h3><div ref="c3" class="chart"></div></div>
       <div class="panel"><h3>登录方式分布</h3><div ref="c4" class="chart"></div></div>
+      <div class="panel" v-if="d.geo"><h3>用户地区分布（按首次登录 IP）</h3><div ref="c5" class="chart"></div>
+        <el-table :data="geoRows()" size="small" max-height="280" empty-text="还没有 IP 记录"><el-table-column prop="name" label="国家 / 地区" /><el-table-column prop="n" label="用户" width="70" /><el-table-column prop="p" label="占比" width="80" /><el-table-column prop="n30" label="近 30 天新增" width="110" /></el-table>
+        <div style="font-size:12px;color:#999;margin-top:6px;line-height:1.6">共 {{d.geo.total}} 位用户有 IP 记录，认出国家的 {{d.geo.known}} 位；近 30 天新注册 {{d.geo.t30}} 位。<span v-if="!d.geo.db">（服务器上的 IP 地区库还没装好，暂时只统计已有的地区记录）</span> IP 地区数据来自 DB-IP.com（CC BY 4.0）。</div></div>
     </div>
     <div class="grid2">
       <div class="panel"><h3>新用户留存</h3>
