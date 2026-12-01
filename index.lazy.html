@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="92e9a5dfa64c 2026-12-01T12:21Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d8edb21803f2 2026-12-01T12:49Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37736,6 +37736,26 @@ window.RESCUE_RUNTIME={configure};
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#au7n") && !document.querySelector("#au7rc")) addCode(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   fresh();
+})();
+
+/* ===== 2026-12-01 新用户点「我已有帳號」提示「伺服器暫時連不上」（acct203）=====
+   原因：后台关掉了游客模式（guest_allowed=false，新设备不能先当游客），App 启动时建游客账号会被服务器拒绝（403 please sign in），
+         于是「已连上服务器」的标记一直是关的；点「我已有帳號 / 注册」时只看这个标记，就误报「伺服器暫時連不上」，新用户根本进不了登录页。
+   ⇒ 这两个按钮改成：服务器健康检查能通就直接打开登录 / 注册页（不再要求先有游客账号）；真的连不上才提示。 */
+(function () {
+  "use strict";
+  document.addEventListener("click", async e => {
+    const x = e.target.closest && e.target.closest('[data-acct69="login"],[data-acct69="register"]'); if (!x) return;
+    try { if (typeof CL0 !== "undefined" && CL0.on) return; } catch (_) { return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const m = x.dataset.acct69;
+    let ok = false;
+    try { const r = await fetch("/api/health", { cache: "no-store" }); const j = await r.json(); ok = r.ok && j && j.ok; } catch (_) {}
+    if (!ok) { try { toast(CL() === "zh" ? "服务器暂时连不上，请稍后再试" : "Can't reach the server right now — try again soon"); } catch (_) {} return; }
+    try { CL0.checked = false; } catch (_) {}
+    try { if (typeof authSheet70 === "function") authSheet70(m === "login" ? "login" : "register"); else acctSheet(m === "login" ? "login" : "register"); } catch (err) { try { acctSheet(m); } catch (_) {} }
+    try { track && track("acct203", { m }); } catch (_) {}
+  }, true);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */

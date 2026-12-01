@@ -32471,7 +32471,9 @@ window.RESCUE_RUNTIME={configure};
       loading = false;
       if (isZh()) start();
     };
-    s.onerror = () => { loading = false; };
+    /* 2026-12-01 词库下载失败（例如服务器部署时少了这个文件、手机网络断开）以前每秒重下一次、永远不停，还在页面里堆了几百个 <script>，手机会卡死。
+       ⇒ 失败后等 5 秒、10 秒、15 秒……最多 1 分钟再试；失败的 <script> 删掉。 */
+    s.onerror = () => { try { s.remove(); } catch (_) {} load.fails = (load.fails || 0) + 1; setTimeout(() => { loading = false; }, Math.min(60000, load.fails * 5000)); };
     document.head.appendChild(s);
   }
 
@@ -35231,6 +35233,7 @@ window.RESCUE_RUNTIME={configure};
   "use strict";
   if (typeof off94Assets !== "function") return;
   const cache = {};
+  const hot = id => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return !!(w && w.community === id); } catch (_) { return false; } }; /* perf201：只给当前打开的这部剧去下整包查人物卡 */
   async function packOf(id) {
     if (cache[id]) return cache[id];
     cache[id] = (async () => {
@@ -35253,7 +35256,7 @@ window.RESCUE_RUNTIME={configure};
       if (ZH[n]) tries.push("char_" + ZH[n]);
       if (ME.test(n)) tries.push("char_heroine", "char_you", "char_lead");
       let url = tries.map(k => A[k]).find(Boolean);
-      if (!url) {
+      if (!url && hot(id)) {
         if (!leads) leads = (await packOf(id)).leads || [];
         const L = leads.find(l => l && l.n && [l.n.zh, l.n.en, l.n.ja, l.n.ko, l.n.es].filter(Boolean).some(x => String(x) === n || String(x).toLowerCase() === n.toLowerCase()));
         if (L) url = L.art || A["char_" + L.key];
@@ -35276,7 +35279,7 @@ window.RESCUE_RUNTIME={configure};
   /* 打开 App 后，把已经装在本机的官方剧头像各修一遍（每部剧一次，不阻塞界面） */
   setTimeout(async () => {
     try {
-      const ids = [...new Set(allWorlds().filter(w => w && w.community).map(w => w.community))].slice(0, 60);
+      const ids = (() => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? [w.community] : []; } catch (_) { return []; } })(); /* perf201：以前开 App 就把本机所有官方剧的整包各下载一遍（50 多个、约 10MB），手机会卡死；现在只修当前打开的这部 */
       for (const id of ids) { try { await off94Assets(id); } catch (_) {} await new Promise(r => setTimeout(r, 150)); }
       if (typeof render === "function") { try { render(); } catch (_) {} }
     } catch (_) {}
@@ -35327,11 +35330,11 @@ window.RESCUE_RUNTIME={configure};
   }
   async function fillSpeech() {
     try {
-      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => w && w.community);
+      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => { try { const th = S.threads && S.threads[curT]; const cw = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community && cw && cw.community === w.community; } catch (_) { return false; } }); /* perf201：只补当前打开的这部剧 */
       const seen = {};
       for (const w of ws) {
         if (seen[w.community]) continue; seen[w.community] = 1;
-        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue;
+        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue; st[w.community] = 1;
         let j = null; try { const r = await fetch("/api/works?id=" + encodeURIComponent(w.community)); if (r.ok) j = await r.json(); } catch (_) {}
         const p = j && ((j.work || j).pack); if (!p) continue;
         const list = p.characters || [];
@@ -35350,7 +35353,8 @@ window.RESCUE_RUNTIME={configure};
       }
     } catch (_) {}
   }
-  setTimeout(fillSpeech, 4000);
+  /* perf201：不再开 App 就把所有剧的整包下一遍；打开哪部剧时补哪部 */
+  if (window.UI && typeof UI.add === "function") UI.add("tune192fill", () => { try { fillSpeech(); } catch (_) {} });
   try { if (typeof installWork === "function") { const IW = installWork; installWork = async function (id) { const r = await IW.apply(this, arguments); try { if (S.tune192s) delete S.tune192s[id]; fillSpeech(); } catch (_) {} return r; }; } } catch (_) {}
 
   /* ---- 2. 玩家这一局的性格调整 ---- */
@@ -36057,6 +36061,56 @@ window.RESCUE_RUNTIME={configure};
     W.__ads199 = 1; window.adBreak = W;
   };
   wrap(); setInterval(wrap, 3000);
+})();
+
+/* ===== 2026-12-01 用户反映「无法注册」（reg200）=====
+   截图：「创建账号」点了只提示「请先获取邮箱验证码」，可页面上根本没有验证码输入框和「发送验证码」按钮 —— 死循环，谁都注册不了。
+   查到：服务器已经开了邮箱验证（/api/auth?providers=1 → verify:true，注册必须带验证码），
+         但 App 里读到的是缓存的旧登录配置（没有 verify 这一项），所以从来不插验证码那一栏。
+   ⇒ 注册表单出现时（弹窗、切到「注册」页签、引导页最后一步都算），直接向服务器重新要一次最新配置；
+     需要验证码就补上「验证码」输入框和「发送验证码」按钮（发送、倒计时、注册时带上验证码，都沿用原来那套）。 */
+(function () {
+  "use strict";
+  if (typeof authSheet70 !== "function") return;
+  let prov = null, at = 0;
+  const fresh = () => { if (!prov || Date.now() - at > 5 * 60e3) { at = Date.now(); prov = fetch("/api/auth?providers=1", { cache: "no-store" }).then(r => r.json()).catch(() => null); } return prov; };
+  const lbl = k => { try { return typeof rc87 === "function" ? rc87(k) : (k === "send" ? "发送验证码" : ""); } catch (_) { return "发送验证码"; } };
+  const ph = () => { try { return au("code"); } catch (_) { return "验证码"; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  function addCode() {
+    if (!document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+    fresh().then(p => {
+      if (!p || !p.verify) return;
+      const pw = document.querySelector("#au7p"); if (!pw || !document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+      pw.insertAdjacentHTML("afterend", '<div class="rc87"><input id="au7rc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="' + ES(ph()) + '" class="up66i"><button class="btn btn-g" data-rc87="1">' + ES(lbl("send")) + '</button></div>');
+      try { track && track("reg200", { add: 1 }); } catch (_) {}
+    });
+  }
+  const A = authSheet70;
+  authSheet70 = function (mode) { const r = A.apply(this, arguments); if (mode === "register") { addCode(); setTimeout(addCode, 500); } return r; };
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#au7n") && !document.querySelector("#au7rc")) addCode(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  fresh();
+})();
+
+/* ===== 2026-12-01 新用户点「我已有帳號」提示「伺服器暫時連不上」（acct203）=====
+   原因：后台关掉了游客模式（guest_allowed=false，新设备不能先当游客），App 启动时建游客账号会被服务器拒绝（403 please sign in），
+         于是「已连上服务器」的标记一直是关的；点「我已有帳號 / 注册」时只看这个标记，就误报「伺服器暫時連不上」，新用户根本进不了登录页。
+   ⇒ 这两个按钮改成：服务器健康检查能通就直接打开登录 / 注册页（不再要求先有游客账号）；真的连不上才提示。 */
+(function () {
+  "use strict";
+  document.addEventListener("click", async e => {
+    const x = e.target.closest && e.target.closest('[data-acct69="login"],[data-acct69="register"]'); if (!x) return;
+    try { if (typeof CL0 !== "undefined" && CL0.on) return; } catch (_) { return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const m = x.dataset.acct69;
+    let ok = false;
+    try { const r = await fetch("/api/health", { cache: "no-store" }); const j = await r.json(); ok = r.ok && j && j.ok; } catch (_) {}
+    if (!ok) { try { toast(CL() === "zh" ? "服务器暂时连不上，请稍后再试" : "Can't reach the server right now — try again soon"); } catch (_) {} return; }
+    try { CL0.checked = false; } catch (_) {}
+    try { if (typeof authSheet70 === "function") authSheet70(m === "login" ? "login" : "register"); else acctSheet(m === "login" ? "login" : "register"); } catch (err) { try { acctSheet(m); } catch (_) {} }
+    try { track && track("acct203", { m }); } catch (_) {}
+  }, true);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
