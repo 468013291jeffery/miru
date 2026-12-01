@@ -2466,3 +2466,33 @@
   };
   wrap(); setInterval(wrap, 3000);
 })();
+
+/* ===== 2026-12-01 用户反映「无法注册」（reg200）=====
+   截图：「创建账号」点了只提示「请先获取邮箱验证码」，可页面上根本没有验证码输入框和「发送验证码」按钮 —— 死循环，谁都注册不了。
+   查到：服务器已经开了邮箱验证（/api/auth?providers=1 → verify:true，注册必须带验证码），
+         但 App 里读到的是缓存的旧登录配置（没有 verify 这一项），所以从来不插验证码那一栏。
+   ⇒ 注册表单出现时（弹窗、切到「注册」页签、引导页最后一步都算），直接向服务器重新要一次最新配置；
+     需要验证码就补上「验证码」输入框和「发送验证码」按钮（发送、倒计时、注册时带上验证码，都沿用原来那套）。 */
+(function () {
+  "use strict";
+  if (typeof authSheet70 !== "function") return;
+  let prov = null, at = 0;
+  const fresh = () => { if (!prov || Date.now() - at > 5 * 60e3) { at = Date.now(); prov = fetch("/api/auth?providers=1", { cache: "no-store" }).then(r => r.json()).catch(() => null); } return prov; };
+  const lbl = k => { try { return typeof rc87 === "function" ? rc87(k) : (k === "send" ? "发送验证码" : ""); } catch (_) { return "发送验证码"; } };
+  const ph = () => { try { return au("code"); } catch (_) { return "验证码"; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  function addCode() {
+    if (!document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+    fresh().then(p => {
+      if (!p || !p.verify) return;
+      const pw = document.querySelector("#au7p"); if (!pw || !document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+      pw.insertAdjacentHTML("afterend", '<div class="rc87"><input id="au7rc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="' + ES(ph()) + '" class="up66i"><button class="btn btn-g" data-rc87="1">' + ES(lbl("send")) + '</button></div>');
+      try { track && track("reg200", { add: 1 }); } catch (_) {}
+    });
+  }
+  const A = authSheet70;
+  authSheet70 = function (mode) { const r = A.apply(this, arguments); if (mode === "register") { addCode(); setTimeout(addCode, 500); } return r; };
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#au7n") && !document.querySelector("#au7rc")) addCode(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  fresh();
+})();
