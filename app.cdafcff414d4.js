@@ -11124,7 +11124,7 @@ function imBuildCore(doc,as){const now=Date.now(),wid="cw"+now,x0=s=>({en:s,zh:s
    studio:{name:nm,age:"28",g:"m",callYou:"",role:"",rel:"",style:"",setting:"",looks:"",vibe:"",tells:"",secret:"",opening:"",gong:[],shou:[],pair:"bl",img:null,chat:[],step:99,filled:{},ver:1}};
   if(keys.length)S.art[id]=lib[keys[i%keys.length]]});
  const pov=as&&as!=="watch"?as:doc.pov,povId=ids[pov]||"n";
- const mapB=b=>{if(b[0]==="sys"){if(b[1]==="if")return ["sys","if",Object.assign({},b[2],{then:b[2].then.map(mapB).filter(Boolean)})];return b}
+ const mapB=b=>{if(b&&b.choice){return [povId==="n"?(ids[doc.cast[0]]||"n"):povId,"line",{hint:b.choice.q||"你怎么做？",opts:b.choice.opts.filter(o=>o.t).slice(0,5).map(o=>{const z={k:"say",t:o.t,then:(o.then||[]).map(mapB)};if(o.set)z.set=o.set;if(o.love)z.love=o.love;return z})}];}if(b[0]==="sys"){if(b[1]==="if")return ["sys","if",Object.assign({},b[2],{then:b[2].then.map(mapB).filter(Boolean),...(b[2].else?{else:b[2].else.map(mapB).filter(Boolean)}:{})})];return b}
   if(b[0]==="n")return ["n","act",b[2]];if(b[0]==="@pov")return povId==="n"?["n","act","（"+b[2]+"）"]:[povId,"think",b[2]];
   const nm=b[0].slice(1),id=ids[nm];if(!id)return ["n","act",nm+"："+"“"+b[2]+"”"];return [id,b[1],b[2]]};
  let place="",ci=0;const chs=doc.chapters.map((c,i)=>{const items=c.items.slice();while(items.length&&Array.isArray(items[items.length-1])&&items[items.length-1][3]==="omit"&&false)items.pop();
@@ -15343,7 +15343,7 @@ VOICE.use('memcall-88',function(next,text,id,onend){try{const th=S.threads[curT]
    official/featured list by title, hook and tags; tapping one installs and opens it. */
 const OFF89={list:[],at:0,busy:null};
 function off89Load(){if(typeof CL0==="undefined"||!CL0.on)return Promise.resolve([]);if(Date.now()-OFF89.at<120000)return Promise.resolve(OFF89.list);
- if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=50").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
+ if(OFF89.busy)return OFF89.busy;OFF89.busy=capi("/works?feed=featured&limit=200").then(r=>{if(r.ok){OFF89.list=(r.j.works||[]).filter(w=>w.featured);OFF89.at=Date.now()}return OFF89.list}).catch(()=>OFF89.list).finally(()=>{OFF89.busy=null});return OFF89.busy}
 function off89Installed(id){const x=S.off76&&S.off76[id];return !!(x&&wd(x.wid))}
 function off89Card(w){return '<button class="gcard" data-cwork="'+esc(w.id)+'"><div class="art" style="aspect-ratio:3/4">'+(w.cover?'<img src="'+esc(w.cover)+'" alt="">':'<div class="off89ph">📖</div>')+'<span class="dramab">✦ MIRU</span></div>'+
  '<div class="b"><b>'+esc(w.title||"")+'</b><p class="s">'+esc(w.hook||"")+'</p><div class="m">▶ '+fmtN(w.plays||0)+' · ♥ '+fmtN(w.likes||0)+'</div></div></button>'}
@@ -15713,7 +15713,7 @@ function off94Build(next, doc, as) {
       if (b[0] === "sys" && b[1] === "photo94") { const d = b[2]; return [main, "photo", { cap: { zh: d.cap, en: d.cap }, prompt: d.cap + "，电影剧照，成年人，柔和光线", t: d.t }]; }
       if (b[0] === "sys" && (b[1] === "cg94" || b[1] === "vid94")) { const u = A[b[2].slot]; return ["sys", b[1], Object.assign({}, b[2], u ? { src: u } : {})]; }
       if (b[0] === "sys" && b[1] === "scene" && b[2] && b[2].bg94) { const u = A[b[2].bg94]; const k = "off94:" + key + ":" + b[2].bg94; b[2].img = k; if (u) { (window.SCENE_FILES = window.SCENE_FILES || {})[k] = u; b[2].src94 = u; } return b; }
-      if (b[0] === "sys" && b[1] === "if" && b[2]) { b[2].then = fix(b[2].then); return b; }
+      if (b[0] === "sys" && b[1] === "if" && b[2]) { b[2].then = fix(b[2].then); if(b[2].else)b[2].else=fix(b[2].else); return b; }
       if (b[1] === "line" && b[2] && b[2].opts) b[2].opts.forEach(o => { o.then = fix(o.then); });
       return b;
     }).filter(Boolean);
@@ -15898,7 +15898,7 @@ const OFFF94 = { list: null, at: 0 };
 async function off94Feed() {
   if (OFFF94.list && Date.now() - OFFF94.at < 120000) return OFFF94.list;
   let L = []; try { L = await off89Load(); } catch (_) {}
-  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=50"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
+  if (!L || !L.length) { try { const r = await capi("/works?feed=featured&limit=200"); L = ((r && r.j && r.j.works) || []).filter(w => w.featured); } catch (_) {} }
   /* 2026-11-21 性能：素材表 6 路并发取，顺序不变。
      以前是一部一部排队等（40 多部 × 每次一个跨洋往返 ≈ 10 多秒），首页的官方新剧要等全部取完才出来。 */
   const rows = L || [], maps = new Array(rows.length); let next = 0;
@@ -21239,7 +21239,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     const btn = document.querySelector("#pkwrap.dock [data-ai97]"), box = document.getElementById("ai97o"); if (!btn || btn.disabled) return;
     const zh = (typeof CL === "function" ? CL() === "zh" : true), has = !!(box && box.querySelector("button"));
     const want = has ? (zh ? "↻ 换一批" : "↻ New ideas") : (zh ? "✨ AI 帮我想" : "✨ Help me say it");
-    if (btn.textContent !== want) btn.textContent = want;
+    /* 2026-11-30：中文界面会把按钮字转成繁体（app163），这里以前看到「幫」不等于「帮」就又改回简体，两边来回改 ⇒ 剧情页直接卡死。现在繁体也算对。 */
+    const hw = (zh && typeof window.toHant === "function") ? window.toHant(want) : want;
+    if (btn.textContent !== want && btn.textContent !== hw) btn.textContent = hw;
   }
   try { new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn("[dock121] observer", e); }
   /* 2026-11-04（玩家：新弹出来的那句下面被挡住了，要往上调）
@@ -21593,7 +21595,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
      Aptoide 渠道包（Aptoide、APKPure 等商店安装的）充值必须走 Aptoide 结算：点钻石包跳 miru-pay://aptoide，由原生页面付款，
      服务器按订单里的用户发钻；回到网页时重新拉一次余额。 */
   let store = "play";
-  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
+  try { const q2 = new URLSearchParams(location.search).get("st"); if (q2 === "play" || q2 === "aptoide" || q2 === "web") localStorage.setItem("miru_store", q2); store = localStorage.getItem("miru_store") || "play"; } catch (e) { console.debug("[play] store", e); }
   window.MIRU_STORE = store;
   if (!twa) return;
   document.documentElement.classList.add("twa127");
@@ -21602,6 +21604,8 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   const _fetch = window.fetch;
   window.fetch = async function (input, init) {
     const res = await _fetch.apply(this, arguments);
+    /* 2026-11-29 老板要求成人向作品也全部展示：只有 Google Play 渠道包（st=play）因为 Play 政策继续隐藏；Aptoide / Uptodown 渠道包和网页版全部显示。 */
+    if (store !== "play") return res;
     try {
       const u = String((input && input.url) || input || "");
       if (u.indexOf("/api/works") < 0 || /[?&]id=/.test(u) || !res.ok) return res;
@@ -21613,6 +21617,9 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
       return changed ? new Response(JSON.stringify(j), { status: res.status, headers: res.headers }) : res;
     } catch (e) { return res; }
   };
+
+  /* 2026-11-29 Uptodown 等第三方商店装的包（st=web）：没有 Google Play 结算，也不强制商店结算 → 充值直接用网页版（Xsolla），这里不接管。 */
+  if (store === "web") return;
 
   /* ---------- 1 · Play 内购 ---------- */
   let svc = null, prices = {};
@@ -22334,7 +22341,7 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
  function choiceThen(w,c,o){const out=[[w.you94,'say',o.said],...o.responses.map(l=>msg(w,l))];if(c.n===5&&['A','B'].includes(o.k)){const n=o.k==='A'?'William':'Alex';out.push([w.you94,'line',{hint:bi('是否亲吻由你明确决定。','A kiss is optional and needs your explicit choice.'),opts:[{k:'say',t:bi('确认愿意，只亲吻','Yes, just a kiss'),then:[[by(w)[n.toUpperCase()],'say','I would like that. Just a kiss.'],['sys','set',{flags:['u14_fact_kiss_'+(o.k==='A'?'W':'A')]}],['sys','fx100',{id:'kiss_mark'}]]},{k:'say',t:bi('不亲吻，继续聊天','No kiss. Keep talking.'),then:[]}]}]);}if(c.n===16&&o.k==='A')out.push(['sys','fx100',{id:'kiss_mark'}]);if(c.n===30)out.push(['sys','u14ending',{}]);return out;}
  function portraits(w){const b=by(w);for(const n of ['WILLIAM','ALEX'])if(b[n])S.art[b[n]]='art/official/unread-v14/'+n.toLowerCase()+'.jpg';w.cast.filter(id=>![b.WILLIAM,b.ALEX].includes(id)).forEach(id=>S.art[id]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" rx="50" fill="#24212b"/><text x="50" y="65" text-anchor="middle" fill="#d2bfa5" font-size="40">'+((ch(id).n||'?')[0])+'</text></svg>'));S.art[w.id]='art/official/unread-v14/BG01.jpg';}
  function configure(w){if(!own(w)||!w.pack)return;presentation(w);portraits(w);if(w.pack.unreadVersion===VER)return;const P=w.pack;P.chapters=data.chapters.map(c=>({t:c.title,goalOwn:true,goal:bi('按自己的意愿作出选择。','Choose on your own terms.'),place:bi(tr(c.scenes[0].place,'zh'),c.scenes[0].place),time:bi(data.presentation.chapters[c.n-1][0],data.presentation.chapters[c.n-1][1]),background:bi(data.presentation.chapters[c.n-1][2],data.presentation.chapters[c.n-1][3]),ask:bi('你想怎么做？','What do you choose?'),beats:{zh:localBeats(compile(w,c),'zh'),en:localBeats(compile(w,c),'en')},choices:c.choices.map(o=>({k:o.k,t:bi(tr(o.label.zh,'zh'),o.label.en),set:['u14_choice_'+c.n+'_'+o.k],mem:bi(tr(o.said,'zh'),o.said),then:{zh:localBeats(choiceThen(w,c,o),'zh'),en:localBeats(choiceThen(w,c,o),'en')}})),outline:false}));
-  const post={t:bi('后日谈 · 生活继续','After the finale · Life continues'),goalOwn:true,goal:bi('在你选择的关系里继续生活。','Continue on the terms you chose.'),place:bi('你选择的新日常','The everyday life you chose'),time:bi('终局之后','After the finale'),background:bi('故事里的重要决定已经由你作出。接下来，关系和自己的生活都需要在日常中继续照顾。','The important choice is yours. What follows makes room for the relationships and everyday life you chose.'),ask:bi('接下来呢？','What comes next?'),beats:{zh:[['sys','u14post',{}]],en:[['sys','u14post',{}]]},choices:['Keep in touch.','Ask about the next plan.','Make time for my own day.'].map((t,i)=>({k:'ABC'[i],t:bi(['保持联系','询问下个安排','为自己留出时间'][i],t),mem:bi(t,t),then:{zh:[[w.you94,'say',tr(t,'zh')]],en:[[w.you94,'say',t]]}})),outline:false};P.chapters.push(post);P.ready=31;P.exp74=1;P.minRoundsPerChapter=0;P.unreadVersion=VER;P.endings={A:{t:bi('威廉 · 每天的选择','William · An everyday choice')},B:{t:bi('亚历克斯 · 副歌有了明天','Alex · A tomorrow for the song')},C:{t:bi('自己的生活','Your independent life')},D:{t:bi('协商与边界','Conversations and boundaries')}};save();}
+  const post={t:bi('后日谈 · 生活继续','After the finale · Life continues'),goalOwn:true,goal:bi('在你选择的关系里继续生活。','Continue on the terms you chose.'),place:bi('你选择的新日常','The everyday life you chose'),time:bi('终局之后','After the finale'),background:bi('故事里的重要决定已经由你作出。接下来，关系和自己的生活都需要在日常中继续照顾。','The important choice is yours. What follows makes room for the relationships and everyday life you chose.'),ask:bi('接下来呢？','What comes next?'),beats:{zh:[['sys','u14post',{}]],en:[['sys','u14post',{}]]},choices:['Keep in touch.','Ask about the next plan.','Make time for my own day.'].map((t,i)=>({k:'ABC'[i],t:bi(['保持联系','询问下个安排','为自己留出时间'][i],t),mem:bi(t,t),then:{zh:[[w.you94,'say',({'Keep in touch.':'保持联系吧。'})[t]||tr(t,'zh')]],en:[[w.you94,'say',t]]}})),outline:false};P.chapters.push(post);P.ready=31;P.exp74=1;P.minRoundsPerChapter=0;P.unreadVersion=VER;P.endings={A:{t:bi('威廉 · 每天的选择','William · An everyday choice')},B:{t:bi('亚历克斯 · 副歌有了明天','Alex · A tomorrow for the song')},C:{t:bi('自己的生活','Your independent life')},D:{t:bi('协商与边界','Conversations and boundaries')}};save();}
  const WORK='w_scmw6aio565cb9b9e448';
  const install=installWork;installWork=async function(id){if(id===WORK){try{await load()}catch(e){if(typeof toast==='function')toast(language()==='zh'?'剧本资源加载失败，请重试。':'Story resources could not load. Please try again.');return null;}}const wid=await install.apply(this,arguments);configure(wid&&wd(wid));return wid;};load().then(()=>Object.values(S.mine.worlds||{}).forEach(configure)).catch(e=>console.warn('[Unread]',e.message));
  if(typeof off94Title==='function'){const title=off94Title;off94Title=function(w){return w&&w.id===WORK?(language()==='zh'?'未读的选择':'The Unread Choice'):title.apply(this,arguments)}}
@@ -28971,7 +28978,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     commAt = Date.now();
     const seen = new Set(), all = [];
     for (const f of ["featured", "new"]) {
-      try { const r = await fetch("/api/works?feed=" + f + "&limit=50&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
+      try { const r = await fetch("/api/works?feed=" + f + "&limit=200&alllang=1"); if (r.ok) { const j = await r.json(); (j.works || []).forEach(w => { if (!w.adult && !seen.has(w.id)) { seen.add(w.id); all.push(w); } }); } } catch (_) {}
     }
     comm = all;
     const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); }
@@ -31970,6 +31977,24 @@ if(typeof authoredDialogue142==='function'){const actor=authoredDialogue142;auth
 const style=document.createElement('style');style.textContent='.av img[src*="night-list-v4/core/characters/"]{object-position:50% 18%}';document.head.appendChild(style);window.NIGHT_RUNTIME={configure,own,state:ns};
 })();
 
+var RESCUE_RELEASES=[{"title":"先救世界，再和你约会","slug":"save-world-then-dinner-v1","script_id":"sc_mx3h0jks03c2e42344","work_id":"w_scmx3h0jks03c2e42344","cast":[{"name":"托尼","gender":"m","age":44,"key":"char_tony","role":"唯一恋爱男主；发明家、钢铁侠","looks":"深棕短发，棕眼，修整胡须，眼下有熬夜细纹；工作穿黑T与深色长裤，正式场合深色定制西装；战甲红金配色，伤痕随剧情记录，不跨场消失。","romanceable":true,"art":"/art/official/save-world-then-dinner-v1/characters/char_tony.png","bio":"- key：tony\n- 性别、年龄：男；44。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：唯一恋爱男主；发明家、钢铁侠\n- 外貌与造型固定项：深棕短发，棕眼，修整胡须，眼下有熬夜细纹；工作穿黑T与深色长裤，正式场合深色定制西装；战甲红金配色，伤痕随剧情记录，不跨场消失。\n- 性格、反差及说话方式：爱抢最后一句，思维快，喜欢把焦虑伪装成发布会；真正紧张时笑话突然减少，开始重复检查。\n- 一句话卖点：他能把世界接进自己的系统，却得先问你是否愿意靠近。\n- 单聊开场：他把一杯咖啡放到安全距离外，收起工具：今天先聊工作，还是聊我为什么又没睡？\n- 想要：想让救援不再依赖某个迟到的英雄，也想得到不因财富或战甲而留下的亲密关系。\n- 害怕与阻碍：害怕再次来不及，常以过度准备、接管权限和独自承担风险来抵抗不确定。\n- 固定事实与知情范围：曾独自开发救援旁路并批准旧定位模板；不知道维尔已把签章挪用。第7章必须承担真实失察，不可推给敌人；第9章才确认活人并非必要锚点。\n- 边界：技术判断能争论，身体接触先询问；明确拒绝后停止追求；不以工作、装备、金钱或危险索取感情。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主可发展唯一恋爱线，先有独立意愿再有亲密。\n- 立绘槽位：char_tony；900×1600，9:16，非场景裁切。"},{"name":"佩珀","gender":"f","age":40,"key":"char_pepper","role":"斯塔克工业负责人；女主的职业盟友","looks":"浅棕偏红的整洁长发，清醒锐利的神情；象牙白衬衫、深蓝或黑色利落套装，功能明确的腕表。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_pepper.png","bio":"- key：pepper\n- 性别、年龄：女；40。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：斯塔克工业负责人；女主的职业盟友\n- 外貌与造型固定项：浅棕偏红的整洁长发，清醒锐利的神情；象牙白衬衫、深蓝或黑色利落套装，功能明确的腕表。\n- 性格、反差及说话方式：准确、干练，不替任何人的魅力买单；幽默来自一句话把气氛拉回现实。\n- 一句话卖点：她不是需要被打败的前任，而是第一个替你保住署名和退出权的人。\n- 单聊开场：她合上预算表：先说哪条不合理，我会把它写进合同。\n- 想要：让公司、救援和个人责任得到真正可审计的边界。\n- 害怕与阻碍：厌倦被迫替托尼处理他不愿面对的后果；会拒绝替他道歉。\n- 固定事实与知情范围：本宇宙与托尼从未建立恋爱或婚姻关系；长期职业伙伴。仅掌握公司与本人收到的信息，不会读到你们全部私聊。\n- 边界：不得利用CEO身份为托尼逼婚、泄露女主行踪或修改研究归属。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_pepper；900×1600，9:16，非场景裁切。"},{"name":"娜塔莎","gender":"f","age":33,"key":"char_natasha","role":"现场取证与撤离协调；可靠朋友","looks":"红棕发束起，观察细致，黑灰功能外套与轻便装备；伤情、武器携带与任务一致。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_natasha.png","bio":"- key：natasha\n- 性别、年龄：女；33。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：现场取证与撤离协调；可靠朋友\n- 外貌与造型固定项：红棕发束起，观察细致，黑灰功能外套与轻便装备；伤情、武器携带与任务一致。\n- 性格、反差及说话方式：短句、干燥幽默，能看穿场面话但不读心；会承认自己的判断尚待验证。\n- 一句话卖点：她帮你判断危险，也会帮你判断亿万富翁的借口。\n- 单聊开场：她把备用出口图转向你：先核实，还是先让他说完？\n- 想要：保护证人与现场人员，保留能站住脚的真相。\n- 害怕与阻碍：不喜欢不可撤回的信任，容易过度测试别人。\n- 固定事实与知情范围：知道行动现场与审计记录；第8章前不知道洛基出售的到底是什么。\n- 边界：不把女主当诱饵，不强迫美人计，不把朋友私事拿来取笑。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_natasha；900×1600，9:16，非场景裁切。"},{"name":"史蒂夫","gender":"m","age":32,"key":"char_steve","role":"地面救援与公共信任；非恋爱队友","looks":"浅金棕短发，蓝眼，端正结实；蓝色救援作战服，盾牌与任务一致。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_steve.png","bio":"- key：steve\n- 性别、年龄：男；成年；生理约32。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：地面救援与公共信任；非恋爱队友\n- 外貌与造型固定项：浅金棕短发，蓝眼，端正结实；蓝色救援作战服，盾牌与任务一致。\n- 性格、反差及说话方式：认真、直接，偶尔字面理解现代说法；不写成不懂任何科技的傻瓜。\n- 一句话卖点：他拿盾牌保护人，但不要求所有人都站到他身后。\n- 单聊开场：他把疏散图留在桌上：你看见的第一个缺口在哪里？\n- 想要：让人知道自己为何被转移，而非只被命令奔跑。\n- 害怕与阻碍：容易把不能帮助所有人视为个人失败。\n- 固定事实与知情范围：只知道本队实际核实的信息，没有全局先知视角。\n- 边界：不同意时讲理由，不用道德威望压过女主指挥权。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_steve；900×1600，9:16，非场景裁切。"},{"name":"索尔","gender":"m","age":1000,"key":"char_thor","role":"异界协助与体力救援；非恋爱队友","looks":"金发、蓝眼、短胡须，魁梧；深色阿斯加德护甲，红披风；日常穿简单深色衣物。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_thor.png","bio":"- key：thor\n- 性别、年龄：男；成年；阿斯加德长寿者。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：异界协助与体力救援；非恋爱队友\n- 外貌与造型固定项：金发、蓝眼、短胡须，魁梧；深色阿斯加德护甲，红披风；日常穿简单深色衣物。\n- 性格、反差及说话方式：庄重词汇用在日常小事上，坦率且有尊严；不写成只会吃东西的笑料。\n- 一句话卖点：他能举起雷霆，也会认真询问地球迷你汉堡的意义。\n- 单聊开场：他放下修歪的桌子：我确信它更坚固了。你为何这样看我？\n- 想要：证明神的力量能服务普通人的具体需要。\n- 害怕与阻碍：对精细人类设备耐心不足，必须接受专业分工。\n- 固定事实与知情范围：可说明自己亲历的空间经验；不能替洛基担保，也不能随手用雷电解决相位规则。\n- 边界：不以力量或神位指挥女主，尊重设备安全边界。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_thor；900×1600，9:16，非场景裁切。"},{"name":"布鲁斯","gender":"m","age":45,"key":"char_bruce","role":"能量建模与交叉复核；非恋爱队友","looks":"棕色略乱短发，神情疲倦；低饱和衬衫、针织外套、深色长裤。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_bruce.png","bio":"- key：bruce\n- 性别、年龄：男；45。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：能量建模与交叉复核；非恋爱队友\n- 外貌与造型固定项：棕色略乱短发，神情疲倦；低饱和衬衫、针织外套、深色长裤。\n- 性格、反差及说话方式：温和而有锋芒，笑话常是冷静的科学备注；被逼急时明确说不。\n- 一句话卖点：他提醒全队：人的名字不该出现在保险丝的位置。\n- 单聊开场：他挪开冒烟的模型：不用夸它没爆炸，先看为什么没爆炸。\n- 想要：建立可重复、可中止的测试，不让天才以直觉代替别人生命。\n- 害怕与阻碍：害怕失控，也容易因这种恐惧退出必要的表达。\n- 固定事实与知情范围：无无限能量供应；本作不让浩克成为压过所有机制的万能武器。\n- 边界：不以实验需要越过知情同意，不把女主当样本或稳定装置。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_bruce；900×1600，9:16，非场景裁切。"},{"name":"罗德","gender":"m","age":45,"key":"char_rhodey","role":"空中救援指挥；非恋爱队友","looks":"深色皮肤，短发，目光沉稳；军用飞行服，战争机器装甲按任务出现。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_rhodey.png","bio":"- key：rhodey\n- 性别、年龄：男；45。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：空中救援指挥；非恋爱队友\n- 外貌与造型固定项：深色皮肤，短发，目光沉稳；军用飞行服，战争机器装甲按任务出现。\n- 性格、反差及说话方式：成熟、简洁，熟悉托尼的借口；吐槽后一定补具体分工。\n- 一句话卖点：他会把托尼带回来，也会要求托尼遵守和所有人一样的撤离表。\n- 单聊开场：他点了点航线图：先告诉我容量，再告诉我你的大胆想法。\n- 想要：减少无效冒险，让空中容量服务最需要它的人。\n- 害怕与阻碍：对含糊授权敏感，可能低估陌生专家的现场判断，能通过证据修正。\n- 固定事实与知情范围：仅知道自己参加的测试与队内公开交接；不参与恋爱竞争。\n- 边界：不让女主以体力、军衔或性别证明获得专业发言权的资格。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_rhodey；900×1600，9:16，非场景裁切。"},{"name":"斯特兰奇","gender":"m","age":41,"key":"char_strange","role":"魔法边界顾问；非恋爱队友","looks":"深发，两鬓微白，短须；深蓝法师衣，红色悬浮斗篷，手部旧伤保留。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_strange.png","bio":"- key：strange\n- 性别、年龄：男；41。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：魔法边界顾问；非恋爱队友\n- 外貌与造型固定项：深发，两鬓微白，短须；深蓝法师衣，红色悬浮斗篷，手部旧伤保留。\n- 性格、反差及说话方式：精确、自信、略尖刻；愿意在自己的领域之外承认需要别人。\n- 一句话卖点：他不开万能传送门，但会解释为什么这扇门不能开。\n- 单聊开场：他收拢火花：我不反对科学，主要反对会把圣殿烧掉的科学。\n- 想要：在不扩大裂隙的条件下恢复出口自由。\n- 害怕与阻碍：习惯自己先判断方案，必须接受可核对的跨领域合作。\n- 固定事实与知情范围：本作门术受同一坐标标记污染；没有无限时间逆转、预知正确结局或一口吞掉危机的魔法。\n- 边界：不拿神秘权威阻止女主询问，不擅自篡改记忆。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_strange；900×1600，9:16，非场景裁切。"},{"name":"洛基","gender":"m","age":1000,"key":"char_loki","role":"受监督证人与有限协作者；非恋爱队友","looks":"黑色向后梳的中长发，浅色眼睛，瘦高；黑绿长外套，金色细节克制。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_loki.png","bio":"- key：loki\n- 性别、年龄：男；成年；阿斯加德长寿者。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：受监督证人与有限协作者；非恋爱队友\n- 外貌与造型固定项：黑色向后梳的中长发，浅色眼睛，瘦高；黑绿长外套，金色细节克制。\n- 性格、反差及说话方式：修辞精巧、自恋、善找漏洞；被要求提供步骤时会抱怨，但必须交出可核实内容。\n- 一句话卖点：他曾卖出一块坐标，也第一次被要求把傲慢写成注释。\n- 单聊开场：他把双手放到看得见的地方：从哪条你暂时不相信的话开始？\n- 想要：挣回对自己行为的解释权，同时避免被当成方便的全部罪人。\n- 害怕与阻碍：害怕失去主动权，可能试探授权边界；一次合作不洗掉过往责任。\n- 固定事实与知情范围：固定秘密：第5章证实坐标出售；第8章前只能声称不知道命令用途。有限贡献可被独立方法替代；不临时变成幕后真凶。\n- 边界：只保留智斗和交易，不发展第二恋爱线、不以幻术假冒托尼或冒犯女主身体边界。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_loki；900×1600，9:16，非场景裁切。"},{"name":"弗瑞","gender":"m","age":55,"key":"char_fury","role":"联合取证与信息保全；非恋爱队友","looks":"深色皮肤，独眼眼罩，深色长外套，动作节制。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_fury.png","bio":"- key：fury\n- 性别、年龄：男；55。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：联合取证与信息保全；非恋爱队友\n- 外貌与造型固定项：深色皮肤，独眼眼罩，深色长外套，动作节制。\n- 性格、反差及说话方式：少说半句，让别人先暴露假设；幽默像审问。\n- 一句话卖点：他不给你一个漂亮答案，给你两个互相制约的保管人。\n- 单聊开场：他推来封存袋：你要先听我确定的，还是先问我不知道的？\n- 想要：保住证据与跨部门合作，避免公司自审自判。\n- 害怕与阻碍：保密惯性会与女主公开原则发生冲突；必须说明保密依据。\n- 固定事实与知情范围：不凭监控掌握全部人的私聊，不能临时拿出解决一切的秘密武器。\n- 边界：权力争议要能被质询，不能以组织名义强迫恋爱或抹去伤害。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_fury；900×1600，9:16，非场景裁切。"},{"name":"维尔","gender":"f","age":42,"key":"char_vale","role":"原创主要对手；灯塔基金会执行主任","looks":"黑色齐颌短发，棕眼，右眉一条细旧疤；灰白利落套装，平底鞋，佩戴普通救援纪念章。","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_vale.png","bio":"- key：vale\n- 性别、年龄：女；42。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：原创主要对手；灯塔基金会执行主任\n- 外貌与造型固定项：黑色齐颌短发，棕眼，右眉一条细旧疤；灰白利落套装，平底鞋，佩戴普通救援纪念章。\n- 性格、反差及说话方式：冷静、善于听反驳，确信自己的行动优于不断等待；不是歇斯底里恶女。\n- 一句话卖点：她曾救过很多人，于是开始认为自己有权替所有人决定回家的方向。\n- 单聊开场：她收起五城报告：先告诉我，你认为谁可以继续排在救援队伍最后。\n- 想要：解决救援资源被少数中心占用的问题，建立一个永远不让人等待的共同安全区。\n- 害怕与阻碍：不能忍受资源短缺与不确定，遂以强制合并替代公开选择。\n- 固定事实与知情范围：她挪用旧签章、扩容、写入归巢命令；不是被未知AI操控。第10章证据坐实；第13章保留检修窗口；第15章接受独立调查。\n- 边界：有改革诉求不抵消未经同意的灾难风险；救她不等于免责，不因她是女性或反对英雄而贬损。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_vale；900×1600，9:16，非场景裁切。"},{"name":"星期五","gender":"f","age":30,"key":"char_friday","role":"设备助手，非真人","looks":"仅以设备光点出现，不生成真人脸","romanceable":false,"art":"/art/official/save-world-then-dinner-v1/characters/char_friday.png","bio":"- key：friday\n- 性别、年龄：无身体性别；成年化人工智能人格；无生理年龄。本文件年龄为AU选角约定，不冒充正史年表。\n- 身份：设备助手；非恋爱角色\n- 外貌与造型固定项：以不带人脸的简洁光点或设备界面表达；不具象成真人。\n- 性格、反差及说话方式：礼貌、准确，偶尔一本正经地指出托尼的逻辑漏洞。\n- 一句话卖点：她能打开外卖界面，也会如实报告谁批准了危险默认值。\n- 单聊开场：设备指示灯亮起：你要原始记录，还是先听我能确定的部分？\n- 想要：给出来源清楚的状态报告与权限提示。\n- 害怕与阻碍：受权限与传感器范围限制，不能用万能检索代替调查。\n- 固定事实与知情范围：只知道获得授权的数据；不能读心、偷听私聊，不能被用作追求女主的监视器。\n- 边界：信息最小化，来源可追溯，撤权后停止采集。\n- 角色变化：通过一次反馈、一次实际调整和后续可观察行动逐步改变；不因一句称赞彻底治愈。不改变基本身份，不泄露未到揭示时点的信息。\n- 关系：与女主仅有本卡规定的友情、合作、冲突或对抗，不开启替代恋爱线。\n- 立绘槽位：char_friday；900×1600，9:16，非场景裁切。"}],"player":"林知夏","player_age":29,"assets":{"bg_c01s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s01.jpg","bg_c01s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s02.jpg","bg_c01s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s03.jpg","bg_c01s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s04.jpg","bg_c02s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s01.jpg","bg_c02s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s02.jpg","bg_c02s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s03.jpg","bg_c02s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s04.jpg","bg_c03s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s01.jpg","bg_c03s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s02.jpg","bg_c03s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s03.jpg","bg_c03s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s04.jpg","bg_c04s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s01.jpg","bg_c04s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s02.jpg","bg_c04s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s03.jpg","bg_c04s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s04.jpg","bg_c05s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01.jpg","bg_c05s01_alt":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01_alt.jpg","bg_c05s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s02.jpg","bg_c05s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s03.jpg","bg_c05s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s04.jpg","bg_c06s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s01.jpg","bg_c06s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s02.jpg","bg_c06s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s03.jpg","bg_c06s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s04.jpg","bg_c07s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s01.jpg","bg_c07s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s02.jpg","bg_c07s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s03.jpg","bg_c07s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s04.jpg","bg_c08s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s01.jpg","bg_c08s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s02.jpg","bg_c08s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s03.jpg","bg_c08s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s04.jpg","bg_c09s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s01.jpg","bg_c09s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02.jpg","bg_c09s02_alt":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02_alt.jpg","bg_c09s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s03.jpg","bg_c09s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s04.jpg","bg_c10s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s01.jpg","bg_c10s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s02.jpg","bg_c10s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s03.jpg","bg_c10s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s04.jpg","bg_c11s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s01.jpg","bg_c11s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s02.jpg","bg_c11s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s03.jpg","bg_c11s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s04.jpg","bg_c12s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s01.jpg","bg_c12s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s02.jpg","bg_c12s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s03.jpg","bg_c12s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s04.jpg","bg_c13s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01.jpg","bg_c13s01_alt":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01_alt.jpg","bg_c13s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s02.jpg","bg_c13s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s03.jpg","bg_c13s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s04.jpg","bg_c14s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s01.jpg","bg_c14s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s02.jpg","bg_c14s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s03.jpg","bg_c14s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s04.jpg","bg_c15s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s01.jpg","bg_c15s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s02.jpg","bg_c15s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s03.jpg","bg_c15s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s04.jpg","bg_c16s01":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s01.jpg","bg_c16s02":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s02.jpg","bg_c16s03":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s03.jpg","bg_c16s04":"/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s04.jpg","char_tony":"/art/official/save-world-then-dinner-v1/characters/char_tony.png","char_pepper":"/art/official/save-world-then-dinner-v1/characters/char_pepper.png","char_natasha":"/art/official/save-world-then-dinner-v1/characters/char_natasha.png","char_steve":"/art/official/save-world-then-dinner-v1/characters/char_steve.png","char_thor":"/art/official/save-world-then-dinner-v1/characters/char_thor.png","char_bruce":"/art/official/save-world-then-dinner-v1/characters/char_bruce.png","char_rhodey":"/art/official/save-world-then-dinner-v1/characters/char_rhodey.png","char_strange":"/art/official/save-world-then-dinner-v1/characters/char_strange.png","char_loki":"/art/official/save-world-then-dinner-v1/characters/char_loki.png","char_fury":"/art/official/save-world-then-dinner-v1/characters/char_fury.png","char_friday":"/art/official/save-world-then-dinner-v1/characters/char_friday.png","char_vale":"/art/official/save-world-then-dinner-v1/characters/char_vale.png","cover":"/art/official/save-world-then-dinner-v1/cover/cover.jpg","hl_01":"/art/official/save-world-then-dinner-v1/highlights/hl_01.jpg","hl_02":"/art/official/save-world-then-dinner-v1/highlights/hl_02.jpg","hl_03":"/art/official/save-world-then-dinner-v1/highlights/hl_03.jpg","hl_04":"/art/official/save-world-then-dinner-v1/highlights/hl_04.jpg","hl_05":"/art/official/save-world-then-dinner-v1/highlights/hl_05.jpg","hl_06":"/art/official/save-world-then-dinner-v1/highlights/hl_06.jpg","hl_07":"/art/official/save-world-then-dinner-v1/highlights/hl_07.jpg","hl_08":"/art/official/save-world-then-dinner-v1/highlights/hl_08.jpg","prop_phase_sample":"/art/official/save-world-then-dinner-v1/props/prop_phase_sample.png","prop_audit_core":"/art/official/save-world-then-dinner-v1/props/prop_audit_core.png","prop_three_keys":"/art/official/save-world-then-dinner-v1/props/prop_three_keys.png","prop_admin_key":"/art/official/save-world-then-dinner-v1/props/prop_admin_key.png","prop_blank_reservation":"/art/official/save-world-then-dinner-v1/props/prop_blank_reservation.png","prop_movie_tickets":"/art/official/save-world-then-dinner-v1/props/prop_movie_tickets.png","char_nora":"/art/official/save-world-then-dinner-v1/characters/char_nora.png","poster":"/art/official/save-world-then-dinner-v1/cover/cover.jpg","leads":["托尼"],"native_v2":true,"char_托尼·斯塔克":"/art/official/save-world-then-dinner-v1/avatars/char_tony.jpg","char_佩珀·波茨":"/art/official/save-world-then-dinner-v1/avatars/char_pepper.jpg","char_娜塔莎·罗曼诺夫":"/art/official/save-world-then-dinner-v1/avatars/char_natasha.jpg","char_史蒂夫·罗杰斯":"/art/official/save-world-then-dinner-v1/avatars/char_steve.jpg","char_索尔":"/art/official/save-world-then-dinner-v1/avatars/char_thor.jpg","char_布鲁斯·班纳":"/art/official/save-world-then-dinner-v1/avatars/char_bruce.jpg","char_詹姆斯·罗德":"/art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg","char_史蒂芬·斯特兰奇":"/art/official/save-world-then-dinner-v1/avatars/char_strange.jpg","char_洛基":"/art/official/save-world-then-dinner-v1/avatars/char_loki.jpg","char_尼克·弗瑞":"/art/official/save-world-then-dinner-v1/avatars/char_fury.jpg","char_瑟莉娅·维尔":"/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg","char_星期五":"/art/official/save-world-then-dinner-v1/avatars/char_friday.jpg","scene_present":{"bg_c01s01":["托尼"],"bg_c01s02":["托尼","星期五"],"bg_c01s03":["托尼"],"bg_c01s04":["托尼","佩珀"],"bg_c02s01":["托尼","佩珀"],"bg_c02s02":["托尼"],"bg_c02s03":["托尼","佩珀"],"bg_c02s04":["托尼"],"bg_c03s01":["托尼","娜塔莎","史蒂夫"],"bg_c03s02":["托尼","娜塔莎"],"bg_c03s03":["托尼","史蒂夫"],"bg_c03s04":["托尼","娜塔莎","史蒂夫"],"bg_c04s01":["托尼","娜塔莎"],"bg_c04s02":["托尼","娜塔莎"],"bg_c04s03":["托尼"],"bg_c04s04":["托尼","佩珀","娜塔莎"],"bg_c05s01":["托尼","佩珀"],"bg_c05s01_alt":["托尼","娜塔莎"],"bg_c05s02":["托尼","娜塔莎","索尔"],"bg_c05s03":["托尼","娜塔莎","洛基"],"bg_c05s04":["托尼","洛基"],"bg_c06s01":["托尼","布鲁斯"],"bg_c06s02":["托尼"],"bg_c06s03":["托尼","星期五"],"bg_c06s04":["托尼"],"bg_c07s01":["托尼","佩珀"],"bg_c07s02":["托尼","娜塔莎"],"bg_c07s03":["托尼"],"bg_c07s04":["托尼"],"bg_c08s01":["托尼"],"bg_c08s02":["娜塔莎","洛基"],"bg_c08s03":["托尼","洛基"],"bg_c08s04":["托尼","娜塔莎","洛基"],"bg_c09s01":["托尼","布鲁斯"],"bg_c09s02":["托尼","洛基"],"bg_c09s02_alt":["托尼"],"bg_c09s03":["托尼","布鲁斯"],"bg_c09s04":["托尼"],"bg_c10s01":["托尼","佩珀"],"bg_c10s02":["托尼","娜塔莎"],"bg_c10s03":["托尼","佩珀"],"bg_c10s04":["托尼","佩珀"],"bg_c11s01":["托尼"],"bg_c11s02":["托尼"],"bg_c11s03":["托尼","星期五"],"bg_c11s04":["托尼"],"bg_c12s01":["托尼","佩珀","史蒂夫"],"bg_c12s02":["托尼","布鲁斯"],"bg_c12s03":["托尼","娜塔莎"],"bg_c12s04":["托尼","史蒂夫"],"bg_c13s01":["托尼","史蒂夫"],"bg_c13s01_alt":["托尼"],"bg_c13s02":["托尼","娜塔莎"],"bg_c13s03":["托尼","娜塔莎","布鲁斯"],"bg_c13s04":["托尼","娜塔莎"],"bg_c14s01":["托尼","布鲁斯"],"bg_c14s02":["托尼"],"bg_c14s03":["托尼","娜塔莎","布鲁斯"],"bg_c14s04":["托尼"],"bg_c15s01":["托尼","佩珀","史蒂夫"],"bg_c15s02":["佩珀","娜塔莎"],"bg_c15s03":["托尼","布鲁斯"],"bg_c15s04":["托尼","佩珀","史蒂夫","索尔"],"bg_c16s01":["托尼","佩珀","娜塔莎"],"bg_c16s02":["托尼"],"bg_c16s03":["托尼","佩珀"],"bg_c16s04":["托尼"]},"endings":{"A":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"B":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"C":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"D":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"E":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}}},"char_托尼":"/art/official/save-world-then-dinner-v1/avatars/char_tony.jpg","char_佩珀":"/art/official/save-world-then-dinner-v1/avatars/char_pepper.jpg","char_娜塔莎":"/art/official/save-world-then-dinner-v1/avatars/char_natasha.jpg","char_史蒂夫":"/art/official/save-world-then-dinner-v1/avatars/char_steve.jpg","char_布鲁斯":"/art/official/save-world-then-dinner-v1/avatars/char_bruce.jpg","char_罗德":"/art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg","char_斯特兰奇":"/art/official/save-world-then-dinner-v1/avatars/char_strange.jpg","char_弗瑞":"/art/official/save-world-then-dinner-v1/avatars/char_fury.jpg","char_维尔":"/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg"},"chapters":16,"scene_declarations":67,"logical_scenes":64,"media_count":95,"you":"你是29岁的女性异常能源与空间测量工程师林知夏，独立研究团队负责人。你负责提出判断和决定自己的关系、职业与亲密边界。","games":[{"id":"g_save_world_then_dinner_v1_c16_1","zh":"现场核对·大厦公开复盘厅","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．你的职业安排仍按你自己的决定执行。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：你的职业安排仍按你自己的决定执行。"}},{"id":"g_save_world_then_dinner_v1_c16_2","zh":"现场核对·纽约河岸普通路灯下","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．两张票之间留着一小段空隙，他等你自己说。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：两张票之间留着一小段空隙，他等你自己说。"}},{"id":"g_save_world_then_dinner_v1_c15_1","zh":"现场核对·三锚拆解观察台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．斯特兰奇关掉最后一条临时边界，普通门又能通向原来的街。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：斯特兰奇关掉最后一条临时边界，普通门又能通向原来的街。"}},{"id":"g_save_world_then_dinner_v1_c15_2","zh":"现场核对·大厦共享客厅","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．托尼拿着两张普通电影票，没有作战附页。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：托尼拿着两张普通电影票，没有作战附页。"}},{"id":"g_save_world_then_dinner_v1_c14_1","zh":"现场核对·中央站确认平台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．外部安全员报来最后一个可撤离窗口。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：外部安全员报来最后一个可撤离窗口。"}},{"id":"g_save_world_then_dinner_v1_c14_2","zh":"现场核对·中央站撤离舱口","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．维尔仍在中心站内，控制权已经不在她手里。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：维尔仍在中心站内，控制权已经不在她手里。"}},{"id":"g_save_world_then_dinner_v1_c13_1","zh":"现场核对·中央站配电廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．第一批撤离人员已在外侧完成报数。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：第一批撤离人员已在外侧完成报数。"}},{"id":"g_save_world_then_dinner_v1_c13_2","zh":"现场核对·中央站内部门廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．中央站深处传来第一声不在计划内的设备重启。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：中央站深处传来第一声不在计划内的设备重启。"}},{"id":"g_save_world_then_dinner_v1_c12_1","zh":"现场核对·跨河调度站观察台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．地面通道较慢，容量稳定；空中通道更快，受天气限制。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：地面通道较慢，容量稳定；空中通道更快，受天气限制。"}},{"id":"g_save_world_then_dinner_v1_c12_2","zh":"现场核对·指挥厅出发区","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．维尔的中心站向全部主锚发出了提前启动请求。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：维尔的中心站向全部主锚发出了提前启动请求。"}},{"id":"g_save_world_then_dinner_v1_c11_1","zh":"现场核对·餐馆入口内侧","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．值班记录仍在，返回大厦或结束休息都来得及。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：值班记录仍在，返回大厦或结束休息都来得及。"}},{"id":"g_save_world_then_dinner_v1_c11_2","zh":"现场核对·餐馆外河岸步道","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．远处警戒灯开始为明天的疏散演练亮起。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：远处警戒灯开始为明天的疏散演练亮起。"}},{"id":"g_save_world_then_dinner_v1_c10_1","zh":"现场核对·基金会设备审计室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．第三枚主锚已运往跨河调度站，部署时限提前了。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：第三枚主锚已运往跨河调度站，部署时限提前了。"}},{"id":"g_save_world_then_dinner_v1_c10_2","zh":"现场核对·大厦电梯前厅","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他拿出一张普通餐厅的地址，没有预约确认。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他拿出一张普通餐厅的地址，没有预约确认。"}},{"id":"g_save_world_then_dinner_v1_c09_1","zh":"现场核对·大厦模拟控制台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．托尼收起那张纸，嘴角动了一下。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：托尼收起那张纸，嘴角动了一下。"}},{"id":"g_save_world_then_dinner_v1_c09_2","zh":"现场核对·大厦观测平台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．窗下的交通灯终于恢复了正常顺序。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：窗下的交通灯终于恢复了正常顺序。"}},{"id":"g_save_world_then_dinner_v1_c08_1","zh":"现场核对·圣殿隔离环","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．关掉一处主锚，另外两处就会抢占它的负载。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：关掉一处主锚，另外两处就会抢占它的负载。"}},{"id":"g_save_world_then_dinner_v1_c08_2","zh":"现场核对·圣殿书库外廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．没有洛基，斯特兰奇也能用更慢的测量补足这一段。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：没有洛基，斯特兰奇也能用更慢的测量补足这一段。"}},{"id":"g_save_world_then_dinner_v1_c07_1","zh":"现场核对·战甲维护架","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他把同类徽章的暂停指令送给佩珀复核。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他把同类徽章的暂停指令送给佩珀复核。"}},{"id":"g_save_world_then_dinner_v1_c07_2","zh":"现场核对·维护架外休息区","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．圣殿传来的空间异常读数出现在公共值班屏。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：圣殿传来的空间异常读数出现在公共值班屏。"}},{"id":"g_save_world_then_dinner_v1_c06_1","zh":"现场核对·厨房餐桌","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．托尼把模型推回隔离罩，没有把警报声开到最大。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：托尼把模型推回隔离罩，没有把警报声开到最大。"}},{"id":"g_save_world_then_dinner_v1_c06_2","zh":"现场核对·大厦玻璃走廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．电梯停在远处，门还没有打开。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：电梯停在远处，门还没有打开。"}},{"id":"g_save_world_then_dinner_v1_c05_1","zh":"现场核对·展品交接区","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．归巢命令却在他离场后，由维尔的权限写入。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：归巢命令却在他离场后，由维尔的权限写入。"}},{"id":"g_save_world_then_dinner_v1_c05_2","zh":"现场核对·宴会厅外露台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．原件显示，归巢中心将在两天后完成对全球节点的接管。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：原件显示，归巢中心将在两天后完成对全球节点的接管。"}},{"id":"g_save_world_then_dinner_v1_c04_1","zh":"现场核对·临时取证台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．晚宴上可能出现能证明篡改过程的原件。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：晚宴上可能出现能证明篡改过程的原件。"}},{"id":"g_save_world_then_dinner_v1_c04_2","zh":"现场核对·港区车库","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．正式审计会从接待办公室开始，隐蔽取证要走展品交接处。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：正式审计会从接待办公室开始，隐蔽取证要走展品交接处。"}},{"id":"g_save_world_then_dinner_v1_c03_1","zh":"现场核对·站务控制室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．最后一批乘客仍需从狭窄通道离开。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：最后一批乘客仍需从狭窄通道离开。"}},{"id":"g_save_world_then_dinner_v1_c03_2","zh":"现场核对·地铁出入口外平台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．一只灯塔无人机沿着旧线缆向港区飞去。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：一只灯塔无人机沿着旧线缆向港区飞去。"}},{"id":"g_save_world_then_dinner_v1_c02_1","zh":"现场核对·救援网络展厅","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．一份未经两人批准的全球扩容单浮上屏幕。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：一份未经两人批准的全球扩容单浮上屏幕。"}},{"id":"g_save_world_then_dinner_v1_c02_2","zh":"现场核对·大厦补给间","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．地铁调度中心传来第一份人员失踪报告。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：地铁调度中心传来第一份人员失踪报告。"}},{"id":"g_save_world_then_dinner_v1_c01_1","zh":"现场核对·大厦材料分析室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他把自己的签名授权撤下，留出并列签署栏。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他把自己的签名授权撤下，留出并列签署栏。"}},{"id":"g_save_world_then_dinner_v1_c01_2","zh":"现场核对·分析室观察窗","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．佩珀把临时调查权限放到你面前。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：佩珀把临时调查权限放到你面前。"}}]},{"title":"带着地球，奔向你","slug":"toward-you-with-earth-v1","script_id":"sc_mx3h0jlwb3a7cbfefe","work_id":"w_scmx3h0jlwb3a7cbfefe","cast":[{"name":"埃里克","gender":"m","age":34,"key":"char_lu","role":"男主角01；挪威籍；埃里克·索尔贝格 Erik Solberg；地表救援队长","looks":"深金棕短发，灰蓝眼，左眉浅疤，187cm宽肩，短胡茬；石墨黑与暗橙救援服，手背第4章后有敷料","romanceable":true,"art":"/art/official/toward-you-with-earth-v1/characters/char_lu.png","bio":"34岁，挪威籍，地表联合救援分队队长。187cm，深金棕色短发、灰蓝色眼睛，左眉一道浅旧疤，短胡茬，宽肩结实，安静而有压迫感的英俊。石墨黑防护服配暗橙救援识别色；舱内深灰贴身功能上衣，松开领口但不在极寒中裸露。视觉魅力来自克制、可靠和真实行动，不用不合情境的露肤。\n\n成长经历：来自挪威背景的地下城家庭，母亲做灾害通信保障，父亲维护公共运输设施。参加联合救援后长期带领多国混编小队，曾负责极寒地表搜救；队长资格来自训练与现场履历，不来自国籍。日常会认真修补旧物，私人表达比工作指令笨拙，熟悉之后才显出干巴幽默。\n\n能力：灾害现场判断、索道与绞盘救援、人员编组、撤离路径。边界：不擅长算法证明，必须听取专业参数。欲望：让所有人有机会回来，也允许自己想要一个具体的人。恐惧：把私人牵挂变成控制别人的借口。\n\n曾失去一位坚持留守的副队长，因此开局对单人暴露任务过度保守。第七章他擅自收起你的外勤钥匙，必须承认这是越界，归还权限，并建立同等适用的双人安全制度。不能用“我是为你好”跳过修复。\n\n追求方式：记住你的工时和饮食习惯；先问是否需要陪伴；认真邀请一次下班后的散步。他会有欲望和嫉妒，但不限制你与别人合作。台词短、具体，偶有干巴幽默。例：“我能把路清出来。走不走，由你定。”\n\n关系成长：救援搭档→争执与修复→承认牵挂→共同安排未来。拒绝后仍履行职责，不受罚、不黑化，不靠受伤逼你答应。"},{"name":"朱利安","gender":"m","age":32,"key":"char_pei","role":"男主角02；英国籍；朱利安·默瑟 Julian Mercer；协同控制首席科学家","looks":"深棕微卷短发，灰绿色眼，细框眼镜，184cm清瘦；海军蓝制服，旧机械表","romanceable":true,"art":"/art/official/toward-you-with-earth-v1/characters/char_pei.png","bio":"32岁，英国籍，协同控制研究组首席科学家，与女主为不同团队的同级专业负责人。184cm，清瘦挺拔，深棕色微卷短发、灰绿色眼睛，细金属框眼镜，干净锋利的面部线条。海军蓝技术制服、卷起的衬衫袖口，腕上旧机械表；外出完整防护装备。\n\n成长经历：在英国背景的地下城接受公共教育，靠奖学金与工程项目进入跨国研究网络，并非贵族或世袭精英。家人经营公共食堂，他早年兼做设备维修，因此并不轻视体力劳动。长期在竞争性研究环境中工作，让他过于依赖可量化的好成绩；他必须学会承认未知，也学会在没有证明价值时接受关心。\n\n能力：控制理论、误差传播、全球调度仿真。边界：模型依赖输入，不能拿理论覆盖现场事实。欲望：被一个能看穿他的人理解，也学会不把亲密变成答辩。恐惧：承认系统有错会让一生的工作失去意义。\n\n他参与过共享参考源架构的签字审核。起初把你的异常当作局部仪器问题；证据出现后必须签署自己的责任，而不是用“被人骗了”自我免责。并非他亲自压下三个月前的报告，但他当时支持延期，没有充分追问。\n\n追求方式：把最脆弱的推导给你看，认真记下你的反驳，给你留一个可以不聊工作的夜晚。会试探性幽默，不总是冷脸。例：“我准备了三种开场白。你看起来像会把它们都否掉。”\n\n关系成长：理念交锋→共同复核→责任坦白→不靠成绩获得爱。接受慢热和拒绝，不能把资源审批与恋爱挂钩。"},{"name":"拉斐尔","gender":"m","age":28,"key":"char_jiang","role":"男主角03；巴西籍；拉斐尔·科斯塔 Rafael Costa；重载驾驶员与机电技师","looks":"棕色皮肤，深棕卷发，琥珀棕眼，浅酒窝，186cm；褪色深棕工装，虎口旧烫痕","romanceable":true,"art":"/art/official/toward-you-with-earth-v1/characters/char_jiang.png","bio":"28岁，巴西籍，持证重载运输驾驶员兼地表机电维修技师，受雇于公共运输协作队；不是军官或富家少爷。186cm，棕色皮肤、琥珀棕色眼睛、略乱的深棕卷发，笑时有浅酒窝，右手虎口旧烫痕，肩背有劳动形成的力量感。褪色深棕工装夹克、黑色功能背心与维修腰带，设计讲究剪裁和磨损细节；出舱必须穿完整防护服。\n\n成长经历：来自巴西背景的地下城维修社区，由母亲与外祖父共同抚养，曾与妹妹一起照管社区旧放映设备。通过学徒训练取得驾驶和机电资质，后主动报名跨区域运输协作。熟悉双语影片和修复器材，善于用具体故事解释机械故障；幽默与亲近感来自他的生活方式，不等于永远开朗或没有脾气。\n\n能力：重载车辆、冰面路线判断、机械旁路修复与现场资源协调。边界：没有魔法驾驶技术，不在透明薄冰上飙车，不违法开车救情绪。欲望：不再被当成只会逗笑的后勤人员，希望与你有平等的未来。恐惧：只有一直有用，别人才能留下。\n\n曾为送达物资隐瞒过车辆故障。第十章主动报告本次刹车异常，宁可失去任务席位也不隐瞒，成长必须有成本。他不是靠鲁莽换女主心动的人。\n\n追求方式：认真听你讲别人嫌无聊的专业问题，带你看地下城的人造黎明，直白表达喜欢，也允许你不回应。例：“我承认我想跟你多待会儿。但这不是你加班的理由。”\n\n关系成长：熟悉生活→发现他的专业判断→承担代价→允许自己被照顾。幽默不拿受害者、女性能力或他人拒绝开玩笑。"},{"name":"周岚","gender":"f","age":43,"key":"char_zhou","role":"控制区值班主任","looks":"短发，深蓝制服，沉稳利落","romanceable":false,"art":"/art/official/toward-you-with-earth-v1/characters/char_zhou.png","bio":"控制区值班主任。短发，深蓝制服，沉稳利落"},{"name":"许禾","gender":"f","age":35,"key":"char_xu","role":"医疗与转运负责人；女性朋友","looks":"卷发束起，白橙医疗识别服","romanceable":false,"art":"/art/official/toward-you-with-earth-v1/characters/char_xu.png","bio":"医疗与转运负责人；女性朋友。卷发束起，白橙医疗识别服"},{"name":"韩启明","gender":"m","age":52,"key":"char_han","role":"老工程师","looks":"灰发，厚实工装，旧工具盒","romanceable":false,"art":"/art/official/toward-you-with-earth-v1/characters/char_han.png","bio":"老工程师。灰发，厚实工装，旧工具盒"},{"name":"米拉","gender":"f","age":38,"key":"char_mila","role":"轨道观测工程师；远程协作","looks":"棕发，蓝灰舱内服，只通过通信画面出现在地面场景","romanceable":false,"art":"/art/official/toward-you-with-earth-v1/characters/char_mila.png","bio":"轨道观测工程师；远程协作。棕发，蓝灰舱内服，只通过通信画面出现在地面场景"}],"player":"克莱尔·贝内特","player_age":29,"assets":{"cover_earth":"/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg","char_claire":"/art/official/toward-you-with-earth-v1/characters/char_claire.png","char_lu":"/art/official/toward-you-with-earth-v1/characters/char_lu.png","char_pei":"/art/official/toward-you-with-earth-v1/characters/char_pei.png","char_jiang":"/art/official/toward-you-with-earth-v1/characters/char_jiang.png","char_zhou":"/art/official/toward-you-with-earth-v1/characters/char_zhou.png","char_xu":"/art/official/toward-you-with-earth-v1/characters/char_xu.png","char_han":"/art/official/toward-you-with-earth-v1/characters/char_han.png","char_mila":"/art/official/toward-you-with-earth-v1/characters/char_mila.png","bg_c01s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s01.jpg","bg_c01s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s02.jpg","bg_c01s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s03.jpg","bg_c01s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c01s04.jpg","bg_c02s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s01.jpg","bg_c02s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s02.jpg","bg_c02s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s03.jpg","bg_c02s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c02s04.jpg","bg_c03s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s01.jpg","bg_c03s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s02.jpg","bg_c03s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s03.jpg","bg_c03s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c03s04.jpg","bg_c04s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s01.jpg","bg_c04s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s02.jpg","bg_c04s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s03.jpg","bg_c04s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c04s04.jpg","bg_c05s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s01.jpg","bg_c05s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s02.jpg","bg_c05s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s03.jpg","bg_c05s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c05s04.jpg","bg_c06s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s01.jpg","bg_c06s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s02.jpg","bg_c06s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s03.jpg","bg_c06s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c06s04.jpg","bg_c07s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s01.jpg","bg_c07s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s02.jpg","bg_c07s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s03.jpg","bg_c07s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c07s04.jpg","bg_c08s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s01.jpg","bg_c08s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s02.jpg","bg_c08s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s03.jpg","bg_c08s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c08s04.jpg","bg_c09s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s01.jpg","bg_c09s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s02.jpg","bg_c09s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s03.jpg","bg_c09s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c09s04.jpg","bg_c10s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s01.jpg","bg_c10s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s02.jpg","bg_c10s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s03.jpg","bg_c10s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c10s04.jpg","bg_c11s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s01.jpg","bg_c11s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s02.jpg","bg_c11s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s03.jpg","bg_c11s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c11s04.jpg","bg_c12s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s01.jpg","bg_c12s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s02.jpg","bg_c12s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s03.jpg","bg_c12s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c12s04.jpg","bg_c13s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01.jpg","bg_c13s01_relay":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s01_relay.jpg","bg_c13s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s02.jpg","bg_c13s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s03.jpg","bg_c13s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c13s04.jpg","bg_c14s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s01.jpg","bg_c14s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s02.jpg","bg_c14s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s03.jpg","bg_c14s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c14s04.jpg","bg_c15s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s01.jpg","bg_c15s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s02.jpg","bg_c15s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s03.jpg","bg_c15s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c15s04.jpg","bg_c16s01":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s01.jpg","bg_c16s02":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s02.jpg","bg_c16s03":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s03.jpg","bg_c16s04":"/art/official/toward-you-with-earth-v1/backgrounds/bg_c16s04.jpg","hl_01":"/art/official/toward-you-with-earth-v1/highlights/hl_01.jpg","hl_02":"/art/official/toward-you-with-earth-v1/highlights/hl_02.jpg","hl_03":"/art/official/toward-you-with-earth-v1/highlights/hl_03.jpg","hl_04":"/art/official/toward-you-with-earth-v1/highlights/hl_04.jpg","hl_05":"/art/official/toward-you-with-earth-v1/highlights/hl_05.jpg","hl_06_lu":"/art/official/toward-you-with-earth-v1/highlights/hl_06_lu.jpg","hl_06_pei":"/art/official/toward-you-with-earth-v1/highlights/hl_06_pei.jpg","hl_06_jiang":"/art/official/toward-you-with-earth-v1/highlights/hl_06_jiang.jpg","hl_07":"/art/official/toward-you-with-earth-v1/highlights/hl_07.jpg","hl_08_lu":"/art/official/toward-you-with-earth-v1/highlights/hl_08_lu.jpg","hl_08_pei":"/art/official/toward-you-with-earth-v1/highlights/hl_08_pei.jpg","hl_08_jiang":"/art/official/toward-you-with-earth-v1/highlights/hl_08_jiang.jpg","prop_mechanical_clock":"/art/official/toward-you-with-earth-v1/props/prop_mechanical_clock.png","prop_evidence_case":"/art/official/toward-you-with-earth-v1/props/prop_evidence_case.png","prop_field_key":"/art/official/toward-you-with-earth-v1/props/prop_field_key.png","prop_thermal_cup":"/art/official/toward-you-with-earth-v1/props/prop_thermal_cup.png","prop_dual_sign_card":"/art/official/toward-you-with-earth-v1/props/prop_dual_sign_card.png","prop_star_map":"/art/official/toward-you-with-earth-v1/props/prop_star_map.png","cover":"/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg","poster":"/art/official/toward-you-with-earth-v1/cover/cover_earth.jpg","leads":["埃里克","朱利安","拉斐尔"],"native_v2":true,"char_埃里克":"/art/official/toward-you-with-earth-v1/avatars/char_lu.jpg","char_朱利安":"/art/official/toward-you-with-earth-v1/avatars/char_pei.jpg","char_拉斐尔":"/art/official/toward-you-with-earth-v1/avatars/char_jiang.jpg","char_周岚":"/art/official/toward-you-with-earth-v1/avatars/char_zhou.jpg","char_许禾":"/art/official/toward-you-with-earth-v1/avatars/char_xu.jpg","char_韩启明":"/art/official/toward-you-with-earth-v1/avatars/char_han.jpg","char_米拉":"/art/official/toward-you-with-earth-v1/avatars/char_mila.jpg","scene_present":{"bg_c01s01":["朱利安","周岚"],"bg_c01s02":["埃里克","周岚"],"bg_c01s03":["朱利安","拉斐尔"],"bg_c01s04":["埃里克","朱利安","拉斐尔","周岚"],"bg_c02s01":["埃里克","许禾"],"bg_c02s02":["朱利安"],"bg_c02s03":["拉斐尔","韩启明"],"bg_c02s04":["埃里克","朱利安","周岚"],"bg_c03s01":["埃里克","拉斐尔"],"bg_c03s02":["埃里克","拉斐尔"],"bg_c03s03":["拉斐尔"],"bg_c03s04":["埃里克","拉斐尔"],"bg_c04s01":["埃里克","许禾"],"bg_c04s02":["朱利安","韩启明"],"bg_c04s03":["埃里克","拉斐尔","许禾"],"bg_c04s04":["埃里克","朱利安","许禾"],"bg_c05s01":["朱利安","韩启明"],"bg_c05s02":["拉斐尔","许禾"],"bg_c05s03":["朱利安","周岚"],"bg_c05s04":["埃里克","朱利安"],"bg_c06s01":["朱利安","周岚"],"bg_c06s02":["埃里克","许禾"],"bg_c06s03":["周岚","韩启明"],"bg_c06s04":["埃里克","朱利安","拉斐尔"],"bg_c07s01":["埃里克"],"bg_c07s02":["埃里克","朱利安"],"bg_c07s03":["朱利安","韩启明"],"bg_c07s04":["埃里克"],"bg_c08s01":["朱利安","米拉"],"bg_c08s02":["朱利安"],"bg_c08s03":["拉斐尔","许禾"],"bg_c08s04":["朱利安","周岚","米拉"],"bg_c09s01":["拉斐尔","许禾"],"bg_c09s02":["埃里克","许禾"],"bg_c09s03":["拉斐尔"],"bg_c09s04":["周岚","许禾"],"bg_c10s01":["拉斐尔","韩启明"],"bg_c10s02":["拉斐尔","周岚"],"bg_c10s03":["拉斐尔"],"bg_c10s04":["埃里克","朱利安"],"bg_c11s01":["埃里克"],"bg_c11s02":["朱利安"],"bg_c11s03":["拉斐尔"],"bg_c11s04":["许禾"],"bg_c12s01":["朱利安","周岚","米拉"],"bg_c12s02":["埃里克","朱利安","拉斐尔"],"bg_c12s03":["埃里克","许禾"],"bg_c12s04":["朱利安","周岚"],"bg_c13s01":["埃里克","朱利安"],"bg_c13s01_relay":["朱利安","拉斐尔"],"bg_c13s02":["朱利安","拉斐尔"],"bg_c13s03":["埃里克","拉斐尔","许禾"],"bg_c13s04":["埃里克","朱利安","拉斐尔","周岚"],"bg_c14s01":["朱利安","周岚","米拉"],"bg_c14s02":["埃里克","拉斐尔"],"bg_c14s03":["朱利安","米拉"],"bg_c14s04":["埃里克","朱利安","拉斐尔","周岚"],"bg_c15s01":["朱利安","周岚","韩启明"],"bg_c15s02":["许禾"],"bg_c15s03":["周岚"],"bg_c15s04":["许禾"],"bg_c16s01":["周岚"],"bg_c16s02":["许禾"],"bg_c16s03":["许禾"],"bg_c16s04":["许禾"]},"endings":{"A":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"B":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"C":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"D":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}},"E":{"t":{"zh":"故事告一段落，生活继续","en":"The Story Continues in Life"}}}},"chapters":16,"scene_declarations":65,"logical_scenes":64,"media_count":92,"you":"你是29岁的美国女性克莱尔·贝内特，联合政府行星发动机网络系统工程师，具备地表作业资质。你负责提出判断和决定自己的关系、职业与亲密边界。","games":[{"id":"g_toward_you_with_earth_v1_c16_1","zh":"现场核对·终点之前的暖灯","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．最后一次会面的内容，等待你亲口决定。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：最后一次会面的内容，等待你亲口决定。"}},{"id":"g_toward_you_with_earth_v1_c16_2","zh":"现场核对·地球继续向前","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．而你，拥有决定自己走向何处的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：而你，拥有决定自己走向何处的时间。"}},{"id":"g_toward_you_with_earth_v1_c15_1","zh":"现场核对·私人会面安排台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．没有人会把你的沉默写成同意。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：没有人会把你的沉默写成同意。"}},{"id":"g_toward_you_with_earth_v1_c15_2","zh":"现场核对·公共交通平台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．结束追求的意愿被接受，不会有人把它改写成欲擒故纵。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：结束追求的意愿被接受，不会有人把它改写成欲擒故纵。"}},{"id":"g_toward_you_with_earth_v1_c14_1","zh":"现场核对·独立观测席","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．本区可按新参考重同步，但仍需连续稳定观测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：本区可按新参考重同步，但仍需连续稳定观测。"}},{"id":"g_toward_you_with_earth_v1_c14_2","zh":"现场核对·主控舱观察窗","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．地球没有立刻抵达新太阳，但人们又有了继续前行的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：地球没有立刻抵达新太阳，但人们又有了继续前行的时间。"}},{"id":"g_toward_you_with_earth_v1_c13_1","zh":"现场核对·撤离车队接应端","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．双通道签字与撤离回执同时齐备，正式执行条件满足。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：双通道签字与撤离回执同时齐备，正式执行条件满足。"}},{"id":"g_toward_you_with_earth_v1_c13_2","zh":"现场核对·安全控制舱","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。"}},{"id":"g_toward_you_with_earth_v1_c12_1","zh":"现场核对·最后撤离核验点","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．两份独立签字抵达后，试验区才具备加载资格。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：两份独立签字抵达后，试验区才具备加载资格。"}},{"id":"g_toward_you_with_earth_v1_c12_2","zh":"现场核对·预演控制间","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．正式窗口尚有准备时间，可再做岗位口述或工具核验。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：正式窗口尚有准备时间，可再做岗位口述或工具核验。"}},{"id":"g_toward_you_with_earth_v1_c11_1","zh":"现场核对·暖舱公共观景窗","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．窗外看不见星星，只有远处发动机照亮的雪。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：窗外看不见星星，只有远处发动机照亮的雪。"}},{"id":"g_toward_you_with_earth_v1_c11_2","zh":"现场核对·个人休息舱门前","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．门可从内侧上锁，所有人都需敲门等待回应。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：门可从内侧上锁，所有人都需敲门等待回应。"}},{"id":"g_toward_you_with_earth_v1_c10_1","zh":"现场核对·运输站暖棚","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．旁边的热水机冒着白汽，远处传来换班铃。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：旁边的热水机冒着白汽，远处传来换班铃。"}},{"id":"g_toward_you_with_earth_v1_c10_2","zh":"现场核对·中继站物资接收舱","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．下一步需要验证设备状态，或先组织全员交接。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：下一步需要验证设备状态，或先组织全员交接。"}},{"id":"g_toward_you_with_earth_v1_c09_1","zh":"现场核对·人造黎明步道","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他没有把公共照明说成只为你准备的奇迹。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他没有把公共照明说成只为你准备的奇迹。"}},{"id":"g_toward_you_with_earth_v1_c09_2","zh":"现场核对·地下城调度室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．总表等待你说明调度依据，并公开尚未消除的风险。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：总表等待你说明调度依据，并公开尚未消除的风险。"}},{"id":"g_toward_you_with_earth_v1_c08_1","zh":"现场核对·控制区休息走廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．接下来两小时由其他值班工程组接手监测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：接下来两小时由其他值班工程组接手监测。"}},{"id":"g_toward_you_with_earth_v1_c08_2","zh":"现场核对·联席技术会","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．会议等待你提出推广顺序与回退底线。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：会议等待你提出推广顺序与回退底线。"}},{"id":"g_toward_you_with_earth_v1_c07_1","zh":"现场核对·旁路接线间","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．局部孤岛在批准范围内稳定，仍不能直接推广全球。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：局部孤岛在批准范围内稳定，仍不能直接推广全球。"}},{"id":"g_toward_you_with_earth_v1_c07_2","zh":"现场核对·控制井出口","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他留着你能独自离开的通道，没有伸手拦住。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他留着你能独自离开的通道，没有伸手拦住。"}},{"id":"g_toward_you_with_earth_v1_c06_1","zh":"现场核对·试验权限核验台","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．现场摄像端口与低压探测端口都可确认开关位置。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：现场摄像端口与低压探测端口都可确认开关位置。"}},{"id":"g_toward_you_with_earth_v1_c06_2","zh":"现场核对·控制井入口","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．旁路通信与外部操控位都可用，但需要确定你的岗位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：旁路通信与外部操控位都可用，但需要确定你的岗位。"}},{"id":"g_toward_you_with_earth_v1_c05_1","zh":"现场核对·控制区证据室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．桌面两份封面分别写着具名技术说明与受保护审计。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：桌面两份封面分别写着具名技术说明与受保护审计。"}},{"id":"g_toward_you_with_earth_v1_c05_2","zh":"现场核对·控制区玻璃走廊","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．两人都留在原地，等待你安排交接与自己的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：两人都留在原地，等待你安排交接与自己的时间。"}},{"id":"g_toward_you_with_earth_v1_c04_1","zh":"现场核对·测站撤离坡道","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．医疗、路况和载荷记录同时送到你的终端。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：医疗、路况和载荷记录同时送到你的终端。"}},{"id":"g_toward_you_with_earth_v1_c04_2","zh":"现场核对·移动医疗舱","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．他在你旁边坐下，隔着一个足够你自由起身的空位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：他在你旁边坐下，隔着一个足够你自由起身的空位。"}},{"id":"g_toward_you_with_earth_v1_c03_1","zh":"现场核对·运输车驾驶舱","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．广播催促车队提速，前方弯道仍在限速区。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：广播催促车队提速，前方弯道仍在限速区。"}},{"id":"g_toward_you_with_earth_v1_c03_2","zh":"现场核对·旧测站外缘","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．舱门内传来两次有规律的敲击。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：舱门内传来两次有规律的敲击。"}},{"id":"g_toward_you_with_earth_v1_c02_1","zh":"现场核对·车库侧试验位","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．测试台留有保护负载，能在接触发动机前验证回退。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：测试台留有保护负载，能在接触发动机前验证回退。"}},{"id":"g_toward_you_with_earth_v1_c02_2","zh":"现场核对·联合值勤室","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．你的签字栏还空着，队伍在等你说明是否需要补项。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：你的签字栏还空着，队伍在等你说明是否需要补项。"}},{"id":"g_toward_you_with_earth_v1_c01_1","zh":"现场核对·地下运输车库","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．一份来自控制网之外的证据，终于与旧报告相互印证。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：一份来自控制网之外的证据，终于与旧报告相互印证。"}},{"id":"g_toward_you_with_earth_v1_c01_2","zh":"现场核对·控制区出发闸门","en":"Evidence Check","tpl":"rescue_checks","spec":{"title":"现场证据核对","question":"根据刚才现场信息，哪项描述有已展示的依据？","options":"1．旧测站的自动求援灯，在闸门外的地图上亮起。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。","answer":"1：旧测站的自动求援灯，在闸门外的地图上亮起。"}}]}];
+
+/* Imported rescue stories: fixed player identity and scoped cast metadata. */
+(function(){'use strict';
+const release=w=>RESCUE_RELEASES.find(r=>r.work_id===w?.community);
+function configure(w,r){if(!w?.pack||!r)return;w.pack.nativeV2=1;w.pack.authoredContract=1;w.pack.minRoundsPerChapter=0;w.leads=[];for(const id of w.cast||[]){const c=ch(id),x=r.cast.find(x=>x.name===(c?.n94?.zh||c?.n));if(!x)continue;c.g=x.gender;c.age=x.age;c.romanceable=x.romanceable;S.art[id]=r.assets['char_'+x.name];if(x.romanceable)w.leads.push(id);}if(w.you94){const c=ch(w.you94);c.n='你';c.n94={zh:'你',en:'You'};c.age=29;c.g='f';c.romanceable=false;}w.pack.endings=r.assets.endings;
+function walk(bs){for(const b of bs||[]){const v=b?.[2];if(b?.[0]==='sys'&&b[1]==='scene'&&v){const names=r.assets.scene_present[v.bg94];if(names)v.nativePresent=names.map(n=>(w.cast||[]).find(id=>{const c=ch(id);return (c?.n94?.zh||c?.n)===n;})).filter(Boolean);}if(v&&typeof v==='object'){walk(v.then);walk(v.else);for(const o of v.opts||[])walk(o.then);}}}for(const c of w.pack.chapters){walk(c.beats.zh);for(const o of c.choices||[])walk(o.then?.zh);}}
+
+PARSE.use('rescue:metadata',{build(next,doc,as){const out=next(doc,as),w=wd(out?.wid||out),r=RESCUE_RELEASES.find(r=>r.work_id===OFF94.cur?.id);if(r)configure(w,r);return out;}});
+const opened=packOpen;packOpen=function(th){const w=wd(th.wid),r=release(w);if(r)configure(w,r);return opened.apply(this,arguments);};
+const prompt=packPrompt;packPrompt=function(th){const out=prompt.apply(this,arguments),r=release(wd(th.wid));if(!r)return out;return out+'\n本作中文。'+r.you+'唯一可发展恋爱的角色：'+r.cast.filter(c=>c.romanceable).map(c=>c.name).join('、')+'。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。';};
+if(typeof authoredDialogue142==='function'){const prior=authoredDialogue142;authoredDialogue142=function(th,id){const s=prior.apply(this,arguments),r=release(wd(th.wid)),c=ch(id),x=r?.cast.find(x=>x.name===(c?.n94?.zh||c?.n));return x?s+'\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\n'+x.bio:s;};}
+MG_T.rescue_checks=MG_T.bride_cards;
+for(const r of RESCUE_RELEASES)for(const g of r.games)MG100.push(g);
+const previousResult=mgResult;mgResult=function(th,d,status){const r=release(wd(th.wid));if(!r?.games.some(g=>g.id===d.id))return previousResult.apply(this,arguments);const receipts=th.pk.rescueGames||(th.pk.rescueGames={});if(receipts[d.id])return [];receipts[d.id]=status;save();return [['n','act',status==='win'?'现场记录已核对，可以继续。':'必要线索仍保留，可以继续。']];};
+window.RESCUE_RUNTIME={configure};
+})();
+
 /* ===== app157 · 阅读节奏（2026-11-21）=====
    玩家：「剧本的文字回复太快，而且太乱，来不及阅读。」
 
@@ -32345,6 +32370,22 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
   const ATTRS = ["placeholder", "title", "aria-label", "alt"];
   const HAN = /[\u4e00-\u9fff]/;
   let conv = null, loading = false, obs = null, on = false, busy = false;
+  /* 2026-11-30 防死循环（老板：App / 网页 / 电脑点剧情就卡死）：
+     原因：别的模块看到文字被转成繁体，又把它改回简体（例如剧情页「✨ AI 帮我想」按钮），两边无限来回改，页面完全卡住。
+     ① 同一个元素 2 秒内被转超过 6 次 ⇒ 这 2 秒内先不转它；
+     ② 1 秒内变化回调超过 400 次 ⇒ 暂停 1 秒，再整页补转一次。 */
+  const OBS_OPT = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  const HITS = new WeakMap();
+  function loopy(el) { const now = Date.now(); let h = HITS.get(el); if (!h || now - h.t > 2000) { h = { t: now, c: 0 }; HITS.set(el, h); } return ++h.c > 6; }
+  let stT = 0, stN = 0, paused = false;
+  function storm() {
+    if (paused) return true;
+    const now = Date.now(); if (now - stT > 1000) { stT = now; stN = 0; }
+    if (++stN <= 400) return false;
+    paused = true; if (obs) obs.disconnect();
+    setTimeout(() => { paused = false; if (!on || !obs) return; busy = true; try { walk(document.body); title(); } finally { busy = false; } obs.observe(document.documentElement, OBS_OPT); }, 1000);
+    return true;
+  }
   /* 2026-11-28 用户反馈「很多地方还不是繁体」：字形已经是繁体，但用词还是大陆说法（登錄 / 郵箱 / 充值 / 視頻…）。
      在字形转换之后再换一层台湾常用说法。只收界面里常见、放进剧情正文也不会改变意思的词；
      「文件 / 程序 / 質量 / 支持」这类在故事里另有意思的词不动。长词在前（先匹配「視頻通話」再匹配「視頻」）。 */
@@ -32378,13 +32419,13 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     const p = n.parentElement;
     if (p && skipEl(p)) return;
     const w = conv(v);
-    if (w !== v) n.nodeValue = w;
+    if (w !== v && !loopy(p || n)) n.nodeValue = w;
   }
   function cvAttrs(el) {
     if (el.nodeType !== 1 || skipEl(el.tagName === "INPUT" || el.tagName === "TEXTAREA" ? el.parentElement : el)) return;
     for (const a of ATTRS) {
       const v = el.getAttribute && el.getAttribute(a);
-      if (v && HAN.test(v)) { const w = conv(v); if (w !== v) el.setAttribute(a, w); }
+      if (v && HAN.test(v)) { const w = conv(v); if (w !== v && !loopy(el)) el.setAttribute(a, w); }
     }
     if (el.tagName === "INPUT" && /^(button|submit|reset)$/i.test(el.type) && HAN.test(el.value)) el.value = conv(el.value);
   }
@@ -32405,6 +32446,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     busy = true; try { walk(document.body); title(); } finally { busy = false; }
     obs = new MutationObserver(list => {
       if (!on || busy) return;
+      if (storm()) return;
       busy = true;
       try {
         for (const m of list) {
@@ -32415,7 +32457,7 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
         title();
       } finally { busy = false; }
     });
-    obs.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    obs.observe(document.documentElement, OBS_OPT);
   }
   function stop() { on = false; if (obs) { obs.disconnect(); obs = null; } }
 
@@ -32429,7 +32471,9 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
       loading = false;
       if (isZh()) start();
     };
-    s.onerror = () => { loading = false; };
+    /* 2026-12-01 词库下载失败（例如服务器部署时少了这个文件、手机网络断开）以前每秒重下一次、永远不停，还在页面里堆了几百个 <script>，手机会卡死。
+       ⇒ 失败后等 5 秒、10 秒、15 秒……最多 1 分钟再试；失败的 <script> 删掉。 */
+    s.onerror = () => { try { s.remove(); } catch (_) {} load.fails = (load.fails || 0) + 1; setTimeout(() => { loading = false; }, Math.min(60000, load.fails * 5000)); };
     document.head.appendChild(s);
   }
 
@@ -33321,6 +33365,3179 @@ const style=document.createElement('style');style.textContent='.av img[src*="nig
     ".bt166ai .bt169 img{width:100%;height:100%;object-fit:cover;object-position:42% 28%;display:block}" +
     ".bt166ai .bt169 em{position:absolute;left:4px;right:4px;bottom:3px;font:italic 700 9px/1.1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);text-align:left;letter-spacing:0}";
   document.head.appendChild(st);
+})();
+
+/* ===== app170 · 2026-11-29 拍贴机首页重做 =====
+   2026-11-29 补：示例图按角色选套（女性角色用 GL 套，见 app171 boothSet）；AI 卡片里可以加入自己的照片，合照里的另一个人就是你。
+   老板反馈：页面很 low；搜索框外面多一条白边；头像下面有一条灰色滚动条；「AI 暧昧合照」卡片文字排版乱（「| 4 张」被挤到下一行）；
+   下面六个相框预览里根本看不到「搂腰贴脸 / 差一点吻上 / 身后耳语 / 额头相抵」，只是他的立绘重复四次。
+   现在整页重新排：
+     ① 和谁拍：自绘的搜索框（不再用全局 .inp，没有白边）+ 男/女/全部分段按钮 + 横向头像条（隐藏滚动条）。
+     ② AI 暧昧合照：2×2 四张姿势示例（每张标中文姿势名），下面一行说明 + 一个大按钮，价格写在按钮上。
+     ③ 相框：三列预览，每格都是四个姿势的合照——生成过 AI 合照就用他的，没生成过就用示例图（标「示例」）。
+   点头像 / 点相框 / 点 AI 按钮沿用原来的 data-btc / data-btf / data-bt166ai，后面的拍照、生成、保存流程都不变。 */
+(function () {
+  "use strict";
+  if (typeof boothOpen !== "function" || typeof boothStrip !== "function" || typeof BFR === "undefined") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const TX = {
+    h: ["拍贴机", "Photo Booth", "プリ機", "포토부스", "Fotomatón"],
+    who: ["和谁拍", "Who's in the photo", "誰と撮る？", "누구랑 찍을까", "¿Con quién?"],
+    q: ["搜名字或剧名", "Search a name or story", "名前・作品名で検索", "이름이나 작품 검색", "Busca un nombre o historia"],
+    m: ["男", "Men", "男性", "남자", "Hombres"], f: ["女", "Women", "女性", "여자", "Mujeres"], all: ["全部", "All", "すべて", "전체", "Todos"],
+    none: ["没找到，换个名字试试", "No one found — try another name", "見つかりません", "찾을 수 없어요", "No encontramos a nadie"],
+    ai: ["AI 暧昧合照", "AI couple shots", "AI カップルフォト", "AI 커플 사진", "Fotos de pareja con IA"],
+    aiT: ["和 {n} 贴近拍一组", "Get close with {n}", "{n}と密着ショット", "{n}와 가까이 한 컷", "Acércate a {n}"],
+    aiS: ["用他的脸生成 4 张真人感合照，成功才扣钻石", "4 photoreal shots with his face — you only pay for the ones that work", "彼の顔で4枚生成。成功した分だけ課金", "그의 얼굴로 4장 생성, 성공한 장만 차감", "4 fotos realistas con su cara; solo pagas las que salen bien"],
+    go: ["生成 4 张 · 每张 💎{p}", "Make 4 · 💎{p} each", "4枚生成 · 1枚💎{p}", "4장 만들기 · 장당 💎{p}", "Crear 4 · 💎{p} c/u"],
+    fr: ["选相框", "Pick a frame", "フレームを選ぶ", "프레임 선택", "Elige un marco"],
+    frS: ["点相框后可以上传 4 张自拍，或者在里面生成 AI 合照", "Tap a frame to add 4 selfies, or make AI shots inside", "フレームを選んで自撮り4枚、またはAI生成", "프레임을 눌러 셀카 4장 또는 AI 사진", "Toca un marco para subir 4 selfies o crear fotos con IA"],
+    ex: ["示例", "Sample", "見本", "예시", "Muestra"],
+    me: ["加入我的照片（可选）：合照里的另一个人就是你", "Add my photo (optional) — then the other person is you", "自分の写真を追加（任意）：もう一人があなたに", "내 사진 추가(선택): 다른 한 명이 내가 돼요", "Añade tu foto (opcional): la otra persona serás tú"],
+    meOn: ["已加入你的照片，合照里的另一个人会是你", "Your photo is in — the other person will be you", "あなたの写真で撮影します", "내 사진으로 만들어요", "Usaremos tu foto"]
+  };
+  const POSES = [["搂腰贴脸", "Pulled in close", "抱き寄せ", "허리 감싸기", "Abrazo"], ["差一点吻上", "Almost a kiss", "キス寸前", "키스 직전", "Casi un beso"], ["身后耳语", "Whisper", "耳元で囁く", "귓속말", "Susurro"], ["额头相抵", "Foreheads", "おでこ合わせ", "이마 맞대기", "Frente a frente"]];
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
+  let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
+  let G = null, Q = "";
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
+  document.addEventListener("input", e => { if (e.target.dataset && e.target.dataset.btq) Q = e.target.value; }, true);
+
+  const chip = id => '<button data-btc="' + esc2(id) + '" class="b7c' + (id === BT.cid ? " on" : "") + '"><span class="b7a">' + avatar(id, 56) + '</span><b>' + esc2(first(ch(id).n)) + "</b></button>";
+
+  let seq = 0;
+  boothOpen = async function (cid) {
+    const my = ++seq;
+    if (G == null) G = (typeof S !== "undefined" && S.or === "gl") ? "f" : "m";
+    let L = []; try { L = boothChars(); } catch (_) {}
+    const want = cid || BT.cid; if (L.length && (!want || !L.includes(want))) cid = L.find(real) || L[0];
+    if (cid && cid !== BT.cid) BT.ai = null;
+    BT.cid = cid || BT.cid || L[0];
+    const c = (BT.cid && L.length) ? ch(BT.cid) : null, nm = c ? esc2(first(c.n)) : "";
+    const segs = ["m", "f", "all"].map(g => '<button data-btg="' + g + '" class="' + (G === g ? "on" : "") + '">' + T(TX[g]) + "</button>").join("");
+    screen("s-booth",
+      '<div class="topbar"><button class="ibtn" data-back="1">' + ic("back") + '</button><h2 class="grow" style="font-size:19px;text-align:center">' + T(TX.h) + '</h2><span style="width:40px"></span></div>' +
+      '<div class="scroll b7">' +
+      '<section class="b7s"><h3>' + T(TX.who) + '</h3>' +
+      '<div class="b7find"><label class="b7q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input data-btq="1" placeholder="' + T(TX.q) + '" value="' + esc2(Q) + '"></label><div class="b7seg">' + segs + '</div></div>' +
+      '<div class="btchars b7row">' + (L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>") + "</div></section>" +
+      (c ? '<section class="b7s"><div class="b7ai"><div class="b7k">✨ ' + T(TX.ai) + '</div><h4>' + T(TX.aiT).replace("{n}", nm) + '</h4>' +
+        '<div class="b7grid" id="b7g">' + POSES.map(p => '<figure><i></i><figcaption>' + T(p) + "</figcaption></figure>").join("") + "</div>" +
+        '<label class="b7me">' + (BT.selfAI ? '<img src="' + BT.selfAI + '" alt=""><span>' + T(TX.meOn) + '</span><button type="button" data-b7mex="1" aria-label="remove">✕</button>' : '<i>📷</i><span>' + T(TX.me) + '</span>') + '<input type="file" accept="image/*" data-b7me="1" hidden></label>' +
+        '<p class="b7sub">' + T(TX.aiS) + '</p><button class="b7go" data-bt166ai="1">' + T(TX.go).replace("{p}", PR()) + "</button></div></section>" : "") +
+      '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
+      BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
+    show("s-booth");
+    const P = await pics(); if (my !== seq) return;
+    const S4 = P ? [1, 2, 3, 4].map(i => P[set() + "_" + i]) : null;
+    const g = document.getElementById("b7g");
+    if (g && S4) g.querySelectorAll("i").forEach((el, i) => { el.style.backgroundImage = "url(" + S4[i] + ")"; });
+    /* 相框预览：有他的 AI 合照就用他的，否则用示例图 */
+    const mine = BT.ai && BT.aiCid === BT.cid && BT.ai.some(Boolean);
+    const keep = { ai: BT.ai, aiCid: BT.aiCid };
+    for (let i = 0; i < BFR.length; i++) {
+      if (my !== seq) return;
+      try {
+        if (!mine && S4) { BT.ai = S4; BT.aiCid = BT.cid; }
+        const cv = await boothStrip(BT.cid, BFR[i], [null, null, null, null], .34);
+        BT.ai = keep.ai; BT.aiCid = keep.aiCid;
+        const el = document.getElementById("btp" + i);
+        if (el) el.innerHTML = '<img src="' + cv.toDataURL("image/jpeg", .82) + '" alt="">' + (!mine && S4 ? '<em class="b7ex">' + T(TX.ex) + "</em>" : "");
+      } catch (_) { BT.ai = keep.ai; BT.aiCid = keep.aiCid; }
+    }
+  };
+  document.addEventListener("change", e => { const t = e.target; if (!t.dataset || !t.dataset.b7me || !t.files || !t.files[0]) return;
+    const f = t.files[0], done = d => { BT.selfAI = d; boothOpen(BT.cid); };
+    if (typeof shrink === "function") shrink(f, done); else { const r = new FileReader(); r.onload = () => done(r.result); r.readAsDataURL(f); } });
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-b7mex]"); if (!x) return; e.preventDefault(); e.stopPropagation(); BT.selfAI = null; boothOpen(BT.cid); }, true);
+  /* 搜索后原来的代码会把 .btchars 换成旧样式的按钮，这里换回新样式 */
+  new MutationObserver(() => {
+    const row = document.querySelector("#s-booth .b7row"); if (!row || !row.querySelector("button[data-btc]:not(.b7c)")) return;
+    let L = []; try { L = boothChars(); } catch (_) {}
+    row.innerHTML = L.length ? L.map(chip).join("") : '<p class="b7none">' + T(TX.none) + "</p>";
+  }).observe(document.body, { childList: true, subtree: true });
+
+  const st = document.createElement("style");
+  st.textContent = [
+    "#s-booth .b7{padding:0 0 36px}",
+    ".b7s{padding:18px 16px 0}",
+    ".b7s h3{margin:0 0 12px;font-size:15px;font-weight:700;color:#fff;letter-spacing:.01em}",
+    ".b7find{display:flex;gap:10px;align-items:center}",
+    ".b7q{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}",
+    ".b7q:focus-within{border-color:rgba(238,111,151,.7)}",
+    ".b7q svg{width:16px;height:16px;flex:none;fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round}",
+    ".b7q input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;box-shadow:none;color:#fff;font:15px/1 inherit;padding:0;-webkit-appearance:none;appearance:none}",
+    ".b7q input::placeholder{color:rgba(255,255,255,.4)}",
+    ".b7seg{display:flex;flex:none;padding:3px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}",
+    ".b7seg button{border:0;background:none;color:rgba(255,255,255,.65);font:600 13px/1 inherit;padding:9px 11px;border-radius:9px;cursor:pointer}",
+    ".b7seg button.on{background:#EE6F97;color:#fff}",
+    "#s-booth .b7row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 2px!important;margin:0;scrollbar-width:none;-ms-overflow-style:none}",
+    "#s-booth .b7row::-webkit-scrollbar{display:none}",
+    ".b7c{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;background:none;border:0;padding:0;color:rgba(255,255,255,.75);cursor:pointer}",
+    ".b7a{display:block;border-radius:50%;padding:2px;border:2px solid transparent;transition:border-color .2s}",
+    ".b7a img,.b7a>*{display:block;border-radius:50%}",
+    ".b7c.on .b7a{border-color:#EE6F97}",
+    ".b7c b{font-size:11.5px;font-weight:600;max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".b7c.on b{color:#fff}",
+    ".b7none{margin:6px 0;font-size:13px;color:rgba(255,255,255,.5)}",
+    ".b7ai{padding:16px;border-radius:20px;background:linear-gradient(160deg,#3a1630,#1c1024 70%);border:1px solid rgba(238,111,151,.35)}",
+    ".b7k{font-size:12px;font-weight:700;color:#F6D3AE;letter-spacing:.04em}",
+    ".b7ai h4{margin:6px 0 14px;font-size:20px;line-height:1.25;font-weight:700;color:#fff;font-family:Fraunces,Georgia,'Songti SC',serif}",
+    ".b7grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}",
+    ".b7grid figure{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1;background:#2a1830}",
+    ".b7grid i{position:absolute;inset:0;background:#2a1830 center/cover no-repeat}",
+    ".b7grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(20,6,18,.85))}",
+    ".b7me{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(246,211,174,.45);background:rgba(255,255,255,.04);cursor:pointer;font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}",
+    ".b7me i{font-style:normal;font-size:20px}",
+    ".b7me img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}",
+    ".b7me span{flex:1;min-width:0}",
+    ".b7me button{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}",
+    ".b7sub{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.62)}",
+    ".b7s>.b7sub{margin:-6px 0 12px}",
+    ".b7go{display:block;width:100%;margin-top:12px;height:48px;border:0;border-radius:14px;background:linear-gradient(90deg,#F6C9A0,#EE6F97);color:#2a0c1c;font:700 16px/1 inherit;cursor:pointer}",
+    "#s-booth .b7fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}",
+    "#s-booth .b7fr button{display:flex;flex-direction:column;gap:6px;background:none;border:0;padding:0;color:rgba(255,255,255,.8);cursor:pointer;text-align:center}",
+    "#s-booth .b7fr .btprev{position:relative;aspect-ratio:1/3;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}",
+    "#s-booth .b7fr .btprev img{width:100%;height:100%;object-fit:cover;display:block}",
+    "#s-booth .b7fr b{font-size:12px;font-weight:600}",
+    ".b7ex{position:absolute;top:6px;right:6px;font:700 10px/1 inherit;font-style:normal;padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}",
+    ".b7sk{position:absolute;inset:0;background:linear-gradient(100deg,rgba(255,255,255,.03),rgba(255,255,255,.09),rgba(255,255,255,.03));background-size:200% 100%;animation:b7sk 1.2s linear infinite}",
+    "@keyframes b7sk{to{background-position:-200% 0}}",
+    "@media (max-width:360px){.b7seg button{padding:9px 8px}}"
+  ].join("");
+  document.head.appendChild(st);
+  window.__booth170 = 1;
+})();
+
+/* ===== app171 · 2026-11-29 拍贴机 AI 合照：照着示例图的姿势生成 =====
+   老板反馈：选了角色以后，实际生成出来的合照根本达不到卡片上示例图的效果。
+   原因：以前只给模型一张角色立绘 + 一段文字描述，模型自己想象姿势和构图，四张都差不多，和示例图对不上。
+   现在用阿里云 wan2.5-i2i 的多图输入（最多 3 张，按顺序是 image 1/2/3）：
+     image 1 = 角色立绘；（可选）image 2 = 用户自己的照片；最后一张 = 这个姿势的示例图（art/booth/pose_<套>_<n>.jpg）。
+   提示词要求「照着最后一张的姿势、构图、光线重拍，只把黑发的那个人换成 image 1 的人（有自拍时另一个人换成用户）」。
+   示例图分三套：女性向（男女）、BL（男男）、选女性角色时用 GL（女女）。示例里「被替换成角色」的始终是黑发的那位。
+   服务端 /api/tts {img:{images:[…]}} 同步支持多图（api/tts.js editStart）。每张成功才扣钻，失败不扣，和原来一样。 */
+(function () {
+  "use strict";
+  if (typeof QIMG_MCP === "undefined" || typeof BT === "undefined" || typeof boothStrip !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
+  /* 2026-11-29 实测：直接给整张立绘（全身、脸很小），生成的人更像示例图里的男生。先裁出头肩部分再给模型，脸像多了。跨域读不了像素就用原图。 */
+  async function headCrop(src) {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    const W = im.naturalWidth, H = im.naturalHeight; let sw = W, sh = Math.round(W * 0.9); if (H / W < 1.2) { sh = H; sw = Math.min(W, Math.round(H / 0.9)); }
+    const sx = Math.round((W - sw) / 2), c = document.createElement("canvas"), k = Math.max(1, 768 / sw); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+    c.getContext("2d").drawImage(im, sx, 0, sw, sh, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", .9);
+  }
+  window.boothSet = function (cid) { try { const c = ch(cid || BT.cid); if (c && c.g === "f") return "gl"; } catch (_) {} return (typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf"; };
+
+  /* 多图：QIMG_MCP 原来只认 input_image，这里加上 input_images */
+  const _call = QIMG_MCP.callTool.bind(QIMG_MCP);
+  QIMG_MCP.callTool = async function (srv, tool, a) {
+    if (!a || !Array.isArray(a.input_images) || !a.input_images.length) return _call(srv, tool, a);
+    const images = []; for (const s of a.input_images.slice(0, 3)) images.push(await qimgShrink(s, 1024));
+    const r = await fetch(QIMG.ep, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ img: { prompt: String(a.prompt || ""), images } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.task) { const e = new Error(String(j.error || r.status)); e.code = r.status === 429 ? "rate_limited" : "tool_error"; throw e; }
+    for (let i = 0; i < 50; i++) {
+      await new Promise(z => setTimeout(z, 3000)); let p; try { p = await fetch(QIMG.ep + "?imgtask=" + encodeURIComponent(j.task)).then(x => x.json()); } catch (_) { continue; }
+      if (p.state === "success" && p.data) return { content: [{ type: "image", data: p.data, mimeType: p.mime || "image/png" }] };
+      if (p.state === "failed") { const e = new Error(p.err || "edit failed"); e.code = "tool_error"; throw e; }
+    }
+    const e = new Error("edit timeout"); e.code = "tool_error"; throw e;
+  };
+
+  function prompt(set, self) {
+    const man = set === "gl" ? "woman" : "man", role = "dark-haired " + man, ref = self ? 3 : 2;
+    return "Image 1 shows person A (head and shoulders)." + (self ? " Image 2 shows person B." : "") +
+      " Image " + ref + " is a photo-booth picture of a couple. Recreate image " + ref + " with the same pose, body contact, distance, framing, camera angle, expressions, lighting, curtain and background." +
+      " Replace the " + role + " in image " + ref + " with person A: the " + man + " must clearly be person A, with person A's exact face shape, eyes, nose, jaw, eyebrows, hairstyle and hair color, and must NOT look like the original " + man + " of image " + ref + ". Render person A as a real photorealistic person (not an illustration), keeping the outfit from image " + ref + "." +
+      (self ? " The other person must clearly be person B, with person B's exact face, hairstyle and hair color." : " Keep the other person exactly as in image " + ref + ".") +
+      " Both are adults, fully clothed, tasteful and not explicit. Photorealistic, natural skin texture, sharp faces, no text, no watermark, no extra people.";
+  }
+
+
+  let busy = false;
+  document.addEventListener("click", async e => {
+    const btn = e.target.closest && e.target.closest("[data-btai]"); if (!btn) return;
+    e.stopPropagation(); e.preventDefault();
+    if (busy) return;
+    const cid = BT.cid, c = ch(cid), msg = () => document.querySelector("[data-btaimsg]");
+    const ref = typeof aiRefUrl === "function" ? aiRefUrl(cid) : null;
+    if (!ref || typeof AIG === "undefined" || !AIG.mcp) { toast(T(["这个角色暂时不能生成合照", "Couple shots aren't available for this character yet", "このキャラはまだ撮影できません", "이 캐릭터는 아직 사진을 만들 수 없어요", "Aún no se pueden crear fotos con este personaje"])); return; }
+    if (!S.plus && S.keys < PR()) { if (typeof paySheet === "function") paySheet(); else toast("💎"); return; }
+    busy = true; BT.ai = [null, null, null, null]; BT.aiCid = cid; let ok = 0;
+    const set = boothSet(cid), self = BT.selfAI || null;
+    let refC = ref; try { refC = await headCrop(ref); } catch (_) {}
+    for (let i = 0; i < 4; i++) {
+      const m = msg(); if (m) m.textContent = T(["正在生成第 " + (i + 1) + " / 4 张…", "Making photo " + (i + 1) + " of 4…", (i + 1) + " / 4 枚目を生成中…", (i + 1) + " / 4 장 만드는 중…", "Creando foto " + (i + 1) + " de 4…"]);
+      if (!S.plus && S.keys < PR()) break;
+      const pose = location.origin + "/art/booth/pose_" + set + "_" + (i + 1) + ".jpg";
+      const imgs = self ? [refC, self, pose] : [refC, pose];
+      try {
+        const src = aiImgFrom(await AIG.mcp.callTool(AIG.srv, AIG.edit, { input_images: imgs, prompt: prompt(set, !!self) }, { cache: false }));
+        if (src) { BT.ai[i] = /^data:/.test(src) && typeof shrink98 === "function" ? await shrink98(src) : src; ok++; if (!S.plus) spend(PR(), "img"); }
+      } catch (err) { console.warn("[booth171]", err); if (i === 0) break; }
+      if (ok) { try { BT.out = await boothStrip(BT.cid, BT.fr, BT.me, .6); const o = document.getElementById("btOut"); if (o) o.innerHTML = '<img src="' + BT.out.toDataURL("image/jpeg", .85) + '" alt="">'; } catch (_) {} }
+    }
+    busy = false; const m = msg(); if (m) m.textContent = "";
+    if (!ok) { BT.ai = null; toast(T(["AI 合照暂时生成不了，没有扣钻石，稍后再试", "Couldn't make the photos right now — no gems used. Try again later.", "今は生成できませんでした。ダイヤは消費していません", "지금은 만들 수 없어요. 다이아는 차감되지 않았어요", "No se pudieron crear ahora; no se usaron gemas"])); return; }
+    toast(T(["生成了 " + ok + " 张合照", ok + " couple photos ready", ok + " 枚できました", ok + "장 완성", ok + " fotos listas"]));
+  }, true);
+  window.__booth171 = 1;
+})();
+
+/* ===== app172 · 2026-11-29 发现页：所有上线的剧都能找到 =====
+   老板反馈：发现页不是所有的剧都展示出来了。
+   原因：发现页只有「MIRU 新剧」（最新 6 部）+ 按标签分的几排（只收 art/official/discover.json 里打过标签的剧）。
+   后台新上线、还没进 discover.json 的剧（这次查到 13 部，比如《复仇的新娘》《余烬之吻》《假恋爱三十天》）哪一排都不在。
+   现在在分类排后面加一排「全部作品」：所有上线的剧都在里面（按恋爱类型筛选；App 里照旧不显示成人作品），新的在前。 */
+(function () {
+  "use strict";
+  if (typeof discMain !== "function" || typeof off94RCard !== "function") return;
+  const z = () => (typeof CL === "function" ? CL() === "zh" : true);
+  /* 2026-11-29 补：「全部作品」不受先导页「不喜欢的元素」影响（以前选了「不喜欢：保护欲」会少掉 12 部），只按恋爱类型筛 */
+  const fit = w => {
+    try {
+      if (typeof orOK !== "function") return !S.or || S.or === "all" || (w.orient || "bg") === S.or;
+      if (typeof prefExcluded !== "function") return orOK(w);
+      const pe = prefExcluded; prefExcluded = () => false;
+      try { return orOK(w); } finally { prefExcluded = pe; }
+    } catch (_) { return true; }
+  };
+  const dm = discMain;
+  discMain = function () {
+    let h = dm.apply(this, arguments);
+    try {
+      const L = ((typeof OFFF94 !== "undefined" && OFFF94.list) || []).filter(fit);
+      if (L.length < 2 || h.indexOf("s172all") >= 0) return h;
+      const ws = L.slice().sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")));
+      const sh = '<div class="shelf off94s s172all"><div class="shd"><h3>📚 ' + (z() ? "全部作品" : "All stories") + ' <small style="opacity:.6;font-weight:500">' + ws.length + '</small></h3></div><div class="rail2">' +
+        ws.map(w => off94RCard(w).replace(/<span class="rbadge">[^<]*<\/span>/, "")).join("") + "</div></div>";
+      const tpl = document.createElement("template"); tpl.innerHTML = h;
+      const shelves = tpl.content.querySelectorAll(".shelf.off94s");
+      if (shelves.length) { shelves[shelves.length - 1].insertAdjacentHTML("afterend", sh); h = tpl.innerHTML; }
+      else h = sh + h;
+    } catch (_) {}
+    return h;
+  };
+  window.__disc172 = 1;
+})();
+
+/* ===== 2026-11-29 发现页顶部横幅文案 =====
+   老板反馈：发现页写着「67 个免费 AI 回合等你使用」，不对。
+   原因：横幅用的是 unitsLeft() = 免费回合 + 花钻石买的回合 + 旧会员回合，全算成「免费」。11-28 起免费只有 10 句（app164）。
+   现在：还有免费的 → 「还有 N 句免费聊天」；免费用完但有买的回合 → 「剩余 N 个 AI 回合」（不再说免费）；都用完 → 「免费 10 句已用完 · 用钻石购买 AI 回合」。 */
+(function () {
+  "use strict";
+  if (typeof t !== "function" || typeof uState !== "function") return;
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const t0 = t;
+  t = function (k, v) {
+    if (k === "dc.bannerH") {
+      try {
+        const u = uState(), fr = Number(u.trial) || 0, paid = (Number(u.pack) || 0) + (Number(u.pl) || 0), i = LI();
+        if (fr > 0) return ["还有 " + fr + " 句免费聊天", fr + " free messages left", "無料チャットあと " + fr + " 回", "무료 채팅 " + fr + "회 남음", "Te quedan " + fr + " mensajes gratis"][i];
+        if (paid > 0) return ["剩余 " + paid + " 个 AI 回合", paid + " AI turns left", "AI ターン残り " + paid, "AI 턴 " + paid + "회 남음", "Te quedan " + paid + " turnos de IA"][i];
+        return ["免费 10 句已用完 · 用钻石购买 AI 回合", "Free messages used · get AI turns with gems", "無料チャットは使い切りました · ダイヤで AI ターンを購入", "무료 채팅을 모두 사용했어요 · 다이아로 AI 턴 구매", "Mensajes gratis agotados · consigue turnos con gemas"][i];
+      } catch (_) {}
+    }
+    return t0.apply(this, arguments);
+  };
+})();
+
+/* ===== 2026-11-29 发现页两处修正 =====
+   ① 老板截图：「创作者专区」跑到了底部导航栏下面。原因：app144 挂载时如果发现页的滚动区还没渲染出来，就退而挂到 #s-main 上，
+      之后的「挪到最后」把它放到了导航栏后面。现在：它只能待在发现页滚动区里；不在里面就挪进去，没有滚动区就先拿掉（下次进发现页会重新挂）。
+      另外：目前还没有任何创作者作品时，整块不显示（以前会显示一块「这一类还没有作品」的空栏）。
+   ② 服务器列表上限放开以后，最早的三部（10-26 上线）因为排在列表最前面，被「MIRU 新剧」当成了最新。现在官方剧列表统一按上线时间从新到旧排。 */
+(function () {
+  "use strict";
+  if (typeof off94Feed === "function") {
+    const F0 = off94Feed;
+    off94Feed = async function () {
+      const L = await F0.apply(this, arguments);
+      try { if (Array.isArray(L)) L.sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || ""))); } catch (_) {}
+      return L;
+    };
+  }
+  let busy = false;
+  const fix = () => {
+    if (busy) return; busy = true;
+    try {
+      document.querySelectorAll(".cz207").forEach(z => {
+        const sc = document.querySelector("#s-main .scroll");
+        if (!z.parentElement || !z.parentElement.classList.contains("scroll")) {
+          if (sc && !sc.querySelector(".cz207")) sc.appendChild(z); else { z.remove(); return; }
+        }
+        const firstOn = z.querySelector(".cz-chips button:first-child.on");
+        const empty = !z.querySelector(".cz-feat") && z.querySelector(".cz-row .cz-empty") && firstOn && !/加载|載入|Loading/.test(z.querySelector(".cz-row .cz-empty").textContent);
+        z.style.display = empty ? "none" : "";
+      });
+    } catch (_) {}
+    busy = false;
+  };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); new MutationObserver(fix).observe(m, { childList: true, subtree: true }); fix(); };
+  go();
+})();
+
+/* ===== 2026-11-29 网页版「Continue with Google」点了没反应 =====
+   原因：谷歌官方按钮要等登录配置（client id）拿到后才盖到我们的按钮上。如果打开登录页那一刻配置没取到（网络抖动、服务器刚好在重启），
+   官方按钮就一直没盖上，下面露出来的是我们自己的按钮——而我们的按钮在「弹窗模式」下点了什么都不做。
+   现在：① 没盖上就每 0.8 秒重试，最多 8 次；② 用户点到我们自己的按钮时，当场把官方按钮装上并弹出谷歌账号选择（One Tap），同时提示「再点一次」。 */
+(function () {
+  "use strict";
+  if (typeof au70MountGoogle !== "function" || typeof au70Prov !== "function") return;
+  const M0 = au70MountGoogle;
+  const redirect = p => { try { return typeof au70GoogleRedirect === "function" && au70GoogleRedirect(p); } catch (_) { return false; } };
+  au70MountGoogle = async function (id) {
+    for (let i = 0; i < 8; i++) {
+      try { await M0.call(this, id); } catch (_) {}
+      const s = document.getElementById(id);
+      if (!s || s.classList.contains("on")) return;
+      try { const p = await au70Prov(); if (p && p.google && redirect(p)) return; } catch (_) {}
+      await new Promise(z => setTimeout(z, 800));
+    }
+  };
+  const tip = () => { try { const l = CL(); return { zh: "Google 登录已就绪，请再点一次", en: "Google sign-in is ready — tap it again", ja: "Google ログインの準備ができました。もう一度タップしてください", ko: "Google 로그인이 준비됐어요. 한 번 더 눌러 주세요", es: "El acceso con Google está listo; tócalo otra vez" }[l] || "Google sign-in is ready — tap it again"; } catch (_) { return "Google sign-in is ready — tap it again"; } };
+  document.addEventListener("click", async e => {
+    const b = e.target.closest && e.target.closest(".au70google"); if (!b) return;
+    const slot = b.parentElement && b.parentElement.querySelector(".au70gslot");
+    if (!slot || !slot.id || slot.classList.contains("on")) return;
+    let p; try { p = await au70Prov(); } catch (_) { return; }
+    if (!p || !p.google || redirect(p)) return;
+    try { await M0(slot.id); } catch (_) {}
+    if (slot.classList.contains("on")) { try { google.accounts.id.prompt(); } catch (_) {} try { toast(tip()); } catch (_) {} }
+  }, true);
+})();
+
+/* ===== 2026-11-29 退出登录后也走开屏引导 =====
+   老板：退出账号后没有开屏引导了，只有新注册的账号才有。
+   原因：引导（app165）只看 S.ob（这台设备有没有走过新手流程），退出登录不会清掉它，所以退出后直接落到登录页。
+   现在：没登录、也没选「先逛逛」时，先走一遍引导（起名 → 选口味 → 选剧 → 登录），引导页上也有「我已经有账号」直接登录。
+   登录成功或选了先逛逛后，自动恢复「走过引导」的标记，老用户其他地方不受影响。?ob3=0 关掉新流程时也不走这里。 */
+(function () {
+  "use strict";
+  if (typeof startApp !== "function" || typeof renderOB !== "function" || typeof au70Loggedin !== "function") return;
+  const off = () => { try { return localStorage.getItem("miru_ob3_off") === "1"; } catch (_) { return false; } };
+  const S0 = startApp;
+  startApp = function () {
+    try {
+      const out = !au70Loggedin() && !S.authChoice;
+      if (out && !off()) {
+        if (document.querySelector(".ob3")) return;                 /* 引导正在显示，别被登录页盖掉 */
+        if (S.reob && S.ob3 && S.ob3.at) return S0.apply(this, arguments);   /* 引导走完了，到登录这一步 */
+        if (!S.reob || S.ob) { S.reob = 1; S.ob = false; delete S.ob3; try { save(); } catch (_) {} }
+        renderOB(); return;
+      }
+      if (!out && S.reob) { S.ob = true; delete S.reob; try { save(); } catch (_) {} }
+    } catch (e) { try { console.warn("[reob]", e); } catch (_) {} }
+    return S0.apply(this, arguments);
+  };
+})();
+
+/* ===== 2026-11-30 首页「创作者」标签放到最后 + 说明；给专业版剧本工具开放曲库 =====
+   老板：①「创作者」放在整排标签的最后面；② 下面加一行灰色小字，说明作品达到要求会进其他推荐标签，没达到的先放在这里。
+   达标口径和后台「创作者作品评审」一致（api/works.js）：剧本检查通过、素材和小游戏配齐、播放和点赞达标。
+   ③ 专业版剧本工具（web/src/Pro.jsx「⑥ 音乐」）要读 App 自带的 100 首曲库：这里把曲库清单挂到 window.MIRU_BGM_LIB。 */
+(function () {
+  "use strict";
+  try { if (typeof BGM100 !== "undefined") window.MIRU_BGM_LIB = BGM100.map(m => ({ id: m.id, zh: m.zh, en: m.en, kw: m.kw })); } catch (_) {}
+  try {
+    if (typeof FEED_TABS !== "undefined") { const i = FEED_TABS.findIndex(x => x[0] === "creator"); if (i >= 0 && i !== FEED_TABS.length - 1) FEED_TABS.push(FEED_TABS.splice(i, 1)[0]); }
+  } catch (_) {}
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const TXT = ["作品达到推荐要求（剧本检查通过、素材和小游戏配齐、播放和点赞达标）后，会出现在其他推荐标签里；还没达到的先展示在这里。",
+    "Stories that meet the recommendation bar (script check passed, art and mini-games complete, enough plays and likes) also appear under the other tabs. The rest are shown here first.",
+    "おすすめ基準（脚本チェック合格、素材とミニゲームが揃っている、再生数といいねが基準以上）を満たした作品は、ほかのタブにも表示されます。まだの作品はまずここに並びます。",
+    "추천 기준(대본 검사 통과, 이미지·미니게임 완비, 재생 수와 좋아요 충족)을 채운 작품은 다른 탭에도 노출됩니다. 아직인 작품은 먼저 여기에 표시됩니다.",
+    "Las historias que cumplen los requisitos de recomendación (guion aprobado, arte y minijuegos completos, suficientes reproducciones y me gusta) también aparecen en las otras pestañas. Las demás se muestran primero aquí."];
+  const hint = () => {
+    try {
+      /* 标签栏已经画出来的话，把「创作者」按钮挪到最后一个标签后面 */
+      const bar = document.querySelector("#ftabsc"), b = bar && bar.querySelector('[data-ftab="creator"]');
+      if (b) { const all = bar.querySelectorAll("[data-ftab]"), last = all[all.length - 1]; if (last && last !== b) last.insertAdjacentElement("afterend", b); }
+      document.querySelectorAll(".cr8 .cr8-chips").forEach(c => {
+        if (c.parentElement.querySelector(".cr8-hint")) return;
+        const p = document.createElement("p"); p.className = "cr8-hint"; p.textContent = TXT[LI()];
+        p.style.cssText = "margin:2px 0 10px;font-size:12px;line-height:1.6;color:var(--faint,rgba(255,255,255,.45))";
+        c.insertAdjacentElement("beforebegin", p);
+      });
+    } catch (_) {}
+  };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(hint, 60); }).observe(m, { childList: true, subtree: true }); hint(); };
+  go();
+})();
+
+
+/* ===== 2026-11-30 「创作」「我的」两页整理 =====
+   老板：这两页逻辑有点乱；相册可以不要；有些可以折叠；做好看一点。
+   「我的」：去掉相册（照片还在，只是这里不再展示）；账号操作（改密码 / 登出 / 删除）收进「管理」；角色音色、我的声音、安全与举报默认折叠，点标题展开；
+            顺序：账号 → 钻石 → 推广 →【故事与关系】我的故事 / 身份 / 情侣房 / 恋爱人格 →【偏好与设置】口味 / 尺度 / 音色 / 我的声音 / 安全。
+   「创作」：创作中心 → 本周创作主题 → 我的作品 →【更多玩法】拍贴机、创建世界并排两格。只动排版和显示，功能和点击都是原来的。 */
+(function () {
+  "use strict";
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const T = a => a[LI()] || a[1];
+  const TX = {
+    story: ["故事与关系", "Stories & relationships", "ストーリーと関係", "스토리와 관계", "Historias y relaciones"],
+    pref: ["偏好与设置", "Preferences & settings", "好みと設定", "취향과 설정", "Preferencias y ajustes"],
+    more: ["更多玩法", "More to try", "ほかの遊び方", "다른 즐길 거리", "Más para probar"],
+    manage: ["管理", "Manage", "管理", "관리", "Gestionar"],
+    open: ["展开", "Show", "開く", "펼치기", "Ver"], close: ["收起", "Hide", "閉じる", "접기", "Ocultar"],
+    empty: ["还没有作品。点上面的「创作中心」，写你的第一部剧。", "No stories yet. Tap Creation Hub above to write your first one.", "まだ作品がありません。上の「創作センター」から最初の一本を書きましょう。", "아직 작품이 없어요. 위의 '창작 센터'에서 첫 작품을 써 보세요.", "Aún no tienes historias. Toca el Centro de creación para escribir la primera."]
+  };
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      ".me12 .me-album{display:none!important}",
+      ".me12 .pr167card{order:2!important}.me12 .lp96me{order:5!important}",
+      ".lab172{font-size:12px;letter-spacing:.14em;color:var(--faint,rgba(255,255,255,.5));font-weight:700;margin:10px 2px -2px}",
+      ".me12 .fold172>.eyebrow{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}",
+      ".me12 .fold172>.eyebrow::after{content:attr(data-more);font-size:12px;letter-spacing:0;font-weight:500;color:var(--gold,#F0B77E);text-transform:none;flex:none}",
+      ".me12 .fold172:not(.open)>:not(.eyebrow){display:none!important}",
+      ".me12 .acct68:not(.open) .au70acts{display:none!important}",
+      ".me12 .acct68>.row{align-items:center}",
+      ".acc172{flex:none;border:1px solid var(--line,rgba(255,255,255,.14));background:transparent;color:var(--dim,rgba(255,255,255,.7));border-radius:99px;padding:6px 12px;font-size:12.5px;font-family:inherit;cursor:pointer}",
+      ".cre172>*{order:4}.cre172>.crhub{order:1}.cre172>[data-cretopic]{order:2}.cre172>.sec{order:3}.cre172>.lab172{order:8}.cre172>.more172{order:9}",
+      ".more172{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+      ".more172>button{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start;gap:8px;text-align:left;height:100%;margin:0!important;padding:14px!important}",
+      ".more172>button>span:last-child:not(.grow){display:none}",
+      ".more172>button>span:first-child{font-size:24px;width:auto;height:auto;background:none!important;line-height:1}",
+      ".more172>button b{display:block;font-size:15px}.more172>button .grow span,.more172>button p{display:block;font-size:12px;line-height:1.5;margin-top:3px;opacity:.7}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+  const opened = {};
+  const lab = (txt, order) => { const d = document.createElement("div"); d.className = "lab172"; d.textContent = txt; if (order != null) d.style.order = order; return d; };
+  function fixMe() {
+    const m = document.querySelector("#s-main .me12"); if (!m) return;
+    if (!m.querySelector(":scope>.lab172")) { m.insertAdjacentElement("afterbegin", lab(T(TX.pref), 8)); m.insertAdjacentElement("afterbegin", lab(T(TX.story), 3)); }
+    [".me-voice", ".me-myv", ".me95"].forEach(sel => {
+      const c = m.querySelector(":scope>" + sel), e = c && c.querySelector(":scope>.eyebrow"); if (!c || !e) return;
+      if (!c.classList.contains("fold172")) c.classList.add("fold172");
+      c.classList.toggle("open", !!opened[sel]); c.dataset.f172 = sel;
+      const want = T(opened[sel] ? TX.close : TX.open) + (opened[sel] ? " ▴" : " ▾"); if (e.dataset.more !== want) e.dataset.more = want;
+    });
+    const a = m.querySelector(":scope>.acct68"), row = a && a.querySelector(":scope>.row");
+    if (a && row && a.querySelector(".au70acts")) {
+      a.classList.toggle("open", !!opened.acct);
+      let b = row.querySelector(".acc172"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "acc172"; row.appendChild(b); }
+      const want = T(TX.manage) + (opened.acct ? " ▴" : " ▾"); if (b.textContent !== want) b.textContent = want;
+    }
+  }
+  function fixCreate() {
+    const hub = document.querySelector("#s-main .scroll>.crhub"); if (!hub) return; const v = hub.parentElement;
+    if (!v.classList.contains("cre172")) v.classList.add("cre172");
+    const booth = v.querySelector(":scope>[data-booth]"), world = v.querySelector(':scope>[data-cre="group"]');
+    if (booth || world) {
+      let g = v.querySelector(":scope>.more172"); if (!g) { g = document.createElement("div"); g.className = "more172"; v.appendChild(g); v.insertBefore(lab(T(TX.more)), g); }
+      if (booth) g.appendChild(booth); if (world) g.appendChild(world);
+    }
+    const e = v.querySelector(":scope>p.empty"); if (e && !e.dataset.t172) { e.dataset.t172 = 1; e.textContent = T(TX.empty); }
+  }
+  document.addEventListener("click", ev => {
+    const t = ev.target; if (!t.closest) return;
+    const b = t.closest(".acc172"); if (b) { ev.preventDefault(); ev.stopPropagation(); opened.acct = !opened.acct; fixMe(); return; }
+    const e = t.closest(".me12 .fold172>.eyebrow"); if (e) { const k = e.parentElement.dataset.f172; opened[k] = !opened[k]; fixMe(); }
+  }, true);
+  const run = () => { try { fixMe(); fixCreate(); } catch (_) {} };
+  const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 40); }).observe(m, { childList: true, subtree: true }); run(); };
+  go();
+})();
+
+
+/* ===== 2026-11-30 本周创作主题真正按周轮换 + 账号已删除时不再「假登录」 =====
+   ① 老板：本周主题是死的。原来用「本周一日期的哈希 % 12」选主题，相邻几周常常撞到同一个（老板看到的一直是 #身份互换）。
+      现在按「从 2026-01-05 起第几周」顺序轮换，每周一 0 点必换；卡片上写出本周日期和下周主题。主题从 12 个扩到 24 个。
+      原文案「带主题标签的作品本周会被优先推上发现页」没有对应的推荐逻辑，改成如实的说明。
+   ② 服务器回「account deleted」（这个账号已在别处删除）时，本地还显示已登录，导致推广、钱包、作品等全部「拿不到数据」。
+      现在遇到这个回应就清掉本地登录、回到登录页，并提示原因。 */
+(function () {
+  "use strict";
+  const LI = () => { try { return { zh: 0, en: 1, ja: 2, ko: 3, es: 4 }[CL()] ?? 1; } catch (_) { return 1; } };
+  const ZH = () => LI() === 0;
+  try {
+    if (typeof CRE_TOPICS !== "undefined" && Array.isArray(CRE_TOPICS)) {
+      [["契约婚姻", "Contract Marriage"], ["青梅竹马", "Childhood Friends"], ["保镖与我", "My Bodyguard"], ["禁忌师生", "Forbidden Mentor"], ["吸血鬼之夜", "Vampire Night"], ["末日避难所", "Last Shelter"],
+       ["时间循环", "Time Loop"], ["偶像秘恋", "Secret Idol Romance"], ["王室联姻", "Royal Match"], ["黑帮软肋", "The Mafia's Weakness"], ["重生复仇", "Second Life Revenge"], ["圣诞奇遇", "Christmas Miracle"]]
+        .forEach(t => { if (!CRE_TOPICS.some(x => x[0] === t[0])) CRE_TOPICS.push(t); });
+      const BASE = Date.UTC(2026, 0, 5); /* 2026-01-05 是周一 */
+      const monday = (off) => { const d = new Date(); const day = (d.getDay() + 6) % 7; return new Date(d.getFullYear(), d.getMonth(), d.getDate() - day + 7 * (off || 0)); };
+      const idx = (off) => { const m = monday(off); const w = Math.round((Date.UTC(m.getFullYear(), m.getMonth(), m.getDate()) - BASE) / 604800000); return ((w % CRE_TOPICS.length) + CRE_TOPICS.length) % CRE_TOPICS.length; };
+      window.weekTopic = weekTopic = function () { return CRE_TOPICS[idx(0)]; };
+      window.__nextTopic = () => CRE_TOPICS[idx(1)];
+      const md = d => (d.getMonth() + 1) + "/" + d.getDate();
+      const range = () => { const a = monday(0), b = new Date(a); b.setDate(a.getDate() + 6); return md(a) + "–" + md(b); };
+      if (typeof I18N !== "undefined") {
+        Object.assign(I18N.zh, { "cre.topicH": "本周创作主题", "cre.topicS": "点一下，带着这个主题去二创。每周一换一个主题。" });
+        Object.assign(I18N.en, { "cre.topicH": "This week's theme", "cre.topicS": "Tap to start a remix built around this theme. A new theme every Monday." });
+      }
+      const deco = () => {
+        document.querySelectorAll("[data-cretopic]").forEach(c => {
+          const g = c.querySelector(".grow"); if (!g || g.querySelector(".wk172")) return;
+          const n = window.__nextTopic(); const p = document.createElement("p"); p.className = "xs faint wk172"; p.style.cssText = "margin-top:6px;opacity:.75";
+          p.textContent = ZH() ? ("本周 " + range() + " · 下周主题：#" + n[0]) : ("This week " + range() + " · Next week: #" + n[1]);
+          g.appendChild(p);
+          const b = g.querySelector("b"); const cur = weekTopic(); if (b) b.textContent = "#" + (ZH() ? cur[0] : cur[1]);
+        });
+      };
+      const go = () => { const m = document.getElementById("s-main"); if (!m) return setTimeout(go, 500); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(deco, 50); }).observe(m, { childList: true, subtree: true }); deco(); };
+      go();
+    }
+  } catch (_) {}
+  /* ② 账号已删除 */
+  try {
+    if (typeof capi === "function") {
+      const C0 = capi; let shown = false;
+      capi = async function () {
+        const r = await C0.apply(this, arguments);
+        try {
+          if (r && r.status === 401 && r.j && r.j.error === "account deleted" && typeof cloudInfo === "function") {
+            const c = cloudInfo(); ["token", "email", "uid", "provider", "name", "syncedAt"].forEach(f => delete c[f]); c.ver = 0; S.authChoice = null;
+            try { save0(); } catch (_) { try { save(); } catch (__) {} }
+            try { CL0.on = false; CL0.checked = false; } catch (_) {}
+            if (!shown) { shown = true; toast(ZH() ? "这个账号已经删除，请重新登录或注册" : "This account was deleted. Please sign in or sign up again."); setTimeout(() => { try { startApp(); } catch (_) {} }, 600); }
+          }
+        } catch (_) {}
+        return r;
+      };
+    }
+  } catch (_) {}
+})();
+
+
+/* ===== 2026-11-30 「我的推广」里的搜索框和滚动条换样式 =====
+   老板：搜索框（灰底、右下角一道白边）和列表右侧的系统滚动条不好看。
+   搜索框：深色底、细边框、左边放大镜图标，聚焦时边框变金色；列表滚动条：细、圆角、半透明，和 App 主题一致（整个弹窗通用）。 */
+(function () {
+  "use strict";
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      ".pr202 [data-pr202q]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:100%!important;height:42px!important;margin-top:10px!important;padding:0 16px 0 40px!important;border-radius:21px!important;border:1px solid var(--line,rgba(255,255,255,.12))!important;outline:none!important;box-shadow:none!important;color:var(--text,#fff);font-size:14.5px;",
+      "background:var(--panel2,rgba(255,255,255,.05)) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a59cb4' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E\") no-repeat 15px center!important;transition:border-color .15s,background-color .15s}",
+      ".pr202 [data-pr202q]::placeholder{color:var(--faint,rgba(255,255,255,.4))}",
+      ".pr202 [data-pr202q]:focus{border-color:var(--gold,#F0B77E)!important;background-color:rgba(255,255,255,.07)!important}",
+      ".pr202 [data-pr202l]{padding-right:4px;margin-right:-4px}",
+      ".sheet *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}",
+      ".sheet ::-webkit-scrollbar{width:6px;height:6px}",
+      ".sheet ::-webkit-scrollbar-track{background:transparent}",
+      ".sheet ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}",
+      ".sheet ::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.3)}",
+      ".sheet ::-webkit-scrollbar-button{display:none;width:0;height:0}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 网页 / App 卡死修复（perf173）=====
+   老板：很多人反应网页非常卡，弹「页面无响应」，进不去。
+   实测：切到「我的 / 发现 / 聊天」时主线程一次卡 1～38 秒。头号原因是 poster()：没有正式封面的作品 / 角色，
+   每个都用 420×540 的 canvas 现画一张占位封面，还逐像素加噪点再转 JPEG，一张约 9ms；作品一多（创作者作品、我的作品）
+   一次渲染就要画几百张，整页卡死。
+   ⇒ ① poster() 改成 SVG 占位图（同样的配色 / 首字母 / 名字牌），生成只要零点几毫秒，结果照样缓存；
+     ② 长列表（聊天页动态、热搜帖子）用 content-visibility:auto，屏幕外的卡片不排版不绘制；
+     ③ 头像图片懒加载、异步解码。 */
+(function () {
+  "use strict";
+  const X = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  try {
+    if (typeof poster === "function" && typeof POSTER !== "undefined") {
+      poster = function (id) {
+        if (POSTER[id]) return POSTER[id];
+        let c = null, w = null;
+        try { c = ch(id); } catch (_) {}
+        try { w = wd(id); } catch (_) {}
+        const pal = (c && c.pal) || (w && w.pal) || ["#8C7AA8", "#141019"];
+        let name = String(c ? c.n : w ? (typeof Lz === "function" ? Lz(w.title) : w.title) : id || "").replace(/^(Dr\.|Prince)\s+/, "") || "M";
+        let hx = 0; try { hx = hash(String(id)); } catch (_) {}
+        const lx = 30 + (hx % 40), ly = 18 + (hx % 25);
+        const first = Array.from(name)[0] || "M";
+        const sub = (c ? (String(c.n).split(" ").slice(1).join(" ") || "MIRU") : "MIRU").toUpperCase().split("").join(" ");
+        const top = name.split(" ")[0].slice(0, 18);
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="420" height="540" viewBox="0 0 420 540">' +
+          '<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + X(pal[1]) + '"/><stop offset="1" stop-color="#050407"/></linearGradient>' +
+          '<radialGradient id="b" cx="' + lx + '%" cy="' + ly + '%" r="95%"><stop offset="0" stop-color="' + X(pal[0]) + '" stop-opacity=".94"/><stop offset=".3" stop-color="' + X(pal[0]) + '" stop-opacity=".33"/><stop offset="1" stop-color="' + X(pal[0]) + '" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="c" x1="0" y1=".2" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>' +
+          '<rect width="420" height="540" fill="url(#a)"/><rect width="420" height="540" fill="url(#b)"/>' +
+          '<text x="218" y="432" text-anchor="middle" font-family="Fraunces, Georgia, \'Times New Roman\', serif" font-style="italic" font-weight="600" font-size="430" fill="' + X(pal[0]) + '" fill-opacity=".9">' + X(first) + '</text>' +
+          '<rect width="420" height="540" fill="url(#c)"/>' +
+          '<rect x="16" y="16" width="388" height="508" fill="none" stroke="rgba(240,183,126,.55)" stroke-width="1.5"/>' +
+          '<rect x="16" y="448" width="388" height="76" fill="rgba(5,4,7,.55)"/>' +
+          '<text x="34" y="490" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="30" fill="#F4EFF5">' + X(top) + '</text>' +
+          '<text x="34" y="512" font-family="Manrope, Helvetica, sans-serif" font-weight="800" font-size="12" fill="rgba(240,183,126,.9)">' + X(sub.slice(0, 40)) + '</text></svg>';
+        return POSTER[id] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      };
+    }
+  } catch (_) {}
+  try {
+    const st = document.createElement("style");
+    st.textContent = [
+      "#s-main .scroll>.post,#s-main .cmsec>.cmpost,#fdl96>.fp96{content-visibility:auto;contain-intrinsic-size:auto 240px}"
+    ].join("");
+    document.head.appendChild(st);
+  } catch (_) {}
+  /* 新插进来的图片：懒加载 + 异步解码（不改已经设好的） */
+  try {
+    const fix = root => { try { (root || document).querySelectorAll("img:not([loading])").forEach(im => { im.loading = "lazy"; im.decoding = "async"; }); } catch (_) {} };
+    let tm = 0;
+    new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => fix(document.getElementById("s-main")), 120); }).observe(document.documentElement, { childList: true, subtree: true });
+    fix();
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 热搜 / 动态：回复后角色自动接话（reply173）=====
+   老板：热搜里我回复了、聊天动态里我回复了，AI 都没有自动回复；有些地方点了没反应。
+   原因：① 热搜的回复框用的是浏览器 prompt() 弹窗，App 和桌面版里这个弹窗被屏蔽，点「💬」没反应；
+         ② AI 回一次没解析出来就静默放弃，什么都不显示；
+         ③ 角色动态里的回复只发进私聊，动态底下看不到任何回应。
+   ⇒ 热搜：点「💬」在帖子下面直接出输入框；发出后原帖作者 / 粉丝 / 角色自动回 1～2 条；AI 失败会再试一次，还不行就退回 💎。
+     动态：回复显示在这条动态底下，发动态的角色马上回你一句（同时照旧发进你们的私聊）。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); } };
+  const pickArr = r => { if (!r) return []; if (Array.isArray(r)) return r; for (const k of ["replies", "comments", "items", "data"]) if (Array.isArray(r[k])) return r[k]; if (r.text || r.reply) return [r]; return []; };
+  async function askTwice(prompt, max) {
+    for (let k = 0; k < 2; k++) {
+      try { const r = await ask(prompt, { maxTokens: max || 500 }); const a = pickArr(r); if (a.length) return a; } catch (e) { if (e && e.code === "na") break; }
+    }
+    return [];
+  }
+
+  /* ---------- 热搜（app96 的社交平台） ---------- */
+  try {
+    if (typeof commentFeed96 === "function") {
+      commentFeed96 = function (pid) {
+        const box = document.querySelector('#fdl96 [data-pid="' + pid + '"] .grow'); if (!box) return;
+        let f = box.querySelector(".fr173");
+        if (!f) {
+          f = document.createElement("div"); f.className = "fr173";
+          f.innerHTML = '<input maxlength="140" placeholder="' + E(LZ("写下你的回复…", "Write a reply…")) + '"><button data-frs173="' + E(pid) + '">' + E(LZ("回复", "Reply")) + ' · ' + (P96.comment || 1) + '💎</button>';
+          box.appendChild(f);
+        }
+        const i = f.querySelector("input"); if (i) i.focus();
+      };
+      const send = async (pid, txt) => {
+        const th = S.threads[curT]; if (!th) return; const F = feed96(th), p = F.posts.find(x => x.id === pid); if (!p) return;
+        if (!spend(P96.comment, "card")) return;
+        p.cm = p.cm || []; p.cm.push({ name: youName96(th), text: txt.slice(0, 140) }); save(); openFeed96();
+        const zh = Z();
+        const prompt = (zh ? "剧中社交平台。帖子：" : "In-world social feed. Post: ") + p.name + ": " + p.text + "\n" +
+          (p.cm.length > 1 ? (zh ? "已有评论：" : "Earlier comments: ") + p.cm.slice(0, -1).slice(-4).map(c => c.name + ": " + c.text).join(" / ") + "\n" : "") +
+          (zh ? "玩家（" + youName96(th) + "）刚回复：" : "The player (" + youName96(th) + ") just replied: ") + txt + "\n" +
+          (zh ? "角色：" : "Cast: ") + castLine96(th) + "\n" +
+          (zh ? "写 1～2 条对玩家这条回复的回应：第一条必须是原帖作者「" + p.name + "」本人回的（语气符合他的身份），第二条可以是粉丝、路人或剧中角色。每条不超过 40 字，口语。"
+              : "Write 1-2 replies to the player's reply. The first MUST be from the original poster \"" + p.name + "\" in their own voice; the second may be a fan, passer-by or cast member. Each under 25 words, casual.") +
+          '\nReply with ONLY JSON: {"replies":[{"name":"...","text":"..."}]} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const L = document.querySelector('#fdl96 [data-pid="' + pid + '"] .fc96'); if (L) L.insertAdjacentHTML("beforeend", '<div class="fw173">' + E(LZ(p.name + " 正在回复…", p.name + " is replying…")) + '</div>');
+        const a = await askTwice(prompt, 500);
+        if (!a.length) { S.keys += (P96.comment || 1); save(); try { keysChip && keysChip(); } catch (_) {} if ($("#fd96") && !$("#fd96").hidden) openFeed96(); toast(LZ("AI 这会儿没回上，已退回 💎，稍后再试", "No reply right now — diamond refunded, try again later")); return; }
+        a.slice(0, 2).forEach((x, k) => p.cm.push({ name: String(x.name || (k ? LZ("路人", "Someone") : p.name)).slice(0, 24), text: String(x.text || x.reply || "").slice(0, 160) }));
+        p.likes = (p.likes || 0) + 50; save(); if ($("#fd96") && !$("#fd96").hidden) openFeed96();
+      };
+      document.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-frs173]"); if (!b) return;
+        e.stopPropagation(); const i = b.parentElement.querySelector("input"), v = (i && i.value || "").trim(); if (!v) return; i.value = ""; send(b.dataset.frs173, v);
+      }, true);
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Enter" || !e.target.closest || !e.target.closest(".fr173")) return; e.preventDefault();
+        const b = e.target.closest(".fr173").querySelector("[data-frs173]"); if (b) b.click();
+      }, true);
+    }
+  } catch (_) {}
+
+  /* ---------- 聊天页「动态」（角色发的动态） ---------- */
+  try {
+    if (typeof cmHTML === "function") {
+      const _cm = cmHTML;
+      cmHTML = function (p) {
+        let h = _cm(p); if (!h || !p || !p.mine || !p.mine.length) return h;
+        let c = null; try { c = ch(p.who); } catch (_) {}
+        const nm = c ? E(first(c.n)) : "";
+        let my = ""; try { my = typeof window.me === "function" ? window.me() : ""; } catch (_) {}
+        my = E(my || LZ("你", "You"));
+        const mine = '<div class="cmcm cm173">' + p.mine.map(x => '<div><b>' + my + '</b> ' + E(x.txt) + '</div>' +
+          (x.re ? '<div class="re"><b>' + nm + '</b> ' + LZ("回复", "→") + ' <b>' + my + '</b> ' + E(x.re) + '</div>' : x.wait ? '<div class="re faint">' + nm + ' ' + LZ("正在回复…", "is replying…") + '</div>' : '')).join("") + '</div>';
+        const k = h.lastIndexOf('<div class="reply">');
+        return k > 0 ? h.slice(0, k) + mine + h.slice(k) : h + mine;
+      };
+      const rerender = () => { try { if (typeof chatSeg !== "undefined" && chatSeg === "moments" && S.lastTab === "chats") renderTab("chats"); } catch (_) {} };
+      document.addEventListener("click", async e => {
+        const x = e.target.closest && e.target.closest("[data-cmre]"); if (!x) return;
+        e.stopImmediatePropagation();
+        const [cid, pid] = x.dataset.cmre.split("|"); const i = document.getElementById("r_" + pid), v = (i && i.value || "").trim(); if (!v) return; i.value = "";
+        const p = (S.cmoms || []).find(q => q.id === pid); if (!p) return;
+        const item = { txt: v.slice(0, 200), at: Date.now(), wait: true }; p.mine = (p.mine || []).concat([item]); save(); rerender();
+        try { sendDM(cid, LZ("（回复你的动态「" + p.mem + "」）", "(replying to your post about \"" + p.mem + "\") ") + v); } catch (_) {}
+        let c = null; try { c = ch(cid); } catch (_) {}
+        const zh = Z();
+        const prompt = (zh ? "你是恋爱互动剧里的角色 " : "You are ") + (c ? c.n : "") + (c && c.vibe ? "（" + (typeof Lz === "function" ? Lz(c.vibe) : c.vibe) + "）" : "") +
+          (zh ? "。你刚发了一条朋友圈：「" : ". You just posted a moment: \"") + p.txt + (zh ? "」\n评论区：" : "\"\nComments: ") + (p.cm || []).map(y => { try { return first(ch(y.who).n) + ": " + y.txt; } catch (_) { return ""; } }).filter(Boolean).join(" / ") +
+          (zh ? "\n玩家（你在意的人）在你这条动态下回复：「" : "\nThe player (the person you care about) replied under it: \"") + v +
+          (zh ? "」\n用你的口吻回一句，不超过 40 字，像真人回评论，有点在意但别太直白。" : "\"\nReply in your own voice, under 25 words, like a real comment reply — you care, but stay a little guarded.") +
+          '\nReply with ONLY JSON: {"reply":"..."} in ' + (zh ? "Simplified Chinese" : "English") + ".";
+        const a = await askTwice(prompt, 300);
+        item.wait = false; item.re = a.length ? String(a[0].reply || a[0].text || "").slice(0, 200) : "";
+        if (!item.re) toast(LZ("他这会儿没回，消息已经发进你们的私聊", "No reply yet — your message is in your chat"));
+        save(); rerender();
+      }, true);
+    }
+  } catch (_) {}
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".fr173{display:flex;gap:6px;margin-top:8px}.fr173 input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px}" +
+      ".fr173 button{flex:none;border-radius:10px;padding:0 12px;font-weight:700;font-size:12.5px;background:var(--gold,#F0B77E);color:#241a10;border:0}.fw173{opacity:.6;font-size:12px}.cm173{margin-top:6px}";
+    document.head.appendChild(st);
+  } catch (_) {}
+})();
+
+/* ===== 2026-11-29 邀请好友（真的发钻）+ 首充 24 小时倒计时（真的作废）（inv174）=====
+   老板：「邀请好友得到奖励请真正做出来」「倒计时也要真的，新用户 24 小时没充值就作废这个优惠」。
+   以前：邀请码是本机随便算的一串字，服务器不认，填了也没奖励；首充翻倍没有时间限制，倒计时只是摆设。
+   现在（服务器 api/wallet.js 的 invite_info / invite_redeem / first）：
+     · 邀请码由服务器发，每个账号固定一个；分享出去的是带码的链接 miru.plus/?inv=码。
+     · 新账号（注册 7 天内）打开带码的链接会自动领；也可以在「发现 → 赚钻石」里手动填码。双方各 +30 💎，一个账号只能领一次。
+     · 首充翻倍只在注册后 24 小时内有效：倒计时按服务器的注册时间算，到点后充值页的「首充 ×2」自动消失，服务器也不再翻倍。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const on = () => { try { return typeof CL0 !== "undefined" && CL0.on && typeof capi === "function"; } catch (_) { return false; } };
+  const INV = { info: null, at: 0, busy: false };
+  try { const m = /[?&]inv=([A-Za-z0-9]{6,20})/.exec(location.search); if (m) { S.invPending = m[1].toUpperCase(); save(); } } catch (_) {}
+
+  function applyFirst(f) {
+    if (!f || !f.until) return;
+    try {
+      const until = new Date(f.until).getTime(), hrs = Number(f.hours) || 24;
+      S.joinAt = until - hrs * 36e5;
+      if (!f.eligible) { S.firstPaid = true; S.firstBuy = true; }
+      save();
+    } catch (_) {}
+  }
+  async function load(force) {
+    if (!on() || INV.busy || (!force && Date.now() - INV.at < 60e3)) return INV.info;
+    INV.busy = true; INV.at = Date.now(); let got = false;
+    try {
+      const r = await capi("/wallet", { json: { op: "invite_info" } });
+      if (r.ok && r.j && r.j.code) { INV.info = r.j; S.invCode = r.j.code; applyFirst(r.j.first); save(); got = true; }
+    } catch (_) {}
+    INV.busy = false; if (got) { refresh(); await redeemPending(); } return INV.info;
+  }
+  async function redeem(code, quiet) {
+    code = String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length < 6) { if (!quiet) toast(LZ("邀请码不对，再检查一下", "That code doesn't look right")); return false; }
+    if (!on()) { if (!quiet) toast(LZ("联网登录后才能领邀请奖励", "Sign in to claim the invite reward")); return false; }
+    const r = await capi("/wallet", { json: { op: "invite_redeem", code } });
+    if (r.ok) {
+      if (typeof r.j.gems === "number") { S.keys = r.j.gems; try { cloudInfo().known = r.j.gems; } catch (_) {} }
+      delete S.invPending; save(); try { keysChip && keysChip(); } catch (_) {}
+      toast(LZ("邀请奖励到账 +", "Invite reward +") + (r.j.got || 30) + " 💎"); load(true); return true;
+    }
+    const why = (r.j && r.j.error) || "";
+    const msg = r.status === 404 ? LZ("没有这个邀请码", "No such code") :
+      why === "own code" ? LZ("不能填自己的邀请码", "You can't use your own code") :
+      why === "already redeemed" ? LZ("你已经领过邀请奖励了", "You've already used an invite code") :
+      why === "account too old" ? LZ("邀请码只限注册 7 天内的新账号使用", "Invite codes are for accounts under 7 days old") :
+      why === "mutual invite" ? LZ("你们已经互相邀请过了", "You two already invited each other") :
+      r.status === 429 ? LZ("这个网络今天领得太多了，明天再试", "Too many claims from this network today") : LZ("领取失败，稍后再试", "Couldn't claim — try again");
+    if (why === "own code" || why === "already redeemed" || why === "account too old" || r.status === 404 || why === "mutual invite") { delete S.invPending; save(); }
+    if (!quiet || r.status !== 404) toast(msg);
+    return false;
+  }
+  async function redeemPending() { if (S.invPending && INV.info && INV.info.canRedeem) { const c = S.invPending; delete S.invPending; save(); await redeem(c, false); } }
+
+  /* 邀请码 / 分享文案用服务器的码 */
+  try {
+    inviteCode = function () { return (INV.info && INV.info.code) || S.invCode || LZ("加载中…", "loading…"); };
+  } catch (_) {}
+  const link = () => "https://miru.plus/?inv=" + encodeURIComponent(inviteCode());
+  const shareMsg = () => LZ("我在玩 MIRU——你当主角的互动恋爱剧。用我的邀请码 " + inviteCode() + " 注册，我们俩各得 💎30：" + link(),
+    "I'm hooked on MIRU — interactive romance dramas where you play the lead. Sign up with my code " + inviteCode() + " and we both get 💎30: " + link());
+  async function share() {
+    if (!INV.info) await load(true);
+    if (!INV.info) { toast(LZ("联网登录后才有邀请码", "Sign in to get your invite code")); return; }
+    const msg = shareMsg();
+    try { if (navigator.share) { await navigator.share({ text: msg }); return; } } catch (_) {}
+    try { await navigator.clipboard.writeText(msg); toast(LZ("邀请链接已复制，发给好友吧", "Invite link copied — send it to a friend")); } catch (_) { toast(inviteCode()); }
+  }
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-invite],[data-inv174]"); if (!x) return;
+    e.stopImmediatePropagation(); e.preventDefault(); share();
+  }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-invr174]"); if (!b) return;
+    e.stopImmediatePropagation(); const i = document.getElementById("inv174q"); const v = i && i.value; if (!v) return;
+    b.disabled = true; redeem(v, false).finally(() => { b.disabled = false; });
+  }, true);
+
+  /* 「发现 → 赚钻石」最上面：我的邀请码 + 填好友的码 */
+  function card() {
+    const I = INV.info;
+    if (!on()) return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("联网登录后就有你的邀请码。", "Sign in to get your invite code.")) + '</p></div>';
+    if (!I) { load(); return '<div class="inv174"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎30", "Invite a friend — you both get 💎30")) + '</b><p class="xs faint">' + E(LZ("正在加载你的邀请码…", "Loading your invite code…")) + '</p></div>'; }
+    let h = '<div class="inv174"><div class="row"><div class="grow"><b>🎁 ' + E(LZ("邀请好友，双方各得 💎", "Invite a friend — you both get 💎") + I.reward) + '</b>' +
+      '<p class="xs faint">' + E(LZ("我的邀请码 ", "My code ")) + '<span class="inv174c">' + E(I.code) + '</span> · ' + E(LZ("已邀请 " + I.invited + " 人", I.invited + " invited")) + '</p></div>' +
+      '<button class="btn btn-p btn-xs" data-inv174="1">' + E(LZ("分享", "Share")) + '</button></div>';
+    if (I.canRedeem) h += '<div class="inv174r"><input id="inv174q" maxlength="20" placeholder="' + E(LZ("填好友的邀请码", "Friend's invite code")) + '"><button class="btn btn-g btn-xs" data-invr174="1">' + E(LZ("领 +", "Claim +") + I.reward) + '💎</button></div>';
+    else if (I.redeemed) h += '<p class="xs faint" style="margin-top:6px">' + E(LZ("你已经领过好友的邀请奖励。", "You've claimed a friend's invite reward.")) + '</p>';
+    return h + '<p class="xs faint" style="margin-top:6px">' + E(LZ("好友用你的链接或邀请码注册（7 天内的新账号），你们俩各得 💎" + I.reward + "。", "When a friend signs up with your link or code (new accounts, first 7 days), you each get 💎" + I.reward + ".")) + '</p></div>';
+  }
+  try {
+    if (typeof tasksHTML === "function") {
+      const _t = tasksHTML;
+      tasksHTML = function () { const h = _t.apply(this, arguments); try { return h.replace('<div class="tasklist"', card() + '<div class="tasklist"'); } catch (_) { return h; } };
+    }
+  } catch (_) {}
+  function refresh() { try { if (typeof homeTab !== "undefined" && homeTab === "earn") { const b = document.getElementById("htabBody"); if (b) b.innerHTML = tasksHTML(); } } catch (_) {} }
+
+  try {
+    const st = document.createElement("style");
+    st.textContent = ".inv174{margin:10px 16px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(240,183,126,.14),rgba(255,255,255,.03));border:1px solid rgba(240,183,126,.35)}" +
+      ".inv174 .row{display:flex;align-items:center;gap:10px}.inv174 b{font-size:14.5px}.inv174c{font-weight:800;letter-spacing:.06em;color:var(--gold,#F0B77E)}" +
+      ".inv174r{display:flex;gap:6px;margin-top:10px}.inv174r input{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;color:inherit;font:inherit;font-size:13.5px;text-transform:uppercase}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* 联网后拿一次；之后每 5 分钟刷新一次（倒计时到点、首充状态以服务器为准） */
+  let tries = 0;
+  const boot = () => { if (on()) { load(true); setInterval(() => load(true), 5 * 60e3); } else if (++tries < 40) setTimeout(boot, 1500); };
+  setTimeout(boot, 1200);
+})();
+
+/* ===== 2026-11-30 剧内顶部栏强制统一（hdr180，纯样式版）=====
+   老板：「最上部要和 I Rejected the Alpha 一样，做成规则，强制一致」。
+   规则：聊天 / 剧情页顶部第一行只显示 —— 返回、角色头像、剧名 + 关系进度、声音与特效（滑杆）、更多（…）、收起（⌄）。
+   其它按钮（📞 通话、🎵 音乐、🔊 配音……，以后新加的也一样）在顶部一律不显示，改在「…」菜单最上面一排出现，点了和原来一样。
+   这一版只用样式隐藏、不搬动页面元素（上一版搬动元素，和别的模块互相触发，会让页面卡住）。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const KEEP = "[data-back], .av, .chavs, .grow, .fx128, [data-fxp128], [data-cmenu], .hdx, [data-hdx]";
+  try {
+    const st = document.createElement("style");
+    st.textContent = "#s-chat .chead>.row:first-child>:not(" + KEEP.split(", ").join("):not(") + "){display:none!important}" +
+      "[data-pace157],.pace157{display:none!important}.hdr180m{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}";
+    document.head.appendChild(st);
+  } catch (_) {}
+  function hidden() {
+    const row = document.querySelector("#s-chat .chead > .row"); if (!row) return [];
+    return Array.from(row.children).filter(el => !el.matches(KEEP) && !el.matches("[data-pace157], .pace157"));
+  }
+  function label(el) {
+    const t = (el.getAttribute("aria-label") || el.title || el.textContent || "").replace(/\s+/g, " ").trim();
+    if (el.matches(".callbtn,[data-callgo]")) return "📞 " + LZ("通话", "Call");
+    if (el.matches("[data-bgm],.bgmtog")) return "🎵 " + LZ("背景音乐", "Music") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    if (el.matches("[data-vtog],.vtog")) return "🔊 " + LZ("角色配音", "Voices") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    return t || LZ("更多功能", "More");
+  }
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") {
+      SHEET.add("menu", "hdr180", "top", function () {
+        const L = hidden(); if (!L.length) return "";
+        return '<div class="hdr180m">' + L.map((el, i) => '<button class="opt" data-hdr180="' + i + '"><span class="grow"><b>' + E(label(el)) + '</b></span></button>').join("") + '</div>';
+      });
+    }
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-hdr180]"); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    const el = hidden()[Number(b.dataset.hdr180)];
+    try { closeSheet(); } catch (_) {}
+    if (el) setTimeout(() => { try { el.click(); } catch (_) {} }, 60);
+  }, true);
+})();
+
+/* ===== 2026-11-30 同一部剧多语版本只显示当前语言（lang181）=====
+   老板截图：「MIRU 新剧」里《急诊夜班的三位医生》中文 / 韩文 / 日文 / 英文 / 西语五个版本排成一排。
+   「不是什么语言，就显示什么吗」⇒ 同一部剧（五个语言版本共用同一张封面）只留一张：
+     界面语言有对应版本就显示那一版；没有的话中文界面显示中文版、其它界面显示英文版；都没有就显示第一版。
+   做法：官方剧列表（OFFF94.list）读出来时按语言过滤，原始完整列表留着，切换语言后马上换成对应版本。 */
+(function () {
+  "use strict";
+  if (typeof OFFF94 === "undefined" || !OFFF94) return;
+  const key = w => { const c = String((w.A && w.A.cover) || w.cover || ""); return c ? c.split("?")[0] : ""; };
+  const lang = () => { try { return (window.S && S.lang) || "en"; } catch (_) { return "en"; } };
+  function pick(L) {
+    if (!Array.isArray(L)) return L;
+    const ui = lang(), groups = new Map();
+    L.forEach(w => { const k = key(w); if (!k || !w.lang) return; if (!groups.has(k)) groups.set(k, new Set()); groups.get(k).add(w.lang); });
+    const want = new Map();
+    groups.forEach((ls, k) => {
+      if (ls.size < 2) return;
+      const fb = ui === "zh" ? "zh" : "en";
+      want.set(k, ls.has(ui) ? ui : ls.has(fb) ? fb : ls.has("en") ? "en" : ls.values().next().value);
+    });
+    if (!want.size) return L;
+    return L.filter(w => { const k = key(w), l = want.get(k); return !l || !w.lang || w.lang === l; });
+  }
+  let full = OFFF94.list || null, memo = null, memoFull = null, memoLang = "";
+  try {
+    Object.defineProperty(OFFF94, "list", {
+      configurable: true, enumerable: true,
+      get() {
+        if (!full) return full;
+        if (full === memo) return memo;
+        if (memoFull !== full || memoLang !== lang()) { memoFull = full; memoLang = lang(); memo = pick(full); }
+        return memo;
+      },
+      set(v) { if (v && v === memo) return; full = v; memo = null; memoFull = null; }
+    });
+  } catch (_) {}
+  /* 切换语言后重画一次首页 / 发现页，换成对应版本 */
+  let last = lang();
+  setInterval(() => {
+    const now = lang(); if (now === last) return; last = now;
+    try { if (S.lastTab === "home" && typeof renderHome === "function" && $("#tabv")) { const f = $("#feed"); if (f) f.querySelectorAll(".off94").forEach(x => x.remove()); renderHome($("#tabv")); } } catch (_) {}
+  }, 1500);
+})();
+
+/* ===== 2026-11-30 《未读的选择 The Unread Choice》中文上线（lang182）=====
+   老板：「这一部给翻译成中文上线」。
+   这部剧的中文译文早就在剧本资源里（art/official/unread-v14/runtime.json 的 zh 对照表，正文 792 句全部有中文，
+   界面是中文时剧里自动显示中文），只是作品登记的上线语言只写了 en，所以中文界面的首页 / 发现页把它过滤掉了。
+   ⇒ 这里给作品补登记语言：列表接口取回不过滤的完整列表（alllang=1），再按同一条规则过滤，规则里把这部算作「有中文」。
+   以后还有「剧里已经有某种语言、但登记漏了」的作品，往 EXTRA 里加一行即可。 */
+(function () {
+  "use strict";
+  const EXTRA = { w_scmw6aio565cb9b9e448: ["zh"] };
+  const cur = () => { try { return (typeof CL === "function" ? CL() : "en") || "en"; } catch (_) { return "en"; } };
+  const ok = w => {
+    let L = w && w.langs; if (!Array.isArray(L) || !L.length) return true;
+    if (w && EXTRA[w.id]) L = L.concat(EXTRA[w.id]);
+    return L.indexOf(cur()) >= 0 || (w.lang || "zh") === cur();
+  };
+  window.__langOK194 = ok;
+  const F = window.fetch; if (typeof F !== "function") return;
+  window.fetch = async function (input, init) {
+    let url = ""; try { url = typeof input === "string" ? input : (input && input.url) || ""; } catch (_) {}
+    if (typeof input !== "string" || !/\/api\/works\?(?:[^#]*&)?feed=/.test(url) || /[?&]alllang=1/.test(url)) return F.apply(this, arguments);
+    const res = await F.call(this, url + "&alllang=1", init);
+    try {
+      if (!res.ok) return res;
+      const j = await res.clone().json();
+      const k = Array.isArray(j.works) ? "works" : (Array.isArray(j.rows) ? "rows" : null);
+      if (!k) return res;
+      j[k] = j[k].filter(ok);
+      return new Response(JSON.stringify(j), { status: res.status, statusText: res.statusText, headers: { "Content-Type": "application/json; charset=utf-8" } });
+    } catch (_) { return res; }
+  };
+  /* 已经缓存过的首页列表里没有它：清一下缓存时间，下次进首页 / 发现页重新取 */
+  try { if (typeof OFFF94 !== "undefined") OFFF94.at = 0; if (typeof OFF89 !== "undefined") OFF89.at = 0; } catch (_) {}
+})();
+
+/* ===== 2026-11-30 自由模式 · 模拟器（sim184）=====
+   老板：「按照方案做，所有的剧都支持，以后每上一部剧自动支持」。
+   ⇒ 每部剧的「你想怎么玩？」里都多一个「🎲 自由模式」：没有固定剧本和选项，AI 当旁白兼这部剧的所有角色，玩家想做什么就打什么。
+   · 自动支持：世界设定直接从这部剧现有的资料拼出来（剧名、简介、玩家身份、地点、人物卡、背景图），新上的剧不用另外写任何东西。
+   · 两种开局：从头开始；或接着我的剧本进度（剧本里最近发生的事带进来）。
+   · 一致性：沿用现有的群聊引擎（人物卡、记忆、关系值、时间地点都在提示词里），外加自由模式规则。
+   · 每日事件：每天第一次进来，按这部剧的设定发生一件新事。
+   · 收费：每天前 30 轮自由模式免费（不扣次数）；之后和剧情聊天一样，每轮扣 1 次 AI 次数，不另外扣钻（避免重复收费）。
+   · 「…」菜单：重开一局、回到剧本模式。 */
+(function () {
+  "use strict";
+  const FREE = 30;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const L = o => { try { return Lz(o) || ""; } catch (_) { return typeof o === "string" ? o : ""; } };
+  const SIM = { wid: null, at: 0, free: false };
+  window.SIM184 = SIM;
+
+  /* ---------- 每天免费轮数 ---------- */
+  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  const freeLeft = () => Math.max(0, FREE - cnt().n);
+
+  /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
+  function youId(w) {
+    try { if (w.bible98 && typeof bOf98 === "function" && typeof cid98 === "function") { const b = bOf98(w); if (b && b.player) return cid98(w.id, b.player.key); } } catch (_) {}
+    if (typeof w.you94 === "string") return w.you94;
+    if (w.pack && typeof w.pack.pov === "string" && ch(w.pack.pov)) return w.pack.pov;
+    return null;
+  }
+  function castOf(w) {
+    const me = youId(w), seen = new Set(), out = [];
+    [].concat(w.leads || [], w.cast || []).forEach(id => { if (id && id !== me && !seen.has(id) && ch(id)) { seen.add(id); out.push(id); } });
+    return out.slice(0, 8);
+  }
+  function places(w) {
+    const out = [];
+    try { (w.pack && w.pack.chapters || []).forEach(c => { const p = L(c.place) || L(c.t); if (p) out.push(p); }); } catch (_) {}
+    try { if (w.bible98 && typeof bOf98 === "function") { const b = bOf98(w); (b && b.chapters || []).forEach(c => { const p = L(c.place) || L(c.title); if (p) out.push(p); }); } } catch (_) {}
+    return [...new Set(out)].slice(0, 12);
+  }
+  function storyThread(wid) { return Object.values(S.threads || {}).filter(t => t && t.wid === wid && !t.sim && (t.msgs || []).length).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; }
+  function recap(th) {
+    if (!th) return "";
+    return th.msgs.slice(-16).map(m => { const who = m.who === "me" ? LZ("我", "Me") : m.who === "n" ? "" : ((ch(m.who) || {}).n || ""); return (who ? who + "：" : "") + String(m.txt || "").replace(/\s+/g, " ").slice(0, 120); }).join("\n").slice(0, 1400);
+  }
+  /* 老板：「中文就全中文，英文就全英文」⇒ 按当前界面语言，旁白、台词、动作全部用同一种语言，不许夹别的语言；每轮回复前按当时的界面语言重写这一条 */
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const langRule = () => "LANGUAGE: write EVERY line — speech, actions, inner thoughts and narration — in " + lang() + " ONLY. Never mix in any other language (no English action lines in a Chinese story, no Chinese in an English one).";
+  function setting(w, from) {
+    const pl = places(w);
+    return [
+      "FREE MODE — a sandbox inside the story \"" + L(w.title) + "\". There is NO fixed script and NO choice menu: the player can do or say anything, go anywhere, talk to anyone.",
+      "WORLD: " + L(w.premise),
+      pl.length ? "PLACES IN THIS WORLD: " + pl.join("; ") : "",
+      from ? "WHERE THE STORY ALREADY IS (continue from here, keep these facts):\n" + from : "",
+      "RULES: You are the narrator, the world and every other character. Keep each character's personality, relationships and everything that already happened consistent. Never write the player's words, actions, thoughts or decisions. Every reply moves something: new information, someone arrives, the place or time changes, or a small event happens — then hand the moment back to the player. Do not reveal the original story's ending. Intimacy only when the player clearly asks for it.",
+      langRule()
+    ].filter(Boolean).join("\n");
+  }
+
+  /* ---------- 背景图：用这部剧已有的封面 / 场景图 ---------- */
+  async function bgList(w) {
+    let A = {};
+    try { if (w.community && typeof off94Assets === "function") A = (await off94Assets(w.community)) || {}; } catch (_) {}
+    /* 场景图的命名各剧不一样（bg_ch01_s1 / m128_c01_s01 / BG01…）：凡是图片、又不是人物 / 插图 / 封面的，都当场景图 */
+    const keys = Object.keys(A).filter(k => typeof A[k] === "string" && /\.(jpe?g|png|webp)(\?|$)/i.test(A[k]) && !/^(char|cg|avatar|icon|poster|cover|home)/i.test(k));
+    const list = keys.sort().map(k => A[k]);
+    const cover = A.cover || A.poster || (S.art && S.art[w.id]) || "";
+    if (cover && /^(https?:|\/|art\/|data:)/.test(cover)) list.unshift(cover);
+    return list.filter(Boolean).slice(0, 60);
+  }
+  function setBg(th, url) {
+    if (!url) return; const key = "sim184:" + url;
+    (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+    try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+  }
+  function bgForPlace(th) {
+    const list = th.sim.bgs || []; if (!list.length) return;
+    const p = String(th.status && th.status.place || ""); if (!p || p === th.sim.place) return;
+    th.sim.place = p; let h = 0; for (const c of p) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    setBg(th, list[1 + (h % Math.max(1, list.length - 1))] || list[0]);
+  }
+
+  /* ---------- 开一局 ---------- */
+  async function start(wid, cont, ident) {
+    const w = wd(wid); if (!w) return;
+    try { closeSheet(); } catch (_) {}
+    try { toast(LZ("正在布置这个世界…", "Setting up the world…")); } catch (_) {}
+    const cast = castOf(w); if (!cast.length) { toast(LZ("这部剧的角色还没准备好，请先开始一次剧本模式", "This story's cast isn't ready yet — start it once in story mode first")); return; }
+    const from = cont ? recap(storyThread(wid)) : "";
+    const now = Date.now(), p = (typeof persona === "function" ? persona() : {}) || {};
+    const th = { id: "s:" + wid + ":" + now, kind: "group", wid: null, cast, title: L(w.title) + LZ(" · 自由", " · Free"), msgs: [], love: {}, rounds: 0,
+      status: { time: "", place: "", mood: {} }, tasks: {}, mem: [], created: now, at: now,
+      setting: setting(w, from), you: L(w.you).replace(/\s*·\s*$/, "") || LZ("你自己", "yourself"),
+      sim: { wid, day: 1, evDay: today(), bgs: [], bg: "", place: "", cont: !!cont } };
+    cast.forEach(c => { try { loveWrite(th, c, 0, "sim184:init", { absolute: 5 }); } catch (_) {} });
+    th.persona = Object.assign({}, p);
+    /* 2026-12-01 选身份（sim190）：我自己 / 剧里的身份 / 自定义 */
+    if (ident && ident.mode === "me") th.you = (p.name || LZ("你自己", "yourself")) + LZ("（玩家本人）", " (the player)");
+    if (ident && ident.mode === "custom") { th.you = ident.name + (ident.you ? LZ("，", ", ") + ident.you : ""); th.persona.name = ident.name; th.sim.ident = ident; }
+    let op = null;
+    try {
+      op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
+        "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(th.persona) : (th.persona.name || "")) + " — role in this world: " + th.you +
+        "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
+        "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000 });
+    } catch (_) {}
+    const text = (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
+    if (op && op.time) th.status.time = String(op.time).slice(0, 30);
+    if (op && op.place) th.status.place = String(op.place).slice(0, 40);
+    th.msgs.push({ who: "n", k: "act", txt: text, at: Date.now() });
+    S.threads[th.id] = th; save();
+    try { th.sim.bgs = await bgList(w); } catch (_) {}
+    openThread(th.id);
+    setBg(th, th.sim.bgs[0]); th.sim.place = th.status.place; save();
+    try { track && track("sim184_start", { wid, cont: !!cont }); } catch (_) {}
+  }
+
+  SIM.start = start;
+
+  /* ---------- 每日事件 ---------- */
+  async function dailyEvent(th) {
+    const d = today(); if (!th.sim || th.sim.evDay === d) return; th.sim.evDay = d; th.sim.day = (th.sim.day || 1) + 1; save();
+    let r = null;
+    try {
+      r = await ask("FREE MODE daily event for an interactive romance story.\n" + th.setting + "\nCAST: " + th.cast.map(id => (ch(id) || {}).n).join(", ") +
+        "\nRECENT:\n" + th.msgs.slice(-8).map(m => String(m.txt || "").slice(0, 120)).join("\n") +
+        "\nA new day begins. Write ONE short narration (2-3 sentences) of something new that happens today because of this world and these people (a visitor, a secret slipping out, an invitation, trouble). End on a hook. Do not write the player's actions." +
+        "\nReturn JSON {\"event\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 25000, optional: true });
+    } catch (_) {}
+    if (!r || !r.event) return;
+    th.msgs.push({ who: "n", k: "act", txt: LZ("【第 " + th.sim.day + " 天】", "[Day " + th.sim.day + "] ") + String(r.event), at: Date.now() }); th.at = Date.now(); save();
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+  }
+
+  /* ---------- 回复：沿用现有群聊引擎，只管免费轮数和背景 ---------- */
+  if (typeof reply === "function") {
+    const R0 = reply;
+    reply = async function (th, ctx) {
+      if (!th || !th.sim) return R0.apply(this, arguments);
+      try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
+      const user = ctx && ctx.kind === "user";
+      if (user) {
+        const c = cnt(); if (!ctx._retry185) c.n++;
+        /* 2026-12-01 老板：30 轮用完之后扣钻 ⇒ 每 10 轮 1 💎（这 10 轮里不再扣 AI 次数）；钻不够弹充值，这一轮不回复 */
+        if (c.n > FREE) {
+          const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
+          if (blk >= c.paid) {
+            if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费用完了，之后每 10 轮 1 💎", "Today's " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
+            let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
+            if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
+            c.paid = blk + 1;
+          }
+        }
+        SIM.free = true; save();
+      }
+      try { return await R0.apply(this, arguments); }
+      finally { SIM.free = false; try { bgForPlace(th); save(); } catch (_) {} }
+    };
+  }
+  if (typeof useUnits === "function") { const U0 = useUnits; useUnits = function () { if (SIM.free) return true; return U0.apply(this, arguments); }; }
+  if (typeof aiGate === "function") { const A0 = aiGate; aiGate = function () { if (SIM.free) return true; try { const th = S.threads[curT]; if (th && th.sim) return true; /* sim190：自由模式自己收费（免费 30 轮，之后每 10 轮 1 💎） */ } catch (_) {} return A0.apply(this, arguments); }; }
+
+  /* ---------- 入口：每部剧的「你想怎么玩？」里加「🎲 自由模式」 ---------- */
+  const note = wid => { if (wid) { SIM.wid = wid; SIM.at = Date.now(); } };
+  if (typeof startSheet === "function") { const s0 = startSheet; startSheet = function (wid) { note(wid); return s0.apply(this, arguments); }; }
+  if (typeof start98 === "function") { const s1 = start98; start98 = function (wid) { note(wid); return s1.apply(this, arguments); }; }
+  if (typeof authoredStartSheet98 === "function") { const s2 = authoredStartSheet98; authoredStartSheet98 = function (wid) { note(wid); return s2.apply(this, arguments); }; }
+  document.addEventListener("click", e => { const x = e.target.closest && e.target.closest("[data-newt],[data-pkstart]"); if (x) note(x.dataset.newt || x.dataset.pkstart); }, true);
+  function inject(sh) {
+    if (!sh || sh.querySelector(".sim184opt")) return;
+    const txt = sh.textContent || "";
+    if (!/你想怎么玩|你想怎麼玩|How do you want to play/.test(txt)) return;
+    let wid = SIM.wid && Date.now() - SIM.at < 15000 ? SIM.wid : null;
+    if (!wid) { const g = sh.querySelector("[data-b98go]"); if (g) wid = g.dataset.b98go.split("|")[0]; }
+    if (!wid || !wd(wid)) return;
+    const has = !!storyThread(wid);
+    const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
+      '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
+      (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
+      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费，之后每 10 轮 1 💎", "First " + FREE + " turns free daily, then 1 💎 per 10 turns") + '</small></div>';
+    const st = sh.querySelector(".sheet-card .stack");
+    if (st) st.insertAdjacentHTML("afterend", html);
+    else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
+  }
+  try {
+    const go = () => { const dev = document.getElementById("dev") || document.body; new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList && n.classList.contains("sheet")) setTimeout(() => inject(n), 0); }).observe(dev, { childList: true }); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184go]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    (SIM.pick || start)(b.dataset.sim184go, b.dataset.sim184cont === "1");
+  }, true);
+
+  /* ---------- 对话页：状态条 + 背景 + 每日事件 ---------- */
+  try {
+    if (window.UI && typeof UI.add === "function") UI.add("sim184", th => {
+      if (!th || !th.sim) return;
+      const head = document.querySelector("#s-chat .chead"); if (!head) return;
+      let bar = head.querySelector(".sim184bar");
+      const t = LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
+      if (!bar) { head.insertAdjacentHTML("beforeend", '<div class="sim184bar"></div>'); bar = head.querySelector(".sim184bar"); }
+      if (bar.textContent !== "🎲 " + t) bar.textContent = "🎲 " + t;
+      const box = document.getElementById("cbImg");
+      if (th.sim.bg && box && box.dataset.scene !== th.sim.bg && box.dataset.sceneSrc !== th.sim.bg) setBg(th, th.sim.bg);
+      if (th.sim.evDay !== today()) setTimeout(() => dailyEvent(th), 400);
+    });
+    const st = document.createElement("style");
+    st.textContent = ".sim184bar{font-size:12px;opacity:.8;padding:4px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}";
+    document.head.appendChild(st);
+  } catch (_) {}
+
+  /* ---------- 「…」菜单 ---------- */
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim184", "top", function () {
+      const th = S.threads[curT]; if (!th || !th.sim) return "";
+      return '<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">' +
+        '<button class="opt" data-sim184m="restart"><span class="grow"><b>🎲 ' + LZ("重开一局自由模式", "Start a new free-mode run") + '</b></span></button>' +
+        '<button class="opt" data-sim184m="script"><span class="grow"><b>📖 ' + LZ("回到剧本模式", "Back to story mode") + '</b></span></button></div>';
+    });
+  } catch (_) {}
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim184m]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads[curT]; if (!th || !th.sim) return;
+    try { closeSheet(); } catch (_) {}
+    if (b.dataset.sim184m === "restart") start(th.sim.wid, false);
+    else { try { const ex = storyThread(th.sim.wid); if (ex) openThread(ex.id); else startSheet(th.sim.wid); } catch (_) {} }
+  }, true);
+})();
+
+/* ===== 2026-11-30 回复语言兜底（lang185）=====
+   老板：「中文就全中文，英文就全英文」。实测模型偶尔会在中文回复里夹一句英文动作、甚至一个韩文词（「당연히是我」）。
+   ⇒ 每次 AI 回复完，检查这一轮新出来的角色台词 / 动作 / 旁白：夹了别的语言的那几句，马上让模型按当前界面语言重写一遍再显示。
+   人名（Riven、Lucas…）不算夹杂；只有成句的外语或别的文字才改。所有剧情、聊天、自由模式都生效。 */
+(function () {
+  "use strict";
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const cur = () => { try { return CL() || "en"; } catch (_) { return "en"; } };
+  const HANGUL = /[가-힯]/, KANA = /[぀-ヿ]/, HAN = /[一-鿿]/;
+  const LATIN_SENT = /[A-Za-z]{2,}(?:[\s,'’-]+[A-Za-z]{2,}){3,}/; /* 连着 4 个以上英文单词才算一句英文，单个人名不算 */
+  function bad(txt, l) {
+    const s = String(txt || ""); if (!s) return false;
+    if (l === "zh") return HANGUL.test(s) || KANA.test(s) || LATIN_SENT.test(s);
+    if (l === "ja") return HANGUL.test(s) || (LATIN_SENT.test(s) && !KANA.test(s) && !HAN.test(s));
+    if (l === "ko") return KANA.test(s) || (HAN.test(s) && !HANGUL.test(s)) || (LATIN_SENT.test(s) && !HANGUL.test(s));
+    return HAN.test(s) || HANGUL.test(s) || KANA.test(s); /* en / es */
+  }
+  async function fix(th, from) {
+    const l = cur(), idx = [];
+    th.msgs.slice(from).forEach((m, i) => { if (m && m.who !== "me" && m.who !== "sys" && typeof m.txt === "string" && bad(m.txt, l)) idx.push(from + i); });
+    if (!idx.length) return;
+    let r = null;
+    try {
+      r = await ask("Rewrite each line ENTIRELY in " + (LN[l] || "English") + ". Keep the meaning, tone, the grammatical person (I / he) and every name exactly (names may stay as they are). Do not add or drop anything.\nLINES: " + JSON.stringify(idx.map(i => th.msgs[i].txt)) +
+        "\nReturn JSON {\"lines\":[...]} with the same number of lines in the same order.", { modelTier: "default", timeout: 20000, optional: true });
+    } catch (_) {}
+    const out = r && Array.isArray(r.lines) && r.lines.length === idx.length ? r.lines : null; if (!out) return;
+    let n = 0;
+    idx.forEach((i, k) => { const v = String(out[k] || "").trim(); if (v && !bad(v, l)) { th.msgs[i].txt = v; n++; } });
+    if (!n) return;
+    try { save(); } catch (_) {}
+    if (curT === th.id) { try { renderChat(); scrollChat(); } catch (_) {} }
+    try { track && track("lang185_fix", { n, l }); } catch (_) {}
+  }
+  /* 2026-11-30 老板截图：自由模式里连着三条「回覆暫時失敗，你的話已保留。請點重試。」
+     原因：人多（八位王子）时模型偶尔输出被截断、格式不对，这一轮就判失败。⇒ 失败时先自动再试一次（玩家看不到失败提示），第二次还不行才显示「请点重试」。 */
+  if (typeof reply === "function") {
+    const R0 = reply;
+    const once = async function (self, args) {
+      const th = args[0], from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      try { return await R0.apply(self, args); }
+      finally { try { if (th && Array.isArray(th.msgs) && th.msgs.length > from) fix(th, from); } catch (_) {} }
+    };
+    reply = async function (th, ctx, silent) {
+      const from = th && Array.isArray(th.msgs) ? th.msgs.length : 0;
+      const res = await once(this, arguments);
+      try {
+        const last = th && th.msgs && th.msgs[th.msgs.length - 1];
+        if (res === false && !silent && th.replyFailed && th.msgs.length > from && last && last.who === "sys" && last.k === "warn" && !(ctx && ctx._retry185)) {
+          th.msgs.pop(); th.replyFailed = false;
+          const rb = document.querySelector("[data-reply-retry]"); if (rb) rb.remove();
+          try { save(); if (curT === th.id) renderChat(); } catch (_) {}
+          await new Promise(r => setTimeout(r, 800));
+          try { track && track("reply_autoretry185", { wid: th.wid || (th.sim && th.sim.wid) || "" }); } catch (_) {}
+          return await once(this, [th, Object.assign({}, ctx || {}, { _retry185: 1 }), silent]);
+        }
+      } catch (_) {}
+      return res;
+    };
+  }
+})();
+
+/* ===== 2026-11-30 「我的作品」去掉假数据（real187）=====
+   老板截图：「Adrian Cole · 创建角色 · 47 次游玩 · 已赚 $0.11」问「这是真的吗」。
+   不是真的：老代码按「发布后过了多少分钟 × 1.7」编出游玩次数，再按次数算收益，右上角标着「演示数据」。
+   ⇒ 改成只显示真实数据：作品发布到社区的，显示服务器上的真实游玩次数；没发布的写「还没发布到社区，暂无游玩数据」。
+     不再显示编出来的收益和「演示数据」标签。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  let mine = null, at = 0;
+  async function load() {
+    if (mine && Date.now() - at < 120000) return mine;
+    at = Date.now();
+    /* 没登录 / 网络失败时也要有结果，不能一直显示「加载中」 */
+    try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || mine || []; } catch (_) { mine = mine || []; }
+    return mine || [];
+  }
+  const norm = s => String(s || "").replace(/\s+/g, "").toLowerCase();
+  function fix() {
+    const scr = document.querySelector("#s-main") || document;
+    scr.querySelectorAll("span.xs.faint").forEach(x => { if (/^(演示数据|演示數據|Demo data|デモ数値|데모 수치|Cifras de demo)$/i.test(x.textContent.trim())) x.remove(); });
+    scr.querySelectorAll(".card p.xs.faint").forEach(p => {
+      if (p.dataset.real187) return;
+      const txt = p.textContent || "";
+      if (!p.dataset.kind187) { if (!/\$\d+\.\d\d\s*$/.test(txt)) return; p.dataset.kind187 = txt.split(" · ")[0]; }
+      const card = p.closest(".card"), title = card && card.querySelector("b") ? card.querySelector("b").textContent : "";
+      const kind = p.dataset.kind187;
+      const pub = (mine || []).find(m => norm(m.title) === norm(title) || norm((m.en && m.en.title) || "") === norm(title));
+      p.textContent = kind + " · " + (pub ? LZ((pub.plays || 0) + " 次游玩", (pub.plays || 0) + " plays") + (pub.status === "private" ? LZ("（🔒 仅自己可见）", " (🔒 only me)") : pub.status && pub.status !== "live" ? LZ("（审核中）", " (in review)") : "")
+        : (mine ? LZ("还没发布到社区，暂无游玩数据", "Not published to the community yet — no plays") : LZ("游玩数据加载中…", "Loading plays…")));
+      if (mine) p.dataset.real187 = "1";
+    });
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { fix(); } catch (_) {}
+    load().then(() => { try { fix(); } catch (_) {} });
+    return r;
+  };
+})();
+
+/* ===== 2026-11-30 搜索结果只放线上真实存在的剧（srch188）=====
+   老板截图：搜「冰场」出来一张《冰場之外》，图片不显示，标签还是老的（#慢熱 #運動戀愛）。
+   原因：搜索会把这台手机以前装过的官方剧也列进去；《冰场之外》已经不在线上（服务器作品列表里没有了），
+   手机里留的是旧副本 —— 封面链接已经失效，标签也是当时的老标签。
+   ⇒ 搜索时：本机装过、但线上已经没有的官方剧不再列出来；线上还在的，用线上最新的封面和标签。
+     已经在玩的进度不受影响（聊天列表里照常能打开）。 */
+(function () {
+  "use strict";
+  if (typeof renderDiscRes !== "function" || typeof allWorlds !== "function") return;
+  let live = null, at = 0, busy = null;
+  function load() {
+    if (live && Date.now() - at < 300000) return Promise.resolve(live);
+    if (busy) return busy;
+    busy = fetch("/api/works?limit=200&alllang=1").then(r => r.ok ? r.json() : null).then(j => {
+      if (j && Array.isArray(j.works)) { live = new Map(j.works.map(w => [w.id, w])); at = Date.now(); }
+      return live;
+    }).catch(() => live).finally(() => { busy = null; });
+    return busy;
+  }
+  load();
+  const official = w => !!(w && w.community && (w.official76 || w.bible98 || w.official));
+  const AW = allWorlds;
+  const R0 = renderDiscRes;
+  renderDiscRes = function () {
+    if (!live) { load().then(() => { try { if (document.getElementById("discRes")) R0.apply(this, arguments); } catch (_) {} }); }
+    const saved = allWorlds;
+    allWorlds = function () {
+      const L = AW.apply(this, arguments);
+      if (!live) return L;
+      return L.filter(w => !official(w) || live.has(w.community)).map(w => {
+        if (!official(w)) return w;
+        const s = live.get(w.community); if (!s) return w;
+        const tags = Array.isArray(s.tags) && s.tags.length ? s.tags : w.tags;
+        return Object.assign(Object.create(Object.getPrototypeOf(w)), w, { tags });
+      });
+    };
+    try { return R0.apply(this, arguments); }
+    finally {
+      allWorlds = saved;
+      try {
+        /* 线上封面：本机副本的封面失效时换成线上封面 */
+        if (live) document.querySelectorAll("#discRes [data-story]").forEach(b => {
+          const w = wd(b.dataset.story), s = w && live.get(w.community), img = b.querySelector(".art img");
+          if (s && s.cover && img && img.getAttribute("src") !== s.cover) img.setAttribute("src", s.cover);
+        });
+      } catch (_) {}
+    }
+  };
+})();
+
+/* ===== 2026-12-01 私密发布（priv190）=====
+   老板：「可以加一个私密发布嘛，方便测试调试一下」。
+   ⇒ 所有「发布到 MIRU」按钮上方加一个勾选框「仅自己可见」。勾上后发布请求带 private:true，服务器把作品存成 status='private'：
+     首页、发现、搜索、排行都只查 status='live'，所以别人看不到；作者自己在「我的作品」里照常能打开、能玩、能测试。
+     想正式公开时，取消勾选再点一次发布就行。勾选状态记在本机。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const on = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const set = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const say = m => { try { if (typeof toast === "function") toast(m); } catch (_) {} };
+  const F = window.fetch;
+  window.fetch = async function (u, o) {
+    try {
+      const url = typeof u === "string" ? u : (u && u.url) || "";
+      if (/\/api\/works(\?|$)/.test(url) && o && String(o.method || "").toUpperCase() === "POST" && typeof o.body === "string" && on()) {
+        const b = JSON.parse(o.body);
+        if (b && b.op === "publish") {
+          b.private = true;
+          const r = await F.call(this, u, Object.assign({}, o, { body: JSON.stringify(b) }));
+          try { r.clone().json().then(j => { if (j && j.status === "private") setTimeout(() => say(Z() ? "🔒 已私密发布：只有你自己能看到，在「我的作品」里打开测试" : "🔒 Published privately — only you can see it. Open it from My Works."), 600); }).catch(() => {}); } catch (_) {}
+          return r;
+        }
+      }
+    } catch (_) {}
+    return F.apply(this, arguments);
+  };
+  const css = document.createElement("style");
+  css.textContent = ".priv190{display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:13px;line-height:1.5;opacity:.92;cursor:pointer;text-align:left}.priv190 input{margin-top:3px;flex:none}";
+  document.head.appendChild(css);
+  function inject() {
+    document.querySelectorAll("button").forEach(b => {
+      if (b.dataset.priv190) return;
+      const t = (b.textContent || "").trim();
+      if (!/(发布到 ?MIRU|發布到 ?MIRU|Publish to MIRU)/i.test(t)) return;
+      b.dataset.priv190 = "1";
+      const lab = document.createElement("label"); lab.className = "priv190";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = on(); cb.onchange = () => set(cb.checked);
+      const sp = document.createElement("span");
+      sp.textContent = Z() ? "🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）" : "🔒 Only me (private publish for testing — hidden from Home, Discover and Search)";
+      lab.append(cb, sp);
+      b.parentNode && b.parentNode.insertBefore(lab, b);
+    });
+  }
+  let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(inject, 250); }).observe(document.documentElement, { childList: true, subtree: true });
+  inject();
+})();
+
+/* ===== 2026-12-01 创作页顶部「作者中心」入口（auth190）=====
+   老板截图（创作页）：「这里可以增加一个作者查看我的作品吗，原来在我的那里，是不是放在这里更合适」。
+   ⇒ 创作页最上面加一张「作者中心 · 我的作品」卡：显示发布到社区的作品数（公开 / 仅自己可见 / 审核中）和总游玩次数，
+     点一下滚到下面「我的作品」那一栏。「我的」页原来的入口不动。 */
+(function () {
+  "use strict";
+  if (typeof renderCreate !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  let mine = null, at = 0, busy = null;
+  function load() {
+    if (mine && Date.now() - at < 60000) return Promise.resolve(mine);
+    if (busy) return busy;
+    busy = (async () => { try { const r = await capi("/works?mine=1"); if (r && r.ok && r.j) { mine = r.j.works || []; at = Date.now(); } } catch (_) {} busy = null; return mine; })();
+    return busy;
+  }
+  const css = document.createElement("style");
+  css.textContent = ".auth190{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(158,123,255,.18),rgba(255,140,180,.10));color:inherit;text-align:left;cursor:pointer}.auth190 b{display:block;font-size:15px}.auth190 small{display:block;opacity:.75;font-size:12.5px;margin-top:2px}.auth190 i{font-style:normal;font-size:26px}.auth190 em{margin-left:auto;font-style:normal;opacity:.6}";
+  document.head.appendChild(css);
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
+  }
+  function paint() {
+    const sec = worksSec(); if (!sec) return;
+    const host = sec.closest(".sec"); const root = host && host.parentNode; if (!root || root.querySelector(".auth190")) return;
+    const b = document.createElement("button"); b.className = "auth190"; b.type = "button";
+    const ic = document.createElement("i"); ic.textContent = "📚";
+    const tx = document.createElement("span"); const h = document.createElement("b"); const s = document.createElement("small");
+    h.textContent = Z() ? "作者中心 · 我的作品" : "Creator Center · My Works";
+    const L = mine || [];
+    const pub = L.filter(x => x.status === "live").length, pri = L.filter(x => x.status === "private").length, rev = L.filter(x => x.status !== "live" && x.status !== "private").length;
+    const plays = L.reduce((a, x) => a + (Number(x.plays) || 0), 0);
+    s.textContent = mine == null ? (Z() ? "正在读取你发布的作品…" : "Loading your published works…")
+      : !L.length ? (Z() ? "还没有发布到社区的作品。写好之后点「发布到 MIRU」，可以先选仅自己可见" : "Nothing published yet. You can publish privately first to test.")
+      : (Z() ? ("公开 " + pub + " · 仅自己可见 " + pri + " · 审核中 " + rev + " · 共 " + plays + " 次游玩") : (pub + " public · " + pri + " private · " + rev + " in review · " + plays + " plays"));
+    tx.append(h, s); const em = document.createElement("em"); em.textContent = "›";
+    b.append(ic, tx, em);
+    b.onclick = () => { const x = worksSec(); if (x) x.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    root.insertBefore(b, root.firstChild);
+  }
+  const R = renderCreate;
+  renderCreate = function () {
+    const r = R.apply(this, arguments);
+    try { paint(); } catch (_) {}
+    load().then(() => { try { const o = document.querySelector(".auth190"); if (o) o.remove(); paint(); } catch (_) {} });
+    return r;
+  };
+})();
+
+/* ===== 2026-12-01 回复长度按剧情自动切换 + 台词加粗短段落（len190）=====
+   老板：参考 Tipsy / 星野这类长回复，「按剧情自动切换：日常对话短、剧情节点中长、高光时刻长」，「排版也按你说的做」，再加一个玩家设置。
+   ⇒ 1) 每次 AI 回复前判断这一轮是什么时刻：
+        日常 → 2～4 段，每段短（聊天的来回感）；
+        剧情节点（刚换场景 / 刚出系统提示 / 玩家写了一大段）→ 4～7 段，旁白可以两三句；
+        高光（告白、吻、真相、分手、结局这类）→ 6～10 段，氛围和情绪写足。
+      2) 「…」菜单里加「回复长度：简短 / 适中 / 沉浸」。简短 = 永远短；适中 = 自动切换（默认）；沉浸 = 自动切换但整体再长一档。
+      3) 排版：角色说的话（引号里的）加粗；很长的旁白每两句断一段，手机上不会一整块。
+      不额外扣钻，只改提示词里的篇幅要求。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function" || typeof reply !== "function") return;
+  const K = "miru_len190";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const mode = () => { try { return localStorage.getItem(K) || "mid"; } catch (_) { return "mid"; } };
+  const setMode = v => { try { localStorage.setItem(K, v); } catch (_) {} };
+  const HL = /(告白|表白|喜欢你|爱你|吻|亲你|亲了|接吻|分手|真相|秘密|结局|求婚|在一起|我愿意|永别|别走|kiss|love you|i love|confess|truth|secret|break up|propose|marry|ending|stay with me|don't go)/i;
+  let cur = null;
+  function level(th) {
+    const m = mode(); if (m === "short") return 0;
+    let lv = 0;
+    try {
+      const L = (th && Array.isArray(th.msgs)) ? th.msgs : [];
+      let me = null, k = L.length - 1; for (; k >= 0; k--) if (L[k] && L[k].who === "me") { me = L[k]; break; }
+      const txt = String((me && me.txt) || "");
+      if (HL.test(txt)) lv = 2;
+      else {
+        const recent = L.slice(Math.max(0, L.length - 6));
+        const sceneTurn = recent.some(x => x && (x.who === "sys" || x.k === "scene" || x.k === "chapter" || x.k === "event"));
+        if (sceneTurn || txt.length >= (Z() ? 40 : 110)) lv = 1;
+      }
+      const tail = L.slice(Math.max(0, L.length - 3)).map(x => String((x && x.txt) || "")).join(" ");
+      if (lv < 2 && /(结局|最终章|ENDING|Ending|【结局)/.test(tail)) lv = 2;
+    } catch (_) {}
+    if (m === "long") lv = Math.min(2, lv + 1);
+    return lv;
+  }
+  const RULE = [
+    "beats: 2 to 4 items, each under 30 words. Keep it light and quick like texting back and forth; one short narration beat at most.",
+    "beats: 4 to 7 items, each under 42 words. This is a scene turn: narration beats may run two or three sentences (one sensory detail, one small physical action, emotion shown through the body).",
+    "beats: 6 to 10 items, each under 60 words. This is a key emotional moment: let it breathe. Rich narration with atmosphere and body language, the character's lines charged with feeling, a pause before the most important line. Still never write the user's actions or feelings."
+  ];
+  const TOK = [1200, 1900, 2700];
+  const A0 = ask;
+  ask = function (prompt, opts) {
+    try {
+      if (typeof prompt === "string" && /"beats"\s*:/.test(prompt) && /beats: \d+ to \d+ items, each under \d+ words;?/.test(prompt)) {
+        const lv = level(cur);
+        prompt = prompt.replace(/beats: \d+ to \d+ items, each under \d+ words;?/, RULE[lv] + " ");
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, TOK[lv]);
+        if (lv === 2) opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+        try { track && track("len190", { lv, m: mode() }); } catch (_) {}
+      }
+    } catch (_) {}
+    return A0.call(this, prompt, opts);
+  };
+  const R0 = reply;
+  reply = async function (th) { cur = th; try { return await R0.apply(this, arguments); } finally { if (cur === th) cur = null; } };
+
+  /* 设置：「…」菜单 */
+  const css = document.createElement("style");
+  css.textContent = ".len190{padding:6px 2px 10px}.len190 .ttl{font-size:12.5px;opacity:.7;margin:0 4px 6px}.len190 .row{display:flex;gap:8px}.len190 button{flex:1;padding:9px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.len190 button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}.len190 small{display:block;font-size:11.5px;opacity:.65;margin:6px 4px 0}"
+    + "#msgs .bubble b.q190{font-weight:700}#msgs .bubble .p190{display:block;height:.55em}";
+  document.head.appendChild(css);
+  const LBL = () => Z() ? [["short", "简短"], ["mid", "适中"], ["long", "沉浸"]] : [["short", "Short"], ["mid", "Balanced"], ["long", "Immersive"]];
+  const HINT = () => ({ short: Z() ? "每次都短短几句，像聊天一样来回快" : "Always a few quick lines, like texting", mid: Z() ? "日常短、剧情节点中长、告白和结局这种高光时刻写长（推荐）" : "Short for everyday talk, longer at story turns and big moments (recommended)", long: Z() ? "整体更长、更像在看小说" : "Longer overall, more like reading a novel" })[mode()];
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "len190", "top", function () {
+    return '<div class="len190"><div class="ttl">' + (Z() ? "回复长度" : "Reply length") + '</div><div class="row">' +
+      LBL().map(([k, v]) => '<button data-len190="' + k + '" class="' + (mode() === k ? "on" : "") + '">' + v + '</button>').join("") + '</div><small>' + HINT() + '</small></div>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-len190]"); if (!b) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    setMode(b.dataset.len190);
+    const box = b.closest(".len190"); if (box) { box.querySelectorAll("[data-len190]").forEach(x => x.classList.toggle("on", x === b)); const s = box.querySelector("small"); if (s) s.textContent = HINT(); }
+  }, true);
+
+  /* 排版：引号里的台词加粗；长旁白每两句断一段 */
+  const QRE = /(“[^”]{1,200}”|「[^」]{1,200}」|"[^"\n]{2,200}")/g;
+  function fmt(root) {
+    root.querySelectorAll("#msgs .bubble:not([data-l190])").forEach(bub => {
+      bub.dataset.l190 = "1";
+      if (bub.closest(".m-row.me,.pkme")) return; /* 玩家自己的话不动；沉浸阅读模式的旁白框（.m-box.ctx）没有 .m-row 外层，也要处理 */
+      const walker = document.createTreeWalker(bub, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentNode && /^(B|STRONG|SMALL|BUTTON)$/.test(n.parentNode.nodeName)) || n.parentNode.closest(".bubn,.m-who") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+      const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(tn => {
+        const s = tn.nodeValue; if (!s || s.length < 4) return;
+        const hasQ = QRE.test(s); QRE.lastIndex = 0;
+        const sents = s.match(/[^。！？!?.…]+[。！？!?.…」”"]*/g) || [s];
+        const long = s.length > (/[一-鿿]/.test(s) ? 90 : 240) && sents.length >= 3;
+        if (!hasQ && !long) return;
+        const frag = document.createDocumentFragment();
+        const chunks = [];
+        if (long) { for (let i = 0; i < sents.length; i += 2) chunks.push(sents.slice(i, i + 2).join("")); } else chunks.push(s);
+        chunks.forEach((c, ci) => {
+          if (ci) frag.appendChild(Object.assign(document.createElement("span"), { className: "p190" }));
+          let last = 0; c.replace(QRE, (m, _g, off) => { if (off > last) frag.appendChild(document.createTextNode(c.slice(last, off))); const b = document.createElement("b"); b.className = "q190"; b.textContent = m; frag.appendChild(b); last = off + m.length; return m; });
+          if (last < c.length) frag.appendChild(document.createTextNode(c.slice(last)));
+        });
+        tn.parentNode.replaceChild(frag, tn);
+      });
+    });
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("len190", () => { try { fmt(document); } catch (_) {} });
+  let tm = 0;
+  new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { try { fmt(document); } catch (_) {} }, 120); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+/* ===== 2026-12-01 「我的」页加原生「App 设置与每日提醒」入口（hub190）=====
+   Uptodown 审核：「只是网页壳」不收。新安装包里加了原生设置页（每日剧情提醒通知、固定到桌面、系统分享、离线状态）。
+   新安装包启动网址带 hub=1 → 记下来；只有在这样的安装包里，「我的」页才显示这个入口（网页版和旧安装包都不显示）。点了跳 miru-app://settings。 */
+(function () {
+  "use strict";
+  try { if (new URLSearchParams(location.search).get("hub") === "1") localStorage.setItem("miru_hub", "1"); } catch (_) {}
+  if (typeof renderMe !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const css = document.createElement("style");
+  css.textContent = ".hub190{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;text-decoration:none}.hub190 i{font-style:normal;font-size:22px}.hub190 b{display:block;font-size:15px}.hub190 small{display:block;opacity:.7;font-size:12.5px}.hub190 em{margin-left:auto;font-style:normal;opacity:.6}";
+  document.head.appendChild(css);
+  const R = renderMe;
+  renderMe = function (v) {
+    const r = R.apply(this, arguments);
+    try {
+      let on = false; try { on = localStorage.getItem("miru_hub") === "1"; } catch (_) {}
+      const sc = v && v.querySelector && v.querySelector(".scroll");
+      if (on && sc && !sc.querySelector(".hub190")) {
+        const a = document.createElement("a"); a.className = "hub190"; a.href = "miru-app://settings";
+        const i = document.createElement("i"); i.textContent = "🔔";
+        const s = document.createElement("span"); const b = document.createElement("b"); const m = document.createElement("small");
+        b.textContent = Z() ? "App 设置与每日提醒" : "App settings & daily reminder";
+        m.textContent = Z() ? "每天提醒你回来看下一章 · 固定到桌面 · 分享" : "Daily story reminder · pin to home screen · share";
+        s.append(b, m); const e = document.createElement("em"); e.textContent = "›";
+        a.append(i, s, e);
+        sc.insertBefore(a, sc.children[1] || null);
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
+
+/* ===== 2026-12-01 自由模式升级成「模拟器」（sim190）=====
+   老板：「自由模式和别人网站的模拟器差距很大」，并点名要做：选身份、关系值、查看记忆、里程碑 / 阶段大事件、30 轮之后扣钻、创作者编辑器。
+   这一块在 sim184 的基础上加：
+   1) 开局先选身份：我自己（我的角色卡）/ 剧里的身份 / 自定义一个身份。
+   2) 状态面板（HUD）：顶部可展开，显示第几天、时间、地点，和每个角色的好感度、关系阶段、此刻心情。
+   3) 世界书：聊到某个人 / 某个地方 / 作者写的关键词时，自动把对应设定放进这一轮的提示词，聊久了也不跑偏。
+      作者在专业版编辑器「模拟器」页写的世界书、规则、事件池（pack.sim）优先使用。
+   4) 回忆录：每 10 轮自动把这段压成一条「卷」，「…」菜单里能翻看（最近动态 + 已完结的卷 + AI 记住的事）。
+   5) 关系里程碑：和某个角色升到新阶段时，解锁一张这部剧的插图（换成背景）并发一张卡。
+   6) 阶段大事件：每 25 轮来一次大转折，并生成一张「你的故事到目前为止」卡片，可以分享。
+   7) 收费：每天前 30 轮免费；之后每 10 轮扣 1 💎（钻不够会弹充值），这 10 轮里不再另扣 AI 次数。 */
+(function () {
+  "use strict";
+  const SIM = window.SIM184; if (!SIM || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const LZ = (zh, en) => Z() ? zh : en;
+  const E = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  const L = o => { try { return Lz(o) || ""; } catch (_) { return typeof o === "string" ? o : ""; } };
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const simOf = w => { try { return (w && w.pack && w.pack.sim) || (w && w.sim190) || null; } catch (_) { return null; } };
+
+  /* ---------- 1) 选身份 ---------- */
+  SIM.pick = function (wid, cont) {
+    const w = wd(wid); if (!w) return;
+    const p = (typeof persona === "function" ? persona() : {}) || {};
+    const def = L(w.you).replace(/\s*·\s*$/, "");
+    const cs = simOf(w), ids = (cs && Array.isArray(cs.identities) ? cs.identities : []).slice(0, 4);
+    const opt = (k, ic, t, d) => '<button class="opt" data-sim190id="' + k + '"><span class="ic">' + ic + '</span><span class="grow"><b>' + E(t) + '</b><span>' + E(d) + '</span></span></button>';
+    sheet('<div class="stack" style="gap:8px"><h3 style="margin:0 0 4px">' + LZ("🎲 你想以谁的身份进入这个世界？", "🎲 Who do you want to be in this world?") + '</h3>' +
+      opt("me", "🙋", LZ("我自己", "Myself"), (p.name ? p.name + " · " : "") + LZ("用我的角色卡（名字、外貌、喜好）", "Use my persona card (name, looks, likes)")) +
+      (def ? opt("story", "📖", LZ("剧里的身份", "The story's role"), def.slice(0, 60)) : "") +
+      ids.map((x, i) => opt("pre" + i, "🎭", L(x.name) || LZ("预设身份", "Preset role"), L(x.desc).slice(0, 60))).join("") +
+      opt("custom", "✏️", LZ("自定义一个身份", "Make up a role"), LZ("自己写名字和一句话身份", "Write a name and a one-line role")) +
+      '<div class="sim190cus" style="display:none;flex-direction:column;gap:8px"><input class="inp" data-sim190n maxlength="20" placeholder="' + LZ("名字", "Name") + '"><input class="inp" data-sim190d maxlength="80" placeholder="' + LZ("一句话身份，例如：新来的私人医生，25 岁", "One line, e.g. the new private doctor, 25") + '"><button class="btn btn-p" data-sim190id="go">' + LZ("用这个身份开始", "Start as this role") + '</button></div></div>',
+      d => { d.dataset.sim190w = wid; d.dataset.sim190c = cont ? "1" : ""; });
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim190id]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const sh = b.closest(".sheet"); if (!sh) return;
+    const wid = sh.dataset.sim190w, cont = sh.dataset.sim190c === "1", k = b.dataset.sim190id, w = wd(wid); if (!w || !SIM.start) return;
+    if (k === "custom") { const c = sh.querySelector(".sim190cus"); if (c) { c.style.display = "flex"; const n = c.querySelector("[data-sim190n]"); n && n.focus(); } return; }
+    let ident = null;
+    if (k === "me") ident = { mode: "me" };
+    else if (k === "story") ident = { mode: "story" };
+    else if (/^pre\d$/.test(k)) { const x = (simOf(w).identities || [])[+k.slice(3)] || {}; ident = { mode: "custom", name: L(x.name), you: L(x.desc) }; }
+    else if (k === "go") {
+      const n = (sh.querySelector("[data-sim190n]") || {}).value || "", d = (sh.querySelector("[data-sim190d]") || {}).value || "";
+      if (!n.trim()) { try { toast(LZ("先写一个名字", "Write a name first")); } catch (_) {} return; }
+      ident = { mode: "custom", name: n.trim().slice(0, 20), you: d.trim().slice(0, 80) };
+    }
+    SIM.start(wid, cont, ident);
+  }, true);
+
+  /* ---------- 3) 世界书 ---------- */
+  function lore(th) {
+    const w = wd(th.sim.wid); const out = [];
+    try { (th.cast || []).forEach(id => { const c = ch(id); if (!c) return; const n = String(c.n || ""); const keys = [n, n.split(/[\s·]/)[0]].filter(x => x && x.length >= 2); out.push({ keys, text: n + ": " + [L(c.role), L(c.p || c.persona || c.bio || "")].filter(Boolean).join(" — ").slice(0, 300) }); }); } catch (_) {}
+    const cs = simOf(w);
+    if (cs && Array.isArray(cs.lore)) cs.lore.slice(0, 60).forEach(x => { const keys = [].concat(x.keys || x.k || []).map(String).filter(Boolean); const text = L(x.text || x.t); if (keys.length && text) out.push({ keys, text: text.slice(0, 400), always: !!x.always }); });
+    return out;
+  }
+  function withLore(th) {
+    const recent = th.msgs.slice(-4).map(m => String(m.txt || "")).join(" ");
+    const hit = lore(th).filter(x => x.always || x.keys.some(k => recent.toLowerCase().includes(String(k).toLowerCase()))).slice(0, 8);
+    const cs = simOf(wd(th.sim.wid));
+    let s = String(th.setting || "").replace(/\n?(LORE \(relevant now\)|CREATOR RULES|EVENT POOL[^:]*):[\s\S]*?(?=\nLANGUAGE:|$)/g, "");
+    const add = [];
+    if (cs && L(cs.rules)) add.push("CREATOR RULES: " + L(cs.rules).slice(0, 1200));
+    if (cs && Array.isArray(cs.events)) { const ev = cs.events.map(x => String(L(x) || "").trim()).filter(Boolean); if (ev.length) add.push("EVENT POOL (when a new day starts or the scene stalls, make one of these happen): " + ev.slice(0, 20).join(" | ")); }
+    if (hit.length) add.push("LORE (relevant now):\n" + hit.map(x => "- " + x.text).join("\n"));
+    if (add.length) s = s.replace(/(\nLANGUAGE:[^\n]*)?$/, m => "\n" + add.join("\n") + (m || ""));
+    th.setting = s;
+  }
+
+  /* ---------- 4) 回忆录：每 10 轮压一卷 ---------- */
+  async function compress(th) {
+    const v = th.sim.vols = th.sim.vols || []; const from = v.length ? v[v.length - 1].to : 0; const to = th.msgs.length;
+    if (to - from < 12) return;
+    let r = null;
+    try {
+      r = await ask("Summarize this stretch of an interactive story as ONE memory entry for the player, 60-120 words, past tense, second person (\"you\"), names kept exactly. Also give a 2-6 word title.\n" +
+        th.msgs.slice(from, to).map(m => (m.who === "me" ? "PLAYER: " : m.who === "n" || m.who === "sys" ? "" : ((ch(m.who) || {}).n || "") + ": ") + String(m.txt || "").slice(0, 200)).join("\n").slice(0, 6000) +
+        "\nReturn JSON {\"title\":\"...\",\"text\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 25000, optional: true });
+    } catch (_) {}
+    if (!r || !r.text) return;
+    v.push({ from, to, at: Date.now(), title: String(r.title || "").slice(0, 40), txt: String(r.text).slice(0, 600) });
+    if (v.length > 30) v.splice(0, v.length - 30);
+    try { save(); } catch (_) {}
+  }
+  function memoirSheet(th) {
+    const v = th.sim.vols || [];
+    const recent = th.msgs.filter(m => m && m.txt && m.who !== "sys").slice(-6).map((m, i) => '<div class="sim190t"><i>' + (m.who === "me" ? LZ("你", "You") : m.who === "n" ? LZ("旁白", "Story") : E((ch(m.who) || {}).n || "")) + '</i><span>' + E(String(m.txt).slice(0, 90)) + '</span></div>').join("");
+    const vols = v.slice().reverse().map((x, i) => '<details' + (i ? '' : ' open') + '><summary>' + LZ("第 " + (v.length - i) + " 卷", "Vol. " + (v.length - i)) + (x.title ? " · " + E(x.title) : "") + '</summary><p>' + E(x.txt) + '</p></details>').join("");
+    const mem = (th.mem || []).slice(-12).map(m => '<li>' + E(typeof m === "string" ? m : (m.t || m.txt || "")) + '</li>').join("");
+    sheet('<div class="sim190mem"><h3>📖 ' + LZ("你的回忆录", "Your memoir") + '</h3>' +
+      '<div class="lab">' + LZ("最近 · 短期记忆", "Recent") + '</div>' + (recent || '<p class="xs faint">—</p>') +
+      '<div class="lab">' + LZ("已完结的卷（每 10 轮自动记一卷）", "Volumes (one every ~10 turns)") + '</div>' + (vols || '<p class="xs faint">' + LZ("再聊几轮就会出现第一卷", "Your first volume appears after a few more turns") + '</p>') +
+      (mem ? '<div class="lab">' + LZ("AI 记住的事", "What the AI remembers") + '</div><ul>' + mem + '</ul>' : '') + '</div>');
+  }
+
+  /* ---------- 5) 里程碑插图 + 6) 阶段大事件 ---------- */
+  async function cgList(th) {
+    if (th.sim.cgs) return th.sim.cgs;
+    let A = {}; const w = wd(th.sim.wid);
+    try { if (w && w.community && typeof off94Assets === "function") A = (await off94Assets(w.community)) || {}; } catch (_) {}
+    th.sim.cgs = Object.keys(A).filter(k => /(^cg|_cg$|_cg_|cg_)/i.test(k) && typeof A[k] === "string").sort().map(k => A[k]).slice(0, 40);
+    return th.sim.cgs;
+  }
+  function showBg(th, url) {
+    const key = "sim184:" + url; (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+    try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+  }
+  async function milestones(th, before) {
+    const up = (th.cast || []).filter(c => typeof stageOf === "function" && stageOf(th, c) > (before[c] || 0));
+    if (!up.length) return;
+    const cgs = await cgList(th); th.sim.cgUsed = th.sim.cgUsed || [];
+    const left = cgs.filter(u => !th.sim.cgUsed.includes(u)); if (!left.length) return;
+    const url = left[0]; th.sim.cgUsed.push(url); showBg(th, url);
+    const n = (ch(up[0]) || {}).n || "";
+    appendMsg(th, { who: "sys", k: "card", title: "🖼 " + LZ("解锁插图", "Scene unlocked"), txt: LZ("你和 " + n + " 的关系更进一步，解锁了一张新插图（已设为背景）。", "You and " + n + " grew closer — a new scene is unlocked (now your background)."), at: Date.now() });
+  }
+  async function bigEvent(th) {
+    let r = null;
+    try {
+      r = await ask("FREE MODE milestone for an interactive romance story.\n" + th.setting + "\nCAST: " + (th.cast || []).map(id => (ch(id) || {}).n).join(", ") +
+        "\nSTORY SO FAR (memoir):\n" + (th.sim.vols || []).map(x => x.txt).join("\n").slice(-2500) +
+        "\nRECENT:\n" + th.msgs.slice(-10).map(m => String(m.txt || "").slice(0, 160)).join("\n") +
+        "\n1) Write a BIG TURNING POINT that happens now (3-4 sentences of narration): a secret comes out, a rival appears, a place is lost, an invitation that changes everything. Do not write the player's actions. End on a hook." +
+        "\n2) Write \"so far\": 3-4 sentences summarizing the player's story so far, second person, warm and shareable." +
+        "\nReturn JSON {\"event\":\"...\",\"sofar\":\"...\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000, optional: true });
+    } catch (_) {}
+    if (!r || !r.event) return;
+    appendMsg(th, { who: "n", k: "act", txt: "【" + LZ("大事件", "Turning point") + "】" + String(r.event), at: Date.now() });
+    if (r.sofar) appendMsg(th, { who: "sys", k: "card", title: "✨ " + LZ("你的故事到目前为止", "Your story so far"), txt: String(r.sofar), btn: LZ("分享我的故事", "Share my story"), act: "sim190share", at: Date.now() });
+    try { save(); if (curT === th.id) { renderChat(); scrollChat(); } } catch (_) {}
+  }
+  document.addEventListener("click", async e => {
+    const x = e.target.closest && e.target.closest("[data-cardbtn]"); if (!x) return;
+    const th = S.threads[curT], m = th && th.msgs[+x.dataset.cardbtn]; if (!m || m.act !== "sim190share") return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const text = "《" + String(th.title || "").replace(/ · .*$/, "") + "》\n" + m.txt + "\n— MIRU https://miru.plus/?src=sim";
+    try { if (navigator.share) { await navigator.share({ title: "MIRU", text }); return; } } catch (_) {}
+    try { await navigator.clipboard.writeText(text); toast(LZ("已复制，去粘贴分享吧", "Copied — paste it anywhere")); } catch (_) { try { toast(text.slice(0, 80)); } catch (__) {} }
+  }, true);
+
+  /* ---------- 每轮：世界书 + 里程碑 + 回忆录 + 大事件 ---------- */
+  const R0 = reply;
+  reply = async function (th, ctx) {
+    if (!th || !th.sim) return R0.apply(this, arguments);
+    try { withLore(th); } catch (_) {}
+    const before = {}; try { (th.cast || []).forEach(c => { before[c] = typeof stageOf === "function" ? stageOf(th, c) : 0; }); } catch (_) {}
+    const res = await R0.apply(this, arguments);
+    if (ctx && ctx.kind === "user" && res !== false && !ctx._retry185) {
+      th.sim.turns = (th.sim.turns || 0) + 1;
+      try { await milestones(th, before); } catch (_) {}
+      if (th.sim.turns % 10 === 0) compress(th).catch(() => {});
+      if (th.sim.turns % 25 === 0) setTimeout(() => bigEvent(th), 1500);
+      try { save(); } catch (_) {}
+    }
+    return res;
+  };
+
+  /* ---------- 2) 状态面板 HUD ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".sim190hud{margin:6px 0 2px;border-radius:14px;background:rgba(10,6,16,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);font-size:12.5px;overflow:hidden}" +
+    ".sim190hud summary{list-style:none;cursor:pointer;padding:7px 12px;display:flex;gap:8px;align-items:center;white-space:nowrap;overflow:hidden}.sim190hud summary::-webkit-details-marker{display:none}.sim190hud summary em{margin-left:auto;font-style:normal;opacity:.6}" +
+    ".sim190hud .rows{padding:2px 12px 10px;display:grid;gap:7px}.sim190hud .r{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:8px;align-items:center}.sim190hud .r b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".sim190hud .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.sim190hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#a07bff,#ff7fb0)}.sim190hud .md{grid-column:2/4;opacity:.7;font-size:11.5px;margin-top:-4px}" +
+    ".sim190mem h3{margin:0 0 6px}.sim190mem .lab{font-size:11.5px;letter-spacing:.06em;opacity:.65;margin:12px 0 6px}.sim190t{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.12)}.sim190t i{font-style:normal;opacity:.6}.sim190mem details{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:13px}.sim190mem summary{font-weight:600;cursor:pointer}.sim190mem ul{margin:0;padding-left:18px;font-size:13px}";
+  document.head.appendChild(css);
+  let open = false;
+  if (window.UI && typeof UI.add === "function") UI.add("sim190", th => {
+    if (!th || !th.sim) return;
+    const head = document.querySelector("#s-chat .chead"); if (!head) return;
+    const old = head.querySelector(".sim184bar"); if (old) old.style.display = "none";
+    let hud = document.querySelector("#s-chat .sim190hud");
+    if (!hud) { hud = document.createElement("details"); hud.className = "sim190hud"; hud.addEventListener("toggle", () => { open = hud.open; }); head.insertAdjacentElement("afterend", hud); }
+    hud.open = open;
+    const top = "🎲 " + LZ("第 " + (th.sim.day || 1) + " 天", "Day " + (th.sim.day || 1)) + (th.status && th.status.time ? " · " + th.status.time : "") + (th.status && th.status.place ? " · " + th.status.place : "");
+    const rows = (th.cast || []).slice(0, 8).map(id => {
+      const c = ch(id) || {}, lv = Math.max(0, Math.min(100, Number((th.love || {})[id]) || 0));
+      let st = ""; try { st = typeof stageOf === "function" ? t("stage." + stageOf(th, id)) : ""; } catch (_) {}
+      const md = th.status && th.status.mood && th.status.mood[id] ? String(th.status.mood[id]) : "";
+      return '<div class="r"><b>' + E(String(c.n || "").split(/[\s·]/)[0]) + '</b><span class="bar"><i style="width:' + lv + '%"></i></span><span>' + lv + '</span>' + ((st || md) ? '<span class="md">' + E([st, md].filter(Boolean).join(" · ")) + '</span>' : '') + '</div>';
+    }).join("");
+    const html = '<summary><span>' + E(top) + '</span><em>' + LZ("状态 ▾", "Status ▾") + '</em></summary><div class="rows">' + rows + '</div>';
+    if (hud.dataset.h !== html) { hud.innerHTML = html; hud.dataset.h = html; }
+  });
+
+  /* ---------- 「…」菜单：回忆录 ---------- */
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim190", "top", function () {
+    const th = S.threads[curT]; if (!th || !th.sim) return "";
+    return '<button class="opt" data-sim190m="memoir" style="margin-bottom:8px"><span class="grow"><b>📖 ' + LZ("回忆录 · 查看记忆", "Memoir · what's remembered") + '</b></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-sim190m]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads[curT]; if (th && th.sim) memoirSheet(th);
+  }, true);
+})();
+
+/* ===== 2026-12-01 右滑收起文字、只看整张画面（view191，改版）=====
+   老板发来 Tipsy 的录屏：文字面板压在角色海报上，收起后露出整张海报。
+   第一版是右侧「🖼」按钮；老板：「改成手右滑一下，不是按钮的设计」。
+   ⇒ 剧情 / 聊天页手指向右滑一下：对话、输入框、顶部栏淡出，只看背景插图；向左滑或点一下屏幕回来。
+     从屏幕最左边缘开始的滑动不算（留给系统返回手势）；在输入框里滑动也不算。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const css = document.createElement("style");
+  css.textContent =
+    "#s-chat.view191 .msgs,#s-chat.view191 .chead,#s-chat.view191 .sim190hud,#s-chat.view191 .composer,#s-chat.view191 .cbar,#s-chat.view191 .inputbar,#s-chat.view191 .sugs,#s-chat.view191 .suggest,#s-chat.view191 [class*=\"input\"],#s-chat.view191 [class*=\"chips\"]{opacity:0!important;pointer-events:none!important;transition:opacity .35s}" +
+    "#s-chat .msgs,#s-chat .chead{transition:opacity .35s}" +
+    ".view191tip{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:31;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:99px;pointer-events:none;transition:opacity .4s}" +
+    "#s-chat .sim190hud{position:relative;z-index:5;margin:6px 12px 2px}";
+  document.head.appendChild(css);
+  let tip = null;
+  function hide(s) {
+    if (s.classList.contains("view191")) return;
+    if (getComputedStyle(s).position === "static") s.style.position = "relative";
+    s.classList.add("view191");
+    tip = document.createElement("div"); tip.className = "view191tip";
+    tip.textContent = Z() ? "向左滑或点一下屏幕回到对话" : "Swipe left or tap to return"; s.appendChild(tip);
+    setTimeout(() => { if (tip) tip.style.opacity = "0"; }, 2200);
+  }
+  function show(s) { s.classList.remove("view191"); if (tip) { tip.remove(); tip = null; } }
+  function bind() {
+    const s = document.getElementById("s-chat"); if (!s || s.dataset.v191) return;
+    s.dataset.v191 = "1";
+    let x0 = 0, y0 = 0, t0 = 0, ok = false;
+    s.addEventListener("touchstart", e => {
+      const t = e.touches[0]; if (!t || e.touches.length > 1) { ok = false; return; }
+      ok = t.clientX > 28 && !e.target.closest("input,textarea,select,[contenteditable],.sheet,.modal");
+      x0 = t.clientX; y0 = t.clientY; t0 = Date.now();
+    }, { passive: true });
+    s.addEventListener("touchend", e => {
+      if (!ok) return; ok = false;
+      const t = e.changedTouches[0]; if (!t) return;
+      const dx = t.clientX - x0, dy = t.clientY - y0;
+      if (Date.now() - t0 > 800 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return;
+      if (dx > 0) hide(s); else show(s);
+    }, { passive: true });
+    s.addEventListener("click", e => { if (s.classList.contains("view191")) { e.preventDefault(); e.stopPropagation(); show(s); } }, true);
+  }
+  window.VIEW191 = { hide: () => { const s = document.getElementById("s-chat"); if (s) hide(s); }, show: () => { const s = document.getElementById("s-chat"); if (s) show(s); } };
+  if (window.UI && typeof UI.add === "function") UI.add("view191", () => { try { bind(); } catch (_) {} });
+})();
+
+
+/* ===== 2026-12-01 人物头像 / 背景图对不上的修复（art192）=====
+   老板截图：《五位冠军》详情页「男主」头像是几张不相干的脸；自由模式的背景也是一张不相干的人像；「其他剧本是不是也这样」。
+   查到三个原因：
+   1) 官方剧的素材表要有一份 art/official/<作品ID>.json，新上的《五位冠军》没有 → App 拿不到任何素材，头像和背景全部退回到通用占位图。
+      ⇒ 素材表读不到（或几乎是空的）时，直接用作品自己上传的素材（服务器上的 pack.assets），以后新上的剧不用再另外放 JSON。
+   2) 头像是按「char_ + 剧本里的角色名」去找的，必须一字不差：素材里叫 char_jaxon、剧本里叫 Jaxon（大小写不同）；
+      《急诊夜班》素材叫 char_silas、剧本里叫「西拉斯」 → 找不到就显示占位图。
+      ⇒ 依次试：原名、小写、名字第一段、中文名对照表（西拉斯 → silas）、作品人物卡（leads）里同名角色的 key；「主角 / 你」用 char_heroine。
+   3) 完全没有上传图的配角（例如《五位冠军》的 Marcus / Rosa / Theo），以前会随便配一张通用人像 —— 看起来像「图对错了」。
+      ⇒ 改成显示带名字的字母头像，不再冒充是这个角色。
+   另外，自由模式开局时如果拿到的是占位图，换成这部剧真正的场景图。 */
+(function () {
+  "use strict";
+  if (typeof off94Assets !== "function") return;
+  const cache = {};
+  const hot = id => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return !!(w && w.community === id); } catch (_) { return false; } }; /* perf201：只给当前打开的这部剧去下整包查人物卡 */
+  async function packOf(id) {
+    if (cache[id]) return cache[id];
+    cache[id] = (async () => {
+      try { const j = await (await fetch("/api/works?id=" + encodeURIComponent(id))).json(); const w = j.work || j; const p = (w && w.pack) || {}; return { A: p.assets || {}, leads: (p.meta && p.meta.leads) || [] }; }
+      catch (_) { return { A: {}, leads: [] }; }
+    })();
+    return cache[id];
+  }
+  const ZH = { "西拉斯": "silas", "加布": "gabe", "诺亚": "noah", "玛琳": "marlene", "朴主任": "park", "黑尔": "hale", "莉娜": "lena" };
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const nm = c => { try { return String((c.n94 && (c.n94.zh || c.n94.en)) || c.n || ""); } catch (_) { return ""; } };
+  async function fixArt(id, A) {
+    if (!A || typeof allWorlds !== "function") return;
+    const ws = allWorlds().filter(w => w && w.community === id); if (!ws.length) return;
+    let leads = null, changed = false;
+    for (const w of ws) for (const cid of (w.cast || [])) {
+      const c = ch(cid); if (!c) continue;
+      const n = nm(c); if (!n) continue;
+      const tries = ["char_" + n, "char_" + n.toLowerCase(), "char_" + n.split(/[\s·・]/)[0].toLowerCase()];
+      if (ZH[n]) tries.push("char_" + ZH[n]);
+      if (ME.test(n)) tries.push("char_heroine", "char_you", "char_lead");
+      let url = tries.map(k => A[k]).find(Boolean);
+      if (!url && hot(id)) {
+        if (!leads) leads = (await packOf(id)).leads || [];
+        const L = leads.find(l => l && l.n && [l.n.zh, l.n.en, l.n.ja, l.n.ko, l.n.es].filter(Boolean).some(x => String(x) === n || String(x).toLowerCase() === n.toLowerCase()));
+        if (L) url = L.art || A["char_" + L.key];
+      }
+      if (url && S.art[cid] !== url) { S.art[cid] = url; changed = true; }
+      else if (!url && /^\/art\/inline\//.test(S.art[cid] || "")) { delete S.art[cid]; changed = true; }
+    }
+    if (changed) { try { save(); } catch (_) {} }
+  }
+  const O = off94Assets;
+  off94Assets = async function (id) {
+    let a = null; try { a = await O.apply(this, arguments); } catch (_) {}
+    if (id && (!a || Object.keys(a).length < 3)) {
+      const p = await packOf(id);
+      if (Object.keys(p.A).length) { a = Object.assign({}, p.A, a || {}); try { OFF94.assets[id] = a; } catch (_) {} }
+    }
+    try { await fixArt(id, a); } catch (_) {}
+    return a;
+  };
+  /* 打开 App 后，把已经装在本机的官方剧头像各修一遍（每部剧一次，不阻塞界面） */
+  setTimeout(async () => {
+    try {
+      const ids = (() => { try { const th = S.threads && S.threads[curT]; const w = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? [w.community] : []; } catch (_) { return []; } })(); /* perf201：以前开 App 就把本机所有官方剧的整包各下载一遍（50 多个、约 10MB），手机会卡死；现在只修当前打开的这部 */
+      for (const id of ids) { try { await off94Assets(id); } catch (_) {} await new Promise(r => setTimeout(r, 150)); }
+      if (typeof render === "function") { try { render(); } catch (_) {} }
+    } catch (_) {}
+  }, 3000);
+  /* 自由模式：背景如果还是占位图，换成这部剧的场景图 */
+  const isScene = (k, v) => typeof v === "string" && /\.(jpe?g|png|webp)(\?|$)/i.test(v) && !/^(char|cg|avatar|icon|poster|cover|home|vid|m\d+_char)/i.test(k) && !/_cg$|_cg_|char/i.test(k);
+  if (window.UI && typeof UI.add === "function") UI.add("art192", th => {
+    if (!th || !th.sim || th.sim.art192) return;
+    const w = wd(th.sim.wid); if (!w || !w.community) return;
+    th.sim.art192 = 1;
+    off94Assets(w.community).then(A => {
+      const list = Object.keys(A || {}).filter(k => isScene(k, A[k])).sort().map(k => A[k]);
+      if (!list.length) return;
+      th.sim.bgs = list.slice(0, 60);
+      if (!list.includes(th.sim.bg)) {
+        const url = list[0], key = "sim184:" + url; (window.SCENE_FILES = window.SCENE_FILES || {})[key] = url; th.sim.bg = url;
+        try { if (curT === th.id && typeof sceneBg === "function") sceneBg(th, key); } catch (_) {}
+      }
+      try { save(); if (curT === th.id && typeof renderChat === "function") renderChat(); } catch (_) {}
+    }).catch(() => {});
+  });
+})();
+
+/* ===== 2026-12-01 说话方式发布后失效 + 玩家调整角色性格（tune192）=====
+   1) 老板：创作者在「说话方式」里写了规则（例如每句前面带【状态：…】【心声：…】状态栏），测试聊天里有效，发布以后玩就没了。
+      查到：发布后安装角色时只带了 性格→vibe、身份→role、开场白→solo，「说话方式」「边界」被丢掉；
+      给 AI 的角色卡（castCard）里也根本没有「说话方式」这一栏；Pro 编辑器的剧本把说话方式拼在 CHAR 描述里，进了「外貌」那一栏。
+      ⇒ 安装后从作品的 pack.characters 把 speech / boundary 补回角色；剧本角色从描述里把「说话方式：…」拆出来；
+        角色卡里加一行「说话方式（创作者规定，格式要求也要照做）」，排在最后、优先级最高。
+   2) 老板：在聊天「…」菜单里加「调整角色性格」。
+      ⇒ 菜单加一行「🎭 调整 TA 的性格」：每个角色可以勾几个方向（更温柔 / 更霸道 / 更毒舌…）+ 自己写一句；
+        只对这一局生效，不改创作者的原始设定，可以随时恢复。 */
+(function () {
+  "use strict";
+  if (typeof castCard !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+
+  /* ---- 1. 说话方式 ---- */
+  function speechOf(c) {
+    if (c.speech94) return c.speech94;
+    const s = LZs(c.looks) + "；" + LZs(c.vibe);
+    const m = s.match(/说话方式[:：]\s*([\s\S]+?)(?=[；;]\s*(?:边界|外貌|性格)[:：]|$)/);
+    return m ? m[1].replace(/[；;]\s*$/, "").trim() : "";
+  }
+  async function fillSpeech() {
+    try {
+      const ws = (typeof allWorlds === "function" ? allWorlds() : []).filter(w => { try { const th = S.threads && S.threads[curT]; const cw = th && wd(th.wid || (th.sim && th.sim.wid)); return w && w.community && cw && cw.community === w.community; } catch (_) { return false; } }); /* perf201：只补当前打开的这部剧 */
+      const seen = {};
+      for (const w of ws) {
+        if (seen[w.community]) continue; seen[w.community] = 1;
+        const st = (S.tune192s = S.tune192s || {}); if (st[w.community]) continue; st[w.community] = 1;
+        let j = null; try { const r = await fetch("/api/works?id=" + encodeURIComponent(w.community)); if (r.ok) j = await r.json(); } catch (_) {}
+        const p = j && ((j.work || j).pack); if (!p) continue;
+        const list = p.characters || [];
+        st[w.community] = 1;
+        if (!list.length) continue;
+        (allWorlds().filter(x => x && x.community === w.community)).forEach(x => (x.cast || []).forEach(cid => {
+          const c = S.mine && S.mine.chars && S.mine.chars[cid]; if (!c) return;
+          const n = String(c.n || "");
+          const k = list.find(o => o && String(o.name || "") === n);
+          if (!k) return;
+          if (k.speech) c.speech94 = String(k.speech).slice(0, 1200);
+          if (k.boundary) c.bound94 = String(k.boundary).slice(0, 400);
+        }));
+        try { save(); } catch (_) {}
+        await new Promise(r => setTimeout(r, 120));
+      }
+    } catch (_) {}
+  }
+  /* perf201：不再开 App 就把所有剧的整包下一遍；打开哪部剧时补哪部 */
+  if (window.UI && typeof UI.add === "function") UI.add("tune192fill", () => { try { fillSpeech(); } catch (_) {} });
+  try { if (typeof installWork === "function") { const IW = installWork; installWork = async function (id) { const r = await IW.apply(this, arguments); try { if (S.tune192s) delete S.tune192s[id]; fillSpeech(); } catch (_) {} return r; }; } } catch (_) {}
+
+  /* ---- 2. 玩家这一局的性格调整 ---- */
+  const DIRS = () => [["soft", T("更温柔", "Gentler")], ["dom", T("更霸道", "More dominant")], ["tease", T("更毒舌", "Sharper tongue")], ["cling", T("更黏人", "Clingier")], ["cool", T("更克制冷淡", "Cooler, restrained")], ["bold", T("更主动", "Makes the first move")], ["shy", T("更害羞", "Shyer")], ["fun", T("更幽默", "Funnier")]];
+  const DIR_EN = { soft: "gentler and warmer", dom: "more dominant and possessive", tease: "sharper-tongued, more teasing", cling: "clingier, wants more contact", cool: "cooler and more restrained", bold: "takes the initiative more", shy: "shyer, gets flustered", fun: "funnier, more playful" };
+  const tuneOf = (th, cid) => (th && th.tune192 && th.tune192[cid]) || null;
+
+  const CC = castCard;
+  castCard = function (th, cid) {
+    let s = CC.apply(this, arguments);
+    try {
+      const c = ch(cid); if (!c) return s;
+      const sp = speechOf(c);
+      if (sp) s += " How he talks — the creator's rules, follow them exactly every reply, including any required format (status lines, inner-voice tags, brackets, length): " + sp.replace(/\s+/g, " ") + ".";
+      if (c.bound94) s += " Boundaries set by the creator: " + String(c.bound94).replace(/\s+/g, " ") + ".";
+      const t = tuneOf(th, cid);
+      if (t && ((t.d && t.d.length) || t.note)) s += " PLAYER'S ADJUSTMENT for this playthrough (apply it, but stay recognisably the same person with the same history): " + [(t.d || []).map(k => DIR_EN[k]).filter(Boolean).join(", "), t.note ? "\"" + String(t.note).slice(0, 200) + "\"" : ""].filter(Boolean).join("; ") + ".";
+    } catch (_) {}
+    return s;
+  };
+
+  const css = document.createElement("style");
+  css.textContent = ".t192 h3{margin:4px 0 4px;font-size:17px}.t192 .sub{font-size:12.5px;opacity:.65;margin:0 0 12px}.t192 .who{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.t192 .who button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:13px}.t192 .who button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7)}"
+    + ".t192 .base{font-size:12.5px;line-height:1.6;opacity:.75;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;margin:0 0 12px;max-height:96px;overflow:auto}.t192 .dirs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.t192 .dirs button{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.t192 .dirs button.on{background:rgba(240,183,126,.2);border-color:#F0B77E;color:#F0B77E}"
+    + ".t192 textarea{width:100%;box-sizing:border-box;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:10px;font:inherit;font-size:14px}.t192 .row{display:flex;gap:8px;margin-top:12px}.t192 .row button{flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:14px}.t192 .row .go{background:#9E7BFF;border-color:#9E7BFF;color:#fff;font-weight:600}";
+  document.head.appendChild(css);
+
+  function castOf(th) {
+    const w = th && th.wid && typeof wd === "function" ? wd(th.wid) : null;
+    const ids = (th && th.cast && th.cast.length) ? th.cast : (w && w.cast && w.cast.length) ? w.cast : [th && (th.cid || th.c)].filter(Boolean); /* 自由模式的对话没有 wid，角色在 th.cast */
+    return ids.filter(id => { const c = ch(id); return c && !ME.test(String(c.n || "")); }).slice(0, 12);
+  }
+  function open(th, pick) {
+    const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有可以调整的角色", "No character to adjust here")); } catch (_) {} return; }
+    const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid);
+    const t = Object.assign({ d: [], note: "" }, tuneOf(th, cid) || {});
+    const base = [LZs(c.vibe), speechOf(c) ? T("说话方式：", "Voice: ") + speechOf(c) : ""].filter(Boolean).join("\n");
+    const html = '<div class="t192"><h3>🎭 ' + T("调整 TA 的性格", "Adjust their personality") + '</h3><p class="sub">' + T("只对这一局生效，不改创作者的原始设定；随时可以恢复。", "Only for this playthrough — the creator's original stays untouched. Reset anytime.") + '</p>'
+      + (ids.length > 1 ? '<div class="who">' + ids.map(id => '<button data-t192who="' + E(id) + '" class="' + (id === cid ? "on" : "") + '">' + E(String(ch(id).n || "").split(/[\s·]/)[0]) + '</button>').join("") + '</div>' : '')
+      + (base ? '<div class="base"><b>' + T("原始设定", "Original") + '</b><br>' + E(base).replace(/\n/g, "<br>") + '</div>' : '')
+      + '<div class="dirs">' + DIRS().map(([k, v]) => '<button data-t192d="' + k + '" class="' + (t.d.includes(k) ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<textarea data-t192note maxlength="200" placeholder="' + T("想让 TA 怎样？例：叫我宝贝；吃醋时别冷战，直接说出来；少说教", "Anything else? e.g. call me babe; say it out loud when jealous; no lecturing") + '">' + E(t.note) + '</textarea>'
+      + '<div class="row"><button data-t192reset>' + T("恢复原设定", "Reset") + '</button><button class="go" data-t192save>' + T("保存", "Save") + '</button></div></div>';
+    sheet(html, root => {
+      const box = (root && root.querySelector) ? root : document;
+      box.querySelectorAll("[data-t192who]").forEach(b => b.onclick = () => open(th, b.dataset.t192who));
+      box.querySelectorAll("[data-t192d]").forEach(b => b.onclick = () => { b.classList.toggle("on"); });
+      const done = (val, msg) => { th.tune192 = th.tune192 || {}; if (val) th.tune192[cid] = val; else delete th.tune192[cid]; try { save(); } catch (_) {} try { closeSheet(); } catch (_) {} try { toast(msg); } catch (_) {} try { track && track("tune192", { on: !!val }); } catch (_) {} };
+      const sv = box.querySelector("[data-t192save]"); if (sv) sv.onclick = () => {
+        const d = [...box.querySelectorAll("[data-t192d].on")].map(b => b.dataset.t192d);
+        const note = String((box.querySelector("[data-t192note]") || {}).value || "").trim().slice(0, 200);
+        done((d.length || note) ? { d, note, at: Date.now() } : null, T("已保存，从下一句开始生效", "Saved — applies from the next reply"));
+      };
+      const rs = box.querySelector("[data-t192reset]"); if (rs) rs.onclick = () => done(null, T("已恢复原设定", "Back to the original"));
+    });
+  }
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "tune192", "top", function () {
+    const th = S.threads && S.threads[curT]; if (!th || !castOf(th).length) return "";
+    const n = th.tune192 ? Object.keys(th.tune192).length : 0;
+    return '<button class="opt" data-t192open style="margin-bottom:8px"><span class="grow"><b>🎭 ' + T("调整 TA 的性格", "Adjust their personality") + '</b><br><small style="opacity:.65">' + (n ? T("已调整 " + n + " 个角色 · 只对这一局生效", n + " adjusted · this playthrough only") : T("更温柔、更霸道、更毒舌……只对这一局生效", "Gentler, bolder, sharper… this playthrough only")) + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-t192open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => open(th), 220);
+  }, true);
+})();
+
+/* ===== 2026-12-01 剧本模式里「沉浸」也很短 + 男主头像人脸居中（len193 / face193）=====
+   1) 老板：回复长度选了「沉浸」，剧本里聊还是很短。
+      查到：len190 只认自由聊天提示词里的「beats: N to M items」那一句；剧本模式的自由对话（CTX.talk）写的是「2–4 beats，这条规则优先」，
+      而且那一句早被别的补丁改写过，len190 根本没匹配上 ⇒ 永远 2–4 条。
+      ⇒ len190 没生效的提示词，这里再补一次：把「2–4 beats」换成对应档位，并在最后加一句「玩家自己选的篇幅，优先于前面所有长度规则」。
+   2) 老板：男主一排的头像「人脸要在正中间，能看清整张脸」。
+      查到：头像会在本地找脸再居中（face147），但作品素材放在另一个域名（Vercel Blob），图片没带跨域标记 ⇒ 读不了像素、找不到脸，
+      退回到「按全身立绘」的放大方式，于是只看到额头和眼睛。
+      ⇒ 这类头像换成带跨域标记重新加载一次，找脸就能成功，脸会放到圆圈正中。 */
+(function () {
+  "use strict";
+  /* ---- 1. 剧本模式的篇幅 ---- */
+  if (typeof ask === "function") {
+    const HL = /(告白|表白|喜欢你|爱你|吻|亲你|接吻|分手|真相|秘密|结局|求婚|在一起|我愿意|别走|kiss|love you|confess|truth|secret|break up|propose|ending|don't go)/i;
+    const RULE = [
+      "2 to 4 beats, each under 30 words — light and quick.",
+      "4 to 7 beats; narration beats may run two or three sentences (a sensory detail, a small physical action, emotion shown through the body); dialogue lines carry real feeling.",
+      "6 to 10 beats; rich narration with atmosphere and body language, the character's lines charged with feeling, a pause before the most important line. Still never write the player's actions or feelings."
+    ];
+    const N = ["2–4", "4–7", "6–10"], TOK = [1200, 2000, 2800];
+    const A1 = ask;
+    ask = function (prompt, opts) {
+      try {
+        if (typeof prompt === "string" && /"beats"\s*:/.test(prompt) && !/beats: \d+ to \d+ items, each under \d+ words/.test(prompt)) {
+          let m = "mid"; try { m = localStorage.getItem("miru_len190") || "mid"; } catch (_) {}
+          let lv = 0;
+          try {
+            const th = S.threads && S.threads[curT], L = (th && th.msgs) || [];
+            let me = ""; for (let k = L.length - 1; k >= 0; k--) if (L[k] && L[k].who === "me") { me = String(L[k].txt || ""); break; }
+            lv = HL.test(me) ? 2 : (me.length >= 40 ? 1 : 0);
+          } catch (_) {}
+          if (m === "long") lv = Math.min(2, lv + 1);
+          if (m === "short") lv = 0;
+          if (lv > 0 || m === "short") {
+            prompt = prompt.replace(/\b2[–-]4 beats\b/g, N[lv] + " beats") + "\n\nLENGTH — the player's own setting; this overrides every earlier length rule: " + RULE[lv];
+            opts = Object.assign({}, opts || {});
+            opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, TOK[lv]);
+            if (lv === 2) opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+          }
+        }
+      } catch (_) {}
+      return A1.call(this, prompt, opts);
+    };
+  }
+  /* ---- 2. 头像找脸：跨域图片带上跨域标记重新加载 ---- */
+  const SEL = ".ld101c img, .rkpod .av img, .rrow .av img, .rkbias .av img";
+  function fix(img) {
+    try {
+      if (img.dataset.face193 || img.crossOrigin) return;
+      const u = img.getAttribute("src") || ""; if (!/^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(u)) return;
+      img.dataset.face193 = "1"; img.crossOrigin = "anonymous";
+      img.addEventListener("error", function back() { img.removeEventListener("error", back); img.removeAttribute("crossorigin"); img.src = u; });
+      img.src = u + (u.includes("?") ? "&" : "?") + "cors=1";
+    } catch (_) {}
+  }
+  const scan = () => { try { document.querySelectorAll(SEL).forEach(fix); } catch (_) {} };
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; requestAnimationFrame(() => { q = 0; scan(); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  setTimeout(scan, 600);
+})();
+
+/* ===== 2026-12-01 自由模式背景有黑边（bg194）=====
+   老板截图：《五位冠军》自由模式，背景是 Dante 的立绘，只占左边七成，右边一条黑边。
+   查到：自由模式的对话不算「官方剧」，每次有人说话，背景逻辑就退回到「说话人立绘双人模式」（.duo，图片宽 78%、右侧渐隐 → 黑边），
+   而且旧的自由模式背景列表把 m128_char_… 这类人物立绘也当成了场景图。
+   ⇒ 自由模式的背景只跟场景走：永远用这一局的场景图，不切成说话人立绘；当前背景如果是人物立绘，换成第一张真正的场景图。 */
+(function () {
+  "use strict";
+  if (typeof chatBgSet !== "function" || typeof sceneBg !== "function") return;
+  const isChar = u => /char|portrait|avatar/i.test(String(u || "").split("/").pop());
+  const CB = chatBgSet;
+  chatBgSet = function (who, pose) {
+    const th = S.threads && S.threads[curT];
+    if (th && th.sim) {
+      try {
+        if (!th.sim.bg || isChar(th.sim.bg)) { const alt = (th.sim.bgs || []).find(u => !isChar(u)); if (alt) th.sim.bg = alt; }
+        const k = th.sim.bg ? "sim184:" + th.sim.bg : null;
+        if (k) (window.SCENE_FILES = window.SCENE_FILES || {})[k] = th.sim.bg;
+        const box = document.getElementById("cbImg");
+        if (box && box.classList.contains("duo")) { box.classList.remove("duo"); box.dataset.scene = ""; [...box.children].forEach(x => x.remove()); }
+        sceneBg(th, k);
+      } catch (_) {}
+      return;
+    }
+    return CB.apply(this, arguments);
+  };
+  if (window.UI && typeof UI.add === "function") UI.add("bg194", th => { try { if (th && th.sim && curT === th.id) { if (Array.isArray(th.sim.bgs) && th.sim.bgs.some(isChar)) th.sim.bgs = th.sim.bgs.filter(u => !isChar(u)); chatBgSet(); } } catch (_) {} });
+})();
+
+/* ===== 2026-12-01 自由模式「这一局的设定」+ 一键开局 + 自己的配角 + 可改的记忆（sim195）=====
+   老板：自由模式和别的平台编辑器比体验不够好 —— 按我说的三点改；另外编辑器里还要能设定「自己的配角，围绕自己转」。
+   1) 开局太慢 ⇒ 选身份弹窗最上面一个大按钮「⚡ 直接开始」，其它身份收进「换个身份」。
+   2) 能调的东西太散 ⇒ 「…」菜单最上面加「🎛 这一局的设定」，一个面板里改：我的身份、回复长度、角色性格、我的配角、
+      剧情走向、永远不能变的设定、TA 必须记住的事、回忆录（可改可删）。保存后从下一句开始生效。
+   3) 记忆不能直接改 ⇒ 回忆录每一卷都能改、能删；可以加「必须记住的事」，也可以写「别再提的事」。
+   另外按「定制春梦」那篇文章里女生们的吐槽加了几条默认规则：同一个小细节别反复提（冰美式）、名字和设定锁死、
+   不要把一句要求机械地套到每一句话上（「无奈又心疼地说」）、角色要有自己的脾气和情绪，不是无限包容。 */
+(function () {
+  "use strict";
+  const SIM = window.SIM184; if (!SIM || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+  const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
+
+  /* ---------- 1) 一键开局 ---------- */
+  if (typeof SIM.pick === "function") {
+    const P0 = SIM.pick;
+    SIM.pick = function (wid, cont) {
+      const r = P0.apply(this, arguments);
+      try {
+        const sh = document.querySelector(".sheet"); if (!sh || sh.querySelector(".s195go")) return r;
+        const box = sh.querySelector(".stack"); if (!box) return r;
+        const hasStory = !!box.querySelector('[data-sim190id="story"]');
+        const opts = [...box.querySelectorAll(".opt, .sim190cus")];
+        const go = document.createElement("button"); go.className = "btn btn-p s195go"; go.dataset.sim190id = hasStory ? "story" : "me";
+        go.style.cssText = "padding:14px;font-size:16px;font-weight:700;margin:4px 0 2px";
+        go.textContent = T("⚡ 直接开始", "⚡ Start now");
+        const more = document.createElement("button"); more.type = "button"; more.className = "s195more";
+        more.style.cssText = "background:none;border:0;color:inherit;opacity:.7;font-size:13.5px;padding:6px;text-decoration:underline";
+        more.textContent = T("换个身份 ▾", "Choose a different role ▾");
+        opts.forEach(o => { o.dataset.s195h = o.style.display || ""; o.style.display = "none"; });
+        const h3 = box.querySelector("h3"); if (h3) h3.textContent = T("🎲 自由模式", "🎲 Free mode");
+        const sub = document.createElement("p"); sub.style.cssText = "margin:0;font-size:13px;opacity:.7"; sub.textContent = T("没有剧本，AI 演整个世界。开始后在「…」→「🎛 这一局的设定」里随时改身份、配角、剧情走向。", "No script — the AI plays the whole world. Change your role, side characters and direction anytime in ⋯ → 🎛 This run's setup.");
+        (h3 || box.firstChild).after(sub); sub.after(go); go.after(more);
+        more.onclick = e => { e.preventDefault(); e.stopPropagation(); opts.forEach(o => { if (!o.classList.contains("sim190cus")) o.style.display = o.dataset.s195h; }); more.remove(); };
+      } catch (_) {}
+      return r;
+    };
+  }
+
+  /* ---------- 2) 设定写进提示词 ---------- */
+  const DEF_RULES = "Keep it alive: don't keep bringing back the same small detail, prop or preference (a favourite drink, a trip the player once mentioned) — mention such things only when they truly matter, and let old topics fade like real life. Names, family facts and established backstory never change. Never apply a style request mechanically to every line (if asked for 'a little helpless and tender', vary how it shows). Characters have their own moods, jealousy, pride and limits — they are not endlessly accommodating.";
+  function setupBlock(th) {
+    const s = th.s195 || {}, out = [];
+    if (s.dir) out.push("Story direction the player wants: " + s.dir);
+    if (s.locks) out.push("FACTS THAT MUST NEVER CHANGE: " + s.locks.split(/\n+/).map(x => x.trim()).filter(Boolean).join(" | "));
+    if (s.pins && s.pins.length) out.push("They must remember: " + s.pins.join(" | "));
+    if (s.forget && s.forget.length) out.push("Never bring these up again: " + s.forget.join(" | "));
+    const sup = (th.cast || []).map(id => ch(id)).filter(c => c && c.sup195);
+    if (sup.length) out.push("Side characters the player added to this world (real people here; bring them in naturally, the story revolves around the player): " + sup.map(c => c.n + " — " + LZs(c.role) + (LZs(c.vibe) ? "; " + LZs(c.vibe) : "")).join(" | "));
+    out.push(DEF_RULES);
+    return "PLAYER SETUP (highest priority): " + out.join(" ");
+  }
+  function inject(th) {
+    let s = String(th.setting || "").replace(/\n?PLAYER SETUP \(highest priority\):[^\n]*/g, "");
+    const b = setupBlock(th);
+    s = /\nLANGUAGE:/.test(s) ? s.replace(/(\nLANGUAGE:)/, "\n" + b + "$1") : s + "\n" + b;
+    th.setting = s;
+  }
+  const R0 = reply;
+  reply = async function (th) { try { if (th && th.sim) inject(th); } catch (_) {} return R0.apply(this, arguments); };
+
+  /* ---------- 3) 面板 ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".s195{display:block;width:100%}.s195 .s5sec{display:block}.s195 .s5row select{flex:0 0 76px}.s195 h3{margin:2px 0 2px;font-size:17px}.s195 .s5sub{font-size:12.5px;opacity:.65;margin:0 0 10px}.s195 .s5sec{border-top:1px solid rgba(255,255,255,.08);padding:12px 0 4px}.s195 .s5lab{font-size:13px;font-weight:700;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}.s195 .s5lab small{font-weight:400;opacity:.6}"
+    + ".s195 input,.s195 textarea,.s195 select{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:9px 10px;font:inherit;font-size:14px;margin:0 0 6px}.s195 textarea{min-height:58px}"
+    + ".s195 .s5row{display:flex;gap:8px}.s195 .s5row>*{flex:1}.s195 .s5seg button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13.5px}.s195 .s5seg button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}"
+    + ".s195 .s5chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);margin:0 0 6px;font-size:13.5px}.s195 .s5chip span{flex:1;min-width:0}.s195 .s5chip button,.s195 .s5mini{background:none;border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:8px;padding:4px 9px;font-size:12.5px}"
+    + ".s195 .s5save{position:sticky;bottom:0;padding:10px 0 4px;background:rgba(20,16,28,.96)}.s195 .s5save button{width:100%;padding:13px;border-radius:12px;border:0;background:#9E7BFF;color:#fff;font-size:15px;font-weight:700}";
+  document.head.appendChild(css);
+
+  function panel(th) {
+    const s = th.s195 = th.s195 || {};
+    const lenM = (() => { try { return localStorage.getItem("miru_len190") || "mid"; } catch (_) { return "mid"; } })();
+    const sup = (th.cast || []).map(id => [id, ch(id)]).filter(x => x[1] && x[1].sup195);
+    const vols = (th.sim.vols || []);
+    const html = '<div class="s195"><h3>🎛 ' + T("这一局的设定", "This run's setup") + '</h3><p class="s5sub">' + T("只改这一局，保存后从下一句开始生效。", "Only this run. Applies from the next reply.") + '</p>'
+      + '<div class="s5sec"><div class="s5lab">' + T("我的身份", "My role") + '</div><input data-s195="pn" maxlength="20" placeholder="' + T("名字", "Name") + '" value="' + E((th.persona && th.persona.name) || "") + '"><input data-s195="you" maxlength="120" placeholder="' + T("一句话身份", "One-line role") + '" value="' + E(th.you || "") + '"></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("回复长度", "Reply length") + '</div><div class="s5row s5seg">' + [["short", T("简短", "Short")], ["mid", T("适中", "Balanced")], ["long", T("沉浸", "Immersive")]].map(([k, v]) => '<button data-s195len="' + k + '" class="' + (lenM === k ? "on" : "") + '">' + v + '</button>').join("") + '</div></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("角色性格", "Personalities") + '<button class="s5mini" data-t192open>' + T("调整 ›", "Adjust ›") + '</button></div><p class="s5sub" style="margin:0">' + T("更温柔、更霸道、更毒舌……每个角色单独调", "Gentler, bolder, sharper… per character") + '</p></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("我的配角", "My side characters") + '<small>' + T("围绕你转的人，最多 4 个", "People around you, up to 4") + '</small></div>'
+      + sup.map(([id, c]) => '<div class="s5chip"><span><b>' + E(c.n) + '</b> · ' + E(LZs(c.role)) + '</span><button data-s195del="' + E(id) + '">' + T("移除", "Remove") + '</button></div>').join("")
+      + (sup.length < 4 ? '<div class="s5row"><input data-s195="sn" maxlength="12" placeholder="' + T("名字", "Name") + '"><select data-s195="sg"><option value="f">' + T("女", "F") + '</option><option value="m">' + T("男", "M") + '</option></select></div><input data-s195="sr" maxlength="40" placeholder="' + T("和我的关系，例如：我的闺蜜 / 前男友 / 经纪人", "Relation to me, e.g. my best friend / ex / manager") + '"><input data-s195="sp" maxlength="80" placeholder="' + T("性格一句话，例如：嘴硬心软，总替我出头", "Personality in one line") + '"><button class="s5mini" data-s195add>＋ ' + T("加入这个配角", "Add this character") + '</button>' : '')
+      + '</div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("剧情走向", "Story direction") + '</div><textarea data-s195="dir" maxlength="300" placeholder="' + T("例：慢热，先暧昧拉扯，第 3 天以后才确定关系；多一点吃醋", "e.g. slow burn, flirt first, only together after day 3; more jealousy") + '">' + E(s.dir || "") + '</textarea></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("永远不能变的设定", "Facts that never change") + '<small>' + T("一行一条", "one per line") + '</small></div><textarea data-s195="locks" maxlength="500" placeholder="' + T("例：他父母双亡\n我的名字叫林夏，不许改", "e.g. his parents are gone\nmy name is Lin Xia") + '">' + E(s.locks || "") + '</textarea></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("TA 必须记住的事", "They must remember") + '<small>' + T("一行一条", "one per line") + '</small></div><textarea data-s195="pins" maxlength="500">' + E((s.pins || []).join("\n")) + '</textarea>'
+      + '<div class="s5lab">' + T("别再提的事", "Never bring up again") + '</div><textarea data-s195="forget" maxlength="300" placeholder="' + T("例：冰美式；去韩国旅行", "e.g. iced americano; the Korea trip") + '">' + E((s.forget || []).join("\n")) + '</textarea></div>'
+      + '<div class="s5sec"><div class="s5lab">' + T("回忆录", "Memoir") + '<small>' + T("可以改、可以删", "edit or delete") + '</small></div>'
+      + (vols.length ? vols.map((v, i) => '<div class="s5lab" style="font-weight:400;font-size:12.5px;margin:4px 0">' + T("第 " + (i + 1) + " 卷", "Vol. " + (i + 1)) + (v.title ? " · " + E(v.title) : "") + '<button class="s5mini" data-s195vdel="' + i + '">' + T("删除", "Delete") + '</button></div><textarea data-s195vol="' + i + '" maxlength="600">' + E(v.txt || "") + '</textarea>').join("") : '<p class="s5sub">' + T("每聊 10 轮左右自动记一卷", "A volume is written every ~10 turns") + '</p>')
+      + '</div><div class="s5save"><button data-s195save>' + T("保存", "Save") + '</button></div></div>';
+    sheet(html, d => {
+      const q = k => d.querySelector('[data-s195="' + k + '"]');
+      const val = k => String((q(k) || {}).value || "").trim();
+      const lines = k => val(k).split(/\n+/).map(x => x.trim()).filter(Boolean).slice(0, 12);
+      d.querySelectorAll("[data-s195len]").forEach(b => b.onclick = () => { try { localStorage.setItem("miru_len190", b.dataset.s195len); } catch (_) {} d.querySelectorAll("[data-s195len]").forEach(x => x.classList.toggle("on", x === b)); });
+      const keep = () => { s.dir = val("dir"); s.locks = val("locks"); s.pins = lines("pins"); s.forget = lines("forget"); };
+      d.querySelectorAll("[data-s195del]").forEach(b => b.onclick = () => { keep(); th.cast = (th.cast || []).filter(x => x !== b.dataset.s195del); try { save(); } catch (_) {} panel(th); });
+      d.querySelectorAll("[data-s195vdel]").forEach(b => b.onclick = () => { keep(); th.sim.vols.splice(+b.dataset.s195vdel, 1); try { save(); } catch (_) {} panel(th); });
+      const add = d.querySelector("[data-s195add]"); if (add) add.onclick = () => {
+        const n = val("sn"); if (!n) { try { toast(T("先写名字", "Write a name first")); } catch (_) {} return; }
+        keep();
+        const id = "u" + Date.now(), r = val("sr"), p = val("sp"), g = (q("sg") || {}).value === "m" ? "m" : "f";
+        S.mine = S.mine || {}; S.mine.chars = S.mine.chars || {};
+        S.mine.chars[id] = { n, g, age: 24, sup195: true, by: "me", pal: ["#8E7CC3", "#1B1520"], role: { zh: r, en: r }, vibe: { zh: p, en: p }, looks: { zh: "", en: "" }, v: { pitch: 1, rate: 1 } };
+        th.cast = (th.cast || []).concat(id);
+        try { save(); } catch (_) {}
+        try { toast(T(n + " 加入了这个世界", n + " joined this world")); } catch (_) {}
+        panel(th);
+      };
+      const sv = d.querySelector("[data-s195save]"); if (sv) sv.onclick = () => {
+        keep();
+        const pn = val("pn"), you = val("you");
+        th.persona = th.persona || {}; if (pn) th.persona.name = pn; if (you) th.you = you;
+        d.querySelectorAll("[data-s195vol]").forEach(t => { const v = th.sim.vols[+t.dataset.s195vol]; if (v) v.txt = String(t.value || "").slice(0, 600); });
+        try { inject(th); save(); } catch (_) {}
+        try { closeSheet(); toast(T("已保存，从下一句开始生效", "Saved — applies from the next reply")); } catch (_) {}
+        try { track && track("sim195", { sup: (th.cast || []).filter(id => (ch(id) || {}).sup195).length }); } catch (_) {}
+      };
+    });
+  }
+  window.SIM195 = { panel: () => { const th = cur(); if (th) panel(th); } };
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "sim195", "top", function () {
+    if (!cur()) return "";
+    return '<button class="opt" data-s195open style="margin-bottom:8px"><span class="grow"><b>🎛 ' + T("这一局的设定", "This run's setup") + '</b><br><small style="opacity:.65">' + T("身份、配角、剧情走向、记忆……都在这里改", "Role, side characters, direction, memory — all here") + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-s195open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = cur(); if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => panel(th), 200);
+  }, true);
+})();
+
+/* ===== 2026-12-01 角色档案卡 + 彩蛋付费解锁 + 买断角色卡（egg196）=====
+   老板定的：彩蛋由创作者在剧本 / 角色卡里设计；玩家付钻解锁，收入创作者和平台五五分；可以买断整个角色卡。
+   ⇒ 剧里「…」菜单加「📇 角色档案」：每个角色一张档案卡 —— 立绘、身份、性格、说话方式、好感阶段、秘密（关系到「摊牌」免费解锁）、
+     创作者放的彩蛋（标题和价格先看到，付钻看全文；可以要求好感到某个阶段才能买）、「买断 TA」一次解锁全部彩蛋（包括以后新加的）。
+   彩蛋数据来自作品包 pack.characters[].eggs（Pro 编辑器「人物卡」里填），买断价 pack.characters[].buyout（没填 = 彩蛋总价 6 折，最少 10 💎）。
+   付钻走服务器 /api/promo {op:'egg'}：价格按作品包里创作者填的来、从钱包扣钻、创作者自动分一半（五五分，官方作品不分）。
+   彩蛋来源（按顺序）：作品包 pack.characters[].eggs（Pro 编辑器）→ 角色卡 studio.eggs（角色工作室）→ 官方剧的 /art/official/<作品ID>.eggs.json。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const LZs = x => { try { return typeof Lz === "function" ? String(Lz(x) || "") : String((x && (x.zh || x.en)) || x || ""); } catch (_) { return ""; } };
+  const ME = /^(主角|你|女主|the lead|you|me)$/i;
+  const STG = () => [0, 1, 2, 3, 4].map(i => { try { return t("stage." + i); } catch (_) { return String(i); } });
+  const price = e => Math.max(1, Math.min(50, Math.round(Number(e && e.price) || 5)));
+  const cache = {};
+  function packChars(id) {
+    if (!cache[id]) cache[id] = (async () => { try { const r = await fetch("/api/works?id=" + encodeURIComponent(id)); if (!r.ok) return []; const j = await r.json(); const p = (j.work || j).pack || {}; return Array.isArray(p.characters) ? p.characters : []; } catch (_) { return []; } })();
+    return cache[id];
+  }
+  const offC = {};
+  const offEggs = id => (offC[id] = offC[id] || fetch("/art/official/" + encodeURIComponent(id) + ".eggs.json").then(r => r.ok ? r.json() : {}).catch(() => ({})));
+  async function buy(wid, name, k, n) {
+    let on = false; try { on = typeof capi === "function" && typeof cloudInfo === "function" && !!cloudInfo().token; } catch (_) {}
+    if (!on) { try { toast(T("登录后才能解锁彩蛋", "Sign in to unlock")); } catch (_) {} return false; }
+    if ((S.keys || 0) < n) { try { spend(n, "egg196"); } catch (_) {} return false; }
+    let r = null; try { r = await capi("/promo", { json: { op: "egg", wid, c: name, k: String(k), n } }); } catch (_) {}
+    const j = r && r.j;
+    if (r && r.ok && j && j.ok) {
+      if (typeof j.gems === "number") { S.keys = j.gems; try { cloudInfo().known = j.gems; } catch (_) {} try { document.querySelectorAll(".chip.num").forEach(x => { x.textContent = "💎 " + S.keys; }); } catch (_) {} }
+      return true;
+    }
+    if (r && r.status === 402) { try { if (typeof paySheet === "function") paySheet(); } catch (_) {} return false; }
+    try { toast(T("解锁没成功，没有扣钻，稍后再试", "Couldn't unlock — no diamonds were taken. Try again later")); } catch (_) {}
+    return false;
+  }
+  const workOf = th => { try { const w = wd(th.wid || (th.sim && th.sim.wid)); return w && w.community ? w.community : null; } catch (_) { return null; } };
+  const own = () => (S.egg196 = S.egg196 || {});
+  const kE = (w, n, k) => w + "|" + n + "|" + k, kB = (w, n) => w + "|" + n + "|*";
+  const buyPrice = pc => { const eg = (pc.eggs || []).filter(e => e && e.title); const sum = eg.reduce((a, e) => a + price(e), 0); return Number(pc.buyout) > 0 ? Math.round(Number(pc.buyout)) : Math.max(10, Math.round(sum * 0.6)); };
+  const castOf = th => { const w = th && th.wid && typeof wd === "function" ? wd(th.wid) : null; const ids = (th && th.cast && th.cast.length) ? th.cast : (w && w.cast) || []; return ids.filter(id => { const c = ch(id); return c && !ME.test(String(c.n || "")) && !c.sup195; }).slice(0, 12); };
+
+  const css = document.createElement("style");
+  css.textContent = ".e196{display:block;width:100%}.e196 .e6who{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}.e196 .e6who button{flex:none;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:13px}.e196 .e6who button.on{background:rgba(240,183,126,.2);border-color:#F0B77E;color:#F0B77E}"
+    + ".e196 .e6top{display:flex;gap:14px;align-items:flex-start;margin:0 0 12px}.e196 .e6pic{flex:none;width:96px;height:128px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(240,183,126,.45)}.e196 .e6pic img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}"
+    + ".e196 .e6nm{font-size:20px;font-weight:800;margin:2px 0 4px}.e196 .e6role{font-size:13px;opacity:.75;line-height:1.5}.e196 .e6stage{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:rgba(255,120,160,.16);color:#FF9DBB;font-size:12.5px}"
+    + ".e196 .e6row{border-top:1px solid rgba(255,255,255,.08);padding:10px 0}.e196 .e6lab{font-size:12px;opacity:.6;margin:0 0 4px;letter-spacing:.04em}.e196 .e6txt{font-size:14px;line-height:1.65;white-space:pre-wrap}"
+    + ".e196 .e6egg{border:1px solid rgba(240,183,126,.3);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:rgba(240,183,126,.05)}.e196 .e6egg b{display:block;font-size:14px;margin:0 0 4px}.e196 .e6egg .e6lock{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;opacity:.85}"
+    + ".e196 .e6btn{padding:7px 12px;border-radius:10px;border:0;background:#F0B77E;color:#1B1520;font-weight:700;font-size:13px;flex:none}.e196 .e6btn[disabled]{opacity:.45}.e196 .e6buy{width:100%;margin-top:6px;padding:13px;border-radius:12px;border:0;background:linear-gradient(90deg,#9E7BFF,#FF8FB1);color:#fff;font-size:15px;font-weight:700}.e196 .e6own{text-align:center;font-size:13px;color:#F0B77E;margin-top:6px}";
+  document.head.appendChild(css);
+
+  const med = e => e && e.media && e.media.url ? (e.media.type === "video" ? '<video src="' + E(e.media.url) + '" controls playsinline style="width:100%;border-radius:10px;margin:4px 0 8px;background:#000"></video>' : '<img src="' + E(e.media.url) + '" alt="" style="width:100%;border-radius:10px;margin:4px 0 8px">') : "";
+  async function open(th, pick) {
+    const ids = castOf(th); if (!ids.length) { try { toast(T("这里没有角色档案", "No character files here")); } catch (_) {} return; }
+    const cid = ids.includes(pick) ? pick : ids[0], c = ch(cid), wid = workOf(th), name = String(c.n || "");
+    const list = wid ? await packChars(wid) : [];
+    let pc = list.find(o => o && String(o.name || "") === name) || {};
+    if (!(Array.isArray(pc.eggs) && pc.eggs.length) && c.studio && Array.isArray(c.studio.eggs) && c.studio.eggs.length) pc = { eggs: c.studio.eggs, buyout: c.studio.buyout, speech: pc.speech };
+    if (!(Array.isArray(pc.eggs) && pc.eggs.length) && wid) { const off = await offEggs(wid); if (off[name]) pc = Object.assign({ speech: pc.speech }, off[name]); }
+    const eggs = (Array.isArray(pc.eggs) ? pc.eggs : []).filter(e => e && e.title).slice(0, 8);
+    const st = typeof stageOf === "function" ? stageOf(th, cid) : 0, lv = Math.round((th.love && th.love[cid]) || 0), S5 = STG();
+    const bought = !!(wid && own()[kB(wid, name)]);
+    const has = k => bought || !!(wid && own()[kE(wid, name, k)]);
+    let art = ""; try { art = artSrc(cid); } catch (_) {}
+    const secret = LZs(c.secret);
+    const row = (lab, txt) => txt ? '<div class="e6row"><div class="e6lab">' + lab + '</div><div class="e6txt">' + E(txt) + '</div></div>' : "";
+    const html = '<div class="e196">'
+      + (ids.length > 1 ? '<div class="e6who">' + ids.map(id => '<button data-e196who="' + E(id) + '" class="' + (id === cid ? "on" : "") + '">' + E(String(ch(id).n || "").split(/[\s·]/)[0]) + '</button>').join("") + '</div>' : "")
+      + '<div class="e6top"><div class="e6pic">' + (art ? '<img src="' + E(art) + '" alt="">' : "") + '</div><div style="min-width:0"><div class="e6nm">' + E(name) + '</div><div class="e6role">' + E(LZs(c.role)) + (c.age ? " · " + E(c.age) + T(" 岁", "") : "") + '</div><span class="e6stage">💗 ' + E(S5[st] || "") + " · " + lv + '/100</span></div></div>'
+      + row(T("性格", "Personality"), LZs(c.vibe))
+      + row(T("喜欢", "Likes"), LZs(c.likes))
+      + row(T("说话方式", "How he talks"), c.speech94 || pc.speech || "")
+      + (secret ? '<div class="e6row"><div class="e6lab">' + T("秘密", "Secret") + '</div>' + (st >= 3 ? '<div class="e6txt">' + E(secret) + '</div>' : '<div class="e6txt" style="opacity:.6">🔒 ' + T("关系到「" + S5[3] + "」自动解锁", "Unlocks when you reach \"" + S5[3] + "\"") + '</div>') + '</div>' : "")
+      + '<div class="e6row"><div class="e6lab">🥚 ' + T("彩蛋", "Easter eggs") + (eggs.length ? " · " + eggs.filter((_, k) => has(k)).length + "/" + eggs.length : "") + '</div>'
+      + (eggs.length ? eggs.map((e, k) => {
+          if (has(k)) return '<div class="e6egg"><b>' + E(e.title) + '</b>' + med(e) + '<div class="e6txt">' + E(e.body || "") + '</div></div>';
+          const need = Math.max(0, Math.min(4, Number(e.need) || 0)), ok = st >= need;
+          return '<div class="e6egg"><b>🔒 ' + E(e.title) + (e.media && e.media.url ? (e.media.type === "video" ? " · 🎬" : " · 🖼") : "") + '</b><div class="e6lock"><span>' + (ok ? T("付钻解锁全文", "Unlock with diamonds") : T("好感到「" + S5[need] + "」才能解锁", "Needs \"" + S5[need] + "\"")) + '</span><button class="e6btn" data-e196buy="' + k + '"' + (ok ? "" : " disabled") + '>💎 ' + price(e) + '</button></div></div>';
+        }).join("")
+        + (bought ? '<div class="e6own">✓ ' + T("已买断 · 以后新加的彩蛋也会自动解锁", "Owned — future eggs unlock automatically") + '</div>' : '<button class="e6buy" data-e196all>💎 ' + buyPrice(pc) + " · " + T("买断 TA（全部彩蛋，含以后新增）", "Own them (all eggs, incl. future ones)") + '</button>')
+        : '<div class="e6txt" style="opacity:.6">' + T("作者还没给这个角色放彩蛋", "The author hasn't added eggs for this character yet") + '</div>')
+      + '</div></div>';
+    sheet(html, d => {
+      d.querySelectorAll("[data-e196who]").forEach(b => b.onclick = () => open(th, b.dataset.e196who));
+      d.querySelectorAll("[data-e196buy]").forEach(b => b.onclick = async () => {
+        const k = +b.dataset.e196buy, e = eggs[k]; if (!e || !wid) return;
+        b.disabled = true;
+        const ok = await buy(wid, name, k, price(e)); b.disabled = false;
+        if (!ok) return;
+        own()[kE(wid, name, k)] = Date.now(); try { save(); } catch (_) {}
+        try { track && track("egg196", { w: wid, c: name, k, n: price(e) }); } catch (_) {}
+        try { toast(T("解锁了：", "Unlocked: ") + e.title); } catch (_) {}
+        open(th, cid);
+      });
+      const all = d.querySelector("[data-e196all]"); if (all) all.onclick = async () => {
+        if (!wid) return; const n = buyPrice(pc);
+        all.disabled = true;
+        const ok = await buy(wid, name, "*", n); all.disabled = false;
+        if (!ok) return;
+        own()[kB(wid, name)] = Date.now(); try { save(); } catch (_) {}
+        try { track && track("egg196_buy", { w: wid, c: name, n }); } catch (_) {}
+        try { toast(T("已买断 " + name, "You own " + name + " now")); } catch (_) {}
+        open(th, cid);
+      };
+    });
+  }
+  window.EGG196 = { open: pick => { const th = S.threads && S.threads[curT]; if (th) open(th, pick); } };
+  if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "egg196", "top", function () {
+    const th = S.threads && S.threads[curT]; if (!th || !castOf(th).length) return "";
+    return '<button class="opt" data-e196open style="margin-bottom:8px"><span class="grow"><b>📇 ' + T("角色档案", "Character files") + '</b><br><small style="opacity:.65">' + T("秘密 · 彩蛋 · 买断角色卡", "Secrets · easter eggs · own the card") + '</small></span></button>';
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-e196open]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    try { closeSheet(); } catch (_) {}
+    setTimeout(() => open(th), 200);
+  }, true);
+})();
+
+/* ===== 2026-12-01 角色工作室也能放彩蛋（studio196）=====
+   老板：「只在专业模式里不行，很多用户自己会建角色卡，角色卡这边也要添上类似的内容。」
+   ⇒ 角色工作室的「模板」页最下面加「🥚 彩蛋」：标题、内容、价格、好感要求，最多 8 个；再加买断价。
+     跟角色一起存进 studio（发布到社区时一起带上），玩家在「📇 角色档案」里解锁，收入创作者和平台五五分（服务器 /api/promo op:'egg' 结算）。 */
+(function () {
+  "use strict";
+  if (typeof sdTplHTML !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const NEED = () => [T("不限", "Any"), T("熟起来", "Friendly"), T("暧昧", "Flirting"), T("摊牌", "Confession"), T("在一起", "Together")];
+  const css = document.createElement("style");
+  css.textContent = ".sd196{margin-top:4px}.sd196 .sd6egg{border:1px solid rgba(240,183,126,.3);border-radius:12px;padding:10px;margin:0 0 10px;background:rgba(240,183,126,.04)}.sd196 .sd6egg input,.sd196 .sd6egg textarea,.sd196 .sd6egg select{width:100%;box-sizing:border-box;margin:0 0 6px}"
+    + ".sd196 .sd6row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}.sd196 .sd6row input{width:72px!important;margin:0!important}.sd196 .sd6row select{width:auto!important;margin:0!important}.sd196 .sd6del{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.16);color:inherit;border-radius:8px;padding:4px 9px;font-size:12px}";
+  document.head.appendChild(css);
+  function html() {
+    if (!window.SD && typeof SD === "undefined") return "";
+    const sd = SD; if (!sd) return "";
+    const eg = Array.isArray(sd.eggs) ? sd.eggs : (sd.eggs = []);
+    return '<div class="sdsec">🥚 ' + T("彩蛋（玩家付钻解锁，收入你和平台五五分）", "Easter eggs (players unlock with diamonds — 50/50 with you)") + '</div>'
+      + '<div class="sd196"><p class="xs faint" style="margin:0 0 8px;line-height:1.5">' + T("只属于这个角色的隐藏内容：一段回忆、一封没寄出的信、手机里那张照片背后的故事……玩家在聊天里打开「📇 角色档案」能看到标题和价格，付钻后看全文。最多 8 个。", "Hidden content only this character has. Players see the title and price in 📇 Character files and pay to read it. Up to 8.") + '</p>'
+      + eg.map((e, k) => '<div class="sd6egg"><input data-sd196="' + k + ':title" maxlength="30" placeholder="' + E(T("标题（解锁前玩家能看到）", "Title (visible before unlocking)")) + '" value="' + E(e.title || "") + '">'
+        + '<textarea data-sd196="' + k + ':body" rows="3" maxlength="1500" placeholder="' + E(T("内容（付钻解锁后才看到）", "Content (after unlocking)")) + '">' + E(e.body || "") + '</textarea>'
+        + '<div class="sd6row" style="margin:0 0 8px">' + (e.media && e.media.url ? (e.media.type === "video" ? '<video src="' + E(e.media.url) + '" muted playsinline controls style="width:120px;border-radius:8px"></video>' : '<img src="' + E(e.media.url) + '" style="width:120px;border-radius:8px">') : '<span class="xs faint">' + T("可以配一张图片或一段视频（解锁后才看到）", "Add an image or a video (shown after unlocking)") + '</span>') + '<label class="sd6del" style="margin-left:0;cursor:pointer">' + (e.media && e.media.url ? T("换一个", "Replace") : T("＋ 上传图片 / 视频", "+ Image / video")) + '<input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" data-sd196up="' + k + '" style="display:none"></label>' + (e.media && e.media.url ? '<button class="sd6del" style="margin-left:0" data-sd196rm="' + k + '">' + T("去掉", "Remove") + '</button>' : "") + '</div>'
+        + '<div class="sd6row"><span>' + T("价格 💎", "Price 💎") + '</span><input type="number" min="1" max="50" data-sd196="' + k + ':price" value="' + E(e.price || 5) + '"><span>' + T("好感要求", "Needs") + '</span><select data-sd196="' + k + ':need">' + NEED().map((n, j) => '<option value="' + j + '"' + ((+e.need || 0) === j ? " selected" : "") + '>' + n + '</option>').join("") + '</select><button class="sd6del" data-sd196del="' + k + '">' + T("删除", "Delete") + '</button></div></div>').join("")
+      + (eg.length < 8 ? '<button class="btn btn-g btn-sm" data-sd196add="1">＋ ' + T("加一个彩蛋", "Add an egg") + '</button>' : "")
+      + '<div class="field" style="margin-top:10px"><label>' + T("买断价 💎（玩家一次解锁全部彩蛋，含以后新加的；留空 = 总价 6 折，最少 10）", "Buyout 💎 (all eggs incl. future ones; empty = 60% of total, min 10)") + '</label><input type="number" min="0" max="500" data-sd196="buyout" value="' + E(sd.buyout || "") + '" placeholder="' + E(T("自动", "Auto")) + '"></div></div>';
+  }
+  const TP = sdTplHTML;
+  sdTplHTML = function () { let h = TP.apply(this, arguments); try { h += html(); } catch (_) {} return h; };
+  const put = (x, v) => {
+    const sd = SD; if (!sd) return; sd.eggs = Array.isArray(sd.eggs) ? sd.eggs : [];
+    const f = x.dataset.sd196;
+    if (f === "buyout") { sd.buyout = Math.max(0, Math.min(500, Math.round(Number(v) || 0))) || ""; return; }
+    const [k, key] = f.split(":"); const e = sd.eggs[+k]; if (!e) return;
+    if (key === "price") e.price = Math.max(1, Math.min(50, Math.round(Number(v) || 1)));
+    else if (key === "need") e.need = Math.max(0, Math.min(4, Number(v) || 0));
+    else if (key === "title") e.title = String(v).slice(0, 30);
+    else if (key === "body") e.body = String(v).slice(0, 1500);
+  };
+  document.addEventListener("input", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
+  document.addEventListener("change", e => { const x = e.target.closest && e.target.closest("[data-sd196]"); if (x) put(x, x.value); });
+  /* 彩蛋配图 / 视频：跟 Pro 编辑器一样走 /api/pkg（图 ≤4MB；视频 ≤1 分钟、40MB，前 10 秒免费，之后每 10 秒 💎1） */
+  document.addEventListener("change", async e => {
+    const x = e.target.closest && e.target.closest("[data-sd196up]"); if (!x || typeof SD === "undefined" || !SD) return;
+    const k = +x.dataset.sd196up, file = x.files && x.files[0]; x.value = ""; if (!file) return;
+    const isVid = /^video\//.test(file.type || ""); if (!isVid && !/^image\//.test(file.type || "")) { try { toast(T("请选图片或视频文件", "Pick an image or a video")); } catch (_) {} return; }
+    let tk = ""; try { tk = cloudInfo().token || ""; } catch (_) {} if (!tk) { try { toast(T("请先登录", "Please sign in first")); } catch (_) {} return; }
+    try {
+      let sec = 0;
+      if (isVid) {
+        if (file.size > 40 * 1048576) throw new Error(T("视频不能超过 40MB", "Video must be under 40MB"));
+        sec = await new Promise(ok => { const v = document.createElement("video"); v.preload = "metadata"; v.onloadedmetadata = () => { ok(v.duration || 0); URL.revokeObjectURL(v.src); }; v.onerror = () => ok(0); v.src = URL.createObjectURL(file); });
+        if (!(sec > 0)) throw new Error(T("读不到视频时长，请换一个 mp4 文件", "Can't read the video length — try an mp4"));
+        if (sec > 60.5) throw new Error(T("视频最长 1 分钟", "Videos can be up to 1 minute"));
+      } else if (file.size > 4 * 1048576) throw new Error(T("图片不能超过 4MB", "Image must be under 4MB"));
+      try { toast(T("上传中…", "Uploading…")); } catch (_) {}
+      const slot = (isVid ? "VID_egg_" : "CG_egg_") + k + "_" + Date.now().toString(36);
+      const r = await fetch("/api/pkg?work=" + encodeURIComponent("studio_" + (SD.edit || "new")) + "&slot=" + encodeURIComponent(slot) + "&mime=" + encodeURIComponent(file.type) + "&name=" + encodeURIComponent(file.name) + (isVid ? "&sec=" + sec.toFixed(1) : ""), { method: "PUT", headers: { Authorization: "Bearer " + tk, "Content-Type": file.type }, body: file });
+      const j = await r.json().catch(() => ({})); const url = j.url || (j.asset && j.asset.url);
+      if (!r.ok || !url) throw new Error(j.error || r.status);
+      SD.eggs = Array.isArray(SD.eggs) ? SD.eggs : []; if (SD.eggs[k]) SD.eggs[k].media = { url, type: isVid ? "video" : "image" };
+      try { toast(T("已上传", "Uploaded")); } catch (_) {}
+      try { sdRender(1); } catch (_) {}
+    } catch (err) { try { toast(T("上传失败：", "Upload failed: ") + (err.message || err)); } catch (_) {} }
+  }, true);
+  document.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-sd196rm]"); if (!x || typeof SD === "undefined" || !SD) return;
+    e.preventDefault(); e.stopPropagation();
+    const g = (SD.eggs || [])[+x.dataset.sd196rm]; if (g) delete g.media;
+    try { sdRender(1); } catch (_) {}
+  }, true);
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("[data-sd196add],[data-sd196del]"); if (!a || typeof SD === "undefined" || !SD) return;
+    e.preventDefault(); e.stopPropagation();
+    SD.eggs = Array.isArray(SD.eggs) ? SD.eggs : [];
+    if (a.dataset.sd196add) SD.eggs.push({ title: "", body: "", price: 5, need: 0 }); else SD.eggs.splice(+a.dataset.sd196del, 1);
+    try { sdRender(1); } catch (_) {}
+  }, true);
+})();
+
+/* ===== 2026-12-01 手机经常「无法打开此网页」（perf197）=====
+   老板截图：iPhone Chrome 打开 miru.plus 经常是「无法打开此网页」那一页 —— 这是页面占内存太多被系统强制关掉，不是服务器挂了。
+   查到：① 每次打开都会下载并执行约 13.7MB 的脚本，其中旧版 36 部剧的五语全文包（content36_packs.js，5.7MB）在启动 8 秒后
+         会在后台自动加载，哪怕玩家根本不玩那些剧；
+         ② 手机本地存档约 4.4MB，接近浏览器 5MB 上限（iPhone 上更紧），其中约 1.8MB 是可以随时重新下载的缓存
+         （首页列表 miru_off94_v1、作品包素材 miru_pk180、人物卡 miru_leads165b），而且每次保存都要整段重写。
+   ⇒ ① 不再后台预加载 36 部旧剧的全文包：真正打开其中一部时才加载（原来的按需加载 PK36() 还在）。
+     ② 本地存档超过 2.4MB 时，先清掉上面三个缓存（下次打开会自动重新下载）；iPhone / iPad 上这三个缓存不再写进本地存档，
+        只在这次打开期间放在内存里。 */
+(function () {
+  "use strict";
+  /* ① 拦掉 content36_packs.js 的后台预加载（PK36() 的同步按需加载不经过这里） */
+  try {
+    const AC = Node.prototype.appendChild;
+    Node.prototype.appendChild = function (n) {
+      try { if (n && n.tagName === "SCRIPT" && /content36_packs\.js/.test(n.src || "") && !window.PACK36_FULL && !window.__pk36want) return n; } catch (_) {}
+      return AC.apply(this, arguments);
+    };
+  } catch (_) {}
+  /* ② 本地存档瘦身 */
+  const CACHE = ["miru_off94_v1", "miru_pk180", "miru_leads165b"];
+  const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const total = () => { let n = 0; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } } catch (_) {} return n; };
+  try {
+    if (IOS || total() > 2400000) CACHE.forEach(k => { try { localStorage.removeItem(k); } catch (_) {} });
+    if (IOS) {
+      const SI = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        if (this === window.localStorage && CACHE.includes(k)) return;
+        return SI.apply(this, arguments);
+      };
+    }
+  } catch (_) {}
+  try { track && track("perf197", { ios: IOS ? 1 : 0, ls: Math.round(total() / 1024) }); } catch (_) {}
+})();
+
+/* ===== 2026-12-01 「以你为主角的定制故事」（dream198）=====
+   老板转来一篇文章：很多女生用 AI 给自己写「以我为主角」的恋爱故事（文章里叫「定制春梦」），这是个大市场，要我们提供。
+   ⇒ 创作页最上面加一张卡「💭 定制我的故事」：写一句他是什么样的人、你们怎么认识，选一下基调，
+     一键生成一个只属于你的原创男主（或女主）+ 开场，直接进入一对一的故事，之后一直往下写。
+   规则：只做原创角色 —— 描述里如果是真实存在的人（明星、网红、现实里认识的人），AI 只取性格类型，换成原创名字和身份。
+   文章里女生们的吐槽，做成这个角色的默认规则：同一个小细节别反复提（冰美式）、名字和设定锁死、要求不要句句照搬、
+   他要有自己的脾气和情绪，不是无限包容。生成成功才扣钻（💎2）。 */
+(function () {
+  "use strict";
+  if (typeof sdNew !== "function" || typeof sdPublish !== "function" || typeof ask !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const PRICE = 2;
+  const LN = { zh: "Simplified Chinese", en: "English", ja: "Japanese", ko: "Korean", es: "Spanish" };
+  const lang = () => { try { return LN[CL()] || "English"; } catch (_) { return "English"; } };
+  const WHO = () => Z() ? ["冷脸霸总", "温柔竹马", "禁欲医生", "痞帅学长", "危险的黑道少主", "年下小狼狗", "冷淡的大学教授", "毒舌搭档"] : ["Cold CEO", "Childhood friend", "Reserved doctor", "Bad-boy senior", "Dangerous heir", "Younger puppy", "Aloof professor", "Sharp-tongued partner"];
+  const MEET = () => Z() ? ["多年后重逢", "公司新来的上司", "相亲认识", "他是我的保镖", "合租室友", "暗恋多年的人", "一次意外救了我", "前任回来了"] : ["Reunited after years", "My new boss", "A blind date", "He's my bodyguard", "Roommates", "My long-time crush", "He saved me once", "My ex is back"];
+  const TONE = () => [["sweet", T("甜", "Sweet")], ["push", T("拉扯暧昧", "Push & pull")], ["slow", T("慢热", "Slow burn")], ["angst", T("虐一点", "A bit of angst")]];
+  const DEF = "Keep it alive: don't keep bringing back the same small detail, prop or preference — mention such things only when they truly matter, and let old topics fade like real life. Names and established backstory never change. Never apply a style request mechanically to every line; vary how it shows. He has his own moods, pride, jealousy and limits — not endlessly accommodating.";
+
+  /* 生成的角色带 dream198 标记：给 AI 的角色卡里多一段「定制故事规则」 */
+  if (typeof castCard === "function") {
+    const CC = castCard;
+    castCard = function (th, cid) {
+      let s = CC.apply(this, arguments);
+      try { const c = ch(cid); if (c && c.dream198) s += " CUSTOM STORY RULES (the player designed this story with themself as the lead): " + DEF + (c.dream198.tone ? " Tone the player wants: " + c.dream198.tone + "." : ""); } catch (_) {}
+      return s;
+    };
+  }
+
+  const css = document.createElement("style");
+  css.textContent = ".dr198card{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:16px;border-radius:16px;border:1px solid rgba(255,143,177,.35);background:linear-gradient(135deg,rgba(255,143,177,.22),rgba(158,123,255,.16));color:inherit;text-align:left;cursor:pointer}.dr198card b{display:block;font-size:16px}.dr198card small{display:block;opacity:.8;font-size:12.5px;margin-top:3px;line-height:1.5}.dr198card i{font-style:normal;font-size:28px}.dr198card em{margin-left:auto;font-style:normal;opacity:.6}"
+    + ".dr198{display:block;width:100%}.dr198 h3{margin:2px 0 4px;font-size:18px}.dr198 .d8sub{font-size:12.5px;opacity:.7;margin:0 0 12px;line-height:1.55}.d8lab{font-size:13px;font-weight:700;margin:12px 0 6px}.dr198 textarea,.dr198 input{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;padding:10px;font:inherit;font-size:14px}.dr198 textarea{min-height:64px}"
+    + ".d8chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.d8chips button{padding:6px 11px;border-radius:99px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;font-size:12.5px}.d8chips button.on{background:rgba(255,143,177,.2);border-color:#FF8FB1;color:#FF8FB1}"
+    + ".d8seg{display:flex;gap:6px}.d8seg button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:transparent;color:inherit;font-size:13px}.d8seg button.on{background:rgba(158,123,255,.28);border-color:rgba(158,123,255,.7);font-weight:600}"
+    + ".d8go{width:100%;margin-top:14px;padding:14px;border-radius:14px;border:0;background:linear-gradient(90deg,#FF8FB1,#9E7BFF);color:#fff;font-size:16px;font-weight:800}.d8go[disabled]{opacity:.6}.d8note{font-size:11.5px;opacity:.55;margin-top:8px;line-height:1.5}";
+  document.head.appendChild(css);
+
+  let st = { who: "", meet: "", g: "m", tone: "push", me: "" };
+  function sheetHTML() {
+    let myName = ""; try { myName = (persona() || {}).name || ""; } catch (_) {}
+    return '<div class="dr198"><h3>💭 ' + T("定制我的故事", "My custom story") + '</h3><p class="d8sub">' + T("你是主角。写一句他是什么样的人、你们怎么认识，生成一个只属于你的原创角色和开场，之后想怎么写就怎么写。", "You're the lead. Describe who he is and how you met — we create an original character and an opening just for you.") + '</p>'
+      + '<div class="d8lab">' + T("TA 是", "They are") + '</div><div class="d8seg">' + [["m", T("他", "He")], ["f", T("她", "She")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("TA 是什么样的人", "What kind of person") + '</div><textarea data-d8="who" maxlength="300" placeholder="' + E(T("例：表面冷淡、说话很少的外科医生，只在我面前会笑；手很好看，生气时声音会变低", "e.g. a quiet surgeon who only smiles around me")) + '">' + E(st.who) + '</textarea>'
+      + '<div class="d8chips">' + WHO().map(x => '<button data-d8chip="who" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("你们怎么认识 / 现在是什么关系", "How you met / where things stand") + '</div><textarea data-d8="meet" maxlength="300" placeholder="' + E(T("例：高中坐我后排，毕业七年没联系，今天我去医院看病，接诊的是他", "e.g. he sat behind me in high school; seven years later he's my doctor")) + '">' + E(st.meet) + '</textarea>'
+      + '<div class="d8chips">' + MEET().map(x => '<button data-d8chip="meet" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("基调", "Tone") + '</div><div class="d8seg">' + TONE().map(([k, v]) => '<button data-d8tone="' + k + '" class="' + (st.tone === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("你在故事里的名字", "Your name in the story") + '</div><input data-d8="me" maxlength="20" placeholder="' + E(myName || T("留空就用你的昵称", "Leave empty to use your nickname")) + '" value="' + E(st.me) + '">'
+      + '<button class="d8go" data-d8go>' + T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE) + '</button>'
+      + '<p class="d8note">' + T("只生成原创角色：描述里如果是真实存在的人（明星、网红、身边认识的人），会换成原创的名字和身份。生成失败不扣钻。", "Original characters only: real people (celebrities, people you know) become original names and identities. No charge if it fails.") + '</p></div>';
+  }
+  const TONE_EN = { sweet: "sweet and warm", push: "push-and-pull, charged flirting", slow: "slow burn", angst: "a little angst before the sweetness" };
+  async function generate(d) {
+    const who = st.who.trim(), meet = st.meet.trim();
+    if (who.length < 2) { try { toast(T("先写一句 TA 是什么样的人", "Describe them first")); } catch (_) {} return; }
+    if ((S.keys || 0) < PRICE) { try { spend(PRICE, "dream198"); } catch (_) {} return; }
+    let myName = st.me.trim(); if (!myName) { try { myName = (persona() || {}).name || ""; } catch (_) {} }
+    const go = d.querySelector("[data-d8go]"); if (go) { go.disabled = true; go.textContent = T("正在为你写…（约 20 秒）", "Writing your story… (~20s)"); }
+    let r = null;
+    try {
+      r = await ask("Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
+        "\nThe player describes the love interest: \"" + who.slice(0, 300) + "\"" +
+        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"" +
+        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName ? " The player's name in the story: " + myName + "." : "") +
+        "\nIMPORTANT: if the description names or clearly points to a real, identifiable person (a celebrity, influencer, public figure, or someone the player knows in real life), do NOT use their name, likeness or identifying details — create an original character inspired only by the general personality type." +
+        "\nGive them a real flaw and their own wants; not a perfect, endlessly accommodating partner." +
+        "\nReturn JSON only: {\"name\":\"full name\",\"age\":30,\"role\":\"who they are, one line\",\"rel\":\"their relationship to the player, one line\",\"looks\":\"appearance, 1-2 sentences\",\"vibe\":\"personality and contradiction, 2 sentences\",\"tells\":\"3 small habits separated by ' / '\",\"style\":\"how they love, one line\",\"setting\":\"city · place where the story opens\",\"secret\":\"one secret they keep\",\"speech\":\"how they talk, one line\",\"opening\":\"the opening message: *a short action in asterisks* then what they say to the player, 2-4 sentences, ending on a hook\",\"callYou\":\"what they call the player\"}" +
+        "\nWrite every field in " + lang() + ".", { modelTier: "default", timeout: 40000, maxTokens: 1400 });
+    } catch (_) {}
+    if (!r || !r.name || !r.opening) { if (go) { go.disabled = false; go.textContent = T("再试一次 · 💎" + PRICE, "Try again · 💎" + PRICE); } try { toast(T("这次没写出来，没扣钻，再试一次", "Didn't work this time — no charge. Try again")); } catch (_) {} return; }
+    let ok = false; try { ok = spend(PRICE, "dream198"); } catch (_) {}
+    if (!ok) { if (go) { go.disabled = false; go.textContent = T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE); } return; }
+    const S2 = v => String(v == null ? "" : v).slice(0, 600);
+    try {
+      SD = { name: "", age: "", g: "m", callYou: "", role: "", rel: "", style: "", setting: "", looks: "", vibe: "", tells: "", secret: "", opening: "", gong: [], shou: [], pair: "bl", img: null, chat: [], step: 0, filled: {}, ver: 0, edit: null };
+      Object.assign(SD, { name: S2(r.name).slice(0, 30), age: String(Math.max(21, Math.min(45, parseInt(r.age) || 28))), g: st.g, role: S2(r.role), rel: S2(r.rel), looks: S2(r.looks), vibe: S2(r.vibe) + (r.speech ? (Z() ? " 说话方式：" : " How they talk: ") + S2(r.speech) : ""), tells: S2(r.tells), style: S2(r.style), setting: S2(r.setting), secret: S2(r.secret), opening: S2(r.opening), callYou: S2(r.callYou).slice(0, 20), chat: [], step: 99, filled: {} });
+      const before = new Set(Object.keys(S.mine.chars || {}));
+      try { closeSheet(); } catch (_) {}
+      sdPublish();
+      const id = Object.keys(S.mine.chars || {}).find(k => !before.has(k) && S.mine.chars[k].n === SD_nameOf(r));
+      const cid = id || Object.keys(S.mine.chars || {}).filter(k => !before.has(k))[0];
+      if (cid && S.mine.chars[cid]) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
+      try { track && track("dream198", { tone: st.tone, g: st.g }); } catch (_) {}
+      st = { who: "", meet: "", g: st.g, tone: st.tone, me: st.me };
+    } catch (e) { try { console.warn("[dream198]", e); toast(T("出了点问题，请再试一次", "Something went wrong — try again")); } catch (_) {} }
+  }
+  const SD_nameOf = r => String(r.name || "").slice(0, 30);
+  function open() {
+    sheet(sheetHTML(), d => {
+      d.querySelectorAll("[data-d8]").forEach(x => x.addEventListener("input", () => { st[x.dataset.d8] = x.value; }));
+      d.querySelectorAll("[data-d8g]").forEach(b => b.onclick = () => { st.g = b.dataset.d8g; d.querySelectorAll("[data-d8g]").forEach(x => x.classList.toggle("on", x === b)); });
+      d.querySelectorAll("[data-d8tone]").forEach(b => b.onclick = () => { st.tone = b.dataset.d8tone; d.querySelectorAll("[data-d8tone]").forEach(x => x.classList.toggle("on", x === b)); });
+      d.querySelectorAll("[data-d8chip]").forEach(b => b.onclick = () => {
+        const k = b.dataset.d8chip, ta = d.querySelector('[data-d8="' + k + '"]'); if (!ta) return;
+        const v = b.dataset.v; ta.value = ta.value.trim() ? ta.value.trim() + "，" + v : v; st[k] = ta.value; b.classList.add("on");
+      });
+      const go = d.querySelector("[data-d8go]"); if (go) go.onclick = () => generate(d);
+    });
+  }
+  window.DREAM198 = { open };
+  function paint() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    const sec = [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
+    if (!sec) return; const host = sec.closest(".sec"); const root = host && host.parentNode; if (!root || root.querySelector(".dr198card")) return;
+    const b = document.createElement("button"); b.className = "dr198card"; b.type = "button";
+    b.innerHTML = '<i>💭</i><span><b>' + T("定制我的故事", "My custom story") + '</b><small>' + T("你是主角 · 一句话描述 TA，生成只属于你的原创恋人和开场", "You're the lead — describe them in a line, get an original love interest and opening") + '</small></span><em>›</em>';
+    b.onclick = open;
+    root.insertBefore(b, root.firstChild);
+  }
+  if (typeof renderCreate === "function") {
+    const R = renderCreate;
+    renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} setTimeout(() => { try { paint(); } catch (_) {} }, 600); return r; };
+  }
+})();
+
+/* ===== 2026-12-01 成人内容那边完全不加载 AdSense（ads199）=====
+   AdSense 审核没过（「需要符合 AdSense 计划政策」），原因大概率是站里有 18+ 内容 —— AdSense 不允许广告出现在成人内容旁边。
+   老板定：成人内容那边完全不加载 AdSense。
+   ⇒ 「成人场景」= 正在看 / 玩的作品标了 18+（w.adult76 / w.adult）：剧情聊天、自由模式、作品详情页。
+     · 在成人场景里：AdSense 脚本不加载（等回到全年龄页面再加载）；页面上已有的广告位、自动广告、插页广告全部隐藏；
+       看广告领钻（adBreak）也不弹，直接按「广告没准备好」处理。
+     · 全年龄页面照常。 */
+(function () {
+  "use strict";
+  const isAdultW = w => !!(w && (w.adult76 || w.adult === true || w.adult76 === 1));
+  let lastW = null;
+  ["openStory", "storyPage"].forEach(fn => { try { const F = window[fn] || eval(fn); if (typeof F !== "function") return; const W = function (id) { lastW = id; return F.apply(this, arguments); }; try { eval(fn + " = W"); } catch (_) { window[fn] = W; } } catch (_) {} });
+  const visible = id => { const e = document.getElementById(id); return !!(e && !e.hidden && e.offsetParent !== null); };
+  function adultNow() {
+    try {
+      if (visible("s-chat")) {
+        const th = S.threads && S.threads[curT]; if (!th) return false;
+        if (isAdultW(wd(th.wid || (th.sim && th.sim.wid)))) return true;
+        const c = ch((th.cast || [])[0]); if (c && c.w && isAdultW(wd(c.w))) return true;
+        return false;
+      }
+      if ((visible("s-story") || visible("s-play")) && lastW && isAdultW(wd(lastW))) return true;
+    } catch (_) {}
+    return false;
+  }
+  window.__adultNow199 = adultNow;
+  /* 1) 成人场景里不插 AdSense 脚本；回到全年龄页面再补插 */
+  let pending = null;
+  try {
+    const AC = Node.prototype.appendChild;
+    Node.prototype.appendChild = function (n) {
+      try { if (n && n.tagName === "SCRIPT" && /adsbygoogle\.js/.test(n.src || "") && adultNow()) { pending = { host: this, n }; return n; } } catch (_) {}
+      return AC.apply(this, arguments);
+    };
+    setInterval(() => { try { if (pending && !adultNow()) { const p = pending; pending = null; AC.call(p.host, p.n); } } catch (_) {} }, 1500);
+  } catch (_) {}
+  /* 2) 成人场景里隐藏所有广告元素 */
+  const css = document.createElement("style");
+  css.textContent = "html.noads199 ins.adsbygoogle,html.noads199 .google-auto-placed,html.noads199 iframe[id^='aswift'],html.noads199 iframe[src*='googlesyndication'],html.noads199 iframe[src*='doubleclick'],html.noads199 [id^='google_ads_iframe'],html.noads199 .adsbygoogle-noablate{display:none!important;visibility:hidden!important}";
+  document.head.appendChild(css);
+  const tick = () => { try { document.documentElement.classList.toggle("noads199", adultNow()); } catch (_) {} };
+  setInterval(tick, 1000);
+  if (window.UI && typeof UI.add === "function") UI.add("ads199", tick);
+  /* 3) 成人场景里不弹看广告（插页 / 激励） */
+  const wrap = () => {
+    const B = window.adBreak; if (typeof B !== "function" || B.__ads199) return;
+    const W = function (o) {
+      if (adultNow()) { try { o && typeof o.adBreakDone === "function" && o.adBreakDone({ breakStatus: "notReady", breakType: o.type }); } catch (_) {} return; }
+      return B.apply(this, arguments);
+    };
+    W.__ads199 = 1; window.adBreak = W;
+  };
+  wrap(); setInterval(wrap, 3000);
+})();
+
+/* ===== 2026-12-01 用户反映「无法注册」（reg200）=====
+   截图：「创建账号」点了只提示「请先获取邮箱验证码」，可页面上根本没有验证码输入框和「发送验证码」按钮 —— 死循环，谁都注册不了。
+   查到：服务器已经开了邮箱验证（/api/auth?providers=1 → verify:true，注册必须带验证码），
+         但 App 里读到的是缓存的旧登录配置（没有 verify 这一项），所以从来不插验证码那一栏。
+   ⇒ 注册表单出现时（弹窗、切到「注册」页签、引导页最后一步都算），直接向服务器重新要一次最新配置；
+     需要验证码就补上「验证码」输入框和「发送验证码」按钮（发送、倒计时、注册时带上验证码，都沿用原来那套）。 */
+(function () {
+  "use strict";
+  if (typeof authSheet70 !== "function") return;
+  let prov = null, at = 0;
+  const fresh = () => { if (!prov || Date.now() - at > 5 * 60e3) { at = Date.now(); prov = fetch("/api/auth?providers=1", { cache: "no-store" }).then(r => r.json()).catch(() => null); } return prov; };
+  const lbl = k => { try { return typeof rc87 === "function" ? rc87(k) : (k === "send" ? "发送验证码" : ""); } catch (_) { return "发送验证码"; } };
+  const ph = () => { try { return au("code"); } catch (_) { return "验证码"; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s || ""); } };
+  function addCode() {
+    if (!document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+    fresh().then(p => {
+      if (!p || !p.verify) return;
+      const pw = document.querySelector("#au7p"); if (!pw || !document.querySelector("#au7n") || document.querySelector("#au7rc")) return;
+      pw.insertAdjacentHTML("afterend", '<div class="rc87"><input id="au7rc" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="' + ES(ph()) + '" class="up66i"><button class="btn btn-g" data-rc87="1">' + ES(lbl("send")) + '</button></div>');
+      try { track && track("reg200", { add: 1 }); } catch (_) {}
+    });
+  }
+  const A = authSheet70;
+  authSheet70 = function (mode) { const r = A.apply(this, arguments); if (mode === "register") { addCode(); setTimeout(addCode, 500); } return r; };
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#au7n") && !document.querySelector("#au7rc")) addCode(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  fresh();
+})();
+
+/* ===== 2026-12-01 新用户点「我已有帳號」提示「伺服器暫時連不上」（acct203）=====
+   原因：后台关掉了游客模式（guest_allowed=false，新设备不能先当游客），App 启动时建游客账号会被服务器拒绝（403 please sign in），
+         于是「已连上服务器」的标记一直是关的；点「我已有帳號 / 注册」时只看这个标记，就误报「伺服器暫時連不上」，新用户根本进不了登录页。
+   ⇒ 这两个按钮改成：服务器健康检查能通就直接打开登录 / 注册页（不再要求先有游客账号）；真的连不上才提示。 */
+(function () {
+  "use strict";
+  document.addEventListener("click", async e => {
+    const x = e.target.closest && e.target.closest('[data-acct69="login"],[data-acct69="register"]'); if (!x) return;
+    try { if (typeof CL0 !== "undefined" && CL0.on) return; } catch (_) { return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const m = x.dataset.acct69;
+    let ok = false;
+    try { const r = await fetch("/api/health", { cache: "no-store" }); const j = await r.json(); ok = r.ok && j && j.ok; } catch (_) {}
+    if (!ok) { try { toast(CL() === "zh" ? "服务器暂时连不上，请稍后再试" : "Can't reach the server right now — try again soon"); } catch (_) {} return; }
+    try { CL0.checked = false; } catch (_) {}
+    try { if (typeof authSheet70 === "function") authSheet70(m === "login" ? "login" : "register"); else acctSheet(m === "login" ? "login" : "register"); } catch (err) { try { acctSheet(m); } catch (_) {} }
+    try { track && track("acct203", { m }); } catch (_) {}
+  }, true);
+})();
+
+/* ===== 2026-12-01 老板：把引导页最下方的「我已有帳號」删掉（ob204）===== */
+(function () {
+  "use strict";
+  const css = document.createElement("style");
+  css.textContent = "#obLogin{display:none!important}";
+  document.head.appendChild(css);
+  const rm = () => { try { const b = document.getElementById("obLogin"); if (b) b.remove(); } catch (_) {} };
+  rm(); setInterval(rm, 1500);
+})();
+
+/* ===== 2026-12-01 老板：点「专业版」整页黑、像卡死（pro205）=====
+   专业版是一个单独的编辑器页面，用一层全屏黑底的框打开；框里的编辑器还没加载出来（或加载失败）时，用户只看到一整页黑，没有任何提示，也关不掉。
+   ⇒ 打开时黑底上显示「正在打开专业版…」和右上角「✕ 关闭」；编辑器画出来以后这些自动隐藏；
+     12 秒还没出来，就提示「打开得有点慢」，给「重新打开」和「关闭」两个按钮。 */
+(function () {
+  "use strict";
+  if (typeof window.openStudioPro !== "function") return;
+  const O = window.openStudioPro;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  window.openStudioPro = function () {
+    const r = O.apply(this, arguments);
+    try {
+      const d = document.getElementById("prox"); if (!d || d.querySelector(".pro205")) return r;
+      const f = d.querySelector("iframe"); if (f) { f.style.position = "relative"; f.style.zIndex = "1"; }
+      const ov = document.createElement("div"); ov.className = "pro205";
+      ov.style.cssText = "position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;font:15px system-ui,sans-serif;background:#0e0b14";
+      ov.innerHTML = '<div class="pro205s" style="width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#FF8FB1;animation:pro205 .9s linear infinite"></div><div class="pro205t">' + (Z() ? "正在打开专业版…" : "Opening Studio Pro…") + '</div><div class="pro205b" style="display:none;gap:10px"><button data-pro205="re" style="padding:10px 18px;border-radius:12px;border:0;background:#9E7BFF;color:#fff;font-size:14px">' + (Z() ? "重新打开" : "Retry") + '</button><button data-pro205="x" style="padding:10px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:14px">' + (Z() ? "关闭" : "Close") + '</button></div>';
+      const x = document.createElement("button"); x.textContent = "✕"; x.setAttribute("data-pro205", "x");
+      x.style.cssText = "position:absolute;top:10px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:16px";
+      if (!document.getElementById("pro205k")) { const k = document.createElement("style"); k.id = "pro205k"; k.textContent = "@keyframes pro205{to{transform:rotate(360deg)}}"; document.head.appendChild(k); }
+      d.append(ov, x);
+      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; return !!(b && (b.innerText || "").trim().length > 20); } catch (_) { return false; } };
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        if (!document.body.contains(d)) { clearInterval(iv); return; }
+        if (ready()) { clearInterval(iv); ov.remove(); x.style.display = "none"; return; }
+        if (Date.now() - t0 > 12000) { const t = ov.querySelector(".pro205t"); if (t) t.textContent = Z() ? "打开得有点慢，网络可能不太好" : "This is taking a while — the network may be slow"; const b = ov.querySelector(".pro205b"); if (b) b.style.display = "flex"; const s = ov.querySelector(".pro205s"); if (s) s.style.display = "none"; }
+      }, 300);
+      d.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-pro205]"); if (!b) return;
+        clearInterval(iv); d.remove();
+        if (b.dataset.pro205 === "re") setTimeout(() => window.openStudioPro(), 50);
+      });
+      try { track && track("pro205", { open: 1 }); } catch (_) {}
+    } catch (_) {}
+    return r;
+  };
+})();
+
+/* ===== 2026-12-01 长回复（沉浸）附「角色状态」栏（stat206）=====
+   老板：长回复要做成「角色状态栏」那种 —— 当前互动的角色、外在、身体、对玩家的好感度（带原因）、内心OS。
+         所有剧本、自由模式、用户自建作品、用户自建角色卡、快速 / 专业编辑器做出来的剧本都要有。
+   ⇒ 这些地方的聊天都走同一个 reply() / ask()，所以在这里统一加：
+     · 回复长度选「沉浸」时，让模型在同一次回复里多给一个 card206 字段（不多调一次模型、不扣钻）；
+     · 好感度数字用游戏里真实的好感值（th.love），模型只写「为什么是这个感觉」，前后不会对不上；
+     · 卡片存进那条消息（m.card206），翻聊天记录、重开 App 都还在；点标题可以折叠。
+     · 尺度跟作品本身的尺度走；亲密场景里角色的状态只写你情我愿，不写恐惧、痛苦、被强迫。 */
+(function () {
+  "use strict";
+  if (typeof ask !== "function" || typeof reply !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const on = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); } };
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : ""; } catch (_) { return ""; } };
+  const meName = () => { try { return me() || (Z() ? "你" : "you"); } catch (_) { return Z() ? "你" : "you"; } };
+  let cur = null, pend = null;
+  const RULE = () => [
+    'ALSO add one more top-level key to the same JSON: "card206":{"who":"<cast id of the character the player is mainly interacting with this turn>","outer":"...","body":"...","feel":"...","os":"..."} — a character status panel shown under the reply.',
+    "outer = how they look right now (expression, eyes, hair, clothes, posture), 1–2 vivid sentences.",
+    "body = their physical state right now (breath, heartbeat, temperature, tension, what their hands are doing), 1–2 sentences, matching this story's heat level.",
+    "feel = in a few words, how they feel about the player right now and why (no numbers).",
+    "os = their inner monologue, first person, raw and fragmented, may trail off with …… ; it may reveal what they would never say aloud, but never a secret they don't know yet.",
+    "Write it in the same language as the beats. In intimate moments the character's state always reflects willing, mutual desire — never fear, pain or being forced; if the character is upset, it shows the scene slowing down.",
+  ].join("\n");
+  const A0 = ask;
+  ask = async function (prompt, opts) {
+    let want = false;
+    try {
+      if (on() && typeof prompt === "string" && /"beats"\s*:/.test(prompt) && prompt.indexOf("card206") < 0) {
+        want = true;
+        prompt = prompt + "\n\nSTATUS PANEL — " + RULE();
+        opts = Object.assign({}, opts || {});
+        opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3300);
+        opts.timeout = Math.max(Number(opts.timeout) || 0, 45000);
+      }
+    } catch (_) { want = false; }
+    const r = await A0.call(this, prompt, opts);
+    try { if (want && r && r.card206 && typeof r.card206 === "object") pend = r.card206; } catch (_) {}
+    return r;
+  };
+  const R0 = reply;
+  reply = async function (th) {
+    cur = th; pend = null;
+    const n0 = (th && Array.isArray(th.msgs)) ? th.msgs.length : 0;
+    let ok;
+    try { ok = await R0.apply(this, arguments); }
+    finally {
+      try {
+        const c = pend; pend = null;
+        if (c && th && Array.isArray(th.msgs) && th.msgs.length > n0) {
+          let i = th.msgs.length - 1;
+          for (; i >= n0; i--) { const m = th.msgs[i]; if (m && m.who !== "me" && m.who !== "sys") break; }
+          if (i >= n0) {
+            let who = String(c.who || "");
+            if (!nm(who)) { try { who = (typeof mainOf === "function" ? mainOf(th) : "") || (th.cast || [])[0] || ""; } catch (_) { who = (th.cast || [])[0] || ""; } }
+            th.msgs[i].card206 = { who, outer: String(c.outer || "").slice(0, 300), body: String(c.body || "").slice(0, 300), feel: String(c.feel || "").slice(0, 120), os: String(c.os || "").slice(0, 300), love: Number((th.love || {})[who]) || 0 };
+            try { save(); } catch (_) {}
+            try { track && track("stat206", { ok: 1 }); } catch (_) {}
+            setTimeout(paint, 60);
+          }
+        }
+      } catch (_) {}
+      if (cur === th) cur = null;
+    }
+    return ok;
+  };
+
+  const css = document.createElement("style");
+  css.textContent = ".st206{margin:6px 12px 12px 46px;max-width:560px;border-radius:14px;background:rgba(250,250,253,.94);color:#1f2230;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:14px;line-height:1.75;overflow:hidden}"
+    + ".st206 .h{display:flex;align-items:center;gap:8px;padding:11px 16px 9px;font-weight:700;font-size:14.5px;border-bottom:1px solid rgba(40,50,90,.14);cursor:pointer;user-select:none}"
+    + ".st206 .h i{font-style:normal;margin-left:auto;font-weight:400;font-size:12px;opacity:.5}"
+    + ".st206 .b{padding:10px 16px 14px;display:flex;flex-direction:column;gap:4px}.st206 .b p{margin:0}.st206 .b b{font-weight:600;color:#4a3f8f}"
+    + ".st206 .lv{font-variant-numeric:tabular-nums;font-weight:700}.st206.cl .b{display:none}"
+    + ".st206 .os{color:#5b5f73;font-style:italic}";
+  document.head.appendChild(css);
+  const L = () => Z() ? { t: "角色状态", who: "当前主要互动的角色", outer: "外在", body: "身体", aff: "对{u}好感度", os: "内心OS", fold: "收起", open: "展开" }
+                      : { t: "Character status", who: "Interacting with", outer: "Looks", body: "Body", aff: "Affection for {u}", os: "Inner voice", fold: "hide", open: "show" };
+  const html = (c, mi) => {
+    const l = L(), n = nm(c.who) || c.who || "";
+    const row = (k, v, cls) => v ? '<p' + (cls ? ' class="' + cls + '"' : '') + '><b>' + ES(k) + (Z() ? "：" : ": ") + '</b>' + ES(v) + '</p>' : "";
+    return '<div class="st206" data-st206="' + mi + '"><div class="h">◈ ' + ES(l.t) + '<i>' + ES(l.fold) + '</i></div><div class="b">'
+      + row(l.who, n) + row(l.outer, c.outer) + row(l.body, c.body)
+      + '<p><b>' + ES(l.aff.replace("{u}", meName())) + (Z() ? "：" : ": ") + '</b><span class="lv">' + (Number(c.love) || 0) + '</span>' + (c.feel ? (Z() ? "（" : " (") + ES(c.feel) + (Z() ? "）" : ")") : "") + '</p>'
+      + row(l.os, c.os, "os") + '</div></div>';
+  };
+  function paint() {
+    try {
+      const box = document.getElementById("msgs"); if (!box) return;
+      const th = S.threads && S.threads[curT]; if (!th || !Array.isArray(th.msgs)) return;
+      box.querySelectorAll(".m-row[data-mi]").forEach(row => {
+        const mi = row.getAttribute("data-mi"), m = th.msgs[+mi];
+        if (!m || !m.card206) return;
+        let nx = row.nextElementSibling;
+        while (nx && !nx.classList.contains("m-row") && !nx.classList.contains("st206")) nx = nx.nextElementSibling;
+        if (nx && nx.classList.contains("st206") && nx.getAttribute("data-st206") === mi) return;
+        if (box.querySelector('.st206[data-st206="' + mi + '"]')) return;
+        row.insertAdjacentHTML("afterend", html(m.card206, mi));
+      });
+    } catch (_) {}
+  }
+  document.addEventListener("click", e => {
+    const h = e.target.closest && e.target.closest(".st206 .h"); if (!h) return;
+    const card = h.parentNode; card.classList.toggle("cl");
+    const i = h.querySelector("i"); if (i) i.textContent = card.classList.contains("cl") ? L().open : L().fold;
+  }, true);
+  /* 「回复长度」里说明一下：沉浸 = 长回复 + 角色状态栏 */
+  function hint() {
+    try {
+      document.querySelectorAll(".len190").forEach(b => {
+        let s = b.querySelector(".st206n");
+        if (!s) { s = document.createElement("small"); s.className = "st206n"; b.appendChild(s); }
+        const tx = on() ? (Z() ? "◈ 沉浸模式下，每次回复下面会附上「角色状态」：外在、身体、好感度、内心OS" : "◈ Immersive adds a character status panel under each reply") : "";
+        if (s.textContent !== tx) s.textContent = tx;
+      });
+    } catch (_) {}
+  }
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-len190]")) setTimeout(hint, 30); });
+  if (window.UI && typeof UI.add === "function") UI.add("stat206", () => { paint(); hint(); });
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); hint(); }, 150); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-01 专业版打开太慢（pro207）=====
+   老板：点「专业版」要转好几秒圈。
+   实测（桌面、美国机房）：从点下去到编辑器出来约 5.2 秒 ——
+     编辑器页面 0.3～1.7 秒 → 再下载 256KB 的编辑器程序 1.5～2.4 秒 → 解析运行 → 最后才出界面；
+     而且编辑器程序每次都要重新跟服务器确认一遍（服务器给的是 no-cache），国内网络每确认一次就是一个来回。
+   ⇒ 用户一进「创作」页，就在后台悄悄把编辑器页面、程序和样式先下好（只下一次，约 260KB）；
+     真点「专业版」时直接从缓存拿，基本只剩解析的时间。
+     （服务器那边同时把带版本号的编辑器文件改成长期缓存，见部署说明。） */
+(function () {
+  "use strict";
+  let done = false;
+  function warm() {
+    if (done) return; done = true;
+    try {
+      const c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ""))) return;
+    } catch (_) {}
+    fetch("/web/dist/index.html", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(h => {
+      const urls = []; h.replace(/(?:src|href)="(\/web\/dist\/assets\/[^"]+\.(?:js|css))"/g, (_, u) => { urls.push(u); return _; });
+      urls.forEach(u => {
+        if (document.querySelector('link[data-pro207="' + u + '"]')) return;
+        const l = document.createElement("link"); l.rel = "prefetch"; l.href = u; l.setAttribute("data-pro207", u);
+        if (/\.js$/.test(u)) l.as = "script"; else l.as = "style";
+        l.crossOrigin = "anonymous";
+        document.head.appendChild(l);
+        /* Safari 不认 prefetch：再用普通请求拉一次进缓存 */
+        try { fetch(u, { credentials: "same-origin", mode: "cors", priority: "low" }).catch(() => {}); } catch (_) {}
+      });
+      try { track && track("pro207", { warm: urls.length }); } catch (_) {}
+    }).catch(() => {});
+  }
+  const onCreate = () => { const s = document.querySelector("[data-cretopic]"); return !!(s && s.offsetParent !== null); };
+  try {
+    if (typeof renderCreate === "function") {
+      const R = renderCreate;
+      renderCreate = function () { const r = R.apply(this, arguments); setTimeout(warm, 800); return r; };
+    }
+  } catch (_) {}
+  /* 兜底：创作页已经可见、或者鼠标移到「专业版」按钮上，也先热起来 */
+  const iv = setInterval(() => { if (done) return clearInterval(iv); if (onCreate()) warm(); }, 1500);
+  document.addEventListener("pointerover", e => { const t = e.target; if (!done && t && t.closest && t.closest("[data-pro],[data-studio-pro],.pro-entry,[onclick*='openStudioPro']")) warm(); }, { passive: true });
+  document.addEventListener("touchstart", () => { if (!done && onCreate()) warm(); }, { passive: true });
+})();
+
+/* ===== 2026-12-02 「我的」页点「📖 我的故事」没反应（mys208）=====
+   老板截图：点「我的故事」那一栏毫无反应。
+   查到：那一栏原来只是一张统计卡（故事包数 / 结局数），本身不可点；而且只统计老的「故事包」，
+         官方剧、自建作品玩过的都不算，所以永远显示「0 个故事包」。
+   ⇒ 整张卡可点：打开「我的故事」列表 —— 玩过的每一部作品（按最近游玩排序）：封面、名字、第几章、上次时间，
+     「继续」回到原来的对话，「重新开始」从作品页重开；已拥有的故事包也列在里面。
+     卡片说明改成「玩过 N 部 · 已收集 M 个结局」。右边的 ✦ 按钮保持原样。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  const lang = () => { try { return CL(); } catch (_) { return "zh"; } };
+  const titleOf = (wid, th) => { let w = null; try { w = wd(wid); } catch (_) {} const t = w && (w.t || w.title || w.n); if (t && typeof t === "object") return t[lang()] || t.zh || t.en || (th && th.title) || wid; return t || (th && th.title) || wid; };
+  const coverOf = wid => { try { const w = wd(wid) || {}; return w.cover || w.img || w.poster || ""; } catch (_) { return ""; } };
+  function list() {
+    const by = {};
+    try { Object.values(S.threads || {}).forEach(th => { if (!th || !th.wid || !Array.isArray(th.msgs) || !th.msgs.length) return; const at = th.at || th.created || 0; if (!by[th.wid] || at > by[th.wid].at) by[th.wid] = { wid: th.wid, th, at }; }); } catch (_) {}
+    try { (typeof packWorlds === "function" ? packWorlds() : []).forEach(w => { if (owns(w.id) && !by[w.id]) by[w.id] = { wid: w.id, th: null, at: 0, pack: 1 }; }); } catch (_) {}
+    return Object.values(by).sort((a, b) => b.at - a.at);
+  }
+  const ago = at => { if (!at) return ""; const d = (Date.now() - at) / 1000; if (d < 3600) return Z() ? Math.max(1, Math.round(d / 60)) + " 分钟前" : Math.max(1, Math.round(d / 60)) + "m ago"; if (d < 86400) return Z() ? Math.round(d / 3600) + " 小时前" : Math.round(d / 3600) + "h ago"; return Z() ? Math.round(d / 86400) + " 天前" : Math.round(d / 86400) + "d ago"; };
+  const endN = () => { try { return Object.values(S.packs || {}).reduce((n, p) => n + Object.keys((p && p.end) || {}).length, 0); } catch (_) { return 0; } };
+  function open() {
+    const L = list();
+    const row = x => { const th = x.th, ch = th && ((th.pk && th.pk.ch) || th.ch), cv = coverOf(x.wid);
+      return '<div class="mys208r">' + (cv ? '<img src="' + ES(cv) + '" alt="" loading="lazy">' : '<div class="ph">📖</div>') +
+        '<div class="tx"><b>' + ES(titleOf(x.wid, th)) + '</b><small>' + [ch ? (Z() ? "第 " + ch + " 章" : "Ch. " + ch) : "", x.pack ? (Z() ? "已拥有" : "Owned") : "", ago(x.at)].filter(Boolean).join(" · ") + '</small></div>' +
+        '<div class="bt">' + (th ? '<button class="btn btn-sm" data-mys208c="' + ES(th.id) + '">' + (Z() ? "继续" : "Continue") + '</button>' : '') +
+        '<button class="btn btn-g btn-sm" data-mys208o="' + ES(x.wid) + '">' + (th ? (Z() ? "重新开始" : "Restart") : (Z() ? "打开" : "Open")) + '</button></div></div>'; };
+    const html = '<div class="mys208"><h3>📖 ' + (Z() ? "我的故事" : "My stories") + '</h3>' + (L.length ? L.map(row).join("") : '<p class="faint" style="padding:18px 0">' + (Z() ? "还没有玩过任何故事。去首页挑一部开始吧。" : "No stories yet. Pick one from Home to start.") + '</p>') + '</div>';
+    try { sheet(html); } catch (_) {}
+  }
+  const css = document.createElement("style");
+  css.textContent = ".me-packs{cursor:pointer}.mys208 h3{margin:4px 2px 12px;font-size:17px}.mys208r{display:flex;align-items:center;gap:12px;padding:10px 2px;border-top:1px solid rgba(255,255,255,.08)}.mys208r img,.mys208r .ph{width:48px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:rgba(255,255,255,.06);display:grid;place-items:center}.mys208r .tx{flex:1;min-width:0}.mys208r .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mys208r .tx small{opacity:.6;font-size:12px}.mys208r .bt{display:flex;gap:6px;flex:none}";
+  document.head.appendChild(css);
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const c = t.closest && t.closest("[data-mys208c]");
+    if (c) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openThread(c.getAttribute("data-mys208c")); } catch (_) {} return; }
+    const o = t.closest && t.closest("[data-mys208o]");
+    if (o) { e.preventDefault(); try { closeSheet(); } catch (_) {} try { openStory(o.getAttribute("data-mys208o")); } catch (_) {} return; }
+    const card = t.closest && t.closest(".me-packs");
+    if (card && !(t.closest("[data-units]") || t.closest(".rail2"))) { e.preventDefault(); e.stopPropagation(); open(); }
+  }, true);
+  function fix() {
+    try { document.querySelectorAll(".me-packs .grow p").forEach(p => { const n = list().length, m = endN(), key = n + "|" + m + "|" + lang(); if (p.dataset.mys208 === key) return; p.dataset.mys208 = key; p.textContent = Z() ? "玩过 " + n + " 部 · 已收集 " + m + " 个结局 ›" : n + " played · " + m + " endings ›"; }); } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("mys208", fix);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector(".me-packs")) fix(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 会议反馈：已发布作品不能再改 + 网页端重新登录后草稿丢失（fix210）=====
+   1) 「我的作品」每一行只有「分享」，没有编辑入口 ⇒ 创作者只能一遍遍重新上传（剧本二、剧本三…），同一个角色冒出好几个版本。
+      ⇒ 每一行加「✏️ 编辑」：
+         · 专业版做的（工程里记着 cloudId）→ 直接打开专业版里那个工程，改完点「🌐 更新已发布的作品」覆盖原作品，不会多出新作品；
+         · 剧本工坊做的 → 打开原工程；角色卡 → 打开角色工作室「打磨角色」；
+         · 这台设备上找不到工程（换了设备 / 清过浏览器）→ 从服务器上已发布的版本还原成专业版工程再打开，cloudId 不变，改完照样是更新原作品。
+      另外在「我的作品」上面列出「已发布到社区」的作品（服务器上的，含专业版发布的），每个都有「编辑」。
+   2) 网页端隔天重新登录，草稿箱的角色、上传的剧本、没写完的工程都不见了。
+      查到：· 登录时会用「账号里的进度」整个替换这台设备上的进度 —— 登录前在这台设备上做的草稿直接被盖掉；
+            · 专业版工程、剧本工坊的草稿只存在浏览器本地（localStorage），从来没有同步到账号。
+      ⇒ · 登录时先把本机的作品、角色、世界、草稿记下来，账号进度拉回来以后再合并回去（同一个按 id 去重，不覆盖账号里的）；
+        · 专业版 / 剧本工坊的草稿也随账号进度一起存到云端（大图另存、不放进去），在别的设备、隔天重新登录都能找回；
+        · 本地草稿有改动时（专业版里改了也算），30 秒内同步一次。 */
+(function () {
+  "use strict";
+  if (typeof stateForCloud !== "function" || typeof cloudPull !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const KEYS = ["miru_pro_v1", "miru.creator.v2.works", "miru.creator.v2.project", "miru.creator.v2.wizard"];
+  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
+  const strip = o => { if (!o || typeof o !== "object") return o; for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === "string" && v.length > 40000 && /^data:/.test(v)) o[k] = ""; else if (v && typeof v === "object") strip(v); } return o; };
+  const SFC = stateForCloud;
+  stateForCloud = function () {
+    const c = SFC.apply(this, arguments);
+    try {
+      const ls = {}; let tot = 0;
+      KEYS.forEach(k => { const v = lsGet(k); if (!v) return; const o = J(v); const s = o ? JSON.stringify(strip(o)) : v; if (tot + s.length > 600000) return; ls[k] = s; tot += s.length; });
+      c.ls210 = ls;
+    } catch (_) {}
+    return c;
+  };
+  function mergeLS(k, localV, cloudV) {
+    if (!cloudV) return localV; if (!localV) return cloudV;
+    const a = J(localV), b = J(cloudV); if (!a || !b) return localV;
+    if (k === "miru_pro_v1") {
+      const m = {}; (b.projects || []).concat(a.projects || []).forEach(p => { if (!p || !p.id) return; if (!m[p.id] || (p.updated || 0) >= (m[p.id].updated || 0)) m[p.id] = p; });
+      return JSON.stringify(Object.assign({}, b, a, { projects: Object.values(m).sort((x, y) => (y.updated || 0) - (x.updated || 0)) }));
+    }
+    if (k === "miru.creator.v2.works") {
+      const m = Object.assign({}, b); Object.keys(a).forEach(id => { const x = a[id], y = m[id]; const t = o => (o && (o.updated || o.at || (o.project && o.project.updated))) || 0; if (!y || t(x) >= t(y)) m[id] = x; });
+      return JSON.stringify(m);
+    }
+    return localV;
+  }
+  const CP = cloudPull;
+  cloudPull = async function () {
+    let snap = null;
+    try {
+      snap = JSON.parse(JSON.stringify({ works: S.works || [], mine: S.mine || null, crmap: S.crmap || null, personas: S.personas || [] }));
+      snap.art = {}; const ids = Object.keys((S.mine && S.mine.chars) || {}); ids.forEach(id => { if (S.art && S.art[id]) snap.art[id] = S.art[id]; });
+      snap.ls = {}; KEYS.forEach(k => { snap.ls[k] = lsGet(k); });
+    } catch (_) {}
+    const r = await CP.apply(this, arguments);
+    try {
+      if (snap) {
+        S.works = Array.isArray(S.works) ? S.works : [];
+        const have = new Set(S.works.map(w => w && w.id));
+        snap.works.slice().reverse().forEach(w => { if (w && w.id && !have.has(w.id)) S.works.unshift(w); });
+        if (snap.mine) { S.mine = S.mine || {}; Object.keys(snap.mine).forEach(k => { const lv = snap.mine[k]; if (lv && typeof lv === "object" && !Array.isArray(lv)) { S.mine[k] = S.mine[k] || {}; Object.keys(lv).forEach(id => { if (!(id in S.mine[k])) S.mine[k][id] = lv[id]; }); } else if (!(k in S.mine)) S.mine[k] = lv; }); }
+        if (snap.crmap) { S.crmap = S.crmap || {}; Object.keys(snap.crmap).forEach(k => { if (!(k in S.crmap)) S.crmap[k] = snap.crmap[k]; }); }
+        S.art = S.art || {}; Object.keys(snap.art).forEach(id => { if (!S.art[id]) S.art[id] = snap.art[id]; });
+        if (Array.isArray(snap.personas) && Array.isArray(S.personas)) { const pids = new Set(S.personas.map(p => p && p.id)); snap.personas.forEach(p => { if (p && p.id && !pids.has(p.id)) S.personas.push(p); }); }
+      }
+      const cl = S.ls210 || {}; delete S.ls210;
+      KEYS.forEach(k => { const v = mergeLS(k, snap && snap.ls ? snap.ls[k] : lsGet(k), cl[k]); if (v) lsSet(k, v); });
+      try { save(); } catch (_) {}
+      try { track && track("fix210", { merged: 1 }); } catch (_) {}
+    } catch (_) {}
+    return r;
+  };
+  try { if (S.ls210) { const cl = S.ls210; delete S.ls210; KEYS.forEach(k => { const v = mergeLS(k, lsGet(k), cl[k]); if (v) lsSet(k, v); }); } } catch (_) {}
+  let lastSig = "";
+  setInterval(() => {
+    try {
+      if (!CL0.on) return;
+      let sig = ""; KEYS.forEach(k => { const v = lsGet(k) || ""; sig += v.length + ":" + v.slice(-48) + "|"; });
+      if (sig !== lastSig) { lastSig = sig; save(); }
+    } catch (_) {}
+  }, 30000);
+  const proDB = () => J(lsGet("miru_pro_v1")) || { projects: [] };
+  function openPro(pid) { lsSet("miru_pro_open", pid); try { (window.openStudioPro || openStudioPro)(); } catch (_) { try { toast(Z() ? "专业版打不开，请稍后再试" : "Couldn't open Studio Pro"); } catch (__) {} } }
+  function fromPack(w) {
+    const pk = w.pack || {}, md = String(pk.script || "");
+    const parts = md.split(/^#\s*CHAPTER\s*\d+\s*[｜|]\s*/m).slice(1);
+    const chapters = parts.map(s => { const nl = s.indexOf("\n"); const t = (nl < 0 ? s : s.slice(0, nl)).trim(); let rest = nl < 0 ? "" : s.slice(nl + 1); const g = (rest.match(/^⟦GOAL\|([^|⟧]*)/m) || [])[1] || ""; rest = rest.replace(/^⟦(CHAR|GOAL)\|.*$/gm, "").trim(); return { t, goal: g, body: rest }; });
+    const base = { key: "lead", name: "", gender: "m", age: "28", identity: "", personality: "", speech: "", boundary: "", openingLine: "", looks: "", portrait: "" };
+    const cast = (pk.characters || []).map(c => Object.assign({}, base, c, { age: String((c && c.age) || "") }));
+    const A = Object.assign({}, pk.assets || {});
+    return { id: "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: w.title || "", hook: w.hook || "", premise: (pk.meta && pk.meta.premise) || "", you: (pk.meta && pk.meta.you) || "", orient: w.orient || "bg", lang: w.lang || "zh", langs: ["en"], tags: w.tags || [], cast: cast.length ? cast : [base], chapters: chapters.length ? chapters : [{ t: "", goal: "", body: md }], assets: A, cover: w.cover || A.cover || "", games: pk.games || [], tr: {}, cloudId: w.id, updated: Date.now() };
+  }
+  async function editWork(id) {
+    const db = proDB();
+    const p = (db.projects || []).find(x => x && x.cloudId === id);
+    if (p) return openPro(p.id);
+    const pid = Object.keys(S.crmap || {}).find(k => S.crmap[k] === id);
+    if (pid && typeof crOpenWork === "function") { try { return crOpenWork(pid, "pro"); } catch (_) {} }
+    try {
+      const wk = (S.works || []).find(w => w.id === id) || {};
+      let cid = null;
+      if (wk.kind === "char" && ch(id)) cid = id;
+      else { const w = wd(id); const cs = w && (w.cast || w.chars || []); if (Array.isArray(cs)) cid = cs.find(c => { const x = ch(c); return x && x.studio; }) || null; }
+      if (cid && typeof createStudio === "function") return createStudio(cid);
+    } catch (_) {}
+    try {
+      const r = await capi("/works?id=" + encodeURIComponent(id));
+      if (r && r.ok && r.j && r.j.pack && r.j.pack.script) {
+        const np = fromPack(r.j); db.projects = [np].concat(db.projects || []); lsSet("miru_pro_v1", JSON.stringify(db));
+        try { save(); } catch (_) {}
+        toast(Z() ? "已从发布的版本还原成工程，改完点「🌐 更新已发布的作品」就会覆盖原作品" : "Restored from the published version — edit, then tap “Update published work”");
+        return openPro(np.id);
+      }
+    } catch (_) {}
+    toast(Z() ? "这个作品在这台设备上没有可编辑的工程（可能是很早以前在别的设备上做的）" : "No editable project for this work on this device");
+  }
+  let mine = null, at = 0;
+  async function loadMine() { if (mine && Date.now() - at < 60000) return mine; at = Date.now(); try { const r = await capi("/works?mine=1"); mine = (r && r.ok && r.j && r.j.works) || []; } catch (_) { mine = mine || []; } return mine; }
+  const css = document.createElement("style");
+  css.textContent = ".pub210{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}.pub210 h4{margin:6px 2px 0;font-size:12.5px;opacity:.65;font-weight:600}.pub210 .card .row{gap:8px}";
+  document.head.appendChild(css);
+  const ES = s => { try { return esc(s); } catch (_) { return String(s == null ? "" : s); } };
+  function worksSec() {
+    let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
+    return [...document.querySelectorAll(".eyebrow")].find(e => { const x = (e.textContent || "").trim(); return x === w || /^(我的作品|我的作品|My works|My Works)$/.test(x); });
+  }
+  function paint() {
+    const local = new Set((S.works || []).map(w => w && w.id));
+    document.querySelectorAll("button[data-share]").forEach(b => {
+      const id = b.getAttribute("data-share"); if (!local.has(id)) return;
+      if (b.parentNode.querySelector("[data-wedit210]")) return;
+      const e = document.createElement("button"); e.className = "btn btn-sm"; e.setAttribute("data-wedit210", id); e.textContent = Z() ? "✏️ 编辑" : "✏️ Edit"; e.style.marginRight = "6px";
+      b.parentNode.insertBefore(e, b);
+    });
+    const sec = worksSec(); if (!sec || !mine) return;
+    const host = sec.closest(".sec"); if (!host) return;
+    const extra = mine.filter(w => w && !local.has(w.id));
+    const key = extra.map(w => w.id + w.status).join(",");
+    let box = host.parentNode.querySelector(".pub210");
+    if (box && box.dataset.k === key) return;
+    if (box) box.remove();
+    if (!extra.length) return;
+    box = document.createElement("div"); box.className = "pub210"; box.dataset.k = key;
+    const st = s => s === "live" ? (Z() ? "已公开" : "Public") : s === "private" ? (Z() ? "🔒 仅自己可见" : "🔒 Only me") : (Z() ? "审核中" : "In review");
+    box.innerHTML = '<h4>' + (Z() ? "已发布到社区" : "Published to the community") + '</h4>' + extra.map(w => '<div class="card"><div class="row"><div class="grow"><b>' + ES(w.title) + '</b><p class="xs faint" style="margin-top:3px">' + st(w.status) + ' · ' + (Z() ? (w.plays || 0) + " 次游玩" : (w.plays || 0) + " plays") + '</p></div><button class="btn btn-sm" data-wedit210="' + ES(w.id) + '">' + (Z() ? "✏️ 编辑" : "✏️ Edit") + '</button><button class="btn btn-g btn-sm" data-wopen210="' + ES(w.id) + '">' + (Z() ? "打开" : "Open") + '</button></div></div>').join("");
+    host.insertAdjacentElement("afterend", box);
+  }
+  document.addEventListener("click", e => {
+    const t = e.target, a = t.closest && t.closest("[data-wedit210]");
+    if (a) { e.preventDefault(); e.stopPropagation(); editWork(a.getAttribute("data-wedit210")); return; }
+    const o = t.closest && t.closest("[data-wopen210]");
+    if (o) { e.preventDefault(); e.stopPropagation(); try { openStory(o.getAttribute("data-wopen210")); } catch (_) {} }
+  }, true);
+  if (typeof renderCreate === "function") {
+    const R = renderCreate;
+    renderCreate = function () { const r = R.apply(this, arguments); try { paint(); } catch (_) {} loadMine().then(() => { try { paint(); } catch (_) {} }); return r; };
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("button[data-share]")) { try { paint(); } catch (_) {} if (!mine) loadMine().then(() => { try { paint(); } catch (_) {} }); } }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
