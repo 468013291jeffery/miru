@@ -9,7 +9,7 @@ const TR = require('./_transcript');
 const PAGE = q => { const size = Math.min(Math.max(Number(q.size) || 20, 1), 200), page = Math.max(Number(q.page) || 1, 1); return { size, page, off: (page - 1) * size }; };
 const like = s => '%' + String(s || '').replace(/[%_\\]/g, m => '\\' + m) + '%';
 const deny = (res) => L.bad(res, '没有权限 / forbidden', 403);
-const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub, ip: (u.seen_last || {}).ip || '', cc: (u.seen_last || {}).cc || '', dev: (u.seen_last || {}).dev || '', ua: (u.seen_last || {}).ua || '', first_ip: (u.seen_first || {}).ip || '' });
+const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub, ip: (u.seen_last || {}).ip || '', cc: (u.seen_last || {}).cc || L.geo((u.seen_last || {}).ip) || '', dev: (u.seen_last || {}).dev || '', ua: (u.seen_last || {}).ua || '', first_ip: (u.seen_first || {}).ip || '' });
 
 async function grant(sql, uid, n, reason) {
   await sql('INSERT INTO wallet (user_id, gems) VALUES ($1, 0) ON CONFLICT DO NOTHING', [uid]);
@@ -123,7 +123,16 @@ module.exports = L.wrap(async (req, res) => {
     const topWorks = await sql("SELECT id, title, author_name, plays, likes FROM works WHERE status='live' ORDER BY plays DESC LIMIT 5");
     const providers = await sql("SELECT coalesce(provider,'guest') AS provider, count(*)::int AS n FROM users WHERE status IS DISTINCT FROM 'deleted' GROUP BY 1");
     const langs = await sql("SELECT coalesce(lang,'?') AS lang, count(*)::int AS n FROM users GROUP BY 1 ORDER BY 2 DESC LIMIT 8");
-    return L.send(res, 200, { kpi: k, series, retention, funnel, topWorks, providers, langs, payTest: process.env.PAY_TEST === '1' });
+    /* 2026-12-02 · 用户地区分布（geo230）：每个用户第一次登录记下的 IP → 国家（老记录没有国家码的用本地 IP 库补），算占比；近 30 天新注册的单独算一份。 */
+    let geo = null;
+    try {
+      const rows = await sql("SELECT DISTINCT ON (e.user_id) e.user_id, e.props->>'ip' AS ip, e.props->>'cc' AS cc, u.created_at FROM events e JOIN users u ON u.id=e.user_id WHERE e.name='seen' AND u.status IS DISTINCT FROM 'deleted' ORDER BY e.user_id, e.at ASC");
+      const all = {}, d30 = {}; let known = 0, t30 = 0; const since = Date.now() - 30 * 864e5;
+      rows.forEach(r => { let c = String(r.cc || '').slice(0, 2).toUpperCase() || L.geo(r.ip); if (!c || c === 'ZZ') c = '?'; else known++; all[c] = (all[c] || 0) + 1; if (new Date(r.created_at).getTime() >= since) { d30[c] = (d30[c] || 0) + 1; t30++; } });
+      const list = o => Object.entries(o).map(([cc, n]) => ({ cc, n })).sort((a, b) => b.n - a.n);
+      geo = { total: rows.length, known, all: list(all), d30: list(d30), t30, db: L.geoReady() };
+    } catch (_) {}
+    return L.send(res, 200, { kpi: k, series, retention, funnel, topWorks, providers, langs, geo, payTest: process.env.PAY_TEST === '1' });
   }
 
   /* ---------- users ---------- */
