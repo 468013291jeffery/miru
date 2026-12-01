@@ -3158,3 +3158,45 @@
   css.textContent = ".card>.row:has(>[data-share]){flex-wrap:wrap;gap:8px}.card>.row:has(>[data-share])>.grow{flex:1 0 100%;min-width:0}.card>.row:has(>[data-share])>.btn{flex:0 0 auto}";
   document.head.appendChild(css);
 })();
+
+/* ===== 2026-12-02 AI 引导创作里找不到「仅自己可见」（priv215）=====
+   老板截图：AI 引导创作里没看到私密发布的勾选框。
+   查到：AI 引导创作是一层单独的编辑器页面（iframe），priv190 只在 App 主页面里找「发布到 MIRU」按钮，
+         编辑器里的「🚀 发布到 MIRU」「发布并开始玩」按钮上方就没有勾选框（勾了也能生效，只是看不到入口）。
+   ⇒ 编辑器打开后，在它里面的发布按钮上方同样加「🔒 仅自己可见」勾选框，和主页面共用同一个设置；
+     发布请求是从主页面发出去的，priv190 会按这个设置带上 private:true。 */
+(function () {
+  "use strict";
+  const K = "miru_pub_private";
+  const on = () => { try { return localStorage.getItem(K) === "1"; } catch (_) { return false; } };
+  const set = v => { try { localStorage.setItem(K, v ? "1" : "0"); } catch (_) {} };
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const RX = /(发布到 ?MIRU|發布到 ?MIRU|发布并开始玩|發布並開始玩|Publish to MIRU)/i;
+  function inject(doc) {
+    try {
+      if (!doc.getElementById("priv215css")) { const s = doc.createElement("style"); s.id = "priv215css"; s.textContent = ".priv215{display:flex;gap:8px;align-items:flex-start;margin:10px 0 8px;font-size:13px;line-height:1.5;opacity:.92;cursor:pointer;text-align:left;color:inherit}.priv215 input{margin-top:3px;flex:none}"; (doc.head || doc.documentElement).appendChild(s); }
+      doc.querySelectorAll("button").forEach(b => {
+        if (b.dataset.priv215) return;
+        if (!RX.test((b.textContent || "").trim())) return;
+        const prev = b.previousElementSibling; if (prev && prev.classList && prev.classList.contains("priv215")) { b.dataset.priv215 = "1"; return; }
+        b.dataset.priv215 = "1";
+        const lab = doc.createElement("label"); lab.className = "priv215";
+        const cb = doc.createElement("input"); cb.type = "checkbox"; cb.checked = on();
+        cb.onchange = () => { set(cb.checked); doc.querySelectorAll(".priv215 input").forEach(x => { x.checked = cb.checked; }); };
+        const sp = doc.createElement("span");
+        sp.textContent = Z() ? "🔒 仅自己可见（私密发布，方便测试；别人在首页、发现、搜索里都看不到）" : "🔒 Only me (private publish for testing — hidden from Home, Discover and Search)";
+        lab.append(cb, sp);
+        b.parentNode && b.parentNode.insertBefore(lab, b);
+      });
+    } catch (_) {}
+  }
+  const seen = new WeakSet();
+  setInterval(() => {
+    try {
+      const f = document.querySelector("#crx iframe"); if (!f) return;
+      const doc = f.contentDocument; if (!doc || !doc.body) return;
+      inject(doc);
+      if (!seen.has(doc)) { seen.add(doc); let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => inject(doc), 250); }).observe(doc.body, { childList: true, subtree: true }); }
+    } catch (_) {}
+  }, 1200);
+})();
