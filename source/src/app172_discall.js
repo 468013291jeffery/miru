@@ -4883,7 +4883,7 @@
 (function () {
   "use strict";
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
-  try { if (window.I18N) { I18N.zh && (I18N.zh["st6.tip"] = "例：*推开门*「你还好吗？」（他好虚弱）—— 可以混着写"); I18N.en && (I18N.en["st6.tip"] = "e.g. *opens the door* \"You okay?\" (he looks so weak) — mix freely"); } } catch (_) {}
+  try { if (typeof I18N !== "undefined") { I18N.zh && (I18N.zh["st6.tip"] = "例：*推开门*「你还好吗？」（他好虚弱）—— 可以混着写"); I18N.en && (I18N.en["st6.tip"] = "e.g. *opens the door* \"You okay?\" (he looks so weak) — mix freely"); } } catch (_) {}
   const RX = /\*[^*\n]+\*|✱[^✱\n]+✱|（[^）\n]*）|\([^)\n]*\)|「[^」\n]*」|“[^”\n]*”/g;
   const kindOf = tok => { const a = tok.charAt(0); return a === "*" || a === "✱" ? "act" : a === "（" || a === "(" ? "think" : "say"; };
   const PAIRS = [["「", "」"], ["*", "*"], ["（", "）"], ["“", "”"]];
