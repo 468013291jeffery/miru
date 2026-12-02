@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="998c75bcb8bf 2026-12-02T11:13Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="0d125262ac01 2026-12-02T12:49Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -40390,6 +40390,110 @@ window.JOURNEY_RUNTIME={configure,finish};
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.PHASE242 = { rule, apply, graph, rollTo, N };
+})();
+
+/* ===== 2026-12-02 模拟器打不开 + 角色主页（char243）=====
+   老板（截图）：模拟器「我的测试」点开提示「这部剧的角色还没准备好，请先开始一次剧本模式」。
+   查到：模拟器作品装到本机时，只有剧本里「开口说过话」的人会被建成角色；模拟器的开场剧本里预设角色还没说话，
+         所以世界里只有一个「主角」，自由模式一个角色都找不到。
+   ⇒ 进模拟器前，按作者在工坊里填的预设角色（名字、性别、年龄、介绍、人设、头像）把角色补建出来，再开局；不用先玩剧本模式。
+   二期补全 · 角色主页（Character + Moment）：「👥 局中人物」里点一个人 → 角色主页：头像、介绍、对你的好感 / 戒备、此刻的样子和内心OS、
+         TA 知道的事（独立记忆）、TA 和其他角色的关系、TA 发过的动态（可以直接回复），底部「私聊 TA」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const x0 = s => ({ en: String(s || ""), zh: String(s || "") });
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const isMe = c => !c || /^(主角|你|我|you|lead)$/i.test(String(c.n || "").trim());
+  function realCast(w) { return (w.cast || []).filter(id => { try { const c = ch(id); return c && !isMe(c); } catch (_) { return false; } }); }
+  async function ensureCast(wid) {
+    const w = wd(wid); if (!w) return false;
+    const sp = (w.pack && w.pack.sim) || w.sim240; if (!sp || sp.kind !== "sim") return true;
+    if (realCast(w).length) return true;
+    let chars = sp._chars, assets = sp._assets || {};
+    if (!chars && w.community) { try { const r = await capi("/works?id=" + encodeURIComponent(w.community)); if (r && r.ok && r.j.pack) { chars = r.j.pack.characters || []; assets = r.j.pack.assets || {}; } } catch (_) {} }
+    chars = (chars || []).filter(c => c && c.name);
+    if (!chars.length && Array.isArray(sp.chars)) chars = sp.chars.map(c => ({ key: c.key, name: c.name }));
+    if (!chars.length) return false;
+    const now = Date.now(), pal = [["#C98A6B", "#1B1520"], ["#7A63C9", "#141024"], ["#5E9E96", "#13212A"]];
+    const appearKeys = new Set((sp.chars || []).filter(c => c.appear !== false).map(c => c.key));
+    w.cast = (w.cast || []).slice(); w.leads = (w.leads || []).slice();
+    chars.slice(0, 12).forEach((c, i) => {
+      const id = "u" + (now + i + 1); if (S.mine.chars[id]) return;
+      S.mine.chars[id] = { n: c.name, age: Number(c.age) || 24, g: c.gender === "f" ? "f" : "m", h: "", w: wid, pal: pal[i % 3], a: "charm", v: { pitch: 1, rate: 1 }, by: "@creator",
+        role: x0(c.identity || ""), looks: x0(""), vibe: x0(c.personality || ""), tells: { en: [], zh: [] }, twist: x0(""), likes: x0(""), secret: x0(""), pitch: x0(""), solo: x0("…"), sim243: 1 };
+      const av = c.portrait || assets["char_" + (c.key || ("c" + (i + 1)))]; if (av) { try { S.art[id] = av; } catch (_) {} }
+      w.cast.push(id); if (!appearKeys.size || appearKeys.has(c.key)) w.leads.push(id);
+    });
+    try { save(); } catch (_) {}
+    try { track && track("char243", { n: chars.length }); } catch (_) {}
+    return realCast(w).length > 0;
+  }
+  /* 进模拟器前先补角色 */
+  function wrapPick() {
+    const SIM = window.SIM184; if (!SIM || typeof SIM.pick !== "function" || SIM.pick.__c243) return;
+    const P0 = SIM.pick;
+    const f = async function (wid) { const args = arguments, self = this; try { await ensureCast(wid); } catch (_) {} return P0.apply(self, args); };
+    f.__c243 = 1; SIM.pick = f;
+  }
+  setInterval(wrapPick, 1000); wrapPick();
+  /* 以后新装的模拟器作品：把预设角色资料一起留下（不用再联网取） */
+  if (typeof capi === "function") {
+    const C0 = capi;
+    capi = async function (path) {
+      const r = await C0.apply(this, arguments);
+      try { if (/^\/works\?id=/.test(String(path || "")) && r && r.ok && r.j && r.j.pack && r.j.pack.sim && r.j.pack.sim.kind === "sim") { r.j.pack.sim._chars = r.j.pack.characters || []; r.j.pack.sim._assets = r.j.pack.assets || {}; } } catch (_) {}
+      return r;
+    };
+  }
+  window.MIRU_ENSURECAST243 = ensureCast;
+
+  /* ---------- 角色主页 ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".cp243 .hd{display:flex;gap:12px;align-items:center}.cp243 .hd .av{flex:0 0 64px}.cp243 .hd b{font-size:18px}.cp243 .tg{font-size:12px;opacity:.65}"
+    + ".cp243 .sec{font-weight:700;font-size:13.5px;margin:12px 0 4px}.cp243 .kv{font-size:13px;line-height:1.6;margin:3px 0}.cp243 .kv b{opacity:.65;font-weight:600;margin-right:6px}"
+    + ".cp243 .mo{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin:6px 0;font-size:13.5px;line-height:1.6}.cp243 .mo small{display:block;opacity:.55;font-size:11.5px;margin-top:4px}.cp243 .mo .c{font-size:12.5px;opacity:.8;margin-top:4px}"
+    + ".s229p .card h4[data-cp243]{cursor:pointer}.s229p .card h4[data-cp243]::after{content:' ›';opacity:.5}";
+  document.head.appendChild(css);
+  function page(id) {
+    const th = S.threads && S.threads[curT]; let c = null; try { c = ch(id); } catch (_) {} if (!c) return;
+    const L = o => { try { return typeof Lz === "function" ? Lz(o) : (o && (o.zh || o.en)) || ""; } catch (_) { return ""; } };
+    const s = (th && th.s229 && th.s229.chars && th.s229.chars[id]) || {}, s240 = (th && th.s240) || {}, n242 = (th && th.n242) || { rel: {} };
+    const knows = ((s240.knows || {})[id] || []).slice(-6);
+    const rel = Object.keys(n242.rel || {}).filter(k => k.split("|").includes(id)).map(k => { const [a, b] = k.split("|"), r = n242.rel[k]; return (a === id ? T("对 ", "→ ") + nm(b) : nm(a) + T(" 对TA", " → them")) + "：" + r.label + "（" + (r.warm > 0 ? "+" : "") + r.warm + "）"; });
+    const moms = (S.cmoms || []).filter(p => p.who === id).slice(0, 5);
+    const cv = (s240.cv || {})[id] || {};
+    const h = '<div class="stack cp243" style="gap:4px"><div class="hd">' + (typeof avatar === "function" ? avatar(id, 64) : "") + '<div><b>' + E(c.n) + '</b><div class="tg">' + E([L(c.role), c.age ? c.age + T("岁", "") : ""].filter(Boolean).join(" · ")) + "</div></div></div>"
+      + (L(c.vibe) ? '<div class="kv" style="opacity:.8">' + E(L(c.vibe).slice(0, 140)) + "</div>" : "")
+      + (th && th.s229 ? '<div class="sec">' + T("对你", "Toward you") + '</div><div class="kv"><b>' + T("好感", "Affection") + "</b>" + (s.aff == null ? "—" : s.aff) + "　<b>" + T("戒备", "Wariness") + "</b>" + (s.guard == null ? "—" : s.guard) + Object.keys(cv).map(k => "　<b>" + E(k) + "</b>" + E(cv[k])).join("") + "</div>" : "")
+      + (s.outfit || s.now || s.os ? '<div class="sec">' + T("此刻", "Right now") + "</div>" + (s.outfit ? '<div class="kv"><b>' + T("穿着", "Wearing") + "</b>" + E(s.outfit) + "</div>" : "") + (s.now ? '<div class="kv"><b>' + T("在做", "Doing") + "</b>" + E(s.now) + "</div>" : "") + (s.os ? '<div class="kv"><b>' + T("内心OS", "Thinking") + "</b><i>" + E(s.os) + "</i></div>" : "") : "")
+      + (knows.length ? '<div class="sec">' + T("TA 知道的事", "What they know") + "</div>" + knows.map(k => '<div class="kv">· ' + E(k) + "</div>").join("") : "")
+      + (rel.length ? '<div class="sec">' + T("TA 和别人的关系", "Their relationships") + "</div>" + rel.map(k => '<div class="kv">' + E(k) + "</div>").join("") : "")
+      + '<div class="sec">' + T("动态", "Moments") + "</div>" + (moms.length ? moms.map(p => '<div class="mo">' + E(p.txt) + (p.cm || []).slice(0, 2).map(x => '<div class="c"><b>' + E(nm(x.who)) + "</b>：" + E(x.txt) + (x.re ? "　↳ " + E(x.re.txt) : "") + "</div>").join("") + "<small>" + new Date(p.at).toLocaleString() + "</small></div>").join("") + '<button class="btn btn-g btn-sm" data-cp243moms="1">' + T("去动态里回复 TA", "Reply in Moments") + "</button>" : '<div class="kv" style="opacity:.6">' + T("剧情里发生大事时，TA 会发动态。", "They post when something big happens.") + "</div>")
+      + (typeof newThread === "function" ? '<button class="btn btn-p btn-block" style="margin-top:10px" data-cp243dm="' + E(id) + '">💬 ' + T("私聊 TA", "Message them") + "</button>" : "") + "</div>";
+    try { sheet(h); } catch (_) {}
+    try { track && track("char243_page", {}); } catch (_) {}
+  }
+  window.MIRU_CHARPAGE243 = page;
+  function mark() {
+    try {
+      const th = S.threads && S.threads[curT]; if (!th || !th.sim) return;
+      const p = document.querySelector(".sheet .s229p"); if (!p || p.dataset.c243) return;
+      if (!/👥/.test((p.querySelector("h3") || {}).textContent || "")) return; p.dataset.c243 = "1";
+      p.querySelectorAll(".card h4").forEach(h4 => { const n = (h4.textContent || "").split("·")[0].trim(); const id = (th.cast || []).find(x => nm(x) === n); if (id) h4.setAttribute("data-cp243", id); });
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if ((x = t.closest("[data-cp243]"))) { e.preventDefault(); e.stopPropagation(); const id = x.getAttribute("data-cp243"); try { closeSheet(); } catch (_) {} setTimeout(() => page(id), 120); return; }
+    if (t.closest("[data-cp243moms]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { chatSeg = "moments"; show("s-main"); renderTab("chats"); } catch (_) {} return; }
+    if ((x = t.closest("[data-cp243dm]"))) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} try { const cid = x.getAttribute("data-cp243dm"); const t2 = (typeof dmThread96 === "function") ? dmThread96(cid) : (S.threads["c:" + cid] || newThread("solo", cid)); save(); openThread(t2.id); } catch (_) {} }
+  }, true);
+  if (window.UI && typeof UI.add === "function") UI.add("char243", mark);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mark(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
