@@ -30,6 +30,7 @@
 .kpi{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #eceef1}.kpi .l{font-size:12px;color:#8a8f99}.kpi .v{font-size:24px;font-weight:700;margin-top:4px}.kpi .s{font-size:12px;color:#8a8f99;margin-top:2px}
 .kpi.warn .v{color:#e6a23c}.kpi.alert .v{color:#f56c6c}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.gt{border-collapse:collapse;font-size:12.5px;min-width:100%}.gt th,.gt td{border:1px solid #eceef1;padding:5px 8px;text-align:center;white-space:nowrap}.gt th{background:#f7f8fa;font-weight:600}.gt td.na{background:#fafafa}.gt tr.avg td{font-weight:700;background:#f7f8fa}
 .panel{background:#fff;border-radius:10px;border:1px solid #eceef1;padding:14px 16px;margin-bottom:12px}.panel h3{margin:0 0 10px;font-size:15px}
 .chart{height:280px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -72,6 +73,7 @@ pre.json{white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:aut
       <el-menu :default-active="route" :collapse="collapsed" @select="go" :default-openeds="['content','money','ops','sys']">
         <el-menu-item index="dashboard" v-if="can('dashboard')"><el-icon><DataAnalysis /></el-icon><template #title>数据看板</template></el-menu-item>
         <el-menu-item index="studio" v-if="can('scripts')"><el-icon><EditPen /></el-icon><template #title>剧本生产</template></el-menu-item>
+        <el-menu-item index="growth" v-if="can('orders')"><el-icon><TrendCharts /></el-icon><template #title>留存与 ROI</template></el-menu-item>
         <el-menu-item index="users" v-if="can('users')"><el-icon><User /></el-icon><template #title>用户管理</template></el-menu-item>
         <el-sub-menu index="content" v-if="can('works')||can('assets')||can('reports')">
           <template #title><el-icon><Checked /></el-icon><span>内容审核</span></template>
@@ -396,6 +398,129 @@ const Users = {
   </el-dialog>`,
 };
 
+const CHN = { unknown: '未知（归因上线前注册）', direct: '直接访问', search: '搜索引擎（自然）', social: '社交平台（自然）', referral: '其他网站引荐', android: '安卓应用', ios: 'iOS 应用' };
+const chName = c => CHN[c] || c;
+const pct = v => v == null ? '—' : (v * 100).toFixed(v >= 0.1 || v === 0 ? 1 : 2) + '%';
+const heat = (v) => { if (v == null) return {}; const a = Math.min(1, v / 0.6); return { background: 'rgba(238,111,151,' + (0.08 + a * 0.62).toFixed(2) + ')', color: a > 0.6 ? '#fff' : '' }; };
+const Growth = {
+  setup() {
+    const f = reactive({ days: 30, channel: '', platform: '' });
+    const d = ref(null), loading = ref(false), tab = ref('ret'), c1 = ref(), c2 = ref(), c3 = ref();
+    const sp = reactive({ day: new Date().toISOString().slice(0, 10), channel: '', campaign: '', cost: null, installs: null, note: '', bulk: '' });
+    async function load() {
+      loading.value = true;
+      try { d.value = await api('growth', { query: { days: f.days, channel: f.channel, platform: f.platform } }); await nextTick(); draw(); } finally { loading.value = false; }
+    }
+    function draw() {
+      const g = d.value; if (!g) return;
+      chart(c1.value, { tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : (v * 100).toFixed(1) + '%' }, grid: { left: 46, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: g.curve.map(x => 'D' + x.k) }, yAxis: { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }, series: [{ name: '留存率', type: 'line', smooth: true, areaStyle: { opacity: 0.12 }, data: g.curve.map(x => x.rate), itemStyle: { color: '#EE6F97' } }] });
+      chart(c2.value, { tooltip: { trigger: 'axis' }, legend: { data: ['DAU', 'WAU', 'MAU', '粘性 DAU/MAU'] }, grid: { left: 46, right: 46, top: 34, bottom: 28 }, xAxis: { type: 'category', data: g.stick.map(x => x.day.slice(5)) }, yAxis: [{ type: 'value' }, { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }], series: [{ name: 'DAU', type: 'line', data: g.stick.map(x => x.dau) }, { name: 'WAU', type: 'line', data: g.stick.map(x => x.wau) }, { name: 'MAU', type: 'line', data: g.stick.map(x => x.mau) }, { name: '粘性 DAU/MAU', type: 'line', yAxisIndex: 1, lineStyle: { type: 'dashed' }, data: g.stick.map(x => x.mau ? +(x.dau / x.mau).toFixed(4) : null) }] });
+      const ks = g.LTVK.filter(k => g.ltvAvg[k] != null);
+      chart(c3.value, { tooltip: { trigger: 'axis', valueFormatter: v => money(v) }, grid: { left: 56, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: ks.map(k => 'D' + k) }, yAxis: { type: 'value', axisLabel: { formatter: v => money(v) } }, series: [{ name: '人均累计收入 LTV', type: 'bar', data: ks.map(k => Math.round(g.ltvAvg[k] * 100) / 100), itemStyle: { color: '#7c6cf0' } }] });
+    }
+    async function addSpend() {
+      if (!sp.channel || sp.cost == null) return ElMessage.warning('请填渠道和花费');
+      await api('growth', { body: { op: 'spend_add', day: sp.day, channel: sp.channel.trim(), campaign: sp.campaign, cost: sp.cost, installs: sp.installs, note: sp.note } });
+      ElMessage.success('已保存'); sp.cost = null; sp.installs = null; sp.note = ''; load();
+    }
+    async function addBulk() {
+      const rows = sp.bulk.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => l.split(/[,\t，]/).map(x => x.trim())).filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a[0])).map(a => ({ day: a[0], channel: a[1], cost: Number(a[2]), campaign: a[3] || '', installs: Number(a[4]) || undefined }));
+      if (!rows.length) return ElMessage.warning('没有读到有效的行，格式：日期,渠道,花费,广告系列(可空),安装数(可空)');
+      const j = await api('growth', { body: { op: 'spend_add', rows } }); ElMessage.success('已导入 ' + j.n + ' 行'); sp.bulk = ''; load();
+    }
+    async function delSpend(id) { await ElMessageBox.confirm('删除这条花费记录？', '删除', { type: 'warning' }); await api('growth', { body: { op: 'spend_del', id } }); load(); }
+    const retCell = (r, k) => r.ret[k] == null ? null : (r.n ? r.ret[k] / r.n : null);
+    onMounted(load);
+    return { f, d, loading, tab, c1, c2, c3, sp, load, addSpend, addBulk, delSpend, retCell, pct, heat, money, chName, fmt };
+  },
+  template: `<div v-loading="loading">
+    <div class="panel"><div class="toolbar" style="margin:0">
+      <el-radio-group v-model="f.days" @change="load"><el-radio-button :value="14">14 天</el-radio-button><el-radio-button :value="30">30 天</el-radio-button><el-radio-button :value="60">60 天</el-radio-button><el-radio-button :value="90">90 天</el-radio-button><el-radio-button :value="180">180 天</el-radio-button></el-radio-group>
+      <el-select v-model="f.channel" placeholder="全部渠道" clearable style="width:200px" @change="load"><el-option v-for="(n,c) in (d&&d.channels||{})" :key="c" :label="chName(c)+' ('+n+')'" :value="c" /></el-select>
+      <el-select v-model="f.platform" placeholder="全部平台" clearable style="width:150px" @change="load"><el-option v-for="(n,p) in (d&&d.platforms||{})" :key="p" :label="p+' ('+n+')'" :value="p" /></el-select>
+      <el-button @click="load">刷新</el-button><span class="muted" v-if="d">{{d.from}} ~ {{d.today}} 注册的用户</span></div></div>
+    <template v-if="d">
+    <div class="kpis">
+      <div class="kpi"><div class="l">新增用户</div><div class="v">{{d.kpi.new_users}}</div><div class="s">已归因渠道 {{d.kpi.attributed}}</div></div>
+      <div class="kpi"><div class="l">次日留存 D1</div><div class="v">{{pct(d.kpi.d1)}}</div><div class="s">7 日 {{pct(d.kpi.d7)}} · 30 日 {{pct(d.kpi.d30)}}</div></div>
+      <div class="kpi"><div class="l">DAU / MAU 粘性</div><div class="v">{{pct(d.kpi.stickiness)}}</div><div class="s">今日 DAU {{d.kpi.dau}} · MAU {{d.kpi.mau}}</div></div>
+      <div class="kpi"><div class="l">期间收入</div><div class="v">{{money(d.kpi.revenue)}}</div><div class="s">ARPU（期间收入 / MAU）{{d.kpi.arpu==null?'—':money(d.kpi.arpu)}}</div></div>
+      <div class="kpi"><div class="l">新用户付费率</div><div class="v">{{pct(d.kpi.pay_rate)}}</div><div class="s">付费 {{d.kpi.cohort_payers}} 人 · ARPPU {{d.kpi.arppu==null?'—':money(d.kpi.arppu)}}</div></div>
+      <div class="kpi"><div class="l">LTV（人均）</div><div class="v">{{d.kpi.ltv7==null?'—':money(d.kpi.ltv7)}}</div><div class="s">7 日 · 30 日 {{d.kpi.ltv30==null?'—':money(d.kpi.ltv30)}}</div></div>
+      <div class="kpi"><div class="l">投放花费</div><div class="v">{{money(d.kpi.spend)}}</div><div class="s">CPI {{d.kpi.cpi==null?'—':money(d.kpi.cpi)}}</div></div>
+      <div class="kpi"><div class="l">ROAS 7 日 / ROI</div><div class="v">{{pct(d.kpi.roas7)}}</div><div class="s">ROI（至今）{{pct(d.kpi.roi)}}</div></div>
+    </div>
+    <el-tabs v-model="tab" class="panel" @tab-change="()=>nextTick?null:null">
+      <el-tab-pane label="留存分析" name="ret">
+        <div class="grid2"><div><h3>平均留存曲线（D1 ~ D30）</h3><div ref="c1" style="height:260px"></div></div><div><h3>活跃与粘性</h3><div ref="c2" style="height:260px"></div></div></div>
+        <h3>按天留存矩阵 <span class="muted" style="font-weight:400">第 N 日当天又回来的比例；灰色 = 还没到那一天</span></h3>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册日</th><th>新增</th><th v-for="k in d.KS" :key="k">D{{k}}</th></tr></thead>
+          <tbody><tr v-for="r in d.cohorts" :key="r.day"><td class="mono">{{r.day}}</td><td>{{r.n}}</td><td v-for="k in d.KS" :key="k" :style="heat(retCell(r,k))" :class="{na:retCell(r,k)==null}">{{retCell(r,k)==null?'':pct(retCell(r,k))}}</td></tr>
+          <tr class="avg"><td>加权平均</td><td>{{d.kpi.new_users}}</td><td v-for="k in d.KS" :key="k">{{pct(d.curve[k-1].rate)}}</td></tr></tbody></table></div>
+        <h3 style="margin-top:16px">按周留存矩阵 <span class="muted" style="font-weight:400">注册那一周为第 0 周</span></h3>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册周（周一）</th><th>新增</th><th v-for="k in 9" :key="k">W{{k-1}}</th></tr></thead>
+          <tbody><tr v-for="w in d.weeks" :key="w.week"><td class="mono">{{w.week}}</td><td>{{w.n}}</td><td v-for="(v,k) in w.ret" :key="k" :style="heat(v==null||!w.n?null:v/w.n)" :class="{na:v==null}">{{v==null||!w.n?'':pct(v/w.n)}}</td></tr></tbody></table></div>
+      </el-tab-pane>
+      <el-tab-pane label="付费与 LTV" name="ltv">
+        <div class="grid2"><div><h3>人均累计收入（LTV 曲线）</h3><div ref="c3" style="height:260px"></div></div>
+          <div><h3>口径</h3><p class="muted" style="line-height:1.8">LTV(N) = 该批用户注册后第 0 ~ N 天的付费总额 ÷ 批次人数，只算已到第 N 天的批次。<br>付费率 = 注册后至今付过费的人 ÷ 新增；ARPPU = 收入 ÷ 付费人数；ARPU = 期间收入 ÷ MAU。<br>只算充值订单（已支付、非测试单）；广告变现收入不在数据库里，没有计入。</p></div></div>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册日</th><th>新增</th><th>付费人数</th><th>累计收入</th><th v-for="k in d.LTVK" :key="k">LTV D{{k}}</th></tr></thead>
+          <tbody><tr v-for="r in d.cohorts" :key="r.day"><td class="mono">{{r.day}}</td><td>{{r.n}}</td><td>{{r.payers}}</td><td>{{money(r.cents)}}</td><td v-for="k in d.LTVK" :key="k" :class="{na:r.ltv[k]==null}">{{r.ltv[k]==null||!r.n?'':money(r.ltv[k]/r.n)}}</td></tr>
+          <tr class="avg"><td>加权平均</td><td></td><td></td><td></td><td v-for="k in d.LTVK" :key="k">{{d.ltvAvg[k]==null?'—':money(d.ltvAvg[k])}}</td></tr></tbody></table></div>
+      </el-tab-pane>
+      <el-tab-pane label="渠道 ROI" name="roi">
+        <h3>渠道对比 <span class="muted" style="font-weight:400">同一时间段注册的用户；花费来自下方「投放花费」录入</span></h3>
+        <el-table :data="d.byChannel" size="small" border>
+          <el-table-column label="渠道" min-width="150" fixed><template #default="{row}">{{chName(row.channel)}}</template></el-table-column>
+          <el-table-column prop="n" label="新增" width="70" />
+          <el-table-column label="花费" width="90"><template #default="{row}">{{row.spend?money(row.spend):'—'}}</template></el-table-column>
+          <el-table-column label="CPI" width="80"><template #default="{row}">{{row.cpi==null?'—':money(row.cpi)}}</template></el-table-column>
+          <el-table-column label="D1" width="70"><template #default="{row}">{{pct(row.r1)}}</template></el-table-column>
+          <el-table-column label="D7" width="70"><template #default="{row}">{{pct(row.r7)}}</template></el-table-column>
+          <el-table-column label="D30" width="70"><template #default="{row}">{{pct(row.r30)}}</template></el-table-column>
+          <el-table-column label="付费率" width="80"><template #default="{row}">{{pct(row.payRate)}}</template></el-table-column>
+          <el-table-column label="单付费成本" width="96"><template #default="{row}">{{row.cpp==null?'—':money(row.cpp)}}</template></el-table-column>
+          <el-table-column label="收入 至今" width="96"><template #default="{row}">{{money(row.rev)}}</template></el-table-column>
+          <el-table-column label="ROAS D0" width="86"><template #default="{row}">{{pct(row.roas0)}}</template></el-table-column>
+          <el-table-column label="ROAS D7" width="86"><template #default="{row}">{{pct(row.roas7)}}</template></el-table-column>
+          <el-table-column label="ROAS D30" width="90"><template #default="{row}">{{pct(row.roas30)}}</template></el-table-column>
+          <el-table-column label="ROI 至今" width="86"><template #default="{row}"><span :style="{color:row.roi==null?'':row.roi>=0?'#67c23a':'#f56c6c'}">{{pct(row.roi)}}</span></template></el-table-column>
+          <el-table-column label="回本" width="80"><template #default="{row}">{{row.payback==null?(row.spend?'未回本':'—'):'第 '+row.payback+' 天'}}</template></el-table-column>
+        </el-table>
+        <h3 style="margin-top:16px">每天的投放 ROI <span class="muted" style="font-weight:400">当天花费 ↔ 当天新增用户后来带来的收入</span></h3>
+        <el-table :data="d.roiDays" size="small" max-height="420">
+          <el-table-column prop="day" label="日期" width="110" /><el-table-column label="花费" width="90"><template #default="{row}">{{row.spend?money(row.spend):'—'}}</template></el-table-column>
+          <el-table-column prop="n" label="新增" width="70" /><el-table-column label="CPI" width="80"><template #default="{row}">{{row.cpi==null?'—':money(row.cpi)}}</template></el-table-column>
+          <el-table-column label="D1" width="70"><template #default="{row}">{{pct(row.r1)}}</template></el-table-column><el-table-column label="D7" width="70"><template #default="{row}">{{pct(row.r7)}}</template></el-table-column>
+          <el-table-column label="收入 D0" width="90"><template #default="{row}">{{row.rev0==null?'—':money(row.rev0)}}</template></el-table-column><el-table-column label="收入 D7" width="90"><template #default="{row}">{{row.rev7==null?'—':money(row.rev7)}}</template></el-table-column>
+          <el-table-column label="收入 至今" width="90"><template #default="{row}">{{money(row.rev)}}</template></el-table-column><el-table-column label="ROAS D7" width="86"><template #default="{row}">{{pct(row.roas7)}}</template></el-table-column>
+          <el-table-column label="ROI 至今"><template #default="{row}"><span :style="{color:row.roi==null?'':row.roi>=0?'#67c23a':'#f56c6c'}">{{pct(row.roi)}}</span></template></el-table-column>
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="投放花费录入" name="spend">
+        <p class="muted">每个渠道每天花了多少钱（美元）。渠道名要和投放链接里的 <b>utm_source</b> 一样（例如 tiktok、google、meta），系统才能把花费和那个渠道带来的用户对上。同一天同一渠道同一广告系列重复录入会覆盖。</p>
+        <el-form inline><el-form-item label="日期"><el-date-picker v-model="sp.day" value-format="YYYY-MM-DD" type="date" style="width:150px" /></el-form-item>
+          <el-form-item label="渠道"><el-input v-model="sp.channel" placeholder="如 tiktok" style="width:130px" /></el-form-item>
+          <el-form-item label="广告系列"><el-input v-model="sp.campaign" placeholder="可空" style="width:130px" /></el-form-item>
+          <el-form-item label="花费 $"><el-input-number v-model="sp.cost" :min="0" :precision="2" style="width:130px" /></el-form-item>
+          <el-form-item label="平台安装数"><el-input-number v-model="sp.installs" :min="0" style="width:120px" /></el-form-item>
+          <el-form-item><el-button type="primary" @click="addSpend">保存</el-button></el-form-item></el-form>
+        <el-collapse><el-collapse-item title="批量导入（从广告后台导出后粘贴）"><el-input v-model="sp.bulk" type="textarea" :rows="5" placeholder="每行一条：日期,渠道,花费,广告系列(可空),安装数(可空)&#10;2026-12-01,tiktok,120.50,冬季拉新,340" /><el-button style="margin-top:8px" type="primary" @click="addBulk">导入</el-button></el-collapse-item></el-collapse>
+        <el-table :data="d.spend" size="small" style="margin-top:10px" max-height="400"><el-table-column prop="day" label="日期" width="110" /><el-table-column prop="channel" label="渠道" width="120" /><el-table-column prop="campaign" label="广告系列" /><el-table-column label="花费" width="100"><template #default="{row}">{{money(row.cents)}}</template></el-table-column><el-table-column prop="installs" label="平台安装数" width="100" /><el-table-column prop="by" label="录入人" width="100" /><el-table-column width="80"><template #default="{row}"><el-button size="small" type="danger" text @click="delSpend(row.id)">删除</el-button></template></el-table-column></el-table>
+      </el-tab-pane>
+      <el-tab-pane label="口径说明" name="help"><div class="muted" style="line-height:1.9">
+        <p><b>第 N 日留存（经典口径）</b>：第 0 天注册的用户里，第 N 天当天又打开了 App 的比例。还没到第 N 天的批次不计入（表里显示灰色），所以最近几天的 D7、D30 是空的。行业里常说的次日留存 = D1。</p>
+        <p><b>周留存</b>：按注册周分批，第 K 周内只要回来过一次就算留存。</p>
+        <p><b>粘性</b>：DAU ÷ MAU，越高说明用户越常回来（一般社交 / 内容类 20% 以上算不错）。</p>
+        <p><b>渠道归因</b>：用户第一次打开时记下来源 —— 投放链接上的 utm_source 最优先，其次是广告点击 id（gclid=google、fbclid=meta、ttclid=tiktok），再其次是来源网站（搜索引擎、社交平台、其他网站），都没有就是「直接访问」。这个记录从本次上线开始有，之前注册的用户归到「未知」。</p>
+        <p><b>CPI</b> = 花费 ÷ 新增；<b>ROAS DN</b> = 该批用户注册后 0~N 天的收入 ÷ 花费；<b>ROI</b> = (收入 − 花费) ÷ 花费；<b>回本</b> = 累计收入第一次 ≥ 花费是注册后第几天。</p>
+        <p>投放链接示例：<span class="mono">https://miru.plus/?utm_source=tiktok&amp;utm_campaign=winter01</span></p>
+      </div></el-tab-pane>
+    </el-tabs>
+    </template>
+  </div>`,
+};
+
 const Creators = {
   setup() {
     const f = reactive({ q: '', sort: '' });
@@ -414,6 +539,7 @@ const Creators = {
       <el-table-column label="创作者" min-width="200"><template #default="{row}"><b>{{row.name||'(未命名)'}}</b><div class="muted mono">{{row.id}}</div></template></el-table-column>
       <el-table-column label="作品" width="190"><template #default="{row}">{{row.works}} 部 · 上线 {{row.live}}<span v-if="row.pending" style="color:#e6a23c"> · 待审 {{row.pending}}</span><span v-if="row.sims"> · 🎲 {{row.sims}}</span></template></el-table-column>
       <el-table-column label="数据" width="200"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · 粉丝 {{row.followers}}<span v-if="row.reports" style="color:#f56c6c"> · ⚑ {{row.reports}}</span></template></el-table-column>
+      <el-table-column label="等级" width="150"><template #default="{row}"><span v-if="row.level">{{row.level.icon}} Lv{{row.level.lv}} {{row.level.zh}}</span><div class="muted" v-if="row.level">创作值 {{row.level.xp}}</div></template></el-table-column>
       <el-table-column label="推荐" width="70" prop="featured" />
       <el-table-column label="最近更新" width="170" :formatter="r=>fmt(r.last)" />
       <el-table-column label="操作" width="160" fixed="right"><template #default="{row}"><el-button size="small" @click="open(row)">详情</el-button><el-button size="small" @click="goWorks(row)">看作品</el-button></template></el-table-column>
@@ -1709,7 +1835,7 @@ const app = createApp({
     const route = ref((location.hash || '#dashboard').slice(1)), collapsed = ref(window.innerWidth < 900), busy = ref(false), reloadKey = ref(0);
     const lf = reactive({ username: '', password: '' }), pwDlg = ref(false), mustPw = ref(false), pw = reactive({ old: '', password: '' }), badge = reactive({ works: 0, assets: 0, reports: 0 });
     const payTest = ref(false); window.__payTest = payTest;
-    const titles = { dashboard: '数据看板', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', creators: '创作者', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
+    const titles = { dashboard: '数据看板', growth: '留存与 ROI 分析', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', creators: '创作者', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
     function go(k) { route.value = k; location.hash = k; }
     window.addEventListener('hashchange', () => { route.value = (location.hash || '#dashboard').slice(1); });
     async function login() {
@@ -1717,7 +1843,7 @@ const app = createApp({
       try { const j = await api('login', { body: { username: lf.username, password: lf.password } }); S.token = j.token; S.me = j.admin; S.perms = j.perms; localStorage.setItem('miru_admin_tok', j.token); localStorage.setItem('miru_admin_me', JSON.stringify(j.admin)); localStorage.setItem('miru_admin_perms', JSON.stringify(j.perms)); lf.password = ''; ElMessage.success('欢迎，' + (j.admin.name || j.admin.username)); if (!titles[route.value] || !can(permOf(route.value))) go(firstPage()); if (j.must_change) needPw(j); else refreshBadges(); }
       catch (_) {} finally { busy.value = false; }
     }
-    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', users: 'users', works: 'works', creators: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
+    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', growth: 'orders', users: 'users', works: 'works', creators: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
     const firstPage = () => Object.keys(titles).find(k => can(permOf(k))) || 'dashboard';
     async function refreshBadges() { try { if (!can('dashboard')) return; const j = await api('dashboard'); badge.works = j.kpi.works_pending; badge.assets = j.kpi.assets_review; badge.reports = j.kpi.reports_open; payTest.value = j.payTest; } catch (_) {} }
     window.__refreshBadges = refreshBadges;
@@ -1732,7 +1858,7 @@ const app = createApp({
 });
 app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
 for (const [k, c] of Object.entries(ElementPlusIconsVue)) app.component(k, c);
-Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, users: Users, works: Works, creators: Creators, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
+Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, growth: Growth, users: Users, works: Works, creators: Creators, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
 app.mount('#app');
 </script>
 </body>
