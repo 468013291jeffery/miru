@@ -52,7 +52,7 @@ async function handle(L, sql, req, res, q, b, A, log) {
   }
 
   const days = Math.min(Math.max(Number(q.days) || 30, 7), 180);
-  const today = dstr((await sql('SELECT CURRENT_DATE AS d'))[0].d);
+  const today = String((await sql('SELECT CURRENT_DATE::text AS d'))[0].d).slice(0, 10);
   const from = addDays(today, -(days - 1));
   const fch = String(q.channel || ''), fpf = String(q.platform || '');
   const U = `WITH acq AS (SELECT DISTINCT ON (e.user_id) e.user_id, NULLIF(e.props->>'src','') AS ch, NULLIF(e.props->>'camp','') AS camp FROM events e JOIN users uu ON uu.id=e.user_id WHERE e.name='acq' AND e.at <= uu.created_at + interval '2 days' ORDER BY e.user_id, e.at),
@@ -132,15 +132,18 @@ async function handle(L, sql, req, res, q, b, A, log) {
   const last = stick[stick.length - 1] || {};
   const n = rows.reduce((a, r) => a + r.n, 0), cents = rows.reduce((a, r) => a + r.cents, 0), payers = rows.reduce((a, r) => a + r.payers, 0);
   const totSpend = Object.values(spendDay).reduce((a, c) => a + c, 0);
+  /* 投放口径：只算录了花费的渠道（自然量不摊进来，否则 ROI 会虚高） */
+  const paid = chRows.filter(x => x.spend > 0 && (!fch || x.channel === fch));
+  const pSpend = paid.reduce((a, x) => a + x.spend, 0), pN = paid.reduce((a, x) => a + x.n, 0), pRev = paid.reduce((a, x) => a + x.rev, 0), pRev7 = paid.reduce((a, x) => a + x.rev7, 0);
   const periodCents = stick.reduce((a, r) => a + Number(r.cents), 0);
   const kpi = {
     new_users: n, d1: avgRet[1], d7: avgRet[7], d30: avgRet[30],
     dau: last.dau || 0, mau: last.mau || 0, stickiness: last.mau ? last.dau / last.mau : null,
     revenue: periodCents, arpu: last.mau ? periodCents / last.mau : null,
     cohort_revenue: cents, cohort_payers: payers, pay_rate: n ? payers / n : null, arppu: payers ? cents / payers : null,
-    ltv7: ltvAvg[7], ltv30: ltvAvg[30], spend: totSpend, cpi: totSpend && n ? totSpend / n : null,
-    roas7: totSpend ? rows.reduce((a, r) => a + (spendDay[r.day] ? (r.ltv[7] || 0) : 0), 0) / totSpend : null,
-    roi: totSpend ? (cents - totSpend) / totSpend : null,
+    ltv7: ltvAvg[7], ltv30: ltvAvg[30], spend: pSpend || totSpend, paid_users: pN, cpi: pSpend && pN ? pSpend / pN : null,
+    roas7: pSpend ? pRev7 / pSpend : null,
+    roi: pSpend ? (pRev - pSpend) / pSpend : null,
     attributed: Math.max(0, n - (fpf || fch ? 0 : (channels.unknown || 0))),
   };
   return L.send(res, 200, { days, from, today, filter: { channel: fch, platform: fpf }, channels, platforms, kpi, curve, ltvAvg, cohorts: rows.slice().reverse(), weeks, byChannel: chRows, roiDays, stick, spend: spendIn.concat(spend.filter(s => s.day < from).slice(0, 50)), KS, LTVK });
