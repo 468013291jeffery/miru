@@ -266,7 +266,8 @@ module.exports = L.wrap(async (req, res) => {
       const fol = await sql(`SELECT f.user_id, f.at, u.name FROM ${FOL} f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.user_id LIMIT 100`, [id]);
       const cnt = await sql(`SELECT (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${FOL} f WHERE f.user_id=$1) AS following`, [id]);
       const LVL = require('./_level'); const level = await LVL.of(sql, id); const profile = (await LVL.profiles(sql))[id] || null;
-      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {}, level, levels: LVL.LEVELS, profile });
+      let chat = null; try { const P = require('./promo'); const g = await P.chatGross(sql, id); const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [id]))[0] || {}).g) || 0; const eggPaid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [id]))[0] || {}).g) || 0; chat = { gross: g.gross, players: g.players, paid, eggPaid, rate: level.lv >= 6 ? 0.10 : level.lv >= 4 ? 0.07 : 0.05 }; } catch (_) {}
+      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {}, level, levels: LVL.LEVELS, profile, chat });
     }
     const p = PAGE(q); const args = []; let w = "author IS NOT NULL AND author<>'miru'";
     if (q.q) { args.push(like(q.q)); w += ` AND (author_name ILIKE $${args.length} OR author ILIKE $${args.length})`; }

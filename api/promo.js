@@ -145,6 +145,31 @@ async function eggStats(sql, author) {
   return { works: rows, sold: rows.reduce((a, r) => a + r.sold, 0), gross: rows.reduce((a, r) => a + r.n, 0), paid };
 }
 
+/* 2026-12-02 AI 对话分成（老板：创作者分成按你说的比例做 —— 参考 Postype 角色对话合作计划 5% / 7% / 10%）：
+   玩家在某位创作者的作品里（剧情或模拟器）花钻石和 AI 对话，创作者按等级拿一部分：Lv1–3 5%、Lv4–5 7%、Lv6 起 10%。
+   彩蛋 / 买断角色卡仍是五五分（settleEggs），不变。官方作品和作者自己在自己作品里花的不算。
+   客户端每次扣钻时记一条 ugc_spend 事件（作品 id + 钻石数）；结算时每个玩家每天最多只算他当天在账本里真实扣掉的钻石数，假事件拿不到钱。
+   按「新增的流水 × 当前比例」结算进创作者钱包，账本 key 以 chatshare: 开头，记着结算到的累计流水，不会重复发。 */
+const CHAT_RATE = lv => lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
+async function chatGross(sql, author) {
+  const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
+      FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.author=$1 AND w.author<>'miru' AND e.user_id IS NOT NULL AND e.user_id<>$1 GROUP BY 1,2),
+    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross, count(DISTINCT e.user_id)::int AS players FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [author]);
+  return r[0] || { gross: 0, players: 0 };
+}
+async function settleChat(sql, author) {
+  if (!author || author === 'miru') return null;
+  const g = await chatGross(sql, author);
+  const last = await sql("SELECT key FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%' ORDER BY id DESC LIMIT 1", [author]);
+  const done = last[0] ? Number(String(last[0].key).split(':')[2]) || 0 : 0;
+  const lv = (await require('./_level').of(sql, author)).lv, rate = CHAT_RATE(lv);
+  const add = Math.floor((g.gross - done) * rate);
+  if (add > 0) await W.apply(sql, author, add, 'chat_share', 'chatshare:' + author + ':' + g.gross);
+  else if (g.gross > done && Math.floor((g.gross - done) * rate) === 0) { /* 零头不够 1 钻，留着下次凑 */ }
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [author]))[0] || {}).g) || 0;
+  return { gross: g.gross, players: g.players, rate, lv, paid };
+}
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db();
@@ -216,6 +241,9 @@ module.exports = L.wrap(async (req, res) => {
     }
     return L.send(res, 200, { ok: true, gems: r.gems, dup: !!r.dup, n });
   }
+  if (req.method === 'GET' && q.r === 'chatshare') {
+    return L.send(res, 200, Object.assign({ ok: true, tiers: [{ lv: '1–3', rate: 0.05 }, { lv: '4–5', rate: 0.07 }, { lv: '6+', rate: 0.10 }] }, await settleChat(sql, u.uid)));
+  }
   if (req.method === 'GET' && q.r === 'egg') {
     await settleEggs(sql, u.uid);
     return L.send(res, 200, Object.assign({ ok: true, share: 0.5 }, await eggStats(sql, u.uid)));
@@ -240,3 +268,4 @@ module.exports = L.wrap(async (req, res) => {
 module.exports.adminOverview = adminOverview;
 module.exports.saveCfg = saveCfg;
 module.exports.settle = settle;
+module.exports.settleChat = settleChat; module.exports.chatGross = chatGross;

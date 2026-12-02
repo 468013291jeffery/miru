@@ -7,12 +7,12 @@
 // 等级 = 分数够 + 质量条件满足；运营可以在后台手动指定（签约作者、违规降级），Lv8 只能手动授予（年度评选）。
 const FW = require('./_follow');
 const LEVELS = [
-  { lv: 1, icon: '🌱', zh: '新人创作者', en: 'New creator', xp: 0, need: null, perks: { zh: ['发布作品', '创作者主页'], en: ['Publish stories', 'Creator page'] } },
+  { lv: 1, icon: '🌱', zh: '新人创作者', en: 'New creator', xp: 0, need: null, perks: { zh: ['发布作品', '创作者主页', '彩蛋收入五五分', 'AI 对话分成 5%'], en: ['Publish stories', 'Creator page', '50% of egg sales', '5% of AI chat spend'] } },
   { lv: 2, icon: '✏️', zh: '见习创作者', en: 'Apprentice creator', xp: 300, need: null, perks: { zh: ['新作品进「🌱 新人新作」推荐位'], en: ['New stories shown in “New voices”'] } },
   { lv: 3, icon: '⭐', zh: '潜力创作者', en: 'Promising creator', xp: 1500, need: { topReaders: 50 }, perks: { zh: ['主页写个人简介、置顶 1 部作品', '作品卡显示等级徽章'], en: ['Bio and a pinned story on your page', 'Level badge on your story cards'] } },
-  { lv: 4, icon: '🔥', zh: '人气创作者', en: 'Rising creator', xp: 6000, need: { featured: 1 }, perks: { zh: ['作品审核优先处理'], en: ['Priority review'] } },
+  { lv: 4, icon: '🔥', zh: '人气创作者', en: 'Rising creator', xp: 6000, need: { featured: 1 }, perks: { zh: ['作品审核优先处理', 'AI 对话分成提高到 7%'], en: ['Priority review', 'AI chat share up to 7%'] } },
   { lv: 5, icon: '💎', zh: '优质创作者', en: 'Quality creator', xp: 20000, need: { followers: 100 }, perks: { zh: ['优先进入「创作者精选」候选'], en: ['Priority for Creator Picks'] } },
-  { lv: 6, icon: '🏅', zh: '金牌创作者', en: 'Gold creator', xp: 60000, need: { featured: 3 }, perks: { zh: ['每月 1 次首页推荐位（运营排期）'], en: ['One homepage feature slot per month'] } },
+  { lv: 6, icon: '🏅', zh: '金牌创作者', en: 'Gold creator', xp: 60000, need: { featured: 3 }, perks: { zh: ['每月 1 次首页推荐位（运营排期）', 'AI 对话分成提高到 10%'], en: ['One homepage feature slot per month', 'AI chat share up to 10%'] } },
   { lv: 7, icon: '👑', zh: '王牌创作者', en: 'Top creator', xp: 150000, need: { followers: 1000 }, perks: { zh: ['运营一对一对接', '可受邀签约 / 参与官方合作剧'], en: ['Dedicated partner manager', 'Invitations to sign / co-create official stories'] } },
   { lv: 8, icon: '🌟', zh: '殿堂创作者', en: 'Hall of Fame creator', xp: 400000, need: { manual: true }, perks: { zh: ['年度荣誉榜'], en: ['Annual Hall of Fame'] } },
 ];
