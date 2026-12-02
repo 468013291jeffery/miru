@@ -1,0 +1,190 @@
+{
+  "bgm": [
+    {
+      "id": "urban_slowburn",
+      "prompt": "原创或已授权现代都市极简钢琴与微弱合成器底音，无人声，72 BPM，60秒可循环，留出对话频段。"
+    },
+    {
+      "id": "tension_low",
+      "prompt": "原创或已授权低音弦乐与稀疏脉冲，64 BPM，60秒无缝循环，无惊吓音。"
+    },
+    {
+      "id": "warm_piano",
+      "prompt": "原创或已授权温暖电钢琴与轻柔室内混响，76 BPM，60秒循环，无人声。"
+    }
+  ],
+  "mix": {
+    "bgm_under_dialogue_db": -18,
+    "ambient_under_dialogue_db": -24,
+    "fade_in_ms": 600,
+    "fade_out_ms": 500,
+    "duck_during_voice_db": -6
+  },
+  "games": [
+    {
+      "id": "ex_g01",
+      "name": "那一晚的证据",
+      "scene_id": "ex_c02s01",
+      "mechanic": "select",
+      "items": [
+        "驻地面试确认",
+        "当晚车票",
+        "猜测她有外遇",
+        "未获授权的私密邮件"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "能够核实的事实与未经证实的猜测不同。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g01_win",
+      "skip_flag": "mg_ex_g01_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "选择所有符合本场已知事实或明确要求的卡片；answer为零起始索引列表。"
+    },
+    {
+      "id": "ex_g02",
+      "name": "留言板的记忆",
+      "scene_id": "ex_c03s01",
+      "mechanic": "match",
+      "items": [
+        "旧便签",
+        "图钉",
+        "合照"
+      ],
+      "answer": [
+        2,
+        1,
+        0
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "一个被记住的瞬间不等于恋爱承诺。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g02_win",
+      "skip_flag": "mg_ex_g02_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "targets": [
+        "公共活动",
+        "保存痕迹",
+        "开业记忆"
+      ],
+      "instructions": "将左侧卡片拖到对应的右侧卡片；answer[i]为第i张左卡匹配的右卡下标。"
+    },
+    {
+      "id": "ex_g03",
+      "name": "合同里的旧关系",
+      "scene_id": "ex_c07s01",
+      "mechanic": "categorize",
+      "items": [
+        "银行书面解除",
+        "离婚协议",
+        "复合愿望"
+      ],
+      "answer": [
+        "bank",
+        "legal",
+        "personal"
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "婚姻结束和担保解除并非同一事件。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g03_win",
+      "skip_flag": "mg_ex_g03_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将各卡片放入对应分类；answer按原items顺序列出类别ID。",
+      "categories": [
+        "bank",
+        "legal",
+        "personal"
+      ]
+    },
+    {
+      "id": "ex_g04",
+      "name": "照片时间线",
+      "scene_id": "ex_c09s03",
+      "mechanic": "sort",
+      "items": [
+        "新婚礼照片",
+        "离婚后主动表白",
+        "正式离婚",
+        "婚姻时期旧合照"
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "时间线是澄清谣言的关键。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g04_win",
+      "skip_flag": "mg_ex_g04_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将卡片按剧情中发生的先后顺序排列；answer为原items的零起始索引顺序。"
+    },
+    {
+      "id": "ex_g05",
+      "name": "交易资料分组",
+      "scene_id": "ex_c11s03",
+      "mechanic": "categorize",
+      "items": [
+        "买方报价",
+        "保证解除条件",
+        "旧婚姻回忆",
+        "展览邀请"
+      ],
+      "answer": [
+        "business",
+        "business",
+        "personal",
+        "personal"
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "交易资料与感情选择分别处理。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g05_win",
+      "skip_flag": "mg_ex_g05_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将各卡片放入对应分类；answer按原items顺序列出类别ID。",
+      "categories": [
+        "business",
+        "personal"
+      ]
+    },
+    {
+      "id": "ex_g06",
+      "name": "今晚的两张邀请",
+      "scene_id": "ex_c12s03",
+      "mechanic": "plan",
+      "items": [
+        "展览",
+        "餐厅",
+        "个人时间"
+      ],
+      "answer": null,
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "没有唯一正确路线；选择任何可行安排都完成。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_ex_g06_win",
+      "skip_flag": "mg_ex_g06_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "选择一个或多个安排，或保留个人时间；不设唯一正确答案，不能以缺席惩罚。"
+    }
+  ],
+  "integration_status": "设计配置；未生成实际音频，未测试游戏接口"
+}

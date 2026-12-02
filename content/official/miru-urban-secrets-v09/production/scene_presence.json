@@ -1,0 +1,443 @@
+{
+  "office": {
+    "office_c01s01": [
+      "Adrian",
+      "Rachel"
+    ],
+    "office_c01s02": [
+      "Adrian"
+    ],
+    "office_c01s03": [
+      "Adrian"
+    ],
+    "office_c02s01": [
+      "Adrian",
+      "Martin"
+    ],
+    "office_c02s02": [
+      "Adrian"
+    ],
+    "office_c02s03": [
+      "Adrian",
+      "Martin"
+    ],
+    "office_c03s01": [
+      "Adrian"
+    ],
+    "office_c03s02": [
+      "Adrian",
+      "客户"
+    ],
+    "office_c03s03": [
+      "Adrian"
+    ],
+    "office_c04s01": [
+      "Adrian"
+    ],
+    "office_c04s02": [
+      "Adrian"
+    ],
+    "office_c04s03": [],
+    "office_c05s01": [
+      "Adrian",
+      "Martin",
+      "Rachel"
+    ],
+    "office_c05s02": [
+      "Adrian"
+    ],
+    "office_c05s03": [
+      "Adrian"
+    ],
+    "office_c06s01": [
+      "Adrian",
+      "客户代表"
+    ],
+    "office_c06s02": [
+      "Adrian"
+    ],
+    "office_c06s03": [
+      "客户代表"
+    ],
+    "office_c07s01": [
+      "调查员"
+    ],
+    "office_c07s02": [
+      "调查助理"
+    ],
+    "office_c07s03": [
+      "Adrian",
+      "调查助理"
+    ],
+    "office_c08s01": [
+      "Adrian"
+    ],
+    "office_c08s02": [
+      "Adrian",
+      "人事经理"
+    ],
+    "office_c08s03": [
+      "Adrian",
+      "律师"
+    ],
+    "office_c09s01": [],
+    "office_c09s02": [
+      "Adrian",
+      "管理员"
+    ],
+    "office_c09s03": [
+      "Adrian"
+    ],
+    "office_c10s01": [
+      "Rachel",
+      "调查员"
+    ],
+    "office_c10s02": [
+      "Adrian",
+      "老客户"
+    ],
+    "office_c10s03": [
+      "Adrian"
+    ],
+    "office_c11s01": [
+      "Martin",
+      "调查员"
+    ],
+    "office_c11s02": [
+      "Adrian"
+    ],
+    "office_c11s03": [
+      "律师"
+    ],
+    "office_c12s01": [
+      "律师",
+      "证人"
+    ],
+    "office_c12s02": [
+      "Martin",
+      "调查员"
+    ],
+    "office_c12s03": [
+      "Rachel"
+    ],
+    "office_c13s01": [
+      "Adrian",
+      "调查员"
+    ],
+    "office_c13s02": [
+      "摄影师",
+      "调查员"
+    ],
+    "office_c13s03": [
+      "Adrian",
+      "Rachel"
+    ],
+    "office_c14s01": [
+      "Adrian",
+      "调查员"
+    ],
+    "office_c14s02": [
+      "Adrian"
+    ],
+    "office_c14s03": [
+      "Adrian"
+    ],
+    "office_c15s01": [
+      "Rachel"
+    ],
+    "office_c15s02": [
+      "Adrian"
+    ],
+    "office_c15s03": [
+      "Adrian"
+    ],
+    "office_c16s01": [],
+    "office_c16s02": [
+      "Adrian"
+    ],
+    "office_c16s03": [
+      "Adrian"
+    ]
+  },
+  "friday": {
+    "friday_c01s01": [],
+    "friday_c01s02": [
+      "Daniel"
+    ],
+    "friday_c01s03": [
+      "Daniel"
+    ],
+    "friday_c02s01": [],
+    "friday_c02s02": [
+      "Daniel"
+    ],
+    "friday_c02s03": [
+      "Daniel"
+    ],
+    "friday_c03s01": [
+      "Daniel"
+    ],
+    "friday_c03s02": [
+      "Daniel"
+    ],
+    "friday_c03s03": [
+      "Daniel"
+    ],
+    "friday_c04s01": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c04s02": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c04s03": [
+      "Daniel"
+    ],
+    "friday_c05s01": [
+      "Daniel"
+    ],
+    "friday_c05s02": [
+      "Daniel"
+    ],
+    "friday_c05s03": [
+      "Daniel"
+    ],
+    "friday_c06s01": [
+      "主任"
+    ],
+    "friday_c06s02": [
+      "Daniel"
+    ],
+    "friday_c06s03": [
+      "Daniel"
+    ],
+    "friday_c07s01": [
+      "Daniel",
+      "项目经理"
+    ],
+    "friday_c07s02": [
+      "工作人员"
+    ],
+    "friday_c07s03": [
+      "Daniel"
+    ],
+    "friday_c08s01": [],
+    "friday_c08s02": [
+      "Elise"
+    ],
+    "friday_c08s03": [
+      "Daniel"
+    ],
+    "friday_c09s01": [
+      "Daniel"
+    ],
+    "friday_c09s02": [
+      "Daniel"
+    ],
+    "friday_c09s03": [
+      "Daniel"
+    ],
+    "friday_c10s01": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c10s02": [
+      "Daniel"
+    ],
+    "friday_c10s03": [
+      "Daniel"
+    ],
+    "friday_c11s01": [],
+    "friday_c11s02": [],
+    "friday_c11s03": [
+      "Daniel"
+    ],
+    "friday_c12s01": [
+      "Elise"
+    ],
+    "friday_c12s02": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c12s03": [
+      "Daniel"
+    ],
+    "friday_c13s01": [
+      "主任"
+    ],
+    "friday_c13s02": [
+      "Daniel"
+    ],
+    "friday_c13s03": [
+      "Daniel"
+    ],
+    "friday_c14s01": [
+      "Daniel"
+    ],
+    "friday_c14s02": [
+      "Daniel"
+    ],
+    "friday_c14s03": [
+      "Daniel"
+    ],
+    "friday_c15s01": [
+      "项目经理"
+    ],
+    "friday_c15s02": [
+      "Daniel"
+    ],
+    "friday_c15s03": [
+      "Daniel"
+    ],
+    "friday_c16s01": [],
+    "friday_c16s02": [
+      "Daniel"
+    ],
+    "friday_c16s03": [
+      "Daniel"
+    ]
+  },
+  "ex": {
+    "ex_c01s01": [
+      "Chloe"
+    ],
+    "ex_c01s02": [
+      "Ryan"
+    ],
+    "ex_c01s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c02s01": [
+      "Chloe"
+    ],
+    "ex_c02s02": [
+      "Ryan"
+    ],
+    "ex_c02s03": [],
+    "ex_c03s01": [
+      "Ryan"
+    ],
+    "ex_c03s02": [
+      "Ryan"
+    ],
+    "ex_c03s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c04s01": [
+      "Chloe"
+    ],
+    "ex_c04s02": [
+      "Ryan"
+    ],
+    "ex_c04s03": [
+      "Ryan"
+    ],
+    "ex_c05s01": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c05s02": [
+      "Ryan"
+    ],
+    "ex_c05s03": [
+      "Chloe"
+    ],
+    "ex_c06s01": [
+      "Chloe"
+    ],
+    "ex_c06s02": [
+      "Ryan"
+    ],
+    "ex_c06s03": [
+      "Chloe"
+    ],
+    "ex_c07s01": [
+      "Chloe",
+      "Ryan",
+      "律师"
+    ],
+    "ex_c07s02": [
+      "Ryan"
+    ],
+    "ex_c07s03": [
+      "项目经理"
+    ],
+    "ex_c08s01": [
+      "Chloe"
+    ],
+    "ex_c08s02": [
+      "Ryan"
+    ],
+    "ex_c08s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c09s01": [
+      "Chloe"
+    ],
+    "ex_c09s02": [
+      "Ryan"
+    ],
+    "ex_c09s03": [
+      "Ryan"
+    ],
+    "ex_c10s01": [
+      "Chloe"
+    ],
+    "ex_c10s02": [
+      "Ryan"
+    ],
+    "ex_c10s03": [
+      "Chloe"
+    ],
+    "ex_c11s01": [
+      "Ryan"
+    ],
+    "ex_c11s02": [
+      "Chloe"
+    ],
+    "ex_c11s03": [
+      "律师"
+    ],
+    "ex_c12s01": [
+      "Chloe"
+    ],
+    "ex_c12s02": [
+      "Ryan"
+    ],
+    "ex_c12s03": [],
+    "ex_c13s01": [
+      "Chloe"
+    ],
+    "ex_c13s02": [
+      "Chloe"
+    ],
+    "ex_c13s03": [
+      "Ryan"
+    ],
+    "ex_c14s01": [
+      "Chloe",
+      "Ryan",
+      "律师"
+    ],
+    "ex_c14s02": [
+      "Ryan"
+    ],
+    "ex_c14s03": [
+      "Ryan"
+    ],
+    "ex_c15s01": [],
+    "ex_c15s02": [
+      "Chloe"
+    ],
+    "ex_c15s03": [
+      "Ryan"
+    ],
+    "ex_c16s01": [],
+    "ex_c16s02": [],
+    "ex_c16s03": []
+  }
+}

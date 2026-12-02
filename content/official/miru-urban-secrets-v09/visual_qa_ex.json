@@ -1,0 +1,122 @@
+{
+  "story": "ex",
+  "title": "我爱上了闺蜜的前夫",
+  "status": "passed_with_notes",
+  "checked_at": "2026-12-02T00:55:27.183785+00:00",
+  "reviewed_ids": [
+    "ex_c01s01",
+    "ex_c01s02",
+    "ex_c01s03",
+    "ex_c02s01",
+    "ex_c02s02",
+    "ex_c02s03",
+    "ex_c03s01",
+    "ex_c03s02",
+    "ex_c03s03",
+    "ex_c04s01",
+    "ex_c04s02",
+    "ex_c04s03",
+    "ex_c05s01",
+    "ex_c05s02",
+    "ex_c05s03",
+    "ex_c06s01",
+    "ex_c06s02",
+    "ex_c06s03",
+    "ex_c07s01",
+    "ex_c07s02",
+    "ex_c07s03",
+    "ex_c08s01",
+    "ex_c08s02",
+    "ex_c08s03",
+    "ex_c09s01",
+    "ex_c09s02",
+    "ex_c09s03",
+    "ex_c10s01",
+    "ex_c10s02",
+    "ex_c10s03",
+    "ex_c11s01",
+    "ex_c11s02",
+    "ex_c11s03",
+    "ex_c12s01",
+    "ex_c12s02",
+    "ex_c12s03",
+    "ex_c13s01",
+    "ex_c13s02",
+    "ex_c13s03",
+    "ex_c14s01",
+    "ex_c14s02",
+    "ex_c14s03",
+    "ex_c15s01",
+    "ex_c15s02",
+    "ex_c15s03",
+    "ex_c16s01",
+    "ex_c16s02",
+    "ex_c16s03",
+    "ex_char_c",
+    "ex_char_p",
+    "ex_char_r",
+    "ex_cover"
+  ],
+  "reviewed_count": 52,
+  "scenes_reviewed": 48,
+  "failed_ids": [],
+  "method": "AI visual inspection of all48 scene images in bounded contact sheets, plus full portrait/cover inspection and replacement ex_c02s03 full image. Not independent human review.",
+  "contact_sheets": [
+    "review/ex_01.jpg",
+    "review/ex_02.jpg",
+    "review/ex_03.jpg",
+    "review/ex_04.jpg"
+  ],
+  "checks": {
+    "all48scenes_first_person_or_over_shoulder": true,
+    "no_visible_player_faces_in_scene_foreground": true,
+    "no_UI_chat_bars_or_graphic_overlays_in_final_images": true,
+    "actual_in_scene_NPCs_present": true,
+    "no_forced_branch_romance_in_neutral_shared_backgrounds": true,
+    "all52images_decode": true,
+    "jpg_sizes_under_245KiB": true,
+    "scene_portrait_export_941x1672_cover1080x1920": true,
+    "distinct_original_sha256_count": 52,
+    "all6_chapter15_16_shared_backgrounds_route_neutral": true
+  },
+  "known_deviations": [
+    {
+      "id": "ex_c01s02",
+      "note": "Over-shoulder player garment is rust knit rather than default camel coat. No player face; root accepted minor customizable-player wardrobe deviation. No third generation."
+    },
+    {
+      "ids": [
+        "ex_c07s01",
+        "ex_c11s03",
+        "ex_c14s01"
+      ],
+      "note": "Unnamed adult female lawyer is rendered with consistent dark low-tied hair/charcoal blazer/cream blouse description, but exact facial continuity is not locked with a dedicated portrait. Face differs between appearances. Source supplies no required appearance."
+    }
+  ],
+  "repairs": [
+    {
+      "ids": [
+        "ex_c01s01",
+        "ex_c01s02",
+        "ex_c01s03",
+        "ex_c02s01"
+      ],
+      "reason": "First versions included bottom chat UI and inappropriate pottery apron at dinner/home; second generated versions remove UI/apron."
+    },
+    {
+      "id": "ex_c02s03",
+      "reason": "First version wrongly placed remote NPCs physically in coworking office; second version is first-person empty office with email and hands."
+    }
+  ],
+  "notes": [
+    "cast_reference_suggested was overridden where Chinese script actually places additionalNPCs in scene; examples wedding, hotel terrace, lawyer room, cafe. Source files untouched.",
+    "Referenced main portraits lock NPC identity; clothing adjusted to working, private and wedding contexts.",
+    "Late chapter15/16 images show neutral invitations/envelope/key placement and independent spaces; no required romance, attendance, hug or table-sharing imposed.",
+    "Photos/documents/signs are visual props, not newly authoritative story evidence. No readable intentional lettering requested.",
+    "Two native PNGs were940x1672 and exported to941x1672; all native originals preserved.",
+    "Discarded first attempts stored separately under discarded/ and must not be included as accepted assets."
+  ],
+  "generation": "built-in image_gen; one call per asset, final52 distinct images plus5 rejected first attempts",
+  "source_root": "source/ex",
+  "earlier_contact_sheets": "Earlier reviewed sheets retained in working directory only; canonical final-export sheets replace them in delivery."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "locale": "zh-CN",
+    "input_path": "source/friday/script.zh-CN.md",
+    "input_sha256": "88bb7a1f3918db12c33b3063c63e7662d598efec8ebd13f43ac39f01fcb3e86e",
+    "original_source_sha256": "88bb7a1f3918db12c33b3063c63e7662d598efec8ebd13f43ac39f01fcb3e86e",
+    "import_sha256": "efc4f9a804cf996752cee010a4075bf91972ebb5616de123c65e8ade295e2058"
+  },
+  {
+    "locale": "zh-TW",
+    "input_path": "source/friday/script.zh-TW.md",
+    "input_sha256": "450cff0689d560d1f92e18c33aa3c19ea0f7b87435800fbbab828ac2e40ebcc2",
+    "original_source_sha256": "450cff0689d560d1f92e18c33aa3c19ea0f7b87435800fbbab828ac2e40ebcc2",
+    "import_sha256": "7a509aa86749fa3701e36b0ae7a2913a9a81f27fb1deb0522a5e7d52da387d22"
+  },
+  {
+    "locale": "en-US",
+    "input_path": "source/friday/script.en-US.md",
+    "input_sha256": "f94ad37d664008d38f659bf41ad9d8a43ba4ab122b686f1bda816b88109f66ce",
+    "original_source_sha256": "f94ad37d664008d38f659bf41ad9d8a43ba4ab122b686f1bda816b88109f66ce",
+    "import_sha256": "589f291672712d730f0a7f1826621bbc19aa91da48737392aa70b8ad57784de2"
+  },
+  {
+    "locale": "ja",
+    "input_path": "source/friday/script.ja.md",
+    "input_sha256": "0eca6af08c68a5ff94e4462a9910be343a5bff86189de0bf83d4e7d018ce4f60",
+    "original_source_sha256": "0eca6af08c68a5ff94e4462a9910be343a5bff86189de0bf83d4e7d018ce4f60",
+    "import_sha256": "609bacdb879e647f81cbaf139b5111d28d401fc7c474711b72562ef9bdb0e1b1"
+  },
+  {
+    "locale": "ko",
+    "input_path": "translations/friday/script.ko.md",
+    "input_sha256": "0400e221aa095213975f70f515650c28e8160422a6f8b5f4a6db6878c7dc3e42",
+    "original_source_sha256": "e7675cfc700f95c4eca574c23d9fa287795a02ab726046053db04274c3845ee0",
+    "import_sha256": "59e882dfaa573023e08aa931f3727f11a5c29f603a92b466750ebf7dd795b226"
+  },
+  {
+    "locale": "es",
+    "input_path": "source/friday/script.es.md",
+    "input_sha256": "40e10e8befaf83fa68fed7401230b08a7c99802e8977aaa8f56d2367b9ff5d4f",
+    "original_source_sha256": "40e10e8befaf83fa68fed7401230b08a7c99802e8977aaa8f56d2367b9ff5d4f",
+    "import_sha256": "a0540732606f8dcfc882bebfa6fb88d41a33a12a213df8689da41f10adf22de9"
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "integration_status": "design configuration; player interface untested",
+  "routes": [
+    {
+      "id": "ex_ending_A",
+      "flag": "ex_c16_A",
+      "localized": {
+        "en-US": {
+          "intent": "You and Ryan agree to date, and Chloe explicitly agrees to rebuild the friendship",
+          "narration": "Narrator：On opening night, Chloe hands you a card for her own work. Ryan waits at the entrance at the agreed time. Each person has a life of their own. Friendship and love need not come at someone else’s expense."
+        },
+        "es": {
+          "intent": "Ryan y tú acordáis salir juntos y Chloe acepta expresamente reconstruir la amistad",
+          "narration": "Narración：En la inauguración, Chloe te entrega una tarjeta de su propia obra. Ryan espera en la entrada a la hora acordada. Cada quien tiene su vida. La amistad y el amor no necesitan el sacrificio de otra persona."
+        },
+        "ja": {
+          "intent": "Ryanとの恋愛に双方が同意し、Chloeも友情の修復に同意する",
+          "narration": "ナレーター：展覧会の夜、Chloeが作品カードを差し出す。Ryanは約束した時間に入口で待つ。三人は別々の生活を持ちながら、選んだ関係を続ける。"
+        },
+        "ko": {
+          "intent": "라이언과 서로 연애에 동의하고 클로이도 우정 회복에 명확히 동의한다",
+          "narration": "내레이션：전시 개막 밤 클로이가 작품 카드를 건넨다. 라이언은 약속한 시간에 입구에서 기다린다. 세 사람은 각자의 삶을 지키며 선택한 관계를 이어 간다."
+        },
+        "zh-CN": {
+          "intent": "玩家与Ryan双方同意恋爱，Chloe明确同意修复友情。",
+          "narration": "旁白：展览开幕夜，Chloe递来一张自己的作品卡，Ryan在约定的时间等在入口。三个人各自拥有生活，友情和爱情都不必以牺牲另一个人为代价。"
+        },
+        "zh-TW": {
+          "intent": "玩家與Ryan雙方同意戀愛，Chloe明確同意修復友情。",
+          "narration": "旁白：展覽開幕夜，Chloe遞來一張自己的作品卡，Ryan在約定的時間等在入口。三個人各自擁有生活，友情和愛情都不必以犧牲另一個人為代價。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "ex_ending_B",
+      "flag": "ex_c16_B",
+      "localized": {
+        "en-US": {
+          "intent": "You and Ryan agree to date, while Chloe chooses to keep her distance",
+          "narration": "Narrator：After closing the restaurant, Ryan leaves a weekend open for you both to decide on. Chloe’s exhibition continues across town, and the distance she needs is respected."
+        },
+        "es": {
+          "intent": "Ryan y tú acordáis salir juntos mientras Chloe decide mantener la distancia",
+          "narration": "Narración：Después de cerrar el restaurante, Ryan deja libre un fin de semana para que ambos decidan. La exposición de Chloe continúa al otro lado de la ciudad y se respeta la distancia que necesita."
+        },
+        "ja": {
+          "intent": "Ryanと恋愛に同意するが、Chloeは距離を置く",
+          "narration": "ナレーター：店の閉店後、Ryanは次の週末の予定を空ける。Chloeの展示は別の場所で続き、彼女の距離は尊重される。"
+        },
+        "ko": {
+          "intent": "라이언과 서로 연애에 동의하되 클로이는 거리를 둔다",
+          "narration": "내레이션：영업을 마친 라이언이 다음 주말 시간을 비워 둔다. 클로이의 전시는 다른 곳에서 계속되며 그녀의 거리는 존중된다."
+        },
+        "zh-CN": {
+          "intent": "双方恋爱成立，Chloe选择维持距离。",
+          "narration": "旁白：餐厅打烊后，Ryan留出由双方决定的周末。城市另一端Chloe的展览仍在继续，她需要的距离得到尊重。"
+        },
+        "zh-TW": {
+          "intent": "雙方戀愛成立，Chloe選擇維持距離。",
+          "narration": "旁白：餐廳打烊後，Ryan留出由雙方決定的週末。城市另一端Chloe的展覽仍在繼續，她需要的距離得到尊重。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "ex_ending_C",
+      "flag": "ex_c16_C",
+      "localized": {
+        "en-US": {
+          "intent": "Decline romance with Ryan, while you and Chloe mutually agree to rebuild the friendship",
+          "narration": "Narrator：At Chloe’s studio class, two cups of different colors sit side by side. Ryan’s personal invitations have ended. You do not have to return to the old friendship; you can get to know each other anew."
+        },
+        "es": {
+          "intent": "Rechazar el romance con Ryan mientras Chloe y tú acordáis reconstruir la amistad",
+          "narration": "Narración：En una clase del taller de Chloe, dos tazas de distintos colores están juntas. Las invitaciones personales de Ryan terminaron. No tienen que volver a la antigua amistad; pueden conocerse de nuevo."
+        },
+        "ja": {
+          "intent": "Ryanとの恋愛を断り、Chloeと互いに友情を修復する",
+          "narration": "ナレーター：工房に二つの異なる色の器が並ぶ。友情は以前と同じではなく、選び直したものになる。"
+        },
+        "ko": {
+          "intent": "라이언과 연애하지 않고 클로이와 서로 우정 회복에 동의한다",
+          "narration": "내레이션：작업실에 색이 다른 그릇 두 개가 놓인다. 우정은 과거로 돌아가는 대신 다시 선택한 관계가 된다."
+        },
+        "zh-CN": {
+          "intent": "玩家不与Ryan恋爱，Chloe与玩家共同确认修复。",
+          "narration": "旁白：Chloe工作室的体验课上，两只不同颜色的杯子并排放着。Ryan的私人邀约已经结束；你们不必回到旧日的友情，可以重新认识彼此。"
+        },
+        "zh-TW": {
+          "intent": "玩家不與Ryan戀愛，Chloe與玩家共同確認修復。",
+          "narration": "旁白：Chloe工作室的體驗課上，兩隻不同顏色的杯子並排放著。Ryan的私人邀約已經結束；你們不必回到舊日的友情，可以重新認識彼此。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "ex_ending_D",
+      "flag": "ex_c16_D",
+      "localized": {
+        "en-US": {
+          "intent": "End or pause both relationships, or do not receive the other person's agreement",
+          "narration": "Narrator：A new branding event begins, and your badge bears your own name. You can mute the old group chat and accept only the contacts you choose. You no longer have to be anyone’s witness."
+        },
+        "es": {
+          "intent": "Terminar o poner en pausa ambas relaciones, o no recibir el acuerdo de la otra persona",
+          "narration": "Narración：Comienza una nueva feria de marca y tu gafete lleva tu propio nombre. Puedes silenciar el antiguo chat grupal y aceptar solo los contactos que elijas. Ya no tienes que ser testigo de nadie."
+        },
+        "ja": {
+          "intent": "両方の関係を終えるか休止する、または相手の同意がない",
+          "narration": "ナレーター：新しい展示会であなた自身の名札が光る。旧グループの通知は必要に応じて閉じ、選んだ連絡だけを受け取る。"
+        },
+        "ko": {
+          "intent": "두 관계를 끝내거나 쉬어 가거나 상대의 동의를 얻지 못한다",
+          "narration": "내레이션：새 전시회에서 자신의 이름이 적힌 명찰을 단다. 예전 단체 채팅을 필요에 따라 끄고 선택한 연락만 받아들인다."
+        },
+        "zh-CN": {
+          "intent": "玩家结束或暂停两段关系，或者未获得其他人同意。",
+          "narration": "旁白：新的品牌展会开始，工作证上印着你自己的名字。旧群聊按需静音，只有你主动选择的联系进入生活。你不再需要当任何人的证人。"
+        },
+        "zh-TW": {
+          "intent": "玩家結束或暫停兩段關係，或者未獲得其他人同意。",
+          "narration": "旁白：新的品牌展會開始，工作證上印著你自己的名字。舊群組依需要靜音，只有你主動選擇的聯絡進入生活。你不再需要當任何人的證人。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "ex_char_p": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_p.jpg",
+  "ex_char_r": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_r.jpg",
+  "ex_char_c": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_c.jpg",
+  "ex_cover": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_cover.jpg",
+  "ex_c01s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c01s01.jpg",
+  "ex_c01s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c01s02.jpg",
+  "ex_c01s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c01s03.jpg",
+  "ex_c02s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c02s01.jpg",
+  "ex_c02s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c02s02.jpg",
+  "ex_c02s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c02s03.jpg",
+  "ex_c03s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c03s01.jpg",
+  "ex_c03s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c03s02.jpg",
+  "ex_c03s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c03s03.jpg",
+  "ex_c04s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c04s01.jpg",
+  "ex_c04s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c04s02.jpg",
+  "ex_c04s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c04s03.jpg",
+  "ex_c05s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c05s01.jpg",
+  "ex_c05s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c05s02.jpg",
+  "ex_c05s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c05s03.jpg",
+  "ex_c06s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c06s01.jpg",
+  "ex_c06s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c06s02.jpg",
+  "ex_c06s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c06s03.jpg",
+  "ex_c07s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c07s01.jpg",
+  "ex_c07s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c07s02.jpg",
+  "ex_c07s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c07s03.jpg",
+  "ex_c08s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c08s01.jpg",
+  "ex_c08s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c08s02.jpg",
+  "ex_c08s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c08s03.jpg",
+  "ex_c09s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c09s01.jpg",
+  "ex_c09s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c09s02.jpg",
+  "ex_c09s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c09s03.jpg",
+  "ex_c10s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c10s01.jpg",
+  "ex_c10s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c10s02.jpg",
+  "ex_c10s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c10s03.jpg",
+  "ex_c11s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c11s01.jpg",
+  "ex_c11s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c11s02.jpg",
+  "ex_c11s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c11s03.jpg",
+  "ex_c12s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c12s01.jpg",
+  "ex_c12s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c12s02.jpg",
+  "ex_c12s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c12s03.jpg",
+  "ex_c13s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c13s01.jpg",
+  "ex_c13s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c13s02.jpg",
+  "ex_c13s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c13s03.jpg",
+  "ex_c14s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c14s01.jpg",
+  "ex_c14s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c14s02.jpg",
+  "ex_c14s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c14s03.jpg",
+  "ex_c15s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c15s01.jpg",
+  "ex_c15s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c15s02.jpg",
+  "ex_c15s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c15s03.jpg",
+  "ex_c16s01": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c16s01.jpg",
+  "ex_c16s02": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c16s02.jpg",
+  "ex_c16s03": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_c16s03.jpg",
+  "cover": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_cover.jpg",
+  "char_你": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_p.jpg",
+  "leads": [
+    "Ryan"
+  ],
+  "char_Ryan": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_r.jpg",
+  "char_r": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_r.jpg",
+  "char_Chloe": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_c.jpg",
+  "char_c": "https://miru.plus/art/official/urban-secrets-v09/ex/images/ex_char_c.jpg",
+  "bgm_us09_ex_tension_low": "https://miru.plus/art/official/urban-secrets-v09/ex/audio/tension_low.mp3",
+  "bgm_us09_ex_urban_slowburn": "https://miru.plus/art/official/urban-secrets-v09/ex/audio/urban_slowburn.mp3",
+  "bgm_us09_ex_warm_piano": "https://miru.plus/art/official/urban-secrets-v09/ex/audio/warm_piano.mp3",
+  "sfx_us09_amb_city": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_city.mp3",
+  "sfx_us09_amb_hospital": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_hospital.mp3",
+  "sfx_us09_notification": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/notification.mp3",
+  "sfx_us09_amb_office": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_office.mp3",
+  "sfx_us09_cup_clink": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/cup_clink.mp3",
+  "sfx_us09_footsteps": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/footsteps.mp3",
+  "sfx_us09_paper_rustle": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/paper_rustle.mp3",
+  "sfx_us09_coffee_machine": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/coffee_machine.mp3",
+  "sfx_us09_amb_cafe": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_cafe.mp3",
+  "sfx_us09_amb_quiet": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_quiet.mp3",
+  "sfx_us09_amb_station": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_station.mp3",
+  "scene_present": {
+    "ex_c01s01": [
+      "Chloe"
+    ],
+    "ex_c01s02": [
+      "Ryan"
+    ],
+    "ex_c01s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c02s01": [
+      "Chloe"
+    ],
+    "ex_c02s02": [
+      "Ryan"
+    ],
+    "ex_c02s03": [],
+    "ex_c03s01": [
+      "Ryan"
+    ],
+    "ex_c03s02": [
+      "Ryan"
+    ],
+    "ex_c03s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c04s01": [
+      "Chloe"
+    ],
+    "ex_c04s02": [
+      "Ryan"
+    ],
+    "ex_c04s03": [
+      "Ryan"
+    ],
+    "ex_c05s01": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c05s02": [
+      "Ryan"
+    ],
+    "ex_c05s03": [
+      "Chloe"
+    ],
+    "ex_c06s01": [
+      "Chloe"
+    ],
+    "ex_c06s02": [
+      "Ryan"
+    ],
+    "ex_c06s03": [
+      "Chloe"
+    ],
+    "ex_c07s01": [
+      "Chloe",
+      "Ryan",
+      "律师"
+    ],
+    "ex_c07s02": [
+      "Ryan"
+    ],
+    "ex_c07s03": [
+      "项目经理"
+    ],
+    "ex_c08s01": [
+      "Chloe"
+    ],
+    "ex_c08s02": [
+      "Ryan"
+    ],
+    "ex_c08s03": [
+      "Chloe",
+      "Ryan"
+    ],
+    "ex_c09s01": [
+      "Chloe"
+    ],
+    "ex_c09s02": [
+      "Ryan"
+    ],
+    "ex_c09s03": [
+      "Ryan"
+    ],
+    "ex_c10s01": [
+      "Chloe"
+    ],
+    "ex_c10s02": [
+      "Ryan"
+    ],
+    "ex_c10s03": [
+      "Chloe"
+    ],
+    "ex_c11s01": [
+      "Ryan"
+    ],
+    "ex_c11s02": [
+      "Chloe"
+    ],
+    "ex_c11s03": [
+      "律师"
+    ],
+    "ex_c12s01": [
+      "Chloe"
+    ],
+    "ex_c12s02": [
+      "Ryan"
+    ],
+    "ex_c12s03": [],
+    "ex_c13s01": [
+      "Chloe"
+    ],
+    "ex_c13s02": [
+      "Chloe"
+    ],
+    "ex_c13s03": [
+      "Ryan"
+    ],
+    "ex_c14s01": [
+      "Chloe",
+      "Ryan",
+      "律师"
+    ],
+    "ex_c14s02": [
+      "Ryan"
+    ],
+    "ex_c14s03": [
+      "Ryan"
+    ],
+    "ex_c15s01": [],
+    "ex_c15s02": [
+      "Chloe"
+    ],
+    "ex_c15s03": [
+      "Ryan"
+    ],
+    "ex_c16s01": [],
+    "ex_c16s02": [],
+    "ex_c16s03": []
+  },
+  "urban_v09": {
+    "schema": 1,
+    "story": "ex",
+    "work_id": "w_scmx5pmapa7c27c47f59",
+    "characters": [
+      {
+        "key": "r",
+        "canonical": "Ryan",
+        "names": {
+          "zh": "Ryan",
+          "zh-TW": "Ryan",
+          "en": "Ryan",
+          "es": "Ryan",
+          "ja": "Ryan",
+          "ko": "Ryan"
+        },
+        "age": 35,
+        "gender": "m",
+        "voice": "m2",
+        "appearance": "黑色微卷短发，浅棕眼，短胡须，白衬衫与深绿围裙或海军蓝夹克",
+        "public_role": {
+          "zh": "餐厅经营者",
+          "en": "Ryan Mitchell"
+        },
+        "romanceable": true,
+        "voice_and_boundaries": "有生活感的幽默；回避时用玩笑转移，成长后直面问题并不索取情绪回报\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "ex_char_r"
+      },
+      {
+        "key": "c",
+        "canonical": "Chloe",
+        "names": {
+          "zh": "Chloe",
+          "zh-TW": "Chloe",
+          "en": "Chloe",
+          "es": "Chloe",
+          "ja": "Chloe",
+          "ko": "Chloe"
+        },
+        "age": 31,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "铜棕色齐肩发，雀斑，绿色眼睛，暖色针织衫、牛仔裤、陶艺工作服",
+        "public_role": {
+          "zh": "玩家闺蜜，独立陶艺创作者（职业补充）",
+          "en": "Chloe Bennett"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "熟悉的闺蜜语气，紧张时说半句又停；嫉妒与不舍并存，拒绝被工具化\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "ex_char_c"
+      },
+      {
+        "key": "extra_2",
+        "canonical": "律师",
+        "names": {
+          "zh": "律师",
+          "zh-TW": "律師",
+          "en": "Lawyer",
+          "es": "Abogada",
+          "ja": "弁護士",
+          "ko": "Lawyer"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "律师",
+          "en": "Lawyer"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_3",
+        "canonical": "项目经理",
+        "names": {
+          "zh": "项目经理",
+          "zh-TW": "專案經理",
+          "en": "Project Manager",
+          "es": "Responsable de proyecto",
+          "ja": "プロジェクト責任者",
+          "ko": "Project Manager"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "项目经理",
+          "en": "Project Manager"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      }
+    ],
+    "player": {
+      "age": 30,
+      "occupation": "品牌公关顾问",
+      "appearance": "锁骨长深棕卷发，棕眼，驼色风衣、简洁衬衣，可自定义",
+      "boundaries": "仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。"
+    },
+    "final_flags": {
+      "ex_c16_A": {
+        "intent": "You and Ryan agree to date, and Chloe explicitly agrees to rebuild the friendship",
+        "effect": "Narrator：On opening night, Chloe hands you a card for her own work. Ryan waits at the entrance at the agreed time. Each person has a life of their own. Friendship and love need not come at someone else’s expense."
+      },
+      "ex_c16_B": {
+        "intent": "You and Ryan agree to date, while Chloe chooses to keep her distance",
+        "effect": "Narrator：After closing the restaurant, Ryan leaves a weekend open for you both to decide on. Chloe’s exhibition continues across town, and the distance she needs is respected."
+      },
+      "ex_c16_C": {
+        "intent": "Decline romance with Ryan, while you and Chloe mutually agree to rebuild the friendship",
+        "effect": "Narrator：At Chloe’s studio class, two cups of different colors sit side by side. Ryan’s personal invitations have ended. You do not have to return to the old friendship; you can get to know each other anew."
+      },
+      "ex_c16_D": {
+        "intent": "End or pause both relationships, or do not receive the other person's agreement",
+        "effect": "Narrator：A new branding event begins, and your badge bears your own name. You can mute the old group chat and accept only the contacts you choose. You no longer have to be anyone’s witness."
+      }
+    },
+    "release_channel": "v0.9 preview",
+    "limitations": [
+      "Six-language native human editorial review has not been completed.",
+      "Fixed authored meetings do not yet contain every refusal alternative."
+    ]
+  }
+}

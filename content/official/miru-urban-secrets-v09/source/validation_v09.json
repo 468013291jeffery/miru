@@ -1,0 +1,258 @@
+{
+  "version": "v0.9",
+  "scope": "six-language scene coverage, structural check; four added manuscripts are adaptations",
+  "works": {
+    "office": {
+      "scripts": {
+        "en-US": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 53953
+        },
+        "es": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 56953
+        },
+        "ja": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 64646
+        },
+        "ko": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": true,
+          "bytes": 44030
+        },
+        "zh-CN": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 45043
+        },
+        "zh-TW": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 45037
+        }
+      },
+      "home_locales": 6,
+      "assets": 48,
+      "games": 6,
+      "characters": 4,
+      "ending_routes": 4,
+      "companion_routes": 4
+    },
+    "friday": {
+      "scripts": {
+        "en-US": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 52068
+        },
+        "es": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 54715
+        },
+        "ja": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 65261
+        },
+        "ko": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": true,
+          "bytes": 43806
+        },
+        "zh-CN": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 44563
+        },
+        "zh-TW": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 44569
+        }
+      },
+      "home_locales": 6,
+      "assets": 48,
+      "games": 6,
+      "characters": 3,
+      "ending_routes": 4,
+      "companion_routes": 4
+    },
+    "ex": {
+      "scripts": {
+        "en-US": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 53159
+        },
+        "es": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 54855
+        },
+        "ja": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": true,
+          "bytes": 42427
+        },
+        "ko": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": true,
+          "bytes": 42375
+        },
+        "zh-CN": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 44748
+        },
+        "zh-TW": {
+          "chapters": 16,
+          "scenes": 48,
+          "goals": 16,
+          "done": 32,
+          "branches": 34,
+          "flags_match": true,
+          "ending_consequences_distinct": true,
+          "new_scene_adaptation": false,
+          "bytes": 44751
+        }
+      },
+      "home_locales": 6,
+      "assets": 48,
+      "games": 6,
+      "characters": 3,
+      "ending_routes": 4,
+      "companion_routes": 4
+    }
+  },
+  "limitations": [
+    "New Japanese ex and all Korean manuscripts are four-line scene adaptations, not sentence-for-sentence translation of CN. Some details and dialogue differ.",
+    "No native-speaker final review, runtime parser testing, actual media generation, or fully written refusal variants.",
+    "Game instructions/answers are design specs only; player UI, event and locale mapping are not tested.",
+    "Ending consequence narration is present in all scripts; full alternate epilogue scenes and actual eligibility enforcement are not tested."
+  ],
+  "totals": {
+    "scripts": 18,
+    "chapters_across_locales": 288,
+    "scenes_across_locales": 864,
+    "unique_scenes": 144,
+    "new_adapted_scenes": 192,
+    "goals_across_locales": 288,
+    "done_across_locales": 576,
+    "branches_across_locales": 612,
+    "ending_routes": 12,
+    "ending_localized_consequences": 72,
+    "games": 18,
+    "characters": 10,
+    "scene_prompts": 144,
+    "homepage_texts": 18,
+    "video_scripts": 3,
+    "post_story_designs": 3
+  }
+}

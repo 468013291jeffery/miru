@@ -1,0 +1,581 @@
+{
+  "status": "逐场设计方案，尚非独立完整替代正文；需工程实现",
+  "scenes": [
+    {
+      "scene_id": "office_c01s01",
+      "original_event": "会议室：Rachel介绍新策划，Adrian公事公办地递出名片",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c01s02",
+      "original_event": "茶水间：他归还周六落在酒廊的耳环，承认入职早已安排",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c01s03",
+      "original_event": "地下车库：匿名账户发来露台接吻照片，要求周三前解释",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c02s01",
+      "original_event": "项目区：客户把Adrian的构想误认为你的原创，他当众纠正",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c02s02",
+      "original_event": "玻璃小会议室：两人回看版本历史，发现旧项目文件缺失",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c02s03",
+      "original_event": "公司大厅：竞争者Martin透露合伙人投票提前到周五",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c03s01",
+      "original_event": "档案室：旧签字页指向三年前被撤下的广告创意",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c03s02",
+      "original_event": "客户酒会：Adrian知道只有原作者才知道的口号旧版",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c03s03",
+      "original_event": "酒店露台：他承认自己曾为那份创意工作，却不肯说遭遇的全部",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c04s01",
+      "original_event": "独立咖啡馆：他讲述作品被认作违规泄露后失业的经历",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c04s02",
+      "original_event": "档案室：玩家确认签字真实，附件页码却不连续",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c04s03",
+      "original_event": "法务预约室：旧供应商愿意交出原始文件，但只接受正式取证",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c05s01",
+      "original_event": "创意评审室：Rachel安排独立考核，Martin借署名事件质疑玩家",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c05s02",
+      "original_event": "深夜办公室：Adrian留下两个版本，拒绝替她做无记录的修改",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c05s03",
+      "original_event": "街角餐馆：他请求在调离直属关系后才发展私人关系",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c06s01",
+      "original_event": "波士顿客户前台：酒店弄错预订，只留一间房；两人要求另订房间",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c06s02",
+      "original_event": "酒店大堂：Adrian主动解决住宿，承认自己想念周六的她",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c06s03",
+      "original_event": "清晨酒店咖啡厅：客户误把一张两人旧合照当作最新宣传照发给Martin",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c07s01",
+      "original_event": "公司听证室：匿名举报指控玩家用晋升换取私人关系",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c07s02",
+      "original_event": "工位：根据第1章备案或延迟备案，证据时间线强弱不同",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c07s03",
+      "original_event": "空会议室：举报附件带有公司内部打印编号",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c08s01",
+      "original_event": "天台：Adrian递出调岗申请，不愿将关系变成筹码",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c08s02",
+      "original_event": "人事办公室：他获准调至独立小组或进入外部招聘流程",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c08s03",
+      "original_event": "街角书店：无意看见他与律师会面，获知他正在追查旧案",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c09s01",
+      "original_event": "律师会客室：Adrian承认最初希望查明签字责任，否认刻意安排偶遇",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c09s02",
+      "original_event": "档案库：申请时间戳和酒会邀请证明二者先后，不能证明全部动机",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c09s03",
+      "original_event": "河边：他交出资料副本并接受玩家不再私人联络",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c10s01",
+      "original_event": "Rachel办公室：她承认曾替团队压下客户泄密事件，否认替换附件",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c10s02",
+      "original_event": "老客户会议室：前客户确认Adrian原稿未获授权使用",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c10s03",
+      "original_event": "公共图书馆：独立备份显示玩家的签字文件版本晚于原稿",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c11s01",
+      "original_event": "听证室：旧案与晋升记录被关联，合伙人暂停投票",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c11s02",
+      "original_event": "空办公室：Adrian知道公开材料会牵连玩家，不替她决定",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c11s03",
+      "original_event": "律所：独立律师建议同时提交原签字页和篡改证据",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c12s01",
+      "original_event": "咖啡馆：旧员工透露Martin当年转发了修改附件，Rachel默许压案",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c12s02",
+      "original_event": "董事会议室：Martin反咬称玩家默认了利益交换",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c12s03",
+      "original_event": "人事办公室：Rachel交出保存三年的邮件，承认管理责任",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c13s01",
+      "original_event": "调查室：未裁剪照片显示旁边还有两名酒会宾客，拍摄者受雇拍活动",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c13s02",
+      "original_event": "酒店活动办公室：获取合规授权后确认原图并非偷拍，泄露来自内部转发",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c13s03",
+      "original_event": "项目区：举报证据中的时间地点被证明有意误导",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c14s01",
+      "original_event": "新项目区：独立审查确定旧案责任并纠正署名",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c14s02",
+      "original_event": "餐厅：Adrian获得行业道歉，也有外地录用机会",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c14s03",
+      "original_event": "公寓楼下：他承认感情不能兑换任何职业决定",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c15s01",
+      "original_event": "办公室：玩家选定职业路线并完成交接或复职",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c15s02",
+      "original_event": "车站咖啡店：Adrian明确愿讨论异地、同城或分开，不代她做选择",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c15s03",
+      "original_event": "夜间河岸：两人面对周六的记忆和新的关系条件",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c16s01",
+      "original_event": "新办公场所：调查纠正、职业路线按第11/13/14章决定落地",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c16s02",
+      "original_event": "酒会露台：两人重返初遇处，能否靠近由当前关系决定",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "office_c16s03",
+      "original_event": "城市清晨：玩家可以选择携手、异地、重建信任或独立结束",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将该事件的可公开职业事实由独立负责人、获准的书面记录或公共公告交付；不透露未经授权私密内容。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    }
+  ]
+}

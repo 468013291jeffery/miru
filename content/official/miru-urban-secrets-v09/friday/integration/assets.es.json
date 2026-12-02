@@ -1,0 +1,390 @@
+{
+  "friday_char_p": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_p.jpg",
+  "friday_char_d": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_d.jpg",
+  "friday_char_e": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_e.jpg",
+  "friday_cover": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_cover.jpg",
+  "friday_c01s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c01s01.jpg",
+  "friday_c01s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c01s02.jpg",
+  "friday_c01s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c01s03.jpg",
+  "friday_c02s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c02s01.jpg",
+  "friday_c02s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c02s02.jpg",
+  "friday_c02s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c02s03.jpg",
+  "friday_c03s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c03s01.jpg",
+  "friday_c03s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c03s02.jpg",
+  "friday_c03s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c03s03.jpg",
+  "friday_c04s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c04s01.jpg",
+  "friday_c04s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c04s02.jpg",
+  "friday_c04s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c04s03.jpg",
+  "friday_c05s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c05s01.jpg",
+  "friday_c05s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c05s02.jpg",
+  "friday_c05s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c05s03.jpg",
+  "friday_c06s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c06s01.jpg",
+  "friday_c06s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c06s02.jpg",
+  "friday_c06s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c06s03.jpg",
+  "friday_c07s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c07s01.jpg",
+  "friday_c07s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c07s02.jpg",
+  "friday_c07s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c07s03.jpg",
+  "friday_c08s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c08s01.jpg",
+  "friday_c08s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c08s02.jpg",
+  "friday_c08s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c08s03.jpg",
+  "friday_c09s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c09s01.jpg",
+  "friday_c09s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c09s02.jpg",
+  "friday_c09s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c09s03.jpg",
+  "friday_c10s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c10s01.jpg",
+  "friday_c10s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c10s02.jpg",
+  "friday_c10s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c10s03.jpg",
+  "friday_c11s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c11s01.jpg",
+  "friday_c11s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c11s02.jpg",
+  "friday_c11s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c11s03.jpg",
+  "friday_c12s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c12s01.jpg",
+  "friday_c12s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c12s02.jpg",
+  "friday_c12s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c12s03.jpg",
+  "friday_c13s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c13s01.jpg",
+  "friday_c13s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c13s02.jpg",
+  "friday_c13s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c13s03.jpg",
+  "friday_c14s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c14s01.jpg",
+  "friday_c14s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c14s02.jpg",
+  "friday_c14s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c14s03.jpg",
+  "friday_c15s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c15s01.jpg",
+  "friday_c15s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c15s02.jpg",
+  "friday_c15s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c15s03.jpg",
+  "friday_c16s01": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c16s01.jpg",
+  "friday_c16s02": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c16s02.jpg",
+  "friday_c16s03": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_c16s03.jpg",
+  "cover": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_cover.jpg",
+  "char_你": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_p.jpg",
+  "leads": [
+    "Daniel"
+  ],
+  "char_Daniel": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_d.jpg",
+  "char_d": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_d.jpg",
+  "char_Elise": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_e.jpg",
+  "char_e": "https://miru.plus/art/official/urban-secrets-v09/friday/images/friday_char_e.jpg",
+  "bgm_us09_friday_tension_low": "https://miru.plus/art/official/urban-secrets-v09/friday/audio/tension_low.mp3",
+  "bgm_us09_friday_urban_slowburn": "https://miru.plus/art/official/urban-secrets-v09/friday/audio/urban_slowburn.mp3",
+  "bgm_us09_friday_warm_piano": "https://miru.plus/art/official/urban-secrets-v09/friday/audio/warm_piano.mp3",
+  "sfx_us09_amb_city": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_city.mp3",
+  "sfx_us09_amb_hospital": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_hospital.mp3",
+  "sfx_us09_notification": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/notification.mp3",
+  "sfx_us09_amb_office": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_office.mp3",
+  "sfx_us09_cup_clink": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/cup_clink.mp3",
+  "sfx_us09_footsteps": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/footsteps.mp3",
+  "sfx_us09_paper_rustle": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/paper_rustle.mp3",
+  "sfx_us09_coffee_machine": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/coffee_machine.mp3",
+  "sfx_us09_amb_cafe": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_cafe.mp3",
+  "sfx_us09_amb_quiet": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_quiet.mp3",
+  "sfx_us09_amb_station": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_station.mp3",
+  "scene_present": {
+    "friday_c01s01": [],
+    "friday_c01s02": [
+      "Daniel"
+    ],
+    "friday_c01s03": [
+      "Daniel"
+    ],
+    "friday_c02s01": [],
+    "friday_c02s02": [
+      "Daniel"
+    ],
+    "friday_c02s03": [
+      "Daniel"
+    ],
+    "friday_c03s01": [
+      "Daniel"
+    ],
+    "friday_c03s02": [
+      "Daniel"
+    ],
+    "friday_c03s03": [
+      "Daniel"
+    ],
+    "friday_c04s01": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c04s02": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c04s03": [
+      "Daniel"
+    ],
+    "friday_c05s01": [
+      "Daniel"
+    ],
+    "friday_c05s02": [
+      "Daniel"
+    ],
+    "friday_c05s03": [
+      "Daniel"
+    ],
+    "friday_c06s01": [
+      "主任"
+    ],
+    "friday_c06s02": [
+      "Daniel"
+    ],
+    "friday_c06s03": [
+      "Daniel"
+    ],
+    "friday_c07s01": [
+      "Daniel",
+      "项目经理"
+    ],
+    "friday_c07s02": [
+      "工作人员"
+    ],
+    "friday_c07s03": [
+      "Daniel"
+    ],
+    "friday_c08s01": [],
+    "friday_c08s02": [
+      "Elise"
+    ],
+    "friday_c08s03": [
+      "Daniel"
+    ],
+    "friday_c09s01": [
+      "Daniel"
+    ],
+    "friday_c09s02": [
+      "Daniel"
+    ],
+    "friday_c09s03": [
+      "Daniel"
+    ],
+    "friday_c10s01": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c10s02": [
+      "Daniel"
+    ],
+    "friday_c10s03": [
+      "Daniel"
+    ],
+    "friday_c11s01": [],
+    "friday_c11s02": [],
+    "friday_c11s03": [
+      "Daniel"
+    ],
+    "friday_c12s01": [
+      "Elise"
+    ],
+    "friday_c12s02": [
+      "Daniel",
+      "Elise"
+    ],
+    "friday_c12s03": [
+      "Daniel"
+    ],
+    "friday_c13s01": [
+      "主任"
+    ],
+    "friday_c13s02": [
+      "Daniel"
+    ],
+    "friday_c13s03": [
+      "Daniel"
+    ],
+    "friday_c14s01": [
+      "Daniel"
+    ],
+    "friday_c14s02": [
+      "Daniel"
+    ],
+    "friday_c14s03": [
+      "Daniel"
+    ],
+    "friday_c15s01": [
+      "项目经理"
+    ],
+    "friday_c15s02": [
+      "Daniel"
+    ],
+    "friday_c15s03": [
+      "Daniel"
+    ],
+    "friday_c16s01": [],
+    "friday_c16s02": [
+      "Daniel"
+    ],
+    "friday_c16s03": [
+      "Daniel"
+    ]
+  },
+  "urban_v09": {
+    "schema": 1,
+    "story": "friday",
+    "work_id": "w_scmx5pmaiqe3859430fc",
+    "characters": [
+      {
+        "key": "d",
+        "canonical": "Daniel",
+        "names": {
+          "zh": "Daniel",
+          "zh-TW": "Daniel",
+          "en": "Daniel",
+          "es": "Daniel",
+          "ja": "Daniel",
+          "ko": "Daniel"
+        },
+        "age": 39,
+        "gender": "m",
+        "voice": "m2",
+        "appearance": "栗色短发略有银丝，蓝灰眼，浅胡茬，橄榄绿外套、米色针织衫",
+        "public_role": {
+          "zh": "独立建筑师",
+          "en": "Daniel Hayes"
+        },
+        "romanceable": true,
+        "voice_and_boundaries": "温和，观察具体生活细节；压力下会减少沟通；后来学会先问而非替人决定\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "friday_char_d"
+      },
+      {
+        "key": "e",
+        "canonical": "Elise",
+        "names": {
+          "zh": "Elise",
+          "zh-TW": "Elise",
+          "en": "Elise",
+          "es": "Elise",
+          "ja": "Elise",
+          "ko": "Elise"
+        },
+        "age": 38,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "浅金齐肩发、灰蓝眼、黑色简约大衣、细银戒指",
+        "public_role": {
+          "zh": "建筑师及事务所合伙人",
+          "en": "Elise"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "说话直接，重视员工与事业，对私人八卦不回应\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "friday_char_e"
+      },
+      {
+        "key": "extra_2",
+        "canonical": "主任",
+        "names": {
+          "zh": "主任",
+          "zh-TW": "主任",
+          "en": "Department Head",
+          "es": "Jefe de departamento",
+          "ja": "診療科長",
+          "ko": "Department Head"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "主任",
+          "en": "Department Head"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_3",
+        "canonical": "前夫",
+        "names": {
+          "zh": "前夫",
+          "zh-TW": "前夫",
+          "en": "Ex-husband",
+          "es": "Exmarido",
+          "ja": "元夫",
+          "ko": "Ex-husband"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "前夫",
+          "en": "Ex-husband"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_4",
+        "canonical": "工作人员",
+        "names": {
+          "zh": "工作人员",
+          "zh-TW": "工作人員",
+          "en": "Staff Member",
+          "es": "Personal",
+          "ja": "担当者",
+          "ko": "Staff Member"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "工作人员",
+          "en": "Staff Member"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_5",
+        "canonical": "项目经理",
+        "names": {
+          "zh": "项目经理",
+          "zh-TW": "專案經理",
+          "en": "Project Manager",
+          "es": "Responsable de proyecto",
+          "ja": "プロジェクト責任者",
+          "ko": "Project Manager"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "项目经理",
+          "en": "Project Manager"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      }
+    ],
+    "player": {
+      "age": 36,
+      "occupation": "外科医生",
+      "appearance": "深棕发低马尾，淡妆，疲惫但精神，浅色针织衫或便装；医院仅在适当场合穿工作服",
+      "boundaries": "仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。"
+    },
+    "final_flags": {
+      "friday_c16_A": {
+        "intent": "Both agree to continue dating and their work locations are compatible",
+        "effect": "Narrator：On Tuesday evening, two new recipes lie on the table at the shared kitchen. Daniel arrives at the time you both agreed on. The hours after dinner are left open. Every day is yours to arrange."
+      },
+      "friday_c16_B": {
+        "intent": "Both voluntarily agree to a long-distance relationship and confirm a communication schedule",
+        "effect": "Narrator：The train from Chicago arrives and he steps out with a weekend bag. You can adjust next month’s schedule together. Your meetings are no longer governed by a countdown."
+      },
+      "friday_c16_C": {
+        "intent": "Both are willing to maintain limited contact while trust is still being rebuilt",
+        "effect": "Narrator：The reservation at the familiar restaurant is for an ordinary coffee. Daniel arrives on time, starting with an action rather than a promise. Any next meeting remains a mutual decision."
+      },
+      "friday_c16_D": {
+        "intent": "Decline a romantic relationship or end contact",
+        "effect": "Narrator：Another Friday comes. The hospital lights recede behind you, and the window table is open to everyone. No standing date occupies your calendar. You can eat alone or begin a different life."
+      }
+    },
+    "release_channel": "v0.9 preview",
+    "limitations": [
+      "Six-language native human editorial review has not been completed.",
+      "Fixed authored meetings do not yet contain every refusal alternative."
+    ]
+  }
+}

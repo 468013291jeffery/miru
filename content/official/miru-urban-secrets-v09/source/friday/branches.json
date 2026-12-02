@@ -1,0 +1,241 @@
+{
+  "choices": [
+    {
+      "chapter": 1,
+      "intent": "接受一次周五邀约，交换私人联系方式",
+      "flag": "friday_c01_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 1,
+      "intent": "不接受私人邀约，只留下公开展览地址",
+      "flag": "friday_c01_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "将工作意见交正式渠道，允许私下见面",
+      "flag": "friday_c02_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "暂缓私人关系，只保留正式意见渠道",
+      "flag": "friday_c02_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 3,
+      "intent": "接受有限期限但可重新协商的约会",
+      "flag": "friday_c03_A",
+      "consequence": "双方仅确认有限期限内可以邀约，具体每次见面仍可拒绝。"
+    },
+    {
+      "chapter": 3,
+      "intent": "拒绝倒计时关系，转为朋友",
+      "flag": "friday_c03_B",
+      "consequence": "恋爱倒计时不成立，公开活动或普通朋友关系保留。"
+    },
+    {
+      "chapter": 4,
+      "intent": "询问他的旧关系及现实边界",
+      "flag": "friday_c04_A",
+      "consequence": "Daniel同意说明前未婚妻与合伙人两种关系的边界。"
+    },
+    {
+      "chapter": 4,
+      "intent": "暂时离开，要求先解决合伙关系",
+      "flag": "friday_c04_B",
+      "consequence": "私人接触暂停，剩余合伙事务由两位合伙人自行处理。"
+    },
+    {
+      "chapter": 5,
+      "intent": "继续约会但要求未来坦白",
+      "flag": "friday_c05_A",
+      "consequence": "双方保留邀约权限，Daniel承诺先披露影响约会的行程变化。"
+    },
+    {
+      "chapter": 5,
+      "intent": "拒绝进一步亲密直到行程明朗",
+      "flag": "friday_c05_B",
+      "consequence": "进一步私人邀约暂停，租约决定不由玩家承担。"
+    },
+    {
+      "chapter": 6,
+      "intent": "表达需要的照顾方式并接受调整",
+      "flag": "friday_c06_A",
+      "consequence": "Daniel取消未经确认的行程，下一次计划先询问玩家。"
+    },
+    {
+      "chapter": 6,
+      "intent": "暂停固定约会，观察他的实际改变",
+      "flag": "friday_c06_B",
+      "consequence": "固定周五约会暂停，仅保留必要或获准的联系。"
+    },
+    {
+      "chapter": 7,
+      "intent": "公开必要关系并回避直接评审",
+      "flag": "friday_c07_A",
+      "consequence": "必要的冲突说明进入记录，直接评审改由独立人员完成。"
+    },
+    {
+      "chapter": 7,
+      "intent": "暂停私人接触，继续独立临床意见",
+      "flag": "friday_c07_B",
+      "consequence": "私人接触暂停，临床意见仍从正式渠道提交。"
+    },
+    {
+      "chapter": 8,
+      "intent": "要求真实披露与新的承诺，允许重建",
+      "flag": "friday_c08_A",
+      "consequence": "双方约定取消安排时及时说明，之后以实际履行重建信任。"
+    },
+    {
+      "chapter": 8,
+      "intent": "停止固定约会，保留一次解释机会",
+      "flag": "friday_c08_B",
+      "consequence": "固定约会取消，仅保留一次经同意的解释机会。"
+    },
+    {
+      "chapter": 9,
+      "intent": "共同讨论现实选择，保留个人独立",
+      "flag": "friday_c09_A",
+      "consequence": "Daniel记录独立的职业备选方案，玩家不承担任何资金义务。"
+    },
+    {
+      "chapter": 9,
+      "intent": "明确不承担他的事业责任，降低联系强度",
+      "flag": "friday_c09_B",
+      "consequence": "私人联系减少，职业与债务问题由他独立解决。"
+    },
+    {
+      "chapter": 10,
+      "intent": "支持他独立比较三个方案",
+      "flag": "friday_c10_A",
+      "consequence": "三个职业方案进入独立比较，玩家不承担决定责任。"
+    },
+    {
+      "chapter": 10,
+      "intent": "明确自己不会为他的去留背书，交由他决定",
+      "flag": "friday_c10_B",
+      "consequence": "Daniel独立选择，不能引用玩家的感情作为承诺或担保。"
+    },
+    {
+      "chapter": 11,
+      "intent": "主动分享旧婚姻与需求",
+      "flag": "friday_c11_A",
+      "consequence": "经玩家主动同意的旧婚姻事实进入Daniel的私人知情范围。"
+    },
+    {
+      "chapter": 11,
+      "intent": "保留隐私，只说明眼下需要",
+      "flag": "friday_c11_B",
+      "consequence": "旧婚姻细节仍为玩家隐私，只保留她已表达的当前需求。"
+    },
+    {
+      "chapter": 12,
+      "intent": "接受他以行动重新建立信任",
+      "flag": "friday_c12_A",
+      "consequence": "重建信任的条件是实际兑现而非口头保证。"
+    },
+    {
+      "chapter": 12,
+      "intent": "保持距离，等待他履行承诺",
+      "flag": "friday_c12_B",
+      "consequence": "私人关系保持距离，只在玩家确认后安排新的见面。"
+    },
+    {
+      "chapter": 13,
+      "intent": "探讨异地或轮流见面的具体计划",
+      "flag": "friday_c13_A",
+      "consequence": "异地见面计划进入待确认日历，不预先代订行程。"
+    },
+    {
+      "chapter": 13,
+      "intent": "暂缓恋爱以便各自做独立决定",
+      "flag": "friday_c13_B",
+      "consequence": "恋爱决定暂缓，双方独立提交职业决定。"
+    },
+    {
+      "chapter": 14,
+      "intent": "确认继续尝试且协商联系节奏",
+      "flag": "friday_c14_A",
+      "consequence": "只有双方明确同意的试行联络安排生效。"
+    },
+    {
+      "chapter": 14,
+      "intent": "把这个夜晚作为告别或暂停点",
+      "flag": "friday_c14_B",
+      "consequence": "这晚成为暂停点，后续私人联系必须重新获准。"
+    },
+    {
+      "chapter": 15,
+      "intent": "明确建立能容纳双方生活的关系",
+      "flag": "friday_c15_A",
+      "consequence": "关系可以纳入平日生活，但每次邀约仍需确认。"
+    },
+    {
+      "chapter": 15,
+      "intent": "只保留友谊或继续独立生活",
+      "flag": "friday_c15_B",
+      "consequence": "默认不恢复恋爱约定，仅保留玩家明确允许的关系。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方同意继续且工作地点兼容。",
+      "flag": "friday_c16_A",
+      "consequence": "旁白：星期二的公共厨房里摆着两份新食谱。Daniel在双方确认的时间赴约，饭后的时间并未被提前填满。每一天都可以由你自己安排。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方自愿异地并确认联络节奏。",
+      "flag": "friday_c16_B",
+      "consequence": "旁白：芝加哥来的列车进站，他拎着周末旅行包走出站口。下个月的时间表由你们共同调整，再见面不依赖倒计时。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方愿意有限接触，信任未完全恢复。",
+      "flag": "friday_c16_C",
+      "consequence": "旁白：熟悉餐厅的预约牌只写着一次普通咖啡时间。Daniel准时抵达，从具体行动开始修复信任。下一次见面仍由双方决定。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家拒绝恋爱或结束联系。",
+      "flag": "friday_c16_D",
+      "consequence": "旁白：又一个星期五，医院的灯在身后远去，靠窗桌向所有客人开放。没有固定约会占据你的日历，你可以独自吃饭，也可以开始新的生活。"
+    }
+  ],
+  "major_callbacks": [
+    {
+      "from": 1,
+      "to": 3,
+      "effect": "A可邀约公共厨房课；B只能经公开活动相遇，不把未交换号码写成已私聊。"
+    },
+    {
+      "from": 2,
+      "to": 7,
+      "effect": "A若私人关系实际成立则公开必要冲突并回避；B只处理正式项目，仍可提出回避。"
+    },
+    {
+      "from": 7,
+      "to": 13,
+      "effect": "A完成必要披露后参加非评审职业活动；B保持距离，职业线独立。"
+    },
+    {
+      "from": 8,
+      "to": 12,
+      "effect": "A以实际兑现新约定修复信任；B仅保留一次解释机会，未确认不得恢复约会。"
+    },
+    {
+      "from": 13,
+      "to": 15,
+      "effect": "A讨论异地安排；B各自签约，不默认玩家将为他迁居。"
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "effect": "A按自愿计划试行；B告别或暂停，后续联系必须重新确认。"
+    }
+  ],
+  "note": "运行时验证角色知情与同意；第16章四路需结局解析器。"
+}

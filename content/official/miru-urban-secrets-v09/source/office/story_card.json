@@ -1,0 +1,53 @@
+{
+  "title": "下班以后，请不要叫我老板",
+  "en": "After Office Hours",
+  "type": "双人本",
+  "city": "纽约",
+  "tag": [
+    "slow burn",
+    "office romance",
+    "angst",
+    "steamy (suggestive)"
+  ],
+  "major": [
+    1,
+    2,
+    5,
+    9,
+    11,
+    14
+  ],
+  "ends": [
+    {
+      "title": "白天与夜晚都可以爱你",
+      "condition": "职业责任已经隔离，双方明确同意；共同开启不依靠头衔的生活。"
+    },
+    {
+      "title": "两座城市，同一段关系",
+      "condition": "双方独立选择职业道路，明确异地计划。"
+    },
+    {
+      "title": "从头认识一次",
+      "condition": "旧案已清理，但信任尚未重建；双方自愿保留缓慢认识的空间。"
+    },
+    {
+      "title": "我的名字由我决定",
+      "condition": "玩家拒绝恋爱或要求结束；职业线照常收束，不用爱情奖励证明清白。"
+    }
+  ],
+  "player_age": 32,
+  "chapters": 16,
+  "scenes": 48,
+  "status": "v0.9: six-language chapter-complete drafts; ja(ex) and ko(all) are 4-line scene adaptations, not line-by-line translations; not release-certified",
+  "script_locales": [
+    "zh-CN",
+    "zh-TW",
+    "en-US",
+    "es",
+    "ja",
+    "ko"
+  ],
+  "home_locale_mapping": {
+    "en-US": "en"
+  }
+}

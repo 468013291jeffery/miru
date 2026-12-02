@@ -1,0 +1,50 @@
+{
+  "office": {
+    "chapters": 16,
+    "scenes": 48,
+    "revised_scene_beats": 48,
+    "scene_line_counts_min": 5,
+    "scene_line_counts_max": 8,
+    "homepage_locales": [
+      "zh-CN",
+      "en",
+      "zh-TW",
+      "ja",
+      "ko",
+      "es"
+    ],
+    "unchanged_non_goal_tags": 228
+  },
+  "friday": {
+    "chapters": 16,
+    "scenes": 48,
+    "revised_scene_beats": 48,
+    "scene_line_counts_min": 5,
+    "scene_line_counts_max": 8,
+    "homepage_locales": [
+      "zh-CN",
+      "en",
+      "zh-TW",
+      "ja",
+      "ko",
+      "es"
+    ],
+    "unchanged_non_goal_tags": 228
+  },
+  "ex": {
+    "chapters": 16,
+    "scenes": 48,
+    "revised_scene_beats": 48,
+    "scene_line_counts_min": 5,
+    "scene_line_counts_max": 8,
+    "homepage_locales": [
+      "zh-CN",
+      "en",
+      "zh-TW",
+      "ja",
+      "ko",
+      "es"
+    ],
+    "unchanged_non_goal_tags": 225
+  }
+}

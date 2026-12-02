@@ -1,0 +1,598 @@
+{
+  "office_char_p": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_p.jpg",
+  "office_char_a": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_a.jpg",
+  "office_char_r": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_r.jpg",
+  "office_char_m": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_m.jpg",
+  "office_cover": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_cover.jpg",
+  "office_c01s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c01s01.jpg",
+  "office_c01s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c01s02.jpg",
+  "office_c01s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c01s03.jpg",
+  "office_c02s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c02s01.jpg",
+  "office_c02s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c02s02.jpg",
+  "office_c02s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c02s03.jpg",
+  "office_c03s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c03s01.jpg",
+  "office_c03s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c03s02.jpg",
+  "office_c03s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c03s03.jpg",
+  "office_c04s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c04s01.jpg",
+  "office_c04s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c04s02.jpg",
+  "office_c04s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c04s03.jpg",
+  "office_c05s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c05s01.jpg",
+  "office_c05s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c05s02.jpg",
+  "office_c05s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c05s03.jpg",
+  "office_c06s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c06s01.jpg",
+  "office_c06s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c06s02.jpg",
+  "office_c06s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c06s03.jpg",
+  "office_c07s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c07s01.jpg",
+  "office_c07s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c07s02.jpg",
+  "office_c07s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c07s03.jpg",
+  "office_c08s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c08s01.jpg",
+  "office_c08s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c08s02.jpg",
+  "office_c08s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c08s03.jpg",
+  "office_c09s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c09s01.jpg",
+  "office_c09s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c09s02.jpg",
+  "office_c09s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c09s03.jpg",
+  "office_c10s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c10s01.jpg",
+  "office_c10s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c10s02.jpg",
+  "office_c10s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c10s03.jpg",
+  "office_c11s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c11s01.jpg",
+  "office_c11s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c11s02.jpg",
+  "office_c11s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c11s03.jpg",
+  "office_c12s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c12s01.jpg",
+  "office_c12s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c12s02.jpg",
+  "office_c12s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c12s03.jpg",
+  "office_c13s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c13s01.jpg",
+  "office_c13s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c13s02.jpg",
+  "office_c13s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c13s03.jpg",
+  "office_c14s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c14s01.jpg",
+  "office_c14s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c14s02.jpg",
+  "office_c14s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c14s03.jpg",
+  "office_c15s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c15s01.jpg",
+  "office_c15s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c15s02.jpg",
+  "office_c15s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c15s03.jpg",
+  "office_c16s01": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c16s01.jpg",
+  "office_c16s02": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c16s02.jpg",
+  "office_c16s03": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_c16s03.jpg",
+  "cover": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_cover.jpg",
+  "char_你": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_p.jpg",
+  "leads": [
+    "Adrian"
+  ],
+  "char_Adrian": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_a.jpg",
+  "char_a": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_a.jpg",
+  "char_Martin": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_m.jpg",
+  "char_m": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_m.jpg",
+  "char_Rachel": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_r.jpg",
+  "char_r": "https://miru.plus/art/official/urban-secrets-v09/office/images/office_char_r.jpg",
+  "bgm_us09_office_tension_low": "https://miru.plus/art/official/urban-secrets-v09/office/audio/tension_low.mp3",
+  "bgm_us09_office_urban_slowburn": "https://miru.plus/art/official/urban-secrets-v09/office/audio/urban_slowburn.mp3",
+  "bgm_us09_office_warm_piano": "https://miru.plus/art/official/urban-secrets-v09/office/audio/warm_piano.mp3",
+  "sfx_us09_amb_city": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_city.mp3",
+  "sfx_us09_amb_hospital": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_hospital.mp3",
+  "sfx_us09_notification": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/notification.mp3",
+  "sfx_us09_amb_office": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_office.mp3",
+  "sfx_us09_cup_clink": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/cup_clink.mp3",
+  "sfx_us09_footsteps": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/footsteps.mp3",
+  "sfx_us09_paper_rustle": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/paper_rustle.mp3",
+  "sfx_us09_coffee_machine": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/coffee_machine.mp3",
+  "sfx_us09_amb_cafe": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_cafe.mp3",
+  "sfx_us09_amb_quiet": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_quiet.mp3",
+  "sfx_us09_amb_station": "https://miru.plus/art/official/urban-secrets-v09/shared/audio/amb_station.mp3",
+  "scene_present": {
+    "office_c01s01": [
+      "Adrian",
+      "Rachel"
+    ],
+    "office_c01s02": [
+      "Adrian"
+    ],
+    "office_c01s03": [
+      "Adrian"
+    ],
+    "office_c02s01": [
+      "Adrian",
+      "Martin"
+    ],
+    "office_c02s02": [
+      "Adrian"
+    ],
+    "office_c02s03": [
+      "Adrian",
+      "Martin"
+    ],
+    "office_c03s01": [
+      "Adrian"
+    ],
+    "office_c03s02": [
+      "Adrian",
+      "客户"
+    ],
+    "office_c03s03": [
+      "Adrian"
+    ],
+    "office_c04s01": [
+      "Adrian"
+    ],
+    "office_c04s02": [
+      "Adrian"
+    ],
+    "office_c04s03": [],
+    "office_c05s01": [
+      "Adrian",
+      "Martin",
+      "Rachel"
+    ],
+    "office_c05s02": [
+      "Adrian"
+    ],
+    "office_c05s03": [
+      "Adrian"
+    ],
+    "office_c06s01": [
+      "Adrian",
+      "客户代表"
+    ],
+    "office_c06s02": [
+      "Adrian"
+    ],
+    "office_c06s03": [
+      "客户代表"
+    ],
+    "office_c07s01": [
+      "调查员"
+    ],
+    "office_c07s02": [
+      "调查助理"
+    ],
+    "office_c07s03": [
+      "Adrian",
+      "调查助理"
+    ],
+    "office_c08s01": [
+      "Adrian"
+    ],
+    "office_c08s02": [
+      "Adrian",
+      "人事经理"
+    ],
+    "office_c08s03": [
+      "Adrian",
+      "律师"
+    ],
+    "office_c09s01": [],
+    "office_c09s02": [
+      "Adrian",
+      "管理员"
+    ],
+    "office_c09s03": [
+      "Adrian"
+    ],
+    "office_c10s01": [
+      "Rachel",
+      "调查员"
+    ],
+    "office_c10s02": [
+      "Adrian",
+      "老客户"
+    ],
+    "office_c10s03": [
+      "Adrian"
+    ],
+    "office_c11s01": [
+      "Martin",
+      "调查员"
+    ],
+    "office_c11s02": [
+      "Adrian"
+    ],
+    "office_c11s03": [
+      "律师"
+    ],
+    "office_c12s01": [
+      "律师",
+      "证人"
+    ],
+    "office_c12s02": [
+      "Martin",
+      "调查员"
+    ],
+    "office_c12s03": [
+      "Rachel"
+    ],
+    "office_c13s01": [
+      "Adrian",
+      "调查员"
+    ],
+    "office_c13s02": [
+      "摄影师",
+      "调查员"
+    ],
+    "office_c13s03": [
+      "Adrian",
+      "Rachel"
+    ],
+    "office_c14s01": [
+      "Adrian",
+      "调查员"
+    ],
+    "office_c14s02": [
+      "Adrian"
+    ],
+    "office_c14s03": [
+      "Adrian"
+    ],
+    "office_c15s01": [
+      "Rachel"
+    ],
+    "office_c15s02": [
+      "Adrian"
+    ],
+    "office_c15s03": [
+      "Adrian"
+    ],
+    "office_c16s01": [],
+    "office_c16s02": [
+      "Adrian"
+    ],
+    "office_c16s03": [
+      "Adrian"
+    ]
+  },
+  "urban_v09": {
+    "schema": 1,
+    "story": "office",
+    "work_id": "w_scmx5pmabw1fb13ad4b4",
+    "characters": [
+      {
+        "key": "a",
+        "canonical": "Adrian",
+        "names": {
+          "zh": "Adrian",
+          "zh-TW": "Adrian",
+          "en": "Adrian",
+          "es": "Adrian",
+          "ja": "Adrian",
+          "ko": "Adrian"
+        },
+        "age": 34,
+        "gender": "m",
+        "voice": "m2",
+        "appearance": "深棕短发，灰绿色眼睛，修长身形，灰蓝衬衫、深色大衣，左眉细疤",
+        "public_role": {
+          "zh": "高级创意策划",
+          "en": "Adrian Cole"
+        },
+        "romanceable": true,
+        "voice_and_boundaries": "工作时礼貌简洁；私下更温柔，干幽默；受伤时先停顿而非指责\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "office_char_a"
+      },
+      {
+        "key": "m",
+        "canonical": "Martin",
+        "names": {
+          "zh": "Martin",
+          "zh-TW": "Martin",
+          "en": "Martin",
+          "es": "Martin",
+          "ja": "Martin",
+          "ko": "Martin"
+        },
+        "age": 43,
+        "gender": "m",
+        "voice": "m2",
+        "appearance": "浅棕头发、海军蓝西装、银色袖扣",
+        "public_role": {
+          "zh": "合伙人候选人",
+          "en": "Martin"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "带有商谈式客套，用疑问和暗示规避明确承诺\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "office_char_m"
+      },
+      {
+        "key": "r",
+        "canonical": "Rachel",
+        "names": {
+          "zh": "Rachel",
+          "zh-TW": "Rachel",
+          "en": "Rachel",
+          "es": "Rachel",
+          "ja": "Rachel",
+          "ko": "Rachel"
+        },
+        "age": 41,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "黑色齐肩直发，深棕眼，细金属框眼镜，炭灰西装",
+        "public_role": {
+          "zh": "公司合伙人（配角）",
+          "en": "Rachel"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "措辞准确，习惯用结果解释旧决定；被证据质询时短暂沉默\n仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。",
+        "asset_id": "office_char_r"
+      },
+      {
+        "key": "extra_3",
+        "canonical": "人事经理",
+        "names": {
+          "zh": "人事经理",
+          "zh-TW": "人事經理",
+          "en": "HR Manager",
+          "es": "Responsable de RR. HH.",
+          "ja": "人事部責任者",
+          "ko": "HR Manager"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "人事经理",
+          "en": "HR Manager"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_4",
+        "canonical": "供应商",
+        "names": {
+          "zh": "供应商",
+          "zh-TW": "供應商",
+          "en": "Vendor",
+          "es": "Proveedor",
+          "ja": "外注先",
+          "ko": "Vendor"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "供应商",
+          "en": "Vendor"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_5",
+        "canonical": "客户",
+        "names": {
+          "zh": "客户",
+          "zh-TW": "客戶",
+          "en": "Client",
+          "es": "Cliente",
+          "ja": "クライアント",
+          "ko": "Client"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "客户",
+          "en": "Client"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_6",
+        "canonical": "客户代表",
+        "names": {
+          "zh": "客户代表",
+          "zh-TW": "客戶代表",
+          "en": "Client Representative",
+          "es": "Representante del cliente",
+          "ja": "クライアント担当者",
+          "ko": "Client Representative"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "客户代表",
+          "en": "Client Representative"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_7",
+        "canonical": "律师",
+        "names": {
+          "zh": "律师",
+          "zh-TW": "律師",
+          "en": "Lawyer",
+          "es": "Abogada",
+          "ja": "弁護士",
+          "ko": "Lawyer"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "律师",
+          "en": "Lawyer"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_8",
+        "canonical": "摄影师",
+        "names": {
+          "zh": "摄影师",
+          "zh-TW": "攝影師",
+          "en": "Photographer",
+          "es": "Fotógrafo",
+          "ja": "カメラマン",
+          "ko": "Photographer"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "摄影师",
+          "en": "Photographer"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_9",
+        "canonical": "管理员",
+        "names": {
+          "zh": "管理员",
+          "zh-TW": "管理員",
+          "en": "Archivist",
+          "es": "Archivero",
+          "ja": "資料担当者",
+          "ko": "Archivist"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "管理员",
+          "en": "Archivist"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_10",
+        "canonical": "老客户",
+        "names": {
+          "zh": "老客户",
+          "zh-TW": "老客戶",
+          "en": "Former Client",
+          "es": "Antiguo cliente",
+          "ja": "以前のクライアント",
+          "ko": "Former Client"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "老客户",
+          "en": "Former Client"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_11",
+        "canonical": "证人",
+        "names": {
+          "zh": "证人",
+          "zh-TW": "證人",
+          "en": "Witness",
+          "es": "Testigo",
+          "ja": "証人",
+          "ko": "Witness"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "证人",
+          "en": "Witness"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_12",
+        "canonical": "调查助理",
+        "names": {
+          "zh": "调查助理",
+          "zh-TW": "調查助理",
+          "en": "Investigation Assistant",
+          "es": "Asistente de investigación",
+          "ja": "調査補助担当者",
+          "ko": "Investigation Assistant"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "调查助理",
+          "en": "Investigation Assistant"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      },
+      {
+        "key": "extra_13",
+        "canonical": "调查员",
+        "names": {
+          "zh": "调查员",
+          "zh-TW": "調查員",
+          "en": "Investigator",
+          "es": "Investigadora",
+          "ja": "調査担当者",
+          "ko": "Investigator"
+        },
+        "age": 35,
+        "gender": "f",
+        "voice": "f2",
+        "appearance": "",
+        "public_role": {
+          "zh": "调查员",
+          "en": "Investigator"
+        },
+        "romanceable": false,
+        "voice_and_boundaries": "Professional supporting role. Speak only when present; no romance or undisclosed knowledge.",
+        "asset_id": null
+      }
+    ],
+    "player": {
+      "age": 32,
+      "occupation": "创意总监",
+      "appearance": "肩长深棕发，利落剪裁深色西装，棕色眼睛，可由玩家修改外貌；默认成年女性",
+      "boundaries": "仅接受明确自愿互动；暂停或拒绝后不继续施压；不代写玩家行动或心理；不以利益、友情或经济压力换取亲密。"
+    },
+    "final_flags": {
+      "office_c16_A": {
+        "intent": "Mutually agree to date in the same city after conflicts of interest are resolved and work locations align",
+        "effect": "Narrator：Months later, two tickets to a weekend exhibition lie on the dining table. Adrian can finally ask you to dinner without going through your assistant. This time he is waiting for your answer, not a work email."
+      },
+      "office_c16_B": {
+        "intent": "Mutually agree to try long-distance dating after direct reporting ends, with different work locations",
+        "effect": "Narrator：Outside the station’s glass doors, he waits with a ticket for the date you agreed on. This is not a business trip. Two independent calendars finally share a weekend."
+      },
+      "office_c16_C": {
+        "intent": "Prefer to rebuild trust slowly, without a romantic commitment for now",
+        "effect": "Narrator：After a bookstore event, he leaves a reading list on the table. You can exchange contact details or simply take the list home. Trust does not have to return today."
+      },
+      "office_c16_D": {
+        "intent": "End or decline the personal relationship",
+        "effect": "Narrator：The award notice for your new project credits the entire team accurately. Adrian sends a brief congratulations through an authorized professional channel, without a private invitation. Your name needs no romance to validate it."
+      }
+    },
+    "release_channel": "v0.9 preview",
+    "limitations": [
+      "Six-language native human editorial review has not been completed.",
+      "Fixed authored meetings do not yet contain every refusal alternative."
+    ]
+  }
+}

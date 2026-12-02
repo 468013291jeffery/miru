@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "clock_mode": "frozen",
+  "checks": [
+    {
+      "story": "office",
+      "language": "zh",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "office",
+      "language": "en",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "office",
+      "language": "ja",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "office",
+      "language": "ko",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "office",
+      "language": "es",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "friday",
+      "language": "zh",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "friday",
+      "language": "en",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "friday",
+      "language": "ja",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "friday",
+      "language": "ko",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "friday",
+      "language": "es",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 114,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "ex",
+      "language": "zh",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 112,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "ex",
+      "language": "en",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 112,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "ex",
+      "language": "ja",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 112,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "ex",
+      "language": "ko",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 112,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    },
+    {
+      "story": "ex",
+      "language": "es",
+      "scenes": 48,
+      "games": 32,
+      "music": 48,
+      "spoken_lines": 112,
+      "orphan_actors": 0,
+      "role_names_bound": true,
+      "neutral_fallback": true
+    }
+  ]
+}
