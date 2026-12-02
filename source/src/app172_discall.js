@@ -4162,3 +4162,39 @@
   setInterval(paint, 1500);   /* 这一轮朗读 / 出字结束后（不一定有页面变化）也能把选项卡挂上 */
   window.SIM229 = { st, apply, panel, guide };
 })();
+
+/* ===== 2026-12-02 聊天顶部的状态行可以收起来（hud238）=====
+   老板截图：自由模式顶部一连四行（关系 / 模型 / 回合、五项情绪值、「第 1 天 · 正午 · 认养厅 状态」、时间地点和每个人的心情），太占地方。
+   ⇒ 默认收起，只留标题那一行；标题右边加一个「▾ 状态」按钮，点一下展开这四行，再点收起。记住你上次的选择。 */
+(function () {
+  "use strict";
+  const K = "miru_hud238";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const open = () => { try { return localStorage.getItem(K) === "open"; } catch (_) { return false; } };
+  const css = document.createElement("style");
+  css.textContent = "#s-chat.hud238c .chead>.row:nth-child(2),#s-chat.hud238c .chead>.dimrow,#s-chat.hud238c>.sim190hud,#s-chat.hud238c>.status{display:none!important}"
+    + ".hud238b{flex:none;margin-left:6px;font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,28,.6);color:inherit;cursor:pointer;white-space:nowrap}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      const sc = document.getElementById("s-chat"); if (!sc) return;
+      const on = open();
+      sc.classList.toggle("hud238c", !on);
+      const row = sc.querySelector(".chead > .row"); if (!row) return;
+      let b = row.querySelector(".hud238b");
+      if (!b) { b = document.createElement("button"); b.className = "hud238b"; b.setAttribute("data-hud238", "1"); const ref = row.querySelector(".ibtn"); row.insertBefore(b, ref || null); }
+      const t = on ? (Z() ? "▴ 收起" : "▴ Hide") : (Z() ? "▾ 状态" : "▾ Status");
+      if (b.textContent !== t) b.textContent = t;
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-hud238]")) return;
+    e.preventDefault(); e.stopPropagation();
+    try { localStorage.setItem(K, open() ? "closed" : "open"); } catch (_) {}
+    paint();
+  }, true);
+  if (window.UI && typeof UI.add === "function") UI.add("hud238", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  paint();
+})();
