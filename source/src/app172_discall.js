@@ -4182,7 +4182,7 @@
       sc.classList.toggle("hud238c", !on);
       const row = sc.querySelector(".chead > .row"); if (!row) return;
       let b = row.querySelector(".hud238b");
-      if (!b) { b = document.createElement("button"); b.className = "hud238b"; b.setAttribute("data-hud238", "1"); const ref = row.querySelector(".ibtn"); row.insertBefore(b, ref || null); }
+      if (!b) { b = document.createElement("button"); b.className = "hud238b"; b.setAttribute("data-hud238", "1"); const g = row.querySelector(".grow"); if (g) g.insertAdjacentElement("afterend", b); else row.appendChild(b); }
       const t = on ? (Z() ? "▴ 收起" : "▴ Hide") : (Z() ? "▾ 状态" : "▾ Status");
       if (b.textContent !== t) b.textContent = t;
     } catch (_) {}
