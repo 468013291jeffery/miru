@@ -7,7 +7,7 @@
 // DELETE ?id=          remove my work
 const L = require('./_lib');
 const MAXPACK_FALLBACK = 1500 * 1024;   // 真正的上限读 config.max_pack_kb
-const pub = r => ({ id: r.id, author_id: r.author || undefined, author_lv: r.author_lv || undefined, sim: r.simkind === 'sim' || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
+const pub = r => ({ id: r.id, author_id: r.author || undefined, author_lv: r.author_lv || undefined, sim: r.simkind === 'sim' || undefined, gamekind: r.gamekind || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
 /* ---------- 自动补全（2026-11-26）：发现页分类标签 / 人物卡 / 语言 ---------- */
 const AUTO_TAGS = [[/mafia|黑帮|教父|cartel/i, 'Mafia'], [/bratva/i, 'Bratva'], [/billionaire|\bceo\b|总裁|富豪|继承人/i, 'Billionaire'], [/vampire|吸血鬼/i, 'Vampires'], [/werewolf|狼人|\balpha\b/i, 'Werewolves'],
   [/hockey|冰球/i, 'Hockey'], [/royal|prince|王子|王储|皇室/i, 'Royal Court'], [/college|campus|大学|校园/i, 'Campus'], [/celebrity|idol|明星|偶像|演员/i, 'Celebrity'], [/dragon|巨龙/i, 'Dragons'],
@@ -107,7 +107,7 @@ module.exports = L.wrap(async (req, res) => {
       
       let aid = String(q.author).slice(0, 80);
       if (aid === 'me') { const v = L.who(req); if (!v) return L.bad(res, 'login required', 401); aid = v.uid; }
-      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
       let prof = null;
       try { prof = (await sql('SELECT name, avatar, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (_) { try { prof = (await sql('SELECT name, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (__) {} }
       const F = await FW.src(sql); const fol = await sql(`SELECT (SELECT count(*)::int FROM ${F} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${F} f WHERE f.user_id=$1) AS following`, [aid]);
@@ -136,12 +136,14 @@ module.exports = L.wrap(async (req, res) => {
     /* 创作者专区（2026-11-26）：只看用户作品；可按呈现形式筛选 */
     if (q.feed === 'creator') where += " AND author<>'miru'";
     if (q.feed === 'creator_featured') where += " AND featured AND author<>'miru'";
-    if (['film', 'illus', 'lite'].includes(String(q.format || ''))) { args.push(String(q.format)); where += ` AND COALESCE(pack->'meta'->>'format','lite')=${args.length}`; }
+    if (['film', 'illus', 'lite'].includes(String(q.format || ''))) { args.push(String(q.format)); where += ` AND COALESCE(pack->'meta'->>'format','lite')=$${args.length}`; }
     const viewer = L.who(req);
     if (viewer) { args.push(viewer.uid); where += ` AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.user_id=$${args.length} AND b.author_id=works.author)`; }
     if (native || !L.adultRegionOk(req, await L.config())) where += " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'";
     if (q.feed === 'newbie') where += " AND author<>'miru' AND created_at > now() - interval '60 days'";
-    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    /* 2026-12-02 game249：发现页「🎮 游戏」一行 = 游戏创作发布的作品 */
+    if (q.feed === 'game') where += " AND pack->'sim'->>'gk' IS NOT NULL";
+    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
     /* 创作者等级（level247）：作品卡带作者等级；「🌱 新人新作」= Lv2 起的作者最近 60 天的新作 */
     try { const LV = (await require('./_level').all(sql)).levels; r.forEach(x => { const l = LV[x.author]; if (l) x.author_lv = l.lv; }); } catch (_) {}
     if (q.feed === 'newbie') return L.send(res, 200, { works: r.filter(x => (x.author_lv || 1) >= 2).map(pub) });
