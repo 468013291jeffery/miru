@@ -6081,7 +6081,7 @@
     try {
       sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 创作", "AI create") + '</h3><p class="faint" style="margin:0;line-height:1.6">' + T("说说你想做一个什么样的游戏：题材、玩家是谁、主要玩什么、有哪些人。越具体越好，一句话也行。", "Describe your game: genre, who the player is, what they do, who's in it.") + "</p>"
         + '<textarea id="g249idea" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(EXAMPLES()[0]) + '"></textarea>'
-        + '<div class="g249ex">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 14 ? x.slice(0, 14) + "…" : x) + "</button>").join("") + "</div>"
+        + '<div class="g249ex" id="g249exbox">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 14 ? x.slice(0, 14) + "…" : x) + "</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="idea" style="padding:6px">🎲 ' + T("换一批灵感（AI 想）", "More ideas (AI)") + "</button>"
         + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249keep" checked> ' + T("在现有内容基础上修改（不勾就整份重做）", "Edit what's already there (untick to start over)") + "</label>" : "")
         + '<button class="btn btn-p btn-block" data-g249go="1">✨ ' + T("开始生成 · 💎" + PRICE_AI + "（约 30 秒）", "Generate · 💎" + PRICE_AI + " (~30s)") + "</button></div>");
     } catch (_) {}
@@ -6141,7 +6141,7 @@
     const ex = Z() ? ["直播间：我是主播，弹幕实时滚动，观众送礼，人气和粉丝数会涨", "手机聊天界面：几个角色分别私聊我，还有一个群聊", "卡牌对决：每回合抽三张行动牌，和对手斗智，AI 解说战况", "侦探事务所：线索板上拖拽线索，审问嫌疑人"] : ["Live stream: chat scrolling, gifts, follower count", "Phone messenger with several DMs and a group chat", "Card duel with three action cards per turn", "Detective office with a clue board"];
     try {
       sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 设计游戏界面", "AI designs the game UI") + '</h3><p class="faint" style="margin:0;line-height:1.6">' + T("描述界面长什么样、玩家怎么玩。AI 会写好整个游戏文件，自动接上 MIRU 的 AI 对话、数值、人物和物品。生成要 1～2 分钟。", "Describe the UI and how to play. Takes 1–2 minutes.") + "</p>"
-        + '<textarea id="g249ui" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(ex[0]) + '"></textarea><div class="g249ex">' + ex.map(x => '<button data-g249uiex="' + E(x) + '">' + E(x.slice(0, 12)) + "…</button>").join("") + "</div>"
+        + '<textarea id="g249ui" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(ex[0]) + '"></textarea><div class="g249ex" id="g249uibox">' + ex.map(x => '<button data-g249uiex="' + E(x) + '">' + E(x.slice(0, 12)) + "…</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="ui" style="padding:6px">🎲 ' + T("换一批灵感（AI 想）", "More ideas (AI)") + "</button>"
         + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249uikeep"> ' + T("只在现在的界面上小改（不勾 = 按描述重新设计）", "Only tweak the current UI (untick = redesign)") + "</label>" : "")
         + '<button class="btn btn-p btn-block" data-g249uigo="1">✨ ' + T("开始生成 · 💎" + PRICE_UI + "（2～3 分钟）", "Generate · 💎" + PRICE_UI) + "</button></div>");
     } catch (_) {}
@@ -6210,6 +6210,28 @@
     const t = e.target; if (!t.closest) return; let x;
     if ((x = t.closest("[data-g249ex]"))) { e.preventDefault(); const a = document.getElementById("g249idea"); if (a) a.value = x.dataset.g249ex; return; }
     if ((x = t.closest("[data-g249uiex]"))) { e.preventDefault(); const a = document.getElementById("g249ui"); if (a) a.value = x.dataset.g249uiex; return; }
+    /* 2026-12-03 老板：只给四个模板，能不能让 AI 换一换，给出更多灵感 → 「🎲 换一批」：按这部作品的题材现想 6 个，每次都不一样（很便宜，不收钻） */
+    if ((x = t.closest("[data-g249more]"))) {
+      e.preventDefault(); e.stopPropagation(); if (x.disabled) return;
+      const kind = x.dataset.g249more, P = curP(); const box = document.getElementById(kind === "ui" ? "g249uibox" : "g249exbox"); if (!box) return;
+      const old = Array.from(box.querySelectorAll("button")).map(b => b.dataset.g249uiex || b.dataset.g249ex).filter(Boolean);
+      x.disabled = true; const lbl = x.textContent; x.textContent = T("🎲 AI 正在想…", "🎲 Thinking…");
+      const lang = Z() ? "Simplified Chinese" : "English";
+      const ctx = P ? ("Game title: " + (P.title || "(none yet)") + "\nWorld: " + String(P.core || P.intro || "").slice(0, 500)) : "";
+      const prompt = (kind === "ui"
+        ? "Suggest 6 fresh, very different GAME UI / FORMAT ideas for a mobile AI text game (how the screen looks and how the player plays: e.g. livestream room, phone messenger, card duel, detective clue board, social feed, dating-app swipe, radio call-in, survival map, shop management, diary...). Fit them to the game if one is given, but vary the formats widely."
+        : "Suggest 6 fresh, very different game concepts for a mobile AI text game (genre + who the player is + the core loop + the hook, romance-friendly, all characters adults, no real people).")
+        + "\n" + ctx + "\nAvoid these, already shown: " + old.join(" | ") + "\nEach idea is ONE line, 18-40 characters, concrete and vivid. Return ONLY JSON {\"ideas\":[\"...\"]}. Language: " + lang + ".";
+      let ideas = [];
+      try { const r = await ask(prompt, { modelTier: "default", timeout: 40000, maxTokens: 900 }); ideas = ((r && r.ideas) || []).map(v => String(v || "").trim()).filter(Boolean).slice(0, 6); } catch (_) {}
+      x.disabled = false; x.textContent = lbl;
+      if (!ideas.length) return toastS(T("这次没想出来，再点一次", "No ideas this time — try again"));
+      const attr = kind === "ui" ? "data-g249uiex" : "data-g249ex";
+      box.innerHTML = ideas.map(v => "<button " + attr + '="' + E(v) + '">' + E(v.length > 14 ? v.slice(0, 14) + "…" : v) + "</button>").join("");
+      const ta = document.getElementById(kind === "ui" ? "g249ui" : "g249idea"); if (ta && !ta.value.trim()) ta.placeholder = ideas[0];
+      try { track && track("game249_more", { kind }); } catch (_) {}
+      return;
+    }
     if (t.closest("[data-g249aistart]")) { e.preventDefault(); e.stopPropagation(); if (window.SS240_NEW) { window.SS240_NEW("game"); setTimeout(() => { const P = curP(); if (P) aiSheet(P); }, 80); } return; }
     if (t.closest("[data-g249go]")) {
       e.preventDefault(); e.stopPropagation();
