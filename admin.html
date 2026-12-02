@@ -565,6 +565,7 @@ const Creators = {
         <span class="muted"> · 创作值 {{det.level.xp}}<span v-if="det.level.next"> · 下一级 {{det.level.next.icon}} {{det.level.next.zh}} 需 {{det.level.next.xp}}<span v-if="det.level.next.need">，且 {{det.level.next.need.zh}}</span></span></span>
         <div class="muted" v-if="det.level.stats">上线 {{det.level.stats.live||0}} 部 · 精选 {{det.level.stats.featured||0}} · 读者（去重）{{det.level.stats.readers||0}} + 旧播放 {{det.level.stats.legacy||0}} · 赞 {{det.level.stats.likes||0}} · 粉丝 {{det.level.stats.followers||0}} · 单部最多读者 {{det.level.stats.topReaders||0}}</div>
         <div class="muted" v-if="det.profile">主页简介：{{det.profile.bio||'—'}}</div>
+        <div v-if="det.chat" style="margin-top:4px">💰 分成：AI 对话 {{Math.round(det.chat.rate*100)}}%（该作者作品里玩家对话花费 {{det.chat.gross}} 钻 · {{det.chat.players}} 位玩家 · 已发 {{det.chat.paid}} 钻）· 彩蛋 50%（已发 {{det.chat.eggPaid}} 钻）</div>
         <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><el-select v-model="lvf.lv" style="width:200px"><el-option label="自动计算" value="" /><el-option v-for="x in det.levels" :key="x.lv" :label="x.icon+' Lv'+x.lv+' '+x.zh" :value="x.lv" /></el-select><el-input v-model="lvf.note" placeholder="原因（会记进操作日志）" style="width:260px" /><el-button type="primary" @click="setLv">保存</el-button></div>
       </div>
       <h4>作品（{{det.works.length}}）</h4>
