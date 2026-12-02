@@ -37268,13 +37268,24 @@ window.JOURNEY_RUNTIME={configure,finish};
      这条加在所有其它规则后面（模型最后看到的那一句），不会被前面的长度限制盖掉；回复上限也放宽，免得写一半被截断。 */
 (function () {
   "use strict";
-  if (typeof SAMPLE !== "function" || typeof SAMPLE.json !== "function") return;
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const isLong = () => { try { return (localStorage.getItem("miru_len190") || "mid") === "long"; } catch (_) { return false; } };
-  const RULE = "IMMERSIVE LENGTH (len223) — the player chose the longest replies. This is the final word on length and overrides every beat count or word limit given above: write 6 to 10 beats with real substance, about 450–700 Chinese characters in total (or 300–450 words if the story is in English). Narration beats: 2–4 full sentences each — the setting, light, sound, smell, small physical actions, what the body gives away. Character dialogue beats: 2–4 sentences each, with subtext, hesitation, a question back to the player. No one-line beats except a single deliberate short pause. Still never write the player's own actions, words or feelings.";
+  /* novel235（老板发来 Rubii 的回复做样板：一整段小说式长文 —— 开头一行「所在 / 时辰 / 在场」，然后几大段第三人称叙述，
+     台词嵌在叙述里，写足动作、微表情、身体反应、内心挣扎和口是心非，结尾留一个让玩家接话的钩子）。沉浸模式按这个写。 */
+  const RULE = "IMMERSIVE LENGTH (len223, novel235) — the player chose the longest, novel-like replies. This is the final word on length and form and overrides every beat count or word limit given above.\n"
+    + "Write this turn like a chapter of a romance web novel, about 700–1100 Chinese characters in total (or 450–700 words in English), in 6 to 10 beats:\n"
+    + "1) The FIRST beat is a narration beat that is only a scene header on one line: 📍 place · 🕒 time and weather · 👥 who is present.\n"
+    + "2) Then mostly NARRATION beats that are full paragraphs of 3–6 sentences each (100–220 Chinese characters): what the character does with his hands and body, micro-expressions, breathing, heartbeat, a blush spreading to the ears, the light and sounds of the place, and his inner struggle in third person (what he wants to say vs. what he actually says, the tsundere gap).\n"
+    + "3) Dialogue beats carry his actual lines (1–3 sentences, may be short and clipped for contrast); put the most important line after a pause.\n"
+    + "4) Show, don't tell; react specifically to exactly what the player just said or did; end on a small action or line that hands the moment back to the player (a hook), never a question menu.\n"
+    + "Still never write the player's own actions, words or feelings; stay in the story's language; keep his established personality.";
+  const inst223 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__l223) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = function (input, opts) {
     try {
       if (isLong() && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(len223)") < 0) {
+        /* fix234：前面规则里的「每条少于 N 个词」「2–4 / 4–7 条」会把模型压短，沉浸模式下直接改掉 */
+        input = input.replace(/each under \d+ words/gi, "each 2–4 full sentences").replace(/\b(2|4)[–-](4|7) beats\b/g, "6–10 beats").replace(/beats: (2|4) to (4|7) items/g, "beats: 6 to 10 items");
         input = input + "\n\n" + RULE;
         opts = Object.assign({}, opts || {});
         opts.maxTokens = Math.max(Number(opts.maxTokens) || 0, 3600);
@@ -37282,6 +37293,8 @@ window.JOURNEY_RUNTIME={configure,finish};
     } catch (_) {}
     return J0.call(this, input, opts);
   };
+  SAMPLE.__l223 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
+  setInterval(inst223, 700); inst223();
 })();
 
 /* ===== 2026-12-02 一句话里同时写台词、动作、内心OS（mix224）=====
@@ -37534,7 +37547,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     if (t.closest("[data-x228]")) { e.preventDefault(); e.stopImmediatePropagation(); const f = card.querySelector(".f228"); if (f) f.remove(); const b = card.querySelector(".b"); if (b) b.style.display = ""; return; }
     if (t.closest(".f228")) { e.stopImmediatePropagation(); }
   }, true);
-  if (typeof SAMPLE === "function" && typeof SAMPLE.json === "function") {
+  const inst228 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__e228) return;
     const J0 = SAMPLE.json;
     SAMPLE.json = function (input, opts) {
       try {
@@ -37550,7 +37563,8 @@ window.JOURNEY_RUNTIME={configure,finish};
       } catch (_) {}
       return J0.call(this, input, opts);
     };
-  }
+    SAMPLE.__e228 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
+  setInterval(inst228, 700); inst228();
   if (window.UI && typeof UI.add === "function") UI.add("edit228", decorate);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
@@ -37574,7 +37588,7 @@ window.JOURNEY_RUNTIME={configure,finish};
      作者以后可以在专业版「🎲 模拟器」里自己定义数值（下一步做）；现在先按通用的四项：体力、心情、金钱、声望。 */
 (function () {
   "use strict";
-  if (typeof SAMPLE !== "function" || typeof SAMPLE.json !== "function") return;
+  /* fix231：SAMPLE（模型接口）是页面加载后异步才就绪的，加载时检查会直接退出 —— 改成就绪后再挂上（见下面的 setInterval） */
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   const T = (a, b) => Z() ? a : b;
   const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -37619,7 +37633,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       }
       if (x.chars && typeof x.chars === "object") Object.keys(x.chars).forEach(id => {
         if (!(th.cast || []).includes(id)) return;
-        const c = x.chars[id] || {}, o = s.chars[id] || (s.chars[id] = { aff: 30, guard: 40 });
+        const c = x.chars[id] || {}, o = s.chars[id] || (s.chars[id] = { aff: Number(c.aff) || 30, guard: Number(c.guard) || 40 });
         ["aff", "guard"].forEach(k => { const v = Number(c[k]); if (isFinite(v)) { o["d_" + k] = Math.round(v) - (o[k] || 0); o[k] = clamp(Math.round(v), 0, 100); } });
         ["outfit", "os", "now"].forEach(k => { if (c[k]) o[k] = String(c[k]).slice(0, 160); });
         up.chars = 1;
@@ -37637,6 +37651,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       if (Array.isArray(x.opts) && x.opts.length) s.choices = { q: String(x.q || "").slice(0, 60), opts: x.opts.slice(0, 4).map(o => String(o || "").slice(0, 90)).filter(Boolean), at: th.msgs.length };
     } catch (_) {}
   }
+  const inst229 = () => { if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__s229) return;
   const J0 = SAMPLE.json;
   SAMPLE.json = async function (input, opts) {
     const th = cur();
@@ -37651,6 +37666,8 @@ window.JOURNEY_RUNTIME={configure,finish};
     try { if (on && r && r.sim229) { apply(th, r.sim229); try { save(); } catch (_) {} setTimeout(paint, 400); } } catch (_) {}
     return r;
   };
+  SAMPLE.__s229 = 1;   /* fix234：标记记在模型接口对象上，不记在函数上 —— 记在函数上会被别的包装盖掉，导致每 0.7 秒重复包一层 */ };
+  setInterval(inst229, 700); inst229();
   const css = document.createElement("style");
   css.textContent = ".s229bar{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 6px;scrollbar-width:none}.s229bar::-webkit-scrollbar{display:none}"
     + ".s229bar button{flex:none;position:relative;font:inherit;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.14));background:rgba(20,16,28,.72);color:inherit;cursor:pointer;backdrop-filter:blur(8px)}"
@@ -37768,7 +37785,44 @@ window.JOURNEY_RUNTIME={configure,finish};
   if (window.UI && typeof UI.add === "function") UI.add("sim229", tick);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  setInterval(paint, 1500);   /* 这一轮朗读 / 出字结束后（不一定有页面变化）也能把选项卡挂上 */
   window.SIM229 = { st, apply, panel, guide };
+})();
+
+/* ===== 2026-12-02 聊天顶部的状态行可以收起来（hud238）=====
+   老板截图：自由模式顶部一连四行（关系 / 模型 / 回合、五项情绪值、「第 1 天 · 正午 · 认养厅 状态」、时间地点和每个人的心情），太占地方。
+   ⇒ 默认收起，只留标题那一行；标题右边加一个「▾ 状态」按钮，点一下展开这四行，再点收起。记住你上次的选择。 */
+(function () {
+  "use strict";
+  const K = "miru_hud238";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const open = () => { try { return localStorage.getItem(K) === "open"; } catch (_) { return false; } };
+  const css = document.createElement("style");
+  css.textContent = "#s-chat.hud238c .chead>.row:nth-child(2),#s-chat.hud238c .chead>.dimrow,#s-chat.hud238c>.sim190hud,#s-chat.hud238c>.status{display:none!important}"
+    + ".hud238b{flex:none;margin-left:6px;font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,28,.6);color:inherit;cursor:pointer;white-space:nowrap}";
+  document.head.appendChild(css);
+  function paint() {
+    try {
+      const sc = document.getElementById("s-chat"); if (!sc) return;
+      const on = open();
+      sc.classList.toggle("hud238c", !on);
+      const row = sc.querySelector(".chead > .row"); if (!row) return;
+      let b = row.querySelector(".hud238b");
+      if (!b) { b = document.createElement("button"); b.className = "hud238b"; b.setAttribute("data-hud238", "1"); const g = row.querySelector(".grow"); if (g) g.insertAdjacentElement("afterend", b); else row.appendChild(b); }
+      const t = on ? (Z() ? "▴ 收起" : "▴ Hide") : (Z() ? "▾ 状态" : "▾ Status");
+      if (b.textContent !== t) b.textContent = t;
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-hud238]")) return;
+    e.preventDefault(); e.stopPropagation();
+    try { localStorage.setItem(K, open() ? "closed" : "open"); } catch (_) {}
+    paint();
+  }, true);
+  if (window.UI && typeof UI.add === "function") UI.add("hud238", paint);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; paint(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  paint();
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
