@@ -143,10 +143,25 @@ module.exports = L.wrap(async (req, res) => {
     if (q.feed === 'newbie') where += " AND author<>'miru' AND created_at > now() - interval '60 days'";
     /* 2026-12-02 game249：发现页「🎮 游戏」一行 = 游戏创作发布的作品 */
     if (q.feed === 'game') where += " AND pack->'sim'->>'gk' IS NOT NULL";
-    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    if (q.feed === 'cards') where += " AND pack->'meta'->>'format'='card'";
+    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind, reports, CASE WHEN pack->'meta'->>'format'='card' THEN pack->'meta'->'leads'->0 END AS lead FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
     /* 创作者等级（level247）：作品卡带作者等级；「🌱 新人新作」= Lv2 起的作者最近 60 天的新作 */
     try { const LV = (await require('./_level').all(sql)).levels; r.forEach(x => { const l = LV[x.author]; if (l) x.author_lv = l.lv; }); } catch (_) {}
     if (q.feed === 'newbie') return L.send(res, 200, { works: r.filter(x => (x.author_lv || 1) >= 2).map(pub) });
+    /* 2026-12-03 card251 · 用户角色卡按热度排（老板：玩得越多，被刷到的几率越高）
+       热度 = ln(1+最近 7 天打开/聊天次数) + 1.5·ln(1+最近 7 天聊过的人数) + 0.6·ln(1+点赞) − 1.2·ln(1+举报)
+       取对数：一个爆款不会把所有位置都占了。每 5 个位置留 1 个给 7 天内的新卡（随机），新卡也能被刷到（约两成曝光）。 */
+    if (q.feed === 'cards') {
+      const ids = r.map(x => x.id); let ev = [];
+      if (ids.length) { try { ev = await sql("SELECT props->>'wid' AS wid, count(*)::int AS n, count(DISTINCT user_id)::int AS u FROM events WHERE name IN ('card_open','card_chat') AND at > now() - interval '7 days' AND props->>'wid' = ANY($1) GROUP BY 1", [ids]); } catch (_) {} }
+      const E = {}; ev.forEach(x => { E[x.wid] = x; });
+      const now = Date.now();
+      r.forEach(x => { const e = E[x.id] || { n: 0, u: 0 }; x._n = e.n; x._s = Math.log1p(e.n) + 1.5 * Math.log1p(e.u) + 0.6 * Math.log1p(Number(x.likes) || 0) - 1.2 * Math.log1p(Number(x.reports) || 0); x._fresh = now - new Date(x.created_at).getTime() < 7 * 864e5 && e.n < 30; });
+      const hot = r.filter(x => !x._fresh).sort((a, b) => b._s - a._s), fresh = r.filter(x => x._fresh).sort(() => Math.random() - 0.5);
+      const out = []; let i = 0;
+      while (hot.length || fresh.length) { i++; const pickFresh = (i % 5 === 0 && fresh.length) || !hot.length; out.push(pickFresh ? fresh.shift() : hot.shift()); }
+      return L.send(res, 200, { works: out.map(x => Object.assign(pub(x), { lead: x.lead || undefined, fresh: x._fresh || undefined, hot: x._n >= 10 ? x._n : undefined })) });
+    }
     return L.send(res, 200, { works: r.map(pub) });
   }
   const u = await L.needActive(req, res); if (!u) return;
