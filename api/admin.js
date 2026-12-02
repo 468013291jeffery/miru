@@ -247,20 +247,20 @@ module.exports = L.wrap(async (req, res) => {
   /* ---------- creators（2026-12-02，author240）：前台有创作者主页 / 关注 / 模拟器工坊，后台对应一页「创作者」 ---------- */
   if (r === 'creators' || r === 'creator') {
     if (!need('works')) return;
-    await sql('CREATE TABLE IF NOT EXISTS follows (user_id TEXT NOT NULL, author_id TEXT NOT NULL, at TIMESTAMPTZ DEFAULT now(), PRIMARY KEY (user_id, author_id))');
+    const FOL = "(SELECT user_id, substr(work_id, 8) AS author_id, NULL::timestamptz AS at FROM work_likes WHERE work_id LIKE 'author:%')";
     if (r === 'creator') {
       const id = String(q.id || '');
       const works = await sql("SELECT id, title, status, plays, likes, reports, featured, created_at, updated_at, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 ORDER BY updated_at DESC LIMIT 200", [id]);
       let user = null; try { user = (await sql('SELECT id, email, name, avatar, status, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; } catch (_) { user = (await sql('SELECT id, email, name, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; }
-      const fol = await sql('SELECT f.user_id, f.at, u.name FROM follows f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.at DESC LIMIT 100', [id]);
-      const cnt = await sql('SELECT (SELECT count(*)::int FROM follows WHERE author_id=$1) AS followers, (SELECT count(*)::int FROM follows WHERE user_id=$1) AS following', [id]);
+      const fol = await sql(`SELECT f.user_id, f.at, u.name FROM ${FOL} f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.user_id LIMIT 100`, [id]);
+      const cnt = await sql("SELECT (SELECT count(*)::int FROM work_likes WHERE work_id=('author:' || $1::text)) AS followers, (SELECT count(*)::int FROM work_likes WHERE user_id=$1 AND work_id LIKE 'author:%') AS following", [id]);
       return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {} });
     }
     const p = PAGE(q); const args = []; let w = "author IS NOT NULL AND author<>'miru'";
     if (q.q) { args.push(like(q.q)); w += ` AND (author_name ILIKE $${args.length} OR author ILIKE $${args.length})`; }
     const total = (await sql(`SELECT count(DISTINCT author)::int AS n FROM works WHERE ${w}`, args))[0].n;
     const order = { plays: 'plays DESC', followers: 'followers DESC', works: 'works DESC' }[String(q.sort || '')] || 'last DESC';
-    const rows = await sql(`SELECT author AS id, max(author_name) AS name, count(*)::int AS works, (count(*) FILTER (WHERE status='live'))::int AS live, (count(*) FILTER (WHERE status='pending'))::int AS pending, (count(*) FILTER (WHERE pack->'sim'->>'kind'='sim'))::int AS sims, COALESCE(sum(plays),0)::int AS plays, COALESCE(sum(likes),0)::int AS likes, COALESCE(sum(reports),0)::int AS reports, (count(*) FILTER (WHERE featured))::int AS featured, max(updated_at) AS last, (SELECT count(*)::int FROM follows f WHERE f.author_id=works.author) AS followers FROM works WHERE ${w} GROUP BY author ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const rows = await sql(`SELECT author AS id, max(author_name) AS name, count(*)::int AS works, (count(*) FILTER (WHERE status='live'))::int AS live, (count(*) FILTER (WHERE status='pending'))::int AS pending, (count(*) FILTER (WHERE pack->'sim'->>'kind'='sim'))::int AS sims, COALESCE(sum(plays),0)::int AS plays, COALESCE(sum(likes),0)::int AS likes, COALESCE(sum(reports),0)::int AS reports, (count(*) FILTER (WHERE featured))::int AS featured, max(updated_at) AS last, (SELECT count(*)::int FROM work_likes f WHERE f.work_id='author:'||works.author) AS followers FROM works WHERE ${w} GROUP BY author ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
     return L.send(res, 200, { total, rows });
   }
   if (r === 'work') {
