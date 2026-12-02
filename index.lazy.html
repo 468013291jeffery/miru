@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="6d96eddc6781 2026-12-02T07:37Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="cec54c4c0498 2026-12-02T07:42Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -40228,6 +40228,167 @@ window.JOURNEY_RUNTIME={configure,finish};
       }
     } catch (_) {}
   }, 6000);
+})();
+
+/* ===== 2026-12-02 二期：角色动态（Moment）+ NPC 之间的关系 + 回滚（phase242）=====
+   老板：二期的 Character+Moment、NPC 之间的关系、回滚 —— 继续做。
+   1) NPC 之间的关系：所有模拟器 / 自由模式里，AI 每轮顺带记下「角色和角色之间」的关系（一个 2~6 字的标签 + 冷暖 −100~100 + 一句原因），
+      比如「沈既明 → 苏晚棠：青梅竹马 · +60 · 从小一起长大」；🕸 人物羁绊里画成一张关系图（你在中间，线的颜色 = 冷暖），下面是明细。
+      角色之间的关系会反过来进到提示词里，他们彼此说话、吃醋、拆台都按这张图来。
+   2) 角色动态（Moment）：剧情里发生了值得发的事（告白、吵架、一起做了什么），出场的角色会发一条朋友圈，
+      别的角色在下面评论 / 互怼（按他们之间的关系），他回复。发到「聊天 → 动态」里，和其他角色的动态在一起，你可以点赞、回复他。
+      最多每 6 轮一条，不刷屏；和剧情同一次生成，不额外花钱。
+   3) 回滚：每轮输入框上方（选项卡片里）多一个「↶ 回滚上一轮」，「…」菜单里有「↶ 回滚到…」列出最近 10 步，
+      点哪一步就回到那一步之前：对话、数值、好感、关系、物品、状态栏全部还原（原地回退，不开新线）；
+      想保留原来那条、开一条新线，用消息工具条里原有的「⑂ 从这一步重来」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
+  const toastS = m => { try { toast(m); } catch (_) {} };
+  const N = th => { th.n242 = th.n242 || { rel: {}, lastMom: -99 }; return th.n242; };
+  const turns = th => (th.msgs || []).filter(m => m.who === "me").length;
+
+  /* ---------- 1+2) 提示词：角色之间的关系 + 偶尔一条动态 ---------- */
+  function rule(th) {
+    const n = N(th), cast = (th.cast || []).filter(id => { try { return !!ch(id); } catch (_) { return false; } });
+    if (cast.length < 1) return "";
+    const known = Object.keys(n.rel).map(k => { const r = n.rel[k], [a, b] = k.split("|"); return nm(a) + "→" + nm(b) + ": " + r.label + " (" + r.warm + ")" + (r.why ? " — " + r.why : ""); });
+    const momOk = turns(th) - n.lastMom >= 6;
+    let s = "\n\nNPC RELATIONSHIPS (phase242) — the characters have relationships with EACH OTHER, not only with the player (rivalry, old friends, crush, family, grudge, alliance…). Keep them consistent and let them show in how characters talk to and about each other." + (known.length ? " Current: " + known.join("; ") + "." : "")
+      + " Cast ids: " + cast.map(id => id + "=" + nm(id)).join(", ") + ".";
+    s += "\nAdd ONE more top-level key \"npc242\":{\"rel\":[{\"a\":\"<cast id>\",\"b\":\"<cast id>\",\"label\":\"2-6 word relationship label\",\"warm\":<-100..100>,\"why\":\"one short reason\"}]" + (momOk ? ",\"moment\":null" : "") + "} — rel lists only pairs that are new or changed this turn (directional a→b; empty array if none).";
+    if (momOk && cast.length) s += " moment: ONLY if something notable just happened (confession, fight, a date, a big event), one cast member posts a social-media moment about it: {\"who\":\"<cast id>\",\"txt\":\"the post, 15-60 words, in character, hinting at the player without naming the app\",\"mem\":\"the specific thing the player did/said, short\",\"cm\":[{\"who\":\"<other cast id>\",\"txt\":\"comment shaped by their relationship\",\"re\":\"poster's reply\"}]}; otherwise null.";
+    s += " Write labels/posts in the same language as the beats.";
+    return s;
+  }
+  function apply(th, x) {
+    if (!x || typeof x !== "object") return; const n = N(th), cast = th.cast || [];
+    if (Array.isArray(x.rel)) x.rel.slice(0, 10).forEach(r => {
+      if (!r || !r.a || !r.b || r.a === r.b || !cast.includes(r.a) || !cast.includes(r.b)) return;
+      const k = r.a + "|" + r.b, old = n.rel[k];
+      n.rel[k] = { label: String(r.label || (old && old.label) || "").slice(0, 16), warm: Math.max(-100, Math.min(100, Math.round(Number(r.warm) || 0))), why: String(r.why || "").slice(0, 60), d: old ? Math.round(Number(r.warm) || 0) - old.warm : 0, at: Date.now() };
+    });
+    const m = x.moment;
+    if (m && m.who && m.txt && cast.includes(m.who)) {
+      try { if (!ch(m.who)) return; } catch (_) { return; }
+      n.lastMom = turns(th);
+      const others = cast.filter(id => id !== m.who);
+      const p = { id: "cm" + Date.now(), who: m.who, tid: th.id, txt: String(m.txt).slice(0, 300), mem: String(m.mem || "").slice(0, 60) || T("刚才发生的事", "what just happened"), at: Date.now(), likes: others.slice(0, 3), photo: false, n242: 1,
+        cm: (Array.isArray(m.cm) ? m.cm : []).filter(c => c && c.who && c.txt && others.includes(c.who)).slice(0, 3).map(c => ({ who: c.who, txt: String(c.txt).slice(0, 120), re: c.re ? { who: m.who, txt: String(c.re).slice(0, 120) } : null })) };
+      S.cmoms = [p].concat(S.cmoms || []).slice(0, 30);
+      toastS("📱 " + nm(m.who) + T(" 发了一条动态（聊天 → 动态）", " posted a moment (Chats → Moments)"));
+      try { track && track("phase242_moment", {}); } catch (_) {}
+    }
+  }
+  const inst = () => {
+    if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__p242) return;
+    const J0 = SAMPLE.json;
+    SAMPLE.json = async function (input, opts) {
+      const th = cur(); let on = false;
+      try { if (th && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(phase242)") < 0) { const r = rule(th); if (r) { input += r; on = true; } } } catch (_) { on = false; }
+      const res = await J0.call(this, input, opts);
+      try { if (on && res && res.npc242) { apply(th, res.npc242); try { save(); } catch (_) {} } } catch (_) {}
+      return res;
+    };
+    SAMPLE.__p242 = 1;
+  };
+  setInterval(inst, 700); inst();
+
+  /* ---------- 关系图：🕸 人物羁绊 ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".g242{width:100%;max-width:420px;margin:4px auto 8px;display:block}.g242 text{font-size:11px;fill:currentColor}.g242 .lb{font-size:10px;opacity:.85}"
+    + ".rb242{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;opacity:.85}"
+    + ".rl242 .it{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin:6px 0;cursor:pointer}.rl242 .it b{flex:1;font-size:13.5px}.rl242 .it small{opacity:.6;font-size:11.5px}";
+  document.head.appendChild(css);
+  const col = w => w >= 40 ? "#ee6f97" : w >= 10 ? "#f0b77e" : w > -10 ? "#9a93a8" : w > -40 ? "#7aa7e0" : "#5b6cff";
+  function graph(th) {
+    const n = N(th), s229 = th.s229 || {}, chars = s229.chars || {};
+    const ids = Array.from(new Set((th.cast || []).filter(id => chars[id] || Object.keys(n.rel).some(k => k.split("|").includes(id))))).slice(0, 8);
+    if (!ids.length) return "";
+    const W = 360, H = 300, cx = W / 2, cy = H / 2, R = 115, pos = { me: [cx, cy] };
+    ids.forEach((id, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ids.length; pos[id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+    let lines = "", labels = "";
+    ids.forEach(id => { const c = chars[id]; if (!c) return; const w = (c.aff || 0) - 50; const [x, y] = pos[id]; lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + col(w * 2) + '" stroke-width="2" stroke-opacity=".55" stroke-dasharray="4 3"/>'; });
+    const seen = {};
+    Object.keys(n.rel).forEach(k => {
+      const [a, b] = k.split("|"); if (!pos[a] || !pos[b]) return; const r = n.rel[k], pk = [a, b].sort().join("|"), dup = seen[pk]; seen[pk] = 1;
+      const [x1, y1] = pos[a], [x2, y2] = pos[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = dup ? 12 : -4;
+      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col(r.warm) + '" stroke-width="' + (1.5 + Math.abs(r.warm) / 40).toFixed(1) + '"/>';
+      labels += '<text class="lb" x="' + mx.toFixed(1) + '" y="' + (my + off).toFixed(1) + '" text-anchor="middle" style="paint-order:stroke;stroke:#17121f;stroke-width:3px">' + E(r.label) + "</text>";
+    });
+    let nodes = '<circle cx="' + cx + '" cy="' + cy + '" r="20" fill="#8b5cf6"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" style="fill:#fff;font-weight:700">' + T("你", "You") + "</text>";
+    ids.forEach(id => { const [x, y] = pos[id]; nodes += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="17" fill="#2a2136" stroke="' + col(((chars[id] || {}).aff || 50) * 2 - 100) + '" stroke-width="2"/><text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + E(nm(id).slice(0, 3)) + '</text>'; });
+    return '<svg class="g242" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + T("人物关系图", "Relationship map") + '">' + lines + labels + nodes + "</svg>"
+      + '<div class="faint" style="font-size:11.5px;text-align:center;margin-bottom:6px">' + T("实线 = 角色之间 · 虚线 = 对你 · 粉 = 亲近，蓝 = 敌对", "Solid = between them · dashed = toward you · pink = close, blue = hostile") + "</div>";
+  }
+  function enrich() {
+    try {
+      const th = cur(); if (!th) return;
+      const p = document.querySelector(".sheet .s229p"); if (!p || p.dataset.p242) return;
+      const h = (p.querySelector("h3") || {}).textContent || ""; if (!/🕸/.test(h)) return; p.dataset.p242 = "1";
+      const g = graph(th); const n = N(th), ks = Object.keys(n.rel);
+      const h3 = p.querySelector("h3"); if (g && h3) h3.insertAdjacentHTML("afterend", g);
+      const emp = p.querySelector(".empty"); if (emp && (g || ks.length)) emp.remove();
+      if (ks.length && !p.querySelector(".p242list") && !/角色之间|Between characters/.test(p.textContent)) p.insertAdjacentHTML("beforeend", '<div class="sec p242list">' + T("角色之间", "Between characters") + "</div>" + ks.map(k => { const r = n.rel[k], [a, b] = k.split("|"); return '<div class="kv"><b>' + E(nm(a)) + " → " + E(nm(b)) + "</b>" + E(r.label) + ' <span style="color:' + col(r.warm) + '">' + (r.warm > 0 ? "+" : "") + r.warm + "</span>" + (r.d ? ' <small style="opacity:.6">(' + (r.d > 0 ? "+" : "") + r.d + ")</small>" : "") + (r.why ? '<div style="opacity:.6;font-size:12px">' + E(r.why) + "</div>" : "") + "</div>"; }).join(""));
+    } catch (_) {}
+  }
+
+  /* ---------- 3) 回滚（原地） ---------- */
+  const SKIP = { msgs: 1, cps: 1, mem: 1, mem2: 1, vers: 1, _pre73: 1, _ctx73: 1, persona: 1 };
+  function rollTo(th, cp) {
+    if (!th || !cp || !cp.st) return false;
+    const st = JSON.parse(JSON.stringify(cp.st));
+    Object.keys(th).forEach(k => { if (!SKIP[k] && !(k in st) && k !== "id") delete th[k]; });
+    Object.keys(st).forEach(k => { if (k !== "id") th[k] = st[k]; });
+    let msgs = (th.msgs || []).slice(0, cp.mi);
+    while (msgs.length && msgs[msgs.length - 1].who === "me" && (msgs[msgs.length - 1].at || 0) >= (cp.at || 0) - 8000) msgs.pop();
+    th.msgs = msgs;
+    th.mem = (th.mem || []).slice(0, cp.memN);
+    if (cp.m2ids) { const keep = new Set(cp.m2ids); th.mem2 = (th.mem2 || []).filter(x => keep.has(x.id)); }
+    th.cps = (th.cps || []).filter(c => c.mi < cp.mi);
+    th.sugg = [];
+    try { save(); } catch (_) {}
+    try { renderChat(); scrollChat(); } catch (_) {}
+    try { track && track("rollback242", { k: cp.kind }); } catch (_) {}
+    return true;
+  }
+  const lastCp = th => { const L = (th.cps || []).filter(c => c.mi <= (th.msgs || []).length && c.mi > 0); return L.length ? L[L.length - 1] : null; };
+  function rollSheet() {
+    const th = S.threads[curT]; if (!th) return; const L = (th.cps || []).filter(c => c.mi > 0 && c.mi <= (th.msgs || []).length).slice().reverse();
+    try { sheet('<div class="stack rl242" style="gap:6px"><h3 style="margin:0">↶ ' + T("回滚到…", "Roll back to…") + '</h3><p class="faint" style="margin:0 0 4px;line-height:1.6;font-size:12.5px">' + T("回到那一步之前：对话、数值、好感、关系、物品、状态全部还原，之后的内容会删掉。想保留原来的进度，用消息工具条里的「⑂ 从这一步重来」开一条新线。", "Everything after that step is removed and all stats are restored. To keep the current line, use “⑂ Redo from here” on a message.") + "</p>"
+      + (L.length ? L.map((c, i) => '<div class="it" data-rb242="' + (L.length - 1 - i) + '"><span>' + (i === 0 ? "↶" : "⟲") + "</span><b>" + E(c.label || T("（选择）", "(choice)")) + "</b><small>" + new Date(c.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "</small></div>").join("") : '<p class="faint">' + T("还没有可以回滚的步骤。", "Nothing to roll back yet.") + "</p>") + "</div>"); } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-rb242last]")) { e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; const cp = th && lastCp(th); if (!cp) return toastS(T("没有可以回滚的上一轮", "Nothing to roll back")); x = t.closest("[data-rb242last]"); if (x.dataset.armed !== "1") { x.dataset.armed = "1"; x.textContent = T("再点一次确认回滚", "Tap again to confirm"); setTimeout(() => { if (x.isConnected) { x.dataset.armed = ""; x.textContent = "↶ " + T("回滚上一轮", "Undo last turn"); } }, 3000); return; } rollTo(th, cp); toastS(T("已回滚到上一轮之前", "Rolled back one turn")); return; }
+    if (t.closest("[data-rb242o]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} setTimeout(rollSheet, 150); return; }
+    if ((x = t.closest("[data-rb242]"))) {
+      e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; if (!th) return;
+      const L = (th.cps || []).filter(c => c.mi > 0 && c.mi <= (th.msgs || []).length); const cp = L[+x.dataset.rb242]; if (!cp) return;
+      if (x.dataset.armed !== "1") { document.querySelectorAll("[data-rb242]").forEach(y => { y.dataset.armed = ""; y.style.outline = ""; }); x.dataset.armed = "1"; x.style.outline = "1px solid #ee6f97"; toastS(T("再点一次确认回滚到这一步", "Tap again to confirm")); return; }
+      try { closeSheet(); } catch (_) {} rollTo(th, cp); toastS(T("已回滚", "Rolled back"));
+    }
+  }, true);
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "phase242", "top", function () {
+      const th = S.threads && S.threads[curT]; return th && (th.cps || []).length ? '<button class="opt" data-rb242o="1"><span class="ic">↶</span><span class="grow"><b>' + T("回滚到…", "Roll back to…") + "</b><span>" + T("回到之前某一步，数值、关系、物品一起还原", "Go back a step; stats and bonds restored") + "</span></span></button>" : "";
+    });
+  } catch (_) {}
+  function rbBtn() {
+    try {
+      const th = S.threads && S.threads[curT]; if (!th || !lastCp(th)) return;
+      const box = document.querySelector(".s229c .cmd"); if (box && !box.querySelector("[data-rb242last]")) { const b = document.createElement("button"); b.className = "rb242"; b.setAttribute("data-rb242last", "1"); b.textContent = "↶ " + T("回滚上一轮", "Undo last turn"); box.appendChild(b); }
+    } catch (_) {}
+  }
+  function tick() { enrich(); rbBtn(); }
+  if (window.UI && typeof UI.add === "function") UI.add("phase242", tick);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.PHASE242 = { rule, apply, graph, rollTo, N };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
