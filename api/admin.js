@@ -584,7 +584,7 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (r === 'secret') {
     if (!need('config')) return;
-    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model' };
+    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', nowpay_api: 'secret_nowpay_api', nowpay_ipn: 'secret_nowpay_ipn', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model' };
     if (req.method === 'GET') { const rows = await sql("SELECT key, updated_at, CASE WHEN key IN ('secret_xsolla_mode','secret_openrouter_model') THEN value END AS value FROM config WHERE key LIKE 'secret_%'"); const out = {}; for (const [n, k] of Object.entries(NAMES)) { const x = rows.find(r => r.key === k); out[n] = { set: !!x, at: x ? x.updated_at : null }; if ((n === 'xsolla_mode' || n === 'openrouter_model') && x) out[n].value = x.value; } return L.send(res, 200, out); }
     const key = NAMES[String(b.name || '')]; if (!key) return L.bad(res, '未知的密钥名');
     const val = String(b.value || '').trim();
@@ -592,6 +592,8 @@ module.exports = L.wrap(async (req, res) => {
     if (key === 'secret_paypal' && !/^[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'PayPal Secret 格式不对');
     if (key === 'secret_xsolla_api' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Xsolla API Key 格式不对');
     if (key === 'secret_xsolla_wh' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'Webhook 密钥格式不对');
+    if (key === 'secret_nowpay_api' && !/^[A-Za-z0-9-]{16,200}$/.test(val)) return L.bad(res, 'NOWPayments API Key 格式不对');
+    if (key === 'secret_nowpay_ipn' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'IPN 密钥格式不对');
     if (key === 'secret_runware' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Runware API Key 格式不对');
     if (key === 'secret_openrouter' && !/^sk-or-[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'OpenRouter Key 格式不对（应以 sk-or- 开头）');
     if (key === 'secret_openrouter_model' && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/.test(val)) return L.bad(res, '模型名格式不对，例如 google/gemma-4-31b-it');
