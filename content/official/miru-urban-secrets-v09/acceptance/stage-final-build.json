@@ -28,6 +28,17 @@
   },
   {
     "command": [
+      "env",
+      "MIRU_TEST_FROZEN_CLOCK=1",
+      "node",
+      "tools/urban-multilingual-runtime.cjs"
+    ],
+    "exit": 0,
+    "stdout": "Urban v0.9: actual native parser and mod196 locale merge passed across 3 stories x 5 app languages.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
       "python3",
       "tools/urban-delivery-selftest.py"
     ],
@@ -41,7 +52,7 @@
       "source/build.py"
     ],
     "exit": 0,
-    "stdout": "content_36.js 5042644 bytes · 37 worlds · 69 characters · 69 with portraits · 37 with covers\n11273485 chars -> /tmp/miru-urban-secrets-20261201-stage/index.html | single file\nunb64: 11 images, 328261 chars moved to art/inline/\nexternalize: app.116956feaf94.js 6251928 chars; page 194654 chars\n6442174 chars -> index.lazy.html (default) | packs 4527786\n",
+    "stdout": "content_36.js 5042644 bytes · 37 worlds · 69 characters · 69 with portraits · 37 with covers\n11303282 chars -> /tmp/miru-urban-secrets-20261201-stage/index.html | single file\nunb64: 11 images, 328261 chars moved to art/inline/\nexternalize: app.85adb3be09df.js 6281725 chars; page 194654 chars\n6471971 chars -> index.lazy.html (default) | packs 4527786\n",
     "stderr": "fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
   },
   {
@@ -52,6 +63,15 @@
     ],
     "exit": 0,
     "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "tools/three-stories-v22-selftest.cjs"
+    ],
+    "exit": 0,
+    "stdout": "three-stories-v22: scoped roles, no private future fields, Japanese names/prompt, game receipts without romance, unrelated stories preserved\n",
     "stderr": ""
   }
 ]

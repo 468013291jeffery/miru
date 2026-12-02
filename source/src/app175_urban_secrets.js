@@ -113,6 +113,21 @@
       '\nCONFIRMED ENDING STATE: ' + JSON.stringify(endings) + '. Only actual saved choices establish post-story intent; an empty list establishes none. Post-story contact requires fresh permission. No unsolicited contact after a declined invitation.' +
       '\nOUTPUT LANGUAGE OVERRIDE: Use natural ' + language() + ' only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.';
   };
+  // PKREG was installed earlier in the bundle. Preserve its existing direct
+  // wrappers and observe only this batch after a scene is actually consumed.
+  if (typeof pkDirective === 'function') {
+    const directive = pkDirective;
+    pkDirective = function (th, beat) {
+      const result = directive.apply(this, arguments);
+      const d = beat?.[2];
+      if (on(wd(th?.wid)) && beat?.[0] === 'sys' && beat[1] === 'scene' && Array.isArray(d?.nativePresent) && !(th.pk.q || []).includes(beat)) {
+        th.present = d.nativePresent.slice();
+        if (th.addr && !th.present.includes(th.addr)) th.addr = null;
+        th.pk.nativeScene = {place:d.place,time:d.time,present:th.present.slice()};
+      }
+      return result;
+    };
+  }
   if (typeof renderChat === 'function') {
     const render = renderChat;
     renderChat = function () {

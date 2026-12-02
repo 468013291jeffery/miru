@@ -213,6 +213,96 @@
       "Daniel"
     ]
   },
+  "endings": {
+    "A": {
+      "t": {
+        "en": "Both agree to continue dating and their work locations are compatible",
+        "es": "Ambos aceptan seguir saliendo y sus lugares de trabajo son compatibles",
+        "ja": "二人が関係を続けることに同意し、勤務地も両立できる。",
+        "ko": "두 사람 모두 연애를 계속 원하고 근무지가 양립한다",
+        "zh": "每一天都属于她",
+        "zh-TW": "雙方同意繼續且工作地點兼容。"
+      },
+      "txt": {
+        "en": "On Tuesday evening, two new recipes lie on the table at the shared kitchen. Daniel arrives at the time you both agreed on. The hours after dinner are left open. Every day is yours to arrange.",
+        "es": "El martes por la noche hay dos recetas nuevas en la cocina compartida. Daniel llega a la hora que ambos acordaron. Después de cenar, el tiempo queda libre. Cada día te pertenece.",
+        "ja": "火曜日の夜、共同キッチンには新しいレシピが二つ並ぶ。Danielは二人で決めた時間にやって来る。食後の時間は空けてある。どの日も、あなた自身が使い方を決められる。",
+        "ko": "화요일 저녁 요리 교실에 두 개의 레시피가 놓인다. 그는 미리 약속한 시간에 만나고 그 뒤의 시간은 자유롭게 남겨 둔다.",
+        "zh": "星期二的公共厨房里摆着两份新食谱。Daniel在双方确认的时间赴约，饭后的时间并未被提前填满。每一天都可以由你自己安排。",
+        "zh-TW": "星期二的公共廚房裡擺著兩份新食譜。Daniel在雙方確認的時間赴約，飯後的時間並未被提前填滿。每一天都可以由你自己安排。"
+      },
+      "line": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    "B": {
+      "t": {
+        "en": "Both voluntarily agree to a long-distance relationship and confirm a communication schedule",
+        "es": "Ambos aceptan voluntariamente una relación a distancia y confirman un horario de comunicación",
+        "ja": "双方が自ら遠距離恋愛を選び、連絡のペースを確認する。",
+        "ko": "서로 장거리 연애를 원하며 연락 일정을 합의한다",
+        "zh": "八个星期五之后",
+        "zh-TW": "雙方自願異地並確認聯絡節奏。"
+      },
+      "txt": {
+        "en": "The train from Chicago arrives and he steps out with a weekend bag. You can adjust next month’s schedule together. Your meetings are no longer governed by a countdown.",
+        "es": "Llega el tren de Chicago y él sale de la estación con una bolsa de fin de semana. Pueden ajustar juntos la agenda del próximo mes. Los encuentros ya no dependen de una cuenta regresiva.",
+        "ja": "シカゴからの列車が着き、彼は週末用のバッグを手に駅から出てくる。来月の予定は二人で調整できる。会う日をもうカウントダウンで決める必要はない。",
+        "ko": "시카고에서 온 열차가 도착한다. 그는 주말 가방을 들고 나온다. 다음 만남은 카운트다운이 아니라 두 사람의 선택으로 정해진다.",
+        "zh": "芝加哥来的列车进站，他拎着周末旅行包走出站口。下个月的时间表由你们共同调整，再见面不依赖倒计时。",
+        "zh-TW": "芝加哥來的列車進站，他拎著週末旅行包走出站口。下個月的行事曆由你們共同調整，再見面不依賴倒數計時。"
+      },
+      "line": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    "C": {
+      "t": {
+        "en": "Both are willing to maintain limited contact while trust is still being rebuilt",
+        "es": "Ambos desean mantener un contacto limitado mientras se recupera la confianza",
+        "ja": "双方が限られた交流を望み、信頼はまだ完全には回復していない。",
+        "ko": "서로 제한된 연락을 원하며 신뢰를 천천히 회복한다",
+        "zh": "慢一点也没关系",
+        "zh-TW": "雙方願意有限接觸，信任未完全恢復。"
+      },
+      "txt": {
+        "en": "The reservation at the familiar restaurant is for an ordinary coffee. Daniel arrives on time, starting with an action rather than a promise. Any next meeting remains a mutual decision.",
+        "es": "La reserva del restaurante de siempre es solo para un café. Daniel llega puntual y empieza con hechos, no promesas. El próximo encuentro sigue siendo una decisión de ambos.",
+        "ja": "馴染みの店の予約は、ごく普通のコーヒーのためだ。Danielは時間どおりに現れ、約束より行動から信頼を取り戻そうとする。次に会うかどうかは二人で決める。",
+        "ko": "익숙한 식당의 예약에는 평범한 커피 약속만 적혀 있다. 대니얼은 제시간에 도착한다. 다음 만남은 당신이 원할 때만 정한다.",
+        "zh": "熟悉餐厅的预约牌只写着一次普通咖啡时间。Daniel准时抵达，从具体行动开始修复信任。下一次见面仍由双方决定。",
+        "zh-TW": "熟悉餐廳的預約牌只寫著一次普通咖啡時間。Daniel準時抵達，從具體行動開始修復信任。下一次見面仍由雙方決定。"
+      },
+      "line": {
+        "zh": "",
+        "en": ""
+      }
+    },
+    "D": {
+      "t": {
+        "en": "Decline a romantic relationship or end contact",
+        "es": "Rechazar una relación romántica o poner fin al contacto",
+        "ja": "プレイヤーが恋愛を断るか、連絡を終える。",
+        "ko": "연애를 거절하거나 연락을 끝낸다",
+        "zh": "一个人的星期五",
+        "zh-TW": "玩家拒絕戀愛或結束聯繫。"
+      },
+      "txt": {
+        "en": "Another Friday comes. The hospital lights recede behind you, and the window table is open to everyone. No standing date occupies your calendar. You can eat alone or begin a different life.",
+        "es": "Llega otro viernes. Las luces del hospital quedan atrás y la mesa junto a la ventana está disponible para todos. Ninguna cita fija ocupa tu agenda. Puedes cenar sola o comenzar otra vida.",
+        "ja": "また金曜日が来る。病院の明かりは背後に遠ざかり、窓際の席は誰にでも開かれている。決められたデートは予定表にない。一人で食事しても、違う生活を始めてもいい。",
+        "ko": "또 한 번의 금요일, 병원 불빛이 뒤로 멀어진다. 창가 자리는 누구에게나 열려 있다. 당신은 혼자 저녁을 먹거나 완전히 다른 삶을 시작할 수 있다.",
+        "zh": "又一个星期五，医院的灯在身后远去，靠窗桌向所有客人开放。没有固定约会占据你的日历，你可以独自吃饭，也可以开始新的生活。",
+        "zh-TW": "又一個星期五，醫院的燈在身後遠去，靠窗桌向所有客人開放。沒有固定約會佔據你的行事曆，你可以獨自吃飯，也可以開始新的生活。"
+      },
+      "line": {
+        "zh": "",
+        "en": ""
+      }
+    }
+  },
   "urban_v09": {
     "schema": 1,
     "story": "friday",

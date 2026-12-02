@@ -22,7 +22,7 @@ for(const story of ['office','friday','ex']){
  const P={meta:{as:'你'}};for(const [lang,loc] of [['zh','zh-CN'],['en','en-US'],['ja','ja'],['ko','ko'],['es','es']])P['script'+(lang==='zh'?'':'_'+lang)]=fs.readFileSync(path.join(d,'script.'+loc+'.md'),'utf8');
  ctx.S.lang='zh';const r=ctx.imBuild(ctx.imParse(P.script),'你'),w=ctx.wd(r.wid);w.community=release.work_id;w.official76=1;ctx.off94MergeEn(w.id,P);
  for(const id of w.cast)assert(ctx.ch(id),story+" live actor missing after multilingual merge: "+id);assert.equal(ctx.wd(w.id),w,"import must survive temporary locale world cleanup");
- const ids=new Set(w.cast);assert.equal(w.pack.chapters.length,16);assert(w.pack.nativeV2);assert.equal(w.leads.length,A.urban_v09.characters.filter(c=>c.romanceable).length);
+ const ids=new Set(w.cast);assert.equal(w.pack.chapters.length,16);assert.deepEqual(Object.keys(w.pack.endings),["A","B","C","D"]);assert(w.pack.nativeV2);assert.equal(w.leads.length,A.urban_v09.characters.filter(c=>c.romanceable).length);
  for(const lang of ['zh','en','ja','ko','es']){ctx.S.lang=lang;ctx.off94Names();let scenes=0,games=0,music=0,lines=0;
   function walk(rows){for(const b of rows||[]){if(!Array.isArray(b))continue;const d=b[2];if(!['n','sys'].includes(b[0])){assert(ids.has(b[0]),story+'/'+lang+' orphan '+b[0]);lines++;}if(b[0]==='sys'&&b[1]==='scene'){assert(d.src94);assert(Array.isArray(d.nativePresent));scenes++;}if(b[1]==='mg')games++;if(b[1]==='bgm'){assert(ctx.window.BGM_FILES[d.m]);music++;}if(d&&typeof d==='object'){walk(d.then);walk(d.else);for(const o of d.opts||[])walk(o.then);}}}
   for(const c of w.pack.chapters){walk(c.beats[lang]);assert.equal(c.done163Locales[lang].length,2);for(const o of c.choices)walk(o.then[lang]);}
