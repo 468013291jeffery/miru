@@ -1,7 +1,7 @@
 /* Real compiled app + isolated browser. Authored playback and game controls only;
    account, billing, cloud writes and LLM requests never reach real services. */
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
-const {chromium}=require(process.env.MIRU_PLAYWRIGHT_MODULE||'/Users/tiger/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(process.env.MIRU_PLAYWRIGHT_MODULE||'playwright');
 const repo=path.resolve(__dirname,'..'),live=process.env.LIVE==='1';
 const reportDir=path.resolve(process.env.MIRU_REPORT_DIR||'/private/tmp/miru-urban-browser-report');
 const payloadFile=path.resolve(process.env.MIRU_BROWSER_PAYLOADS||path.join(repo,'../admin-payloads.json'));
