@@ -6274,7 +6274,10 @@
     } catch (_) {}
   }
   function tick() { entry(); discover(); }
-  if (window.UI && typeof UI.add === "function") UI.add("game249", tick); else setInterval(tick, 1500);
+  /* UI.add 的钩子只在聊天页重绘时跑；创作页、发现页靠 DOM 变化触发（和 sim240 一样） */
+  if (window.UI && typeof UI.add === "function") UI.add("game249", tick);
+  let q9 = 0;
+  try { new MutationObserver(() => { if (q9) return; q9 = 1; setTimeout(() => { q9 = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(tick, 1500); }
 
   /* ---- 玩游戏每一轮扣 AI 回合（和聊天同价） ---- */
   (function wrapTurns() {
