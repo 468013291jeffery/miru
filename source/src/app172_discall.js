@@ -6367,10 +6367,10 @@
       const body0 = document.getElementById("htabBody");
       if (!body0 || body0.style.display === "none" || document.querySelector(".g249gm")) return;
       if (!gl || Date.now() - gAt > 600000) { if (gBusy) return; gBusy = true; try { const r = await capi("/works?feed=game&limit=40"); gl = (r && r.ok && r.j.works) || []; gAt = Date.now(); } catch (_) { gl = []; } gBusy = false; }
-      if (!gl.length || document.querySelector(".g249gm")) return;
+      if (document.querySelector(".g249gm")) return;
       const anchor = document.getElementById("htabBody"); if (!anchor) return;
       const MK = { lite: T("轻量", "Lite"), deep: T("深度", "Deep"), immersive: T("沉浸", "Immersive") };
-      anchor.insertAdjacentHTML("beforeend", '<div class="g249gm" style="margin-top:18px"><div class="cr8-h">🎮 ' + T("游戏", "Games") + '</div><div class="row9">' + gl.slice(0, 16).map(w => '<button class="gc" data-cwork="' + E(w.id) + '"><div class="gi"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>" + E(MK[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author_name || "") + "</small></button>").join("") + "</div></div>");
+      anchor.insertAdjacentHTML("beforeend", '<div class="g249gm" style="margin-top:18px"><div class="cr8-h">🎮 ' + T("游戏", "Games") + '</div><div class="row9">' + gl.slice(0, 16).map(w => '<button class="gc" data-cwork="' + E(w.id) + '"><div class="gi"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>" + E(MK[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author_name || "") + "</small></button>").join("") + '<button class="gc" data-g249open="1"><div class="gi" style="display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(160deg,#2a2140,#14111c)">＋</div><b>' + (gl.length ? T("做一个游戏", "Make a game") : T("还没有游戏 · 做第一个", "No games yet · make one")) + '</b><small>' + T("AI 帮你做", "AI helps") + '</small></button>' + "</div></div>");
     } catch (_) {}
   }
   function tick() { entry(); discover(); }
