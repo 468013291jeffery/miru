@@ -4632,6 +4632,7 @@
     const s = st240(th); if (s.profile || s.formShown || !sp.profile || sp.profile.on === false) return;
     s.formShown = true;
     const fs = (sp.profile.fields || []).filter(f => f && f.name);
+    if (window.S254 && S254.form(th, sp, fs)) return;
     const h = '<div class="stack ss240pf" style="gap:10px"><h3 style="margin:0">🪪 ' + T("建立你的档案", "Create your profile") + '</h3><p class="faint" style="margin:0">' + T("填好后进入世界。留空的项目由 AI 按世界设定来写。", "Empty fields are written by AI.") + "</p>"
       + '<label><div class="faint" style="font-size:12px">' + T("名字", "Name") + '</div><input class="ss240in" data-pf="' + E(T("名字", "Name")) + '" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit" value="' + E((th.persona && th.persona.name) || "") + '"></label>'
       + fs.map(f => '<label><div class="faint" style="font-size:12px">' + E(f.name) + "</div>" + (f.kind === "pick" ? '<select class="ss240in" data-pf="' + E(f.name) + '" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit"><option value="">' + T("（让 AI 决定）", "(AI decides)") + "</option>" + String(f.options || "").split(/[\/／|、]/).map(o => o.trim()).filter(Boolean).map(o => "<option>" + E(o) + "</option>").join("") + "</select>" : '<input class="ss240in" data-pf="' + E(f.name) + '" placeholder="' + E(f.hint || "") + '" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit">') + "</label>").join("")
@@ -4644,6 +4645,7 @@
     const th = cur(); if (!th) return; const s = st240(th); const pf = {};
     document.querySelectorAll(".ss240pf .ss240in").forEach(el => { pf[el.dataset.pf] = String(el.value || "").trim(); });
     s.profile = pf; const name = pf[T("名字", "Name")]; if (name) { th.persona = th.persona || {}; th.persona.name = name; }
+    try { const ov = document.getElementById("s254"); if (ov) { const img = ov.dataset.img; if (img) { th.persona = th.persona || {}; th.persona.avatar = img; } ov.remove(); } } catch (_) {}
     try { save(); } catch (_) {} try { closeSheet(); } catch (_) {}
     toastS(T("档案已建好，开始吧", "Profile saved — let's go"));
   }, true);
@@ -4720,7 +4722,9 @@
   /* 2026-12-03 场景图接进普通模拟器的聊天背景：作者在「⑦ 美化」上传的场景图，地点里出现关键词就换成这张 */
   const scene240 = () => {
     try {
-      const th = cur(); if (!th || !th.sim) return; const sp = specOf(th); if (!sp || !(sp.scenes || []).length) return;
+      const th = cur(); if (!th || !th.sim) return;
+      try { const av = th.persona && th.persona.avatar, head = document.querySelector("#s-chat .chead"); if (av && head && !head.querySelector(".s254me")) head.insertAdjacentHTML("beforeend", '<img class="s254me" alt="" src="' + av + '" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(232,194,126,.6);margin-left:6px;flex:none">'); } catch (_) {}
+      const sp = specOf(th); if (!sp || !(sp.scenes || []).length) return;
       const s = st240(th), w = (s && s.world) || {};
       const loc = [w.place, th.status && th.status.place, w.region].filter(Boolean).join(" ");
       let img = ""; if (loc) (sp.scenes || []).forEach(x => { if (!img && x && x.kw && x.img && loc.indexOf(x.kw) >= 0) img = x.img; });
@@ -6495,6 +6499,186 @@
     + "#s253 .ok{display:block;margin:14px 0 0 auto;border:0;border-radius:8px;background:#E8C27E;color:#2A1B0B;padding:8px 18px;font-weight:600}";
   document.head.appendChild(st);
   window.S253 = { open, close, rule, prefs: () => Object.assign({}, P) };
+})();
+
+/* ===== 2026-12-03 开局建档页（s254）=====
+   学 Talevo「入宗名录」：建档不再是普通表单，而是一整屏的「入世名录」——
+   🎲 随机身份（一键把空着的项填上，不满意再点一次）、主角立绘（上传一张图当你的头像）、名字 / 性别 / 年龄，
+   作者设的其他项目做成一张张卡片；底部金色「进入世界」。留空的项仍由 AI 按世界设定来写。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const R = a => a[Math.floor(Math.random() * a.length)];
+  const NAMES = () => zh()
+    ? ["沈砚", "林晚", "顾临", "苏念", "陆遥", "江离", "温言", "许知意", "秦朗", "叶清欢", "白砚舟", "谢辞", "云舒", "季然", "宋初", "唐棠"]
+    : ["Ash", "Rowan", "Elena", "Kai", "Mira", "Jules", "Theo", "Iris", "Leo", "Nova", "Ezra", "Lena", "Rhys", "Ivy", "Silas", "Maeve"];
+  const POOL = {
+    role: () => zh() ? ["转学生", "落魄贵族之后", "流浪剑客", "新来的实习生", "隐姓埋名的天才", "普通外门弟子", "失忆的旅人", "小镇医生的孩子"] : ["new student", "fallen noble", "wandering swordsman", "new intern", "hidden genius", "ordinary disciple", "amnesiac traveler", "doctor's kid"],
+    look: () => zh() ? ["黑发，眼神清亮，个子偏高", "银白短发，左眼下有颗痣", "栗色长发，总穿一件旧斗篷", "清瘦，笑起来有酒窝", "肩宽腿长，手上有旧伤疤"] : ["dark hair, bright eyes, tall", "short silver hair, a mole under the left eye", "long chestnut hair, an old cloak", "slim, dimples when smiling", "broad shoulders, an old scar on one hand"],
+    vibe: () => zh() ? ["嘴硬心软", "冷静寡言", "开朗爱闹", "谨慎多疑", "温柔但有底线", "胆大包天"] : ["sharp-tongued but kind", "calm and quiet", "cheerful", "cautious", "gentle but firm", "fearless"],
+    age: () => [String(17 + Math.floor(Math.random() * 14))]
+  };
+  const poolFor = n => /身份|职业|出身|role|job|origin/i.test(n) ? POOL.role : /外貌|长相|look|appear/i.test(n) ? POOL.look : /性格|个性|personality|vibe/i.test(n) ? POOL.vibe : /年龄|age/i.test(n) ? POOL.age : null;
+  const opts = f => String(f.options || "").split(/[\/／|、]/).map(o => o.trim()).filter(Boolean);
+  function form(th, sp, fs) {
+    try {
+      const w = typeof wd === "function" && th.sim ? wd(th.sim.wid) : null, pk = (w && w.pack) || {};
+      const cover = (pk.assets && pk.assets.cover) || (w && w.cover) || "";
+      const has = re => fs.some(f => re.test(f.name));
+      const extra = [];
+      if (!has(/性别|gender/i)) extra.push({ name: T("性别", "Gender"), kind: "pick", options: T("男/女/不限", "Male/Female/Any") });
+      if (!has(/年龄|age/i)) extra.push({ name: T("年龄", "Age"), kind: "text", hint: T("例如 20", "e.g. 20") });
+      const all = extra.concat(fs);
+      const field = f => {
+        const o = opts(f);
+        return '<div class="fd"><div class="lb">' + E(f.name) + '<span>' + T("选填", "optional") + "</span></div>"
+          + (f.kind === "pick" && o.length
+            ? '<div class="pk" data-s254pk="' + E(f.name) + '">' + o.map(x => '<button data-s254o="' + E(x) + '">' + E(x) + "</button>").join("") + '</div><input type="hidden" class="ss240in" data-pf="' + E(f.name) + '">'
+            : (/外貌|look|背景|story|经历/i.test(f.name) ? '<textarea class="ss240in" rows="2" data-pf="' + E(f.name) + '" placeholder="' + E(f.hint || T("留空由 AI 来写", "Leave empty for AI")) + '"></textarea>' : '<input class="ss240in" data-pf="' + E(f.name) + '" placeholder="' + E(f.hint || T("留空由 AI 来写", "Leave empty for AI")) + '">'))
+          + "</div>";
+      };
+      document.getElementById("s254") && document.getElementById("s254").remove();
+      const d = document.createElement("div"); d.id = "s254"; d.className = "ss240pf";
+      d.innerHTML = '<div class="bg"' + (cover ? ' style="background-image:url(\'' + E(cover) + '\')"' : "") + '></div><div class="sh"></div>'
+        + '<div class="hd"><div class="kd">' + E((w && (typeof Lz === "function" ? Lz(w.title) : w.title)) || "") + '</div><h2>' + T("入 世 名 录", "Who are you?") + '</h2><p>' + T("填好这一卷，故事从你开始。留空的由 AI 按世界设定来写。", "Fill this in and the story begins. Empty fields are written by AI.") + "</p></div>"
+        + '<div class="bd"><button class="roll" data-s254roll="1">🎲 ' + T("随机身份 · 让天意替你落笔", "Random identity") + "</button>"
+        + '<div class="me"><button class="av" data-s254av="1"><i>＋</i><small>' + T("主角立绘", "Portrait") + '</small></button><div class="fd" style="flex:1"><div class="lb">' + T("名字", "Name") + '<span class="req">' + T("必填", "required") + '</span></div><input class="ss240in" data-pf="' + E(T("名字", "Name")) + '" maxlength="20" value="' + E((th.persona && th.persona.name) || "") + '"></div></div>'
+        + all.map(field).join("") + "</div>"
+        + '<div class="ft"><button class="go" data-pfok="1">' + T("进 入 世 界", "Enter the world") + '</button><button class="sk" data-s254skip="1">' + T("跳过，全交给 AI", "Skip — let AI decide") + "</button></div>";
+      document.body.appendChild(d);
+      return true;
+    } catch (_) { return false; }
+  }
+  function roll(d) {
+    d.querySelectorAll(".ss240in").forEach(el => {
+      const n = el.dataset.pf;
+      if (/名字|Name/.test(n)) { el.value = R(NAMES()); return; }
+      const pk = d.querySelector('[data-s254pk="' + CSS.escape(n) + '"]');
+      if (pk) { const bs = [...pk.querySelectorAll("button")]; const b = R(bs); bs.forEach(x => x.classList.toggle("on", x === b)); el.value = b.dataset.s254o; return; }
+      const pf = poolFor(n); if (pf) el.value = R(pf());
+    });
+  }
+  function avatar(d, btn) {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => { const im = new Image(); im.onload = () => { const S = 320, c = document.createElement("canvas"), r = Math.max(S / im.width, S / im.height); c.width = c.height = S; c.getContext("2d").drawImage(im, (S - im.width * r) / 2, (S - im.height * r) / 2, im.width * r, im.height * r); const u = c.toDataURL("image/jpeg", 0.82); d.dataset.img = u; btn.style.backgroundImage = "url('" + u + "')"; btn.classList.add("set"); }; im.src = rd.result; };
+      rd.readAsDataURL(f);
+    };
+    inp.click();
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; const d = t.closest("#s254"); if (!d) return; let x;
+    if (t.closest("[data-s254roll]")) { e.preventDefault(); roll(d); return; }
+    if ((x = t.closest("[data-s254av]"))) { e.preventDefault(); avatar(d, x); return; }
+    if ((x = t.closest("[data-s254o]"))) { e.preventDefault(); const pk = x.parentNode, n = pk.dataset.s254pk, on = !x.classList.contains("on"); pk.querySelectorAll("button").forEach(b => b.classList.toggle("on", on && b === x)); const inp = d.querySelector('.ss240in[data-pf="' + CSS.escape(n) + '"]'); if (inp) inp.value = on ? x.dataset.s254o : ""; return; }
+    if (t.closest("[data-s254skip]")) { e.preventDefault(); d.querySelectorAll(".ss240in").forEach(el => { if (!/名字|Name/.test(el.dataset.pf)) el.value = ""; }); const ok = d.querySelector("[data-pfok]"); if (ok) ok.click(); return; }
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = "#s254{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;color:#F4EEE6;background:#0B0A0F}"
+    + "#s254 .bg{position:absolute;inset:-20px;background:#1a1622 center/cover;filter:blur(6px) brightness(.4)}#s254 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,15,.5),rgba(11,10,15,.92))}"
+    + "#s254 .hd,#s254 .bd,#s254 .ft{position:relative}"
+    + "#s254 .hd{text-align:center;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px 12px;border-bottom:1px solid rgba(232,194,126,.18)}"
+    + "#s254 .kd{font-size:12px;letter-spacing:.12em;color:#E8C27E}#s254 h2{margin:8px 0 6px;font:600 26px/1.2 'Noto Serif SC','Songti SC',serif;letter-spacing:.1em}#s254 .hd p{margin:0;font-size:13px;color:#BFB3A6}"
+    + "#s254 .bd{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}"
+    + "#s254 .roll{align-self:flex-start;border:1px solid rgba(232,194,126,.55);background:rgba(232,194,126,.08);color:#F2D29A;border-radius:6px;padding:9px 14px;font-size:14px}"
+    + "#s254 .me{display:flex;gap:12px;align-items:flex-end}"
+    + "#s254 .av{flex:0 0 84px;height:112px;border-radius:8px;border:1px dashed rgba(232,194,126,.5);background:#1b1722 center/cover;color:#E8C27E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}"
+    + "#s254 .av i{font-style:normal;font-size:24px}#s254 .av small{font-size:11px;color:#BFB3A6}#s254 .av.set i,#s254 .av.set small{display:none}#s254 .av.set{border-style:solid}"
+    + "#s254 .fd{display:flex;flex-direction:column;gap:6px}#s254 .lb{font-size:13.5px;color:#E6DED4}#s254 .lb span{margin-left:8px;font-size:11px;color:#8F8597;border:1px solid #3a3342;border-radius:4px;padding:0 5px}#s254 .lb .req{color:#F2D29A;border-color:rgba(232,194,126,.5)}"
+    + "#s254 input.ss240in,#s254 textarea.ss240in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:6px;border:1px solid #3a3342;background:rgba(10,9,14,.75);color:#F4EEE6;font:inherit;font-size:14px;resize:vertical}"
+    + "#s254 .pk{display:flex;flex-wrap:wrap;gap:8px}#s254 .pk button{border:1px solid #3a3342;background:rgba(10,9,14,.75);color:#E6DED4;border-radius:6px;padding:7px 14px;font-size:13px}#s254 .pk button.on{border-color:#E8C27E;color:#F2D29A;background:#2c2416}"
+    + "#s254 .ft{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 16px);border-top:1px solid rgba(232,194,126,.18)}"
+    + "#s254 .go{width:min(320px,100%);padding:13px 0;border:0;border-radius:6px;background:linear-gradient(180deg,#F2D29A,#C9994F);color:#2A1B0B;font:600 16px/1 'Noto Serif SC',serif;letter-spacing:.2em}#s254 .sk{background:none;border:0;color:#8F8597;font-size:12.5px}";
+  document.head.appendChild(st);
+  window.S254 = { form };
+})();
+
+/* ===== 2026-12-03 评分 · 本周热门 · 评论（s255）=====
+   学 Talevo：发现页最上面一块「🏆 本周热门」Top 10（1/2/3 名金银铜，带 ★ 评分和本周在玩人数）；
+   作品详情页底部加「评分」（点星星打 1–5 分）和「评论」（看大家说什么、自己发一句）。数据走 /api/social。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const tr = x => { if (!x) return ""; if (typeof x === "object") return zh() ? (x.zh || x.en || "") : (x.en || x.zh || ""); return String(x); };
+  const fmt = n => n >= 10000 ? (n / 10000).toFixed(1) + T("万", "0k") : String(n || 0);
+  const ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t).getTime()) / 60000)); return m < 60 ? m + T(" 分钟前", "m ago") : m < 1440 ? Math.round(m / 60) + T(" 小时前", "h ago") : Math.round(m / 1440) + T(" 天前", "d ago"); };
+  const toastX = m => { try { toast(m); } catch (_) {} };
+  /* ---- ① 发现页「本周热门」 ---- */
+  let WK = null, wAt = 0, wBusy = false;
+  async function week() {
+    try {
+      const body = document.getElementById("htabBody");
+      if (!body || body.style.display === "none" || body.querySelector(".s255wk")) return;
+      if (!WK || Date.now() - wAt > 600000) { if (wBusy) return; wBusy = true; try { const r = await capi("/social?r=week&limit=10"); WK = (r && r.ok && r.j && r.j.works) || []; wAt = Date.now(); } catch (_) { WK = []; } wBusy = false; }
+      if (!WK.length || body.querySelector(".s255wk")) return;
+      const title = w => zh() ? tr(w.title) : ((w.en && w.en.title) || tr(w.title));
+      const hook = w => zh() ? tr(w.hook) : ((w.en && w.en.hook) || tr(w.hook));
+      body.insertAdjacentHTML("afterbegin", '<div class="s255wk"><div class="hd"><b>🏆 ' + T("本周热门", "Hot this week") + '</b><small>' + T("按最近 7 天在玩的人数", "by players in the last 7 days") + '</small></div><div class="ls">'
+        + WK.map(w => '<button class="it" data-cwork="' + E(w.id) + '"><em class="r' + Math.min(w.rank, 4) + '">' + w.rank + '</em><div class="cv"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + '></div><div class="tx"><b>' + E(title(w)) + "</b><small>" + E(hook(w)) + '</small><span>' + (w.rating && w.rating.n ? '<i>★ ' + w.rating.avg.toFixed(1) + "</i>" : "") + "👥 " + fmt(w.week || 0) + T(" 本周", " this week") + "</span></div></button>").join("") + "</div></div>");
+    } catch (_) {}
+  }
+  /* ---- ② 作品页：评分 + 评论 ---- */
+  async function social(id) {
+    try {
+      const box = document.querySelector("#s-story .scroll"); if (!box || box.querySelector(".s255so")) return;
+      let aid = ""; try { const w = typeof wd === "function" ? wd(id) : null; aid = (w && (w.author_id || (w.pack && w.pack.meta && w.pack.meta.author_id))) || ""; } catch (_) {}
+      box.insertAdjacentHTML("beforeend", '<div class="s255so" data-wid="' + E(id) + '">' + (aid && aid !== "miru" ? '<button class="au" data-au240="' + E(aid) + '">👤 ' + T("作者主页 · 关注作者", "Author page · Follow") + " ›</button>" : "") + '<div class="sec"><b>⭐ ' + T("评分", "Rating") + '</b><span class="avg">…</span></div><div class="stars">' + [1, 2, 3, 4, 5].map(i => '<button data-s255rate="' + i + '">★</button>').join("") + '<small class="mine"></small></div>'
+        + '<div class="sec"><b>💬 ' + T("评论", "Comments") + '</b><span class="cn"></span></div><div class="cin"><input maxlength="300" placeholder="' + E(T("说说你的感受…", "Say something…")) + '"><button data-s255send="1">' + T("发送", "Send") + '</button></div><div class="cl"><p class="faint">…</p></div></div>');
+      const [ra, cm] = await Promise.all([capi("/social?r=rating&wid=" + encodeURIComponent(id)), capi("/social?r=comments&wid=" + encodeURIComponent(id))]);
+      const so = document.querySelector('.s255so[data-wid="' + CSS.escape(id) + '"]'); if (!so) return;
+      paintRate(so, ra && ra.ok ? ra.j : null); paintCm(so, cm && cm.ok ? cm.j : null);
+    } catch (_) {}
+  }
+  function paintRate(so, r) {
+    const a = so.querySelector(".avg"), m = so.querySelector(".mine");
+    a.textContent = r && r.n ? "★ " + Number(r.avg).toFixed(1) + " · " + r.n + T(" 人评分", " ratings") : T("还没有人评分，来当第一个", "No ratings yet");
+    so.querySelectorAll("[data-s255rate]").forEach(b => b.classList.toggle("on", !!(r && r.mine && +b.dataset.s255rate <= r.mine)));
+    m.textContent = r && r.mine ? T("你打了 ", "You gave ") + r.mine + T(" 星", "★") : T("点星星打分", "Tap to rate");
+  }
+  function cmHTML(c) { return '<div class="c"><div class="u"><b>' + E(c.name || "MIRU") + "</b><small>" + ago(c.at) + "</small>" + (c.mine ? '<button data-s255del="' + E(c.cid) + '">' + T("删除", "Delete") + "</button>" : "") + "</div><p>" + E(c.text) + "</p></div>"; }
+  function paintCm(so, r) {
+    const l = so.querySelector(".cl"), n = so.querySelector(".cn");
+    const cs = (r && r.comments) || []; n.textContent = r && r.n ? r.n + T(" 条", "") : "";
+    l.innerHTML = cs.length ? cs.map(cmHTML).join("") : '<p class="faint">' + T("还没有评论，说第一句吧", "No comments yet") + "</p>";
+  }
+  const needLogin = r => { if (r && r.status === 401) { toastX(T("请先登录账号", "Please sign in first")); return true; } return false; };
+  window.addEventListener("click", async e => {
+    const t = e.target; if (!t.closest) return; let x;
+    const so = t.closest(".s255so"); if (!so) return; const id = so.dataset.wid;
+    if ((x = t.closest("[data-s255rate]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "rate", wid: id, stars: +x.dataset.s255rate } }); if (needLogin(r)) return; if (r && r.ok) { paintRate(so, r.j); toastX(T("谢谢评分", "Thanks for rating")); } else toastX(T("这部作品暂时不能评分", "Rating unavailable")); return; }
+    if (t.closest("[data-s255send]")) { e.preventDefault(); const inp = so.querySelector(".cin input"), text = String(inp.value || "").trim(); if (!text) return; const r = await capi("/social", { json: { op: "comment", wid: id, text } }); if (needLogin(r)) return; if (r && r.ok && r.j.comment) { inp.value = ""; const l = so.querySelector(".cl"); if (l.querySelector("p.faint")) l.innerHTML = ""; l.insertAdjacentHTML("afterbegin", cmHTML(r.j.comment)); } else toastX(r && r.status === 429 ? T("今天评论太多了，明天再来", "Too many comments today") : T("发送失败", "Failed to send")); return; }
+    if ((x = t.closest("[data-s255del]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "uncomment", cid: x.dataset.s255del } }); if (r && r.ok) { const c = x.closest(".c"); if (c) c.remove(); } return; }
+  }, true);
+  if (typeof storyPage === "function") {
+    const SP = storyPage;
+    storyPage = function (id) { const out = SP.apply(this, arguments); setTimeout(() => social(id), 60); return out; };
+    try { window.storyPage = storyPage; } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; week(); try { if (typeof curStory !== "undefined" && curStory && document.querySelector("#s-story .scroll") && !document.querySelector("#s-story .s255so")) social(curStory); } catch (_) {} }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(week, 2000); }
+  const st = document.createElement("style");
+  st.textContent = ".s255wk{margin:4px 0 18px}.s255wk .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.s255wk .hd b{font-size:16px}.s255wk .hd small{font-size:11.5px;opacity:.6}"
+    + ".s255wk .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}"
+    + ".s255wk .it{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel,#16141C);border:1px solid var(--line,#2A2531);border-radius:12px;padding:8px;color:inherit;min-width:0}"
+    + ".s255wk em{flex:0 0 22px;font:700 italic 18px/1 Georgia,serif;text-align:center;color:#8F8597}.s255wk em.r1{color:#F0B77E}.s255wk em.r2{color:#C9CED6}.s255wk em.r3{color:#C98B5A}"
+    + ".s255wk .cv{flex:0 0 52px;height:68px;border-radius:8px;background:#221E29 center/cover}"
+    + ".s255wk .tx{min-width:0;display:flex;flex-direction:column;gap:3px}.s255wk .tx b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".s255wk .tx small{font-size:12px;opacity:.65;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.s255wk .tx span{font-size:11.5px;opacity:.75}.s255wk .tx i{font-style:normal;color:#F0B77E;margin-right:8px}"
+    + ".s255so{padding:6px 16px 28px;display:flex;flex-direction:column;gap:10px}.s255so .sec{display:flex;align-items:baseline;gap:8px;margin-top:10px}.s255so .sec b{font-size:15px}.s255so .sec span{font-size:12.5px;opacity:.7}"
+    + ".s255so .au{align-self:flex-start;border:1px solid var(--line,#2A2531);background:var(--panel,#16141C);color:inherit;border-radius:999px;padding:7px 14px;font-size:13px}.s255so .stars{display:flex;align-items:center;gap:4px}.s255so .stars button{background:none;border:0;font-size:28px;line-height:1;color:#3a3342;padding:0 2px}.s255so .stars button.on{color:#F0B77E}.s255so .stars small{margin-left:8px;font-size:12px;opacity:.65}"
+    + ".s255so .cin{display:flex;gap:8px}.s255so .cin input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#2A2531);background:var(--panel2,#1d1a25);color:inherit;font:inherit}"
+    + ".s255so .cin button{border:0;border-radius:10px;background:#F0B77E;color:#2A1B0B;padding:0 16px;font-weight:600}"
+    + ".s255so .c{border-bottom:1px solid var(--line,#2A2531);padding:8px 0}.s255so .c .u{display:flex;align-items:baseline;gap:8px}.s255so .c .u b{font-size:13px}.s255so .c .u small{font-size:11px;opacity:.55}"
+    + ".s255so .c .u button{margin-left:auto;background:none;border:0;color:inherit;opacity:.5;font-size:11.5px}.s255so .c p{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}";
+  document.head.appendChild(st);
+  window.S255 = { week, social };
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
