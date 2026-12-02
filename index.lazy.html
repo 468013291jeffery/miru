@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="cec54c4c0498 2026-12-02T07:42Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="1e5be38e8b7d 2026-12-02T07:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -40154,7 +40154,7 @@ window.JOURNEY_RUNTIME={configure,finish};
 (function () {
   "use strict";
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
-  try { if (window.I18N) { I18N.zh && (I18N.zh["st6.tip"] = "例：*推开门*「你还好吗？」（他好虚弱）—— 可以混着写"); I18N.en && (I18N.en["st6.tip"] = "e.g. *opens the door* \"You okay?\" (he looks so weak) — mix freely"); } } catch (_) {}
+  try { if (typeof I18N !== "undefined") { I18N.zh && (I18N.zh["st6.tip"] = "例：*推开门*「你还好吗？」（他好虚弱）—— 可以混着写"); I18N.en && (I18N.en["st6.tip"] = "e.g. *opens the door* \"You okay?\" (he looks so weak) — mix freely"); } } catch (_) {}
   const RX = /\*[^*\n]+\*|✱[^✱\n]+✱|（[^）\n]*）|\([^)\n]*\)|「[^」\n]*」|“[^”\n]*”/g;
   const kindOf = tok => { const a = tok.charAt(0); return a === "*" || a === "✱" ? "act" : a === "（" || a === "(" ? "think" : "say"; };
   const PAIRS = [["「", "」"], ["*", "*"], ["（", "）"], ["“", "”"]];
