@@ -49,7 +49,7 @@ function dslQA(md) {
       else if (m[1] === 'IF') st.ifs++;
       else if (m[1] === '/IF') st.ifEnds++;
       else if (m[1] === 'LORE') { st.lore++; const p = raw.replace(/^⟦LORE\|/, '').replace(/⟧$/, '').split('|'); lore.push({ keys: String(p[0] || '').split(/[,，、]/).map(s => s.trim()).filter(Boolean), txt: String(p[1] || '').trim(), raw: raw.slice(0, 30) }); }
-      else if (m[1] === 'ORIENT') { const v = raw.replace(/^⟦ORIENT\|/, '').replace(/⟧$/, '').trim().toLowerCase(); orDecl = v; }
+      else if (m[1] === 'ORIENT') { const v = raw.replace(/^⟦ORIENT\|/, '').replace(/⟧$/, '').trim().toLowerCase(); orDecl = /^(all|any|全性向|全部|不限)$/.test(v) ? 'all' : v; }
       else if (m[1] === 'BG' || m[1] === 'CG' || m[1] === 'VIDEO' || m[1] === 'PHOTO' || m[1] === 'ITEM') { const k = m[1].toLowerCase(); st.assets[k] = (st.assets[k] || 0) + 1; st.assets.total++; }
       continue;
     }
@@ -94,7 +94,9 @@ function dslQA(md) {
   const _me = orChars.find(c => /^(你|您|you|me|player|玩家)$/i.test(c.n) && /[fm]/.test(c.x));
   const _other = _me ? orChars.find(c => c !== _me && /[fm]/.test(c.x)) : null;
   const inferred = _me && _other ? (_me.x === _other.x ? (_me.x === 'm' ? 'bl' : 'gl') : 'bg') : '';
-  if (orDecl && !/^(bl|gl|bg)$/.test(orDecl)) err.push('⟦ORIENT|' + orDecl + '⟧ 不是合法取向：只能写 bl / gl / bg');
+  /* 2026-12-02 老板：要接收全性向 → ⟦ORIENT|all⟧（或写「全性向」）合法，表示所有取向的读者都能看到，不和角色卡推断比对 */
+  if (orDecl && !/^(bl|gl|bg|all)$/.test(orDecl)) err.push('⟦ORIENT|' + orDecl + '⟧ 不是合法取向：只能写 bl / gl / bg / all（全性向）');
+  else if (orDecl === 'all') { /* 全性向 */ }
   else if (orDecl && inferred && orDecl !== inferred) err.push('取向声明与其角色卡矛盾：写的是 ' + orDecl + '，但角色卡推出来是 ' + inferred + '（玩家「' + _me.n + '」' + _me.x + ' + 「' + _other.n + '」' + _other.x + '）—— 两者必须先对齐');
   else if (!orDecl && inferred) warn.push('取向没有声明，按角色卡推断为 ' + inferred + '（玩家「' + _me.n + '」' + _me.x + ' + 「' + _other.n + '」' + _other.x + '）；建议在第一章写一行 ⟦ORIENT|' + inferred + '⟧');
   else if (!orDecl && !inferred) warn.push('取向没有声明，也无法从角色卡推断（需要一张「你」的 ⟦CHAR⟧ 卡）—— 发布时会落到默认值，可能不是编剧想要的');

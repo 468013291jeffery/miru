@@ -61,9 +61,7 @@ function autoMeta(w) {
   ['en', 'ja', 'ko', 'es'].forEach(L => { if (typeof pk['script_' + L] === 'string' && pk['script_' + L].trim()) langs.add(L); else if ((raw.match(new RegExp('"' + L + '":[\\["]', 'g')) || []).length >= 5) langs.add(L); });
   if (langs.size) pk.meta.langs = Array.from(langs);
 }
-/* 关注关系（author240）：数据库账号没有建表权限，所以关注存在现有的 work_likes 表里，work_id = 'author:<作者id>'（不会和作品 id 冲突，也不影响作品点赞数） */
-const FOLLOWS = "(SELECT user_id, substr(work_id, 8) AS author_id, NULL::timestamptz AS at FROM work_likes WHERE work_id LIKE 'author:%')";
-async function ensureFollows() {}
+const FW = require('./_follow');
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res)) return;
   const sql = await L.db();
@@ -110,16 +108,19 @@ module.exports = L.wrap(async (req, res) => {
       const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
       let prof = null;
       try { prof = (await sql('SELECT name, avatar, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (_) { try { prof = (await sql('SELECT name, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (__) {} }
-      const fol = await sql("SELECT (SELECT count(*)::int FROM work_likes WHERE work_id=('author:' || $1::text)) AS followers, (SELECT count(*)::int FROM work_likes WHERE user_id=$1 AND work_id LIKE 'author:%') AS following", [aid]);
+      const F = await FW.src(sql); const fol = await sql(`SELECT (SELECT count(*)::int FROM ${F} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${F} f WHERE f.user_id=$1) AS following`, [aid]);
       const viewer = L.who(req);
-      const me = viewer ? (await sql('SELECT 1 FROM work_likes WHERE user_id=$1 AND work_id=$2', [viewer.uid, 'author:' + aid]))[0] : null;
+      const me = viewer ? (await sql(`SELECT 1 FROM ${F} f WHERE f.user_id=$1 AND f.author_id=$2`, [viewer.uid, aid]))[0] : null;
       const name = (r[0] && r[0].author_name) || (prof && prof.name) || 'MIRU creator';
-      return L.send(res, 200, { author: { id: aid, name, avatar: (prof && prof.avatar) || null, since: prof && prof.created_at, official: aid === 'miru' }, works: r.map(pub), totals: { works: r.length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0) }, followers: (fol[0] && fol[0].followers) || 0, following: (fol[0] && fol[0].following) || 0, followed: !!me, self: !!(viewer && viewer.uid === aid) });
+      const LVL = require('./_level');
+      const followers = (fol[0] && fol[0].followers) || 0;
+      const level = LVL.creatorLevel({ live: r.length, featured: r.filter(w => w.featured).length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0), followers });
+      return L.send(res, 200, { level, levels: LVL.LEVELS, rules: LVL.RULES, author: { id: aid, name, avatar: (prof && prof.avatar) || null, since: prof && prof.created_at, official: aid === 'miru' }, works: r.map(pub), totals: { works: r.length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0) }, followers: (fol[0] && fol[0].followers) || 0, following: (fol[0] && fol[0].following) || 0, followed: !!me, self: !!(viewer && viewer.uid === aid) });
     }
     /* 我关注的作者 */
     if (q.following) {
       const u = await L.needActive(req, res); if (!u) return; 
-      const r = await sql("SELECT f.author_id, f.at, (SELECT author_name FROM works w WHERE w.author=f.author_id ORDER BY created_at DESC LIMIT 1) AS name, (SELECT count(*)::int FROM works w WHERE w.author=f.author_id AND w.status='live') AS works FROM (SELECT user_id, substr(work_id, 8) AS author_id, NULL::timestamptz AS at FROM work_likes WHERE work_id LIKE 'author:%') f WHERE f.user_id=$1 ORDER BY f.author_id LIMIT 200", [u.uid]);
+      const F = await FW.src(sql); const r = await sql(`SELECT f.author_id, f.at, (SELECT author_name FROM works w WHERE w.author=f.author_id ORDER BY created_at DESC LIMIT 1) AS name, (SELECT count(*)::int FROM works w WHERE w.author=f.author_id AND w.status='live') AS works FROM ${F} f WHERE f.user_id=$1 ORDER BY f.author_id LIMIT 200`, [u.uid]);
       return L.send(res, 200, { following: r });
     }
     if (q.mine) { const u = await L.needActive(req, res); if (!u) return; const r = await sql("SELECT * FROM works WHERE author=$1" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY updated_at DESC LIMIT 100', [u.uid]); return L.send(res, 200, { works: r.map(w => Object.assign(pub(w), { qa: w.qa })) }); }
@@ -214,9 +215,8 @@ module.exports = L.wrap(async (req, res) => {
     const aid = String(b.author || '').slice(0, 80);
     if (!aid) return L.bad(res, 'author required', 400);
     if (aid === u.uid) return L.bad(res, 'cannot follow yourself', 400);
-    if (b.op === 'follow') await sql('INSERT INTO work_likes (user_id, work_id) VALUES ($1,$2) ON CONFLICT DO NOTHING', [u.uid, 'author:' + aid]);
-    else await sql('DELETE FROM work_likes WHERE user_id=$1 AND work_id=$2', [u.uid, 'author:' + aid]);
-    const c = await sql("SELECT count(*)::int AS n FROM work_likes WHERE work_id=('author:' || $1::text)", [aid]);
+    await FW.follow(sql, u.uid, aid, b.op === 'follow');
+    const F = await FW.src(sql); const c = await sql(`SELECT count(*)::int AS n FROM ${F} f WHERE f.author_id=$1`, [aid]);
     return L.send(res, 200, { ok: true, followed: b.op === 'follow', followers: (c[0] && c[0].n) || 0 });
   }
   if (b.op === 'block') {
