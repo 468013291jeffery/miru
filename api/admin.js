@@ -242,6 +242,7 @@ module.exports = L.wrap(async (req, res) => {
     if (q.kind === 'sim') w += " AND pack->'sim'->>'kind'='sim'";
     const total = (await sql(`SELECT count(*)::int AS n FROM works WHERE ${w}`, args))[0].n;
     const rows = await sql(`SELECT id, author, author_name, title, hook, lang, orient, tags, cover, status, qa, plays, likes, reports, featured, reject_reason, reviewed_by, reviewed_at, created_at, updated_at, length(pack::text)::int AS bytes, pack->'sim'->>'kind' AS simkind FROM works WHERE ${w} ORDER BY ${q.status === 'pending' ? 'updated_at ASC' : 'updated_at DESC'} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    try { const LV = (await require('./_level').all(sql)).levels; rows.forEach(x => { const l = LV[x.author]; x.author_lv = l ? l.lv : 1; }); if (q.status === 'pending') rows.sort((a, c) => ((c.author_lv >= 4) - (a.author_lv >= 4)) || 0); } catch (_) {}
     return L.send(res, 200, { total, rows });
   }
   /* ---------- creators（2026-12-02，author240）：前台有创作者主页 / 关注 / 模拟器工坊，后台对应一页「创作者」 ---------- */
@@ -250,20 +251,29 @@ module.exports = L.wrap(async (req, res) => {
   if (r === 'creators' || r === 'creator') {
     if (!need('works')) return;
     const FOL = await require('./_follow').src(sql);
+    if (r === 'creator' && req.method === 'POST') {
+      /* 手动调整等级（签约作者 / 违规降级 / 年度殿堂）：lv 为空 = 恢复自动 */
+      const id = String(b.id || ''); if (!id) return L.bad(res, 'id required');
+      const lv = b.lv ? Math.max(1, Math.min(8, Number(b.lv) || 1)) : null;
+      await require('./_level').setOverride(sql, id, lv, b.note, A.name || A.username);
+      await log('creator_level_set', 'user', id, { lv, note: b.note || '' });
+      return L.send(res, 200, { ok: true, level: await require('./_level').of(sql, id) });
+    }
     if (r === 'creator') {
       const id = String(q.id || '');
       const works = await sql("SELECT id, title, status, plays, likes, reports, featured, created_at, updated_at, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 ORDER BY updated_at DESC LIMIT 200", [id]);
       let user = null; try { user = (await sql('SELECT id, email, name, avatar, status, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; } catch (_) { user = (await sql('SELECT id, email, name, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; }
       const fol = await sql(`SELECT f.user_id, f.at, u.name FROM ${FOL} f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.user_id LIMIT 100`, [id]);
       const cnt = await sql(`SELECT (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${FOL} f WHERE f.user_id=$1) AS following`, [id]);
-      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {} });
+      const LVL = require('./_level'); const level = await LVL.of(sql, id); const profile = (await LVL.profiles(sql))[id] || null;
+      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {}, level, levels: LVL.LEVELS, profile });
     }
     const p = PAGE(q); const args = []; let w = "author IS NOT NULL AND author<>'miru'";
     if (q.q) { args.push(like(q.q)); w += ` AND (author_name ILIKE $${args.length} OR author ILIKE $${args.length})`; }
     const total = (await sql(`SELECT count(DISTINCT author)::int AS n FROM works WHERE ${w}`, args))[0].n;
     const order = { plays: 'plays DESC', followers: 'followers DESC', works: 'works DESC' }[String(q.sort || '')] || 'last DESC';
     const rows = await sql(`SELECT author AS id, max(author_name) AS name, count(*)::int AS works, (count(*) FILTER (WHERE status='live'))::int AS live, (count(*) FILTER (WHERE status='pending'))::int AS pending, (count(*) FILTER (WHERE pack->'sim'->>'kind'='sim'))::int AS sims, COALESCE(sum(plays),0)::int AS plays, COALESCE(sum(likes),0)::int AS likes, COALESCE(sum(reports),0)::int AS reports, (count(*) FILTER (WHERE featured))::int AS featured, max(updated_at) AS last, (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=works.author) AS followers FROM works WHERE ${w} GROUP BY author ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
-    const LVL = require('./_level'); rows.forEach(x => { x.level = LVL.creatorLevel({ live: x.live, featured: x.featured, plays: x.plays, likes: x.likes, followers: x.followers }); });
+    const LVL = require('./_level'); const LV = (await LVL.all(sql, true)).levels; rows.forEach(x => { x.level = LV[x.id] || LVL.creatorLevel({}); });
     return L.send(res, 200, { total, rows });
   }
   if (r === 'work') {

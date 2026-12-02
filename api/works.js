@@ -7,7 +7,7 @@
 // DELETE ?id=          remove my work
 const L = require('./_lib');
 const MAXPACK_FALLBACK = 1500 * 1024;   // 真正的上限读 config.max_pack_kb
-const pub = r => ({ id: r.id, author_id: r.author || undefined, sim: r.simkind === 'sim' || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
+const pub = r => ({ id: r.id, author_id: r.author || undefined, author_lv: r.author_lv || undefined, sim: r.simkind === 'sim' || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
 /* ---------- 自动补全（2026-11-26）：发现页分类标签 / 人物卡 / 语言 ---------- */
 const AUTO_TAGS = [[/mafia|黑帮|教父|cartel/i, 'Mafia'], [/bratva/i, 'Bratva'], [/billionaire|\bceo\b|总裁|富豪|继承人/i, 'Billionaire'], [/vampire|吸血鬼/i, 'Vampires'], [/werewolf|狼人|\balpha\b/i, 'Werewolves'],
   [/hockey|冰球/i, 'Hockey'], [/royal|prince|王子|王储|皇室/i, 'Royal Court'], [/college|campus|大学|校园/i, 'Campus'], [/celebrity|idol|明星|偶像|演员/i, 'Celebrity'], [/dragon|巨龙/i, 'Dragons'],
@@ -80,7 +80,7 @@ module.exports = L.wrap(async (req, res) => {
       if (native && L.isAdultWork(w)) return L.bad(res, 'not found', 404);
       if (u && (await sql('SELECT 1 FROM user_blocks WHERE user_id=$1 AND author_id=$2', [u.uid, w.author]))[0]) return L.bad(res, 'not found', 404);
       if (L.isAdultWork(w) && !L.isAdmin(req)) { const g = await L.adultAccess(req); if (!g.ok) return L.send(res, 451, { error: 'adult_gate', why: g.why, self: g.why === 'verify' && (await L.config()).adult_self_verify === true }); }
-      if (q.play) await sql('UPDATE works SET plays=plays+1 WHERE id=$1', [w.id]);
+      if (q.play) { await sql('UPDATE works SET plays=plays+1 WHERE id=$1', [w.id]); if (u) await require('./_level').readerHit(sql, u.uid, w); }
       return L.send(res, 200, Object.assign(pub(w), { pack: w.pack, qa: w.qa }));
     }
     /* 待精选（2026-11-26，后台用）：每天自动算出够格的用户作品，运营点「通过」才真正进精选。
@@ -98,7 +98,9 @@ module.exports = L.wrap(async (req, res) => {
         const checks = { script: errs === 0 && (qs == null || qs >= 80), assets: (Number(m.img) || 0) >= Math.max(8, Math.round(ch * 3 * 0.8)), games: ch > 0 && (Number(m.games) || 0) >= Math.ceil(ch * 0.8), data: w.plays >= minPlays && rate >= avgRate };
         return Object.assign(pub(w), { checks, pass: Object.values(checks).every(Boolean), lane: w.format === 'film' ? 'film' : 'illus', rate: Math.round(rate * 1000) / 10, qscore: qs });
       });
-      return L.send(res, 200, { avgRate: Math.round(avgRate * 1000) / 10, minPlays, works: list.filter(w => !w.featured).sort((a, b) => (b.pass - a.pass) || (b.plays - a.plays)).slice(0, 100), featured: list.filter(w => w.featured) });
+      /* Lv5 起的作者优先进候选（level247） */
+      try { const LV = (await require('./_level').all(sql)).levels; list.forEach(w => { const l = LV[w.author_id]; w.author_lv = l ? l.lv : 1; }); } catch (_) {}
+      return L.send(res, 200, { avgRate: Math.round(avgRate * 1000) / 10, minPlays, works: list.filter(w => !w.featured).sort((a, b) => (b.pass - a.pass) || (((b.author_lv || 1) >= 5) - ((a.author_lv || 1) >= 5)) || (b.plays - a.plays)).slice(0, 100), featured: list.filter(w => w.featured) });
     }
     /* 2026-12-02 创作者主页 + 关注（author240）：GET ?author=<用户id> → 作者资料、公开作品、总播放 / 总点赞、粉丝数、关注数、我是否已关注 */
     if (q.author) {
@@ -113,9 +115,10 @@ module.exports = L.wrap(async (req, res) => {
       const me = viewer ? (await sql(`SELECT 1 FROM ${F} f WHERE f.user_id=$1 AND f.author_id=$2`, [viewer.uid, aid]))[0] : null;
       const name = (r[0] && r[0].author_name) || (prof && prof.name) || 'MIRU creator';
       const LVL = require('./_level');
-      const followers = (fol[0] && fol[0].followers) || 0;
-      const level = LVL.creatorLevel({ live: r.length, featured: r.filter(w => w.featured).length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0), followers });
-      return L.send(res, 200, { level, levels: LVL.LEVELS, rules: LVL.RULES, author: { id: aid, name, avatar: (prof && prof.avatar) || null, since: prof && prof.created_at, official: aid === 'miru' }, works: r.map(pub), totals: { works: r.length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0) }, followers: (fol[0] && fol[0].followers) || 0, following: (fol[0] && fol[0].following) || 0, followed: !!me, self: !!(viewer && viewer.uid === aid) });
+      const level = await LVL.of(sql, aid);
+      const profile = level.lv >= 3 ? ((await LVL.profiles(sql))[aid] || null) : null;
+      if (profile && profile.pin) { const i = r.findIndex(w => w.id === profile.pin); if (i > 0) r.unshift(r.splice(i, 1)[0]); }
+      return L.send(res, 200, { level, levels: LVL.LEVELS, rules: LVL.RULES, profile, author: { id: aid, name, avatar: (prof && prof.avatar) || null, since: prof && prof.created_at, official: aid === 'miru' }, works: r.map(pub), totals: { works: r.length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0) }, followers: (fol[0] && fol[0].followers) || 0, following: (fol[0] && fol[0].following) || 0, followed: !!me, self: !!(viewer && viewer.uid === aid) });
     }
     /* 我关注的作者 */
     if (q.following) {
@@ -137,7 +140,11 @@ module.exports = L.wrap(async (req, res) => {
     const viewer = L.who(req);
     if (viewer) { args.push(viewer.uid); where += ` AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.user_id=$${args.length} AND b.author_id=works.author)`; }
     if (native || !L.adultRegionOk(req, await L.config())) where += " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'";
+    if (q.feed === 'newbie') where += " AND author<>'miru' AND created_at > now() - interval '60 days'";
     const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    /* 创作者等级（level247）：作品卡带作者等级；「🌱 新人新作」= Lv2 起的作者最近 60 天的新作 */
+    try { const LV = (await require('./_level').all(sql)).levels; r.forEach(x => { const l = LV[x.author]; if (l) x.author_lv = l.lv; }); } catch (_) {}
+    if (q.feed === 'newbie') return L.send(res, 200, { works: r.filter(x => (x.author_lv || 1) >= 2).map(pub) });
     return L.send(res, 200, { works: r.map(pub) });
   }
   const u = await L.needActive(req, res); if (!u) return;
@@ -209,6 +216,14 @@ module.exports = L.wrap(async (req, res) => {
     else { const r = await sql('DELETE FROM work_likes WHERE user_id=$1 AND work_id=$2 RETURNING work_id', [u.uid, id]); if (r[0]) await sql('UPDATE works SET likes=GREATEST(0,likes-1) WHERE id=$1', [id]); }
     const c = await sql('SELECT likes FROM works WHERE id=$1', [id]);
     return L.send(res, 200, { likes: c[0] ? c[0].likes : 0 });
+  }
+  if (b.op === 'profile') {
+    const LVL = require('./_level'); const lv = await LVL.of(sql, u.uid);
+    if (lv.lv < 3) return L.bad(res, 'level 3 required', 403);
+    const pin = String(b.pin || '');
+    if (pin && !(await sql("SELECT 1 FROM works WHERE id=$1 AND author=$2 AND status='live'", [pin, u.uid]))[0]) return L.bad(res, 'pin must be one of your live stories', 400);
+    const safety = L.safety([b.bio || '']); if (safety.length) return L.send(res, 422, { error: 'blocked by safety review', reasons: safety });
+    return L.send(res, 200, { ok: true, profile: await LVL.setProfile(sql, u.uid, { bio: b.bio, pin }) });
   }
   if (b.op === 'follow' || b.op === 'unfollow') {
     
