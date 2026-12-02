@@ -38035,11 +38035,15 @@ window.JOURNEY_RUNTIME={configure,finish};
     const keyOf = i => "c" + (i + 1);
     const clean = s => String(s == null ? "" : s).replace(/[|⟦⟧\n\r]/g, " ").trim();
     const place = P.world.initPlace || T("开场", "Opening");
-    const lines = ["# " + clean(P.title || T("未命名模拟器", "Untitled")), "", "# CHAPTER 1｜" + clean(T("开局", "Start")), "⟦ORIENT|all⟧"]
+    const lines = ["# " + clean(P.title || T("未命名模拟器", "Untitled")), "", "# CHAPTER 1｜" + clean(T("开局", "Start"))]
       .concat(chars.map(c => "⟦CHAR|" + [clean(c.name), (c.gender || "m").charAt(0), clean(c.age || 24), "", clean(c.intro).slice(0, 80), clean(c.persona).slice(0, 160)].join("|") + "⟧"))
       .concat(["⟦GOAL|" + clean(T("在这个世界里活出你自己的故事", "Live your own story")) + "⟧", "# SCENE｜" + clean(place), "⟦BG|bg_c1s1|" + clean(place) + "⟧"])
       .concat(String(P.opening || P.intro || "").split("\n").map(s => s.trim()).filter(Boolean).slice(0, 12).map(s => "旁白：" + s));
-    if (lines.filter(l => /^旁白：/.test(l)).length < 3) lines.push("旁白：" + clean(P.intro || P.title), "旁白：" + clean(T("故事从这里开始。", "The story begins here.")), "你：" + clean(T("……", "...")));
+    const nar = lines.filter(l => /^旁白：/.test(l)).length;
+    if (nar < 1) lines.push("旁白：" + clean(P.intro || P.title));
+    if (nar < 3) lines.push("旁白：" + clean(T("故事从这里开始。", "The story begins here.")));
+    /* 剧本规范要求章末有选择题：给一个「进入自由模拟」的入口（玩家实际进的是模拟器，这段只是兜底） */
+    lines.push("# CHOICE｜" + clean(T("准备好了吗？", "Ready?")), "#### A｜" + clean(T("进入世界", "Enter the world")), "旁白：" + clean(T("世界在你面前展开。", "The world opens before you.")), "#### B｜" + clean(T("先四处看看", "Look around first")), "旁白：" + clean(T("你深吸一口气，打量四周。", "You take a breath and look around.")), "# ·");
     const numAttrs = [].concat(...(P.pgroups || []).map(g => (g.attrs || []).filter(a => a.name && a.type !== "text").map(a => ({ k: String(a.name).slice(0, 8), max: Number(a.max) || 0, v: Number(a.init) || 0, min: Number(a.min) || 0, g: g.name }))));
     const sim = {
       kind: "sim", v: 240, rules: String(P.core || "").slice(0, 6000),
@@ -38091,7 +38095,7 @@ window.JOURNEY_RUNTIME={configure,finish};
 
   /* ================= 运行时 ================= */
   const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
-  const specOf = th => { try { const w = wd(th.sim && th.sim.wid); return (w && w.pack && w.pack.sim && w.pack.sim.kind === "sim") ? w.pack.sim : null; } catch (_) { return null; } };
+  const specOf = th => { try { const w = wd(th.sim && th.sim.wid); const sp = (w && w.pack && w.pack.sim) || (w && w.sim240) || null; if (sp && sp.kind === "sim") { if (w && !w.sim240) w.sim240 = sp; return sp; } return null; } catch (_) { return null; } };
   const st240 = th => { th.s240 = th.s240 || { fired: {}, knows: {}, cv: {}, rv: {}, world: {}, ptext: {}, profile: null, seeded: false }; return th.s240; };
   /* 开局：物品、文字属性、世界初始值 */
   function seed(th, sp) {
@@ -38305,6 +38309,104 @@ window.JOURNEY_RUNTIME={configure,finish};
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.SIM240 = { packOf, specOf, fireEvents, st240 };
+})();
+
+/* ===== 2026-12-02 创作者主页 + 关注（author240）=====
+   老板：创作者主页咱们也没做（参考 Rubii 的作者页）。
+   ⇒ 作品详情页上作者名字可以点 → 打开创作者主页：头像、名字、作品数 / 总播放 / 获赞 / 粉丝 / 关注，「＋ 关注」按钮，作品列表（模拟器作品有 🎲 标）。
+     「创作」页加「👤 我的创作者主页」，作者可以看自己的数据；「我关注的创作者」列表。
+     后台「创作者」页用的是同一套数据。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const N = n => { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, "") + T("万", "w") : n >= 1000 && !Z() ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n); };
+  const toastS = m => { try { toast(m); } catch (_) {} };
+  const css = document.createElement("style");
+  css.textContent = "#au240{position:fixed;inset:0;z-index:9050;background:var(--bg,#0f0c16);color:var(--ink,#f2eef8);overflow-y:auto}"
+    + "#au240 .top{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:12px 14px;background:inherit;z-index:2}#au240 .top button{font:inherit;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:2px 8px}"
+    + "#au240 .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 16px 16px;text-align:center}#au240 .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec78a0) center/cover;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff}"
+    + "#au240 h2{margin:4px 0 0;font-size:20px}#au240 .nums{display:flex;gap:22px;justify-content:center;margin:6px 0}#au240 .nums div{display:flex;flex-direction:column;align-items:center}#au240 .nums b{font-size:17px}#au240 .nums small{font-size:11.5px;opacity:.6}"
+    + "#au240 .fb{font:inherit;font-size:14px;font-weight:600;padding:9px 28px;border-radius:999px;border:0;background:#8b5cf6;color:#fff;cursor:pointer}#au240 .fb.on{background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit}"
+    + "#au240 .sec{padding:4px 16px;font-weight:700;font-size:15px}#au240 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:10px 16px 40px}"
+    + "#au240 .grid button{font:inherit;color:inherit;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:4px}#au240 .grid .im{aspect-ratio:3/4;border-radius:12px;background:#1b1626 center/cover;position:relative}"
+    + "#au240 .grid .im em{position:absolute;left:6px;top:6px;font-style:normal;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}#au240 .grid b{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#au240 .grid small{font-size:11.5px;opacity:.6}"
+    + ".au240lnk{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}"
+    + ".au240card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(120,200,255,.35);background:linear-gradient(135deg,rgba(120,200,255,.14),rgba(139,92,246,.08));color:inherit;font:inherit;cursor:pointer}.au240card i{font-style:normal;font-size:24px}.au240card b{display:block;font-size:15px}.au240card small{display:block;opacity:.7;font-size:12px;margin-top:2px}.au240card em{margin-left:auto;font-style:normal}";
+  document.head.appendChild(css);
+  let CUR = null;
+  async function openAuthor(aid) {
+    if (!aid) return;
+    let box = document.getElementById("au240"); if (!box) { box = document.createElement("div"); box.id = "au240"; document.body.appendChild(box); }
+    box.innerHTML = '<div class="top"><button data-au240x="1">‹</button></div><div class="hero"><div class="av">…</div></div>';
+    try {
+      const r = await capi("/works?author=" + encodeURIComponent(aid));
+      if (!r || !r.ok) { box.innerHTML = '<div class="top"><button data-au240x="1">‹</button></div><p style="padding:20px;opacity:.7">' + T("打不开这个创作者主页", "Couldn't open this page") + "</p>"; return; }
+      CUR = r.j; paint();
+      try { track && track("author240", { open: 1, self: r.j.self ? 1 : 0 }); } catch (_) {}
+    } catch (_) {}
+  }
+  function paint() {
+    const box = document.getElementById("au240"); if (!box || !CUR) return; const d = CUR, a = d.author || {};
+    const ini = String(a.name || "M").trim().charAt(0).toUpperCase();
+    box.innerHTML = '<div class="top"><button data-au240x="1">‹</button><span style="flex:1;font-weight:600">' + E(a.name) + '</span></div><div class="hero"><div class="av"' + (a.avatar ? ' style="background-image:url(\'' + E(a.avatar) + '\')"' : "") + ">" + (a.avatar ? "" : E(ini)) + "</div><h2>" + E(a.name) + (a.official ? " ✔" : "") + "</h2>"
+      + '<div class="nums"><div><b>' + N(d.totals.works) + "</b><small>" + T("作品", "Stories") + "</small></div><div><b>" + N(d.totals.plays) + "</b><small>" + T("播放", "Plays") + "</small></div><div><b>" + N(d.totals.likes) + "</b><small>" + T("获赞", "Likes") + "</small></div><div><b>" + N(d.followers) + "</b><small>" + T("粉丝", "Followers") + "</small></div><div><b>" + N(d.following) + "</b><small>" + T("关注", "Following") + "</small></div></div>"
+      + (d.self ? '<div style="font-size:12.5px;opacity:.65">' + T("这是你的创作者主页，别人看到的就是这样", "This is how others see your page") + "</div>" : '<button class="fb' + (d.followed ? " on" : "") + '" data-au240f="1">' + (d.followed ? T("已关注", "Following") : T("＋ 关注", "＋ Follow")) + "</button>") + "</div>"
+      + '<div class="sec">' + T("作品", "Stories") + " · " + d.works.length + "</div>"
+      + (d.works.length ? '<div class="grid">' + d.works.map(w => '<button data-cwork="' + E(w.id) + '" data-au240w="1"><div class="im"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + ">" + (w.sim ? "<em>🎲 " + T("模拟器", "Sim") + "</em>" : w.featured ? "<em>★ " + T("精选", "Pick") + "</em>" : "") + "</div><b>" + E(w.title) + "</b><small>▶ " + N(w.plays) + " · ♥ " + N(w.likes) + "</small></button>").join("") + "</div>" : '<p style="padding:10px 16px;opacity:.6">' + T("还没有公开的作品", "No public stories yet") + "</p>");
+  }
+  async function follow() {
+    if (!CUR) return; let tk = ""; try { tk = cloudInfo().token; } catch (_) {}
+    if (!tk) return toastS(T("登录后才能关注", "Sign in to follow"));
+    const op = CUR.followed ? "unfollow" : "follow";
+    try { const r = await capi("/works", { json: { op, author: CUR.author.id } }); if (r && r.ok) { CUR.followed = r.j.followed; CUR.followers = r.j.followers; paint(); toastS(CUR.followed ? T("已关注，TA 发新作品你会在这里看到", "Following") : T("已取消关注", "Unfollowed")); } else toastS((r && r.j && r.j.error) || T("没成功", "Failed")); } catch (_) {}
+  }
+  async function followingList() {
+    let tk = ""; try { tk = cloudInfo().token; } catch (_) {}
+    if (!tk) return toastS(T("请先登录", "Please sign in"));
+    const r = await capi("/works?following=1"); const L = (r && r.ok && r.j.following) || [];
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">' + T("我关注的创作者", "Creators I follow") + "</h3>" + (L.length ? L.map(x => '<button class="opt" data-au240="' + E(x.author_id) + '"><span class="ic">👤</span><span class="grow"><b>' + E(x.name || T("创作者", "Creator")) + "</b><span>" + x.works + T(" 部作品", " stories") + "</span></span></button>").join("") : '<p class="faint">' + T("还没有关注任何创作者。在作品详情里点作者名字就能进 TA 的主页关注。", "Not following anyone yet.") + "</p>") + "</div>"); } catch (_) {}
+  }
+  window.MIRU_AUTHOR240 = openAuthor;
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-au240x]")) { e.preventDefault(); const b = document.getElementById("au240"); if (b) b.remove(); return; }
+    if (t.closest("[data-au240f]")) { e.preventDefault(); e.stopPropagation(); follow(); return; }
+    if (t.closest("[data-au240w]")) { setTimeout(() => { const b = document.getElementById("au240"); if (b) b.remove(); }, 600); return; }
+    if (t.closest("[data-au240me]")) { e.preventDefault(); e.stopPropagation(); let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return toastS(T("请先登录", "Please sign in")); openAuthor("me"); return; }
+    if (t.closest("[data-au240fl]")) { e.preventDefault(); e.stopPropagation(); followingList(); return; }
+    if ((x = t.closest("[data-au240]"))) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} openAuthor(x.dataset.au240); }
+  }, true);
+  /* 作品详情页：作者名字变成链接（社区作品才有作者主页） */
+  const AID = {};
+  async function authorOf(cid) {
+    if (AID[cid] !== undefined) return AID[cid];
+    AID[cid] = null;
+    try { const r = await capi("/works?id=" + encodeURIComponent(cid)); if (r && r.ok && r.j.author_id) AID[cid] = r.j.author_id; } catch (_) {}
+    return AID[cid];
+  }
+  function decorate() {
+    try {
+      document.querySelectorAll("[data-fav]").forEach(b => {
+        const sp = b.previousElementSibling; if (!sp || sp.dataset.au240d || !sp.classList.contains("sm")) return; sp.dataset.au240d = "1";
+        const w = wd(b.dataset.fav); const cid = w && w.community; if (!cid) return;
+        authorOf(cid).then(aid => { if (!aid) return; sp.classList.add("au240lnk"); sp.setAttribute("data-au240", aid); sp.title = T("看作者主页", "Creator page"); if (!/›$/.test(sp.textContent)) sp.textContent = sp.textContent + " ›"; });
+      });
+      const host = document.querySelector(".cre172");
+      if (host && !host.querySelector(".au240card")) {
+        const b = document.createElement("button"); b.className = "au240card"; b.setAttribute("data-au240me", "1");
+        b.innerHTML = "<i>👤</i><span><b>" + T("我的创作者主页", "My creator page") + "</b><small>" + T("作品、播放、获赞、粉丝 —— 别人看到的样子", "Stories, plays, likes, followers") + "</small></span><em>›</em>";
+        const ref = host.querySelector(".ss240card") || host.querySelector(".g225card"); if (ref) ref.insertAdjacentElement("afterend", b); else host.appendChild(b);
+        const f = document.createElement("button"); f.className = "au240card"; f.setAttribute("data-au240fl", "1"); f.style.borderColor = "rgba(255,255,255,.14)"; f.style.background = "transparent";
+        f.innerHTML = "<i>⭐</i><span><b>" + T("我关注的创作者", "Creators I follow") + "</b></span><em>›</em>";
+        b.insertAdjacentElement("afterend", f);
+      }
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("author240", decorate);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
