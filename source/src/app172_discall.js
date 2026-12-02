@@ -6313,3 +6313,62 @@
 
   window.GAME249 = { STD, THEMES, modeHTML, lookHTML, themeHTML, liteTip, preview, aiSheet, aiUiSheet, aiGo, aiUiGo };
 })();
+
+/* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
+   老板：Xsolla 一直审核不通过，先把 NOWPayments 接上。
+   ⇒ 网页版点钻石包：服务器配好 NOWPayments 后弹出选择 ——「💳 银行卡 / 钱包」（原来的 Xsolla 流程）和「🪙 加密货币」（USDT / BTC / ETH 等）；
+     Xsolla 还没开通时直接走加密货币。付款页在新标签页打开；付完 NOWPayments 回调服务器、服务器向 NOWPayments 核实后才发钻，
+     这里每 6 秒查一次余额，到账提示；回到网站（?np=done）时也会主动查一次。服务器没配 NOWPayments（501）时完全不出现，保持原样。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  let npOn = null, poll = null, ORIG = null; /* ORIG = 原来的 Xsolla 流程 */
+  async function probe() { if (npOn !== null) return npOn; try { const r = await capi("/nowpay", { json: { op: "ping" } }); npOn = !(r && r.status === 501); } catch (_) { npOn = false; } return npOn; }
+  async function sync() {
+    try {
+      const r = await capi("/wallet");
+      if (r && r.ok && r.j && typeof r.j.gems === "number") {
+        const cc = cloudInfo(), before = Number(cc.known);
+        cc.known = r.j.gems; S.keys = r.j.gems; save(); if (typeof keysChip === "function") keysChip();
+        if (Number.isFinite(before) && r.j.gems > before) { toast(T("充值成功 · 💎 ", "Top-up done · 💎 ") + r.j.gems); return true; }
+      }
+    } catch (_) {}
+    return false;
+  }
+  function watch() { if (poll) clearInterval(poll); let n = 0; poll = setInterval(async () => { n++; if ((await sync()) || n > 200) { clearInterval(poll); poll = null; } }, 6000); }
+  async function crypto(sku) {
+    const c = typeof cloudInfo === "function" ? cloudInfo() : {};
+    if (!c.token) { toast(T("请先登录账号再充值", "Please sign in to top up")); return; }
+    let w = null; try { w = window.open("", "_blank"); } catch (_) {}
+    toast(T("正在打开加密货币付款页…", "Opening crypto checkout…"));
+    const r = await capi("/nowpay", { json: { op: "create", sku } });
+    if (!r.ok || !r.j || !r.j.url) { try { if (w) w.close(); } catch (_) {} toast(T("下单失败：", "Checkout failed: ") + ((r.j && (r.j.detail || r.j.error)) || r.status)); return; }
+    try { track && track("np_open", { sku }); } catch (_) {}
+    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+  }
+  const install = () => {
+    const X = window.__webpay; if (typeof X !== "function" || X.__np) return;
+    ORIG = X;
+    const wrapped = async function (sku, n) {
+      if (!(await probe())) return X.apply(this, arguments);
+      try {
+        sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
+          + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
+          + '<button class="btn btn-g btn-block" data-np250="crypto" data-sku="' + sku + '">🪙 ' + T("加密货币（USDT、BTC、ETH 等）", "Crypto (USDT, BTC, ETH…)") + '</button>'
+          + '<p class="faint" style="margin:0;font-size:12px;line-height:1.6">' + T("加密货币付款确认后自动到账，一般几分钟；请按付款页显示的金额和网络转账。", "Crypto top-ups arrive automatically after confirmation, usually within minutes.") + "</p></div>");
+      } catch (_) { crypto(sku); }
+    };
+    wrapped.__np = 1; window.__webpay = wrapped;
+  };
+  install(); setTimeout(install, 1500); setTimeout(install, 5000);
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-np250]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {}
+    const sku = x.dataset.sku;
+    if (x.dataset.np250 === "crypto") crypto(sku);
+    else { try { ORIG && ORIG(sku); } catch (_) {} }
+  }, true);
+  try { if (/[?&]np=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { sync(); watch(); }, 1500); } } catch (_) {}
+})();
