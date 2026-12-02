@@ -16,6 +16,7 @@ const L = require('./_lib');
 const W = require('./_wallet');
 const crypto = require('crypto');
 const API = process.env.NOWPAYMENTS_API || 'https://api.nowpayments.io/v1';
+const MIN = { at: 0, data: null };
 const SKUS = { gems_5: 5, gems_16: 16, gems_28: 28, gems_60: 60, gems_125: 125, gems_330: 330, gems_700: 700 };
 
 async function sec(sql, k) { try { const r = (await sql('SELECT value FROM config WHERE key=$1', [k]))[0]; return r && typeof r.value === 'string' ? r.value : ''; } catch (_) { return ''; } }
@@ -88,6 +89,21 @@ module.exports = L.wrap(async (req, res) => {
 
   const u = await L.needActive(req, res); if (!u) return;
   if (!key) return L.send(res, 501, { error: 'nowpayments not configured' });
+
+  /* ---- 各币种最低付款额（美元等值）：GET /api/nowpay?r=min ，缓存 10 分钟 ---- */
+  if (q.r === 'min') {
+    const now = Date.now();
+    if (!MIN.at || now - MIN.at > 600e3) {
+      const coins = ['usdttrc20', 'usdterc20', 'usdtbsc', 'usdcsol', 'btc', 'eth', 'ltc', 'trx', 'sol', 'bnbbsc', 'doge', 'xrp'];
+      const out = {};
+      await Promise.all(coins.map(async c => {
+        try { const r = await fetch(API + '/min-amount?currency_from=' + c + '&fiat_equivalent=usd', { headers: { 'x-api-key': key } }); const j = await r.json().catch(() => null); if (r.ok && j) out[c] = { min: Number(j.min_amount) || null, usd: Number(j.fiat_equivalent) || null, to: j.currency_to || null }; else out[c] = { error: String((j && (j.message || j.code)) || r.status).slice(0, 120) }; }
+        catch (e) { out[c] = { error: 'unreachable' }; }
+      }));
+      MIN.at = now; MIN.data = out;
+    }
+    return L.send(res, 200, { at: MIN.at, coins: MIN.data });
+  }
 
   /* ---- 付完回来主动查一次 ---- */
   if (q.r === 'check') { const r = await settle(sql, cfg, key, q.id, u.uid); return L.send(res, r.code || 200, r); }
