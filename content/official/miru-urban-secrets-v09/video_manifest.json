@@ -1,0 +1,35 @@
+[
+  {
+    "story": "office",
+    "status": "script_only_user_selected",
+    "expected_seconds": 10,
+    "expected_aspect_ratio": "9:16",
+    "source_script": "source/office/video_10s.md",
+    "source_character_reference": "source/office/characters.json",
+    "approval_question_pending": false,
+    "file": null,
+    "scope": "Video generation excluded by user choice; retain original 10-second production script and character references locally."
+  },
+  {
+    "story": "friday",
+    "status": "script_only_user_selected",
+    "expected_seconds": 10,
+    "expected_aspect_ratio": "9:16",
+    "source_script": "source/friday/video_10s.md",
+    "source_character_reference": "source/friday/characters.json",
+    "approval_question_pending": false,
+    "file": null,
+    "scope": "Video generation excluded by user choice; retain original 10-second production script and character references locally."
+  },
+  {
+    "story": "ex",
+    "status": "script_only_user_selected",
+    "expected_seconds": 10,
+    "expected_aspect_ratio": "9:16",
+    "source_script": "source/ex/video_10s.md",
+    "source_character_reference": "source/ex/characters.json",
+    "approval_question_pending": false,
+    "file": null,
+    "scope": "Video generation excluded by user choice; retain original 10-second production script and character references locally."
+  }
+]

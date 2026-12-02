@@ -1,0 +1,41 @@
+{
+  "office": {
+    "chapters": 16,
+    "scenes": 48,
+    "translated_indexed_source_lines": 461,
+    "choices": 16,
+    "options": 34,
+    "lines": 861,
+    "structural_signature_matches_zh_CN_and_en_US": true,
+    "bytes": 56447,
+    "cjk_characters": 0,
+    "locale": "es",
+    "register": "español general con algunos usos peninsulares; segunda persona tú; revisión editorial pendiente"
+  },
+  "friday": {
+    "chapters": 16,
+    "scenes": 48,
+    "translated_indexed_source_lines": 460,
+    "choices": 16,
+    "options": 34,
+    "lines": 860,
+    "structural_signature_matches_zh_CN_and_en_US": true,
+    "bytes": 54263,
+    "cjk_characters": 0,
+    "locale": "es",
+    "register": "español general con algunos usos peninsulares; segunda persona tú; revisión editorial pendiente"
+  },
+  "ex": {
+    "chapters": 16,
+    "scenes": 48,
+    "translated_indexed_source_lines": 459,
+    "choices": 16,
+    "options": 34,
+    "lines": 856,
+    "structural_signature_matches_zh_CN_and_en_US": true,
+    "bytes": 54349,
+    "cjk_characters": 0,
+    "locale": "es",
+    "register": "español general con algunos usos peninsulares; segunda persona tú; revisión editorial pendiente"
+  }
+}

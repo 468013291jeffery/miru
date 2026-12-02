@@ -239,8 +239,42 @@ module.exports = L.wrap(async (req, res) => {
     if (q.status) { args.push(String(q.status)); w += ` AND status=$${args.length}`; }
     if (q.q) { args.push(like(q.q)); w += ` AND (title ILIKE $${args.length} OR author_name ILIKE $${args.length} OR id ILIKE $${args.length} OR author ILIKE $${args.length})`; }
     if (q.reported) w += ' AND reports>0';
+    if (q.kind === 'sim') w += " AND pack->'sim'->>'kind'='sim'";
     const total = (await sql(`SELECT count(*)::int AS n FROM works WHERE ${w}`, args))[0].n;
-    const rows = await sql(`SELECT id, author, author_name, title, hook, lang, orient, tags, cover, status, qa, plays, likes, reports, featured, reject_reason, reviewed_by, reviewed_at, created_at, updated_at, length(pack::text)::int AS bytes FROM works WHERE ${w} ORDER BY ${q.status === 'pending' ? 'updated_at ASC' : 'updated_at DESC'} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const rows = await sql(`SELECT id, author, author_name, title, hook, lang, orient, tags, cover, status, qa, plays, likes, reports, featured, reject_reason, reviewed_by, reviewed_at, created_at, updated_at, length(pack::text)::int AS bytes, pack->'sim'->>'kind' AS simkind FROM works WHERE ${w} ORDER BY ${q.status === 'pending' ? 'updated_at ASC' : 'updated_at DESC'} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    try { const LV = (await require('./_level').all(sql)).levels; rows.forEach(x => { const l = LV[x.author]; x.author_lv = l ? l.lv : 1; }); if (q.status === 'pending') rows.sort((a, c) => ((c.author_lv >= 4) - (a.author_lv >= 4)) || 0); } catch (_) {}
+    return L.send(res, 200, { total, rows });
+  }
+  /* ---------- creators（2026-12-02，author240）：前台有创作者主页 / 关注 / 模拟器工坊，后台对应一页「创作者」 ---------- */
+  /* ---------- growth（2026-12-02，growth241）：留存 / LTV / 渠道 / ROI 分析，花费录入 ---------- */
+  if (r === 'growth') { if (!need('orders')) return; return require('./_growth').handle(L, sql, req, res, q, b, A, log); }
+  if (r === 'creators' || r === 'creator') {
+    if (!need('works')) return;
+    const FOL = await require('./_follow').src(sql);
+    if (r === 'creator' && req.method === 'POST') {
+      /* 手动调整等级（签约作者 / 违规降级 / 年度殿堂）：lv 为空 = 恢复自动 */
+      const id = String(b.id || ''); if (!id) return L.bad(res, 'id required');
+      const lv = b.lv ? Math.max(1, Math.min(8, Number(b.lv) || 1)) : null;
+      await require('./_level').setOverride(sql, id, lv, b.note, A.name || A.username);
+      await log('creator_level_set', 'user', id, { lv, note: b.note || '' });
+      return L.send(res, 200, { ok: true, level: await require('./_level').of(sql, id) });
+    }
+    if (r === 'creator') {
+      const id = String(q.id || '');
+      const works = await sql("SELECT id, title, status, plays, likes, reports, featured, created_at, updated_at, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 ORDER BY updated_at DESC LIMIT 200", [id]);
+      let user = null; try { user = (await sql('SELECT id, email, name, avatar, status, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; } catch (_) { user = (await sql('SELECT id, email, name, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; }
+      const fol = await sql(`SELECT f.user_id, f.at, u.name FROM ${FOL} f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.user_id LIMIT 100`, [id]);
+      const cnt = await sql(`SELECT (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${FOL} f WHERE f.user_id=$1) AS following`, [id]);
+      const LVL = require('./_level'); const level = await LVL.of(sql, id); const profile = (await LVL.profiles(sql))[id] || null;
+      let chat = null; try { const P = require('./promo'); const g = await P.chatGross(sql, id); const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [id]))[0] || {}).g) || 0; const eggPaid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [id]))[0] || {}).g) || 0; chat = { gross: g.gross, players: g.players, paid, eggPaid, rate: level.lv >= 6 ? 0.10 : level.lv >= 4 ? 0.07 : 0.05 }; } catch (_) {}
+      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {}, level, levels: LVL.LEVELS, profile, chat });
+    }
+    const p = PAGE(q); const args = []; let w = "author IS NOT NULL AND author<>'miru'";
+    if (q.q) { args.push(like(q.q)); w += ` AND (author_name ILIKE $${args.length} OR author ILIKE $${args.length})`; }
+    const total = (await sql(`SELECT count(DISTINCT author)::int AS n FROM works WHERE ${w}`, args))[0].n;
+    const order = { plays: 'plays DESC', followers: 'followers DESC', works: 'works DESC' }[String(q.sort || '')] || 'last DESC';
+    const rows = await sql(`SELECT author AS id, max(author_name) AS name, count(*)::int AS works, (count(*) FILTER (WHERE status='live'))::int AS live, (count(*) FILTER (WHERE status='pending'))::int AS pending, (count(*) FILTER (WHERE pack->'sim'->>'kind'='sim'))::int AS sims, COALESCE(sum(plays),0)::int AS plays, COALESCE(sum(likes),0)::int AS likes, COALESCE(sum(reports),0)::int AS reports, (count(*) FILTER (WHERE featured))::int AS featured, max(updated_at) AS last, (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=works.author) AS followers FROM works WHERE ${w} GROUP BY author ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const LVL = require('./_level'); const LV = (await LVL.all(sql, true)).levels; rows.forEach(x => { x.level = LV[x.id] || LVL.creatorLevel({}); });
     return L.send(res, 200, { total, rows });
   }
   if (r === 'work') {
@@ -550,7 +584,7 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (r === 'secret') {
     if (!need('config')) return;
-    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model' };
+    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', nowpay_api: 'secret_nowpay_api', nowpay_ipn: 'secret_nowpay_ipn', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model' };
     if (req.method === 'GET') { const rows = await sql("SELECT key, updated_at, CASE WHEN key IN ('secret_xsolla_mode','secret_openrouter_model') THEN value END AS value FROM config WHERE key LIKE 'secret_%'"); const out = {}; for (const [n, k] of Object.entries(NAMES)) { const x = rows.find(r => r.key === k); out[n] = { set: !!x, at: x ? x.updated_at : null }; if ((n === 'xsolla_mode' || n === 'openrouter_model') && x) out[n].value = x.value; } return L.send(res, 200, out); }
     const key = NAMES[String(b.name || '')]; if (!key) return L.bad(res, '未知的密钥名');
     const val = String(b.value || '').trim();
@@ -558,6 +592,8 @@ module.exports = L.wrap(async (req, res) => {
     if (key === 'secret_paypal' && !/^[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'PayPal Secret 格式不对');
     if (key === 'secret_xsolla_api' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Xsolla API Key 格式不对');
     if (key === 'secret_xsolla_wh' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'Webhook 密钥格式不对');
+    if (key === 'secret_nowpay_api' && !/^[A-Za-z0-9-]{16,200}$/.test(val)) return L.bad(res, 'NOWPayments API Key 格式不对');
+    if (key === 'secret_nowpay_ipn' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'IPN 密钥格式不对');
     if (key === 'secret_runware' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Runware API Key 格式不对');
     if (key === 'secret_openrouter' && !/^sk-or-[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'OpenRouter Key 格式不对（应以 sk-or- 开头）');
     if (key === 'secret_openrouter_model' && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/.test(val)) return L.bad(res, '模型名格式不对，例如 google/gemma-4-31b-it');

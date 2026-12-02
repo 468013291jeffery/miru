@@ -1,0 +1,3695 @@
+[
+  {
+    "story": "office",
+    "id": "office_char_p",
+    "kind": "character",
+    "name": "玩家",
+    "jpg": "assets/office/images/office_char_p.jpg",
+    "webp": "assets/office/images/office_char_p.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "55fa0ea00ae6c2e79e6426481a671f277e4cceb5a953a9a71b078e9536a6ff72",
+    "sha256_webp": "bec5a1915fb22bb097c6ba68e4c4f0ffbfe8b00731cbd25f5f1d5a45e9b4461a",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_char_a",
+    "kind": "character",
+    "name": "Adrian Cole",
+    "jpg": "assets/office/images/office_char_a.jpg",
+    "webp": "assets/office/images/office_char_a.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f24283dd3dc04d1804115dae553681c6e927a4e3eae1bae6772e8cbf678edbff",
+    "sha256_webp": "0ff0f685e74aa3f971b84dfaac434912b2519a90374f7c7f3ae84fe9514f0a2e",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_char_r",
+    "kind": "character",
+    "name": "Rachel",
+    "jpg": "assets/office/images/office_char_r.jpg",
+    "webp": "assets/office/images/office_char_r.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2b89d685e84146c3371d572fb8bc7ee2bb6ec5503b8db362cab8f93ccaf6e50b",
+    "sha256_webp": "95972f9a0d3d9531c6fef5eee2de5868aafe49867ad2ae8c2deb9dd4e9dc828f",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_char_m",
+    "kind": "character",
+    "name": "Martin",
+    "jpg": "assets/office/images/office_char_m.jpg",
+    "webp": "assets/office/images/office_char_m.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d4ecfbf4fd435c5eac40b3c7d8a3e3701d0217e1eddf0a55dfaafe7503492dd7",
+    "sha256_webp": "0b26732edfad6c6c515934a1b4f2131cd9c5e0d869ac5f24e4fce3b3088e7b91",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_cover",
+    "kind": "cover",
+    "jpg": "assets/office/images/office_cover.jpg",
+    "webp": "assets/office/images/office_cover.webp",
+    "size": [
+      1080,
+      1920
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "791f18ffddda91da96a7e03ebfeb6acc70985bcb4fac192af415e8d56bd4dae1",
+    "sha256_webp": "e2a9eec3d739b4805eee17f7409656039fc31bc17203f37dd140acf6801cb844",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c01s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A",
+      "R"
+    ],
+    "jpg": "assets/office/images/office_c01s01.jpg",
+    "webp": "assets/office/images/office_c01s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      981,
+      1602
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7ef01291f4f32bc4b1dc6634e0e94ecb22b297ab5cf57ea537aa50b6eccff8ae",
+    "sha256_webp": "e3e3f4b01bacd47bd11c180473788a36bb44ff4d58f728631c6fdedd7a589d0b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c01s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c01s02.jpg",
+    "webp": "assets/office/images/office_c01s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "315af6bc6125a222a5df14d9aa6dd8eef66df0996891232a2644728bf5cf9679",
+    "sha256_webp": "fb21853d4ba545a8c56499db32bf4a15d9969bd01ef6ffe1f6962dbcad5cf99d",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c01s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c01s03.jpg",
+    "webp": "assets/office/images/office_c01s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "c8e4fa36a99537f76fbaface47f4ec4486651e487b3d63253e7d7b4017ed0e4b",
+    "sha256_webp": "bc53dffd12ce4c025306ae61a430fecfadf31552984cc86a01dbc8ab4986944f",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c02s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A",
+      "M"
+    ],
+    "jpg": "assets/office/images/office_c02s01.jpg",
+    "webp": "assets/office/images/office_c02s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "93927256cd4382b3ab485c1285fe625aceb8afed72225f8be9316a75198613b9",
+    "sha256_webp": "39cbd4a0f1233fc60ce2c1eeebcbefc5e7765b6d74269ca96a0ef8110fec1dbe",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c02s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c02s02.jpg",
+    "webp": "assets/office/images/office_c02s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      940,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8b40e6c7a5ff3c0bf1040fdc224cd157701b99206193454b68a933470d72b7f7",
+    "sha256_webp": "d2fa85b94c988adfdeecbc06f77f59cfc6141dd2c812f46c37a69cd5948d9171",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c02s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A",
+      "M"
+    ],
+    "jpg": "assets/office/images/office_c02s03.jpg",
+    "webp": "assets/office/images/office_c02s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f349b2545508bb557e736fc2e184b1fc1018026bce8b9a43420e436401eca31e",
+    "sha256_webp": "036e52ad2759ac5090a71a54b4fddf95cf1480874408ef7e3754d4449c4b0c1d",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c03s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c03s01.jpg",
+    "webp": "assets/office/images/office_c03s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ca7c21f2df72dc0e9067d6ce4924b797129b0979dd92f2cc49a81d54b50f06ce",
+    "sha256_webp": "4997243f6fe3d8da835595b9be735c7db4ada770deff63aaea44a1c394ca715c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c03s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c03s02.jpg",
+    "webp": "assets/office/images/office_c03s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "c874bf12b7510affdc344b54d638c4487c467ae6707124ada365ce5deeb965cf",
+    "sha256_webp": "2b0748214f54276cd0ae2922c5ab312de21d8ce2ed2990b28168179413222ec7",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c03s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c03s03.jpg",
+    "webp": "assets/office/images/office_c03s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ae07c95939cc31cb6c8434325273755dd9298a0f02c9e186b16204825f44f33e",
+    "sha256_webp": "4ff9dc8e187e4dc313c76e36dd771c29c624da43578b64fe7f88dda7d2e05a61",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c04s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c04s01.jpg",
+    "webp": "assets/office/images/office_c04s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2c4cf77f207af2033c2676e56aab8cc7cf466d3405723fcd9c955da68c51889b",
+    "sha256_webp": "7283098a5053b091eda9ee64af3295d4d7890fad8305cd3f86cc94fde5809ec1",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c04s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c04s02.jpg",
+    "webp": "assets/office/images/office_c04s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "129079362d1fad3ada2eaf44d979c5c7481d7d0f7901649a424d107d7bd49c82",
+    "sha256_webp": "7043edd67fc90de106805a4c85d0ae7a993c78a173e5e1de2c66fae94944a695",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c04s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c04s03.jpg",
+    "webp": "assets/office/images/office_c04s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      1086,
+      1448
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "92eb7539255ad5ae0c1a25565c007c5737d3c7a0f7c5c7536b15681aa85ccc8e",
+    "sha256_webp": "8f19db5f270ad0a4634c907c529d800b5280f6df04b98aca7b929e4825f1e313",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c05s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "M"
+    ],
+    "jpg": "assets/office/images/office_c05s01.jpg",
+    "webp": "assets/office/images/office_c05s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "16d976abaa6e264fa84e70a8e3723903cf2a77a6c9e1b997e0be577faef11c83",
+    "sha256_webp": "81242fa9288a1b271fd59ab8c0471dabe9c18aef744520f16f2bb6cc603cc546",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c05s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c05s02.jpg",
+    "webp": "assets/office/images/office_c05s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "0ee35766afbb637fee91c0823cf5354a128ff18e57bd99807d09a5ea7a0d19b2",
+    "sha256_webp": "329fa9371de912ae2578ec454ac9301e0e7edff5551dc658aad66296c2a108cb",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c05s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c05s03.jpg",
+    "webp": "assets/office/images/office_c05s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1671
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8cd5b3d6c10227c26e4908cad9e5ca4f566f239a4d2182be5f0491ec993df7b9",
+    "sha256_webp": "4b37cbf0f5f7fad77a96c1f99f0be49c8962cbd7c9dc600926cefa1938722055",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c06s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c06s01.jpg",
+    "webp": "assets/office/images/office_c06s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7aba2f640dda04f2af0e0291e51f6226404aeaf934725e0e333ef025410beed4",
+    "sha256_webp": "d4f2ce1526aa6d523500349f4921a8d91f3928cdea01bc6a7330532a9c052420",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c06s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c06s02.jpg",
+    "webp": "assets/office/images/office_c06s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ab96b8dccb0754c2530ec7a59b4ff49417d10b2d00be80acd5e336c734891dc0",
+    "sha256_webp": "d5a5b846da6838b44bb54e9cdaf2740ed8500ddee188e3e4d8f0f4c64497e634",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c06s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c06s03.jpg",
+    "webp": "assets/office/images/office_c06s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      981,
+      1602
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "607cd068012161350313ca38653a4fa67f00ab9030f16e0cb8cfb943c45dc5b9",
+    "sha256_webp": "f9f008014de238630df81ba2cfe7128b57d40dac7e44e511d3aee3aa3d28dfda",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c07s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c07s01.jpg",
+    "webp": "assets/office/images/office_c07s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "170e81faac703356addd6f298e301e68182659d87e74131ccd6d6156e30de78f",
+    "sha256_webp": "467e292aa7a6c604b5e8837bc26824471eb8f63bb7d62a84f7ea2de19845a6f3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c07s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c07s02.jpg",
+    "webp": "assets/office/images/office_c07s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1b0b83115a2291ea6f66370b32dc7604b7f3894c849e1be0b501dcdd4850d997",
+    "sha256_webp": "b1552d265a930bfc3cfb324fd0fe4fd3c2c01d67da05f43b5d1841241d14f45f",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c07s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c07s03.jpg",
+    "webp": "assets/office/images/office_c07s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "854f8cdcde7dc1612b2bf80b0ec9cc1e10ad5b11dde07f7dda853a9b301956ce",
+    "sha256_webp": "47561dc0e5cd04194cfb979fbc2383e1012d68daea0fbd4e00e99fca8d501b81",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c08s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c08s01.jpg",
+    "webp": "assets/office/images/office_c08s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8ea481cad3b8b7b84422620257c04242db67c3f6f75e3a3e655527853d4a7492",
+    "sha256_webp": "1f73f42253331feaedcb8f0204675387219eadb379734c641fe59ece9dcc728f",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c08s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c08s02.jpg",
+    "webp": "assets/office/images/office_c08s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "40c2f9ecf89905f5d4c83eb7e56f749cafd952883bf3d39f0da39376924dcb10",
+    "sha256_webp": "3a7641e1838b80a1dcdebe143394ecce9d405126abd4d9cabbcafae4c32a4657",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c08s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c08s03.jpg",
+    "webp": "assets/office/images/office_c08s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ab57ee4c789cfe3b384d96e4b9962a5089260cd0014714b5013a447ef7349483",
+    "sha256_webp": "b581b0d127cad69b6947d7f982673aec07ec2b6f0236180152782ddc1feb265d",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c09s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c09s01.jpg",
+    "webp": "assets/office/images/office_c09s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "9d99c7106df078ac9498208dd0b979d87c3ca8af25948662e4d1c776a7dee1ab",
+    "sha256_webp": "07f872a8cba262ca98f1209b492a21d3b1817881c8a93d921c3869950f339524",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c09s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c09s02.jpg",
+    "webp": "assets/office/images/office_c09s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      993,
+      1584
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ba1b8bf4852dcdf77d4b5a166855b8b5222594d01547037354fe6f9ef6d6b747",
+    "sha256_webp": "45c11c440ce7e79541ba719fb69e38c9f7472f495b70f1bf09bdd5fc84010071",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c09s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c09s03.jpg",
+    "webp": "assets/office/images/office_c09s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "505b99240550e48675d7b094a3117095a6b94490a7ec59236f1f37bded7c857b",
+    "sha256_webp": "2045c4138db4da9d398f69fec838fe9064719bd0cfc7e72c7121b9c1fece4d2a",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c10s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/office/images/office_c10s01.jpg",
+    "webp": "assets/office/images/office_c10s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ff6a3947edb62cee4b4da90ebcda6d09898500c352897f5ec79f975a019d9ce4",
+    "sha256_webp": "23c6a8c52f76c17cf335553599f0ea6235df989ab052b74d5a2928fbb2fece7e",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c10s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c10s02.jpg",
+    "webp": "assets/office/images/office_c10s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "78ae16b39c38551d20449121071adf9920684ce76c6b7826d533cfb161a79e7f",
+    "sha256_webp": "496ed7d9ae63bb84e8bde3f2371cbd37b0a8d7a2ade0a654a66cc45415cfad37",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c10s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c10s03.jpg",
+    "webp": "assets/office/images/office_c10s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f5f05f8b602f2727b8ef29208ccc658d6d2b19baee0b0a85362d0d195cd699e9",
+    "sha256_webp": "042c847f05406390a137d9c0e161cd39aa08768abbab5422359a1e368c68accc",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c11s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c11s01.jpg",
+    "webp": "assets/office/images/office_c11s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      981,
+      1602
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "6d82a7d24354a7e2b4dfcfb43e0c45b963f5c971cd31cd3d6b1898308080080b",
+    "sha256_webp": "b3a7f870f168021a3e8e746d18952e7c6cfcfdab02444fcc0480d57524d2561e",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c11s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c11s02.jpg",
+    "webp": "assets/office/images/office_c11s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7d838fc52d84b33d5017d8b531e42c6c57023354fd1b9bcdaebe89fc0df63067",
+    "sha256_webp": "68a2ff1f0cf215b090cac10e67ca4f8c464292127c886c0a26a95834f0b1697c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c11s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c11s03.jpg",
+    "webp": "assets/office/images/office_c11s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "52a652394a6af0da86e8c51de5bea288dd38eb3350bd9d05e6e36892eeab15ff",
+    "sha256_webp": "fb9da07592f2d7baa39d3e3eb26da9f28c5ea1b6e47c03f71a573dabec58989c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c12s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c12s01.jpg",
+    "webp": "assets/office/images/office_c12s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "863c6ca1b67996fc42264f1e0cf3a535322e8c65dc0cf20b6b6c304b349cc51f",
+    "sha256_webp": "ddb8229a03ff73d04952540b994ba0a3dbc2b4ed3f04269421e0a3409c778ffa",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c12s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "M"
+    ],
+    "jpg": "assets/office/images/office_c12s02.jpg",
+    "webp": "assets/office/images/office_c12s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1492715426c740cb06aea622c6c38b9bcc594d8d194665a527bbeec1b68c66b8",
+    "sha256_webp": "8a04332e27a510a038dfbd3ded3fca0bcae20de628e6191729c3ab833eae28b0",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c12s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/office/images/office_c12s03.jpg",
+    "webp": "assets/office/images/office_c12s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1148587cf7ffb0d28c161cac4b0e7e0c6fa2a3d9ff6890827da20645762ea886",
+    "sha256_webp": "08685e7be56fadbd9b6948e07c37be0773b39281b0c7fde8b6a31d8abfa40cdd",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c13s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c13s01.jpg",
+    "webp": "assets/office/images/office_c13s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "49bcbd8531208095a1a2aebd83aca98939f275392c2d00cd66cb4cf15403ce3b",
+    "sha256_webp": "d9428f0142898a350709955658effccab25f1bfffe5b6238862959256604a978",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c13s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c13s02.jpg",
+    "webp": "assets/office/images/office_c13s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "67471d1f65d9d710226c0e1ed4eadc80829a5989e92f9a8aeeeb264d71107f33",
+    "sha256_webp": "5133367f67a190093ddcf819e92fed9eb4138d79bd8cca09cb242d5c2d6b30b7",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c13s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/office/images/office_c13s03.jpg",
+    "webp": "assets/office/images/office_c13s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "9c17793807008518d71665be61dd31066a7263716c79170af3135a3568502693",
+    "sha256_webp": "0573a74b2171f1bcc72496ba2d7a94fcca64ebaee9b4f26ff956e99b2340d869",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c14s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c14s01.jpg",
+    "webp": "assets/office/images/office_c14s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "719e9d6f4025f57acb4ceee3ecea6a851b3ee72045a09732d7c79e1de6e2edbc",
+    "sha256_webp": "a7424c4772f0e5a80e4d025bf84bac3cdbef2f292406109b18e384c648c08c67",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c14s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c14s02.jpg",
+    "webp": "assets/office/images/office_c14s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d25125785f5a7d2bf357cf14041d70c515f46baf507c8481dfc674177993b91b",
+    "sha256_webp": "7a999d17f44e442a5d307b39b690abbdb503884959c669d213bfc499d2fea161",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c14s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c14s03.jpg",
+    "webp": "assets/office/images/office_c14s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "5b6ecb85d43e3337e747890a6efbc3bfa6fd1a8122da1938365df351f2441714",
+    "sha256_webp": "7cc727fe8bab7ce112571c609d59194ebdd7cf056dd93d734a97bf4468ce41aa",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c15s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/office/images/office_c15s01.jpg",
+    "webp": "assets/office/images/office_c15s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "164e74a73c476ce3a16e09c37bb6387cb92f98cc34462c4cb6dc98bbd316bfc9",
+    "sha256_webp": "d28b58a2a811cc616d394f25301ce94fa9203a9fd6c58ace220130f9842ef0da",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c15s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c15s02.jpg",
+    "webp": "assets/office/images/office_c15s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8fdc4aa710f8fc0a95aa3d76ca9d16bd1348459da14ae06022ce60da19b1eae4",
+    "sha256_webp": "391f2f600e7194e4250cee3414a7ce081bd48fa81f868c05d2bb3f50865043a9",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c15s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c15s03.jpg",
+    "webp": "assets/office/images/office_c15s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8b5ed5fbd562cc32edc58b5fef68ccbed9cd26b7157c9b08b422cccab69f2e0b",
+    "sha256_webp": "616f450381b20e7907828cfcf60312bfc4d360daedf22c1f236fbb9567bb35e0",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c16s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/office/images/office_c16s01.jpg",
+    "webp": "assets/office/images/office_c16s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "15f0d1d05c5768f1f95e85a63df349da1580ee2ea810b0d14de788942437a826",
+    "sha256_webp": "5f898db39e11737ff1078c0d6bc8063ba95371d8d6823a33e947f818ad0eaf62",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c16s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c16s02.jpg",
+    "webp": "assets/office/images/office_c16s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "a6f116c4b8c2c24060a138befa1e44715e88001a3d486975f8162d4f605af466",
+    "sha256_webp": "32459d32b5b41276ca8731e9438a766bf2a842d4cb41c6d9e6447770e9b0d377",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "office",
+    "id": "office_c16s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "A"
+    ],
+    "jpg": "assets/office/images/office_c16s03.jpg",
+    "webp": "assets/office/images/office_c16s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "b1335362d3669af1527cde3d7ad7e7430e7acde73317f91caf56367990d5eaf5",
+    "sha256_webp": "1e4845b47791e5ef61634a10368918ac9ea1c5ec53a9a2b700bd5355eb99ed5f",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_char_p",
+    "kind": "character",
+    "name": "玩家",
+    "jpg": "assets/friday/images/friday_char_p.jpg",
+    "webp": "assets/friday/images/friday_char_p.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "befa728a599cc8c3baa9146a86c8b193f5eec7dc800063613cc26dc31b947dc3",
+    "sha256_webp": "132d7bdfc25b74e14bb0717f56ea15a16a756a1dd499671742495af4591a1dfd",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_char_d",
+    "kind": "character",
+    "name": "Daniel Hayes",
+    "jpg": "assets/friday/images/friday_char_d.jpg",
+    "webp": "assets/friday/images/friday_char_d.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2bec0281a89548609cab05da4938fa9b8b388ae8e480b876c7d5989949ec3d55",
+    "sha256_webp": "a66f27b3a48918181cef4e1535aaa0349c3dc195f07c853c7f502548a9ef1cde",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_char_e",
+    "kind": "character",
+    "name": "Elise",
+    "jpg": "assets/friday/images/friday_char_e.jpg",
+    "webp": "assets/friday/images/friday_char_e.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "31921d7211361d2b4b64ef9cba8af403017ebf71d520274812e27c063e4f2e42",
+    "sha256_webp": "44dbd8fbfb321be2d3cbac49a847dc49704136511a8f08a9ed943f9de0215a03",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_cover",
+    "kind": "cover",
+    "jpg": "assets/friday/images/friday_cover.jpg",
+    "webp": "assets/friday/images/friday_cover.webp",
+    "size": [
+      1080,
+      1920
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "a015ec8159a5ab8145b15b186da7c4500f8e2eed623325a4ae61ad9513e0caa4",
+    "sha256_webp": "e4883341e4c802961d98308183dcb775f69be6dff9307c84f7313cf62bbb12c9",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c01s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c01s01.jpg",
+    "webp": "assets/friday/images/friday_c01s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1a4c87f50a7131aa899df133ea0f9357ee4fc5641281f9234bed4e42beb56a96",
+    "sha256_webp": "392c38cc3a09492beba1ca8d67eb49f77047e8ebd2e6267aa2b0fb3be5f36879",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c01s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c01s02.jpg",
+    "webp": "assets/friday/images/friday_c01s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "06d759d2873a91d4a27e25e735f5dcca5e05ba45bca44c23d2516af6d21a9a27",
+    "sha256_webp": "53e8bb3b71d3397c0e7afd6e9579d87be4f1180f51290cd8c8a45e5a2781e515",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c01s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c01s03.jpg",
+    "webp": "assets/friday/images/friday_c01s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "00d553294bb3087fc19ded9d4bb22ecb7901bf9fb8e30d118b1b6e934fcd631c",
+    "sha256_webp": "5b0bb761ce2921ca4a6e51d9816d9fb9799cef1e455c6ffbc7a0c54469cc0632",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c02s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c02s01.jpg",
+    "webp": "assets/friday/images/friday_c02s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "dc9b756291f8cc3ecd21f2b48807c7cc20e85708dead49d24bd6b67e55a64dd7",
+    "sha256_webp": "d42151f8fb7a5ad44dc023afbcded93bc96cabd456d6129cf9c4a6f3b29dca66",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c02s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c02s02.jpg",
+    "webp": "assets/friday/images/friday_c02s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "20830ea4ef9b0510e530f4bc735667b8dd1dddc05bcc42a47f7b3742281d6927",
+    "sha256_webp": "ebaf79f02d90e64786a2c1d88f4e618f4c6dbef57068fd64f802b3b79344b0cf",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c02s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c02s03.jpg",
+    "webp": "assets/friday/images/friday_c02s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "dd39b61d9992fc5a27b4c48f0ba23f77aaa1e4a3a0aa1abad87b357323c94a83",
+    "sha256_webp": "d72cf900353c41d43e165d4dbdc01ba471cae036c85e073d3262169a75619433",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c03s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c03s01.jpg",
+    "webp": "assets/friday/images/friday_c03s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "13e801b75714b485921faf3095275404b646369aff01d45486425e15b2a8c33c",
+    "sha256_webp": "556c871ea3169148b36172e687dae479be205a981ccd5fdf3507fcb55e3e1251",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c03s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c03s02.jpg",
+    "webp": "assets/friday/images/friday_c03s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "6f2d1fbfa2d2a65385a384594b02ec34924c9700016639b9c66d449518e9484b",
+    "sha256_webp": "28f926b4c7c1290493b613a005c715661ee57b3f32271fb9da37e4830d445465",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c03s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c03s03.jpg",
+    "webp": "assets/friday/images/friday_c03s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "88468cb4d995b32f0ee7ddafa7b86dfa0688b9add2526a34cd0cebe2b9da0cd6",
+    "sha256_webp": "2f7916308a40441e3ed4c04c2c419c555233352edb955cd20558bb010651b4ad",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c04s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c04s01.jpg",
+    "webp": "assets/friday/images/friday_c04s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "a41181c68cb374c0751482af56940c9594be07d50e95fe13c15b2532759f9e36",
+    "sha256_webp": "3963f89325eb0135e3d946c857931322ae943a489bee13647c872019f40b37bc",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c04s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c04s02.jpg",
+    "webp": "assets/friday/images/friday_c04s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "734e20a8fa40d9dae0649ad6ca38392e60a7bffa27de4550b72989df7ce86d8c",
+    "sha256_webp": "e19233d81d98490738b3f208e7160447969c4d3448cd39620392f13ceb2afcd5",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c04s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c04s03.jpg",
+    "webp": "assets/friday/images/friday_c04s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f4f4763c630259b331a08e70125fbed5e8cb6e6a39d37d72fbcd1059ef54994b",
+    "sha256_webp": "613c3c6daa7111580eb827d46944dc532d0757df87e266fd550eedd3d961821d",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c05s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c05s01.jpg",
+    "webp": "assets/friday/images/friday_c05s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "28cdd7095d9cb51f2794c459207d4119c54cc3fe3af1bc051651c4ea000d94a5",
+    "sha256_webp": "ad1515868c474d70c9c17886ff6c5f793c128b7a33c97018b631055b61935182",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c05s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c05s02.jpg",
+    "webp": "assets/friday/images/friday_c05s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "9761eeb1069c178efd73a34e71f21b0191f72a022d185106059913eaac07a82e",
+    "sha256_webp": "7d4b2704429cdda67039fdd81d82da1aa868be27bbd0d0c7ba4aa5900e55ffdc",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c05s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c05s03.jpg",
+    "webp": "assets/friday/images/friday_c05s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1028f26a8f799345464c8019beb2e9449f07aa70f110792502a6dd2430f9fe7a",
+    "sha256_webp": "cfb58c18c6640d8f753548e523f5d1af82566e106936b588cd16d5ce05973982",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c06s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c06s01.jpg",
+    "webp": "assets/friday/images/friday_c06s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "006c9bae5204baa18730f8609ce8776672ee865e209aa739a23eb62ccc14e1d5",
+    "sha256_webp": "6570c5473fe95521da86150b504169630f1b2ed4d4741510fae69a9a62e61320",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c06s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c06s02.jpg",
+    "webp": "assets/friday/images/friday_c06s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "10a710ea73e207a2d3a3658a17dad8138246140eb1d15fd548bb7bd7b01b827b",
+    "sha256_webp": "093f730f8be99d54e51a354b94d6656e544a2eb406964da69d5ba010d9d1da4b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c06s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c06s03.jpg",
+    "webp": "assets/friday/images/friday_c06s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e095d10f6ae09150b1c2cdf4d87f94b9dc448273592ee809ffecba2679285b75",
+    "sha256_webp": "0de00212b45a57f2b4b0a264545c0f76b8b62bfd5b8e56054fffcb023f8d248c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c07s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c07s01.jpg",
+    "webp": "assets/friday/images/friday_c07s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7de319e21450a4bb73a3f4a92d90c7b43650ed5e3e8039aa10efc5009e70d6f8",
+    "sha256_webp": "86f37e433524a6f2d95fba8ef74d9bf8c8083d545eeb32747a8c32fb9754d8e1",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c07s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c07s02.jpg",
+    "webp": "assets/friday/images/friday_c07s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      968,
+      1625
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e87051580959f58380e7fdb651e7bed5846c4e4bcec0a7c96a10369618d8ca92",
+    "sha256_webp": "ae6c7c867308a1c57585d15e5a018f97accfcdbee413f1e2c6ccdd1a76affe71",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c07s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c07s03.jpg",
+    "webp": "assets/friday/images/friday_c07s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "3df974ebf03e037efdb3a81fd017fd4b17424b4ff72061edc49361e4b46c985e",
+    "sha256_webp": "de70951691c6641c420dc06fce4a43c4918340fd9e287e6fa43ee2a5fd954ed3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c08s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c08s01.jpg",
+    "webp": "assets/friday/images/friday_c08s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "6b58fdda4cd8e721ead2d7d2ca5ce8bc0c5c57c67e9e541ad33a22225fba510c",
+    "sha256_webp": "23dd5c60da8fbec06c57ea9f17f342e6fe235091a3d9618350e76ef52af9f45b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c08s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c08s02.jpg",
+    "webp": "assets/friday/images/friday_c08s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "62fa7e46fbab0f9fa9bcbff817baa34c65780b2d0783510e9c910690eb86cf80",
+    "sha256_webp": "24f15b0282e2943974c1fdcf740bac2867e55fabda58c180002dab4537852c57",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c08s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c08s03.jpg",
+    "webp": "assets/friday/images/friday_c08s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8fa2c934d2116c58a002bf0cf06fe98f6d56c0a33c3d77717c0782427a622a55",
+    "sha256_webp": "250c0f6e66445060864eb77a70df7a3c52dd2f33b0c65ed5eea20ff59bf1fbab",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c09s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c09s01.jpg",
+    "webp": "assets/friday/images/friday_c09s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ef30b5ec9067248bf58f9a6f69fe067a027f163df1f4e7274b21edee0dc2bd5b",
+    "sha256_webp": "58460a8b7c7897538a978d4ae17a44ea4c11d48f707981c00107d00547fa9779",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c09s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c09s02.jpg",
+    "webp": "assets/friday/images/friday_c09s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "fc8e708d2c1f4826bc249eb37091651fb129c0c33427a6af5c4689d974119075",
+    "sha256_webp": "70ab5991d6212bc15137db2f5d22452902874ba6aafdc2f44a88676050d6dab2",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c09s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c09s03.jpg",
+    "webp": "assets/friday/images/friday_c09s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "fbab7a5d15a637402a60af731095249437bf5f98277546469731b1f59329d8f6",
+    "sha256_webp": "4eb98068f3b5cb6cafec54387158130bd72f678a9c288e40a58f15eba4cc48ed",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c10s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c10s01.jpg",
+    "webp": "assets/friday/images/friday_c10s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e691fe2cf7c6088fba996be81762d3ab6b98266766dcf9a1180a074e335ef810",
+    "sha256_webp": "71e743fe236b8e4057e7031568143588931b1a6c7999770dea0ff40b0e1ddf3b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c10s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c10s02.jpg",
+    "webp": "assets/friday/images/friday_c10s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "c818a74d926571ad8e5aedc97a0a4d349ed46adc8a17cfd00a421918f970f8e6",
+    "sha256_webp": "42312da483bdfdf65a9da569ca8d52a1fee6b495405eab001237d0c584a94de4",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c10s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c10s03.jpg",
+    "webp": "assets/friday/images/friday_c10s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f38210e0fb5fff189286df057ce2b43bbcbbc5f99ce5e56f94d460b9a9fafa62",
+    "sha256_webp": "3afa29cb819e8c21396dec663c0d3b607eef0e8dd929152efdaa9575fb4a42f9",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c11s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c11s01.jpg",
+    "webp": "assets/friday/images/friday_c11s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "af0f071dcc5c82aacec9ff4354a91333de56eb2e42ca73b94f3a320b82df2172",
+    "sha256_webp": "56f407a50813c9c7ecc1485ceb9d37628352a3df3c0cb9fd7adb1a1e29aba443",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c11s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c11s02.jpg",
+    "webp": "assets/friday/images/friday_c11s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d57adad2524447c67c28d81b45e3c6665d35116e057e081a214b483517719e0f",
+    "sha256_webp": "0e5144598709e8a57d9003512a75aeaf514b0cdc3f4ca97df73a568f351d0c98",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c11s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c11s03.jpg",
+    "webp": "assets/friday/images/friday_c11s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "829eb2b0095fb3253f3605e6a2f13d93b808cd1ba7c37e8167fddc9c85b536a8",
+    "sha256_webp": "e1a5d8c44d33f75b6c201fba1b0ae673f0323f0f618a81cb69beb9dddeff4080",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c12s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c12s01.jpg",
+    "webp": "assets/friday/images/friday_c12s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "38be9aeda26a2e2af2b9eb80f0af9cc7e8070282e26f30cb9db003cbd5012d22",
+    "sha256_webp": "414c1323e6486e08b084108c56f5f0adf77d0e5b9e919426f4cc7fd4dfadf9ad",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c12s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "E"
+    ],
+    "jpg": "assets/friday/images/friday_c12s02.jpg",
+    "webp": "assets/friday/images/friday_c12s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "8d3d65fb0040454498fd9fee4976d7067143fcb067ca09e2ab37255e907d728b",
+    "sha256_webp": "f02e274936ba763d8ea5ba4ded9456a430e20f6fea951611d8aea9dff933db99",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c12s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c12s03.jpg",
+    "webp": "assets/friday/images/friday_c12s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      967,
+      1626
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2a32eb41ac3e3ebf9b2dadac401c58e80aff6721f012000982135a629df89641",
+    "sha256_webp": "b3500861a744dec7bdda102c058dce0cee651e2fe5040a0eb1e2400c6b53b44a",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c13s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c13s01.jpg",
+    "webp": "assets/friday/images/friday_c13s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "347d1da7be61b9120bec3ac30ac255de55b0f6cfc4394f1939c11f0ffc812e72",
+    "sha256_webp": "d2632dfaa14f912e1fbf6659f580f5198976c5253d3668a9ac19bb7892e3c2d5",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c13s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c13s02.jpg",
+    "webp": "assets/friday/images/friday_c13s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e22d8f0397b5d82dd6153cae654498bbd8adeac6c42eb31502de9a5d02ab0653",
+    "sha256_webp": "e57a8188192eb7ad32dcdc6970996b92e8479da1db7b9361c90c3f8cb833bb26",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c13s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c13s03.jpg",
+    "webp": "assets/friday/images/friday_c13s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e64c8fbd8e7b4699e07dcc2f7311269b89b05dca14ccc97e4eb468012319d3f4",
+    "sha256_webp": "08cdc770e23da9333a3a77cf13bdcd6026e7e13af9b24f78337f1f74aed808e7",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c14s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c14s01.jpg",
+    "webp": "assets/friday/images/friday_c14s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "a028a2de225c4aab37d7141f0c9a177695446e116915b660155ab70533ee1304",
+    "sha256_webp": "203042a3dbbe21e59c46e87385de379a9e785932b8d5532ee04d680d189b28a7",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c14s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c14s02.jpg",
+    "webp": "assets/friday/images/friday_c14s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "447f4e3bde9e220460c2d58138479c9bee50002a2499015bbb52d487b8f1ac6e",
+    "sha256_webp": "39f1933429f73727cb7667d67b58b626a8b8429f2ded9ebfc205336aa07c0202",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c14s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c14s03.jpg",
+    "webp": "assets/friday/images/friday_c14s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "66758e4e47436619a30e5c500137cf8a595189d0d121b8dc94f987b3bc10b2a5",
+    "sha256_webp": "33d3525e6dec8e43ccb3fc77b3a41fdd9d51e8a9d31ff7cb20c9a19ab40ae94d",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c15s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c15s01.jpg",
+    "webp": "assets/friday/images/friday_c15s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "3a24fe6b62c3247293645c9c3b6f46b3da84e21c9dacb30b995fea0ebf51f884",
+    "sha256_webp": "8f7eae5703cb881f0de35cb7c461167b68ed74ebc35e6d77a026f8743e0345af",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c15s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c15s02.jpg",
+    "webp": "assets/friday/images/friday_c15s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "671f4f2b54f4d0abecb3263ce4a044dec47575ece2b6a78f56616eedb494de84",
+    "sha256_webp": "0cafeb4093dbc84f971564d3f37994298b9d33710ef99669e4d0217a67475a5c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c15s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c15s03.jpg",
+    "webp": "assets/friday/images/friday_c15s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      942,
+      1670
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "9eac740fb005cecfec58ab191d1bba423136e9de7f5a8c5638a48fc204b0cd1f",
+    "sha256_webp": "88ce15ae32621d9e0880e9c916206da652b2e1c515aa8eb0ff50661a394c4a56",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c16s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/friday/images/friday_c16s01.jpg",
+    "webp": "assets/friday/images/friday_c16s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e2c19475368668c48fb1a1a8a6953d5fd488becdbf3b35279c29e9370545545c",
+    "sha256_webp": "2454fdf792e0e44dc8d24341613b34a80dd774e3eea97dca5d3ee39417fe8c97",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c16s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c16s02.jpg",
+    "webp": "assets/friday/images/friday_c16s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "fb0df6122e0b501500fb2d1181d3dbfd57a4b4faa3a36924fb10970034fd5af7",
+    "sha256_webp": "58be7dea9ed1af929ea0b82086e056db4187ae423a7f4b554c191c09c87c83bf",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "friday",
+    "id": "friday_c16s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "D"
+    ],
+    "jpg": "assets/friday/images/friday_c16s03.jpg",
+    "webp": "assets/friday/images/friday_c16s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7461e346f363b3fc9c3853332b7e816db081105e23018a391ac19c95f3f6dbb8",
+    "sha256_webp": "228cf7181d77ca574b097b0a4a75a7681fe3635654c9a03c9b4c0cdc7c7f2069",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_char_p",
+    "kind": "character",
+    "name": "玩家",
+    "jpg": "assets/ex/images/ex_char_p.jpg",
+    "webp": "assets/ex/images/ex_char_p.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "80613cb140996e84f88299abe0497c1b225bb8f4ba05b5b52e1f25c84c34780f",
+    "sha256_webp": "b529457be8d3b797e4d71063939ec4075a9e12224208b9e857504f7c47644b09",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_char_r",
+    "kind": "character",
+    "name": "Ryan Mitchell",
+    "jpg": "assets/ex/images/ex_char_r.jpg",
+    "webp": "assets/ex/images/ex_char_r.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "bb693ebcf9c56be3e7dce1a2f29188dff4c3f26edd29251bc694804c04ba2b9b",
+    "sha256_webp": "ce657e973877900103047191bf0f034da2375c25f9ccad54b1b9d5edd8819266",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_char_c",
+    "kind": "character",
+    "name": "Chloe Bennett",
+    "jpg": "assets/ex/images/ex_char_c.jpg",
+    "webp": "assets/ex/images/ex_char_c.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d35b806249362e3160c312830b9eb1b6552470acf27c05cb19728bd1a3a436f6",
+    "sha256_webp": "b9b52e06071cd5ba85723fb4e976de164d497571e3101416e8d2171a2faa97d3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_cover",
+    "kind": "cover",
+    "jpg": "assets/ex/images/ex_cover.jpg",
+    "webp": "assets/ex/images/ex_cover.webp",
+    "size": [
+      1080,
+      1920
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ec6d58f25ef1d4209b948d8a18854f0a94ac39f047e137fc13c0fe83e1c480b3",
+    "sha256_webp": "59412bf2ab4a23ec9f86bffbf3ab6119e52f8eb88a97b84d524dd06175a2f964",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c01s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c01s01.jpg",
+    "webp": "assets/ex/images/ex_c01s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d91f3b2228848374699ac4820264d256f02ac0cd6fe9c3b08e1a5d25eac7d8ab",
+    "sha256_webp": "d59bfa3fd9ec0711406a22e2b4a4177d8885dbb0b22cffb62d30aad4a5de1257",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c01s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c01s02.jpg",
+    "webp": "assets/ex/images/ex_c01s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "32f83eaa4a9a342e3a8ea8190667509d354a26d2fab5011360c50a557d717de1",
+    "sha256_webp": "1d6ab115eb49c747d78a010d02efc84090dcf0e90c5230b82e0667792aad8ac3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c01s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c01s03.jpg",
+    "webp": "assets/ex/images/ex_c01s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "f0b3c6a7c6dd7cb216a4f36f98874f92730b0f63f64e373b4f686592f42a34bb",
+    "sha256_webp": "dab28ff44680f73ca5480e671afd2e446355ee65d78552ce10ae26c43cc7df89",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c02s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c02s01.jpg",
+    "webp": "assets/ex/images/ex_c02s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "eede52a072cdeddbe0c4ae5acf0740b26f49e2903ce71e688dc7b0ed7b285fb4",
+    "sha256_webp": "9cda00ce8b9ffa6de0d9f72360d5d5cc8c6c3ac9e5bb4dfd6d5f1608d0a4083b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c02s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c02s02.jpg",
+    "webp": "assets/ex/images/ex_c02s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e0e3f85b53b4f69f8829f291a7e2342a9a9ef1fd2ff200bbe83d670b49737fa7",
+    "sha256_webp": "24f39f2092e9c6aa4715923bef938a1b830aaed6ca0adc3b3deb6af5acd6d6d8",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c02s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c02s03.jpg",
+    "webp": "assets/ex/images/ex_c02s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "bc1bf30c60d753473aadb8bc04d65b73d5f2b18adab147031bbfd5b1e11348da",
+    "sha256_webp": "81d3b7fd262ecd7470a2edcaf6ef1d6a9d4d6ef8ea3c062631f698450bf5ef4a",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c03s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c03s01.jpg",
+    "webp": "assets/ex/images/ex_c03s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7cbed5655f87e2de47590561522d66182cc57474406511acc63e2b7b86e01fe4",
+    "sha256_webp": "af6831a0d9dfdfa891667ad9826daeed9648b7b83b97dceadfba671d31dbd1bb",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c03s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c03s02.jpg",
+    "webp": "assets/ex/images/ex_c03s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "dfd7594aa944b8b97e61224f3469c832c05cd3b5952054cc70359e04c06437e3",
+    "sha256_webp": "e60daa8de973e88128f056698035203df272e8b9909cbb72f770a21d8e8f9bd1",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c03s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c03s03.jpg",
+    "webp": "assets/ex/images/ex_c03s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "c54224025aed54da6dc013880b84b734e5b87b49f1fbbadc65784eaee92c3ce8",
+    "sha256_webp": "1bcf0907218e9acdd88a122f66786f58f8bc8171b5fa988f916f637cdbe2e0d3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c04s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c04s01.jpg",
+    "webp": "assets/ex/images/ex_c04s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "0ba8a019cb0658631246e38c8e5a1b26f7080bb4d8191e34c4b56f0662727a5d",
+    "sha256_webp": "f586b5ef9b31b2c203349f9a1ed59c9bdd286c9b7ce9066bcf2ac4be48c90d46",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c04s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c04s02.jpg",
+    "webp": "assets/ex/images/ex_c04s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "9c478037b3350d8013161015c3d11a177b4e435e6825352e229efff856b794ff",
+    "sha256_webp": "58ff4e9b30b4bc9015b57cd059401d0bae337b1c5d2f4c741dc6a2047b10a4b8",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c04s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c04s03.jpg",
+    "webp": "assets/ex/images/ex_c04s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "beec2ecb536d1eb89dac69001777a828e8ab2d05513a99f946a17ff454aaea03",
+    "sha256_webp": "b60fe9ddfc2784a98831f07c01c9a1f695f1df700dee203a2ea963b3b5e94096",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c05s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c05s01.jpg",
+    "webp": "assets/ex/images/ex_c05s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "757d2a4ab46cba7edc4badbb0b344d98ec4203f602f954033bcb01ba62d6ea13",
+    "sha256_webp": "1366142451e136609a8a1a8bad52da4486d3d753f88b5fb129856d379fc2db27",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c05s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c05s02.jpg",
+    "webp": "assets/ex/images/ex_c05s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "5434e17455db0f2ffc20e25ff0ab87475c6c894f9996d64dae44a5fa16fa49f5",
+    "sha256_webp": "5e629063ef92d9b2bde5cede2e18f9b08f66d4e7a5cb7dce5c194c99d586a970",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c05s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c05s03.jpg",
+    "webp": "assets/ex/images/ex_c05s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "3d84dd11eb579c71f6ee10dd7525ca1539844b4215c5f27d28ffebd1875f020f",
+    "sha256_webp": "e2553d87888bea19cf925ea608d2362291d2472e40979b6719af94e30121cb59",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c06s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c06s01.jpg",
+    "webp": "assets/ex/images/ex_c06s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "46af9a21423821771b4dd5e2350a945e16ec36944ffd0c27cfcaa5e4bab962ba",
+    "sha256_webp": "035bf4a86420e33ed5a09f915af16838e1893aa1b6ee6d5c32610e71fae84efd",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c06s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c06s02.jpg",
+    "webp": "assets/ex/images/ex_c06s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7018cb54dbd40a0c252f6836da64ea049cda42ad777163d49e4b57a9a46fc08d",
+    "sha256_webp": "f245f94b05e841d38956fd1de239c36c98d9d23309cf91756b5f0316a162b083",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c06s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c06s03.jpg",
+    "webp": "assets/ex/images/ex_c06s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ab38bf6a08343066f14c88e23c1e79bf44c8c6d25368bea2d908a39594e3a4a7",
+    "sha256_webp": "a34f84b6d6582bc602ba1cecd11221cca13a14be702202b8fa3692ed1108b207",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c07s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c07s01.jpg",
+    "webp": "assets/ex/images/ex_c07s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "223c551cdf81a62580c2e824c1199a1cfe83b47f31ae60bbe7927a81957f6296",
+    "sha256_webp": "53d730fa22bf82655fc2286d902d0e14f1ae27ac1070df2c9fd3e71d0681c6f6",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c07s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c07s02.jpg",
+    "webp": "assets/ex/images/ex_c07s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2409f0fb1c988c70b3cb9add2f0d399f62cf0f09f8be30a790b97a9d55c64e63",
+    "sha256_webp": "75ec48c4add54b79c6dcf00240bfe8e6f95dd4bd9fd5b189f8fe1aac2a69ce87",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c07s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c07s03.jpg",
+    "webp": "assets/ex/images/ex_c07s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7b1d3652fa0129bda7a9aa61b2282daf1372846b4227925a5c4a1a347b899f68",
+    "sha256_webp": "4f99b48a85f6bfdea7daefdfd5b3570917b3b5218a9be2c80cba98e90d316287",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c08s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c08s01.jpg",
+    "webp": "assets/ex/images/ex_c08s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ec9c57bf62d6d0480f9fe97841c2e5532cc1afdbfdf218c8ee0f527024132570",
+    "sha256_webp": "c6d41f246f43030ece35662a716cf8ca77e18b16a7d6047951fddf1a7e878663",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c08s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c08s02.jpg",
+    "webp": "assets/ex/images/ex_c08s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "5d332c3c9f773a91472b679ab4b29e43d6e8cf4280063cd65759f4c2c721eaa9",
+    "sha256_webp": "379c5e310bc30ac9ec31510af088fb57b2c8f1bcda00094a255af3ddeadd526b",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c08s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c08s03.jpg",
+    "webp": "assets/ex/images/ex_c08s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ae3430747117e3c4fd41983bc5c757e430ade20c280504e600887fbf169cf943",
+    "sha256_webp": "50c6ae578af01b35545b81033c4f01942dbd03c8ddbd330846d4e1bef75a861c",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c09s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c09s01.jpg",
+    "webp": "assets/ex/images/ex_c09s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "e89006018d620a869570aead9e021abc7d3b1d4f1ff26ef8b55c0ae266edde6c",
+    "sha256_webp": "feb4efaccace5f37c07b1958ea26b9c39532ed3976db298f7cc7a61d207bbca5",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c09s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c09s02.jpg",
+    "webp": "assets/ex/images/ex_c09s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7a7dc39d2d1a98fe5ba6c049db6d08e6ccd3b120a0244031201f23715bd8e110",
+    "sha256_webp": "9bdb6a74818011f916bd2b993e597a2bc44ef7395be235928cbfe05ad468b8a8",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c09s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c09s03.jpg",
+    "webp": "assets/ex/images/ex_c09s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "7314223c9bd89edf1b5508e4beab436469503a8b47de9f2aa3810c7983d38c08",
+    "sha256_webp": "0673103b76c9085065e354fa0be001ae4ace2b4b491fc032c7563d5c2cac9124",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c10s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c10s01.jpg",
+    "webp": "assets/ex/images/ex_c10s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "98d8bcf138d2b1351cd874fe6d5ad0a066b47926ca246905264e6dd485809af0",
+    "sha256_webp": "513d9b6462fffa1f1ab4003ce768b59172df7de21e81cdeab67494c2f45ed311",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c10s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c10s02.jpg",
+    "webp": "assets/ex/images/ex_c10s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "217e4af570ea0723475ccff139a942ba73a7560a6b9c4b61787684bce9d45f10",
+    "sha256_webp": "18ea9f6b54905f98599858d94a80c26b4653ee8e34480b611c035b869a00d5be",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c10s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c10s03.jpg",
+    "webp": "assets/ex/images/ex_c10s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "29113a154420ad0af8101721d156ab1b1f845d524491fc1613f684e451289f94",
+    "sha256_webp": "4e3cc7f1d7d4c34edb6e273ffb46758694fe550407da10fbe23de0d3f7248e15",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c11s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c11s01.jpg",
+    "webp": "assets/ex/images/ex_c11s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "503d03a8a6495f04a27e28995a3c80d466df7981e530c1b8c67602ff40076496",
+    "sha256_webp": "5c3d1b051674f46810bebeb06536da2bbcb827b69d69907e120abea47c16df1a",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c11s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c11s02.jpg",
+    "webp": "assets/ex/images/ex_c11s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "5ade9b6e2d2d351424df852138e70a9b66b6ab98e7326fa44014c94b84728801",
+    "sha256_webp": "401bf14b4e41a0a1e9c5e6ee9da215596abfd315360f20c0623ea2a4067302e4",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c11s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c11s03.jpg",
+    "webp": "assets/ex/images/ex_c11s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      940,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "1b296b6a7acfaffa8fd490b465b23b362ffdc86b28ae76cfcff97db0f1781277",
+    "sha256_webp": "c31614231e5bce3741949a9d5255055351d1a0b47920a38f2577bc458a8d8067",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c12s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c12s01.jpg",
+    "webp": "assets/ex/images/ex_c12s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "25cfdf9f04fa1f6027191d2921bea14d864c82abe8cd288cfa4baa094a244527",
+    "sha256_webp": "78ebd7c48ac4e04ecab9622603c6cddde0909c03002121c808f99f4a6608eaa3",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c12s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c12s02.jpg",
+    "webp": "assets/ex/images/ex_c12s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "88ec542ee39b41560394ce26e755250ba826575a66950ed24a03a2f2dbab577f",
+    "sha256_webp": "49ea40838280f2b16c21fb38bfec35a894ca05014c0bc2c20294f88c6012db09",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c12s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c12s03.jpg",
+    "webp": "assets/ex/images/ex_c12s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      940,
+      1672
+    ],
+    "resampled": true,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "58ad3a5b0589bdd66a63c5633c82708ba41ab6fa0f780c9912e4b29745bcbf19",
+    "sha256_webp": "ebc50f0683dda34bf89624537f05b708248f4800ffcce96a3649e5e0c773a554",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c13s01",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c13s01.jpg",
+    "webp": "assets/ex/images/ex_c13s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "b926c6e829acf6f56ce2a944e5055003e3ebd3905a112b59814e30c421751652",
+    "sha256_webp": "598969230db6c7d3d69b2aa589eecb84d0579ad8da9e87c394b960d3b7cd09e5",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c13s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c13s02.jpg",
+    "webp": "assets/ex/images/ex_c13s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "2453824d3b2a52d06897afe0140b5bff3ccc52388f3d73ecc160f27515b052a4",
+    "sha256_webp": "fa1f115e389c6ce1d4874121c6ad96dae70bbe07f03555404dd3b1e65881ebb6",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c13s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c13s03.jpg",
+    "webp": "assets/ex/images/ex_c13s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "c2c028ef3f85178f274d2f024db302b937a419e2d58277d493cfd6334b5a23a2",
+    "sha256_webp": "ca00c85a09309bd1d0f5e4b80952230bad97073bcf3215cedaeddfba92b1b3e1",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c14s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c14s01.jpg",
+    "webp": "assets/ex/images/ex_c14s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "bf776c764ac52219e0a1335a8d4b0928209a43cf0998d3374766f94d3df32c28",
+    "sha256_webp": "b1fd696660f3d21d5c4d0a9631ca46ba136703b51d26f7beafa1aeedb9a9d455",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c14s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c14s02.jpg",
+    "webp": "assets/ex/images/ex_c14s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "da15ad60bb0a6bf5cef7e59cea20ca6f07648b9dfe3d98df45bc3c03d885aac5",
+    "sha256_webp": "2d1de8f03613ade6970e80364deccd4819e75e8f42907293a0974b80c7479d60",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c14s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c14s03.jpg",
+    "webp": "assets/ex/images/ex_c14s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "a9f832f987b2011b257e0b54022730fa618832d5e109cf5de2f45ba05a6d947d",
+    "sha256_webp": "0ad16c200651a22afc330cb0656ccaeb094ac4baf1030fc0c0635520429a5360",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c15s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c15s01.jpg",
+    "webp": "assets/ex/images/ex_c15s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "d857145451ec0704f9c854ed1076469056d3717df6eb74153d12dae0f8e9cfe4",
+    "sha256_webp": "d57a6e9ff9e47c58d0620a40b211ef04571b7ea76eedb48ccb363eb5db07b374",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c15s02",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "C"
+    ],
+    "jpg": "assets/ex/images/ex_c15s02.jpg",
+    "webp": "assets/ex/images/ex_c15s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "3ca2a5a657bd35b1d713b2c6953223bf790097870c2d3d9a1eb992635a840987",
+    "sha256_webp": "7bb4a3e8ad7ad3209e6567a57292dda88ca04b50ca5c07ea8c8f116ff62cb471",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c15s03",
+    "kind": "scene",
+    "cast": [
+      "P",
+      "R"
+    ],
+    "jpg": "assets/ex/images/ex_c15s03.jpg",
+    "webp": "assets/ex/images/ex_c15s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "cf139095fa751b75885ea260cce162e2e940fd5c736d36d2bae32cf628c2eced",
+    "sha256_webp": "1b1826f79be166762f050dd194e4583a8804493a79cbafae9e3ecd56cc053e00",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c16s01",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c16s01.jpg",
+    "webp": "assets/ex/images/ex_c16s01.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "ec53d9e5d650ca03b6439369104b75b75f85d4b9c1c2c2ff7f1c2bdefa8f10e7",
+    "sha256_webp": "3202d4df785a063af33152d8a430b7b9ad73aa091f9b8c48d5ec249f595d1a47",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c16s02",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c16s02.jpg",
+    "webp": "assets/ex/images/ex_c16s02.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "fe4b8e9762619e8adf4481db65708ab49523e2ff5d321881dea1e9c0e89dd29a",
+    "sha256_webp": "84973f393c373356094f508486871ee3f3ddb20a28228f55b83055e31e0e1cf1",
+    "status": "generated; semantic visual QA tracked separately"
+  },
+  {
+    "story": "ex",
+    "id": "ex_c16s03",
+    "kind": "scene",
+    "cast": [
+      "P"
+    ],
+    "jpg": "assets/ex/images/ex_c16s03.jpg",
+    "webp": "assets/ex/images/ex_c16s03.webp",
+    "size": [
+      941,
+      1672
+    ],
+    "native_size": [
+      941,
+      1672
+    ],
+    "resampled": false,
+    "generator": "built-in ImageGen",
+    "sha256_jpg": "5d7c79371b2c99b8d70a62b3a5d7530bbab4916cae8ca78def86422070ce07fd",
+    "sha256_webp": "fbf6049edddde80dd43dcf74db8df7c7e648c50e4f8383eb2f655fe4def86778",
+    "status": "generated; semantic visual QA tracked separately"
+  }
+]

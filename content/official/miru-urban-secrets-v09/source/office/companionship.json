@@ -1,0 +1,37 @@
+{
+  "status": "post-story design, integration not tested",
+  "route_profiles": [
+    {
+      "ending_flag": "office_c16_A",
+      "relationship": "同城恋人",
+      "activities": "展览、下班后的晚餐、共同看创意展；不再分享直属考核",
+      "recurring_conflict_and_response": "新项目被否决时，Adrian先问想听建议还是只想倾诉；双方各自决定职业路径。",
+      "memory_fields": "周末展览票、共同喜欢的书、独立工作消息",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "office_c16_B",
+      "relationship": "异地恋人",
+      "activities": "约定视频或电话的频率，每次访问提前确认；工作繁忙可重新协商",
+      "recurring_conflict_and_response": "列车延误或临时提案触发重新协调，不能把缺席解释为背叛。",
+      "memory_fields": "两份日历、约定车票、最近一次见面",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "office_c16_C",
+      "relationship": "重建信任",
+      "activities": "公共书店活动、低压力咖啡、只谈已公开的旧案",
+      "recurring_conflict_and_response": "他发现自己又想替玩家做决定时停下来询问，不将道歉兑换恋爱。",
+      "memory_fields": "公开活动偏好、当前允许的联络方式",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "office_c16_D",
+      "relationship": "独立生活",
+      "activities": "仅在玩家主动开启且允许时提供职业型或公共场合互动；无私人邀约",
+      "recurring_conflict_and_response": "新项目获奖可作为独立剧情事件，关系结束不导致职业惩罚。",
+      "memory_fields": "获准渠道、结束的明确意愿",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    }
+  ]
+}

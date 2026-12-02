@@ -1,0 +1,53 @@
+{
+  "title": "她只在星期五属于自己",
+  "en": "Friday Night Rules",
+  "type": "双人本",
+  "city": "美国沿海都市（未指定城市）",
+  "tag": [
+    "healing",
+    "slow burn",
+    "mature romance",
+    "steamy (suggestive)"
+  ],
+  "major": [
+    1,
+    2,
+    7,
+    8,
+    13,
+    14
+  ],
+  "ends": [
+    {
+      "title": "每一天都属于她",
+      "condition": "同城且双方独立决定职业路径，约会不再局限周五。"
+    },
+    {
+      "title": "八个星期五之后",
+      "condition": "异地并明确联络节奏；不存在为爱情牺牲事业的默认要求。"
+    },
+    {
+      "title": "慢一点也没关系",
+      "condition": "互有好感但对失约和隐瞒尚未修复；只保留经双方同意的接触。"
+    },
+    {
+      "title": "一个人的星期五",
+      "condition": "玩家结束恋爱并保留属于自己的休息时间。"
+    }
+  ],
+  "player_age": 36,
+  "chapters": 16,
+  "scenes": 48,
+  "status": "v0.9: six-language chapter-complete drafts; ja(ex) and ko(all) are 4-line scene adaptations, not line-by-line translations; not release-certified",
+  "script_locales": [
+    "zh-CN",
+    "zh-TW",
+    "en-US",
+    "es",
+    "ja",
+    "ko"
+  ],
+  "home_locale_mapping": {
+    "en-US": "en"
+  }
+}

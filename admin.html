@@ -30,6 +30,7 @@
 .kpi{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #eceef1}.kpi .l{font-size:12px;color:#8a8f99}.kpi .v{font-size:24px;font-weight:700;margin-top:4px}.kpi .s{font-size:12px;color:#8a8f99;margin-top:2px}
 .kpi.warn .v{color:#e6a23c}.kpi.alert .v{color:#f56c6c}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.gt{border-collapse:collapse;font-size:12.5px;min-width:100%}.gt th,.gt td{border:1px solid #eceef1;padding:5px 8px;text-align:center;white-space:nowrap}.gt th{background:#f7f8fa;font-weight:600}.gt td.na{background:#fafafa}.gt tr.avg td{font-weight:700;background:#f7f8fa}
 .panel{background:#fff;border-radius:10px;border:1px solid #eceef1;padding:14px 16px;margin-bottom:12px}.panel h3{margin:0 0 10px;font-size:15px}
 .chart{height:280px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
@@ -72,10 +73,12 @@ pre.json{white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:aut
       <el-menu :default-active="route" :collapse="collapsed" @select="go" :default-openeds="['content','money','ops','sys']">
         <el-menu-item index="dashboard" v-if="can('dashboard')"><el-icon><DataAnalysis /></el-icon><template #title>数据看板</template></el-menu-item>
         <el-menu-item index="studio" v-if="can('scripts')"><el-icon><EditPen /></el-icon><template #title>剧本生产</template></el-menu-item>
+        <el-menu-item index="growth" v-if="can('orders')"><el-icon><TrendCharts /></el-icon><template #title>留存与 ROI</template></el-menu-item>
         <el-menu-item index="users" v-if="can('users')"><el-icon><User /></el-icon><template #title>用户管理</template></el-menu-item>
         <el-sub-menu index="content" v-if="can('works')||can('assets')||can('reports')">
           <template #title><el-icon><Checked /></el-icon><span>内容审核</span></template>
           <el-menu-item index="works" v-if="can('works')">作品审核 <el-badge v-if="badge.works" :value="badge.works" class="ml" /></el-menu-item>
+          <el-menu-item index="creators" v-if="can('works')">创作者</el-menu-item>
           <el-menu-item index="assets" v-if="can('assets')">素材审核 <el-badge v-if="badge.assets" :value="badge.assets" /></el-menu-item>
           <el-menu-item index="reports" v-if="can('reports')">举报处理 <el-badge v-if="badge.reports" :value="badge.reports" /></el-menu-item>
         </el-sub-menu>
@@ -395,25 +398,205 @@ const Users = {
   </el-dialog>`,
 };
 
+const CHN = { unknown: '未知（归因上线前注册）', direct: '直接访问', search: '搜索引擎（自然）', social: '社交平台（自然）', referral: '其他网站引荐', android: '安卓应用', ios: 'iOS 应用' };
+const chName = c => CHN[c] || c;
+const pct = v => v == null ? '—' : (v * 100).toFixed(v >= 0.1 || v === 0 ? 1 : 2) + '%';
+const heat = (v) => { if (v == null) return {}; const a = Math.min(1, v / 0.6); return { background: 'rgba(238,111,151,' + (0.08 + a * 0.62).toFixed(2) + ')', color: a > 0.6 ? '#fff' : '' }; };
+const Growth = {
+  setup() {
+    const f = reactive({ days: 30, channel: '', platform: '' });
+    const d = ref(null), loading = ref(false), tab = ref('ret'), c1 = ref(), c2 = ref(), c3 = ref();
+    const sp = reactive({ day: new Date().toISOString().slice(0, 10), channel: '', campaign: '', cost: null, installs: null, note: '', bulk: '' });
+    async function load() {
+      loading.value = true;
+      try { d.value = await api('growth', { query: { days: f.days, channel: f.channel, platform: f.platform } }); await nextTick(); draw(); } finally { loading.value = false; }
+    }
+    function draw() {
+      const g = d.value; if (!g) return;
+      chart(c1.value, { tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : (v * 100).toFixed(1) + '%' }, grid: { left: 46, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: g.curve.map(x => 'D' + x.k) }, yAxis: { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }, series: [{ name: '留存率', type: 'line', smooth: false, connectNulls: true, areaStyle: { opacity: 0.12 }, data: g.curve.map(x => x.rate), itemStyle: { color: '#EE6F97' } }] });
+      chart(c2.value, { tooltip: { trigger: 'axis' }, legend: { data: ['DAU', 'WAU', 'MAU', '粘性 DAU/MAU'] }, grid: { left: 46, right: 46, top: 34, bottom: 28 }, xAxis: { type: 'category', data: g.stick.map(x => x.day.slice(5)) }, yAxis: [{ type: 'value' }, { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }], series: [{ name: 'DAU', type: 'line', data: g.stick.map(x => x.dau) }, { name: 'WAU', type: 'line', data: g.stick.map(x => x.wau) }, { name: 'MAU', type: 'line', data: g.stick.map(x => x.mau) }, { name: '粘性 DAU/MAU', type: 'line', yAxisIndex: 1, lineStyle: { type: 'dashed' }, data: g.stick.map(x => x.mau ? +(x.dau / x.mau).toFixed(4) : null) }] });
+      const ks = g.LTVK.filter(k => g.ltvAvg[k] != null);
+      chart(c3.value, { tooltip: { trigger: 'axis', valueFormatter: v => money(v) }, grid: { left: 56, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: ks.map(k => 'D' + k) }, yAxis: { type: 'value', axisLabel: { formatter: v => money(v) } }, series: [{ name: '人均累计收入 LTV', type: 'bar', data: ks.map(k => Math.round(g.ltvAvg[k] * 100) / 100), itemStyle: { color: '#7c6cf0' } }] });
+    }
+    async function addSpend() {
+      if (!sp.channel || sp.cost == null) return ElMessage.warning('请填渠道和花费');
+      await api('growth', { body: { op: 'spend_add', day: sp.day, channel: sp.channel.trim(), campaign: sp.campaign, cost: sp.cost, installs: sp.installs, note: sp.note } });
+      ElMessage.success('已保存'); sp.cost = null; sp.installs = null; sp.note = ''; load();
+    }
+    async function addBulk() {
+      const rows = sp.bulk.split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => l.split(/[,\t，]/).map(x => x.trim())).filter(a => /^\d{4}-\d{2}-\d{2}$/.test(a[0])).map(a => ({ day: a[0], channel: a[1], cost: Number(a[2]), campaign: a[3] || '', installs: Number(a[4]) || undefined }));
+      if (!rows.length) return ElMessage.warning('没有读到有效的行，格式：日期,渠道,花费,广告系列(可空),安装数(可空)');
+      const j = await api('growth', { body: { op: 'spend_add', rows } }); ElMessage.success('已导入 ' + j.n + ' 行'); sp.bulk = ''; load();
+    }
+    async function delSpend(id) { await ElMessageBox.confirm('删除这条花费记录？', '删除', { type: 'warning' }); await api('growth', { body: { op: 'spend_del', id } }); load(); }
+    const retCell = (r, k) => r.ret[k] == null ? null : (r.n ? r.ret[k] / r.n : null);
+    async function onTab() { await nextTick(); setTimeout(() => { draw(); [c1, c2, c3].forEach(c => { try { const i = c.value && echarts.getInstanceByDom(c.value); if (i) i.resize(); } catch (_) {} }); }, 60); }
+    onMounted(load);
+    return { f, d, loading, tab, c1, c2, c3, sp, load, onTab, addSpend, addBulk, delSpend, retCell, pct, heat, money, chName, fmt };
+  },
+  template: `<div v-loading="loading">
+    <div class="panel"><div class="toolbar" style="margin:0">
+      <el-radio-group v-model="f.days" @change="load"><el-radio-button :value="14">14 天</el-radio-button><el-radio-button :value="30">30 天</el-radio-button><el-radio-button :value="60">60 天</el-radio-button><el-radio-button :value="90">90 天</el-radio-button><el-radio-button :value="180">180 天</el-radio-button></el-radio-group>
+      <el-select v-model="f.channel" placeholder="全部渠道" clearable style="width:200px" @change="load"><el-option v-for="(n,c) in (d&&d.channels||{})" :key="c" :label="chName(c)+' ('+n+')'" :value="c" /></el-select>
+      <el-select v-model="f.platform" placeholder="全部平台" clearable style="width:150px" @change="load"><el-option v-for="(n,p) in (d&&d.platforms||{})" :key="p" :label="p+' ('+n+')'" :value="p" /></el-select>
+      <el-button @click="load">刷新</el-button><span class="muted" v-if="d">{{d.from}} ~ {{d.today}} 注册的用户</span></div></div>
+    <template v-if="d">
+    <div class="kpis">
+      <div class="kpi"><div class="l">新增用户</div><div class="v">{{d.kpi.new_users}}</div><div class="s">已归因渠道 {{d.kpi.attributed}}</div></div>
+      <div class="kpi"><div class="l">次日留存 D1</div><div class="v">{{pct(d.kpi.d1)}}</div><div class="s">7 日 {{pct(d.kpi.d7)}} · 30 日 {{pct(d.kpi.d30)}}</div></div>
+      <div class="kpi"><div class="l">DAU / MAU 粘性</div><div class="v">{{pct(d.kpi.stickiness)}}</div><div class="s">今日 DAU {{d.kpi.dau}} · MAU {{d.kpi.mau}}</div></div>
+      <div class="kpi"><div class="l">期间收入</div><div class="v">{{money(d.kpi.revenue)}}</div><div class="s">ARPU（期间收入 / MAU）{{d.kpi.arpu==null?'—':money(d.kpi.arpu)}}</div></div>
+      <div class="kpi"><div class="l">新用户付费率</div><div class="v">{{pct(d.kpi.pay_rate)}}</div><div class="s">付费 {{d.kpi.cohort_payers}} 人 · ARPPU {{d.kpi.arppu==null?'—':money(d.kpi.arppu)}}</div></div>
+      <div class="kpi"><div class="l">LTV（人均）</div><div class="v">{{d.kpi.ltv7==null?'—':money(d.kpi.ltv7)}}</div><div class="s">7 日 · 30 日 {{d.kpi.ltv30==null?'—':money(d.kpi.ltv30)}}</div></div>
+      <div class="kpi"><div class="l">投放花费</div><div class="v">{{money(d.kpi.spend)}}</div><div class="s">投放带来 {{d.kpi.paid_users||0}} 人 · CPI {{d.kpi.cpi==null?'—':money(d.kpi.cpi)}}</div></div>
+      <div class="kpi"><div class="l">ROAS 7 日 / ROI</div><div class="v">{{pct(d.kpi.roas7)}}</div><div class="s">ROI（至今，只算投放渠道）{{pct(d.kpi.roi)}}</div></div>
+    </div>
+    <el-tabs v-model="tab" class="panel" @tab-change="onTab">
+      <el-tab-pane label="留存分析" name="ret">
+        <div class="grid2"><div><h3>平均留存曲线（D1 ~ D30）</h3><div ref="c1" style="height:260px"></div></div><div><h3>活跃与粘性</h3><div ref="c2" style="height:260px"></div></div></div>
+        <h3>按天留存矩阵 <span class="muted" style="font-weight:400">第 N 日当天又回来的比例；灰色 = 还没到那一天</span></h3>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册日</th><th>新增</th><th v-for="k in d.KS" :key="k">D{{k}}</th></tr></thead>
+          <tbody><tr v-for="r in d.cohorts" :key="r.day"><td class="mono">{{r.day}}</td><td>{{r.n}}</td><td v-for="k in d.KS" :key="k" :style="heat(retCell(r,k))" :class="{na:retCell(r,k)==null}">{{retCell(r,k)==null?'':pct(retCell(r,k))}}</td></tr>
+          <tr class="avg"><td>加权平均</td><td>{{d.kpi.new_users}}</td><td v-for="k in d.KS" :key="k">{{pct(d.curve[k-1].rate)}}</td></tr></tbody></table></div>
+        <h3 style="margin-top:16px">按周留存矩阵 <span class="muted" style="font-weight:400">注册那一周为第 0 周</span></h3>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册周（周一）</th><th>新增</th><th v-for="k in 9" :key="k">W{{k-1}}</th></tr></thead>
+          <tbody><tr v-for="w in d.weeks" :key="w.week"><td class="mono">{{w.week}}</td><td>{{w.n}}</td><td v-for="(v,k) in w.ret" :key="k" :style="heat(v==null||!w.n?null:v/w.n)" :class="{na:v==null}">{{v==null||!w.n?'':pct(v/w.n)}}</td></tr></tbody></table></div>
+      </el-tab-pane>
+      <el-tab-pane label="付费与 LTV" name="ltv">
+        <div class="grid2"><div><h3>人均累计收入（LTV 曲线）</h3><div ref="c3" style="height:260px"></div></div>
+          <div><h3>口径</h3><p class="muted" style="line-height:1.8">LTV(N) = 该批用户注册后第 0 ~ N 天的付费总额 ÷ 批次人数，只算已到第 N 天的批次。<br>付费率 = 注册后至今付过费的人 ÷ 新增；ARPPU = 收入 ÷ 付费人数；ARPU = 期间收入 ÷ MAU。<br>只算充值订单（已支付、非测试单）；广告变现收入不在数据库里，没有计入。</p></div></div>
+        <div style="overflow-x:auto"><table class="gt"><thead><tr><th>注册日</th><th>新增</th><th>付费人数</th><th>累计收入</th><th v-for="k in d.LTVK" :key="k">LTV D{{k}}</th></tr></thead>
+          <tbody><tr v-for="r in d.cohorts" :key="r.day"><td class="mono">{{r.day}}</td><td>{{r.n}}</td><td>{{r.payers}}</td><td>{{money(r.cents)}}</td><td v-for="k in d.LTVK" :key="k" :class="{na:r.ltv[k]==null}">{{r.ltv[k]==null||!r.n?'':money(r.ltv[k]/r.n)}}</td></tr>
+          <tr class="avg"><td>加权平均</td><td></td><td></td><td></td><td v-for="k in d.LTVK" :key="k">{{d.ltvAvg[k]==null?'—':money(d.ltvAvg[k])}}</td></tr></tbody></table></div>
+      </el-tab-pane>
+      <el-tab-pane label="渠道 ROI" name="roi">
+        <h3>渠道对比 <span class="muted" style="font-weight:400">同一时间段注册的用户；花费来自下方「投放花费」录入</span></h3>
+        <el-table :data="d.byChannel" size="small" border>
+          <el-table-column label="渠道" min-width="150" fixed><template #default="{row}">{{chName(row.channel)}}</template></el-table-column>
+          <el-table-column prop="n" label="新增" width="70" />
+          <el-table-column label="花费" width="90"><template #default="{row}">{{row.spend?money(row.spend):'—'}}</template></el-table-column>
+          <el-table-column label="CPI" width="80"><template #default="{row}">{{row.cpi==null?'—':money(row.cpi)}}</template></el-table-column>
+          <el-table-column label="D1" width="70"><template #default="{row}">{{pct(row.r1)}}</template></el-table-column>
+          <el-table-column label="D7" width="70"><template #default="{row}">{{pct(row.r7)}}</template></el-table-column>
+          <el-table-column label="D30" width="70"><template #default="{row}">{{pct(row.r30)}}</template></el-table-column>
+          <el-table-column label="付费率" width="80"><template #default="{row}">{{pct(row.payRate)}}</template></el-table-column>
+          <el-table-column label="单付费成本" width="96"><template #default="{row}">{{row.cpp==null?'—':money(row.cpp)}}</template></el-table-column>
+          <el-table-column label="收入 至今" width="96"><template #default="{row}">{{money(row.rev)}}</template></el-table-column>
+          <el-table-column label="ROAS D0" width="86"><template #default="{row}">{{pct(row.roas0)}}</template></el-table-column>
+          <el-table-column label="ROAS D7" width="86"><template #default="{row}">{{pct(row.roas7)}}</template></el-table-column>
+          <el-table-column label="ROAS D30" width="90"><template #default="{row}">{{pct(row.roas30)}}</template></el-table-column>
+          <el-table-column label="ROI 至今" width="86"><template #default="{row}"><span :style="{color:row.roi==null?'':row.roi>=0?'#67c23a':'#f56c6c'}">{{pct(row.roi)}}</span></template></el-table-column>
+          <el-table-column label="回本" width="80"><template #default="{row}">{{row.payback==null?(row.spend?'未回本':'—'):'第 '+row.payback+' 天'}}</template></el-table-column>
+        </el-table>
+        <h3 style="margin-top:16px">每天的投放 ROI <span class="muted" style="font-weight:400">当天花费 ↔ 当天新增用户后来带来的收入</span></h3>
+        <el-table :data="d.roiDays" size="small" max-height="420">
+          <el-table-column prop="day" label="日期" width="110" /><el-table-column label="花费" width="90"><template #default="{row}">{{row.spend?money(row.spend):'—'}}</template></el-table-column>
+          <el-table-column prop="n" label="新增" width="70" /><el-table-column label="CPI" width="80"><template #default="{row}">{{row.cpi==null?'—':money(row.cpi)}}</template></el-table-column>
+          <el-table-column label="D1" width="70"><template #default="{row}">{{pct(row.r1)}}</template></el-table-column><el-table-column label="D7" width="70"><template #default="{row}">{{pct(row.r7)}}</template></el-table-column>
+          <el-table-column label="收入 D0" width="90"><template #default="{row}">{{row.rev0==null?'—':money(row.rev0)}}</template></el-table-column><el-table-column label="收入 D7" width="90"><template #default="{row}">{{row.rev7==null?'—':money(row.rev7)}}</template></el-table-column>
+          <el-table-column label="收入 至今" width="90"><template #default="{row}">{{money(row.rev)}}</template></el-table-column><el-table-column label="ROAS D7" width="86"><template #default="{row}">{{pct(row.roas7)}}</template></el-table-column>
+          <el-table-column label="ROI 至今"><template #default="{row}"><span :style="{color:row.roi==null?'':row.roi>=0?'#67c23a':'#f56c6c'}">{{pct(row.roi)}}</span></template></el-table-column>
+        </el-table>
+      </el-tab-pane>
+      <el-tab-pane label="投放花费录入" name="spend">
+        <p class="muted">每个渠道每天花了多少钱（美元）。渠道名要和投放链接里的 <b>utm_source</b> 一样（例如 tiktok、google、meta），系统才能把花费和那个渠道带来的用户对上。同一天同一渠道同一广告系列重复录入会覆盖。</p>
+        <el-form inline><el-form-item label="日期"><el-date-picker v-model="sp.day" value-format="YYYY-MM-DD" type="date" style="width:150px" /></el-form-item>
+          <el-form-item label="渠道"><el-input v-model="sp.channel" placeholder="如 tiktok" style="width:130px" /></el-form-item>
+          <el-form-item label="广告系列"><el-input v-model="sp.campaign" placeholder="可空" style="width:130px" /></el-form-item>
+          <el-form-item label="花费 $"><el-input-number v-model="sp.cost" :min="0" :precision="2" style="width:130px" /></el-form-item>
+          <el-form-item label="平台安装数"><el-input-number v-model="sp.installs" :min="0" style="width:120px" /></el-form-item>
+          <el-form-item><el-button type="primary" @click="addSpend">保存</el-button></el-form-item></el-form>
+        <el-collapse><el-collapse-item title="批量导入（从广告后台导出后粘贴）"><el-input v-model="sp.bulk" type="textarea" :rows="5" placeholder="每行一条：日期,渠道,花费,广告系列(可空),安装数(可空)&#10;2026-12-01,tiktok,120.50,冬季拉新,340" /><el-button style="margin-top:8px" type="primary" @click="addBulk">导入</el-button></el-collapse-item></el-collapse>
+        <el-table :data="d.spend" size="small" style="margin-top:10px" max-height="400"><el-table-column prop="day" label="日期" width="110" /><el-table-column prop="channel" label="渠道" width="120" /><el-table-column prop="campaign" label="广告系列" /><el-table-column label="花费" width="100"><template #default="{row}">{{money(row.cents)}}</template></el-table-column><el-table-column prop="installs" label="平台安装数" width="100" /><el-table-column prop="by" label="录入人" width="100" /><el-table-column width="80"><template #default="{row}"><el-button size="small" type="danger" text @click="delSpend(row.id)">删除</el-button></template></el-table-column></el-table>
+      </el-tab-pane>
+      <el-tab-pane label="口径说明" name="help"><div class="muted" style="line-height:1.9">
+        <p><b>第 N 日留存（经典口径）</b>：第 0 天注册的用户里，第 N 天当天又打开了 App 的比例。还没到第 N 天的批次不计入（表里显示灰色），所以最近几天的 D7、D30 是空的。行业里常说的次日留存 = D1。</p>
+        <p><b>周留存</b>：按注册周分批，第 K 周内只要回来过一次就算留存。</p>
+        <p><b>粘性</b>：DAU ÷ MAU，越高说明用户越常回来（一般社交 / 内容类 20% 以上算不错）。</p>
+        <p><b>渠道归因</b>：用户第一次打开时记下来源 —— 投放链接上的 utm_source 最优先，其次是广告点击 id（gclid=google、fbclid=meta、ttclid=tiktok），再其次是来源网站（搜索引擎、社交平台、其他网站），都没有就是「直接访问」。这个记录从本次上线开始有，之前注册的用户归到「未知」。</p>
+        <p><b>CPI</b> = 花费 ÷ 新增；<b>ROAS DN</b> = 该批用户注册后 0~N 天的收入 ÷ 花费；<b>ROI</b> = (收入 − 花费) ÷ 花费；<b>回本</b> = 累计收入第一次 ≥ 花费是注册后第几天。</p>
+        <p>投放链接示例：<span class="mono">https://miru.plus/?utm_source=tiktok&amp;utm_campaign=winter01</span></p>
+      </div></el-tab-pane>
+    </el-tabs>
+    </template>
+  </div>`,
+};
+
+const Creators = {
+  setup() {
+    const f = reactive({ q: '', sort: 'last' });
+    const { st, load } = usePaged('creators', f);
+    const det = ref(null), drawer = ref(false);
+    async function open(row) { det.value = Object.assign({ row }, await api('creator', { query: { id: row.id } })); lvf.lv = det.value.level && det.value.level.manual ? det.value.level.lv : ''; lvf.note = ''; drawer.value = true; }
+    const lvf = reactive({ lv: '', note: '' });
+    async function setLv() { if (lvf.lv && !lvf.note.trim()) return ElMessage.warning('请写一下原因（签约 / 违规 / 年度评选…）'); await api('creator', { body: { id: det.value.row.id, lv: lvf.lv || null, note: lvf.note } }); ElMessage.success(lvf.lv ? '已手动设为 Lv' + lvf.lv : '已恢复自动计算'); await open(det.value.row); load(); }
+    function goWorks(row) { location.hash = 'works'; setTimeout(() => { try { const i = document.querySelector('.panel .toolbar input'); if (i) { i.value = row.id; i.dispatchEvent(new Event('input')); } } catch (_) {} }, 400); }
+    onMounted(() => load());
+    return { f, st, load, det, drawer, open, goWorks, lvf, setLv, L, fmt, tagType };
+  },
+  template: `<div class="panel">
+    <div class="toolbar"><el-input v-model="f.q" placeholder="作者名 / 用户 ID" clearable style="width:240px" @keyup.enter="load(1)" @clear="load(1)" />
+      <el-select v-model="f.sort" style="width:140px" @change="load(1)"><el-option label="最近活跃" value="last" /><el-option label="总播放" value="plays" /><el-option label="粉丝数" value="followers" /><el-option label="作品数" value="works" /></el-select>
+      <el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 位创作者 · 和前台「创作者主页」同一套数据</span></div>
+    <el-table :data="st.rows" v-loading="st.loading" stripe>
+      <el-table-column label="创作者" min-width="200"><template #default="{row}"><b>{{row.name||'(未命名)'}}</b><div class="muted mono">{{row.id}}</div></template></el-table-column>
+      <el-table-column label="作品" width="190"><template #default="{row}">{{row.works}} 部 · 上线 {{row.live}}<span v-if="row.pending" style="color:#e6a23c"> · 待审 {{row.pending}}</span><span v-if="row.sims"> · 🎲 {{row.sims}}</span></template></el-table-column>
+      <el-table-column label="数据" width="200"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · 粉丝 {{row.followers}}<span v-if="row.reports" style="color:#f56c6c"> · ⚑ {{row.reports}}</span></template></el-table-column>
+      <el-table-column label="等级" width="150"><template #default="{row}"><span v-if="row.level">{{row.level.icon}} Lv{{row.level.lv}} {{row.level.zh}} <el-tag v-if="row.level.manual" size="small" type="warning">手动</el-tag></span><div class="muted" v-if="row.level">创作值 {{row.level.xp}}<span v-if="row.level.blocked"> · 卡在：{{row.level.blocked.need&&row.level.blocked.need.zh}}</span></div></template></el-table-column>
+      <el-table-column label="推荐" width="70" prop="featured" />
+      <el-table-column label="最近更新" width="170" :formatter="r=>fmt(r.last)" />
+      <el-table-column label="操作" width="160" fixed="right"><template #default="{row}"><el-button size="small" @click="open(row)">详情</el-button><el-button size="small" @click="goWorks(row)">看作品</el-button></template></el-table-column>
+    </el-table>
+    <div class="pager"><el-pagination background layout="total, prev, pager, next" :total="st.total" v-model:current-page="st.page" :page-size="st.size" @current-change="load()" /></div>
+  </div>
+  <el-drawer v-model="drawer" size="55%" :title="det&&('创作者 · '+(det.row.name||''))">
+    <template v-if="det">
+      <el-descriptions :column="2" border size="small">
+        <el-descriptions-item label="用户 ID"><span class="mono">{{det.row.id}}</span></el-descriptions-item>
+        <el-descriptions-item label="账号">{{(det.user&&(det.user.email||det.user.name))||'—'}} <el-tag v-if="det.user&&det.user.status&&det.user.status!=='active'" size="small" type="danger">{{det.user.status}}</el-tag></el-descriptions-item>
+        <el-descriptions-item label="粉丝 / 关注">{{det.counts.followers||0}} / {{det.counts.following||0}}</el-descriptions-item>
+        <el-descriptions-item label="总播放 / 点赞">{{det.row.plays}} / {{det.row.likes}}</el-descriptions-item>
+        <el-descriptions-item label="注册">{{det.user?fmt(det.user.created_at):'—'}}</el-descriptions-item>
+        <el-descriptions-item label="最近在线">{{det.user?fmt(det.user.last_seen):'—'}}</el-descriptions-item>
+      </el-descriptions>
+      <h4>创作者等级</h4>
+      <div v-if="det.level" style="line-height:1.9">
+        <b style="font-size:16px">{{det.level.icon}} Lv{{det.level.lv}} {{det.level.zh}}</b> <el-tag v-if="det.level.manual" size="small" type="warning">手动指定</el-tag>
+        <span class="muted"> · 创作值 {{det.level.xp}}<span v-if="det.level.next"> · 下一级 {{det.level.next.icon}} {{det.level.next.zh}} 需 {{det.level.next.xp}}<span v-if="det.level.next.need">，且 {{det.level.next.need.zh}}</span></span></span>
+        <div class="muted" v-if="det.level.stats">上线 {{det.level.stats.live||0}} 部 · 精选 {{det.level.stats.featured||0}} · 读者（去重）{{det.level.stats.readers||0}} + 旧播放 {{det.level.stats.legacy||0}} · 赞 {{det.level.stats.likes||0}} · 粉丝 {{det.level.stats.followers||0}} · 单部最多读者 {{det.level.stats.topReaders||0}}</div>
+        <div class="muted" v-if="det.profile">主页简介：{{det.profile.bio||'—'}}</div>
+        <div v-if="det.chat" style="margin-top:4px">💰 分成：AI 对话 {{Math.round(det.chat.rate*100)}}%（该作者作品里玩家对话花费 {{det.chat.gross}} 钻 · {{det.chat.players}} 位玩家 · 已发 {{det.chat.paid}} 钻）· 彩蛋 50%（已发 {{det.chat.eggPaid}} 钻）</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><el-select v-model="lvf.lv" style="width:200px"><el-option label="自动计算" value="" /><el-option v-for="x in det.levels" :key="x.lv" :label="x.icon+' Lv'+x.lv+' '+x.zh" :value="x.lv" /></el-select><el-input v-model="lvf.note" placeholder="原因（会记进操作日志）" style="width:260px" /><el-button type="primary" @click="setLv">保存</el-button></div>
+      </div>
+      <h4>作品（{{det.works.length}}）</h4>
+      <el-table :data="det.works" size="small"><el-table-column label="标题"><template #default="{row}">{{row.title}} <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲</el-tag> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag></template></el-table-column><el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column><el-table-column label="数据" width="160"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · ⚑ {{row.reports}}</template></el-table-column><el-table-column label="更新" width="160" :formatter="r=>fmt(r.updated_at)" /></el-table>
+      <h4>最近的粉丝（{{det.followers.length}}）</h4>
+      <el-table v-if="det.followers.length" :data="det.followers" size="small"><el-table-column label="用户"><template #default="{row}">{{row.name||'—'}} <span class="muted mono">{{row.user_id}}</span></template></el-table-column><el-table-column label="关注时间" width="170" :formatter="r=>fmt(r.at)" /></el-table>
+      <el-empty v-else description="还没有粉丝" :image-size="50" />
+    </template>
+  </el-drawer>`,
+};
+
 const Works = {
   setup() {
-    const f = reactive({ status: 'pending', q: '', reported: '' });
+    const f = reactive({ status: 'pending', q: '', reported: '', kind: '' });
     const { st, load } = usePaged('works', f);
     const det = ref(null), drawer = ref(false);
     async function open(id) { det.value = await api('work', { query: { id } }); drawer.value = true; }
     async function act(op, id, needReason) { id = id || det.value.work.id; let reason = ''; if (needReason) reason = await promptText(op === 'reject' ? '驳回作品' : op === 'takedown' ? '下架作品' : '删除作品', '原因（会展示给作者）'); else if (op === 'delete') await ElMessageBox.confirm('删除后无法恢复，确定？', '删除作品', { type: 'error' }); await api('work', { body: { id, op, reason } }); ElMessage.success('已完成'); if (drawer.value && op !== 'delete') await open(id); else drawer.value = false; load(); window.__refreshBadges && window.__refreshBadges(); }
-    function setTab(s) { f.status = s === 'reported' ? '' : s; f.reported = s === 'reported' ? '1' : ''; load(1); }
+    function setTab(s) { f.status = (s === 'reported' || s === 'sim') ? '' : s; f.reported = s === 'reported' ? '1' : ''; f.kind = s === 'sim' ? 'sim' : ''; load(1); }
     const tabv = ref('pending');
+    const sim = computed(() => { const p = det.value && det.value.work.pack, s = p && p.sim; if (!s || s.kind !== 'sim') return null; const nm = a => (a || []).map(x => x && (x.k || x.name || x.n)).filter(Boolean); return { rules: String(s.rules || '').slice(0, 600), lore: (s.lore || []).length, loreAlways: (s.lore || []).filter(x => x.always).length, stats: (s.stats || []).map(x => x.k + (x.max ? ' (' + (x.min || 0) + '–' + x.max + ', 初始 ' + x.v + ')' : ' (初始 ' + x.v + ')')), ptext: nm(s.ptext), items: (s.items || []).map(x => x.n + '×' + x.c), chars: (s.chars || []).map(x => x.name + (x.appear === false ? '（后登场）' : '')), cattrs: nm(s.cattrs), rels: nm(s.rels), triggers: (s.triggers || []).map(x => ({ name: x.name || '(未命名)', conds: (x.conds || []).map(c => (c.t || '') + ' ' + (c.a || '') + ' ' + (c.op || '') + ' ' + (c.v || '')).join(' 且 '), story: String(x.story || '').slice(0, 160), extra: [x.stat, x.give && ('获得 ' + x.give), x.img && '换画面', x.repeat && '可重复'].filter(Boolean).join(' · ') })), daily: (s.events || []).length, profile: (s.profile && s.profile.on !== false) ? (s.profile.fields || []).map(f => f.name + (f.kind === 'pick' ? '（选：' + f.options + '）' : '')) : [], cmds: s.cmds || [], opts: (s.opts || []).map(o => o.cmd), world: Object.keys(s.world || {}).filter(k => s.world[k] === true), rhythm: s.rhythm || '' }; });
     const chapters = computed(() => { const p = det.value && det.value.work.pack; if (!p || !Array.isArray(p.chapters)) return []; return p.chapters.map((c, i) => { const t = c.t ? (c.t.zh || c.t.en || c.t) : (c.title || ''); const beats = (c.beats && (c.beats.zh || c.beats.en || c.beats)) || []; return { i: i + 1, t: typeof t === 'string' ? t : JSON.stringify(t), n: Array.isArray(beats) ? beats.length : 0, lines: (Array.isArray(beats) ? beats : []).slice(0, 6).map(b => typeof b === 'string' ? b : Array.isArray(b) ? b.join(' ') : JSON.stringify(b)).map(s => s.slice(0, 120)), choices: (c.choices || []).map(x => x.t ? (x.t.zh || x.t.en || x.t) : x.k) }; }); });
     onMounted(() => load());
-    return { f, st, load, det, drawer, open, act, setTab, tabv, chapters, L, fmt, tagType, size };
+    return { f, st, load, det, drawer, open, act, setTab, tabv, chapters, sim, L, fmt, tagType, size };
   },
   template: `<div class="panel">
-    <el-tabs v-model="tabv" @tab-change="setTab"><el-tab-pane label="待审核" name="pending" /><el-tab-pane label="已上线" name="live" /><el-tab-pane label="被举报" name="reported" /><el-tab-pane label="已驳回" name="rejected" /><el-tab-pane label="已下架" name="takedown" /><el-tab-pane label="全部" name="" /></el-tabs>
+    <el-tabs v-model="tabv" @tab-change="setTab"><el-tab-pane label="待审核" name="pending" /><el-tab-pane label="已上线" name="live" /><el-tab-pane label="被举报" name="reported" /><el-tab-pane label="🎲 模拟器" name="sim" /><el-tab-pane label="已驳回" name="rejected" /><el-tab-pane label="已下架" name="takedown" /><el-tab-pane label="全部" name="" /></el-tabs>
     <div class="toolbar"><el-input v-model="f.q" placeholder="标题 / 作者 / ID" clearable style="width:260px" @keyup.enter="load(1)" @clear="load(1)" /><el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 部</span></div>
     <el-table :data="st.rows" v-loading="st.loading" stripe>
-      <el-table-column label="作品" min-width="240"><template #default="{row}"><div><b>{{row.title||'(无标题)'}}</b> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag></div><div class="muted">{{row.hook}}</div></template></el-table-column>
-      <el-table-column prop="author_name" label="作者" width="120" />
+      <el-table-column label="作品" min-width="240"><template #default="{row}"><div><b>{{row.title||'(无标题)'}}</b> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag> <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲 模拟器</el-tag></div><div class="muted">{{row.hook}}</div></template></el-table-column>
+      <el-table-column label="作者" width="140"><template #default="{row}">{{row.author_name}}<div class="muted" v-if="row.author_lv&&row.author_lv>1">Lv{{row.author_lv}}<span v-if="row.author_lv>=4" style="color:#e6a23c"> · 优先审核</span></div></template></el-table-column>
       <el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column>
       <el-table-column label="自动检查" width="150"><template #default="{row}"><span v-if="row.qa&&row.qa.err&&row.qa.err.length" style="color:#f56c6c">{{row.qa.err.length}} 个问题</span><span v-else-if="row.qa&&row.qa.warn&&row.qa.warn.length" style="color:#e6a23c">{{row.qa.warn.length}} 个提醒</span><span v-else style="color:#67c23a">通过</span></template></el-table-column>
       <el-table-column label="数据" width="150"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · <span :style="{color:row.reports?'#f56c6c':''}">⚑ {{row.reports}}</span></template></el-table-column>
@@ -449,6 +632,20 @@ const Works = {
         <el-descriptions-item label="审核人">{{det.work.reviewed_by||'—'}} {{det.work.reviewed_at?fmt(det.work.reviewed_at):''}}</el-descriptions-item>
         <el-descriptions-item label="数据">播放 {{det.work.plays}} · 点赞 {{det.work.likes}} · 举报 {{det.work.reports}}</el-descriptions-item>
       </el-descriptions>
+      <template v-if="sim"><h4>🎲 模拟器配置（作者在模拟器工坊里设计）</h4>
+        <el-descriptions :column="1" border size="small">
+          <el-descriptions-item label="核心设定"><div style="white-space:pre-wrap">{{sim.rules||'—'}}</div></el-descriptions-item>
+          <el-descriptions-item label="世界书">{{sim.lore}} 条（常驻 {{sim.loreAlways}}）· 每日事件 {{sim.daily}} 条 · 世界状态：{{sim.world.join(' / ')||'—'}} <span v-if="sim.rhythm" class="muted">· 节奏：{{sim.rhythm}}</span></el-descriptions-item>
+          <el-descriptions-item label="玩家属性">{{sim.stats.concat(sim.ptext).join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="开局物品">{{sim.items.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="预设角色">{{sim.chars.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="角色属性 / 关系">{{sim.cattrs.join('，')||'—'}} ／ {{sim.rels.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="开局建档">{{sim.profile.join('，')||'未启用'}}</el-descriptions-item>
+          <el-descriptions-item label="推进选项 / 快捷指令">{{sim.opts.join('，')||'默认'}} ／ {{sim.cmds.join('，')||'默认'}}</el-descriptions-item>
+        </el-descriptions>
+        <h4>事件规则（{{sim.triggers.length}}）</h4>
+        <el-table v-if="sim.triggers.length" :data="sim.triggers" size="small"><el-table-column prop="name" label="事件" width="140" /><el-table-column prop="conds" label="条件" width="220" /><el-table-column prop="story" label="剧情" /><el-table-column prop="extra" label="结算" width="180" /></el-table>
+      </template>
       <h4>章节内容（{{chapters.length}} 章）</h4>
       <div v-for="c in chapters" :key="c.i" class="chap"><b>第 {{c.i}} 章 · {{c.t}}</b> <span class="muted">{{c.n}} 段</span>
         <div v-for="(l,k) in c.lines" :key="k" class="beat">{{l}}</div><div v-if="c.n>6" class="muted">……</div>
@@ -800,9 +997,9 @@ const Config = {
     }
     async function probeQwen() { qw.value = { busy: true }; try { const [a, b, c] = await Promise.all([fetch(ADMIN_API_BASE + '/api/tts?ping=qwen&l=zh').then(r => r.json()), fetch(ADMIN_API_BASE + '/api/tts?ping=qwen&l=en&v=f1').then(r => r.json()), (async () => { const t0 = Date.now(); const r = await fetch(ADMIN_API_BASE + '/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ omni: { voice: 'm2', sys: '你在打电话，用一句话回答。', msgs: [{ role: 'user', text: '你好，在吗？' }], max: 60 } }) }); if (!r.ok) { const j = await r.json().catch(() => ({})); return { qwen: { ok: false, error: { message: (j.error && j.error.message || r.status) + ' ' + JSON.stringify(j.error && j.error.trace || '') } } }; } const txt = await r.text(); const n = (txt.match(/"data":"/g) || []).length; return { qwen: { ok: n > 0, ms: Date.now() - t0, provider: r.headers.get('X-MIRU-Provider'), said: (txt.match(/"transcript":"([^"]*)"/g) || []).map(x => x.slice(14, -1)).join('') } }; })()]); qw.value = { zh: a, en: b, call: c.qwen || c }; } catch (e) { qw.value = null; ElMessage.error('测试失败：' + e.message); } }
     /* 2026-11-24 Unity 激励广告回调密钥：在后台填，服务器从数据库读（不用登服务器改环境变量）。只回传「是否已设置」，不回传密钥本身。 */
-    const sec = reactive({ unity: '', set: false, at: '', gsa: '', gset: false, gat: '', pp: '', pset: false, pat: '', xk: '', xw: '', xkset: false, xwset: false, xmode: '', rk: '', rkset: false, ork: '', orkset: false, orm: '' });
-    async function loadSec() { try { const j = await api('secret'); sec.set = !!(j.unity_s2s && j.unity_s2s.set); sec.at = (j.unity_s2s && j.unity_s2s.at) || ''; sec.gset = !!(j.google_sa && j.google_sa.set); sec.gat = (j.google_sa && j.google_sa.at) || ''; sec.pset = !!(j.paypal && j.paypal.set); sec.pat = (j.paypal && j.paypal.at) || ''; sec.xkset = !!(j.xsolla_api && j.xsolla_api.set); sec.xwset = !!(j.xsolla_wh && j.xsolla_wh.set); sec.xmode = (j.xsolla_mode && j.xsolla_mode.value) || ''; sec.rkset = !!(j.runware && j.runware.set); sec.orkset = !!(j.openrouter && j.openrouter.set); sec.orm = (j.openrouter_model && j.openrouter_model.value) || ''; } catch (_) {} }
-    async function saveXs(name, val, msg) { val = String(val || '').trim(); if (!val) return ElMessage.warning('请先粘贴'); await api('secret', { body: { name, value: val } }); if (name === 'xsolla_api') sec.xk = ''; if (name === 'runware') sec.rk = ''; if (name === 'openrouter') sec.ork = ''; if (name === 'xsolla_wh') sec.xw = ''; ElMessage.success(msg || '已保存'); loadSec(); }
+    const sec = reactive({ unity: '', set: false, at: '', gsa: '', gset: false, gat: '', pp: '', pset: false, pat: '', xk: '', xw: '', xkset: false, xwset: false, npk: '', npi: '', npkset: false, npiset: false, xmode: '', rk: '', rkset: false, ork: '', orkset: false, orm: '' });
+    async function loadSec() { try { const j = await api('secret'); sec.set = !!(j.unity_s2s && j.unity_s2s.set); sec.at = (j.unity_s2s && j.unity_s2s.at) || ''; sec.gset = !!(j.google_sa && j.google_sa.set); sec.gat = (j.google_sa && j.google_sa.at) || ''; sec.pset = !!(j.paypal && j.paypal.set); sec.pat = (j.paypal && j.paypal.at) || ''; sec.xkset = !!(j.xsolla_api && j.xsolla_api.set); sec.xwset = !!(j.xsolla_wh && j.xsolla_wh.set); sec.xmode = (j.xsolla_mode && j.xsolla_mode.value) || ''; sec.npkset = !!(j.nowpay_api && j.nowpay_api.set); sec.npiset = !!(j.nowpay_ipn && j.nowpay_ipn.set); sec.rkset = !!(j.runware && j.runware.set); sec.orkset = !!(j.openrouter && j.openrouter.set); sec.orm = (j.openrouter_model && j.openrouter_model.value) || ''; } catch (_) {} }
+    async function saveXs(name, val, msg) { val = String(val || '').trim(); if (!val) return ElMessage.warning('请先粘贴'); await api('secret', { body: { name, value: val } }); if (name === 'xsolla_api') sec.xk = ''; if (name === 'runware') sec.rk = ''; if (name === 'openrouter') sec.ork = ''; if (name === 'xsolla_wh') sec.xw = ''; if (name === 'nowpay_api') sec.npk = ''; if (name === 'nowpay_ipn') sec.npi = ''; ElMessage.success(msg || '已保存'); loadSec(); }
     async function savePp() { const val = String(sec.pp || '').trim(); if (!/^[A-Za-z0-9_-]{20,200}$/.test(val)) return ElMessage.warning('请粘贴 PayPal 开发者后台里 Live 应用的 Secret'); await api('secret', { body: { name: 'paypal', value: val } }); sec.pp = ''; ElMessage.success('已保存，网页版 PayPal 充值已启用'); loadSec(); }
     async function saveGsa() { const val = String(sec.gsa || '').trim(); let o = null; try { o = JSON.parse(val); } catch (_) {} if (!o || !o.client_email || !o.private_key) return ElMessage.warning('请粘贴完整的服务账号 JSON 文件内容（里面要有 client_email 和 private_key）'); await api('secret', { body: { name: 'google_sa', value: val } }); sec.gsa = ''; ElMessage.success('已保存，Google Play 内购验单已启用'); loadSec(); }
     async function saveSec() { const val = String(sec.unity || '').trim(); if (!/^[0-9a-fA-F]{16,128}$/.test(val)) return ElMessage.warning('请粘贴 Unity 邮件里的密钥（一串字母数字）'); await api('secret', { body: { name: 'unity_s2s', value: val } }); sec.unity = ''; ElMessage.success('已保存，Unity 看完广告发钻已启用'); loadSec(); }
@@ -841,6 +1038,7 @@ const Config = {
     <div class="panel"><h3>Runware（AI 生成音乐 · ACE-Step 1.5 XL）</h3><p class="muted" style="margin:0 0 10px">专业版「⑥ 音乐」里的「AI 生成原创音乐」用这个。到 runware.ai 注册并充值，在控制台 API Keys 里新建一个 Key，复制粘到下面。密钥只存在服务器，页面上不会再显示。</p><el-form :inline="true"><el-form-item label="API Key"><el-input v-model="sec.rk" type="password" show-password placeholder="粘贴 Runware API Key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('runware', sec.rk, '已保存 Runware Key')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.rkset ? 'success' : 'info'">{{ sec.rkset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form></div>
     <div class="panel"><h3>OpenRouter（文字模型）</h3><p class="muted" style="margin:0 0 10px">填了 Key 以后，聊天、剧情、翻译等文字回复优先走 OpenRouter，出错时自动换回原来的模型。到 openrouter.ai → Keys 新建一个 Key（sk-or- 开头）粘到下面。模型默认 google/gemma-4-31b-it（Gemma 4 31B），可以改。保存后马上生效。密钥只存在服务器，页面上不会再显示。</p><el-form :inline="true"><el-form-item label="API Key"><el-input v-model="sec.ork" type="password" show-password placeholder="粘贴 OpenRouter API Key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('openrouter', sec.ork, '已保存 OpenRouter Key')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.orkset ? 'success' : 'info'">{{ sec.orkset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form><el-form :inline="true"><el-form-item label="模型"><el-input v-model="sec.orm" placeholder="google/gemma-4-31b-it" style="width:300px" /></el-form-item><el-form-item><el-button @click="saveXs('openrouter_model', sec.orm || 'google/gemma-4-31b-it', '已保存模型')">保存模型</el-button></el-form-item></el-form></div>
     <div class="panel"><h3>Xsolla 艾克索拉（网页版充值）</h3><p class="muted" style="margin:0 0 10px">Xsolla 发布商后台 → 项目 MIRU → 项目设置：①「API密钥」里新建一个密钥，复制粘到下面「API Key」；②「Webhook」里服务器地址填 <b>https://miru.plus/api/wallet?r=xsolla</b>，添加并启用 Secret key，复制粘到下面「Webhook 密钥」。先切到「沙盒」测试（不收真钱），和 Xsolla 签完协议后再切到「正式」。密钥只存在服务器，页面上不会再显示。</p><el-form :inline="true"><el-form-item label="API Key"><el-input v-model="sec.xk" type="password" show-password placeholder="粘贴 API Key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('xsolla_api', sec.xk, '已保存 API Key')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.xkset ? 'success' : 'info'">{{ sec.xkset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form><el-form :inline="true"><el-form-item label="Webhook 密钥"><el-input v-model="sec.xw" type="password" show-password placeholder="粘贴 Webhook Secret key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('xsolla_wh', sec.xw, '已保存 Webhook 密钥')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.xwset ? 'success' : 'info'">{{ sec.xwset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form><el-form :inline="true"><el-form-item label="模式"><el-tag :type="sec.xmode === 'sandbox' ? 'warning' : 'success'">{{ sec.xmode === 'sandbox' ? '沙盒（测试，不收真钱）' : '正式' }}</el-tag></el-form-item><el-form-item><el-button @click="saveXs('xsolla_mode', 'sandbox', '已切到沙盒模式')">切到沙盒</el-button><el-button type="danger" plain @click="saveXs('xsolla_mode', 'live', '已切到正式模式')">切到正式</el-button></el-form-item></el-form></div>
+    <div class="panel"><h3>NOWPayments（网页版充值 · 加密货币）</h3><p class="muted" style="margin:0 0 10px">NOWPayments 后台 → Settings → Payments → API keys：新建一个 API Key，复制粘到下面；同一页「Instant payment notifications」里生成 IPN secret key，粘到下面「IPN 密钥」（回调地址程序会自动带上：<b>https://miru.plus/api/nowpay?r=ipn</b>）。保存后网页版点钻石包会多一个「加密货币支付」选项（USDT / BTC / ETH 等），付款确认完成后服务器向 NOWPayments 核实才发钻。密钥只存在服务器，页面上不会再显示。</p><el-form :inline="true"><el-form-item label="API Key"><el-input v-model="sec.npk" type="password" show-password placeholder="粘贴 API Key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('nowpay_api', sec.npk, '已保存 API Key')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.npkset ? 'success' : 'info'">{{ sec.npkset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form><el-form :inline="true"><el-form-item label="IPN 密钥"><el-input v-model="sec.npi" type="password" show-password placeholder="粘贴 IPN secret key" style="width:300px" /></el-form-item><el-form-item><el-button type="primary" @click="saveXs('nowpay_ipn', sec.npi, '已保存 IPN 密钥')">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.npiset ? 'success' : 'info'">{{ sec.npiset ? '已设置' : '未设置' }}</el-tag></el-form-item></el-form></div>
     <div class="panel" v-if="false"><h3>PayPal（网页版充值）</h3><p class="muted" style="margin:0 0 10px">PayPal 开发者后台 → Apps &amp; Credentials → Live → MIRU Web Checkout → Secret key 1，点眼睛图标显示后复制，粘到下面并保存。保存后网页版点钻石包会弹出 PayPal 付款（PayPal 余额 / 银行卡），服务器确认收款后才发钻。密钥只存在服务器，页面上不会再显示。</p><el-form :inline="true"><el-form-item label="Secret"><el-input v-model="sec.pp" type="password" show-password placeholder="粘贴 Secret" style="width:360px" /></el-form-item><el-form-item><el-button type="primary" @click="savePp">保存</el-button></el-form-item><el-form-item><el-tag :type="sec.pset ? 'success' : 'info'">{{ sec.pset ? ('已设置' + (sec.pat ? ' · ' + fmt(sec.pat) : '')) : '未设置' }}</el-tag></el-form-item></el-form></div>
     <div class="panel"><h3>Google Play 内购（安卓 App 充值）</h3><p class="muted" style="margin:0 0 10px">把 Google Cloud 服务账号的 JSON 密钥文件内容整段粘到下面并保存（这个服务账号要先在 Play Console「用户和权限」里加进来，给「查看财务数据、管理订单」权限）。保存后安卓 App 里的充值就能验单发钻。密钥只存在服务器，页面上不会再显示。</p><el-input v-model="sec.gsa" type="textarea" :rows="4" placeholder='{"type": "service_account", "client_email": "…", "private_key": "…"}' style="max-width:640px" /><div style="margin-top:8px;display:flex;gap:10px;align-items:center"><el-button type="primary" @click="saveGsa">保存</el-button><el-tag :type="sec.gset ? 'success' : 'info'">{{ sec.gset ? ('已设置' + (sec.gat ? ' · ' + fmt(sec.gat) : '')) : '未设置' }}</el-tag></div></div>
     <div class="panel"><h3>新用户与钻石</h3><el-form label-width="160px" style="max-width:640px">
@@ -1650,7 +1848,7 @@ const app = createApp({
     const route = ref((location.hash || '#dashboard').slice(1)), collapsed = ref(window.innerWidth < 900), busy = ref(false), reloadKey = ref(0);
     const lf = reactive({ username: '', password: '' }), pwDlg = ref(false), mustPw = ref(false), pw = reactive({ old: '', password: '' }), badge = reactive({ works: 0, assets: 0, reports: 0 });
     const payTest = ref(false); window.__payTest = payTest;
-    const titles = { dashboard: '数据看板', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
+    const titles = { dashboard: '数据看板', growth: '留存与 ROI 分析', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', creators: '创作者', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
     function go(k) { route.value = k; location.hash = k; }
     window.addEventListener('hashchange', () => { route.value = (location.hash || '#dashboard').slice(1); });
     async function login() {
@@ -1658,7 +1856,7 @@ const app = createApp({
       try { const j = await api('login', { body: { username: lf.username, password: lf.password } }); S.token = j.token; S.me = j.admin; S.perms = j.perms; localStorage.setItem('miru_admin_tok', j.token); localStorage.setItem('miru_admin_me', JSON.stringify(j.admin)); localStorage.setItem('miru_admin_perms', JSON.stringify(j.perms)); lf.password = ''; ElMessage.success('欢迎，' + (j.admin.name || j.admin.username)); if (!titles[route.value] || !can(permOf(route.value))) go(firstPage()); if (j.must_change) needPw(j); else refreshBadges(); }
       catch (_) {} finally { busy.value = false; }
     }
-    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', users: 'users', works: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
+    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', growth: 'orders', users: 'users', works: 'works', creators: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
     const firstPage = () => Object.keys(titles).find(k => can(permOf(k))) || 'dashboard';
     async function refreshBadges() { try { if (!can('dashboard')) return; const j = await api('dashboard'); badge.works = j.kpi.works_pending; badge.assets = j.kpi.assets_review; badge.reports = j.kpi.reports_open; payTest.value = j.payTest; } catch (_) {} }
     window.__refreshBadges = refreshBadges;
@@ -1673,7 +1871,7 @@ const app = createApp({
 });
 app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
 for (const [k, c] of Object.entries(ElementPlusIconsVue)) app.component(k, c);
-Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, users: Users, works: Works, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
+Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, growth: Growth, users: Users, works: Works, creators: Creators, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
 app.mount('#app');
 </script>
 </body>

@@ -69,6 +69,7 @@ parts.extend(["app170_boothui.js"])   # 2026-11-29 拍贴机首页重做（搜�
 parts.extend(["app171_boothai.js"])   # 2026-11-29 拍贴机 AI 合照照着示例姿势生成（多图）+ 女性角色用 GL 示例 + 可加入自己的照片
 parts.extend(["app172_discall.js"])   # 2026-11-29 发现页加「全部作品」排：没进 discover.json 的新剧也能找到
 parts.extend(["app163_three_stories_v22.js"])
+parts.extend(["app175_urban_games_data.js", "app175_urban_games.js", "app175_urban_secrets.js"])
 
 def block(names): return "\n".join(open("src/"+p, encoding="utf8").read() for p in names)
 js=block(parts)
@@ -253,7 +254,10 @@ def _externalize(html):
     name = "app." + tag + ".js"
     open(os.path.join(ROOT, name), "w", encoding="utf8", newline="\n").write(js_body + "\n")
     olds = sorted((f for f in os.listdir(ROOT) if f.startswith("app.") and f.endswith(".js") and f != name), key=lambda f: os.path.getmtime(os.path.join(ROOT, f)), reverse=True)
-    for f in olds[2:]:
+    # 2026-12-03 老板：手机 App 一直卡在开屏页、退出很多次也进不去。
+    # 原因：手机里缓存的旧页面指向旧的 app.<哈希>.js，而服务器每次构建只留前 2 个旧文件 —— 一天部署几次，旧文件很快就 404，
+    # 主脚本加载失败，开屏海报永远不淡出。⇒ 多留几个旧文件（6 个），并且加载失败时自动换成最新的主脚本（见下面 _loader）。
+    for f in olds[6:]:
         try: os.remove(os.path.join(ROOT, f))
         except OSError: pass
     # 2026-11-28 顶部白色加载条：那是 Chrome 在「页面还没加载完」期间画的，我们关不掉，只能让页面尽快算「加载完成」。
@@ -261,7 +265,14 @@ def _externalize(html):
     # 现在：页面本身（开屏海报）先加载完 → 浏览器 load 事件触发、白线消失 → 再插入主脚本；
     # 页面最顶上用 fetch 提前开始下载主脚本（fetch 不算在页面加载里），所以总耗时基本不变。加载中的提示看开屏底部的金色进度条。
     _done = BOOT_DONE[len("<script>"):-len("</script>")]
-    _loader = ('<script>(function(){function go(){var s=document.createElement("script");s.src="/' + name + '";s.onload=function(){' + _done + '};document.body.appendChild(s)}'
+    # 加载失败兜底：① 主脚本 404 / 断网 → 重新取一次最新首页（不走缓存），找到当前的 app.<哈希>.js 再加载；
+    #             ② 还不行，或者 45 秒还没加载完 → 开屏上出现「网络有点慢 · 重新加载」按钮，不会一直干等。
+    _loader = ('<script>(function(){var ok=0,tries=0;function done(){ok=1;' + _done + '}'
+               'function bar(t){var s=document.getElementById("boot-splash");if(!s||document.getElementById("boot-retry"))return;var d=document.createElement("div");d.id="boot-retry";d.style.cssText="position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#f3e6ea;font:15px system-ui,sans-serif";'
+               'd.innerHTML=t+\'<br><button style="margin-top:12px;padding:10px 26px;border:0;border-radius:999px;background:#e9a07a;color:#200217;font:600 15px system-ui,sans-serif">\'+(/zh/i.test(navigator.language)?"重新加载":"Reload")+"</button>";'
+               'd.querySelector("button").onclick=function(){location.replace("/?r="+Date.now())};s.appendChild(d)}'
+               'function load(src){var s=document.createElement("script");s.src=src;s.onload=done;s.onerror=function(){if(tries++<1){fetch("/?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(h){var m=h.match(/\\/(app\\.[0-9a-f]+\\.js)/);if(m&&("/"+m[1])!==src)load("/"+m[1]);else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")}).catch(function(){bar(/zh/i.test(navigator.language)?"网络连接不上":"No connection")})}else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")};document.body.appendChild(s)}'
+               'function go(){load("/' + name + '");setTimeout(function(){if(!ok)bar(/zh/i.test(navigator.language)?"网络有点慢……":"Slow connection…")},45000)}'
                'if(document.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)})})();</script>')
     page = html[:a] + _loader + html[b + len("\n</script>"):]
     i = page.find('<div class="app"><div class="device" id="dev"></div></div>')

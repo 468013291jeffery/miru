@@ -68,7 +68,8 @@ function imParseCore(text){text=String(text||"").replace(/\r/g,"").replace(/ /g
  if(doc.omit)doc.warn.push(LL(doc.omit+" 处露骨内容已省略。",doc.omit+" explicit passages were left out."));
  return doc}
 /* ---------- build a MIRU world from the parsed doc ---------- */
-function imBuildCore(doc,as){const now=Date.now(),wid="cw"+now,x0=s=>({en:s,zh:s}),lib=window.STUDIO_LIB||{},keys=Object.keys(lib);
+// Reserve the whole actor-ID range: temporary locale builds can share a millisecond.
+function imBuildCore(doc,as){let now=Date.now();const idStep=doc.cast.length+1;while(S.mine.worlds["cw"+now]||doc.cast.some((_,i)=>S.mine.chars["u"+(now+i)]))now+=idStep;const wid="cw"+now,x0=s=>({en:s,zh:s}),lib=window.STUDIO_LIB||{},keys=Object.keys(lib);
  const ids={};doc.cast.forEach((nm,i)=>{const id="u"+(now+i);ids[nm]=id;
   S.mine.chars[id]={n:nm,age:28,g:"m",h:"",w:wid,pal:[["#C98A6B","#1B1520"],["#7A63C9","#141024"],["#5E9E96","#13212A"]][i%3],a:"charm",v:{pitch:1,rate:1},by:"@"+(me()||"you").toLowerCase(),
    role:x0(i===0&&nm===doc.pov?LL("主角","Lead"):""),looks:x0(""),vibe:x0(""),tells:{en:[],zh:[]},twist:x0(""),likes:x0(""),secret:x0(""),pitch:x0(""),solo:x0("…"),

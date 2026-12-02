@@ -1,0 +1,33 @@
+{
+  "office": {
+    "locale": "ja",
+    "chapters": 16,
+    "scenes": 48,
+    "lines": 861,
+    "choices": 16,
+    "options": 34,
+    "unique_translated_text_fields": 534,
+    "all_fields_covered": true,
+    "structural_signature_matches_zh_CN_and_en_US": true,
+    "bytes": 64100,
+    "runtime_tested": false,
+    "native_editor_reviewed": false
+  },
+  "friday": {
+    "locale": "ja",
+    "chapters": 16,
+    "scenes": 48,
+    "choices": 16,
+    "options": 34,
+    "goals": 16,
+    "done": 32,
+    "lines": 860,
+    "unique_translated_text_fields": 490,
+    "all_fields_covered": true,
+    "structural_signature_matches_zh_CN_and_en_US": true,
+    "bytes": 64748,
+    "runtime_tested": false,
+    "native_editor_reviewed": false,
+    "source_issue": "Chapter 5 title implies a key handover, but the source scene explicitly says Daniel does not give the key. Translation preserves this inconsistency; revise the source in a separate editorial pass."
+  }
+}

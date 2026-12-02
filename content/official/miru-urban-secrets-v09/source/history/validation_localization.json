@@ -1,0 +1,92 @@
+{
+  "office": {
+    "zh-CN": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44650
+    },
+    "zh-TW": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44650
+    },
+    "en-US": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 53472
+    },
+    "es": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 56447
+    },
+    "ja": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 64100
+    }
+  },
+  "friday": {
+    "zh-CN": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44155
+    },
+    "zh-TW": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44155
+    },
+    "en-US": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 51621
+    },
+    "es": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 54263
+    },
+    "ja": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 64748
+    }
+  },
+  "ex": {
+    "zh-CN": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44307
+    },
+    "zh-TW": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 44307
+    },
+    "en-US": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 52687
+    },
+    "es": {
+      "chapters": 16,
+      "scenes": 48,
+      "structural_match": true,
+      "bytes": 54349
+    }
+  }
+}
