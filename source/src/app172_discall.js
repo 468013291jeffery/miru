@@ -4273,7 +4273,7 @@
   /* 2026-12-02 老板：这些标签很不美国 → 换成美区发现页同一套英文标签（值存英文，和发现页分类、搜索一致；中文界面显示中文名） */
   const TAGS = [["Simulator", "模拟器"], ["Romance", "恋爱"], ["Romantasy", "奇幻恋爱"], ["Dark Romance", "暗黑恋爱"], ["Mafia", "黑帮"], ["Billionaire", "亿万富豪"], ["Vampires", "吸血鬼"], ["Werewolves", "狼人"], ["Fae", "精灵"], ["Dragons", "巨龙"], ["Royal Court", "王室"], ["Campus", "校园"], ["Hockey", "冰球"], ["Celebrity", "明星"], ["Workplace", "职场"], ["Enemies to Lovers", "宿敌变恋人"], ["Second Chance", "破镜重圆"], ["Fake Dating", "假戏真做"], ["Arranged Marriage", "联姻"], ["Slow Burn", "慢热"], ["Forbidden", "禁忌之恋"], ["Love Triangle", "三角恋"], ["Reverse Harem", "逆后宫"], ["Bodyguard", "保镖"], ["Possessive", "占有欲"], ["Revenge", "复仇"], ["Hidden Identity", "隐藏身份"], ["Romantic Suspense", "悬疑恋爱"], ["Survival", "生存"], ["Apocalypse", "末日"], ["Sci-Fi", "科幻"], ["Life Sim", "人生模拟"], ["MM Romance", "男男"], ["WLW", "女女"]];
   const TABS = () => { const P0 = getP(CUR); if (P0 && P0.kind === "game") return [["intro", T("介绍", "Intro")], ["set", T("设定", "Setup")], ["open", T("开场", "Opening")], ["look", T("美化", "Style")], ["pub", T("发布", "Publish")]]; return TABS0(); };
-  const TABS0 = () => [["intro", T("① 介绍", "① Intro")], ["world", T("② 世界", "② World")], ["player", T("③ 玩家", "③ Player")], ["chars", T("④ 角色", "④ Characters")], ["events", T("⑤ 事件", "⑤ Events")], ["open", T("⑥ 开场", "⑥ Opening")], ["game", T("⑦ 🎮 游戏界面", "⑦ 🎮 Game UI")], ["pub", T("⑧ 发布", "⑧ Publish")]];
+  const TABS0 = () => [["intro", T("① 介绍", "① Intro")], ["world", T("② 世界", "② World")], ["player", T("③ 玩家", "③ Player")], ["chars", T("④ 角色", "④ Characters")], ["events", T("⑤ 事件", "⑤ Events")], ["open", T("⑥ 开场", "⑥ Opening")], ["game", T("⑦ 🖼 美化", "⑦ 🖼 Style")], ["pub", T("⑧ 发布", "⑧ Publish")]];
   const inp = (k, v, ph, type) => '<input type="' + (type || "text") + '" data-k="' + k + '" value="' + E(v == null ? "" : v) + '" placeholder="' + E(ph || "") + '">';
   const ta = (k, v, ph, rows) => '<textarea data-k="' + k + '" rows="' + (rows || 3) + '" placeholder="' + E(ph || "") + '">' + E(v || "") + "</textarea>";
   const chk = (k, v, label) => '<label class="chk"><input type="checkbox" data-k="' + k + '"' + (v ? " checked" : "") + ">" + E(label) + "</label>";
@@ -4339,7 +4339,7 @@
       + (P.opts || []).map((o, i) => '<div class="row">' + inp("opts." + i + ".cmd", o.cmd, T("风格，例如：冒险", "Style")) + inp("opts." + i + ".ex", o.ex, T("示例，例如：(拔剑) 让开", "Example")) + del("opts." + i) + "</div>").join("") + ((P.opts || []).length < 5 ? add("opts", T("加一项", "Add")) : "")
       + '<h3>' + T("快捷指令（选填，最多 5 个）", "Shortcuts (optional)") + '</h3><p class="tip">' + T("输入框上方的固定按钮。不填用默认的「剧情加速 / 制造暧昧 / 触发修罗场 / 到新地点 / 推进到结局」。", "Fixed buttons; defaults if empty.") + "</p>"
       + (P.cmds || []).map((c, i) => '<div class="row">' + inp("cmds." + i, c, T("例如：闭关修炼", "e.g. Meditate")) + del("cmds." + i) + "</div>").join("") + ((P.cmds || []).length < 5 ? add("cmds", T("加一个", "Add")) : "");
-    if (t === "game") return window.ENGINE246 ? window.ENGINE246.editorHTML(P) + (window.GAME249 ? (P.game && P.game.on && P.game.std && !P.game.html ? GAME249.themeHTML(P) : GAME249.scenesHTML(P)) : "") : "";
+    if (t === "game") return (window.GAME249 ? '<p class="tip">' + T("这里上传的场景图会用作聊天背景：对话里的地点出现关键词就自动换图；没写关键词的那张当默认背景。下面的「游戏界面」是可选的进阶玩法。", "Scene images become the chat background (matched by place keyword; one without a keyword is the default).") + "</p>" + GAME249.scenesHTML(P) + (P.game && P.game.on && P.game.std && !P.game.html ? GAME249.themeHTML(P) : "") : "") + (window.ENGINE246 ? window.ENGINE246.editorHTML(P) : "");
     if (t === "pub") { const q = qa(P); return '<h3>' + T("发布前检查", "Checklist") + '</h3><ul class="qa">' + q.map((x, i) => { const soft = !x[0] && (i === 5 || (P.priv && (i === 1 || i === 2))); return '<li class="' + (x[0] ? "ok" : soft ? "warn" : "bad") + '">' + (x[0] ? "✓ " : soft ? "⚠ " : "⛔ ") + E(x[1]) + (soft && i !== 5 ? T("（私密发布可以先不写，公开时需要）", " (needed only for public)") : "") + "</li>"; }).join("") + "</ul>"
       + '<h3>' + T("可见性", "Visibility") + "</h3>" + chk("priv", P.priv, T("🔒 仅自己可见（先自己测试；取消勾选再发布一次就公开，公开前会做内容审核）", "🔒 Only me (test first)"))
       + '<div class="row" style="margin-top:14px"><button class="b" data-sstest="1">' + T("▶ 真机试玩", "▶ Test play") + '</button><button class="b p" data-sspub="1">' + (P.cloudId ? T("🌐 更新已发布的模拟器", "🌐 Update") : T("🌐 发布模拟器", "🌐 Publish")) + "</button></div>"
@@ -4715,6 +4715,21 @@
   if (window.UI && typeof UI.add === "function") UI.add("sim240", tick);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 350); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  /* 2026-12-03 场景图接进普通模拟器的聊天背景：作者在「⑦ 美化」上传的场景图，地点里出现关键词就换成这张 */
+  const scene240 = () => {
+    try {
+      const th = cur(); if (!th || !th.sim) return; const sp = specOf(th); if (!sp || !(sp.scenes || []).length) return;
+      const s = st240(th), w = (s && s.world) || {};
+      const loc = [w.place, th.status && th.status.place, w.region].filter(Boolean).join(" ");
+      let img = ""; if (loc) (sp.scenes || []).forEach(x => { if (!img && x && x.kw && x.img && loc.indexOf(x.kw) >= 0) img = x.img; });
+      if (!img && !th.sim.bg && !(th.sim.bgs || []).length) { const x = (sp.scenes || []).find(y => y && y.img && !y.kw); if (x) img = x.img; }
+      if (!img || (th.sim.bg === img && th.sim.sc240 === img)) return;
+      th.sim.sc240 = img; const key = "sim240:" + img;
+      (window.SCENE_FILES = window.SCENE_FILES || {})[key] = img; th.sim.bg = img;
+      if (typeof sceneBg === "function") sceneBg(th, key);
+    } catch (_) {}
+  };
+  setInterval(scene240, 1200);
   window.SIM240 = { packOf, specOf, fireEvents, st240 };
 })();
 
