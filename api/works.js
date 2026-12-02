@@ -7,7 +7,7 @@
 // DELETE ?id=          remove my work
 const L = require('./_lib');
 const MAXPACK_FALLBACK = 1500 * 1024;   // 真正的上限读 config.max_pack_kb
-const pub = r => ({ id: r.id, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
+const pub = r => ({ id: r.id, author_id: r.author || undefined, sim: r.simkind === 'sim' || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
 /* ---------- 自动补全（2026-11-26）：发现页分类标签 / 人物卡 / 语言 ---------- */
 const AUTO_TAGS = [[/mafia|黑帮|教父|cartel/i, 'Mafia'], [/bratva/i, 'Bratva'], [/billionaire|\bceo\b|总裁|富豪|继承人/i, 'Billionaire'], [/vampire|吸血鬼/i, 'Vampires'], [/werewolf|狼人|\balpha\b/i, 'Werewolves'],
   [/hockey|冰球/i, 'Hockey'], [/royal|prince|王子|王储|皇室/i, 'Royal Court'], [/college|campus|大学|校园/i, 'Campus'], [/celebrity|idol|明星|偶像|演员/i, 'Celebrity'], [/dragon|巨龙/i, 'Dragons'],
@@ -61,6 +61,13 @@ function autoMeta(w) {
   ['en', 'ja', 'ko', 'es'].forEach(L => { if (typeof pk['script_' + L] === 'string' && pk['script_' + L].trim()) langs.add(L); else if ((raw.match(new RegExp('"' + L + '":[\\["]', 'g')) || []).length >= 5) langs.add(L); });
   if (langs.size) pk.meta.langs = Array.from(langs);
 }
+let followsReady = false;
+async function ensureFollows(sql) {
+  if (followsReady) return;
+  await sql('CREATE TABLE IF NOT EXISTS follows (user_id TEXT NOT NULL, author_id TEXT NOT NULL, at TIMESTAMPTZ DEFAULT now(), PRIMARY KEY (user_id, author_id))');
+  await sql('CREATE INDEX IF NOT EXISTS follows_author ON follows (author_id)');
+  followsReady = true;
+}
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res)) return;
   const sql = await L.db();
@@ -99,6 +106,26 @@ module.exports = L.wrap(async (req, res) => {
       });
       return L.send(res, 200, { avgRate: Math.round(avgRate * 1000) / 10, minPlays, works: list.filter(w => !w.featured).sort((a, b) => (b.pass - a.pass) || (b.plays - a.plays)).slice(0, 100), featured: list.filter(w => w.featured) });
     }
+    /* 2026-12-02 创作者主页 + 关注（author240）：GET ?author=<用户id> → 作者资料、公开作品、总播放 / 总点赞、粉丝数、关注数、我是否已关注 */
+    if (q.author) {
+      await ensureFollows(sql);
+      let aid = String(q.author).slice(0, 80);
+      if (aid === 'me') { const v = L.who(req); if (!v) return L.bad(res, 'login required', 401); aid = v.uid; }
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
+      let prof = null;
+      try { prof = (await sql('SELECT name, avatar, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (_) { try { prof = (await sql('SELECT name, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (__) {} }
+      const fol = await sql('SELECT (SELECT count(*)::int FROM follows WHERE author_id=$1) AS followers, (SELECT count(*)::int FROM follows WHERE user_id=$1) AS following', [aid]);
+      const viewer = L.who(req);
+      const me = viewer ? (await sql('SELECT 1 FROM follows WHERE user_id=$1 AND author_id=$2', [viewer.uid, aid]))[0] : null;
+      const name = (r[0] && r[0].author_name) || (prof && prof.name) || 'MIRU creator';
+      return L.send(res, 200, { author: { id: aid, name, avatar: (prof && prof.avatar) || null, since: prof && prof.created_at, official: aid === 'miru' }, works: r.map(pub), totals: { works: r.length, plays: r.reduce((a, w) => a + (Number(w.plays) || 0), 0), likes: r.reduce((a, w) => a + (Number(w.likes) || 0), 0) }, followers: (fol[0] && fol[0].followers) || 0, following: (fol[0] && fol[0].following) || 0, followed: !!me, self: !!(viewer && viewer.uid === aid) });
+    }
+    /* 我关注的作者 */
+    if (q.following) {
+      const u = await L.needActive(req, res); if (!u) return; await ensureFollows(sql);
+      const r = await sql("SELECT f.author_id, f.at, (SELECT author_name FROM works w WHERE w.author=f.author_id ORDER BY created_at DESC LIMIT 1) AS name, (SELECT count(*)::int FROM works w WHERE w.author=f.author_id AND w.status='live') AS works FROM follows f WHERE f.user_id=$1 ORDER BY f.at DESC LIMIT 200", [u.uid]);
+      return L.send(res, 200, { following: r });
+    }
     if (q.mine) { const u = await L.needActive(req, res); if (!u) return; const r = await sql("SELECT * FROM works WHERE author=$1" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY updated_at DESC LIMIT 100', [u.uid]); return L.send(res, 200, { works: r.map(w => Object.assign(pub(w), { qa: w.qa })) }); }
     /* 2026-11-29：上限 50 → 200。官方剧已经 57 部，上限 50 时发现页/推荐只能拿到前 49~50 部，最早的《午夜邀约》等被截掉 */
     const lim = Math.min(Number(q.limit) || 20, 200), hot = q.feed === 'hot';
@@ -113,7 +140,7 @@ module.exports = L.wrap(async (req, res) => {
     const viewer = L.who(req);
     if (viewer) { args.push(viewer.uid); where += ` AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.user_id=$${args.length} AND b.author_id=works.author)`; }
     if (native || !L.adultRegionOk(req, await L.config())) where += " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'";
-    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
     return L.send(res, 200, { works: r.map(pub) });
   }
   const u = await L.needActive(req, res); if (!u) return;
@@ -185,6 +212,16 @@ module.exports = L.wrap(async (req, res) => {
     else { const r = await sql('DELETE FROM work_likes WHERE user_id=$1 AND work_id=$2 RETURNING work_id', [u.uid, id]); if (r[0]) await sql('UPDATE works SET likes=GREATEST(0,likes-1) WHERE id=$1', [id]); }
     const c = await sql('SELECT likes FROM works WHERE id=$1', [id]);
     return L.send(res, 200, { likes: c[0] ? c[0].likes : 0 });
+  }
+  if (b.op === 'follow' || b.op === 'unfollow') {
+    await ensureFollows(sql);
+    const aid = String(b.author || '').slice(0, 80);
+    if (!aid) return L.bad(res, 'author required', 400);
+    if (aid === u.uid) return L.bad(res, 'cannot follow yourself', 400);
+    if (b.op === 'follow') await sql('INSERT INTO follows (user_id, author_id) VALUES ($1,$2) ON CONFLICT DO NOTHING', [u.uid, aid]);
+    else await sql('DELETE FROM follows WHERE user_id=$1 AND author_id=$2', [u.uid, aid]);
+    const c = await sql('SELECT count(*)::int AS n FROM follows WHERE author_id=$1', [aid]);
+    return L.send(res, 200, { ok: true, followed: b.op === 'follow', followers: (c[0] && c[0].n) || 0 });
   }
   if (b.op === 'block') {
     const r = await sql('SELECT author,author_name FROM works WHERE id=$1', [String(b.id || '')]);
