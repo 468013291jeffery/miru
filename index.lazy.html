@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="cf6c619b6298 2026-12-02T17:31Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="3093ba68fe66 2026-12-02T18:13Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -39565,6 +39565,8 @@ window.JOURNEY_RUNTIME={configure,finish};
   function body(P, tt) {
     const t = tt || TAB;
     /* game249：游戏创作的页签（介绍 / 设定 / 开场 / 美化 / 发布）复用模拟器工坊的各段表单 */
+    /* 2026-12-03 老板：模拟器也可以让 AI 帮我创作，然后收费 */
+    if (P.kind !== "game" && !tt && t === "intro" && window.GAME249) return GAME249.aiBox() + body(P, "intro");
     if (P.kind === "game" && !tt && window.GAME249) {
       const m = P.mode || "deep";
       if (t === "intro") return GAME249.modeHTML(P) + body(P, "intro");
@@ -39609,7 +39611,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       + (P.opts || []).map((o, i) => '<div class="row">' + inp("opts." + i + ".cmd", o.cmd, T("风格，例如：冒险", "Style")) + inp("opts." + i + ".ex", o.ex, T("示例，例如：(拔剑) 让开", "Example")) + del("opts." + i) + "</div>").join("") + ((P.opts || []).length < 5 ? add("opts", T("加一项", "Add")) : "")
       + '<h3>' + T("快捷指令（选填，最多 5 个）", "Shortcuts (optional)") + '</h3><p class="tip">' + T("输入框上方的固定按钮。不填用默认的「剧情加速 / 制造暧昧 / 触发修罗场 / 到新地点 / 推进到结局」。", "Fixed buttons; defaults if empty.") + "</p>"
       + (P.cmds || []).map((c, i) => '<div class="row">' + inp("cmds." + i, c, T("例如：闭关修炼", "e.g. Meditate")) + del("cmds." + i) + "</div>").join("") + ((P.cmds || []).length < 5 ? add("cmds", T("加一个", "Add")) : "");
-    if (t === "game") return window.ENGINE246 ? window.ENGINE246.editorHTML(P) + (P.game && P.game.on && P.game.std && !P.game.html && window.GAME249 ? GAME249.themeHTML(P) : "") : "";
+    if (t === "game") return window.ENGINE246 ? window.ENGINE246.editorHTML(P) + (window.GAME249 ? (P.game && P.game.on && P.game.std && !P.game.html ? GAME249.themeHTML(P) : GAME249.scenesHTML(P)) : "") : "";
     if (t === "pub") { const q = qa(P); return '<h3>' + T("发布前检查", "Checklist") + '</h3><ul class="qa">' + q.map((x, i) => { const soft = !x[0] && (i === 5 || (P.priv && (i === 1 || i === 2))); return '<li class="' + (x[0] ? "ok" : soft ? "warn" : "bad") + '">' + (x[0] ? "✓ " : soft ? "⚠ " : "⛔ ") + E(x[1]) + (soft && i !== 5 ? T("（私密发布可以先不写，公开时需要）", " (needed only for public)") : "") + "</li>"; }).join("") + "</ul>"
       + '<h3>' + T("可见性", "Visibility") + "</h3>" + chk("priv", P.priv, T("🔒 仅自己可见（先自己测试；取消勾选再发布一次就公开，公开前会做内容审核）", "🔒 Only me (test first)"))
       + '<div class="row" style="margin-top:14px"><button class="b" data-sstest="1">' + T("▶ 真机试玩", "▶ Test play") + '</button><button class="b p" data-sspub="1">' + (P.cloudId ? T("🌐 更新已发布的模拟器", "🌐 Update") : T("🌐 发布模拟器", "🌐 Publish")) + "</button></div>"
@@ -39638,7 +39640,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     box.dataset.tab = TAB; box.dataset.pid = CUR;
     box.innerHTML = '<div class="hd"><button class="b sm" data-ssback="1">‹</button><b>' + E(P.title || (P.kind === "game" ? T("未命名游戏", "Untitled") : T("未命名模拟器", "Untitled"))) + '</b><button class="b sm" data-ssguide="1">' + T("怎么做", "Guide") + '</button></div><div class="tabs">' + TABS().map(([k, l]) => '<button data-sstab="' + k + '" class="' + (k === TAB ? "on" : "") + '">' + l + "</button>").join("") + '</div><div class="bd">' + body(P) + "</div>"
       + (P.kind === "game" ? '<div class="ft"><button class="b" data-g249ai="1">✨ ' + T("AI 创作", "AI") + '</button><button class="b" data-g249pv="1">👁 ' + T("试玩", "Preview") + "</button>" + (TAB !== "pub" ? '<button class="b p" data-ssnext="1">' + T("下一步 ›", "Next ›") + "</button>" : '<button class="b p" data-sspub="1">' + (P.cloudId ? T("更新发布", "Update") : T("发布", "Publish")) + "</button>") + "</div>"
-        : (TAB !== "pub" ? '<div class="ft"><button class="b p" data-ssnext="1">' + T("下一步 ›", "Next ›") + "</button></div>" : ""));
+        : '<div class="ft"><button class="b" data-g249ai="1">✨ ' + T("AI 创作", "AI") + "</button>" + (TAB !== "pub" ? '<button class="b p" data-ssnext="1">' + T("下一步 ›", "Next ›") + "</button>" : "") + "</div>");
     if (same) { const b2 = document.querySelector("#ss240 .bd"); if (b2) b2.scrollTop = y; }
   }
   function openStudio(kind) { KIND = kind === "game" ? "game" : "sim"; CUR = null; TAB = "intro"; render(); try { track && track("sim240", { open: 1 }); } catch (_) {} }
@@ -41354,10 +41356,18 @@ window.JOURNEY_RUNTIME={configure,finish};
 
   /* ================= 编辑器：模式 / 美化 / AI 创作 ================= */
   const MODES = () => [["lite", "✏️", T("轻量创作", "Lite"), T("只写一段设定，AI 管理一切。最快上手。", "Write one setting; AI handles the rest.")], ["deep", "🧩", T("深度创作（推荐）", "Deep (recommended)"), T("用表单填数值、角色、关系、物品、事件，系统自动追踪，界面自动显示。", "Fill in stats, characters, relations, items and events with forms.")], ["immersive", "🎮", T("沉浸创作", "Immersive"), T("整个游戏界面你说了算：说说你想要什么样的界面，AI 帮你做出来，不用懂代码。", "Describe the UI you want and AI builds it — no coding.")]];
+  const aiBox = () => '<div class="g249ai"><div><b>✨ ' + T("不会做？让 AI 帮你做", "Let AI build it for you") + "</b><small>" + T("一句话说说你想做什么，AI 把设定、世界书、数值、角色、事件、开场全部填好（💎3），你再慢慢改。", "Describe it in one line — AI fills everything in (💎3).") + '</small></div><button class="b p" data-g249ai="1">✨ ' + T("AI 创作", "AI create") + "</button></div>";
   function modeHTML(P) {
     const m = P.mode || "deep";
     return '<div class="g249ai"><div><b>✨ ' + T("不会做？让 AI 帮你做", "Let AI build it for you") + "</b><small>" + T("一句话说说你想做什么游戏，AI 把设定、数值、角色、开场、界面风格都填好，你再慢慢改。", "Describe your game in one line — AI fills everything in.") + '</small></div><button class="b p" data-g249ai="1">✨ ' + T("AI 创作", "AI create") + "</button></div>"
       + "<h3>" + T("创作模式", "Mode") + '</h3><div class="g249modes">' + MODES().map(([k, ic, t, d]) => '<button data-g249mode="' + k + '" class="' + (k === m ? "on" : "") + '"><i>' + ic + "</i><b>" + E(t) + "</b><small>" + E(d) + "</small></button>").join("") + "</div>";
+  }
+  /* 2026-12-03 老板：美化自己传图片的在哪里，没看到 → 场景图单独一块，标准界面、AI 设计界面、模拟器 ⑦ 都显示 */
+  function scenesHTML(P) {
+    return ""
+      + "<h3>" + T("场景图（背景）", "Scene backgrounds") + '</h3><p class="tip">' + T("按地点关键词放背景图：地点里出现这个词就换成这张（例如「藏经阁」「杂役院」）。没有匹配的就用封面。角色立绘：在「角色」里（游戏创作在「设定」页的预设角色）点每个角色左边的圆形「头像」上传，角色说话时会显示在对话旁边。建议竖图 9:16，4MB 以内。", "Background per place keyword; character portraits come from the character avatars.") + "</p>"
+      + (P.scenes || []).map((x, i) => '<div class="box"><div class="row"><div class="cov" data-g249scene="' + i + '" style="width:72px;height:110px;flex:0 0 72px;background-image:url(\'' + E(x.img || "") + '\')">' + (x.img ? "" : T("上传", "Upload")) + '</div><div style="flex:1;display:grid;gap:6px"><input type="text" data-k="scenes.' + i + '.kw" value="' + E(x.kw || "") + '" placeholder="' + E(T("地点关键词，例如：藏经阁", "Place keyword")) + '"><input type="text" data-k="scenes.' + i + '.img" value="' + E(x.img || "") + '" placeholder="' + E(T("或贴图片链接 https://", "or image URL")) + '"><button class="b d sm" data-del="scenes.' + i + '" style="justify-self:start">' + T("删除", "Delete") + "</button></div></div></div>").join("")
+      + '<button class="b sm" data-add="scenes">＋ ' + T("加一张场景图", "Add scene") + "</button>";
   }
   function themeHTML(P) {
     const th = P.theme || {}, k0 = th.k || "night";
@@ -41365,14 +41375,12 @@ window.JOURNEY_RUNTIME={configure,finish};
       + '<div class="row" style="margin-top:10px"><label class="f" style="flex:0 0 auto;margin:0"><span>' + T("主色", "Accent") + '</span><input type="color" data-k="theme.acc" value="' + E(th.acc || THEMES[k0].v.acc) + '" style="width:56px;height:38px;padding:2px"></label><label class="f" style="margin:0"><span>' + T("背景图（链接，选填）", "Background image URL") + '</span><input type="text" data-k="theme.bg" value="' + E(th.bg || "") + '" placeholder="https://"></label><button class="b sm" data-g249bg="1" style="align-self:flex-end">⬆ ' + T("上传", "Upload") + "</button></div>"
       + (th.acc ? '<button class="b sm" data-g249acc0="1" style="margin-top:6px">' + T("恢复默认主色", "Reset accent") + "</button>" : "")
       + '<details style="margin-top:10px"><summary class="tip" style="cursor:pointer">' + T("高级：自定义 CSS", "Advanced: custom CSS") + '</summary><textarea data-k="theme.css" rows="5" placeholder=".ai{border-radius:4px}\n.say .who{background:#000}" style="font-family:ui-monospace,monospace;font-size:12.5px">' + E(th.css || "") + "</textarea></details>"
-      + "<h3>" + T("场景图（背景）", "Scene backgrounds") + '</h3><p class="tip">' + T("按地点关键词放背景图：地点里出现这个词就换成这张（例如「藏经阁」「杂役院」）。没有匹配的就用封面。角色立绘在「设定 → 角色」里上传头像，角色说话时会显示在对话旁边。建议竖图 9:16，4MB 以内。", "Background per place keyword; character portraits come from the character avatars.") + "</p>"
-      + (P.scenes || []).map((x, i) => '<div class="box"><div class="row"><div class="cov" data-g249scene="' + i + '" style="width:72px;height:110px;flex:0 0 72px;background-image:url(\'' + E(x.img || "") + '\')">' + (x.img ? "" : T("上传", "Upload")) + '</div><div style="flex:1;display:grid;gap:6px"><input type="text" data-k="scenes.' + i + '.kw" value="' + E(x.kw || "") + '" placeholder="' + E(T("地点关键词，例如：藏经阁", "Place keyword")) + '"><input type="text" data-k="scenes.' + i + '.img" value="' + E(x.img || "") + '" placeholder="' + E(T("或贴图片链接 https://", "or image URL")) + '"><button class="b d sm" data-del="scenes.' + i + '" style="justify-self:start">' + T("删除", "Delete") + "</button></div></div></div>").join("")
-      + '<button class="b sm" data-add="scenes">＋ ' + T("加一张场景图", "Add scene") + "</button>"
+      + scenesHTML(P)
       + '<div class="row" style="margin-top:12px"><button class="b p" data-g249pv="1">👁 ' + T("预览游戏界面", "Preview") + "</button></div>";
   }
   function lookHTML(P) {
     if ((P.mode || "deep") === "immersive") return '<div class="g249ai"><div><b>✨ ' + T("AI 设计游戏界面", "AI designs your game UI") + "</b><small>" + T("说说你想要的界面和玩法（例如：直播间，弹幕滚动、礼物榜、观众好感；或者：手机聊天界面，多个角色私聊），AI 直接写好整套游戏文件，接上 MIRU 的 AI 和数值。", "Describe the UI and gameplay — AI writes the whole game file.") + '</small></div><button class="b p" data-g249aiui="1">✨ ' + T("AI 设计", "AI design") + "</button></div>"
-      + (window.ENGINE246 ? window.ENGINE246.editorHTML(P) : "");
+      + scenesHTML(P) + (window.ENGINE246 ? window.ENGINE246.editorHTML(P) : "");
     return themeHTML(P);
   }
   const liteTip = () => '<p class="tip" style="padding:10px 12px;border-radius:12px;background:rgba(139,92,246,.12)">' + T("轻量创作：把世界、玩家身份、玩法、AI 的说话风格都写进「核心设定」就行；数值和人物会由 AI 在故事里自己管理。想要可视化的数值面板，换成「深度创作」。", "Lite: write everything in the core setting; AI manages the rest.") + "</p>";
@@ -41637,7 +41645,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     const fo = H["chat.once"]; if (typeof fo === "function") H["chat.once"] = async function (a) { gate(); const r = await fo.call(this, a); take(1); return r; };
   })();
 
-  window.GAME249 = { STD, THEMES, modeHTML, lookHTML, themeHTML, liteTip, preview, aiSheet, aiUiSheet, aiGo, aiUiGo };
+  window.GAME249 = { STD, THEMES, aiBox, modeHTML, lookHTML, themeHTML, scenesHTML, liteTip, preview, aiSheet, aiUiSheet, aiGo, aiUiGo };
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
@@ -41697,6 +41705,171 @@ window.JOURNEY_RUNTIME={configure,finish};
     else { try { ORIG && ORIG(sku); } catch (_) {} }
   }, true);
   try { if (/[?&]np=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { sync(); watch(); }, 1500); } } catch (_) {}
+})();
+
+/* ===== 2026-12-03 游戏能被搜到 + 用户角色卡上发现页（按热度加权）（card251）=====
+   老板：「做好的游戏发布到哪里、用户怎么找到 —— 搜索加游戏分类；用户角色卡上发现页，按热度加权：玩得越多越容易被刷到」。
+   ⇒ ① 发现页顶部「故事 / 角色」旁边多一个「🎮 游戏」：所有已发布的游戏（可搜索）；搜索框搜故事时，匹配的游戏单独列在最上面。
+     ② 创作页「🎭 我的角色卡」：自己建的角色卡点「🌐 发布到发现页」（可以先「仅自己可见」，公开会先审核）；
+        发现页「角色」里最上面一排「🔥 社区角色」，服务器按热度排：最近 7 天打开 / 聊天次数（取对数，免得一个爆款占满）+ 聊过的人数
+        + 点赞，有举报的降权；每 5 个位置留 1 个给 7 天内的新卡（约两成曝光）。
+     ③ 玩家打开 / 和社区角色聊天会记一次（card_open / card_chat，同一个角色 3 分钟内只记一次聊天），作为热度。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const toastS = m => { try { toast(m); } catch (_) {} };
+  const tr = (n, p) => { try { track && track(n, p || {}); } catch (_) {} };
+  const css = document.createElement("style");
+  css.textContent = ".c251h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}.c251h b{font-size:15px}.c251row{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}.c251row::-webkit-scrollbar{display:none}"
+    + ".c251c{flex:0 0 118px;text-align:left;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}.c251c .im{height:158px;border-radius:14px;background:linear-gradient(160deg,#6d28d9,#db2777) center/cover no-repeat;position:relative;overflow:hidden}.c251c .im span{position:absolute;left:6px;top:6px;font-size:10.5px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}.c251c .im em{position:absolute;inset:auto 0 0 0;padding:28px 8px 6px;font-style:normal;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}.c251c b{display:block;font-size:13px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.c251c small{display:block;opacity:.6;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + ".c251g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:6px 16px 24px}.c251g .c251c{flex:none;width:auto}.c251g .c251c .im{height:auto;aspect-ratio:3/4}"
+    + ".c251mine .card{display:flex;gap:10px;align-items:center}.c251mine .card .grow{flex:1;min-width:0}.c251mine .card .row2{display:flex;gap:6px;flex-wrap:wrap}";
+  document.head.appendChild(css);
+
+  /* ---------- 数据 ---------- */
+  let GAMES = null, gAt = 0, CARDS = null, cAt = 0;
+  async function games() { if (GAMES && Date.now() - gAt < 300000) return GAMES; try { const r = await capi("/works?feed=game&limit=200"); GAMES = (r && r.ok && r.j.works) || GAMES || []; gAt = Date.now(); } catch (_) { GAMES = GAMES || []; } return GAMES; }
+  async function cards() { if (CARDS && Date.now() - cAt < 180000) return CARDS; try { const r = await capi("/works?feed=cards&limit=200"); CARDS = (r && r.ok && r.j.works) || CARDS || []; cAt = Date.now(); } catch (_) { CARDS = CARDS || []; } return CARDS; }
+  const MK = () => ({ lite: T("轻量", "Lite"), deep: T("深度", "Deep"), immersive: T("沉浸", "Immersive") });
+  const match = (w, q) => { if (!q) return true; q = q.toLowerCase(); return [w.title, w.hook, w.author, (w.tags || []).join(" "), w.lead && (w.lead.n && (w.lead.n.zh || w.lead.n.en || w.lead.n))].join(" ").toLowerCase().indexOf(q) >= 0; };
+  const gameCard = w => '<button class="c251c" data-cwork="' + E(w.id) + '"><div class="im"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>🎮 " + E(MK()[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author || "") + "</small></button>";
+  const leadName = w => { const n = w.lead && w.lead.n; return (n && typeof n === "object" ? (Z() ? n.zh || n.en : n.en || n.zh) : n) || w.title; };
+  const cardCard = w => { const L = w.lead || {}, role = L.role && typeof L.role === "object" ? (Z() ? L.role.zh || L.role.en : L.role.en || L.role.zh) : (L.role || w.hook || ""); return '<button class="c251c" data-c251="' + E(w.id) + '"><div class="im"' + (w.cover || L.art ? ' style="background-image:url(\'' + E(w.cover || L.art) + '\')"' : "") + ">" + (w.fresh ? "<span>🌱 " + T("新卡", "New") + "</span>" : w.hot ? "<span>🔥 " + E(w.hot) + "</span>" : "") + "<em>" + E(String(role).slice(0, 40)) + "</em></div><b>" + E(leadName(w)) + "</b><small>" + E(w.author || "") + "</small></button>"; };
+
+  /* ---------- ① 发现页「🎮 游戏」+ 搜索 ---------- */
+  if (typeof renderDiscover === "function") {
+    const RD = renderDiscover;
+    renderDiscover = function (v) {
+      const wantGames = typeof disc !== "undefined" && disc.mode === "games";
+      if (wantGames) disc.mode = "stories";
+      const out = RD.apply(this, arguments);
+      try {
+        if (wantGames) disc.mode = "games";
+        const dm = v && v.querySelector && v.querySelector(".dtop .dmode");
+        if (dm && !dm.querySelector("[data-dm251]")) dm.insertAdjacentHTML("beforeend", '<button data-dm251="1" class="' + (wantGames ? "on" : "") + '">🎮 ' + T("游戏", "Games") + "</button>");
+        if (wantGames && dm) {
+          dm.querySelectorAll("[data-dmode2]").forEach(b => b.classList.remove("on"));
+          const top = v.querySelector(".dtop"); while (top && top.nextSibling) top.parentNode.removeChild(top.nextSibling);
+          top.insertAdjacentHTML("afterend", '<div class="scroll" id="discScroll"><div class="search" style="margin-top:4px"><input id="g251q" value="' + E(disc.q || "") + '" placeholder="' + E(T("搜游戏：名字、题材、作者", "Search games")) + '"></div><div id="g251res"><p class="empty">' + T("加载中…", "Loading…") + "</p></div></div>");
+          drawGames();
+        }
+      } catch (_) {}
+      return out;
+    };
+    try { window.renderDiscover = renderDiscover; } catch (_) {}
+  }
+  async function drawGames() {
+    const L = await games(); const box = document.getElementById("g251res"); if (!box) return;
+    const q = ((document.getElementById("g251q") || {}).value || "").trim();
+    const hit = L.filter(w => match(w, q));
+    box.innerHTML = hit.length ? '<div class="c251g">' + hit.map(gameCard).join("") + "</div>" : '<p class="empty">' + (L.length ? T("没有搜到相关游戏", "No matching games") : T("还没有游戏 —— 去「创作 → 🎮 游戏创作」做第一个", "No games yet — make one in Create → Game Studio")) + "</p>";
+  }
+  document.addEventListener("input", e => { if (e.target && e.target.id === "g251q") { try { disc.q = e.target.value.trim(); } catch (_) {} drawGames(); } });
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-dm251]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation();
+    try { disc.mode = "games"; disc.q = ""; renderDiscover(document.getElementById("tabv")); } catch (_) {}
+    tr("disc_games", {});
+  }, true);
+  /* 搜故事时，匹配的游戏单独列在最上面；「角色」里最上面一排社区角色 */
+  if (typeof renderDiscRes === "function") {
+    const RR = renderDiscRes;
+    renderDiscRes = function () {
+      const out = RR.apply(this, arguments);
+      try {
+        const host = document.getElementById("discRes"); if (!host || typeof disc === "undefined") return out;
+        if (disc.mode === "stories" && disc.q) games().then(L => { const h = document.getElementById("discRes"); if (!h || h.querySelector(".g251in")) return; const hit = L.filter(w => match(w, disc.q)).slice(0, 12); if (!hit.length) return; h.insertAdjacentHTML("afterbegin", '<div class="g251in"><div class="c251h"><b>🎮 ' + T("游戏", "Games") + " · " + hit.length + '</b></div><div class="c251row">' + hit.map(gameCard).join("") + "</div></div>"); });
+        if (disc.mode === "chars") cards().then(L => { const h = document.getElementById("discRes"); if (!h || h.querySelector(".c251in")) return; const hit = L.filter(w => match(w, disc.q)).slice(0, 30); if (!hit.length) return; h.insertAdjacentHTML("afterbegin", '<div class="c251in"><div class="c251h"><b>🔥 ' + T("社区角色", "Community characters") + '</b></div><div class="c251row">' + hit.map(cardCard).join("") + "</div></div>"); });
+      } catch (_) {}
+      return out;
+    };
+    try { window.renderDiscRes = renderDiscRes; } catch (_) {}
+  }
+
+  /* ---------- ③ 打开社区角色：读作品 → 注册成可以聊天的角色 → 打开角色页 ---------- */
+  const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
+  const CARDMAP = {}; /* 角色 id → 作品 id */
+  async function openCard(wid) {
+    let w = null; try { const r = await capi("/works?id=" + encodeURIComponent(wid)); if (r && r.ok) w = r.j.work || r.j; } catch (_) {}
+    const p = (w && w.pack) || {}, L = ((p.meta && p.meta.leads) || [])[0];
+    if (!L || typeof C === "undefined" || typeof W === "undefined") return toastS(T("这个角色暂时打不开", "Can't open this character"));
+    const id = "uc_" + wid.replace(/[^a-z0-9]/gi, "").slice(-12), shell = "ucw_" + wid.replace(/[^a-z0-9]/gi, "").slice(-12);
+    if (!C[id]) {
+      const n = bi(L.n);
+      C[id] = { n: Z() ? n.zh : n.en, n94: n, age: +L.age || 25, h: "", w: shell, g: L.g === "f" ? "f" : "m", pal: ["#2B2238", "#0E0B14"], a: "charm", v: { pitch: 1, rate: 1 }, by: "@" + String(w.author_name || w.author || "creator"),
+        role: bi(L.role), looks: bi(L.looks), vibe: bi(L.vibe), pitch: bi(L.pitch), solo: bi(L.solo), likes: bi(L.likes), boundary: bi(L.boundary), secret: bi(L.secret),
+        tells: { zh: [], en: [] }, twist: { zh: "", en: "" }, want: { zh: "", en: "" }, fear: { zh: "", en: "" }, c251: wid };
+      const pic = L.art || w.cover; if (pic && S.art) S.art[id] = pic;
+      if (!W.some(x => x.id === shell)) W.push({ id: shell, title: bi(w.title), or: w.orient || "all", tags: [], cast: [id], c251: wid, hook: bi(w.hook || ""), stats: [w.plays || 0, w.likes || 0], status: { time: { zh: "", en: "" }, place: { zh: "", en: "" } } });
+    }
+    CARDMAP[id] = wid;
+    tr("card_open", { wid });
+    try { openChar(id); } catch (_) { try { openThread(dmThread96(id).id); } catch (__) {} }
+  }
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-c251]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); openCard(x.dataset.c251);
+  }, true);
+  /* 聊天热度：社区角色的单聊每多一条消息，3 分钟内最多记一次 */
+  const lastN = {}, lastT = {};
+  setInterval(() => {
+    try {
+      Object.keys(CARDMAP).forEach(id => { const th = S.threads && S.threads["c:" + id]; if (!th) return; const n = (th.msgs || []).length; if (lastN[id] == null) { lastN[id] = n; return; } if (n > lastN[id] && Date.now() - (lastT[id] || 0) > 180000) { lastT[id] = Date.now(); tr("card_chat", { wid: CARDMAP[id] }); } lastN[id] = n; });
+      Object.values(S.threads || {}).forEach(th => { const id = th && th.kind === "solo" && th.cast && th.cast[0]; const c = id && typeof C !== "undefined" && C[id]; if (c && c.c251 && !CARDMAP[id]) CARDMAP[id] = c.c251; });
+    } catch (_) {}
+  }, 15000);
+
+  /* ---------- ② 创作页「🎭 我的角色卡」：发布到发现页 ---------- */
+  const clean = s => String(s == null ? "" : s).replace(/[|⟦⟧\n\r]/g, " ").trim();
+  const txt = v => (v && typeof v === "object" ? (Z() ? v.zh || v.en : v.en || v.zh) : v) || "";
+  function packOfChar(c, priv) {
+    const name = clean(c.n), g = c.g === "f" ? "f" : "m", role = clean(txt(c.role)), looks = clean(txt(c.looks)), vibe = clean(txt(c.vibe)), solo = String(txt(c.solo) || txt(c.pitch) || "").trim();
+    const lines = ["# " + name, "", "# CHAPTER 1｜" + clean(T("初次见面", "First meeting")), "⟦ORIENT|all⟧", "⟦CHAR|" + [name, g, clean(c.age || 25), "", role.slice(0, 80), (vibe + " " + looks).slice(0, 160)].join("|") + "⟧",
+      "⟦GOAL|" + clean(T("和" + name + "聊聊", "Talk with " + name)) + "⟧", "# SCENE｜" + clean(T("相遇", "Meeting")), "⟦BG|bg_c1s1|" + clean(T("相遇", "Meeting")) + "⟧",
+      "旁白：" + clean(role || T("你遇见了" + name + "。", "You meet " + name + ".")), "旁白：" + clean(looks || vibe || T("对方看向你。", "They look at you.")), name + "：“" + clean(solo.replace(/\*[^*]*\*/g, "")).slice(0, 120) + "”",
+      "# CHOICE｜" + clean(T("你要怎么回应？", "How do you respond?")), "#### A｜" + clean(T("打个招呼", "Say hi")), "旁白：" + clean(T("你笑了笑。", "You smile.")), "#### B｜" + clean(T("先观察一下", "Watch first")), "旁白：" + clean(T("你没有急着开口。", "You hold back for a moment.")), "# ·"];
+    const pic = (S.art && S.art[c._id]) || "";
+    const lead = { key: "c1", n: { zh: c.n, en: c.n }, g, age: Number(c.age) || 25, role: c.role || "", looks: c.looks || "", vibe: c.vibe || "", pitch: c.pitch || "", solo: c.solo || "", likes: c.likes || "", secret: c.secret || "", boundary: c.boundary || "", art: /^https?:/.test(pic) ? pic : "" };
+    return { script: lines.join("\n"), assets: lead.art ? { cover: lead.art, char_c1: lead.art } : {}, games: [], ver: Date.now(), characters: [{ key: "c1", name: c.n, gender: g, age: Number(c.age) || 25, identity: role.slice(0, 120), personality: (vibe + " " + txt(c.secret)).slice(0, 600), portrait: lead.art }], meta: { premise: role.slice(0, 400), format: "card", studio: "card", leads: [lead], original: { v: 1, at: new Date().toISOString() } } };
+  }
+  async function publishChar(id, priv) {
+    const c = S.mine && S.mine.chars && S.mine.chars[id]; if (!c) return;
+    let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return toastS(T("请先登录", "Please sign in"));
+    toastS(T("发布中…", "Publishing…"));
+    try {
+      const pack = packOfChar(Object.assign({ _id: id }, c), priv);
+      const r = await capi("/works", { json: { op: "publish", private: !!priv, work: { id: c.c251cloud || undefined, title: String(c.n || "").slice(0, 50), hook: String(txt(c.role) || "").slice(0, 200), lang: Z() ? "zh" : "en", orient: "all", tags: ["Character"], cover: (pack.assets && pack.assets.cover) || null, pack } } });
+      if (!r || !r.ok) return toastS((r && r.j && (r.j.error || (r.j.reasons || []).join("，"))) || T("发布没成功", "Publish failed"));
+      c.c251cloud = r.j.id; c.c251st = r.j.status; try { save(); } catch (_) {}
+      toastS(r.j.status === "private" ? T("🔒 已私密发布：只有你自己能看到", "🔒 Published privately") : r.j.status === "live" ? T("🌐 已上线发现页「角色 · 社区角色」", "🌐 Live in Discover") : T("🌐 已提交审核，通过后出现在发现页", "🌐 Submitted for review"));
+      CARDS = null; mine();
+      tr("card_publish", { priv: priv ? 1 : 0 });
+    } catch (e) { toastS(String((e && e.message) || e).slice(0, 120)); }
+  }
+  function mine() {
+    try {
+      const host = document.querySelector(".cre172"); if (!host) return;
+      const ids = Object.keys((S.mine && S.mine.chars) || {}).filter(id => { const c = S.mine.chars[id]; const w = c && typeof wd === "function" ? wd(c.w) : null; return c && c.n && w && (w.cast || []).length === 1 && !w.pack && !w.community; });
+      let box = host.querySelector(".c251mine"); const key = ids.map(id => id + (S.mine.chars[id].c251st || "")).join(",");
+      if (box && box.dataset.k === key) return; if (box) box.remove(); if (!ids.length) return;
+      box = document.createElement("div"); box.className = "c251mine"; box.dataset.k = key;
+      const st = s => s === "live" ? T("🌐 已在发现页", "🌐 Live") : s === "private" ? T("🔒 仅自己可见", "🔒 Only me") : s ? T("审核中", "In review") : T("还没发布", "Not published");
+      box.innerHTML = '<h4 style="margin:14px 0 6px">🎭 ' + T("我的角色卡", "My characters") + '</h4><p class="xs faint" style="margin:0 0 6px">' + T("发布后出现在发现页「角色 · 🔥 社区角色」，聊的人越多越靠前；新卡前 7 天有额外曝光。", "Published cards appear in Discover → Characters; more chats rank higher.") + "</p>"
+        + ids.slice(0, 20).map(id => { const c = S.mine.chars[id]; return '<div class="card"><div class="grow"><b>' + E(c.n) + '</b><p class="xs faint" style="margin:3px 0 0">' + st(c.c251st) + "</p></div><div class=\"row2\">" + (c.c251st === "live" ? "" : '<button class="btn btn-sm" data-c251pub="' + E(id) + '">🌐 ' + T("公开发布", "Publish") + '</button><button class="btn btn-g btn-sm" data-c251priv="' + E(id) + '">🔒 ' + T("先自己看", "Private") + "</button>") + "</div></div>"; }).join("");
+      const anchor = host.querySelector(".pub210") || host.lastElementChild; if (anchor) anchor.insertAdjacentElement("afterend", box); else host.appendChild(box);
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); publishChar(x.dataset.c251pub, false); return; }
+    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); publishChar(x.dataset.c251priv, true); }
+  }, true);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.CARD251 = { openCard, publishChar, packOfChar, games, cards };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
