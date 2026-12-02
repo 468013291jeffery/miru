@@ -6415,6 +6415,11 @@
     } catch (_) {}
     return false;
   }
+  /* 各币种最低付款额（服务器 /nowpay?r=min，缓存 10 分钟）：USDT-TRC20 起付约 $10，小额礼包提示改选 BSC 等 */
+  const USD = { gems_5: 0.99, gems_16: 2.99, gems_28: 4.99, gems_60: 9.99, gems_125: 19.99, gems_330: 49.99, gems_700: 99.99 };
+  let MINP = null;
+  function minTrc() { if (!MINP) MINP = capi("/nowpay?r=min").then(r => { const c = r && r.j && r.j.coins && r.j.coins.usdttrc20; return c && c.usd ? Math.ceil(c.usd * 100) / 100 : 10.69; }).catch(() => 10.69); return MINP; }
+  function tipHTML(m, sku) { const p = USD[sku]; const low = !p || p < m; return '<p class="faint" data-np250tip="1" style="margin:0;font-size:12px;line-height:1.6;color:' + (low ? "#F0B77E" : "inherit") + '">' + T("⚠️ USDT 波场（TRC20）需 $" + m.toFixed(2) + " 以上" + (low ? "，这个礼包请选 USDT-BSC、USDT-ERC20、ETH、SOL 等其他币种" : "") + "。", "⚠️ USDT on TRON (TRC20) needs at least $" + m.toFixed(2) + (low ? " — for this pack choose USDT-BSC, USDT-ERC20, ETH, SOL or another coin" : "") + ".") + "</p>"; }
   function watch() { if (poll) clearInterval(poll); let n = 0; poll = setInterval(async () => { n++; if ((await sync()) || n > 200) { clearInterval(poll); poll = null; } }, 6000); }
   async function crypto(sku) {
     const c = typeof cloudInfo === "function" ? cloudInfo() : {};
@@ -6435,7 +6440,9 @@
         sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
           + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
           + '<button class="btn btn-g btn-block" data-np250="crypto" data-sku="' + sku + '">🪙 ' + T("加密货币（USDT、BTC、ETH 等）", "Crypto (USDT, BTC, ETH…)") + '</button>'
+          + tipHTML(10.69, sku)
           + '<p class="faint" style="margin:0;font-size:12px;line-height:1.6">' + T("加密货币付款确认后自动到账，一般几分钟；请按付款页显示的金额和网络转账。", "Crypto top-ups arrive automatically after confirmation, usually within minutes.") + "</p></div>");
+        minTrc().then(m => { const el = document.querySelector("[data-np250tip]"); if (el) el.outerHTML = tipHTML(m, sku); });
       } catch (_) { crypto(sku); }
     };
     wrapped.__np = 1; window.__webpay = wrapped;
