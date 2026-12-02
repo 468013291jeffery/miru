@@ -76,6 +76,7 @@ pre.json{white-space:pre-wrap;word-break:break-all;max-height:300px;overflow:aut
         <el-sub-menu index="content" v-if="can('works')||can('assets')||can('reports')">
           <template #title><el-icon><Checked /></el-icon><span>内容审核</span></template>
           <el-menu-item index="works" v-if="can('works')">作品审核 <el-badge v-if="badge.works" :value="badge.works" class="ml" /></el-menu-item>
+          <el-menu-item index="creators" v-if="can('works')">创作者</el-menu-item>
           <el-menu-item index="assets" v-if="can('assets')">素材审核 <el-badge v-if="badge.assets" :value="badge.assets" /></el-menu-item>
           <el-menu-item index="reports" v-if="can('reports')">举报处理 <el-badge v-if="badge.reports" :value="badge.reports" /></el-menu-item>
         </el-sub-menu>
@@ -395,24 +396,68 @@ const Users = {
   </el-dialog>`,
 };
 
+const Creators = {
+  setup() {
+    const f = reactive({ q: '', sort: '' });
+    const { st, load } = usePaged('creators', f);
+    const det = ref(null), drawer = ref(false);
+    async function open(row) { det.value = Object.assign({ row }, await api('creator', { query: { id: row.id } })); drawer.value = true; }
+    function goWorks(row) { location.hash = 'works'; setTimeout(() => { try { const i = document.querySelector('.panel .toolbar input'); if (i) { i.value = row.id; i.dispatchEvent(new Event('input')); } } catch (_) {} }, 400); }
+    onMounted(() => load());
+    return { f, st, load, det, drawer, open, goWorks, L, fmt, tagType };
+  },
+  template: `<div class="panel">
+    <div class="toolbar"><el-input v-model="f.q" placeholder="作者名 / 用户 ID" clearable style="width:240px" @keyup.enter="load(1)" @clear="load(1)" />
+      <el-select v-model="f.sort" style="width:140px" @change="load(1)"><el-option label="最近活跃" value="" /><el-option label="总播放" value="plays" /><el-option label="粉丝数" value="followers" /><el-option label="作品数" value="works" /></el-select>
+      <el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 位创作者 · 和前台「创作者主页」同一套数据</span></div>
+    <el-table :data="st.rows" v-loading="st.loading" stripe>
+      <el-table-column label="创作者" min-width="200"><template #default="{row}"><b>{{row.name||'(未命名)'}}</b><div class="muted mono">{{row.id}}</div></template></el-table-column>
+      <el-table-column label="作品" width="190"><template #default="{row}">{{row.works}} 部 · 上线 {{row.live}}<span v-if="row.pending" style="color:#e6a23c"> · 待审 {{row.pending}}</span><span v-if="row.sims"> · 🎲 {{row.sims}}</span></template></el-table-column>
+      <el-table-column label="数据" width="200"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · 粉丝 {{row.followers}}<span v-if="row.reports" style="color:#f56c6c"> · ⚑ {{row.reports}}</span></template></el-table-column>
+      <el-table-column label="推荐" width="70" prop="featured" />
+      <el-table-column label="最近更新" width="170" :formatter="r=>fmt(r.last)" />
+      <el-table-column label="操作" width="160" fixed="right"><template #default="{row}"><el-button size="small" @click="open(row)">详情</el-button><el-button size="small" @click="goWorks(row)">看作品</el-button></template></el-table-column>
+    </el-table>
+    <div class="pager"><el-pagination background layout="total, prev, pager, next" :total="st.total" v-model:current-page="st.page" :page-size="st.size" @current-change="load()" /></div>
+  </div>
+  <el-drawer v-model="drawer" size="55%" :title="det&&('创作者 · '+(det.row.name||''))">
+    <template v-if="det">
+      <el-descriptions :column="2" border size="small">
+        <el-descriptions-item label="用户 ID"><span class="mono">{{det.row.id}}</span></el-descriptions-item>
+        <el-descriptions-item label="账号">{{(det.user&&(det.user.email||det.user.name))||'—'}} <el-tag v-if="det.user&&det.user.status&&det.user.status!=='active'" size="small" type="danger">{{det.user.status}}</el-tag></el-descriptions-item>
+        <el-descriptions-item label="粉丝 / 关注">{{det.counts.followers||0}} / {{det.counts.following||0}}</el-descriptions-item>
+        <el-descriptions-item label="总播放 / 点赞">{{det.row.plays}} / {{det.row.likes}}</el-descriptions-item>
+        <el-descriptions-item label="注册">{{det.user?fmt(det.user.created_at):'—'}}</el-descriptions-item>
+        <el-descriptions-item label="最近在线">{{det.user?fmt(det.user.last_seen):'—'}}</el-descriptions-item>
+      </el-descriptions>
+      <h4>作品（{{det.works.length}}）</h4>
+      <el-table :data="det.works" size="small"><el-table-column label="标题"><template #default="{row}">{{row.title}} <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲</el-tag> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag></template></el-table-column><el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column><el-table-column label="数据" width="160"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · ⚑ {{row.reports}}</template></el-table-column><el-table-column label="更新" width="160" :formatter="r=>fmt(r.updated_at)" /></el-table>
+      <h4>最近的粉丝（{{det.followers.length}}）</h4>
+      <el-table v-if="det.followers.length" :data="det.followers" size="small"><el-table-column label="用户"><template #default="{row}">{{row.name||'—'}} <span class="muted mono">{{row.user_id}}</span></template></el-table-column><el-table-column label="关注时间" width="170" :formatter="r=>fmt(r.at)" /></el-table>
+      <el-empty v-else description="还没有粉丝" :image-size="50" />
+    </template>
+  </el-drawer>`,
+};
+
 const Works = {
   setup() {
-    const f = reactive({ status: 'pending', q: '', reported: '' });
+    const f = reactive({ status: 'pending', q: '', reported: '', kind: '' });
     const { st, load } = usePaged('works', f);
     const det = ref(null), drawer = ref(false);
     async function open(id) { det.value = await api('work', { query: { id } }); drawer.value = true; }
     async function act(op, id, needReason) { id = id || det.value.work.id; let reason = ''; if (needReason) reason = await promptText(op === 'reject' ? '驳回作品' : op === 'takedown' ? '下架作品' : '删除作品', '原因（会展示给作者）'); else if (op === 'delete') await ElMessageBox.confirm('删除后无法恢复，确定？', '删除作品', { type: 'error' }); await api('work', { body: { id, op, reason } }); ElMessage.success('已完成'); if (drawer.value && op !== 'delete') await open(id); else drawer.value = false; load(); window.__refreshBadges && window.__refreshBadges(); }
-    function setTab(s) { f.status = s === 'reported' ? '' : s; f.reported = s === 'reported' ? '1' : ''; load(1); }
+    function setTab(s) { f.status = (s === 'reported' || s === 'sim') ? '' : s; f.reported = s === 'reported' ? '1' : ''; f.kind = s === 'sim' ? 'sim' : ''; load(1); }
     const tabv = ref('pending');
+    const sim = computed(() => { const p = det.value && det.value.work.pack, s = p && p.sim; if (!s || s.kind !== 'sim') return null; const nm = a => (a || []).map(x => x && (x.k || x.name || x.n)).filter(Boolean); return { rules: String(s.rules || '').slice(0, 600), lore: (s.lore || []).length, loreAlways: (s.lore || []).filter(x => x.always).length, stats: (s.stats || []).map(x => x.k + (x.max ? ' (' + (x.min || 0) + '–' + x.max + ', 初始 ' + x.v + ')' : ' (初始 ' + x.v + ')')), ptext: nm(s.ptext), items: (s.items || []).map(x => x.n + '×' + x.c), chars: (s.chars || []).map(x => x.name + (x.appear === false ? '（后登场）' : '')), cattrs: nm(s.cattrs), rels: nm(s.rels), triggers: (s.triggers || []).map(x => ({ name: x.name || '(未命名)', conds: (x.conds || []).map(c => (c.t || '') + ' ' + (c.a || '') + ' ' + (c.op || '') + ' ' + (c.v || '')).join(' 且 '), story: String(x.story || '').slice(0, 160), extra: [x.stat, x.give && ('获得 ' + x.give), x.img && '换画面', x.repeat && '可重复'].filter(Boolean).join(' · ') })), daily: (s.events || []).length, profile: (s.profile && s.profile.on !== false) ? (s.profile.fields || []).map(f => f.name + (f.kind === 'pick' ? '（选：' + f.options + '）' : '')) : [], cmds: s.cmds || [], opts: (s.opts || []).map(o => o.cmd), world: Object.keys(s.world || {}).filter(k => s.world[k] === true), rhythm: s.rhythm || '' }; });
     const chapters = computed(() => { const p = det.value && det.value.work.pack; if (!p || !Array.isArray(p.chapters)) return []; return p.chapters.map((c, i) => { const t = c.t ? (c.t.zh || c.t.en || c.t) : (c.title || ''); const beats = (c.beats && (c.beats.zh || c.beats.en || c.beats)) || []; return { i: i + 1, t: typeof t === 'string' ? t : JSON.stringify(t), n: Array.isArray(beats) ? beats.length : 0, lines: (Array.isArray(beats) ? beats : []).slice(0, 6).map(b => typeof b === 'string' ? b : Array.isArray(b) ? b.join(' ') : JSON.stringify(b)).map(s => s.slice(0, 120)), choices: (c.choices || []).map(x => x.t ? (x.t.zh || x.t.en || x.t) : x.k) }; }); });
     onMounted(() => load());
-    return { f, st, load, det, drawer, open, act, setTab, tabv, chapters, L, fmt, tagType, size };
+    return { f, st, load, det, drawer, open, act, setTab, tabv, chapters, sim, L, fmt, tagType, size };
   },
   template: `<div class="panel">
-    <el-tabs v-model="tabv" @tab-change="setTab"><el-tab-pane label="待审核" name="pending" /><el-tab-pane label="已上线" name="live" /><el-tab-pane label="被举报" name="reported" /><el-tab-pane label="已驳回" name="rejected" /><el-tab-pane label="已下架" name="takedown" /><el-tab-pane label="全部" name="" /></el-tabs>
+    <el-tabs v-model="tabv" @tab-change="setTab"><el-tab-pane label="待审核" name="pending" /><el-tab-pane label="已上线" name="live" /><el-tab-pane label="被举报" name="reported" /><el-tab-pane label="🎲 模拟器" name="sim" /><el-tab-pane label="已驳回" name="rejected" /><el-tab-pane label="已下架" name="takedown" /><el-tab-pane label="全部" name="" /></el-tabs>
     <div class="toolbar"><el-input v-model="f.q" placeholder="标题 / 作者 / ID" clearable style="width:260px" @keyup.enter="load(1)" @clear="load(1)" /><el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 部</span></div>
     <el-table :data="st.rows" v-loading="st.loading" stripe>
-      <el-table-column label="作品" min-width="240"><template #default="{row}"><div><b>{{row.title||'(无标题)'}}</b> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag></div><div class="muted">{{row.hook}}</div></template></el-table-column>
+      <el-table-column label="作品" min-width="240"><template #default="{row}"><div><b>{{row.title||'(无标题)'}}</b> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag> <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲 模拟器</el-tag></div><div class="muted">{{row.hook}}</div></template></el-table-column>
       <el-table-column prop="author_name" label="作者" width="120" />
       <el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column>
       <el-table-column label="自动检查" width="150"><template #default="{row}"><span v-if="row.qa&&row.qa.err&&row.qa.err.length" style="color:#f56c6c">{{row.qa.err.length}} 个问题</span><span v-else-if="row.qa&&row.qa.warn&&row.qa.warn.length" style="color:#e6a23c">{{row.qa.warn.length}} 个提醒</span><span v-else style="color:#67c23a">通过</span></template></el-table-column>
@@ -449,6 +494,20 @@ const Works = {
         <el-descriptions-item label="审核人">{{det.work.reviewed_by||'—'}} {{det.work.reviewed_at?fmt(det.work.reviewed_at):''}}</el-descriptions-item>
         <el-descriptions-item label="数据">播放 {{det.work.plays}} · 点赞 {{det.work.likes}} · 举报 {{det.work.reports}}</el-descriptions-item>
       </el-descriptions>
+      <template v-if="sim"><h4>🎲 模拟器配置（作者在模拟器工坊里设计）</h4>
+        <el-descriptions :column="1" border size="small">
+          <el-descriptions-item label="核心设定"><div style="white-space:pre-wrap">{{sim.rules||'—'}}</div></el-descriptions-item>
+          <el-descriptions-item label="世界书">{{sim.lore}} 条（常驻 {{sim.loreAlways}}）· 每日事件 {{sim.daily}} 条 · 世界状态：{{sim.world.join(' / ')||'—'}} <span v-if="sim.rhythm" class="muted">· 节奏：{{sim.rhythm}}</span></el-descriptions-item>
+          <el-descriptions-item label="玩家属性">{{sim.stats.concat(sim.ptext).join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="开局物品">{{sim.items.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="预设角色">{{sim.chars.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="角色属性 / 关系">{{sim.cattrs.join('，')||'—'}} ／ {{sim.rels.join('，')||'—'}}</el-descriptions-item>
+          <el-descriptions-item label="开局建档">{{sim.profile.join('，')||'未启用'}}</el-descriptions-item>
+          <el-descriptions-item label="推进选项 / 快捷指令">{{sim.opts.join('，')||'默认'}} ／ {{sim.cmds.join('，')||'默认'}}</el-descriptions-item>
+        </el-descriptions>
+        <h4>事件规则（{{sim.triggers.length}}）</h4>
+        <el-table v-if="sim.triggers.length" :data="sim.triggers" size="small"><el-table-column prop="name" label="事件" width="140" /><el-table-column prop="conds" label="条件" width="220" /><el-table-column prop="story" label="剧情" /><el-table-column prop="extra" label="结算" width="180" /></el-table>
+      </template>
       <h4>章节内容（{{chapters.length}} 章）</h4>
       <div v-for="c in chapters" :key="c.i" class="chap"><b>第 {{c.i}} 章 · {{c.t}}</b> <span class="muted">{{c.n}} 段</span>
         <div v-for="(l,k) in c.lines" :key="k" class="beat">{{l}}</div><div v-if="c.n>6" class="muted">……</div>
@@ -1650,7 +1709,7 @@ const app = createApp({
     const route = ref((location.hash || '#dashboard').slice(1)), collapsed = ref(window.innerWidth < 900), busy = ref(false), reloadKey = ref(0);
     const lf = reactive({ username: '', password: '' }), pwDlg = ref(false), mustPw = ref(false), pw = reactive({ old: '', password: '' }), badge = reactive({ works: 0, assets: 0, reports: 0 });
     const payTest = ref(false); window.__payTest = payTest;
-    const titles = { dashboard: '数据看板', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
+    const titles = { dashboard: '数据看板', studio: '剧本生产 · 5 步工作台', api: 'API 接口目录', users: '用户管理', works: '作品审核', creators: '创作者', assets: '素材审核', reports: '举报处理', orders: '充值订单', ledger: '钻石流水', promo: '推广与单剧收入', notices: '公告管理', events: '行为数据', i18n: '多语言词条', config: '系统配置', admins: '管理员与权限', audit: '操作日志' };
     function go(k) { route.value = k; location.hash = k; }
     window.addEventListener('hashchange', () => { route.value = (location.hash || '#dashboard').slice(1); });
     async function login() {
@@ -1658,7 +1717,7 @@ const app = createApp({
       try { const j = await api('login', { body: { username: lf.username, password: lf.password } }); S.token = j.token; S.me = j.admin; S.perms = j.perms; localStorage.setItem('miru_admin_tok', j.token); localStorage.setItem('miru_admin_me', JSON.stringify(j.admin)); localStorage.setItem('miru_admin_perms', JSON.stringify(j.perms)); lf.password = ''; ElMessage.success('欢迎，' + (j.admin.name || j.admin.username)); if (!titles[route.value] || !can(permOf(route.value))) go(firstPage()); if (j.must_change) needPw(j); else refreshBadges(); }
       catch (_) {} finally { busy.value = false; }
     }
-    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', users: 'users', works: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
+    const permOf = r => ({ studio: 'scripts', api: 'config', dashboard: 'dashboard', users: 'users', works: 'works', creators: 'works', assets: 'assets', reports: 'reports', orders: 'orders', ledger: 'ledger', promo: 'orders', notices: 'notices', events: 'events', i18n: 'i18n', config: 'config', admins: 'admins', audit: 'audit' }[r]);
     const firstPage = () => Object.keys(titles).find(k => can(permOf(k))) || 'dashboard';
     async function refreshBadges() { try { if (!can('dashboard')) return; const j = await api('dashboard'); badge.works = j.kpi.works_pending; badge.assets = j.kpi.assets_review; badge.reports = j.kpi.reports_open; payTest.value = j.payTest; } catch (_) {} }
     window.__refreshBadges = refreshBadges;
@@ -1673,7 +1732,7 @@ const app = createApp({
 });
 app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
 for (const [k, c] of Object.entries(ElementPlusIconsVue)) app.component(k, c);
-Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, users: Users, works: Works, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
+Object.entries({ studio: Studio, api: ApiCatalog, dashboard: Dashboard, users: Users, works: Works, creators: Creators, assets: Assets, reports: Reports, orders: Orders, ledger: Ledger, promo: Promo, notices: Notices, i18n: I18n, config: Config, admins: Admins, audit: Audit, events: Events }).forEach(([k, c]) => app.component('p-' + k, c));
 app.mount('#app');
 </script>
 </body>
