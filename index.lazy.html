@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="ab40c385b655 2026-12-02T19:35Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="c943230abb55 2026-12-02T19:56Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -39841,6 +39841,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     parts.push("CHARACTER KNOWLEDGE — each character only knows what they witnessed or were told. If the player told only one character something, the others do NOT know it unless someone tells them in the story." + (kn.length ? " " + kn.join(" | ") : ""));
     if ((sp.opts || []).length) parts.push("CHOICE STYLES for opts: " + sp.opts.map(o => o.cmd + (o.ex ? " (e.g. " + o.ex + ")" : "")).join("; ") + ".");
     parts.push("Add ONE more top-level key \"sim240\":{\"world\":{" + fields.map(k => "\"" + k + "\":\"...\"").join(",") + "},\"cv\":{\"<cast id>\":{\"<attribute>\":<value>}},\"rel\":[{\"a\":\"<cast id or player>\",\"b\":\"<cast id or player>\"," + (sp.rels || []).map(a => "\"" + a.name + "\":<value>").join(",") + "}],\"ptext\":{\"<text attribute>\":\"...\"},\"know\":{\"<cast id>\":[\"new fact this character learned this turn\"]}} — only include what changed.");
+    try { const r = window.S253 && S253.rule(); if (r) parts.push(r); } catch (_) {}
     return "\n\n" + parts.join("\n");
   }
   function apply240(th, x) {
@@ -39927,6 +39928,7 @@ window.JOURNEY_RUNTIME={configure,finish};
         const w = wd(wid), sp = (w && w.pack && w.pack.sim) || (w && w.sim240);
         if (sp && sp.kind === "sim" && window.SIM184 && typeof SIM184.pick === "function") {
           const pk0 = w.pack || {}, cover = (pk0.assets && pk0.assets.cover) || w.cover || "";
+          if (window.S253 && S253.open(wid)) return;
           sheet('<div class="stack" style="gap:10px">' + (cover ? '<div style="height:200px;border-radius:14px;background:url(\'' + E(cover) + '\') center/cover"></div>' : "") + '<h3 style="margin:0">' + (sp.gk ? "🎮 " : "🎲 ") + E((typeof Lz === "function" ? Lz(w.title) : w.title) || "") + '</h3><p class="faint" style="line-height:1.7;white-space:pre-wrap;margin:0">' + E(String((pk0.meta && pk0.meta.premise) || (w.premise && typeof Lz === "function" ? Lz(w.premise) : "") || "").slice(0, 600)) + "</p>"
             + '<div class="faint" style="font-size:12.5px">' + (sp.gk ? T("AI 文字游戏 · 作者设计规则，AI 实时演出", "AI text game · designed by the author") : T("模拟器 · 数值、角色、关系、事件由作者设计；AI 演出剧情", "Simulator · designed by the author")) + "</div>"
             + '<button class="btn btn-p btn-block" data-s240go="' + E(wid) + '">▶ ' + T("开始游戏", "Start") + '</button><button class="btn btn-g btn-block" data-s240story="' + E(wid) + '">' + T("看作品详情", "Details") + "</button></div>");
@@ -41662,6 +41664,109 @@ window.JOURNEY_RUNTIME={configure,finish};
   })();
 
   window.GAME249 = { STD, THEMES, aiBox, modeHTML, lookHTML, themeHTML, scenesHTML, liteTip, preview, aiSheet, aiUiSheet, aiGo, aiUiGo };
+})();
+
+/* ===== 2026-12-03 模拟器 / 游戏开局页（s253）=====
+   老板：Talevo、ISEKAI ZERO 做得好，学人家优点。
+   ⇒ 点开模拟器 / 游戏作品不再是一个小弹窗，而是一整屏「开局页」：封面做背景、大标题、简介（可展开）、
+     「登场人物」立绘横排（点一下看身份简介）、「开局设置」（叙事视角 第一/第二/第三人称、每轮篇幅 短/标准/长），
+     底部一个大的「开始」按钮。开局设置记在本机，模拟器每轮出剧情时按这个视角和篇幅写。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const KEY = "miru_s253";
+  let P = { pov: "2", len: "std" };
+  try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (_) {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (_) {} };
+  const POV = () => [["1", T("第一人称", "1st person")], ["2", T("第二人称", "2nd person")], ["3", T("第三人称", "3rd person")]];
+  const LEN = () => [["short", T("短", "Short")], ["std", T("标准", "Standard")], ["long", T("长", "Long")]];
+  function rule() {
+    const r = [];
+    if (P.pov === "1") r.push("NARRATIVE VOICE: write the narration in FIRST person from the player's point of view (\"I/我\").");
+    else if (P.pov === "3") r.push("NARRATIVE VOICE: write the narration in THIRD person, referring to the player by name.");
+    else r.push("NARRATIVE VOICE: write the narration in SECOND person, addressing the player as \"you/你\".");
+    if (P.len === "short") r.push("LENGTH: keep each turn short — about 80–150 words (150–250 Chinese characters) in total.");
+    else if (P.len === "long") r.push("LENGTH: write a rich, long turn — about 350–600 words (600–1000 Chinese characters) in total, with more scene detail and dialogue.");
+    return "PLAYER READING SETTINGS (chosen by the player before starting): " + r.join(" ");
+  }
+  function chars(w) {
+    const pk = w.pack || {}, A = pk.assets || {};
+    return (pk.characters || []).filter(c => c && c.name && !/player|玩家/i.test(c.key || "")).slice(0, 12).map(c => ({
+      name: c.name, role: String(c.identity || "").slice(0, 40), bio: String(c.personality || c.identity || "").slice(0, 160),
+      img: c.portrait || A["char_" + c.key] || c.avatar || ""
+    }));
+  }
+  function chips(list, cur, k) { return list.map(([v, l]) => '<button class="s253c' + (cur === v ? " on" : "") + '" data-s253set="' + k + "|" + v + '">' + l + "</button>").join(""); }
+  function open(wid) {
+    try {
+      const w = typeof wd === "function" ? wd(wid) : null; if (!w) return false;
+      const sp = (w.pack && w.pack.sim) || w.sim240; if (!sp || sp.kind !== "sim") return false;
+      const pk = w.pack || {}, cover = (pk.assets && pk.assets.cover) || w.cover || "";
+      const title = (typeof Lz === "function" ? Lz(w.title) : w.title) || "";
+      const intro = String((pk.meta && pk.meta.premise) || (w.premise && typeof Lz === "function" ? Lz(w.premise) : "") || "").slice(0, 1200);
+      const cs = chars(w), tags = (w.tags || (pk.meta && pk.meta.tags) || []).slice(0, 4);
+      const kind = sp.gk ? T("AI 文字游戏", "AI text game") : T("模拟器", "Simulator");
+      document.getElementById("s253") && document.getElementById("s253").remove();
+      const d = document.createElement("div"); d.id = "s253";
+      d.innerHTML = '<div class="bg"' + (cover ? ' style="background-image:url(\'' + E(cover) + '\')"' : "") + '></div><div class="sh"></div>'
+        + '<div class="top"><button data-s253x="1" aria-label="close">‹</button><button data-s253cfg="1">⚙ ' + T("开局设置", "Settings") + "</button></div>"
+        + '<div class="mid"><div class="kd">' + (sp.gk ? "🎮 " : "🎲 ") + E(kind) + (tags.length ? " · " + tags.map(x => E(typeof x === "object" ? (typeof Lz === "function" ? Lz(x) : x.zh || x.en) : x)).join(" · ") : "") + "</div>"
+        + "<h1>" + E(title) + "</h1>"
+        + (intro ? '<p class="in">' + E(intro) + '</p><button class="more" data-s253more="1">' + T("展开", "More") + "</button>" : "")
+        + (cs.length ? '<div class="ch">' + T("登场人物 · 点一下看简介", "Cast · tap for bio") + '</div><div class="cast">' + cs.map((c, i) => '<button class="cc" data-s253c="' + i + '"><div class="im"' + (c.img ? ' style="background-image:url(\'' + E(c.img) + '\')"' : "") + ">" + (c.img ? "" : "<i>" + E(String(c.name).slice(0, 1)) + "</i>") + "</div><b>" + E(c.name) + "</b><small>" + E(c.role) + '</small><div class="bio">' + E(c.bio) + "</div></button>").join("") + "</div>" : "")
+        + "</div>"
+        + '<div class="bot"><button class="go" data-s240go="' + E(wid) + '">' + T("开 始", "Start") + '</button><button class="dt" data-s240story="' + E(wid) + '">' + T("作品详情", "Details") + "</button></div>"
+        + '<div class="cfg" hidden><div class="box"><h3>' + T("开局设置", "Settings") + "</h3><label>" + T("叙事视角", "Point of view") + '</label><div class="row" data-s253row="pov">' + chips(POV(), P.pov, "pov") + "</div><label>" + T("每轮篇幅", "Length per turn") + '</label><div class="row" data-s253row="len">' + chips(LEN(), P.len, "len") + '</div><p class="tip">' + T("设置只影响你自己的游玩，随时可以回来改。", "Only affects your own play.") + '</p><button class="ok" data-s253ok="1">' + T("完成", "Done") + "</button></div></div>";
+      document.body.appendChild(d);
+      try { document.querySelectorAll("video").forEach(v => { try { v.pause(); } catch (_) {} }); } catch (_) {}
+      return true;
+    } catch (_) { return false; }
+  }
+  function close() { const d = document.getElementById("s253"); if (d) d.remove(); }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest || !t.closest("#s253")) return; let x;
+    if (t.closest("[data-s240go],[data-s240story]")) { setTimeout(close, 0); return; }
+    if (t.closest("[data-s253x]")) { e.preventDefault(); close(); return; }
+    const box = document.querySelector("#s253 .cfg");
+    if (t.closest("[data-s253cfg]")) { e.preventDefault(); if (box) box.hidden = false; return; }
+    if (t.closest("[data-s253ok]") || (box && t === box)) { e.preventDefault(); box.hidden = true; return; }
+    if ((x = t.closest("[data-s253set]"))) { e.preventDefault(); const [k, v] = x.dataset.s253set.split("|"); P[k] = v; keep(); const row = x.parentNode; row.querySelectorAll(".s253c").forEach(b => b.classList.toggle("on", b === x)); return; }
+    if ((x = t.closest("[data-s253more]"))) { e.preventDefault(); const p = document.querySelector("#s253 .in"); if (p) { const on = p.classList.toggle("full"); x.textContent = on ? T("收起", "Less") : T("展开", "More"); } return; }
+    if ((x = t.closest("[data-s253c]"))) { e.preventDefault(); x.classList.toggle("open"); return; }
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = "#s253{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;color:#F4EEE6;background:#0B0A0F;overflow:hidden}"
+    + "#s253 .bg{position:absolute;inset:-20px;background:#1a1622 center/cover;filter:blur(2px) brightness(.55);transform:scale(1.04)}"
+    + "#s253 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,15,.35) 0%,rgba(11,10,15,.55) 40%,rgba(11,10,15,.96) 78%)}"
+    + "#s253 .top,#s253 .mid,#s253 .bot{position:relative}"
+    + "#s253 .top{display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0}"
+    + "#s253 .top button{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);color:#F4EEE6;border-radius:999px;padding:6px 12px;font-size:13px}"
+    + "#s253 .mid{flex:1;overflow:auto;padding:18vh 22px 12px;display:flex;flex-direction:column;align-items:center;text-align:center}"
+    + "#s253 .kd{font-size:12px;letter-spacing:.12em;color:#E8C27E}"
+    + "#s253 h1{margin:10px 0 12px;font:600 30px/1.25 'Noto Serif SC','Songti SC',serif;letter-spacing:.06em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.6)}"
+    + "#s253 .in{margin:0;max-width:34em;font-size:14px;line-height:1.85;color:#E6DED4;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}"
+    + "#s253 .in.full{-webkit-line-clamp:unset;display:block}"
+    + "#s253 .more{background:none;border:0;color:#E8C27E;font-size:13px;margin-top:6px}"
+    + "#s253 .ch{margin:22px 0 10px;font-size:12px;letter-spacing:.1em;color:#BFB3A6}"
+    + "#s253 .cast{display:flex;gap:10px;overflow-x:auto;max-width:100%;padding:0 2px 8px;scroll-snap-type:x mandatory}"
+    + "#s253 .cc{flex:0 0 116px;scroll-snap-align:start;background:rgba(20,17,26,.72);border:1px solid rgba(232,194,126,.28);border-radius:12px;padding:0 0 8px;color:inherit;text-align:center;overflow:hidden}"
+    + "#s253 .cc .im{height:150px;background:#2a2333 center top/cover;display:flex;align-items:center;justify-content:center}"
+    + "#s253 .cc .im i{font-style:normal;font-size:34px;color:#E8C27E}"
+    + "#s253 .cc b{display:block;margin-top:6px;font-size:14px}#s253 .cc small{display:block;font-size:11px;color:#BFB3A6;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + "#s253 .cc .bio{display:none;font-size:11.5px;line-height:1.55;color:#E6DED4;padding:6px 8px 0;text-align:left}#s253 .cc.open .bio{display:block}#s253 .cc.open{flex-basis:180px}"
+    + "#s253 .bot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 22px calc(env(safe-area-inset-bottom,0px) + 18px)}"
+    + "#s253 .go{width:min(320px,100%);padding:14px 0;border:0;border-radius:6px;background:linear-gradient(180deg,#F2D29A,#C9994F);color:#2A1B0B;font:600 17px/1 'Noto Serif SC',serif;letter-spacing:.3em;box-shadow:0 6px 24px rgba(201,153,79,.35)}"
+    + "#s253 .dt{background:none;border:0;color:#BFB3A6;font-size:13px}"
+    + "#s253 .cfg{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}#s253 .cfg[hidden]{display:none}"
+    + "#s253 .box{width:min(380px,100%);background:#17141D;border:1px solid rgba(232,194,126,.25);border-radius:16px;padding:18px;text-align:left}"
+    + "#s253 .box h3{margin:0 0 12px;font-size:17px}#s253 .box label{display:block;font-size:12.5px;color:#BFB3A6;margin:12px 0 8px}"
+    + "#s253 .row{display:flex;gap:8px;flex-wrap:wrap}#s253 .s253c{border:1px solid #3a3342;background:#221E29;color:#E6DED4;border-radius:8px;padding:7px 14px;font-size:13px}"
+    + "#s253 .s253c.on{border-color:#E8C27E;color:#F2D29A;background:#2c2416}#s253 .tip{font-size:12px;color:#8F8597;margin:14px 0 0}"
+    + "#s253 .ok{display:block;margin:14px 0 0 auto;border:0;border-radius:8px;background:#E8C27E;color:#2A1B0B;padding:8px 18px;font-weight:600}";
+  document.head.appendChild(st);
+  window.S253 = { open, close, rule, prefs: () => Object.assign({}, P) };
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
