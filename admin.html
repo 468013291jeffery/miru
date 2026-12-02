@@ -413,7 +413,7 @@ const Growth = {
     }
     function draw() {
       const g = d.value; if (!g) return;
-      chart(c1.value, { tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : (v * 100).toFixed(1) + '%' }, grid: { left: 46, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: g.curve.map(x => 'D' + x.k) }, yAxis: { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }, series: [{ name: '留存率', type: 'line', smooth: true, areaStyle: { opacity: 0.12 }, data: g.curve.map(x => x.rate), itemStyle: { color: '#EE6F97' } }] });
+      chart(c1.value, { tooltip: { trigger: 'axis', valueFormatter: v => v == null ? '—' : (v * 100).toFixed(1) + '%' }, grid: { left: 46, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: g.curve.map(x => 'D' + x.k) }, yAxis: { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }, series: [{ name: '留存率', type: 'line', smooth: false, connectNulls: true, areaStyle: { opacity: 0.12 }, data: g.curve.map(x => x.rate), itemStyle: { color: '#EE6F97' } }] });
       chart(c2.value, { tooltip: { trigger: 'axis' }, legend: { data: ['DAU', 'WAU', 'MAU', '粘性 DAU/MAU'] }, grid: { left: 46, right: 46, top: 34, bottom: 28 }, xAxis: { type: 'category', data: g.stick.map(x => x.day.slice(5)) }, yAxis: [{ type: 'value' }, { type: 'value', axisLabel: { formatter: v => Math.round(v * 100) + '%' } }], series: [{ name: 'DAU', type: 'line', data: g.stick.map(x => x.dau) }, { name: 'WAU', type: 'line', data: g.stick.map(x => x.wau) }, { name: 'MAU', type: 'line', data: g.stick.map(x => x.mau) }, { name: '粘性 DAU/MAU', type: 'line', yAxisIndex: 1, lineStyle: { type: 'dashed' }, data: g.stick.map(x => x.mau ? +(x.dau / x.mau).toFixed(4) : null) }] });
       const ks = g.LTVK.filter(k => g.ltvAvg[k] != null);
       chart(c3.value, { tooltip: { trigger: 'axis', valueFormatter: v => money(v) }, grid: { left: 56, right: 16, top: 24, bottom: 28 }, xAxis: { type: 'category', data: ks.map(k => 'D' + k) }, yAxis: { type: 'value', axisLabel: { formatter: v => money(v) } }, series: [{ name: '人均累计收入 LTV', type: 'bar', data: ks.map(k => Math.round(g.ltvAvg[k] * 100) / 100), itemStyle: { color: '#7c6cf0' } }] });
@@ -430,8 +430,9 @@ const Growth = {
     }
     async function delSpend(id) { await ElMessageBox.confirm('删除这条花费记录？', '删除', { type: 'warning' }); await api('growth', { body: { op: 'spend_del', id } }); load(); }
     const retCell = (r, k) => r.ret[k] == null ? null : (r.n ? r.ret[k] / r.n : null);
+    async function onTab() { await nextTick(); setTimeout(() => { draw(); [c1, c2, c3].forEach(c => { try { const i = c.value && echarts.getInstanceByDom(c.value); if (i) i.resize(); } catch (_) {} }); }, 60); }
     onMounted(load);
-    return { f, d, loading, tab, c1, c2, c3, sp, load, addSpend, addBulk, delSpend, retCell, pct, heat, money, chName, fmt };
+    return { f, d, loading, tab, c1, c2, c3, sp, load, onTab, addSpend, addBulk, delSpend, retCell, pct, heat, money, chName, fmt };
   },
   template: `<div v-loading="loading">
     <div class="panel"><div class="toolbar" style="margin:0">
@@ -447,10 +448,10 @@ const Growth = {
       <div class="kpi"><div class="l">期间收入</div><div class="v">{{money(d.kpi.revenue)}}</div><div class="s">ARPU（期间收入 / MAU）{{d.kpi.arpu==null?'—':money(d.kpi.arpu)}}</div></div>
       <div class="kpi"><div class="l">新用户付费率</div><div class="v">{{pct(d.kpi.pay_rate)}}</div><div class="s">付费 {{d.kpi.cohort_payers}} 人 · ARPPU {{d.kpi.arppu==null?'—':money(d.kpi.arppu)}}</div></div>
       <div class="kpi"><div class="l">LTV（人均）</div><div class="v">{{d.kpi.ltv7==null?'—':money(d.kpi.ltv7)}}</div><div class="s">7 日 · 30 日 {{d.kpi.ltv30==null?'—':money(d.kpi.ltv30)}}</div></div>
-      <div class="kpi"><div class="l">投放花费</div><div class="v">{{money(d.kpi.spend)}}</div><div class="s">CPI {{d.kpi.cpi==null?'—':money(d.kpi.cpi)}}</div></div>
-      <div class="kpi"><div class="l">ROAS 7 日 / ROI</div><div class="v">{{pct(d.kpi.roas7)}}</div><div class="s">ROI（至今）{{pct(d.kpi.roi)}}</div></div>
+      <div class="kpi"><div class="l">投放花费</div><div class="v">{{money(d.kpi.spend)}}</div><div class="s">投放带来 {{d.kpi.paid_users||0}} 人 · CPI {{d.kpi.cpi==null?'—':money(d.kpi.cpi)}}</div></div>
+      <div class="kpi"><div class="l">ROAS 7 日 / ROI</div><div class="v">{{pct(d.kpi.roas7)}}</div><div class="s">ROI（至今，只算投放渠道）{{pct(d.kpi.roi)}}</div></div>
     </div>
-    <el-tabs v-model="tab" class="panel" @tab-change="()=>nextTick?null:null">
+    <el-tabs v-model="tab" class="panel" @tab-change="onTab">
       <el-tab-pane label="留存分析" name="ret">
         <div class="grid2"><div><h3>平均留存曲线（D1 ~ D30）</h3><div ref="c1" style="height:260px"></div></div><div><h3>活跃与粘性</h3><div ref="c2" style="height:260px"></div></div></div>
         <h3>按天留存矩阵 <span class="muted" style="font-weight:400">第 N 日当天又回来的比例；灰色 = 还没到那一天</span></h3>
@@ -523,7 +524,7 @@ const Growth = {
 
 const Creators = {
   setup() {
-    const f = reactive({ q: '', sort: '' });
+    const f = reactive({ q: '', sort: 'last' });
     const { st, load } = usePaged('creators', f);
     const det = ref(null), drawer = ref(false);
     async function open(row) { det.value = Object.assign({ row }, await api('creator', { query: { id: row.id } })); drawer.value = true; }
@@ -533,7 +534,7 @@ const Creators = {
   },
   template: `<div class="panel">
     <div class="toolbar"><el-input v-model="f.q" placeholder="作者名 / 用户 ID" clearable style="width:240px" @keyup.enter="load(1)" @clear="load(1)" />
-      <el-select v-model="f.sort" style="width:140px" @change="load(1)"><el-option label="最近活跃" value="" /><el-option label="总播放" value="plays" /><el-option label="粉丝数" value="followers" /><el-option label="作品数" value="works" /></el-select>
+      <el-select v-model="f.sort" style="width:140px" @change="load(1)"><el-option label="最近活跃" value="last" /><el-option label="总播放" value="plays" /><el-option label="粉丝数" value="followers" /><el-option label="作品数" value="works" /></el-select>
       <el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 位创作者 · 和前台「创作者主页」同一套数据</span></div>
     <el-table :data="st.rows" v-loading="st.loading" stripe>
       <el-table-column label="创作者" min-width="200"><template #default="{row}"><b>{{row.name||'(未命名)'}}</b><div class="muted mono">{{row.id}}</div></template></el-table-column>
