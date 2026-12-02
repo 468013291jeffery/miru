@@ -126,7 +126,7 @@ function off94Parse(next, text) {
          优先级：显式 ⟦ORIENT⟧ > 角色卡推断（玩家性别 × 对手戏性别）> "bl"。 */
       if (mm.k === "ORIENT") {
         const v = String(mm.a[0] || "").trim().toLowerCase();
-        if (/^(bl|gl|bg)$/.test(v)) doc.orient94 = v;
+        if (/^(bl|gl|bg)$/.test(v)) doc.orient94 = v; else if (/^(all|any|全性向|全部|不限)$/.test(v)) doc.orient94 = "all";
         raw.splice(k--, 1); continue;
       }
       if (mm.k !== "GOAL") continue;

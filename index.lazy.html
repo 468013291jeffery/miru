@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="6445d45fc34c 2026-12-02T05:46Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="1e5be38e8b7d 2026-12-02T07:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -17321,7 +17321,7 @@ function off94Parse(next, text) {
          优先级：显式 ⟦ORIENT⟧ > 角色卡推断（玩家性别 × 对手戏性别）> "bl"。 */
       if (mm.k === "ORIENT") {
         const v = String(mm.a[0] || "").trim().toLowerCase();
-        if (/^(bl|gl|bg)$/.test(v)) doc.orient94 = v;
+        if (/^(bl|gl|bg)$/.test(v)) doc.orient94 = v; else if (/^(all|any|全性向|全部|不限)$/.test(v)) doc.orient94 = "all";
         raw.splice(k--, 1); continue;
       }
       if (mm.k !== "GOAL") continue;
@@ -39517,7 +39517,7 @@ window.JOURNEY_RUNTIME={configure,finish};
 
   /* ================= 编辑器界面 ================= */
   const css = document.createElement("style");
-  css.textContent = "#ss240{position:fixed;inset:0;z-index:9100;background:#0f0c16;color:#f2eef8;display:flex;flex-direction:column;font-size:14px}"
+  css.textContent = "#ss240{position:absolute;inset:0;z-index:80;overflow:hidden;background:#0f0c16;color:#f2eef8;display:flex;flex-direction:column;font-size:14px}"
     + "#ss240 .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}#ss240 .hd b{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
     + "#ss240 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}#ss240 .tabs button{flex:none;font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:0;background:transparent;color:#bdb3cc;cursor:pointer}#ss240 .tabs .on{background:#8b5cf6;color:#fff}"
     + "#ss240 .bd{flex:1;overflow-y:auto;padding:14px 14px 90px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}"
@@ -39528,11 +39528,12 @@ window.JOURNEY_RUNTIME={configure,finish};
     + "#ss240 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#ss240 .row>*{flex:1 1 120px;min-width:0}#ss240 .row>.n{flex:0 0 80px}"
     + "#ss240 .b{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer;flex:none}#ss240 .b.p{background:#8b5cf6;border-color:#8b5cf6;color:#fff}#ss240 .b.d{color:#ff8a9a;border-color:rgba(255,138,154,.4)}#ss240 .b.sm{padding:5px 10px;font-size:12px}"
     + "#ss240 .chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-right:12px;cursor:pointer}#ss240 .tags{display:flex;flex-wrap:wrap;gap:6px}#ss240 .tags button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer}#ss240 .tags .on{background:rgba(139,92,246,.35);border-color:#8b5cf6}"
-    + "#ss240 .cov{width:120px;height:160px;border-radius:12px;background:#1b1626 center/cover no-repeat;border:1px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.85;cursor:pointer}"
-    + "#ss240 .qa li{margin:4px 0;font-size:13.5px}#ss240 .qa .bad{color:#ff8a9a}#ss240 .qa .ok{color:#7be0a6}#ss240 .ft{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#0f0c16;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;justify-content:flex-end}"
+    + "#ss240 .cov{flex:0 0 auto!important;width:120px;height:160px;border-radius:12px;background:#1b1626 center/cover no-repeat;border:1px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.85;cursor:pointer}"
+    + "#ss240 .qa li{margin:4px 0;font-size:13.5px}#ss240 .qa .bad{color:#ff8a9a}#ss240 .qa .ok{color:#7be0a6}#ss240 .ft{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:#0f0c16;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;justify-content:flex-end}"
     + "#ss240 .list .it{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#17121f;margin:8px 0;cursor:pointer}#ss240 .list .it b{display:block}#ss240 .list .it small{opacity:.6}";
   document.head.appendChild(css);
-  const TAGS = ["模拟器", "恋爱", "修仙", "西幻", "末世", "校园", "职场", "宫廷", "民国", "悬疑", "生存", "经营", "养成", "群像", "BL", "GL", "BG", "全性向", "女性向", "男性向", "甜宠", "虐恋", "无限流", "穿越", "系统"];
+  /* 2026-12-02 老板：这些标签很不美国 → 换成美区发现页同一套英文标签（值存英文，和发现页分类、搜索一致；中文界面显示中文名） */
+  const TAGS = [["Simulator", "模拟器"], ["Romance", "恋爱"], ["Romantasy", "奇幻恋爱"], ["Dark Romance", "暗黑恋爱"], ["Mafia", "黑帮"], ["Billionaire", "亿万富豪"], ["Vampires", "吸血鬼"], ["Werewolves", "狼人"], ["Fae", "精灵"], ["Dragons", "巨龙"], ["Royal Court", "王室"], ["Campus", "校园"], ["Hockey", "冰球"], ["Celebrity", "明星"], ["Workplace", "职场"], ["Enemies to Lovers", "宿敌变恋人"], ["Second Chance", "破镜重圆"], ["Fake Dating", "假戏真做"], ["Arranged Marriage", "联姻"], ["Slow Burn", "慢热"], ["Forbidden", "禁忌之恋"], ["Love Triangle", "三角恋"], ["Reverse Harem", "逆后宫"], ["Bodyguard", "保镖"], ["Possessive", "占有欲"], ["Revenge", "复仇"], ["Hidden Identity", "隐藏身份"], ["Romantic Suspense", "悬疑恋爱"], ["Survival", "生存"], ["Apocalypse", "末日"], ["Sci-Fi", "科幻"], ["Life Sim", "人生模拟"], ["MM Romance", "男男"], ["WLW", "女女"]];
   const TABS = () => [["intro", T("① 介绍", "① Intro")], ["world", T("② 世界", "② World")], ["player", T("③ 玩家", "③ Player")], ["chars", T("④ 角色", "④ Characters")], ["events", T("⑤ 事件", "⑤ Events")], ["open", T("⑥ 开场", "⑥ Opening")], ["pub", T("⑦ 发布", "⑦ Publish")]];
   const inp = (k, v, ph, type) => '<input type="' + (type || "text") + '" data-k="' + k + '" value="' + E(v == null ? "" : v) + '" placeholder="' + E(ph || "") + '">';
   const ta = (k, v, ph, rows) => '<textarea data-k="' + k + '" rows="' + (rows || 3) + '" placeholder="' + E(ph || "") + '">' + E(v || "") + "</textarea>";
@@ -39556,7 +39557,7 @@ window.JOURNEY_RUNTIME={configure,finish};
       + F(T("模拟器名称（最多 50 字）", "Name"), inp("title", P.title, T("例如：修仙模拟器 · 直上九霄", "e.g. Cultivation Simulator")))
       + F(T("简介（给玩家看，写清楚玩什么、怎么玩）", "Intro for players"), ta("intro", P.intro, T("你是……，在这个世界里你可以……", "You are... In this world you can..."), 5))
       + '<h3>' + T("封面", "Cover") + '</h3><div class="row" style="align-items:flex-end"><div class="cov" data-upcover="1" style="background-image:url(\'' + E(P.cover) + '\')">' + (P.cover ? "" : T("点击上传", "Upload")) + '</div><div style="flex:1">' + F(T("或者粘贴图片链接", "Or paste an image URL"), inp("cover", P.cover, "https://")) + '<p class="tip">' + T("建议 3:4 竖图，JPG / PNG / WEBP，4MB 以内", "3:4 portrait, under 4MB") + "</p></div></div>"
-      + '<h3>' + T("标签", "Tags") + '</h3><div class="tags">' + TAGS.map(g => '<button data-tag="' + E(g) + '" class="' + ((P.tags || []).includes(g) ? "on" : "") + '">' + E(g) + "</button>").join("") + "</div>";
+      + '<h3>' + T("标签", "Tags") + '</h3><div class="tags">' + TAGS.map(([g, zh]) => '<button data-tag="' + E(g) + '" class="' + ((P.tags || []).includes(g) ? "on" : "") + '">' + E(Z() ? zh : g) + "</button>").join("") + "</div>";
     if (t === "world") return '<h3>' + T("核心设定", "Core setting") + '</h3><p class="tip">' + T("世界背景、运行规则、玩家能做什么、AI 演出的风格。这是 AI 每一轮都会看的内容。", "World, rules, what the player can do, style. Sent every turn.") + "</p>" + ta("core", P.core, T("例：灵气复苏的第三百年，宗门林立……玩家从外门弟子做起，可以修炼、做任务、结交道侣……", "e.g. ..."), 8)
       + '<h3>' + T("拓展设定 · 世界书", "Lorebook") + '</h3><p class="tip">' + T("分条写人物背景、地点、势力、名词解释。勾「常驻」每轮都带上；不勾就只在玩家或 AI 提到关键词时才带上，聊再久也不跑偏、也更省。", "Always-on or keyword-triggered entries.") + "</p>"
       + (P.lore || []).map((x, i) => '<div class="box">' + inp("lore." + i + ".kw", (x.keys || []).join("，"), T("关键词，用逗号隔开：灵根，测灵石", "Keywords, comma separated")) + ta("lore." + i + ".text", x.text, T("设定内容", "Content"), 2) + '<div class="row">' + chk("lore." + i + ".always", x.always, T("常驻", "Always on")) + chk("lore." + i + ".off", x.off, T("先关闭", "Disabled")) + del("lore." + i) + "</div></div>").join("") + add("lore", T("加一条设定", "Add entry"))
@@ -39603,7 +39604,7 @@ window.JOURNEY_RUNTIME={configure,finish};
   const qaOk = P => qa(P).slice(0, 5).every(x => x[0]);
   function render() {
     let box = document.getElementById("ss240");
-    if (!box) { box = document.createElement("div"); box.id = "ss240"; document.body.appendChild(box); }
+    if (!box) { box = document.createElement("div"); box.id = "ss240"; (document.querySelector("#dev") || document.body).appendChild(box); }
     if (!CUR) {
       const L = (DB().projects || []).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
       box.innerHTML = '<div class="hd"><button class="b sm" data-ssx="1">‹ ' + T("返回", "Back") + "</button><b>🎲 " + T("模拟器工坊", "Simulator Studio") + '</b></div><div class="bd"><p class="tip">' + T("自己设计一个能长期玩下去的世界：作者定规则（数值、角色、关系、事件），引擎来执行，AI 演出剧情。参考 Storvia、Rubii 和 RPG Maker，并多了事件编辑器、角色独立记忆和存档平行线。", "Design a world: you set the rules, the engine runs them, AI performs.") + '</p><button class="b p" data-ssnew="1" style="margin:6px 0 12px">＋ ' + T("新建模拟器", "New simulator") + '</button><div class="list">'
@@ -39680,7 +39681,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     const keyOf = i => "c" + (i + 1);
     const clean = s => String(s == null ? "" : s).replace(/[|⟦⟧\n\r]/g, " ").trim();
     const place = P.world.initPlace || T("开场", "Opening");
-    const lines = ["# " + clean(P.title || T("未命名模拟器", "Untitled")), "", "# CHAPTER 1｜" + clean(T("开局", "Start"))]
+    const lines = ["# " + clean(P.title || T("未命名模拟器", "Untitled")), "", "# CHAPTER 1｜" + clean(T("开局", "Start")), "⟦ORIENT|all⟧"]
       .concat(chars.map(c => "⟦CHAR|" + [clean(c.name), (c.gender || "m").charAt(0), clean(c.age || 24), "", clean(c.intro).slice(0, 80), clean(c.persona).slice(0, 160)].join("|") + "⟧"))
       .concat(["⟦GOAL|" + clean(T("在这个世界里活出你自己的故事", "Live your own story")) + "⟧", "# SCENE｜" + clean(place), "⟦BG|bg_c1s1|" + clean(place) + "⟧"])
       .concat(String(P.opening || P.intro || "").split("\n").map(s => s.trim()).filter(Boolean).slice(0, 12).map(s => "旁白：" + s));
@@ -39716,7 +39717,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     toastS(test ? T("正在生成试玩版…", "Preparing test play…") : T("发布中…", "Publishing…"));
     try {
       const pack = packOf(P);
-      const r = await capi("/works", { json: { op: "publish", private: test ? true : !!P.priv, work: { id: test ? (P.testId || undefined) : (P.cloudId || undefined), title: (test ? T("【试玩】", "[Test] ") : "") + (P.title || T("未命名模拟器", "Untitled")), hook: String(P.intro || "").slice(0, 200), lang: Z() ? "zh" : "en", orient: "all", tags: ["模拟器"].concat((P.tags || []).filter(g => g !== "模拟器")).slice(0, 10), cover: P.cover || null, pack } } });
+      const r = await capi("/works", { json: { op: "publish", private: test ? true : !!P.priv, work: { id: test ? (P.testId || undefined) : (P.cloudId || undefined), title: (test ? T("【试玩】", "[Test] ") : "") + (P.title || T("未命名模拟器", "Untitled")), hook: String(P.intro || "").slice(0, 200), lang: Z() ? "zh" : "en", orient: "all", tags: ["Simulator"].concat((P.tags || []).filter(g => g !== "Simulator" && TAGS.some(t => t[0] === g))).slice(0, 10), cover: P.cover || null, pack } } });
       if (!r || !r.ok) return toastS((r && r.j && (r.j.error || (r.j.reasons || []).join("，"))) || T("发布没成功", "Publish failed"));
       const id = r.j.id;
       if (test) { P.testId = id; persist(); if (window.MIRU_TESTPLAY225) { document.getElementById("ss240").remove(); await window.MIRU_TESTPLAY225(id); } return; }
@@ -39890,10 +39891,10 @@ window.JOURNEY_RUNTIME={configure,finish};
     const O = window.openStory;
     const wrapped = function (wid) {
       try {
-        const w = wd(wid), sp = w && w.pack && w.pack.sim;
+        const w = wd(wid), sp = (w && w.pack && w.pack.sim) || (w && w.sim240);
         if (sp && sp.kind === "sim" && window.SIM184 && typeof SIM184.pick === "function") {
-          const cover = (w.pack.assets && w.pack.assets.cover) || w.cover || "";
-          sheet('<div class="stack" style="gap:10px">' + (cover ? '<div style="height:200px;border-radius:14px;background:url(\'' + E(cover) + '\') center/cover"></div>' : "") + '<h3 style="margin:0">🎲 ' + E((typeof Lz === "function" ? Lz(w.title) : w.title) || "") + '</h3><p class="faint" style="line-height:1.7;white-space:pre-wrap;margin:0">' + E(String((w.pack.meta && w.pack.meta.premise) || "").slice(0, 600)) + "</p>"
+          const pk0 = w.pack || {}, cover = (pk0.assets && pk0.assets.cover) || w.cover || "";
+          sheet('<div class="stack" style="gap:10px">' + (cover ? '<div style="height:200px;border-radius:14px;background:url(\'' + E(cover) + '\') center/cover"></div>' : "") + '<h3 style="margin:0">🎲 ' + E((typeof Lz === "function" ? Lz(w.title) : w.title) || "") + '</h3><p class="faint" style="line-height:1.7;white-space:pre-wrap;margin:0">' + E(String((pk0.meta && pk0.meta.premise) || (w.premise && typeof Lz === "function" ? Lz(w.premise) : "") || "").slice(0, 600)) + "</p>"
             + '<div class="faint" style="font-size:12.5px">' + T("模拟器 · 数值、角色、关系、事件由作者设计；AI 演出剧情", "Simulator · designed by the author") + "</div>"
             + '<button class="btn btn-p btn-block" data-s240go="' + E(wid) + '">▶ ' + T("开始游戏", "Start") + '</button><button class="btn btn-g btn-block" data-s240story="' + E(wid) + '">' + T("看作品详情", "Details") + "</button></div>");
           return;
@@ -39969,7 +39970,7 @@ window.JOURNEY_RUNTIME={configure,finish};
   const N = n => { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, "") + T("万", "w") : n >= 1000 && !Z() ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n); };
   const toastS = m => { try { toast(m); } catch (_) {} };
   const css = document.createElement("style");
-  css.textContent = "#au240{position:fixed;inset:0;z-index:9050;background:var(--bg,#0f0c16);color:var(--ink,#f2eef8);overflow-y:auto}"
+  css.textContent = "#au240{position:absolute;inset:0;z-index:80;background:var(--bg,#0f0c16);color:var(--ink,#f2eef8);overflow-y:auto}"
     + "#au240 .top{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:12px 14px;background:inherit;z-index:2}#au240 .top button{font:inherit;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:2px 8px}"
     + "#au240 .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 16px 16px;text-align:center}#au240 .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec78a0) center/cover;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff}"
     + "#au240 h2{margin:4px 0 0;font-size:20px}#au240 .nums{display:flex;gap:22px;justify-content:center;margin:6px 0}#au240 .nums div{display:flex;flex-direction:column;align-items:center}#au240 .nums b{font-size:17px}#au240 .nums small{font-size:11.5px;opacity:.6}"
@@ -39981,9 +39982,10 @@ window.JOURNEY_RUNTIME={configure,finish};
     + ".au240card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:16px;border:1px solid rgba(120,200,255,.35);background:linear-gradient(135deg,rgba(120,200,255,.14),rgba(139,92,246,.08));color:inherit;font:inherit;cursor:pointer}.au240card i{font-style:normal;font-size:24px}.au240card b{display:block;font-size:15px}.au240card small{display:block;opacity:.7;font-size:12px;margin-top:2px}.au240card em{margin-left:auto;font-style:normal}";
   document.head.appendChild(css);
   let CUR = null;
+  window.MIRU_AUTHOR240_CUR = () => CUR;
   async function openAuthor(aid) {
     if (!aid) return;
-    let box = document.getElementById("au240"); if (!box) { box = document.createElement("div"); box.id = "au240"; document.body.appendChild(box); }
+    let box = document.getElementById("au240"); if (!box) { box = document.createElement("div"); box.id = "au240"; (document.querySelector("#dev") || document.body).appendChild(box); }
     box.innerHTML = '<div class="top"><button data-au240x="1">‹</button></div><div class="hero"><div class="av">…</div></div>';
     try {
       const r = await capi("/works?author=" + encodeURIComponent(aid));
@@ -39996,6 +39998,7 @@ window.JOURNEY_RUNTIME={configure,finish};
     const box = document.getElementById("au240"); if (!box || !CUR) return; const d = CUR, a = d.author || {};
     const ini = String(a.name || "M").trim().charAt(0).toUpperCase();
     box.innerHTML = '<div class="top"><button data-au240x="1">‹</button><span style="flex:1;font-weight:600">' + E(a.name) + '</span></div><div class="hero"><div class="av"' + (a.avatar ? ' style="background-image:url(\'' + E(a.avatar) + '\')"' : "") + ">" + (a.avatar ? "" : E(ini)) + "</div><h2>" + E(a.name) + (a.official ? " ✔" : "") + "</h2>"
+      + (d.level ? '<button class="lv241" data-lv241="1">' + E(d.level.icon) + " Lv" + d.level.lv + " " + E(Z() ? d.level.zh : d.level.en) + "</button>" : "")
       + '<div class="nums"><div><b>' + N(d.totals.works) + "</b><small>" + T("作品", "Stories") + "</small></div><div><b>" + N(d.totals.plays) + "</b><small>" + T("播放", "Plays") + "</small></div><div><b>" + N(d.totals.likes) + "</b><small>" + T("获赞", "Likes") + "</small></div><div><b>" + N(d.followers) + "</b><small>" + T("粉丝", "Followers") + "</small></div><div><b>" + N(d.following) + "</b><small>" + T("关注", "Following") + "</small></div></div>"
       + (d.self ? '<div style="font-size:12.5px;opacity:.65">' + T("这是你的创作者主页，别人看到的就是这样", "This is how others see your page") + "</div>" : '<button class="fb' + (d.followed ? " on" : "") + '" data-au240f="1">' + (d.followed ? T("已关注", "Following") : T("＋ 关注", "＋ Follow")) + "</button>") + "</div>"
       + '<div class="sec">' + T("作品", "Stories") + " · " + d.works.length + "</div>"
@@ -40052,6 +40055,340 @@ window.JOURNEY_RUNTIME={configure,finish};
   if (window.UI && typeof UI.add === "function") UI.add("author240", decorate);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; decorate(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 渠道归因（acq241）+ 创作者等级（level241）=====
+   老板：后台要有留存、ROI 分析 → ROI 要知道用户从哪个渠道来：第一次打开时记下来源（投放链接的 utm_source / 广告点击 id / 来源网站），
+         登录后发一条 acq 事件，后台「留存与 ROI」按它分渠道。
+   老板：创作者是不是也可以升级，从新人创作者一直升级 → 8 级（🌱新人 → ✏️见习 → ⭐潜力 → 🔥人气 → 💎优质 → 🏅金牌 → 👑王牌 → 🌟殿堂），
+         按创作值升级：上线作品、被选精选、播放、获赞、粉丝都加分。「我的作品」的徽章换成真实等级，点开看进度和升级规则；创作者主页也显示等级。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const LS = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} } };
+  /* ---- 渠道归因 ---- */
+  try {
+    if (!LS.get("miru_acq1")) {
+      const P = new URLSearchParams(location.search), g = k => (P.get(k) || "").trim().toLowerCase().slice(0, 40);
+      let src = g("utm_source"), med = g("utm_medium"), camp = (P.get("utm_campaign") || "").trim().slice(0, 60), paid = 0;
+      if (!src) { if (P.get("gclid")) { src = "google"; paid = 1; } else if (P.get("fbclid")) { src = "meta"; paid = 1; } else if (P.get("ttclid")) { src = "tiktok"; paid = 1; } else if (P.get("twclid")) { src = "x"; paid = 1; } else if (P.get("msclkid")) { src = "bing"; paid = 1; } }
+      let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (_) {}
+      if (!src) {
+        const cap = window.Capacitor && typeof Capacitor.getPlatform === "function" ? Capacitor.getPlatform() : "";
+        if (ref && !/miru\.plus$/.test(ref)) src = /(^|\.)(google|bing|duckduckgo|yahoo|baidu|yandex|ecosia|brave)\./.test(ref + ".") ? "search" : /(facebook|instagram|t\.co|twitter|x\.com|reddit|tiktok|youtube|pinterest|discord|threads|tumblr|snapchat|linkedin)/.test(ref) ? "social" : "referral";
+        else src = cap === "android" ? "android" : cap === "ios" ? "ios" : "direct";
+      }
+      LS.set("miru_acq1", JSON.stringify({ src, med, camp, paid, ref, lp: location.pathname.slice(0, 60), at: Date.now() }));
+    }
+  } catch (_) {}
+  let tries = 0;
+  const sendAcq = () => {
+    try {
+      if (++tries > 120) return clearInterval(acqT);
+      let tk = ""; try { tk = cloudInfo().token || ""; } catch (_) {}
+      if (!tk) return; const key = "miru_acq_sent", tag = String(tk).slice(-16);
+      if (LS.get(key) === tag) return clearInterval(acqT);
+      const a = JSON.parse(LS.get("miru_acq1") || "null"); if (!a) return clearInterval(acqT);
+      track("acq", { src: a.src, med: a.med, camp: a.camp, paid: a.paid, ref: a.ref, lp: a.lp, first: a.at });
+      try { if (typeof evFlush === "function") evFlush(); } catch (_) {}
+      LS.set(key, tag); clearInterval(acqT);
+    } catch (_) {}
+  };
+  const acqT = setInterval(sendAcq, 5000); setTimeout(sendAcq, 1500);
+
+  /* ---- 创作者等级 ---- */
+  const css = document.createElement("style");
+  css.textContent = ".lv241{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid rgba(238,111,151,.45);background:rgba(238,111,151,.12);color:inherit;cursor:pointer}"
+    + ".lv241s .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.lv241s .bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#ee6f97)}"
+    + ".lv241s .lad{display:flex;flex-direction:column;gap:6px}.lv241s .lad div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);font-size:13.5px}.lv241s .lad div.on{background:rgba(238,111,151,.16);border:1px solid rgba(238,111,151,.45)}.lv241s .lad div.past{opacity:.55}.lv241s .lad b{flex:1}.lv241s .lad small{opacity:.6}"
+    + ".lv241s .rules{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lv241s .rules span{font-size:12.5px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.04)}";
+  document.head.appendChild(css);
+  let ME = null, meAt = 0, busy = false;
+  async function loadMe(force) {
+    if (busy || (!force && ME && Date.now() - meAt < 300000)) return ME;
+    let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return null;
+    busy = true; try { const r = await capi("/works?author=me"); if (r && r.ok) { ME = r.j; meAt = Date.now(); } } catch (_) {} busy = false; return ME;
+  }
+  function sheetFor(d) {
+    if (!d || !d.level) return; const L = d.level, nx = L.next, R = d.rules || {}, lv = d.levels || [];
+    const p = nx ? Math.max(0, Math.min(100, Math.round((L.xp - L.floor) / (nx.xp - L.floor) * 100))) : 100;
+    const nm = x => Z() ? x.zh : x.en;
+    try {
+      sheet('<div class="stack lv241s" style="gap:12px"><div style="text-align:center"><div style="font-size:44px">' + E(L.icon) + '</div><h3 style="margin:4px 0 2px">Lv' + L.lv + " " + E(nm(L)) + '</h3><div class="faint" style="font-size:12.5px">' + T("创作值 ", "Creator points ") + L.xp + "</div></div>"
+        + '<div><div class="bar"><i style="width:' + p + '%"></i></div><div class="faint" style="font-size:12px;margin-top:6px;text-align:center">' + (nx ? T("再得 " + (nx.xp - L.xp) + " 创作值升到 ", (nx.xp - L.xp) + " more points to ") + E(nx.icon) + " Lv" + nx.lv + " " + E(nm(nx)) : T("已经是最高等级", "Highest level reached")) + "</div></div>"
+        + (d.totals ? '<div class="faint" style="font-size:12.5px;text-align:center">' + T("上线作品 ", "Live stories ") + d.totals.works + " · " + T("播放 ", "plays ") + d.totals.plays + " · " + T("获赞 ", "likes ") + d.totals.likes + " · " + T("粉丝 ", "followers ") + (d.followers || 0) + "</div>" : "")
+        + "<b>" + T("怎么升级", "How to level up") + '</b><div class="rules"><span>📖 ' + T("每部上线作品", "Each live story") + " +" + R.live + "</span><span>★ " + T("被选为精选", "Featured story") + " +" + R.featured + "</span><span>▶ " + T("每次播放", "Each play") + " +" + R.play + "</span><span>♥ " + T("每个赞", "Each like") + " +" + R.like + "</span><span>👤 " + T("每个粉丝", "Each follower") + " +" + R.follower + "</span></div>"
+        + "<b>" + T("等级", "Levels") + '</b><div class="lad">' + lv.map(x => '<div class="' + (x.lv === L.lv ? "on" : x.lv < L.lv ? "past" : "") + '"><span style="font-size:20px">' + E(x.icon) + "</span><b>Lv" + x.lv + " " + E(nm(x)) + "</b><small>" + x.xp + "</small></div>").join("") + "</div>"
+        + '<div class="faint" style="font-size:12px;line-height:1.6">' + T("等级徽章会显示在你的创作者主页上，别人一眼能看到。只有公开上线的作品计分，私密作品和草稿不算。", "Your badge shows on your creator page. Only public stories count.") + "</div></div>");
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.closest("[data-lv241]")) { e.preventDefault(); e.stopPropagation(); const c = window.MIRU_AUTHOR240_CUR && window.MIRU_AUTHOR240_CUR(); sheetFor(c && c.level ? c : ME); return; }
+    if (t.closest("[data-lv241me]")) { e.preventDefault(); e.stopPropagation(); loadMe(true).then(d => { if (d) sheetFor(d); else try { toast(T("登录后才能看创作者等级", "Sign in to see your level")); } catch (_) {} }); }
+  }, true);
+  const OLD = ["新人创作者", "人气创作者", "王牌创作者", "新人創作者", "人氣創作者", "王牌創作者", "New creator", "Rising creator", "Top creator"];
+  function badge() {
+    try {
+      const chips = Array.from(document.querySelectorAll(".chip.on")).filter(c => !c.dataset.lv241me && OLD.some(o => c.textContent.indexOf(o) >= 0));
+      if (!chips.length) return;
+      chips.forEach(c => { c.dataset.lv241me = "1"; c.style.pointerEvents = "auto"; c.style.cursor = "pointer"; });
+      loadMe().then(d => { if (!d || !d.level) return; const L = d.level; chips.forEach(c => { c.textContent = L.icon + " Lv" + L.lv + " " + (Z() ? L.zh : L.en) + " ›"; }); });
+    } catch (_) {}
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("level241", badge);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; badge(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 混合输入真正能用 + 模拟器试玩直接进模拟器（mix241）=====
+   老板（截图：剧情里的输入框）：这个地方台词、心态、动作又不能一起说了。
+   查到：输入框会把整句自动套成一种（选了「台词」就整句套「」，第一个字打 * 就整句变动作），光标被关在套子里面，
+         想写 *推门*「你还好吗」（他好虚弱）会被套乱；发出去前虽然会拆（mix224），但打字时就已经被改坏了。
+   ⇒ 只要一句话里出现第二种符号（* / 「」/ （）），输入框就不再自动套，切到「🎭 混合」：怎么写就怎么留，
+     多出来的自动收尾符号去掉；发送时按顺序拆成 动作 + 台词 + 心声，角色一次看到再回应。下面的示例也改成混合写法。
+   另外：模拟器作品「真机试玩」进去的是剧情模式（开局 · 本章目标），没进模拟器 ——
+         因为作品装到本机时只保留了转好的剧情，模拟器配置（pack.sim）丢了。现在装作品时把模拟器配置一起留下，打开就进模拟器介绍 →「开始游戏」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  try { if (typeof I18N !== "undefined") { I18N.zh && (I18N.zh["st6.tip"] = "例：*推开门*「你还好吗？」（他好虚弱）—— 可以混着写"); I18N.en && (I18N.en["st6.tip"] = "e.g. *opens the door* \"You okay?\" (he looks so weak) — mix freely"); } } catch (_) {}
+  const RX = /\*[^*\n]+\*|✱[^✱\n]+✱|（[^）\n]*）|\([^)\n]*\)|「[^」\n]*」|“[^”\n]*”/g;
+  const kindOf = tok => { const a = tok.charAt(0); return a === "*" || a === "✱" ? "act" : a === "（" || a === "(" ? "think" : "say"; };
+  const PAIRS = [["「", "」"], ["*", "*"], ["（", "）"], ["“", "”"]];
+  function outer(s) { for (const [a, b] of PAIRS) if (s.length > 2 && s.startsWith(a) && s.endsWith(b)) { const inner = s.slice(1, -1); RX.lastIndex = 0; if ((inner.match(RX) || []).length) return inner; } return null; }
+  function mixed(raw) {
+    const s = String(raw || "").trim(); if (!s) return false;
+    if (outer(s) != null) return true;
+    const toks = s.match(RX) || []; const kinds = new Set(toks.map(kindOf));
+    const rest = s.replace(RX, "").trim();
+    return kinds.size >= 2 || (toks.length >= 1 && rest.length > 0 && !(toks.length === 1 && toks[0].length === s.length));
+  }
+  function tidy(raw) {
+    let s = String(raw || ""); const o = outer(s.trim()); if (o != null) s = o;
+    const cnt = (c) => s.split(c).length - 1;
+    if (cnt("*") % 2 === 1 && s.endsWith("*")) s = s.slice(0, -1);
+    if (cnt("）") > cnt("（") && s.endsWith("）")) s = s.slice(0, -1);
+    if (cnt("」") > cnt("「") && s.endsWith("」")) s = s.slice(0, -1);
+    return s;
+  }
+  function label(on) {
+    try {
+      const m = document.querySelector("[data-inputmenu124]"); if (!m) return;
+      const i = m.querySelector("i"), sp = m.querySelector("span");
+      if (on) { if (i && i.textContent !== "🎭") i.textContent = "🎭"; if (sp && sp.textContent !== (Z() ? "混合" : "Mixed")) sp.textContent = Z() ? "混合" : "Mixed"; }
+    } catch (_) {}
+  }
+  if (typeof composerMark146 === "function") {
+    const CM0 = composerMark146;
+    composerMark146 = function () {
+      try {
+        const ta = document.getElementById("cin");
+        if (ta && typeof cmode !== "undefined" && cmode !== "dir" && mixed(ta.value)) {
+          const v = tidy(ta.value); if (v !== ta.value) { const pos = ta.selectionStart; ta.value = v; try { ta.setSelectionRange(Math.min(pos, v.length), Math.min(pos, v.length)); } catch (_) {} }
+          ta.dataset.mix241 = "1"; label(true); return;
+        }
+        if (ta) delete ta.dataset.mix241;
+      } catch (_) {}
+      return CM0.apply(this, arguments);
+    };
+  }
+  window.MIRU_MIX241 = { mixed, tidy };
+
+  /* ---- 模拟器配置随作品一起装到本机 ---- */
+  const SIMP = {};
+  if (typeof capi === "function") {
+    const C0 = capi;
+    capi = async function (path) {
+      const r = await C0.apply(this, arguments);
+      try { if (/^\/works\?id=/.test(String(path || "")) && r && r.ok && r.j && r.j.pack && r.j.pack.sim && r.j.pack.sim.kind === "sim") SIMP[r.j.id] = r.j.pack.sim; } catch (_) {}
+      return r;
+    };
+  }
+  if (typeof installWork === "function") {
+    const I0 = installWork;
+    installWork = async function (id) {
+      const wid = await I0.apply(this, arguments);
+      try { if (wid && SIMP[id] && S.mine && S.mine.worlds && S.mine.worlds[wid]) { S.mine.worlds[wid].sim240 = SIMP[id]; save(); } } catch (_) {}
+      return wid;
+    };
+  }
+  /* 已经装过、但当时没留下模拟器配置的社区作品：后台补一次 */
+  let chk = 0;
+  setTimeout(async function fix() {
+    try {
+      const W = (S.mine && S.mine.worlds) || {};
+      for (const wid of Object.keys(W)) {
+        const w = W[wid]; if (!w || !w.community || w.sim240 || w._s241) continue; w._s241 = 1;
+        if (!/模拟器|Simulator|試玩|试玩|\[Test\]/i.test(JSON.stringify(w.title || "") + JSON.stringify(w.tags || ""))) continue;
+        if (++chk > 8) break;
+        try { const r = await capi("/works?id=" + encodeURIComponent(w.community)); if (r && r.ok && r.j.pack && r.j.pack.sim && r.j.pack.sim.kind === "sim") { w.sim240 = r.j.pack.sim; save(); } } catch (_) {}
+      }
+    } catch (_) {}
+  }, 6000);
+})();
+
+/* ===== 2026-12-02 二期：角色动态（Moment）+ NPC 之间的关系 + 回滚（phase242）=====
+   老板：二期的 Character+Moment、NPC 之间的关系、回滚 —— 继续做。
+   1) NPC 之间的关系：所有模拟器 / 自由模式里，AI 每轮顺带记下「角色和角色之间」的关系（一个 2~6 字的标签 + 冷暖 −100~100 + 一句原因），
+      比如「沈既明 → 苏晚棠：青梅竹马 · +60 · 从小一起长大」；🕸 人物羁绊里画成一张关系图（你在中间，线的颜色 = 冷暖），下面是明细。
+      角色之间的关系会反过来进到提示词里，他们彼此说话、吃醋、拆台都按这张图来。
+   2) 角色动态（Moment）：剧情里发生了值得发的事（告白、吵架、一起做了什么），出场的角色会发一条朋友圈，
+      别的角色在下面评论 / 互怼（按他们之间的关系），他回复。发到「聊天 → 动态」里，和其他角色的动态在一起，你可以点赞、回复他。
+      最多每 6 轮一条，不刷屏；和剧情同一次生成，不额外花钱。
+   3) 回滚：每轮输入框上方（选项卡片里）多一个「↶ 回滚上一轮」，「…」菜单里有「↶ 回滚到…」列出最近 10 步，
+      点哪一步就回到那一步之前：对话、数值、好感、关系、物品、状态栏全部还原（原地回退，不开新线）；
+      想保留原来那条、开一条新线，用消息工具条里原有的「⑂ 从这一步重来」。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const nm = id => { try { const c = ch(id); return c ? (typeof first === "function" ? first(c.n) : c.n) : String(id || ""); } catch (_) { return String(id || ""); } };
+  const cur = () => { try { const th = S.threads[curT]; return th && th.sim ? th : null; } catch (_) { return null; } };
+  const toastS = m => { try { toast(m); } catch (_) {} };
+  const N = th => { th.n242 = th.n242 || { rel: {}, lastMom: -99 }; return th.n242; };
+  const turns = th => (th.msgs || []).filter(m => m.who === "me").length;
+
+  /* ---------- 1+2) 提示词：角色之间的关系 + 偶尔一条动态 ---------- */
+  function rule(th) {
+    const n = N(th), cast = (th.cast || []).filter(id => { try { return !!ch(id); } catch (_) { return false; } });
+    if (cast.length < 1) return "";
+    const known = Object.keys(n.rel).map(k => { const r = n.rel[k], [a, b] = k.split("|"); return nm(a) + "→" + nm(b) + ": " + r.label + " (" + r.warm + ")" + (r.why ? " — " + r.why : ""); });
+    const momOk = turns(th) - n.lastMom >= 6;
+    let s = "\n\nNPC RELATIONSHIPS (phase242) — the characters have relationships with EACH OTHER, not only with the player (rivalry, old friends, crush, family, grudge, alliance…). Keep them consistent and let them show in how characters talk to and about each other." + (known.length ? " Current: " + known.join("; ") + "." : "")
+      + " Cast ids: " + cast.map(id => id + "=" + nm(id)).join(", ") + ".";
+    s += "\nAdd ONE more top-level key \"npc242\":{\"rel\":[{\"a\":\"<cast id>\",\"b\":\"<cast id>\",\"label\":\"2-6 word relationship label\",\"warm\":<-100..100>,\"why\":\"one short reason\"}]" + (momOk ? ",\"moment\":null" : "") + "} — rel lists only pairs that are new or changed this turn (directional a→b; empty array if none).";
+    if (momOk && cast.length) s += " moment: ONLY if something notable just happened (confession, fight, a date, a big event), one cast member posts a social-media moment about it: {\"who\":\"<cast id>\",\"txt\":\"the post, 15-60 words, in character, hinting at the player without naming the app\",\"mem\":\"the specific thing the player did/said, short\",\"cm\":[{\"who\":\"<other cast id>\",\"txt\":\"comment shaped by their relationship\",\"re\":\"poster's reply\"}]}; otherwise null.";
+    s += " Write labels/posts in the same language as the beats.";
+    return s;
+  }
+  function apply(th, x) {
+    if (!x || typeof x !== "object") return; const n = N(th), cast = th.cast || [];
+    if (Array.isArray(x.rel)) x.rel.slice(0, 10).forEach(r => {
+      if (!r || !r.a || !r.b || r.a === r.b || !cast.includes(r.a) || !cast.includes(r.b)) return;
+      const k = r.a + "|" + r.b, old = n.rel[k];
+      n.rel[k] = { label: String(r.label || (old && old.label) || "").slice(0, 16), warm: Math.max(-100, Math.min(100, Math.round(Number(r.warm) || 0))), why: String(r.why || "").slice(0, 60), d: old ? Math.round(Number(r.warm) || 0) - old.warm : 0, at: Date.now() };
+    });
+    const m = x.moment;
+    if (m && m.who && m.txt && cast.includes(m.who)) {
+      try { if (!ch(m.who)) return; } catch (_) { return; }
+      n.lastMom = turns(th);
+      const others = cast.filter(id => id !== m.who);
+      const p = { id: "cm" + Date.now(), who: m.who, tid: th.id, txt: String(m.txt).slice(0, 300), mem: String(m.mem || "").slice(0, 60) || T("刚才发生的事", "what just happened"), at: Date.now(), likes: others.slice(0, 3), photo: false, n242: 1,
+        cm: (Array.isArray(m.cm) ? m.cm : []).filter(c => c && c.who && c.txt && others.includes(c.who)).slice(0, 3).map(c => ({ who: c.who, txt: String(c.txt).slice(0, 120), re: c.re ? { who: m.who, txt: String(c.re).slice(0, 120) } : null })) };
+      S.cmoms = [p].concat(S.cmoms || []).slice(0, 30);
+      toastS("📱 " + nm(m.who) + T(" 发了一条动态（聊天 → 动态）", " posted a moment (Chats → Moments)"));
+      try { track && track("phase242_moment", {}); } catch (_) {}
+    }
+  }
+  const inst = () => {
+    if (!SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__p242) return;
+    const J0 = SAMPLE.json;
+    SAMPLE.json = async function (input, opts) {
+      const th = cur(); let on = false;
+      try { if (th && typeof input === "string" && /"beats"\s*:/.test(input) && input.indexOf("(phase242)") < 0) { const r = rule(th); if (r) { input += r; on = true; } } } catch (_) { on = false; }
+      const res = await J0.call(this, input, opts);
+      try { if (on && res && res.npc242) { apply(th, res.npc242); try { save(); } catch (_) {} } } catch (_) {}
+      return res;
+    };
+    SAMPLE.__p242 = 1;
+  };
+  setInterval(inst, 700); inst();
+
+  /* ---------- 关系图：🕸 人物羁绊 ---------- */
+  const css = document.createElement("style");
+  css.textContent = ".g242{width:100%;max-width:420px;margin:4px auto 8px;display:block}.g242 text{font-size:11px;fill:currentColor}.g242 .lb{font-size:10px;opacity:.85}"
+    + ".rb242{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer;opacity:.85}"
+    + ".rl242 .it{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);margin:6px 0;cursor:pointer}.rl242 .it b{flex:1;font-size:13.5px}.rl242 .it small{opacity:.6;font-size:11.5px}";
+  document.head.appendChild(css);
+  const col = w => w >= 40 ? "#ee6f97" : w >= 10 ? "#f0b77e" : w > -10 ? "#9a93a8" : w > -40 ? "#7aa7e0" : "#5b6cff";
+  function graph(th) {
+    const n = N(th), s229 = th.s229 || {}, chars = s229.chars || {};
+    const ids = Array.from(new Set((th.cast || []).filter(id => chars[id] || Object.keys(n.rel).some(k => k.split("|").includes(id))))).slice(0, 8);
+    if (!ids.length) return "";
+    const W = 360, H = 300, cx = W / 2, cy = H / 2, R = 115, pos = { me: [cx, cy] };
+    ids.forEach((id, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / ids.length; pos[id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+    let lines = "", labels = "";
+    ids.forEach(id => { const c = chars[id]; if (!c) return; const w = (c.aff || 0) - 50; const [x, y] = pos[id]; lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + col(w * 2) + '" stroke-width="2" stroke-opacity=".55" stroke-dasharray="4 3"/>'; });
+    const seen = {};
+    Object.keys(n.rel).forEach(k => {
+      const [a, b] = k.split("|"); if (!pos[a] || !pos[b]) return; const r = n.rel[k], pk = [a, b].sort().join("|"), dup = seen[pk]; seen[pk] = 1;
+      const [x1, y1] = pos[a], [x2, y2] = pos[b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = dup ? 12 : -4;
+      lines += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col(r.warm) + '" stroke-width="' + (1.5 + Math.abs(r.warm) / 40).toFixed(1) + '"/>';
+      labels += '<text class="lb" x="' + mx.toFixed(1) + '" y="' + (my + off).toFixed(1) + '" text-anchor="middle" style="paint-order:stroke;stroke:#17121f;stroke-width:3px">' + E(r.label) + "</text>";
+    });
+    let nodes = '<circle cx="' + cx + '" cy="' + cy + '" r="20" fill="#8b5cf6"/><text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" style="fill:#fff;font-weight:700">' + T("你", "You") + "</text>";
+    ids.forEach(id => { const [x, y] = pos[id]; nodes += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="17" fill="#2a2136" stroke="' + col(((chars[id] || {}).aff || 50) * 2 - 100) + '" stroke-width="2"/><text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + E(nm(id).slice(0, 3)) + '</text>'; });
+    return '<svg class="g242" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + T("人物关系图", "Relationship map") + '">' + lines + labels + nodes + "</svg>"
+      + '<div class="faint" style="font-size:11.5px;text-align:center;margin-bottom:6px">' + T("实线 = 角色之间 · 虚线 = 对你 · 粉 = 亲近，蓝 = 敌对", "Solid = between them · dashed = toward you · pink = close, blue = hostile") + "</div>";
+  }
+  function enrich() {
+    try {
+      const th = cur(); if (!th) return;
+      const p = document.querySelector(".sheet .s229p"); if (!p || p.dataset.p242) return;
+      const h = (p.querySelector("h3") || {}).textContent || ""; if (!/🕸/.test(h)) return; p.dataset.p242 = "1";
+      const g = graph(th); const n = N(th), ks = Object.keys(n.rel);
+      const h3 = p.querySelector("h3"); if (g && h3) h3.insertAdjacentHTML("afterend", g);
+      const emp = p.querySelector(".empty"); if (emp && (g || ks.length)) emp.remove();
+      if (ks.length && !p.querySelector(".p242list") && !/角色之间|Between characters/.test(p.textContent)) p.insertAdjacentHTML("beforeend", '<div class="sec p242list">' + T("角色之间", "Between characters") + "</div>" + ks.map(k => { const r = n.rel[k], [a, b] = k.split("|"); return '<div class="kv"><b>' + E(nm(a)) + " → " + E(nm(b)) + "</b>" + E(r.label) + ' <span style="color:' + col(r.warm) + '">' + (r.warm > 0 ? "+" : "") + r.warm + "</span>" + (r.d ? ' <small style="opacity:.6">(' + (r.d > 0 ? "+" : "") + r.d + ")</small>" : "") + (r.why ? '<div style="opacity:.6;font-size:12px">' + E(r.why) + "</div>" : "") + "</div>"; }).join(""));
+    } catch (_) {}
+  }
+
+  /* ---------- 3) 回滚（原地） ---------- */
+  const SKIP = { msgs: 1, cps: 1, mem: 1, mem2: 1, vers: 1, _pre73: 1, _ctx73: 1, persona: 1 };
+  function rollTo(th, cp) {
+    if (!th || !cp || !cp.st) return false;
+    const st = JSON.parse(JSON.stringify(cp.st));
+    Object.keys(th).forEach(k => { if (!SKIP[k] && !(k in st) && k !== "id") delete th[k]; });
+    Object.keys(st).forEach(k => { if (k !== "id") th[k] = st[k]; });
+    let msgs = (th.msgs || []).slice(0, cp.mi);
+    while (msgs.length && msgs[msgs.length - 1].who === "me" && (msgs[msgs.length - 1].at || 0) >= (cp.at || 0) - 8000) msgs.pop();
+    th.msgs = msgs;
+    th.mem = (th.mem || []).slice(0, cp.memN);
+    if (cp.m2ids) { const keep = new Set(cp.m2ids); th.mem2 = (th.mem2 || []).filter(x => keep.has(x.id)); }
+    th.cps = (th.cps || []).filter(c => c.mi < cp.mi);
+    th.sugg = [];
+    try { save(); } catch (_) {}
+    try { renderChat(); scrollChat(); } catch (_) {}
+    try { track && track("rollback242", { k: cp.kind }); } catch (_) {}
+    return true;
+  }
+  const lastCp = th => { const L = (th.cps || []).filter(c => c.mi <= (th.msgs || []).length && c.mi > 0); return L.length ? L[L.length - 1] : null; };
+  function rollSheet() {
+    const th = S.threads[curT]; if (!th) return; const L = (th.cps || []).filter(c => c.mi > 0 && c.mi <= (th.msgs || []).length).slice().reverse();
+    try { sheet('<div class="stack rl242" style="gap:6px"><h3 style="margin:0">↶ ' + T("回滚到…", "Roll back to…") + '</h3><p class="faint" style="margin:0 0 4px;line-height:1.6;font-size:12.5px">' + T("回到那一步之前：对话、数值、好感、关系、物品、状态全部还原，之后的内容会删掉。想保留原来的进度，用消息工具条里的「⑂ 从这一步重来」开一条新线。", "Everything after that step is removed and all stats are restored. To keep the current line, use “⑂ Redo from here” on a message.") + "</p>"
+      + (L.length ? L.map((c, i) => '<div class="it" data-rb242="' + (L.length - 1 - i) + '"><span>' + (i === 0 ? "↶" : "⟲") + "</span><b>" + E(c.label || T("（选择）", "(choice)")) + "</b><small>" + new Date(c.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "</small></div>").join("") : '<p class="faint">' + T("还没有可以回滚的步骤。", "Nothing to roll back yet.") + "</p>") + "</div>"); } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-rb242last]")) { e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; const cp = th && lastCp(th); if (!cp) return toastS(T("没有可以回滚的上一轮", "Nothing to roll back")); x = t.closest("[data-rb242last]"); if (x.dataset.armed !== "1") { x.dataset.armed = "1"; x.textContent = T("再点一次确认回滚", "Tap again to confirm"); setTimeout(() => { if (x.isConnected) { x.dataset.armed = ""; x.textContent = "↶ " + T("回滚上一轮", "Undo last turn"); } }, 3000); return; } rollTo(th, cp); toastS(T("已回滚到上一轮之前", "Rolled back one turn")); return; }
+    if (t.closest("[data-rb242o]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} setTimeout(rollSheet, 150); return; }
+    if ((x = t.closest("[data-rb242]"))) {
+      e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; if (!th) return;
+      const L = (th.cps || []).filter(c => c.mi > 0 && c.mi <= (th.msgs || []).length); const cp = L[+x.dataset.rb242]; if (!cp) return;
+      if (x.dataset.armed !== "1") { document.querySelectorAll("[data-rb242]").forEach(y => { y.dataset.armed = ""; y.style.outline = ""; }); x.dataset.armed = "1"; x.style.outline = "1px solid #ee6f97"; toastS(T("再点一次确认回滚到这一步", "Tap again to confirm")); return; }
+      try { closeSheet(); } catch (_) {} rollTo(th, cp); toastS(T("已回滚", "Rolled back"));
+    }
+  }, true);
+  try {
+    if (window.SHEET && typeof SHEET.add === "function") SHEET.add("menu", "phase242", "top", function () {
+      const th = S.threads && S.threads[curT]; return th && (th.cps || []).length ? '<button class="opt" data-rb242o="1"><span class="ic">↶</span><span class="grow"><b>' + T("回滚到…", "Roll back to…") + "</b><span>" + T("回到之前某一步，数值、关系、物品一起还原", "Go back a step; stats and bonds restored") + "</span></span></button>" : "";
+    });
+  } catch (_) {}
+  function rbBtn() {
+    try {
+      const th = S.threads && S.threads[curT]; if (!th || !lastCp(th)) return;
+      const box = document.querySelector(".s229c .cmd"); if (box && !box.querySelector("[data-rb242last]")) { const b = document.createElement("button"); b.className = "rb242"; b.setAttribute("data-rb242last", "1"); b.textContent = "↶ " + T("回滚上一轮", "Undo last turn"); box.appendChild(b); }
+    } catch (_) {}
+  }
+  function tick() { enrich(); rbBtn(); }
+  if (window.UI && typeof UI.add === "function") UI.add("phase242", tick);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.PHASE242 = { rule, apply, graph, rollTo, N };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */

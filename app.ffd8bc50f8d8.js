@@ -37872,7 +37872,7 @@ window.JOURNEY_RUNTIME={configure,finish};
 
   /* ================= 编辑器界面 ================= */
   const css = document.createElement("style");
-  css.textContent = "#ss240{position:fixed;inset:0;z-index:9100;background:#0f0c16;color:#f2eef8;display:flex;flex-direction:column;font-size:14px}"
+  css.textContent = "#ss240{position:absolute;inset:0;z-index:80;overflow:hidden;background:#0f0c16;color:#f2eef8;display:flex;flex-direction:column;font-size:14px}"
     + "#ss240 .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}#ss240 .hd b{font-size:16px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
     + "#ss240 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}#ss240 .tabs button{flex:none;font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:0;background:transparent;color:#bdb3cc;cursor:pointer}#ss240 .tabs .on{background:#8b5cf6;color:#fff}"
     + "#ss240 .bd{flex:1;overflow-y:auto;padding:14px 14px 90px;max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}"
@@ -37883,8 +37883,8 @@ window.JOURNEY_RUNTIME={configure,finish};
     + "#ss240 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#ss240 .row>*{flex:1 1 120px;min-width:0}#ss240 .row>.n{flex:0 0 80px}"
     + "#ss240 .b{font:inherit;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer;flex:none}#ss240 .b.p{background:#8b5cf6;border-color:#8b5cf6;color:#fff}#ss240 .b.d{color:#ff8a9a;border-color:rgba(255,138,154,.4)}#ss240 .b.sm{padding:5px 10px;font-size:12px}"
     + "#ss240 .chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-right:12px;cursor:pointer}#ss240 .tags{display:flex;flex-wrap:wrap;gap:6px}#ss240 .tags button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:inherit;cursor:pointer}#ss240 .tags .on{background:rgba(139,92,246,.35);border-color:#8b5cf6}"
-    + "#ss240 .cov{width:120px;height:160px;border-radius:12px;background:#1b1626 center/cover no-repeat;border:1px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.85;cursor:pointer}"
-    + "#ss240 .qa li{margin:4px 0;font-size:13.5px}#ss240 .qa .bad{color:#ff8a9a}#ss240 .qa .ok{color:#7be0a6}#ss240 .ft{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:#0f0c16;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;justify-content:flex-end}"
+    + "#ss240 .cov{flex:0 0 auto!important;width:120px;height:160px;border-radius:12px;background:#1b1626 center/cover no-repeat;border:1px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;opacity:.85;cursor:pointer}"
+    + "#ss240 .qa li{margin:4px 0;font-size:13.5px}#ss240 .qa .bad{color:#ff8a9a}#ss240 .qa .ok{color:#7be0a6}#ss240 .ft{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;background:#0f0c16;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:8px;justify-content:flex-end}"
     + "#ss240 .list .it{display:flex;gap:10px;align-items:center;padding:12px;border-radius:14px;background:#17121f;margin:8px 0;cursor:pointer}#ss240 .list .it b{display:block}#ss240 .list .it small{opacity:.6}";
   document.head.appendChild(css);
   const TAGS = ["模拟器", "恋爱", "修仙", "西幻", "末世", "校园", "职场", "宫廷", "民国", "悬疑", "生存", "经营", "养成", "群像", "BL", "GL", "BG", "全性向", "女性向", "男性向", "甜宠", "虐恋", "无限流", "穿越", "系统"];
@@ -37958,7 +37958,7 @@ window.JOURNEY_RUNTIME={configure,finish};
   const qaOk = P => qa(P).slice(0, 5).every(x => x[0]);
   function render() {
     let box = document.getElementById("ss240");
-    if (!box) { box = document.createElement("div"); box.id = "ss240"; document.body.appendChild(box); }
+    if (!box) { box = document.createElement("div"); box.id = "ss240"; (document.querySelector("#dev") || document.body).appendChild(box); }
     if (!CUR) {
       const L = (DB().projects || []).slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
       box.innerHTML = '<div class="hd"><button class="b sm" data-ssx="1">‹ ' + T("返回", "Back") + "</button><b>🎲 " + T("模拟器工坊", "Simulator Studio") + '</b></div><div class="bd"><p class="tip">' + T("自己设计一个能长期玩下去的世界：作者定规则（数值、角色、关系、事件），引擎来执行，AI 演出剧情。参考 Storvia、Rubii 和 RPG Maker，并多了事件编辑器、角色独立记忆和存档平行线。", "Design a world: you set the rules, the engine runs them, AI performs.") + '</p><button class="b p" data-ssnew="1" style="margin:6px 0 12px">＋ ' + T("新建模拟器", "New simulator") + '</button><div class="list">'
@@ -38324,7 +38324,7 @@ window.JOURNEY_RUNTIME={configure,finish};
   const N = n => { n = Number(n) || 0; return n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, "") + T("万", "w") : n >= 1000 && !Z() ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n); };
   const toastS = m => { try { toast(m); } catch (_) {} };
   const css = document.createElement("style");
-  css.textContent = "#au240{position:fixed;inset:0;z-index:9050;background:var(--bg,#0f0c16);color:var(--ink,#f2eef8);overflow-y:auto}"
+  css.textContent = "#au240{position:absolute;inset:0;z-index:80;background:var(--bg,#0f0c16);color:var(--ink,#f2eef8);overflow-y:auto}"
     + "#au240 .top{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:12px 14px;background:inherit;z-index:2}#au240 .top button{font:inherit;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer;padding:2px 8px}"
     + "#au240 .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 16px 16px;text-align:center}#au240 .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec78a0) center/cover;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;color:#fff}"
     + "#au240 h2{margin:4px 0 0;font-size:20px}#au240 .nums{display:flex;gap:22px;justify-content:center;margin:6px 0}#au240 .nums div{display:flex;flex-direction:column;align-items:center}#au240 .nums b{font-size:17px}#au240 .nums small{font-size:11.5px;opacity:.6}"
@@ -38338,7 +38338,7 @@ window.JOURNEY_RUNTIME={configure,finish};
   let CUR = null;
   async function openAuthor(aid) {
     if (!aid) return;
-    let box = document.getElementById("au240"); if (!box) { box = document.createElement("div"); box.id = "au240"; document.body.appendChild(box); }
+    let box = document.getElementById("au240"); if (!box) { box = document.createElement("div"); box.id = "au240"; (document.querySelector("#dev") || document.body).appendChild(box); }
     box.innerHTML = '<div class="top"><button data-au240x="1">‹</button></div><div class="hero"><div class="av">…</div></div>';
     try {
       const r = await capi("/works?author=" + encodeURIComponent(aid));
