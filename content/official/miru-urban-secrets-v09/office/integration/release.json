@@ -1,0 +1,41 @@
+{
+  "story": "office",
+  "work_id": "w_scmx5pmabw1fb13ad4b4",
+  "locales": {
+    "zh-CN": {
+      "id": "sc_mx5pmabw1fb13ad4b4",
+      "title": "下班以后，请不要叫我老板",
+      "lang": "zh"
+    },
+    "zh-TW": {
+      "id": "sc_mx5pmad1994f89bdaf",
+      "title": "下班以后，请不要叫我老板",
+      "lang": "zh-TW"
+    },
+    "en-US": {
+      "id": "sc_mx5pmae4bfcbc61003",
+      "title": "After Office Hours",
+      "lang": "en"
+    },
+    "ja": {
+      "id": "sc_mx5pmafge7ad30289b",
+      "title": "After Office Hours",
+      "lang": "ja"
+    },
+    "ko": {
+      "id": "sc_mx5pmagm0f45ca2502",
+      "title": "After Office Hours",
+      "lang": "ko"
+    },
+    "es": {
+      "id": "sc_mx5pmaho32f91d070a",
+      "title": "After Office Hours",
+      "lang": "es"
+    }
+  },
+  "chapters": 16,
+  "scenes": 48,
+  "games": 32,
+  "channel": "v0.9 preview",
+  "video": "production_draft_only"
+}

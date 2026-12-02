@@ -1,0 +1,241 @@
+{
+  "choices": [
+    {
+      "chapter": 1,
+      "intent": "主动向Rachel备案周六偶遇，留下时间记录",
+      "flag": "office_c01_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 1,
+      "intent": "先保存照片并私下查来源，暂不公开身份",
+      "flag": "office_c01_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "公开共同署名，成为项目署名审查的依据",
+      "flag": "office_c02_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "保留争议并交独立评审，评审将延迟提案",
+      "flag": "office_c02_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 3,
+      "intent": "询问他与旧案的关联，获知他的旧雇主",
+      "flag": "office_c03_A",
+      "consequence": "Adrian允许旧雇主名称进入独立记录，调查范围扩展到他的原工作室。"
+    },
+    {
+      "chapter": 3,
+      "intent": "暂停私人关系，要求先走正式档案程序",
+      "flag": "office_c03_B",
+      "consequence": "私人邀约停止，档案请求改由正式渠道提交。"
+    },
+    {
+      "chapter": 4,
+      "intent": "请求独立调查并提供自己的签字记录",
+      "flag": "office_c04_A",
+      "consequence": "独立调查预约确认，玩家的签字原件列入待核证据。"
+    },
+    {
+      "chapter": 4,
+      "intent": "先要求Adrian公开他掌握的材料，再决定是否作证",
+      "flag": "office_c04_B",
+      "consequence": "材料清单送交Adrian的律师，作证预约暂不成立。"
+    },
+    {
+      "chapter": 5,
+      "intent": "启动正式回避，改变项目负责人",
+      "flag": "office_c05_A",
+      "consequence": "回避申请提交，项目考核临时转给独立负责人。"
+    },
+    {
+      "chapter": 5,
+      "intent": "暂停恋爱并保留项目职责，维持职业路线",
+      "flag": "office_c05_B",
+      "consequence": "现有项目职责保留，私人交往暂停。"
+    },
+    {
+      "chapter": 6,
+      "intent": "向客户纠正照片背景并留下书面记录",
+      "flag": "office_c06_A",
+      "consequence": "客户收到照片时间更正，原始邮件进入调查记录。"
+    },
+    {
+      "chapter": 6,
+      "intent": "要求对方撤回，暂不对私人细节作说明",
+      "flag": "office_c06_B",
+      "consequence": "客户收到撤回请求，截图继续由调查员独立核查。"
+    },
+    {
+      "chapter": 7,
+      "intent": "授权独立审查私人记录的必要片段",
+      "flag": "office_c07_A",
+      "consequence": "仅授权必要片段进入封闭审查，其他私密内容不交付。"
+    },
+    {
+      "chapter": 7,
+      "intent": "拒绝交私密内容，改用差旅与人事证据",
+      "flag": "office_c07_B",
+      "consequence": "调查员以差旅记录和独立人事文件替代私密记录。"
+    },
+    {
+      "chapter": 8,
+      "intent": "直接追问入职动机并索取证据",
+      "flag": "office_c08_A",
+      "consequence": "Adrian同意说明简历动机，预约本人参加律师会面。"
+    },
+    {
+      "chapter": 8,
+      "intent": "暂时分开，由律师转交所有相关资料",
+      "flag": "office_c08_B",
+      "consequence": "私人会面取消，律师安排资料交接并保留书面答复渠道。"
+    },
+    {
+      "chapter": 9,
+      "intent": "允许继续查证同时保持联络",
+      "flag": "office_c09_A",
+      "consequence": "私人联络权限保持开放，所有证据仍走独立渠道。"
+    },
+    {
+      "chapter": 9,
+      "intent": "停止私人联络，调查完全经第三方推进",
+      "flag": "office_c09_B",
+      "consequence": "私人联络暂停，接下来的调查沟通由律师中介。"
+    },
+    {
+      "chapter": 10,
+      "intent": "正式提交证据，保护所有原始记录",
+      "flag": "office_c10_A",
+      "consequence": "原始材料进入正式调查卷宗，Rachel获得陈述机会。"
+    },
+    {
+      "chapter": 10,
+      "intent": "先由外部律师核查，避免误指Rachel",
+      "flag": "office_c10_B",
+      "consequence": "材料先进入外部律师核查清单，暂不公开指责任何人。"
+    },
+    {
+      "chapter": 11,
+      "intent": "自愿披露自己的疏忽并提交完整证据",
+      "flag": "office_c11_A",
+      "consequence": "主动陈述进入卷宗，签字疏忽和附件篡改分别记录。"
+    },
+    {
+      "chapter": 11,
+      "intent": "先质证再决定是否主动公开，但不得销毁材料",
+      "flag": "office_c11_B",
+      "consequence": "律师登记质证请求，原始证据完整封存。"
+    },
+    {
+      "chapter": 12,
+      "intent": "支持证人保密并要求正式调查",
+      "flag": "office_c12_A",
+      "consequence": "证人保护申请与正式核查请求一并提交。"
+    },
+    {
+      "chapter": 12,
+      "intent": "由律师匿名提交邮件，暂不直接对质",
+      "flag": "office_c12_B",
+      "consequence": "律师匿名交付邮件，证人的姓名不进入公开材料。"
+    },
+    {
+      "chapter": 13,
+      "intent": "要求更正内部传言并追究泄露",
+      "flag": "office_c13_A",
+      "consequence": "调查员登记纠正传言和追查泄露的请求。"
+    },
+    {
+      "chapter": 13,
+      "intent": "仅要求调查结果，不扩大私人照片流通",
+      "flag": "office_c13_B",
+      "consequence": "调查结果限定在必要范围，私人照片不再扩大流通。"
+    },
+    {
+      "chapter": 14,
+      "intent": "在无直接上下级关系下尝试恋爱",
+      "flag": "office_c14_A",
+      "consequence": "仅在直属关系已经解除后开放私人交往邀约。"
+    },
+    {
+      "chapter": 14,
+      "intent": "保留距离，优先重建事业或信任",
+      "flag": "office_c14_B",
+      "consequence": "私人邀约暂停，职业安排继续独立执行。"
+    },
+    {
+      "chapter": 15,
+      "intent": "明确愿建立公开或私人但合规的关系",
+      "flag": "office_c15_A",
+      "consequence": "私人关系的意向被明确记录，具体地点与节奏仍待双方确定。"
+    },
+    {
+      "chapter": 15,
+      "intent": "拒绝恋爱或约定暂时分开",
+      "flag": "office_c15_B",
+      "consequence": "离别或暂缓得到记录，下一次联系需要重新确认。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方同意同城恋爱，直属利益关系解除，工作地兼容。",
+      "flag": "office_c16_A",
+      "consequence": "旁白：几个月后，餐桌上放着两张周末展览票。Adrian终于不用经过你的助理约你吃饭；这一次，他等的是你的回答，而不是工作邮件。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方同意异地试行且工作地不同，直属关系解除。",
+      "flag": "office_c16_B",
+      "consequence": "旁白：车站玻璃门外，他带着双方确认日期的车票。这不是出差，两份独立的日历终于有了共同的周末。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家愿意慢慢重建信任，当前无恋爱承诺。",
+      "flag": "office_c16_C",
+      "consequence": "旁白：书店活动结束后，他把推荐书单放在桌边。你可以留下联系方式，也可以带走书单，信任不必今天就恢复。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家结束或拒绝私人关系。",
+      "flag": "office_c16_D",
+      "consequence": "旁白：新项目的获奖通知列着团队准确的署名。Adrian仅通过获准的正式渠道祝贺，不再提出私人邀约。你自己的名字，不需要爱情证明。"
+    }
+  ],
+  "major_callbacks": [
+    {
+      "from": 1,
+      "to": 7,
+      "effect": "A有早期备案证据；B主要依靠邮件时间戳，不把拒绝交私人材料视为有罪。"
+    },
+    {
+      "from": 2,
+      "to": 10,
+      "effect": "A有公开版本记录；B由独立评审提供记录，审查进度不同。"
+    },
+    {
+      "from": 5,
+      "to": 8,
+      "effect": "A更换直属负责人；B保持项目职责并暂停恋爱，外部职位不强制。"
+    },
+    {
+      "from": 9,
+      "to": 11,
+      "effect": "A允许私人联络但证据走正式渠道；B律师中介，听证不安排私人见面。"
+    },
+    {
+      "from": 11,
+      "to": 14,
+      "effect": "A主动披露自己的疏忽；B先质证，职业结论以独立证据为准，不能销毁材料。"
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "effect": "A允许无直接利益关系下的恋爱；B保持距离；第16章可重新明确同意。"
+    }
+  ],
+  "note": "运行时验证角色知情与同意；第16章四路需结局解析器。"
+}

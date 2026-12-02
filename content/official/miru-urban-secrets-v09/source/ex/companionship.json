@@ -1,0 +1,37 @@
+{
+  "status": "post-story design, integration not tested",
+  "route_profiles": [
+    {
+      "ending_flag": "ex_c16_A",
+      "relationship": "爱情与友情并存",
+      "activities": "Ryan私人约会、Chloe独立陶艺交流分别安排，偶尔可自愿共同参加公共活动",
+      "recurring_conflict_and_response": "Chloe展览与Ryan休息日冲突时不要求玩家证明忠诚。",
+      "memory_fields": "两段关系的独立意愿、活动邀请和确认",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "ex_c16_B",
+      "relationship": "爱情继续友情暂停",
+      "activities": "Ryan的日常约会与Chloe的公开事业动态独立处理",
+      "recurring_conflict_and_response": "Chloe不回应邀约时，不借Ryan施压或制造和解。",
+      "memory_fields": "Chloe当前距离、与Ryan的已确认约会",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "ex_c16_C",
+      "relationship": "友情修复",
+      "activities": "与Chloe逛展、陶艺体验、谈生活；不让Ryan自动进入私聊",
+      "recurring_conflict_and_response": "旧照片偶然出现时，只在双方愿意时谈过去，不要求遗忘。",
+      "memory_fields": "友情新边界、合钥匙安排、已同意话题",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "ex_c16_D",
+      "relationship": "独立生活",
+      "activities": "品牌项目、城市生活、自主社交；两个旧关系均不主动恢复",
+      "recurring_conflict_and_response": "共同好友的公开邀请可被拒绝，拒绝后不再推送。",
+      "memory_fields": "结束或暂停标记、允许的公开接触",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    }
+  ]
+}

@@ -256,7 +256,7 @@ function packPanel(th){if(!th.pk)return "";const running=!!PKPLAY[th.id],hasQ=!!
   h+='<button class="btn btn-p btn-block" data-pknext="1">'+(lock?'🔓 '+t("pk.unlockNext",{n:n+1}):'▶ '+t("pk.next",{n:n+1}))+' · '+esc(Lz(nx.t))+'</button>'+
    '<p class="pkhint">'+t("pk.stay")+'</p>'}
  else if(th.pk.st==="end"){const e=P.endings[th.pk.end]||{t:{zh:"故事已结束",en:"Story complete"}};
-  h+='<p class="pkask">🏁 '+esc(Lz(e.t))+(th.pk.end==="complete"?'':' · '+t("pk.endN",{a:endingsFound(th.wid),b:3}))+'</p><div class="row" style="gap:8px"><button class="btn btn-g btn-sm grow" data-pkreplay="1">⟲ '+t("pk.replay")+'</button><button class="btn btn-g btn-sm grow" data-pkbonus="'+th.wid+'">✦ '+t("pk.bonus")+'</button></div>'}
+  h+='<p class="pkask">🏁 '+esc(Lz(e.t))+(th.pk.end==="complete"?'':' · '+t("pk.endN",{a:endingsFound(th.wid),b:P.nativeV2?Object.keys(P.endings||{}).length:3}))+'</p><div class="row" style="gap:8px"><button class="btn btn-g btn-sm grow" data-pkreplay="1">⟲ '+t("pk.replay")+'</button><button class="btn btn-g btn-sm grow" data-pkbonus="'+th.wid+'">✦ '+t("pk.bonus")+'</button></div>'}
  return h+'</div>'}
 function packRefresh(th){const el=$("#pkwrap");if(el&&curT===th.id)el.innerHTML=packPanel(th);try{pkLockComposer(th)}catch(_){}}
 

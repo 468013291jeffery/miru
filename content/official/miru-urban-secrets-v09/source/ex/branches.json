@@ -1,0 +1,241 @@
+{
+  "choices": [
+    {
+      "chapter": 1,
+      "intent": "直接拒绝试探，建议两人亲自谈",
+      "flag": "ex_c01_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 1,
+      "intent": "愿帮传递一次明确复合意愿，但不假装约会",
+      "flag": "ex_c01_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "只按授权澄清那晚，不替任何人背书",
+      "flag": "ex_c02_A",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 2,
+      "intent": "拒绝介入旧婚姻，要求他们自行解决",
+      "flag": "ex_c02_B",
+      "consequence": "见开篇剧本中该分支的旁白"
+    },
+    {
+      "chapter": 3,
+      "intent": "在无秘密约会的前提下接受进一步认识",
+      "flag": "ex_c03_A",
+      "consequence": "Ryan得到在不隐瞒的前提下进一步认识玩家的许可。"
+    },
+    {
+      "chapter": 3,
+      "intent": "保持纯朋友或工作关系",
+      "flag": "ex_c03_B",
+      "consequence": "接触限于朋友或必要工作，不产生恋爱承诺。"
+    },
+    {
+      "chapter": 4,
+      "intent": "承认可能心动但约定先告知Chloe",
+      "flag": "ex_c04_A",
+      "consequence": "心动意向仅在玩家明确表达后成立，告知Chloe仍待完成。"
+    },
+    {
+      "chapter": 4,
+      "intent": "明确拒绝或暂缓私人关系",
+      "flag": "ex_c04_B",
+      "consequence": "Ryan接受拒绝或暂缓，表白不转化为恋爱关系。"
+    },
+    {
+      "chapter": 5,
+      "intent": "如实说明现阶段接触与感情，不虚构承诺",
+      "flag": "ex_c05_A",
+      "consequence": "玩家自愿说明的事实成为双方可核对的时间线。"
+    },
+    {
+      "chapter": 5,
+      "intent": "只说明确定事实并请求稍后谈个人情感",
+      "flag": "ex_c05_B",
+      "consequence": "已确认事实得到保留，未分享的情绪不进入他人知情范围。"
+    },
+    {
+      "chapter": 6,
+      "intent": "尊重距离并停止三人中间人角色",
+      "flag": "ex_c06_A",
+      "consequence": "Chloe的暂停联系要求生效，玩家不再替双方传话。"
+    },
+    {
+      "chapter": 6,
+      "intent": "请求一次约定时间的谈话，不强迫即时和解",
+      "flag": "ex_c06_B",
+      "consequence": "一次谈话请求被登记，只有Chloe接受才安排见面。"
+    },
+    {
+      "chapter": 7,
+      "intent": "要求财务关系经律师独立清理",
+      "flag": "ex_c07_A",
+      "consequence": "解除担保由律师推进，玩家仅获得授权分享的结论。"
+    },
+    {
+      "chapter": 7,
+      "intent": "退出项目与争议，不替两人谈钱",
+      "flag": "ex_c07_B",
+      "consequence": "玩家退出项目或争议，银行和律师不再向她发送事务材料。"
+    },
+    {
+      "chapter": 8,
+      "intent": "鼓励双方完成独立道歉，暂不谈复合",
+      "flag": "ex_c08_A",
+      "consequence": "各自的道歉责任得到记录，不把道歉当成复合条件。"
+    },
+    {
+      "chapter": 8,
+      "intent": "退出会面，让他们自己处理",
+      "flag": "ex_c08_B",
+      "consequence": "玩家离开中间人角色，之后由两名当事人自行沟通。"
+    },
+    {
+      "chapter": 9,
+      "intent": "在相关人同意下公开纠正时间线",
+      "flag": "ex_c09_A",
+      "consequence": "经当事人同意的最小范围时间线进入澄清草稿。"
+    },
+    {
+      "chapter": 9,
+      "intent": "不公开私事，由当事人私下澄清",
+      "flag": "ex_c09_B",
+      "consequence": "公开稿暂存，只向直接相关人私下说明确定事实。"
+    },
+    {
+      "chapter": 10,
+      "intent": "共同发布最小范围的事实澄清",
+      "flag": "ex_c10_A",
+      "consequence": "最小范围的事实声明获得必要授权后发出。"
+    },
+    {
+      "chapter": 10,
+      "intent": "仅私下通知直接相关者，拒绝公开声明",
+      "flag": "ex_c10_B",
+      "consequence": "只向直接受影响者发出澄清，公开渠道不发布私人内容。"
+    },
+    {
+      "chapter": 11,
+      "intent": "支持按独立评估作决定，不以感情影响交易",
+      "flag": "ex_c11_A",
+      "consequence": "独立评估继续，交易选择不以感情意向决定。"
+    },
+    {
+      "chapter": 11,
+      "intent": "拒绝参与商业选择，只关注私人关系",
+      "flag": "ex_c11_B",
+      "consequence": "玩家退出商业选择，交易由权利人及顾问独立完成。"
+    },
+    {
+      "chapter": 12,
+      "intent": "自主支持Chloe的展览，或兼顾两者",
+      "flag": "ex_c12_A",
+      "consequence": "Chloe的展览支持意向得到记录，不自动代填实际出席。"
+    },
+    {
+      "chapter": 12,
+      "intent": "选择支持Ryan或保留私人时间",
+      "flag": "ex_c12_B",
+      "consequence": "玩家保留自己的日程，不将缺席视作对任何人的背叛。"
+    },
+    {
+      "chapter": 13,
+      "intent": "尝试建立新的友情边界与信任",
+      "flag": "ex_c13_A",
+      "consequence": "友情修复请求成立，是否恢复由Chloe和玩家共同决定。"
+    },
+    {
+      "chapter": 13,
+      "intent": "尊重友情暂停甚至结束，不强求原谅",
+      "flag": "ex_c13_B",
+      "consequence": "友情保持暂停或结束，不强制安排私下相聚。"
+    },
+    {
+      "chapter": 14,
+      "intent": "自愿建立公开或不隐瞒的恋爱关系",
+      "flag": "ex_c14_A",
+      "consequence": "Ryan与玩家的恋爱意向须双方确认，Chloe不承担认可义务。"
+    },
+    {
+      "chapter": 14,
+      "intent": "拒绝恋爱，或继续观察实际行动",
+      "flag": "ex_c14_B",
+      "consequence": "不建立恋爱关系，后续只保留玩家明确接受的联系。"
+    },
+    {
+      "chapter": 15,
+      "intent": "接受新的相处方式并保留独立空间",
+      "flag": "ex_c15_A",
+      "consequence": "各人自主选择相处场合，不恢复旧有的默认义务。"
+    },
+    {
+      "chapter": 15,
+      "intent": "结束一段或两段关系，保持礼貌距离",
+      "flag": "ex_c15_B",
+      "consequence": "至少一段关系暂停或结束，后续邀请须重新确认。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家与Ryan双方同意恋爱，Chloe明确同意修复友情。",
+      "flag": "ex_c16_A",
+      "consequence": "旁白：展览开幕夜，Chloe递来一张自己的作品卡，Ryan在约定的时间等在入口。三个人各自拥有生活，友情和爱情都不必以牺牲另一个人为代价。"
+    },
+    {
+      "chapter": 16,
+      "intent": "双方恋爱成立，Chloe选择维持距离。",
+      "flag": "ex_c16_B",
+      "consequence": "旁白：餐厅打烊后，Ryan留出由双方决定的周末。城市另一端Chloe的展览仍在继续，她需要的距离得到尊重。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家不与Ryan恋爱，Chloe与玩家共同确认修复。",
+      "flag": "ex_c16_C",
+      "consequence": "旁白：Chloe工作室的体验课上，两只不同颜色的杯子并排放着。Ryan的私人邀约已经结束；你们不必回到旧日的友情，可以重新认识彼此。"
+    },
+    {
+      "chapter": 16,
+      "intent": "玩家结束或暂停两段关系，或者未获得其他人同意。",
+      "flag": "ex_c16_D",
+      "consequence": "旁白：新的品牌展会开始，工作证上印着你自己的名字。旧群聊按需静音，只有你主动选择的联系进入生活。你不再需要当任何人的证人。"
+    }
+  ],
+  "major_callbacks": [
+    {
+      "from": 1,
+      "to": 2,
+      "effect": "A不做中间人；B仅转达明确授权的意愿，不能假装约会。"
+    },
+    {
+      "from": 4,
+      "to": 6,
+      "effect": "A已约定坦白，Chloe面对心动本身；B仍无恋爱承诺，冲突来自表白被知晓。"
+    },
+    {
+      "from": 5,
+      "to": 9,
+      "effect": "A早期事实记录更完整；B需补充解释，不能用假设补齐玩家动机。"
+    },
+    {
+      "from": 7,
+      "to": 11,
+      "effect": "A允许按授权了解律师结论；B退出交易，不自动持有隐私文件。"
+    },
+    {
+      "from": 9,
+      "to": 10,
+      "effect": "A对必要范围公开澄清；B仅联系直接相关人。"
+    },
+    {
+      "from": 13,
+      "to": 16,
+      "effect": "A重建友情须Chloe实际同意；B保持距离，即使玩家选Ryan也不强制友情和解。"
+    }
+  ],
+  "note": "运行时验证角色知情与同意；第16章四路需结局解析器。"
+}

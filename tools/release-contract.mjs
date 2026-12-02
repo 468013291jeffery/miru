@@ -79,3 +79,8 @@ for(const name of ['night-parse-selftest.cjs','night-flow-selftest.cjs']) execFi
 execFileSync(process.execPath,["tools/rescue-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
 
 execFileSync(process.execPath,["tools/journey-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
+
+// Urban Secrets: real parser/locale merges, frozen-clock identities and scoped controls.
+for(const name of ['urban-bindings-selftest.cjs','urban-games-selftest.cjs','urban-multilingual-runtime.cjs'])execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tools/urban-multilingual-runtime.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,MIRU_TEST_FROZEN_CLOCK:'1'}});
+execFileSync('python3',['tools/urban-delivery-selftest.py'],{cwd:root,stdio:'inherit'});

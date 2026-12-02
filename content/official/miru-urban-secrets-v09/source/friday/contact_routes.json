@@ -1,0 +1,581 @@
+{
+  "status": "逐场设计方案，尚非独立完整替代正文；需工程实现",
+  "scenes": [
+    {
+      "scene_id": "friday_c01s01",
+      "original_event": "医院更衣室：连续忙碌后收到前夫婚礼电子请柬，值班已完成交接",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c01s02",
+      "original_event": "街角餐厅：Daniel发现你误坐他预订的桌子，主动让位，两人谈起不用假装快乐",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c01s03",
+      "original_event": "餐厅门廊：他说自己只剩八个星期五留在城里，邀请你在无义务前提下再见",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c02s01",
+      "original_event": "医院展板：新楼方案标明Daniel的事务所，玩家曾书面提出动线问题",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c02s02",
+      "original_event": "建筑展厅：他承认此前读过公开意见，当晚才知道作者身份",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c02s03",
+      "original_event": "书店咖啡区：他展示修改方案，也承认八周后可能赴芝加哥",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c03s01",
+      "original_event": "周五公共厨房课：Daniel做坏一道菜，玩家发现他也会紧张",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c03s02",
+      "original_event": "河边步道：他坦白五年前曾取消婚约，Elise仍是合伙人",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c03s03",
+      "original_event": "工作室门廊：Elise发来外地合伙协议，要求八周内决定",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c04s01",
+      "original_event": "设计展：Elise带来两人多年共同设计模型，承认了解Daniel的工作习惯",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c04s02",
+      "original_event": "公共咖啡区：Daniel与Elise为出售条件争执，旧关系暴露",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c04s03",
+      "original_event": "街道：Daniel承认自己曾替前未婚妻安排全部未来，不曾真正问过她",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c05s01",
+      "original_event": "周五市场：Daniel挑食材，也让玩家决定行程",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c05s02",
+      "original_event": "公寓公共露台：他交还玩家遗失的围巾，邀请参观生活空间，玩家可拒绝",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c05s03",
+      "original_event": "门厅：一份待签的芝加哥租约快递送达",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c06s01",
+      "original_event": "医院餐厅：玩家被邀请参加外科新中心方案讨论",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c06s02",
+      "original_event": "建筑工作室：Daniel听闻反馈后习惯性替她安排休息",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c06s03",
+      "original_event": "街角：玩家可指出自己不需要被管理，他承认照顾有时是控制焦虑",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c07s01",
+      "original_event": "医院项目公开说明会：预算缩减涉及术后转运空间",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c07s02",
+      "original_event": "独立咨询室：玩家可按正式回避程序提交临床意见",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c07s03",
+      "original_event": "河边：Daniel得知自己方案被重新评估，不能将职业冲突算在玩家头上",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c08s01",
+      "original_event": "餐厅：原定约会或公开展览时间，Daniel发来取消通知",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c08s02",
+      "original_event": "公共展馆：Elise告知他在处理银行授信问题，并非与她约会",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c08s03",
+      "original_event": "次日街角：Daniel解释隐瞒债务危机是怕显得失败，承认失约",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c09s01",
+      "original_event": "工作室：Daniel展示需要关闭的模型车间与员工安排",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c09s02",
+      "original_event": "咖啡馆：他承认芝加哥职位是避免事业崩塌的退路",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c09s03",
+      "original_event": "公园：玩家可提供情绪支持或专业之外的陪伴，但无需救助资金",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c10s01",
+      "original_event": "工作室会议室：出售谈判中Elise主张保住员工，Daniel想保留本地团队",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c10s02",
+      "original_event": "街道：Daniel想为玩家留下，被问及是否愿承担代价",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c10s03",
+      "original_event": "公寓公共露台：他拿出第三种方案，缩小团队并承接远程工作",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c11s01",
+      "original_event": "酒店宴会厅或公共咖啡区：玩家自主决定出席婚礼或回避，旧婚姻的情绪被触发",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c11s02",
+      "original_event": "酒店公共走廊：前夫的祝福让玩家意识到过去不必决定现在",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c11s03",
+      "original_event": "街角：Daniel问她是否愿意谈旧关系，不要求比较或证明",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c12s01",
+      "original_event": "建筑展：Elise承认曾因Daniel一味替她决定而取消婚约",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c12s02",
+      "original_event": "公共会议室：两位合伙人谈妥员工与债务安排",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c12s03",
+      "original_event": "河边：Daniel承认自己过去把安排好未来当作爱，询问玩家不同的需要",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c13s01",
+      "original_event": "医院讲座厅：玩家得到新中心晋升机会，时间要求更高",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c13s02",
+      "original_event": "车站咖啡馆：Daniel展示外地合同与本地项目报价的真实差距",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c13s03",
+      "original_event": "书店：两人明确不因爱情放弃未经权衡的人生",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c14s01",
+      "original_event": "餐厅：同一张桌子，两份与初遇不同的菜单",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c14s02",
+      "original_event": "河边：Daniel将最终合同选择说明，兑现或未兑现承诺影响信任",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c14s03",
+      "original_event": "站台：他坦言害怕告别，但不要求玩家拦住他",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c15s01",
+      "original_event": "医院新楼公开展：项目按独立程序推进，不取决于恋情",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c15s02",
+      "original_event": "工作室或异地来访咖啡店：Daniel按自身选择开始新工作",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c15s03",
+      "original_event": "公共厨房：日常相处检验第8/12章的承诺是否被兑现",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c16s01",
+      "original_event": "城市清晨：玩家的职业与休息安排已改变，不依靠任何恋人批准",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c16s02",
+      "original_event": "熟悉餐厅：按选择呈现同城、异地、慢慢修复或独立结局",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "friday_c16s03",
+      "original_event": "门廊：Daniel询问下一次见面意愿，拒绝路线以祝福收束",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "通过公开场合或对方已许可的消息提供必要事实；没有联系权限则由公开职业动态承接，不自动恢复约会。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    }
+  ]
+}

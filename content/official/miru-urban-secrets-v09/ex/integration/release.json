@@ -1,0 +1,41 @@
+{
+  "story": "ex",
+  "work_id": "w_scmx5pmapa7c27c47f59",
+  "locales": {
+    "zh-CN": {
+      "id": "sc_mx5pmapa7c27c47f59",
+      "title": "我爱上了闺蜜的前夫",
+      "lang": "zh"
+    },
+    "zh-TW": {
+      "id": "sc_mx5pmaqc1943bec211",
+      "title": "我爱上了闺蜜的前夫",
+      "lang": "zh-TW"
+    },
+    "en-US": {
+      "id": "sc_mx5pmare627a8b4bb3",
+      "title": "Her Ex, My Secret",
+      "lang": "en"
+    },
+    "ja": {
+      "id": "sc_mx5pmasf4090ee752a",
+      "title": "Her Ex, My Secret",
+      "lang": "ja"
+    },
+    "ko": {
+      "id": "sc_mx5pmatg2d970fdd41",
+      "title": "Her Ex, My Secret",
+      "lang": "ko"
+    },
+    "es": {
+      "id": "sc_mx5pmauee52b902693",
+      "title": "Her Ex, My Secret",
+      "lang": "es"
+    }
+  },
+  "chapters": 16,
+  "scenes": 48,
+  "games": 32,
+  "channel": "v0.9 preview",
+  "video": "production_draft_only"
+}

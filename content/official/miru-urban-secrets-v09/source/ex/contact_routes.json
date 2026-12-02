@@ -1,0 +1,581 @@
+{
+  "status": "逐场设计方案，尚非独立完整替代正文；需工程实现",
+  "scenes": [
+    {
+      "scene_id": "ex_c01s01",
+      "original_event": "餐厅私人包间：离婚六个月的Chloe邀玩家吃饭，承认想复合，称Ryan最近有心上人",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c01s02",
+      "original_event": "餐厅吧台：Ryan发现邀请是Chloe策划，私下请玩家别替他承诺复合",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c01s03",
+      "original_event": "餐厅门廊：Chloe问玩家愿不愿替她试探Ryan，Ryan明确拒绝被测试",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c02s01",
+      "original_event": "Chloe公寓：她承认曾用玩家作不在场借口去参加驻地面试，没发生外遇",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c02s02",
+      "original_event": "餐厅午后：Ryan说自己当时以为她要抛弃家庭，两人争执后分居",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c02s03",
+      "original_event": "共享办公区：Ryan的餐厅周年宣传需要顾问，三人都有利益相关",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c03s01",
+      "original_event": "餐厅展墙：旧留言是玩家在开业失败边缘鼓励Ryan的一句话",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c03s02",
+      "original_event": "公共活动区：他记得玩家当年帮忙，不将其当成她欠他的感情",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c03s03",
+      "original_event": "街角：Chloe看到两人谈笑，承认自己忽略过Ryan的压力",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c04s01",
+      "original_event": "Chloe工作室：她承认既想复合又不愿放弃新生活",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c04s02",
+      "original_event": "餐厅办公室：Ryan承认从分居后开始重新注意玩家，不曾安排她替自己离婚",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c04s03",
+      "original_event": "河边：他明确表白，不要求立刻答复，也不要求隐瞒",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c05s01",
+      "original_event": "婚礼宴会厅：共同朋友误把Ryan和Chloe当作一对，Ryan公开纠正",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c05s02",
+      "original_event": "酒店公共露台：玩家可以与Ryan谈话或独处，合照被宾客拍下",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c05s03",
+      "original_event": "酒店门厅：Chloe发现合照，直接询问两人的关系",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c06s01",
+      "original_event": "Chloe公寓：依第4/5章坦白程度，她更难接受感情或被瞒的事实",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c06s02",
+      "original_event": "餐厅：Ryan承认由自己表白，应自己说明，拒绝让玩家独担责",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c06s03",
+      "original_event": "公共公园：Chloe提出暂时断联，保留归还钥匙的约定",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c07s01",
+      "original_event": "律师会客室：Chloe离婚后仍有待解除的餐厅担保",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c07s02",
+      "original_event": "餐厅：Ryan承认此前低估了共同财务风险",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c07s03",
+      "original_event": "共享办公区：玩家若参与宣传须声明冲突或转介，避免用事业逼迫任何人",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c08s01",
+      "original_event": "Chloe工作室：她主动展示自己写给Ryan未寄出的道歉信",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c08s02",
+      "original_event": "餐厅门外：Ryan承认自己当年把婚姻问题归咎于她离开",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c08s03",
+      "original_event": "公共咖啡馆：三方同意只谈自己的责任，不能共享私密内容",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c09s01",
+      "original_event": "公寓公共庭院：玩家可以解释自己何时产生心动或否认爱意",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c09s02",
+      "original_event": "街角：Ryan愿意澄清时间线，承认在离婚后主动关注玩家",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c09s03",
+      "original_event": "餐厅：共同朋友将旧合照和新照片并列，误称婚内第三者",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c10s01",
+      "original_event": "工作室：Chloe被合作方问及婚姻传闻，拒绝配合八卦",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c10s02",
+      "original_event": "餐厅：Ryan愿公开承担自己在婚姻里的回避问题，不披露前妻隐私",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c10s03",
+      "original_event": "咖啡馆：Chloe承认她也曾给朋友一个片面的离婚版本",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c11s01",
+      "original_event": "餐厅办公室：买方条件要求更改原餐厅品牌",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c11s02",
+      "original_event": "Chloe工作室：她当年参与店铺设计，虽然离婚协议已明确归属，仍有情绪牵连",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c11s03",
+      "original_event": "律师室：独立核查财务清理与各方权益",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c12s01",
+      "original_event": "艺术展：Chloe独立事业首次获得重要机会",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c12s02",
+      "original_event": "餐厅：Ryan要完成交割或替代融资的独立安排",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c12s03",
+      "original_event": "城市广场：玩家根据现状安排出席哪边或两边都不去，谁也不以缺席处罚她",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c13s01",
+      "original_event": "Chloe工作室：她承认想复合有一部分是害怕被替代",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c13s02",
+      "original_event": "公共咖啡馆：她与玩家谈十年友情里一直回避的相互依赖",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c13s03",
+      "original_event": "餐厅门廊：Ryan也承认不能让两位女性替他处理冲突",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c14s01",
+      "original_event": "律师会客室：担保解除或替代安排明确，关系不再靠商业纠缠维系",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c14s02",
+      "original_event": "餐厅新址或原址：Ryan承认爱不是被原谅的奖励",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c14s03",
+      "original_event": "河边：玩家可明确是否准备恋爱，Chloe拥有独立选择",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c15s01",
+      "original_event": "共同好友活动：按友情状态选择同桌、分开出席或不参加",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c15s02",
+      "original_event": "街角：Chloe向玩家交还或保留象征友情的钥匙，取决于信任",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c15s03",
+      "original_event": "餐厅：Ryan尊重玩家决定，不要求她选边或证明忠诚",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c16s01",
+      "original_event": "城市清晨：玩家的工作与生活不再被两人的旧婚姻定义",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c16s02",
+      "original_event": "独立展览或餐厅：按旗标演出爱情与友情并存、爱情但友情暂停、友情优先或独立结束",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    },
+    {
+      "scene_id": "ex_c16s03",
+      "original_event": "夜间街道：玩家决定是否回应下一次联系，没人替她定义幸福",
+      "rule": "若涉及已拒绝的私人接触或未确认邀请，禁止强制演出；非私人公共/职业事实可在独立渠道呈现。",
+      "fallback_plan": "将独立事实交由当事人或公共信息提供；未经允许不转达秘密、不安排三方见面、不恢复私下关系。",
+      "preserve": [
+        "known facts",
+        "choice flags",
+        "chapter goal if safely attainable"
+      ],
+      "skip_if_no_authorized_channel": true
+    }
+  ]
+}

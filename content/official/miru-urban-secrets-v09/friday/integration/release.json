@@ -1,0 +1,41 @@
+{
+  "story": "friday",
+  "work_id": "w_scmx5pmaiqe3859430fc",
+  "locales": {
+    "zh-CN": {
+      "id": "sc_mx5pmaiqe3859430fc",
+      "title": "她只在星期五属于自己",
+      "lang": "zh"
+    },
+    "zh-TW": {
+      "id": "sc_mx5pmajt4168ffb076",
+      "title": "她只在星期五属于自己",
+      "lang": "zh-TW"
+    },
+    "en-US": {
+      "id": "sc_mx5pmakw3ef81cbb71",
+      "title": "Friday Night Rules",
+      "lang": "en"
+    },
+    "ja": {
+      "id": "sc_mx5pmalzcd830c46cd",
+      "title": "Friday Night Rules",
+      "lang": "ja"
+    },
+    "ko": {
+      "id": "sc_mx5pman13015f9038e",
+      "title": "Friday Night Rules",
+      "lang": "ko"
+    },
+    "es": {
+      "id": "sc_mx5pmao9f5f532f7f8",
+      "title": "Friday Night Rules",
+      "lang": "es"
+    }
+  },
+  "chapters": 16,
+  "scenes": 48,
+  "games": 32,
+  "channel": "v0.9 preview",
+  "video": "production_draft_only"
+}
