@@ -527,10 +527,12 @@ const Creators = {
     const f = reactive({ q: '', sort: 'last' });
     const { st, load } = usePaged('creators', f);
     const det = ref(null), drawer = ref(false);
-    async function open(row) { det.value = Object.assign({ row }, await api('creator', { query: { id: row.id } })); drawer.value = true; }
+    async function open(row) { det.value = Object.assign({ row }, await api('creator', { query: { id: row.id } })); lvf.lv = det.value.level && det.value.level.manual ? det.value.level.lv : ''; lvf.note = ''; drawer.value = true; }
+    const lvf = reactive({ lv: '', note: '' });
+    async function setLv() { if (lvf.lv && !lvf.note.trim()) return ElMessage.warning('请写一下原因（签约 / 违规 / 年度评选…）'); await api('creator', { body: { id: det.value.row.id, lv: lvf.lv || null, note: lvf.note } }); ElMessage.success(lvf.lv ? '已手动设为 Lv' + lvf.lv : '已恢复自动计算'); await open(det.value.row); load(); }
     function goWorks(row) { location.hash = 'works'; setTimeout(() => { try { const i = document.querySelector('.panel .toolbar input'); if (i) { i.value = row.id; i.dispatchEvent(new Event('input')); } } catch (_) {} }, 400); }
     onMounted(() => load());
-    return { f, st, load, det, drawer, open, goWorks, L, fmt, tagType };
+    return { f, st, load, det, drawer, open, goWorks, lvf, setLv, L, fmt, tagType };
   },
   template: `<div class="panel">
     <div class="toolbar"><el-input v-model="f.q" placeholder="作者名 / 用户 ID" clearable style="width:240px" @keyup.enter="load(1)" @clear="load(1)" />
@@ -540,7 +542,7 @@ const Creators = {
       <el-table-column label="创作者" min-width="200"><template #default="{row}"><b>{{row.name||'(未命名)'}}</b><div class="muted mono">{{row.id}}</div></template></el-table-column>
       <el-table-column label="作品" width="190"><template #default="{row}">{{row.works}} 部 · 上线 {{row.live}}<span v-if="row.pending" style="color:#e6a23c"> · 待审 {{row.pending}}</span><span v-if="row.sims"> · 🎲 {{row.sims}}</span></template></el-table-column>
       <el-table-column label="数据" width="200"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · 粉丝 {{row.followers}}<span v-if="row.reports" style="color:#f56c6c"> · ⚑ {{row.reports}}</span></template></el-table-column>
-      <el-table-column label="等级" width="150"><template #default="{row}"><span v-if="row.level">{{row.level.icon}} Lv{{row.level.lv}} {{row.level.zh}}</span><div class="muted" v-if="row.level">创作值 {{row.level.xp}}</div></template></el-table-column>
+      <el-table-column label="等级" width="150"><template #default="{row}"><span v-if="row.level">{{row.level.icon}} Lv{{row.level.lv}} {{row.level.zh}} <el-tag v-if="row.level.manual" size="small" type="warning">手动</el-tag></span><div class="muted" v-if="row.level">创作值 {{row.level.xp}}<span v-if="row.level.blocked"> · 卡在：{{row.level.blocked.need&&row.level.blocked.need.zh}}</span></div></template></el-table-column>
       <el-table-column label="推荐" width="70" prop="featured" />
       <el-table-column label="最近更新" width="170" :formatter="r=>fmt(r.last)" />
       <el-table-column label="操作" width="160" fixed="right"><template #default="{row}"><el-button size="small" @click="open(row)">详情</el-button><el-button size="small" @click="goWorks(row)">看作品</el-button></template></el-table-column>
@@ -557,6 +559,14 @@ const Creators = {
         <el-descriptions-item label="注册">{{det.user?fmt(det.user.created_at):'—'}}</el-descriptions-item>
         <el-descriptions-item label="最近在线">{{det.user?fmt(det.user.last_seen):'—'}}</el-descriptions-item>
       </el-descriptions>
+      <h4>创作者等级</h4>
+      <div v-if="det.level" style="line-height:1.9">
+        <b style="font-size:16px">{{det.level.icon}} Lv{{det.level.lv}} {{det.level.zh}}</b> <el-tag v-if="det.level.manual" size="small" type="warning">手动指定</el-tag>
+        <span class="muted"> · 创作值 {{det.level.xp}}<span v-if="det.level.next"> · 下一级 {{det.level.next.icon}} {{det.level.next.zh}} 需 {{det.level.next.xp}}<span v-if="det.level.next.need">，且 {{det.level.next.need.zh}}</span></span></span>
+        <div class="muted" v-if="det.level.stats">上线 {{det.level.stats.live||0}} 部 · 精选 {{det.level.stats.featured||0}} · 读者（去重）{{det.level.stats.readers||0}} + 旧播放 {{det.level.stats.legacy||0}} · 赞 {{det.level.stats.likes||0}} · 粉丝 {{det.level.stats.followers||0}} · 单部最多读者 {{det.level.stats.topReaders||0}}</div>
+        <div class="muted" v-if="det.profile">主页简介：{{det.profile.bio||'—'}}</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><el-select v-model="lvf.lv" style="width:200px"><el-option label="自动计算" value="" /><el-option v-for="x in det.levels" :key="x.lv" :label="x.icon+' Lv'+x.lv+' '+x.zh" :value="x.lv" /></el-select><el-input v-model="lvf.note" placeholder="原因（会记进操作日志）" style="width:260px" /><el-button type="primary" @click="setLv">保存</el-button></div>
+      </div>
       <h4>作品（{{det.works.length}}）</h4>
       <el-table :data="det.works" size="small"><el-table-column label="标题"><template #default="{row}">{{row.title}} <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲</el-tag> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag></template></el-table-column><el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column><el-table-column label="数据" width="160"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · ⚑ {{row.reports}}</template></el-table-column><el-table-column label="更新" width="160" :formatter="r=>fmt(r.updated_at)" /></el-table>
       <h4>最近的粉丝（{{det.followers.length}}）</h4>
@@ -585,7 +595,7 @@ const Works = {
     <div class="toolbar"><el-input v-model="f.q" placeholder="标题 / 作者 / ID" clearable style="width:260px" @keyup.enter="load(1)" @clear="load(1)" /><el-button type="primary" @click="load(1)">查询</el-button><span class="muted">共 {{st.total}} 部</span></div>
     <el-table :data="st.rows" v-loading="st.loading" stripe>
       <el-table-column label="作品" min-width="240"><template #default="{row}"><div><b>{{row.title||'(无标题)'}}</b> <el-tag v-if="row.featured" size="small" type="warning">推荐</el-tag> <el-tag v-if="row.simkind==='sim'" size="small" type="success">🎲 模拟器</el-tag></div><div class="muted">{{row.hook}}</div></template></el-table-column>
-      <el-table-column prop="author_name" label="作者" width="120" />
+      <el-table-column label="作者" width="140"><template #default="{row}">{{row.author_name}}<div class="muted" v-if="row.author_lv&&row.author_lv>1">Lv{{row.author_lv}}<span v-if="row.author_lv>=4" style="color:#e6a23c"> · 优先审核</span></div></template></el-table-column>
       <el-table-column label="状态" width="100"><template #default="{row}"><el-tag size="small" :type="tagType(row.status)">{{L.wstatus[row.status]||row.status}}</el-tag></template></el-table-column>
       <el-table-column label="自动检查" width="150"><template #default="{row}"><span v-if="row.qa&&row.qa.err&&row.qa.err.length" style="color:#f56c6c">{{row.qa.err.length}} 个问题</span><span v-else-if="row.qa&&row.qa.warn&&row.qa.warn.length" style="color:#e6a23c">{{row.qa.warn.length}} 个提醒</span><span v-else style="color:#67c23a">通过</span></template></el-table-column>
       <el-table-column label="数据" width="150"><template #default="{row}">▶ {{row.plays}} · ♥ {{row.likes}} · <span :style="{color:row.reports?'#f56c6c':''}">⚑ {{row.reports}}</span></template></el-table-column>
