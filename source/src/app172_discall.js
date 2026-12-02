@@ -5368,7 +5368,7 @@
     const ta = (k, v, ph) => '<textarea data-k="' + k + '" rows="3" placeholder="' + E(ph || "") + '">' + E(v || "") + "</textarea>";
     const isGame = P.kind === "game";
     const std = !isGame && !!g.on && (g.std || !g.html);
-    const status = g.html ? "✓ " + T("正在用：", "Using: ") + E(g.ai ? T("AI 设计的界面", "AI-designed UI") : (g.name || "game.html")) + " · " + new Date(g.at || Date.now()).toLocaleString() : (isGame ? T("还没有游戏界面 —— 点上面「✨ AI 设计」，一句话就能做出来", "No game UI yet — use ✨ AI design above") : std ? "✓ " + T("正在用：MIRU 标准游戏界面（下面挑风格）", "Using: MIRU standard UI") : T("正在用：模拟器聊天界面。想要游戏画面，选上面任意一种。", "Using the simulator chat view. Pick one above for a game UI."));
+    const status = g.html ? "✓ " + T("正在用：", "Using: ") + E(g.ai ? T("AI 设计的界面", "AI-designed UI") + (g.spec && g.spec.parts ? T("（", " (") + g.spec.parts.join("、") + T("）", ")") : "") : (g.name || "game.html")) + " · " + new Date(g.at || Date.now()).toLocaleString() : (isGame ? T("还没有游戏界面 —— 点上面「✨ AI 设计」，一句话就能做出来", "No game UI yet — use ✨ AI design above") : std ? "✓ " + T("正在用：MIRU 标准游戏界面（下面挑风格）", "Using: MIRU standard UI") : T("正在用：模拟器聊天界面。想要游戏画面，选上面任意一种。", "Using the simulator chat view. Pick one above for a game UI."));
     return (isGame ? "" : '<h3>' + T("🎮 游戏界面", "🎮 Game UI") + '</h3><p class="tip">' + T("玩家玩这个模拟器时看到的画面。不会写代码也没关系：用标准界面挑个风格，或者让 AI 帮你设计一套。", "What players see. No coding needed.") + "</p>"
         + '<div class="row"><button class="b' + (std ? " p" : "") + '" data-g246sample="1">' + (std ? "✓ " : "") + T("MIRU 标准界面（推荐）", "MIRU standard UI") + '</button><button class="b' + (!std ? " p" : "") + '" data-g249aiui="1">✨ ' + T("AI 帮我设计界面", "AI designs a UI") + "</button></div>")
       + '<div class="box"><b>' + T("当前界面", "Current UI") + '</b><div class="tip" style="margin:0">' + status + '</div><div class="row"><button class="b" data-g246prev="1">👁 ' + T("试玩看看", "Preview") + "</button>" + (g.html ? '<button class="b" data-g249aiui="1">✨ ' + T("让 AI 改一改", "Ask AI to change it") + "</button>" : "") + "</div></div>"
@@ -5830,6 +5830,17 @@
   const E = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const toastS = m => { try { toast(m); } catch (_) {} };
 
+  /* ---- 收费（2026-12-03 老板：咱们有成本，按成本的 5 倍收）----
+     成本按最贵的情况算：DeepSeek V4 Pro 高峰价 输入 $1.32 / 百万 token、输出 $3.96 / 百万 token（官方价，2026-12-03 查）；
+     1 💎 按最大礼包实付约 $0.15、扣掉商店 15% 抽成约 ¥0.9 算（和配音、视频的定价口径一致）。
+     · ✨ AI 创作（一次生成整份游戏设定）：约 5k 输入 + 7k 输出 ≈ $0.034；解析失败会升档重试一次，最坏 ≈ ¥0.5 → ×5 ≈ ¥2.5 → 💎3
+     · ✨ AI 设计游戏界面（清单 + 整套 HTML + 不合格时补一次）：最坏约 35k 输入 + 35k 输出 ≈ $0.18 ≈ ¥1.3 → ×5 ≈ ¥6.5 → 💎8
+     · 玩游戏的每一轮：和聊天一样扣「AI 回合」（MIRU_TUNE 里聊天的价格，免费 10 句用完后要买回合）；游戏里额外的一次性生成（弹幕、商店货架等）也算一回合。
+     生成失败自动退回钻石。 */
+  const PRICE_AI = 3, PRICE_UI = 8;
+  const pay = (n, why) => { try { return typeof spend === "function" ? spend(n, why) : true; } catch (_) { return false; } };
+  const refund = n => { try { S.keys = (S.keys || 0) + n; save(); toastS(T("没生成成功，💎" + n + " 已退回", "Failed — 💎" + n + " refunded")); } catch (_) {} };
+
   /* ================= 风格 ================= */
   const SERIF = '"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif';
   const SANS = 'system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
@@ -6072,7 +6083,7 @@
         + '<textarea id="g249idea" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(EXAMPLES()[0]) + '"></textarea>'
         + '<div class="g249ex">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 14 ? x.slice(0, 14) + "…" : x) + "</button>").join("") + "</div>"
         + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249keep" checked> ' + T("在现有内容基础上修改（不勾就整份重做）", "Edit what's already there (untick to start over)") + "</label>" : "")
-        + '<button class="btn btn-p btn-block" data-g249go="1">✨ ' + T("开始生成（约 30 秒）", "Generate (~30s)") + "</button></div>");
+        + '<button class="btn btn-p btn-block" data-g249go="1">✨ ' + T("开始生成 · 💎" + PRICE_AI + "（约 30 秒）", "Generate · 💎" + PRICE_AI + " (~30s)") + "</button></div>");
     } catch (_) {}
   }
   function snapshot(P) {
@@ -6131,26 +6142,67 @@
     try {
       sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 设计游戏界面", "AI designs the game UI") + '</h3><p class="faint" style="margin:0;line-height:1.6">' + T("描述界面长什么样、玩家怎么玩。AI 会写好整个游戏文件，自动接上 MIRU 的 AI 对话、数值、人物和物品。生成要 1～2 分钟。", "Describe the UI and how to play. Takes 1–2 minutes.") + "</p>"
         + '<textarea id="g249ui" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(ex[0]) + '"></textarea><div class="g249ex">' + ex.map(x => '<button data-g249uiex="' + E(x) + '">' + E(x.slice(0, 12)) + "…</button>").join("") + "</div>"
-        + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249uikeep" checked> ' + T("在现在的界面上修改", "Edit the current UI") + "</label>" : "")
-        + '<button class="btn btn-p btn-block" data-g249uigo="1">✨ ' + T("开始生成", "Generate") + "</button></div>");
+        + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249uikeep"> ' + T("只在现在的界面上小改（不勾 = 按描述重新设计）", "Only tweak the current UI (untick = redesign)") + "</label>" : "")
+        + '<button class="btn btn-p btn-block" data-g249uigo="1">✨ ' + T("开始生成 · 💎" + PRICE_UI + "（2～3 分钟）", "Generate · 💎" + PRICE_UI) + "</button></div>");
     } catch (_) {}
   }
-  async function aiUiGo(P, want, keep) {
+  /* 2026-12-03 老板：写「直播间：弹幕滚动、观众送礼、人气和粉丝数会涨」，出来的还是普通聊天框 —— 货不对板。
+     原因：①「在现在的界面上修改」默认勾着，AI 只在旧界面上小改；② 提示词里世界设定 + SDK 文档太长，作者那一句需求被淹没；③ 没有验收。
+     ⇒ 三步：先让 AI 把需求拆成「界面清单」（每个部件一个 id、要显示什么数据、每轮怎么变、要新增哪些数值），给作者看；
+        再按清单写 HTML（作者的界面需求优先于世界设定，世界设定融进这个形式里）；最后机器验收：清单里每个部件 id 都在、新数值都建了、
+        不是一个光秃秃的聊天框 —— 缺了就带着缺项让 AI 补一次。「在现在的界面上修改」默认不勾。 */
+  async function uiSpec(P, want) {
+    const lang = Z() ? "Simplified Chinese" : "English";
+    const prompt = "You are the lead designer of a mobile AI text game. The author wants this GAME FORMAT / UI:\n\"" + want + "\"\n"
+      + "Game title: " + (P.title || "") + "\nWorld (fit the world INTO the requested format, never ignore the format): " + String(P.core || P.intro || "").slice(0, 900)
+      + "\nExisting player stats: " + JSON.stringify((P.pgroups || []).map(g => ({ g: g.name, a: (g.attrs || []).map(a => a.name) }))).slice(0, 600)
+      + "\nCharacters: " + (P.chars || []).filter(c => c.name).map(c => c.name).join(", ")
+      + "\nBreak the requested format down into concrete UI components. Every visible thing the author asked for MUST become a component (for a livestream: the streamer video area, a scrolling danmaku/comment layer, gift popups, viewer count / popularity / followers counters, a gift leaderboard...)."
+      + "\nReturn ONLY JSON: {\"concept\":\"one sentence\",\"layout\":\"top-to-bottom layout in one sentence\",\"components\":[{\"id\":\"kebab-case-id\",\"name\":\"short name in " + lang + "\",\"what\":\"what it shows and how it moves/animates\",\"data\":\"where its data comes from: a stat, chat.send reply, chat.once json, or a timer\"}] (5-9 components),"
+      + "\"stats\":[{\"group\":\"group name\",\"name\":\"stat name\",\"init\":0,\"min\":0,\"max\":0}] (new numeric stats this format needs that are not in the existing stats; max 0 = no cap),"
+      + "\"turn\":\"what happens when the player acts once, step by step\",\"palette\":[\"#hex\",\"#hex\",\"#hex\",\"#hex\"],\"mood\":\"visual style in a few words\"}. Names and texts in " + lang + ".";
+    try { const r = await ask(prompt, { modelTier: "complex", timeout: 90000, maxTokens: 2500 }); if (r && Array.isArray(r.components) && r.components.length) { r.components = r.components.filter(c => c && c.id).slice(0, 10).map(c => Object.assign(c, { id: String(c.id).toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "part" })); r.stats = (Array.isArray(r.stats) ? r.stats : []).filter(x => x && x.name).slice(0, 8); return r; } } catch (_) {}
+    return null;
+  }
+  function uiCheck(html, spec) {
+    const miss = [];
+    if (!/createMiruSDK/.test(html)) miss.push("call createMiruSDK()");
+    (spec.components || []).forEach(c => { if (!new RegExp("id=[\"']" + c.id.replace(/[-]/g, "\\-") + "[\"']").test(html)) miss.push("component #" + c.id + " (" + (c.name || "") + ": " + (c.what || "") + ")"); });
+    (spec.stats || []).forEach(x => { if (html.indexOf(String(x.name)) < 0) miss.push("create and show the stat \"" + x.name + "\" (group \"" + x.group + "\") with miru.player.state.update"); });
+    if (!/chat\.(send|generate)/.test(html)) miss.push("use miru.chat.send for the player's actions");
+    return miss;
+  }
+  async function genHtml(prompt) {
+    try { const r = await SAMPLE(prompt, { modelTier: "complex", maxTokens: 16000, timeout: 240000, cache: false }); const t = String((r && r.text) || ""); const m = t.match(/<!doctype html[\s\S]*<\/html>/i) || t.match(/<html[\s\S]*<\/html>/i); return m ? m[0] : ""; } catch (_) { return ""; }
+  }
+  async function aiUiGo(P, want, keep, onStep) {
     if (typeof SAMPLE !== "function") return null;
-    const doc = window.ENGINE246 ? ENGINE246.sdkDoc(P) : "";
+    const step = s => { try { onStep && onStep(s); } catch (_) {} };
+    step(T("① 正在理解你的需求，拆成界面清单…", "① Breaking your request into UI parts…"));
+    const spec = await uiSpec(P, want);
+    if (!spec) return null;
     const cur = keep && P.game && P.game.html && P.game.html.length < 60000 ? P.game.html : "";
-    const prompt = "You are an expert front-end game developer. Write a complete mobile game UI for the MIRU platform as ONE self-contained HTML file."
-      + "\n\n" + doc
-      + "\n\nGAME TITLE: " + (P.title || "") + "\nWHAT THE AUTHOR WANTS: " + want
-      + (cur ? "\n\nCURRENT FILE (modify it as requested, keep what works):\n" + cur : "")
-      + "\n\nREQUIREMENTS:\n- Portrait phone layout (about 400x800), polished and beautiful: a coherent colour palette, rounded cards, soft shadows, smooth small animations, clear typography. No external scripts, fonts or images (use CSS gradients, emoji and inline SVG).\n- Start with: const miru = await createMiruSDK(); (it already exists globally).\n- The AI talks through miru.chat.send / generate; show replies nicely (dialogue in quotes highlighted), show a typing indicator while waiting, disable the send button while busy, and catch errors with a retry button.\n- Read stats with miru.state.get() after every reply and render them in the UI (use extractFieldValue for values). Show what changed using the delta returned by send().\n- If there are no messages yet, generate an opening with miru.chat.generate.\n- Everything in " + (Z() ? "Simplified Chinese" : "English") + ".\nReturn ONLY the HTML file, starting with <!doctype html>. No explanation.";
-    let t = "";
-    try { const r = await SAMPLE(prompt, { modelTier: "complex", maxTokens: 16000, timeout: 240000, cache: false }); t = String((r && r.text) || ""); } catch (e) { return null; }
-    const m = t.match(/<!doctype html[\s\S]*<\/html>/i) || t.match(/<html[\s\S]*<\/html>/i);
-    const html = m ? m[0] : "";
-    if (!html || !/createMiruSDK/.test(html)) return null;
-    if (html.length > 900 * 1024) return null;
-    return html;
+    const statsTxt = (spec.stats || []).map(x => "  - group \"" + x.group + "\" · \"" + x.name + "\" (init " + (x.init || 0) + ", min " + (x.min || 0) + (x.max ? ", max " + x.max : ", no cap") + ")").join("\n");
+    const brief = "CONCEPT: " + spec.concept + "\nLAYOUT: " + spec.layout + "\nCOMPONENTS (each MUST exist as an element with exactly this id, and must really work/animate as described):\n" + spec.components.map(c => "  - #" + c.id + " — " + (c.name || "") + ": " + (c.what || "") + " [data: " + (c.data || "") + "]").join("\n")
+      + (statsTxt ? "\nNEW STATS — on first run create them with miru.player.state.update(group, {name: init}) if missing, show them in the UI, and the platform AI will then update them every turn:\n" + statsTxt : "")
+      + "\nONE TURN: " + spec.turn + "\nPALETTE: " + (spec.palette || []).join(" ") + " · MOOD: " + (spec.mood || "");
+    step(T("② 正在按清单写游戏（约 1～2 分钟）…\n清单：", "② Writing the game (1–2 min)…\nParts: ") + spec.components.map(c => c.name || c.id).join("、"));
+    const sdk = window.ENGINE246 ? ENGINE246.sdkDoc(P) : "";
+    const base = "You are an expert front-end game developer. Build the game below as ONE self-contained HTML file for the MIRU platform. THE DESIGN BRIEF IS THE PRIORITY: the result must look and play like the requested format, NOT like a plain chat window."
+      + "\n\n=== AUTHOR'S REQUEST (verbatim) ===\n" + want + "\n\n=== DESIGN BRIEF ===\n" + brief
+      + "\n\n=== HOW TO USE THE PLATFORM ===\n- const miru = await createMiruSDK(); (already global)\n- Player actions: const r = await miru.chat.send({message}); r.content is the narration/reply, r.delta what changed, r.full the full state. Show r.content in the format's own way (e.g. as the streamer's live line, a chat bubble in a phone, a duel log), never only as a generic bubble list.\n- Extra structured content per turn (e.g. 8 audience danmaku with usernames, a gift event, NPC messages, cards): const g = await miru.chat.once({prompt:'...describe exactly the JSON you want...', json:true}); use g.data.\n- Keep the screen alive with timers/CSS animations (scrolling comments, popups, counters ticking).\n- Read stats: const s = await miru.state.get(); value = extractFieldValue(s.player.state[group][name]).\n- If there are no messages yet (await miru.chat.messages()), start with miru.chat.generate().\n- Show a loading state while waiting; catch errors and show a retry.\n\n=== SDK REFERENCE ===\n" + sdk.slice(0, 5000)
+      + (cur ? "\n\n=== CURRENT FILE (the author asked to modify it) ===\n" + cur : "")
+      + "\n\n=== QUALITY BAR ===\n- Portrait phone (about 400x800), polished: the palette above, rounded cards, soft shadows, smooth animations, clear typography, no external scripts/fonts/images (CSS gradients, emoji, inline SVG).\n- All visible text in " + (Z() ? "Simplified Chinese" : "English") + ".\nReturn ONLY the HTML file, starting with <!doctype html>. No explanation.";
+    let html = await genHtml(base);
+    if (!html) return null;
+    let miss = uiCheck(html, spec);
+    if (miss.length) {
+      step(T("③ 验收：还差 ", "③ Check: missing ") + miss.length + T(" 项，正在补…", " items, fixing…"));
+      const fixed = await genHtml(base + "\n\n=== YOUR PREVIOUS ATTEMPT (incomplete) ===\n" + html.slice(0, 60000) + "\n\nIt is MISSING:\n- " + miss.join("\n- ") + "\nReturn the COMPLETE corrected HTML file.");
+      if (fixed && uiCheck(fixed, spec).length < miss.length) { html = fixed; miss = uiCheck(html, spec); }
+    }
+    if (!/createMiruSDK/.test(html) || html.length > 900 * 1024) return null;
+    return { html, spec, miss };
   }
 
   /* ---- 点击 ---- */
@@ -6162,10 +6214,11 @@
     if (t.closest("[data-g249go]")) {
       e.preventDefault(); e.stopPropagation();
       const P = curP(); if (!P) return; const idea = ((document.getElementById("g249idea") || {}).value || "").trim(); if (idea.length < 4) return toastS(T("先写一句你想做什么", "Write a line first"));
-      const keep = !!(document.getElementById("g249keep") || {}).checked; const btn = t.closest("[data-g249go]"); btn.disabled = true; btn.textContent = T("✨ AI 正在设计…（约 30 秒，别关）", "✨ Designing… (~30s)");
+      const keep = !!(document.getElementById("g249keep") || {}).checked; const btn = t.closest("[data-g249go]");
+      if (!pay(PRICE_AI, "event")) return; btn.disabled = true; btn.textContent = T("✨ AI 正在设计…（约 30 秒，别关）", "✨ Designing… (~30s)");
       const ok = await aiGo(P, idea, keep);
       try { closeSheet(); } catch (_) {}
-      if (!ok) return toastS(T("这次没生成出来，换个说法再试一次", "Didn't work this time — try rephrasing"));
+      if (!ok) { refund(PRICE_AI); return toastS(T("这次没生成出来，换个说法再试一次", "Didn't work this time — try rephrasing")); }
       persist(); rerender(); toastS(T("✓ AI 已经填好了：各页看一看，点「👁 试玩」马上能玩", "✓ Done — check each tab, then Preview"));
       try { track && track("game249_ai", { keep: keep ? 1 : 0 }); } catch (_) {}
       return;
@@ -6173,13 +6226,16 @@
     if (t.closest("[data-g249uigo]")) {
       e.preventDefault(); e.stopPropagation();
       const P = curP(); if (!P) return; const want = ((document.getElementById("g249ui") || {}).value || "").trim(); if (want.length < 4) return toastS(T("先描述一下你想要的界面", "Describe the UI first"));
-      const keep = !!(document.getElementById("g249uikeep") || {}).checked; const btn = t.closest("[data-g249uigo]"); btn.disabled = true; btn.textContent = T("✨ AI 正在写游戏…（1～2 分钟，别关）", "✨ Writing the game… (1–2 min)");
-      const html = await aiUiGo(P, want, keep);
+      const keep = !!(document.getElementById("g249uikeep") || {}).checked; const btn = t.closest("[data-g249uigo]");
+      if (!pay(PRICE_UI, "event")) return; btn.disabled = true;
+      const sh = btn.closest(".stack"); let st = sh && sh.querySelector(".g249st"); if (sh && !st) { st = document.createElement("p"); st.className = "g249st faint"; st.style.cssText = "margin:0;white-space:pre-wrap;line-height:1.6;font-size:13px"; btn.insertAdjacentElement("beforebegin", st); }
+      btn.textContent = T("✨ AI 正在做…（2～3 分钟，别关）", "✨ Working… (2–3 min)");
+      const res = await aiUiGo(P, want, keep, m => { if (st) st.textContent = m; });
       try { closeSheet(); } catch (_) {}
-      if (!html) return toastS(T("这次没写出来，换个说法再试一次", "Didn't work — try again"));
-      P.game = Object.assign(P.game || {}, { on: true, std: false, html, name: T("AI 设计.html", "ai-design.html"), at: Date.now(), ai: want.slice(0, 200) }); persist(); rerender();
-      toastS(T("✓ 游戏界面写好了，点「👁 试玩」看看", "✓ Game UI ready — Preview it"));
-      try { track && track("game249_aiui", {}); } catch (_) {}
+      if (!res) { refund(PRICE_UI); return toastS(T("这次没写出来，换个说法再试一次", "Didn't work — try again")); }
+      P.game = Object.assign(P.game || {}, { on: true, std: false, html: res.html, name: T("AI 设计.html", "ai-design.html"), at: Date.now(), ai: want.slice(0, 200), spec: { concept: res.spec.concept, parts: res.spec.components.map(c => c.name || c.id) } }); persist(); rerender();
+      toastS(res.miss.length ? T("界面写好了，有 " + res.miss.length + " 项没做到位，可以点「让 AI 改一改」补", "Done, " + res.miss.length + " parts may be missing") : T("✓ 按你的描述做好了：", "✓ Built: ") + res.spec.components.map(c => c.name || c.id).slice(0, 5).join("、"));
+      try { track && track("game249_aiui", { miss: res.miss.length }); } catch (_) {}
       return;
     }
     if (!t.closest("#ss240")) return;
@@ -6219,6 +6275,16 @@
   }
   function tick() { entry(); discover(); }
   if (window.UI && typeof UI.add === "function") UI.add("game249", tick); else setInterval(tick, 1500);
+
+  /* ---- 玩游戏每一轮扣 AI 回合（和聊天同价） ---- */
+  (function wrapTurns() {
+    const H = window.ENGINE246 && ENGINE246._H; if (!H || H.__g249) return; H.__g249 = 1;
+    const cost = () => { try { return typeof aiCost === "function" ? aiCost() : 1; } catch (_) { return 1; } };
+    const gate = () => { try { if (typeof aiGate === "function" && !aiGate()) throw new Error(T("AI 回合用完了，买一些回合后接着玩", "Out of AI turns — top up to keep playing")); } catch (e) { throw e; } };
+    const take = n => { try { if (typeof useUnits === "function") useUnits(n); } catch (_) {} };
+    ["chat.send", "chat.generate", "chat.retry"].forEach(k => { const f = H[k]; if (typeof f !== "function") return; H[k] = async function (a) { gate(); const r = await f.call(this, a); take(cost()); return r; }; });
+    const fo = H["chat.once"]; if (typeof fo === "function") H["chat.once"] = async function (a) { gate(); const r = await fo.call(this, a); take(1); return r; };
+  })();
 
   window.GAME249 = { STD, THEMES, modeHTML, lookHTML, themeHTML, liteTip, preview, aiSheet, aiUiSheet, aiGo, aiUiGo };
 })();
