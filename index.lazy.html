@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="4679429fe4d2 2026-12-02T13:03Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d16de3dc788a 2026-12-02T14:56Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -41006,6 +41006,44 @@ window.JOURNEY_RUNTIME={configure,finish};
   if (window.UI && typeof UI.add === "function") UI.add("level247", tick);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tick(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-02 AI 对话分成（share248）=====
+   老板：创作者分成按你说的比例做（参考 Postype：5% / 7% / 10%）。
+   ⇒ 玩家在某位创作者的作品里花钻石（剧情 / 模拟器里的 AI 对话），记一条 ugc_spend；服务器按创作者等级结算：Lv1–3 5%、Lv4–5 7%、Lv6 起 10%，
+     打进创作者钱包（彩蛋仍是五五分）。创作者在自己的主页上能看到当前比例、作品里的对话流水和已到账钻石。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => Z() ? a : b;
+  if (typeof spend === "function") {
+    const S0 = spend;
+    spend = function (n, why) {
+      const ok = S0.apply(this, arguments);
+      try {
+        if (ok && n > 0 && !(S.plus && typeof PLUS_COVERS !== "undefined" && PLUS_COVERS.includes(why))) {
+          const th = S.threads && S.threads[curT]; const wid = th && (th.wid || (th.sim && th.sim.wid)); const w = wid ? wd(wid) : null;
+          if (w && w.community) track("ugc_spend", { cid: w.community, n: Math.min(200, Number(n) || 0), why: String(why || "").slice(0, 30) });
+        }
+      } catch (_) {}
+      return ok;
+    };
+  }
+  /* 创作者主页（自己看）显示分成 */
+  let busy = false;
+  function deco() {
+    try {
+      const box = document.getElementById("au240"); const d = window.MIRU_AUTHOR240_CUR && window.MIRU_AUTHOR240_CUR(); if (!box || !d || !d.self) return;
+      const hero = box.querySelector(".hero"); if (!hero || hero.dataset.s248 || busy) return; hero.dataset.s248 = "1"; busy = true;
+      capi("/promo?r=chatshare").then(r => {
+        busy = false; if (!r || !r.ok || !r.j || r.j.rate == null) return;
+        hero.insertAdjacentHTML("beforeend", '<div class="faint" style="font-size:12px;line-height:1.6;margin-top:6px;max-width:340px">💰 ' + T("分成：彩蛋 50% · AI 对话 ", "Earnings: eggs 50% · AI chat ") + Math.round(r.j.rate * 100) + "%" + T("（Lv1–3 5%、Lv4–5 7%、Lv6 起 10%）", " (Lv1–3 5%, Lv4–5 7%, Lv6+ 10%)") + "<br>" + T("作品里的对话流水 ", "Chat spend in your stories: ") + (r.j.gross || 0) + T(" 钻 · 已到账 ", " 💎 · paid ") + (r.j.paid || 0) + T(" 钻", " 💎") + "</div>");
+      }).catch(() => { busy = false; });
+    } catch (_) { busy = false; }
+  }
+  if (window.UI && typeof UI.add === "function") UI.add("share248", deco);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; deco(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
