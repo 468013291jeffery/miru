@@ -19,6 +19,7 @@ const RE_DIR = /^⟦([A-Z/]+)((?:\|[^|⟧]*)*)⟧$/;
 function dslQA(md) {
   const text = String(md || '').replace(/\r\n?/g, '\n');
   const L = text.split('\n').map(s => s.trim());
+  const nativeV2 = L.some(s => /^⟦SET\|[^⟧]*\bnative_v2\b/.test(s));
   const st = { chapters: 0, scenes: 0, choices: 0, options: 0, dots: 0, you: 0, casts: 0, lines: 0, callsOpen: 0, callsClose: 0, ifs: 0, ifEnds: 0, unknown: [], mg: 0 };
   /* 取向：⟦ORIENT|bl|gl|bg⟧ 声明，或按角色卡推断（玩家性别 × 对手戏性别）。
      2026-10-29 的真实故障就是这里没有判据：五部女性向的稿子被发布成 bl，取向选女性向的读者看不到。
@@ -33,7 +34,7 @@ function dslQA(md) {
   const closeCh = () => { if (cur) perCh.push(cur); };
   for (const raw of L) {
     if (!raw) continue;
-    if (/^#+\s*CHAPTER\s+\d+/i.test(raw)) { closeCh(); cur = { t: raw.replace(/^#+\s*/, '').slice(0, 60), choices: 0, dots: 0, scenes: 0, lines: 0, mg: 0 }; st.chapters++; continue; }
+    if (/^#+\s*CHAPTER\s+\d+/i.test(raw)) { closeCh(); cur = { t: raw.replace(/^#+\s*/, '').slice(0, 60), choices: 0, dots: 0, scenes: 0, lines: 0, mg: 0, free: 0, goal: 0, done: 0 }; st.chapters++; continue; }
     if (/^#\s*SCENE/i.test(raw)) { st.scenes++; if (cur) cur.scenes++; continue; }
     if (/^#\s*CHOICE/i.test(raw)) { st.choices++; if (cur) cur.choices++; continue; }
     if (/^#{1,6}\s*[A-E]\s*[｜|]/.test(raw)) { st.options++; continue; }
@@ -42,6 +43,7 @@ function dslQA(md) {
     if (raw.charAt(0) === '⟦') {
       const m = raw.match(RE_DIR);
       if (!m || !KNOWN.has(m[1])) { st.unknown.push(raw.slice(0, 24)); continue; }
+      if (cur && ['FREE', 'GOAL', 'DONE'].includes(m[1])) cur[m[1].toLowerCase()]++;
       if (m[1] === 'CALL') st.callsOpen++;
       else if (m[1] === '/CALL') st.callsClose++;
       else if (m[1] === 'CHAR') { st.casts++; const p = raw.replace(/^⟦CHAR\|/, '').replace(/⟧$/, '').split('|'); if (p.length > 1) orChars.push({ n: String(p[0] || '').trim(), x: String(p[1] || '').trim().toLowerCase().charAt(0) }); }
@@ -66,7 +68,8 @@ function dslQA(md) {
   perCh.forEach((c, i) => {
     const n = i + 1;
     if (!c.scenes) warn.push('第 ' + n + ' 章没有 SCENE（没有背景卡）');
-    if (!c.choices) err.push('第 ' + n + ' 章章末没有 CHOICE —— 这一章结尾只会显示「继续」');
+    // Native v2 advances through actual FREE turns plus GOAL/DONE; legacy packs require CHOICE.
+    if (!c.choices && !(nativeV2 && c.free && c.goal && c.done)) err.push('第 ' + n + ' 章章末没有 CHOICE —— 这一章结尾只会显示「继续」');
     if (c.dots < c.choices) err.push('第 ' + n + ' 章：CHOICE ' + c.choices + ' 道，却只有 ' + c.dots + ' 个「# ·」收尾（少收尾会让后面的场景算进最后一个选项）');
     if (c.lines < 3) warn.push('第 ' + n + ' 章正文只有 ' + c.lines + ' 行');
     /* 2026-11-27 产品决定：每章 2 个小游戏。这里只提醒（老的官方稿、自测样本不带 ⟦MG⟧）；后台「自动审查」按 perCh.mg 把「少于 2 个」算硬错 */

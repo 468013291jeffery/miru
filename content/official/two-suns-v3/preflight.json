@@ -1,0 +1,18 @@
+{
+  "work": "TWO_SUNS",
+  "slug": "two-suns-v3",
+  "original_images": 69,
+  "provided_locale_rows": 82,
+  "missing_assets": [],
+  "full_translations_provided": false,
+  "playable_import_ready": true,
+  "pending": [],
+  "validation": {
+    "native_parser": "passed",
+    "all_routes": "passed",
+    "consent_privacy_negatives": "passed",
+    "legacy_review_behavior": "preserved",
+    "server_publication": "pending_deployment"
+  },
+  "language_scope": "Chinese screenplay plus supplied translated entrance/name/glossary resources; no complete foreign-language screenplay supplied"
+}

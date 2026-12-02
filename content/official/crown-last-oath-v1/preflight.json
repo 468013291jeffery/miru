@@ -1,0 +1,18 @@
+{
+  "work": "CROWN",
+  "slug": "crown-last-oath-v1",
+  "original_images": 78,
+  "provided_locale_rows": 68,
+  "missing_assets": [],
+  "full_translations_provided": false,
+  "playable_import_ready": true,
+  "pending": [],
+  "validation": {
+    "native_parser": "passed",
+    "all_routes": "passed",
+    "consent_privacy_negatives": "passed",
+    "legacy_review_behavior": "preserved",
+    "server_publication": "pending_deployment"
+  },
+  "language_scope": "Chinese screenplay plus supplied translated entrance/name/glossary resources; no complete foreign-language screenplay supplied"
+}

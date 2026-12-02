@@ -79,3 +79,5 @@ for(const name of ['night-parse-selftest.cjs','night-flow-selftest.cjs']) execFi
 execFileSync(process.execPath,["tools/rescue-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
 
 execFileSync(process.execPath,["tools/journey-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
+
+execFileSync(process.execPath,["tools/crowns-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});

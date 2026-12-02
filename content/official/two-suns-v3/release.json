@@ -1,0 +1,4555 @@
+{
+  "title": "王不见王",
+  "slug": "two-suns-v3",
+  "script_id": "sc_mvgzd2sneff0fa38ae",
+  "work_id": "w_scmvgzd2sneff0fa38ae",
+  "source_id": "TWO_SUNS",
+  "orient": "bl",
+  "you": "你是30岁的男性演员 Julian Voss，已经获得威尼斯影帝与奥斯卡最佳男主角提名。你以专业身份争取平等番位，独立决定事业、隐私和与Lucian的关系。",
+  "player_age": 30,
+  "player_gender": "m",
+  "cast": [
+    {
+      "name": "Julian",
+      "full_name": "Julian \"Jules\" Voss",
+      "age": 30,
+      "gender": "m",
+      "role": "实力派影帝（威尼斯影帝＋奥斯卡最佳男主提名）",
+      "bio": "实力派影帝（威尼斯影帝＋奥斯卡最佳男主提名）",
+      "slot": "CHAR_001",
+      "art": "/art/official/two-suns-v3/CHAR_001_avatar.jpg",
+      "romanceable": false,
+      "player": true
+    },
+    {
+      "name": "Lucian",
+      "full_name": "Lucian \"Lu\" Sterling",
+      "age": 33,
+      "gender": "m",
+      "role": "奥斯卡影帝／Sterling Pictures创始人兼出品人",
+      "bio": "奥斯卡影帝与出品人，少言、克制，带一点英式干幽默。擅长安排退路，也需要学会把工作、保护与私人选择分开；旧表和左肩旧伤各有自己的经历。",
+      "slot": "CHAR_002",
+      "art": "/art/official/two-suns-v3/CHAR_002_avatar.jpg",
+      "romanceable": true,
+      "player": false
+    },
+    {
+      "name": "Felix",
+      "full_name": "Felix Carter",
+      "age": 42,
+      "gender": "m",
+      "role": "好莱坞金牌制片人（Carter & Hayes Productions合伙人）",
+      "bio": "习惯同时盯着项目、档期和账目的制片人。条件需要落到合同里，合作也需要给不同团队保留退路。",
+      "slot": "CHAR_003",
+      "art": "/art/official/two-suns-v3/CHAR_003_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Miles",
+      "full_name": "Miles Reed",
+      "age": 28,
+      "gender": "m",
+      "role": "经纪人（Reed Management老板）",
+      "bio": "忙碌而护短的经纪人，也是有家庭牵挂与个人难题的朋友。工作托付与私人信任分别确认。",
+      "slot": "CHAR_004",
+      "art": "/art/official/two-suns-v3/CHAR_004_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Walt",
+      "full_name": "Walter \"Walt\" Hayes",
+      "age": 58,
+      "gender": "m",
+      "role": "传奇导演（两届奥斯卡最佳导演）",
+      "bio": "经验丰富的导演，观察细，话不多。常先看完一段表演，再问一句真正关键的问题。",
+      "slot": "CHAR_005",
+      "art": "/art/official/two-suns-v3/CHAR_005_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Elisabeth",
+      "full_name": "Elisabeth Voss",
+      "age": 62,
+      "gender": "f",
+      "role": "退休日耳曼文学教授",
+      "bio": "住在波特兰的退休文学教授，从日常通话里关心孩子的生活。",
+      "slot": "CHAR_006",
+      "art": "/art/official/two-suns-v3/CHAR_006_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Edward",
+      "full_name": "Sir Edward Sterling",
+      "age": 68,
+      "gender": "m",
+      "role": "英国老牌舞台／电影演员",
+      "bio": "资深英国演员，熟悉舞台规矩，父子之间的期待与分歧也很难轻易放下。",
+      "slot": "CHAR_007",
+      "art": "/art/official/two-suns-v3/CHAR_007_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Marcus",
+      "full_name": "Marcus Vale",
+      "age": 45,
+      "gender": "m",
+      "role": "律师／Sterling Pictures首席法务",
+      "bio": "把项目风险写在条款里的法务负责人，友情、委托与专业意见各有边界。",
+      "slot": "CHAR_008",
+      "art": "/art/official/two-suns-v3/CHAR_008_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Lila",
+      "full_name": "Lila Reed",
+      "age": 22,
+      "gender": "f",
+      "role": "大学生（NYU在读，电影研究）",
+      "bio": "在纽约大学学习电影研究的成年学生，有自己的学业、生活与家庭联系。",
+      "slot": "CHAR_009",
+      "art": "/art/official/two-suns-v3/CHAR_009_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Ellis",
+      "full_name": "Ellis Vaughn",
+      "age": 35,
+      "gender": "m",
+      "role": "Lucian私人助理／守口如瓶的\"影子\"",
+      "bio": "熟悉日程与工作交接的私人助理，重视委托方的隐私与信息边界。",
+      "slot": "CHAR_010",
+      "art": "/art/official/two-suns-v3/CHAR_010_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Colette",
+      "full_name": "Colette Laurent",
+      "age": 40,
+      "gender": "f",
+      "role": "Julian御用造型师",
+      "bio": "造型师，从色卡与剪裁里寻找镜头需要的东西，也会直接说出专业意见。",
+      "slot": "CHAR_011",
+      "art": "/art/official/two-suns-v3/CHAR_011_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Derek",
+      "full_name": "Derek Sharpe",
+      "age": 33,
+      "gender": "m",
+      "role": "官方剧照／红毯摄影师",
+      "bio": "熟悉片场和红毯机位的摄影师；拍摄范围与影像使用授权需要分别确认。",
+      "slot": "CHAR_012",
+      "art": "/art/official/two-suns-v3/CHAR_012_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Bram",
+      "full_name": "Bram Novak",
+      "age": 26,
+      "gender": "m",
+      "role": "新晋男演员（Ch3搭戏新人）",
+      "bio": "初入重要剧组的新演员，希望把属于自己的戏认真拍好。",
+      "slot": "CHAR_013",
+      "art": "/art/official/two-suns-v3/CHAR_013_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Vera",
+      "full_name": "Vera Lindqvist",
+      "age": 34,
+      "gender": "f",
+      "role": "女演员（片中Julian角色的旧情线）",
+      "bio": "在片中与你搭戏的演员，银幕角色与演员本人的生活分别看待。",
+      "slot": "CHAR_014",
+      "art": "/art/official/two-suns-v3/CHAR_014_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Ruth",
+      "full_name": "Ruth Calloway",
+      "age": 38,
+      "gender": "f",
+      "role": "王牌公关（PR consultant）",
+      "bio": "先核对事实和可发布内容，再谈一份公开回应怎样落地的公关顾问。",
+      "slot": "CHAR_015",
+      "art": "/art/official/two-suns-v3/CHAR_015_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Grant",
+      "full_name": "Grant Meyers",
+      "age": 45,
+      "gender": "m",
+      "role": "首映礼主持人／颁奖礼常驻MC",
+      "bio": "熟悉首映和颁奖现场的主持人，提问、转场与当事人的界线都会影响现场气氛。",
+      "slot": "CHAR_016",
+      "art": "/art/official/two-suns-v3/CHAR_016_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Dennis",
+      "full_name": "Dennis Kohl",
+      "age": 40,
+      "gender": "m",
+      "role": "八卦专栏记者（gossip columnist）",
+      "bio": "追着独家消息跑的记者，证据、采访授权与私人问题常在他的提问里交锋。",
+      "slot": "CHAR_017",
+      "art": "/art/official/two-suns-v3/CHAR_017_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Dr. Whitfield",
+      "full_name": "Dr. Whitfield",
+      "age": 50,
+      "gender": "m",
+      "role": "Beverly Hills医院心脏外科主治医生",
+      "bio": "以病人的医疗需要和授权为先的医生；能说明病情，不替患者或家属包办所有决定。",
+      "slot": "CHAR_018",
+      "art": "/art/official/two-suns-v3/CHAR_018_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Rosa",
+      "full_name": "Rosa Delgado",
+      "age": 48,
+      "gender": "f",
+      "role": "片场餐饮主管（craft service）",
+      "bio": "记得剧组饮食安排的餐饮主管，忙碌的片场里也重视每个人具体的需要。",
+      "slot": "CHAR_019",
+      "art": "/art/official/two-suns-v3/CHAR_019_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Rico",
+      "full_name": "Rico Barrett",
+      "age": 36,
+      "gender": "m",
+      "role": "特技指导／替身演员",
+      "bio": "关注训练、现场安全与中止信号的特技指导，技巧不能替代必要的保护。",
+      "slot": "CHAR_020",
+      "art": "/art/official/two-suns-v3/CHAR_020_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Jean",
+      "full_name": "Jean Hayes",
+      "age": 55,
+      "gender": "f",
+      "role": "Walt的妻子（退休舞台剧演员）",
+      "bio": "退休舞台演员，愿意热情待客，也保留属于自己的生活安排。",
+      "slot": "CHAR_021",
+      "art": "/art/official/two-suns-v3/CHAR_021_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Andre",
+      "full_name": "Andre Bouchard",
+      "age": 46,
+      "gender": "m",
+      "role": "建筑事务所合伙人",
+      "bio": "建筑事务所合伙人，习惯谈结构、时间和责任，也有长期经营的私人关系。",
+      "slot": "CHAR_022",
+      "art": "/art/official/two-suns-v3/CHAR_022_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    },
+    {
+      "name": "Doyle",
+      "full_name": "Chairman Doyle",
+      "age": 61,
+      "gender": "m",
+      "role": "制片厂董事会主席",
+      "bio": "站在制片厂决策桌旁，面对预算、项目风险和不同团队的坚持。",
+      "slot": "CHAR_023",
+      "art": "/art/official/two-suns-v3/CHAR_023_avatar.jpg",
+      "romanceable": false,
+      "player": false
+    }
+  ],
+  "assets": {
+    "BG_008": "/art/official/two-suns-v3/BG_008.jpg",
+    "BG_020": "/art/official/two-suns-v3/BG_020.jpg",
+    "BG_034": "/art/official/two-suns-v3/BG_034.jpg",
+    "CHAR_003": "/art/official/two-suns-v3/CHAR_003.jpg",
+    "CHAR_003_avatar": "/art/official/two-suns-v3/CHAR_003_avatar.jpg",
+    "CHAR_017": "/art/official/two-suns-v3/CHAR_017.jpg",
+    "CHAR_017_avatar": "/art/official/two-suns-v3/CHAR_017_avatar.jpg",
+    "CHAR_016": "/art/official/two-suns-v3/CHAR_016.jpg",
+    "CHAR_016_avatar": "/art/official/two-suns-v3/CHAR_016_avatar.jpg",
+    "CHAR_002": "/art/official/two-suns-v3/CHAR_002.jpg",
+    "CHAR_002_avatar": "/art/official/two-suns-v3/CHAR_002_avatar.jpg",
+    "BG_035": "/art/official/two-suns-v3/BG_035.jpg",
+    "BG_021": "/art/official/two-suns-v3/BG_021.jpg",
+    "BG_009": "/art/official/two-suns-v3/BG_009.jpg",
+    "BG_037": "/art/official/two-suns-v3/BG_037.jpg",
+    "BG_023": "/art/official/two-suns-v3/BG_023.jpg",
+    "CHAR_014": "/art/official/two-suns-v3/CHAR_014.jpg",
+    "CHAR_014_avatar": "/art/official/two-suns-v3/CHAR_014_avatar.jpg",
+    "CHAR_001": "/art/official/two-suns-v3/CHAR_001.jpg",
+    "CHAR_001_avatar": "/art/official/two-suns-v3/CHAR_001_avatar.jpg",
+    "CHAR_015": "/art/official/two-suns-v3/CHAR_015.jpg",
+    "CHAR_015_avatar": "/art/official/two-suns-v3/CHAR_015_avatar.jpg",
+    "BG_022": "/art/official/two-suns-v3/BG_022.jpg",
+    "BG_036": "/art/official/two-suns-v3/BG_036.jpg",
+    "BG_032": "/art/official/two-suns-v3/BG_032.jpg",
+    "BG_026": "/art/official/two-suns-v3/BG_026.jpg",
+    "CHAR_011": "/art/official/two-suns-v3/CHAR_011.jpg",
+    "CHAR_011_avatar": "/art/official/two-suns-v3/CHAR_011_avatar.jpg",
+    "CHAR_005": "/art/official/two-suns-v3/CHAR_005.jpg",
+    "CHAR_005_avatar": "/art/official/two-suns-v3/CHAR_005_avatar.jpg",
+    "CHAR_004": "/art/official/two-suns-v3/CHAR_004.jpg",
+    "CHAR_004_avatar": "/art/official/two-suns-v3/CHAR_004_avatar.jpg",
+    "CHAR_010": "/art/official/two-suns-v3/CHAR_010.jpg",
+    "CHAR_010_avatar": "/art/official/two-suns-v3/CHAR_010_avatar.jpg",
+    "BG_027": "/art/official/two-suns-v3/BG_027.jpg",
+    "BG_033": "/art/official/two-suns-v3/BG_033.jpg",
+    "BG_025": "/art/official/two-suns-v3/BG_025.jpg",
+    "BG_031": "/art/official/two-suns-v3/BG_031.jpg",
+    "BG_019": "/art/official/two-suns-v3/BG_019.jpg",
+    "CHAR_006": "/art/official/two-suns-v3/CHAR_006.jpg",
+    "CHAR_006_avatar": "/art/official/two-suns-v3/CHAR_006_avatar.jpg",
+    "CHAR_012": "/art/official/two-suns-v3/CHAR_012.jpg",
+    "CHAR_012_avatar": "/art/official/two-suns-v3/CHAR_012_avatar.jpg",
+    "CHAR_013": "/art/official/two-suns-v3/CHAR_013.jpg",
+    "CHAR_013_avatar": "/art/official/two-suns-v3/CHAR_013_avatar.jpg",
+    "CHAR_007": "/art/official/two-suns-v3/CHAR_007.jpg",
+    "CHAR_007_avatar": "/art/official/two-suns-v3/CHAR_007_avatar.jpg",
+    "BG_018": "/art/official/two-suns-v3/BG_018.jpg",
+    "BG_030": "/art/official/two-suns-v3/BG_030.jpg",
+    "BG_024": "/art/official/two-suns-v3/BG_024.jpg",
+    "BG_029": "/art/official/two-suns-v3/BG_029.jpg",
+    "BG_001": "/art/official/two-suns-v3/BG_001.jpg",
+    "BG_015": "/art/official/two-suns-v3/BG_015.jpg",
+    "CG_001": "/art/official/two-suns-v3/CG_001.jpg",
+    "CHAR_022": "/art/official/two-suns-v3/CHAR_022.jpg",
+    "CHAR_022_avatar": "/art/official/two-suns-v3/CHAR_022_avatar.jpg",
+    "CHAR_023": "/art/official/two-suns-v3/CHAR_023.jpg",
+    "CHAR_023_avatar": "/art/official/two-suns-v3/CHAR_023_avatar.jpg",
+    "BG_014": "/art/official/two-suns-v3/BG_014.jpg",
+    "BG_028": "/art/official/two-suns-v3/BG_028.jpg",
+    "COVER_001": "/art/official/two-suns-v3/COVER_001.jpg",
+    "CG_002": "/art/official/two-suns-v3/CG_002.jpg",
+    "BG_016": "/art/official/two-suns-v3/BG_016.jpg",
+    "BG_002": "/art/official/two-suns-v3/BG_002.jpg",
+    "CHAR_009": "/art/official/two-suns-v3/CHAR_009.jpg",
+    "CHAR_009_avatar": "/art/official/two-suns-v3/CHAR_009_avatar.jpg",
+    "CHAR_021": "/art/official/two-suns-v3/CHAR_021.jpg",
+    "CHAR_021_avatar": "/art/official/two-suns-v3/CHAR_021_avatar.jpg",
+    "CHAR_020": "/art/official/two-suns-v3/CHAR_020.jpg",
+    "CHAR_020_avatar": "/art/official/two-suns-v3/CHAR_020_avatar.jpg",
+    "CHAR_008": "/art/official/two-suns-v3/CHAR_008.jpg",
+    "CHAR_008_avatar": "/art/official/two-suns-v3/CHAR_008_avatar.jpg",
+    "BG_003": "/art/official/two-suns-v3/BG_003.jpg",
+    "CG_003": "/art/official/two-suns-v3/CG_003.jpg",
+    "BG_017": "/art/official/two-suns-v3/BG_017.jpg",
+    "BG_013": "/art/official/two-suns-v3/BG_013.jpg",
+    "BG_007": "/art/official/two-suns-v3/BG_007.jpg",
+    "CHAR_018": "/art/official/two-suns-v3/CHAR_018.jpg",
+    "CHAR_018_avatar": "/art/official/two-suns-v3/CHAR_018_avatar.jpg",
+    "CHAR_019": "/art/official/two-suns-v3/CHAR_019.jpg",
+    "CHAR_019_avatar": "/art/official/two-suns-v3/CHAR_019_avatar.jpg",
+    "BG_006": "/art/official/two-suns-v3/BG_006.jpg",
+    "BG_012": "/art/official/two-suns-v3/BG_012.jpg",
+    "CG_006": "/art/official/two-suns-v3/CG_006.jpg",
+    "BG_004": "/art/official/two-suns-v3/BG_004.jpg",
+    "CG_004": "/art/official/two-suns-v3/CG_004.jpg",
+    "BG_010": "/art/official/two-suns-v3/BG_010.jpg",
+    "BG_038": "/art/official/two-suns-v3/BG_038.jpg",
+    "BG_039": "/art/official/two-suns-v3/BG_039.jpg",
+    "CG_005": "/art/official/two-suns-v3/CG_005.jpg",
+    "BG_011": "/art/official/two-suns-v3/BG_011.jpg",
+    "BG_005": "/art/official/two-suns-v3/BG_005.jpg",
+    "cover": "/art/official/two-suns-v3/COVER_001.jpg",
+    "poster": "/art/official/two-suns-v3/COVER_001.jpg",
+    "native_v2": true,
+    "leads": [
+      "Lucian"
+    ],
+    "scene_present": {
+      "BG_001": [
+        "Felix"
+      ],
+      "BG_002": [],
+      "BG_003": [],
+      "BG_004": [],
+      "BG_005": [],
+      "BG_006": [],
+      "BG_007": [],
+      "BG_008": [
+        "Lucian"
+      ],
+      "BG_009": [],
+      "BG_010": [
+        "Lucian"
+      ],
+      "BG_011": [],
+      "BG_012": [],
+      "BG_013": [],
+      "BG_014": [
+        "Lucian"
+      ],
+      "BG_015": [],
+      "BG_016": [],
+      "BG_017": [],
+      "BG_018": [
+        "Lucian",
+        "Walt"
+      ],
+      "BG_019": [],
+      "BG_020": [
+        "Lucian"
+      ],
+      "BG_021": [],
+      "BG_022": [
+        "Lucian"
+      ],
+      "BG_023": [
+        "Felix",
+        "Miles"
+      ],
+      "BG_024": [],
+      "BG_025": [],
+      "BG_026": [],
+      "BG_027": [
+        "Lucian"
+      ],
+      "BG_028": [
+        "Lucian"
+      ],
+      "BG_029": [],
+      "BG_030": [],
+      "BG_031": [],
+      "BG_032": [
+        "Lucian"
+      ],
+      "BG_033": [
+        "Lucian"
+      ],
+      "BG_034": [
+        "Lucian"
+      ],
+      "BG_035": [
+        "Lucian"
+      ],
+      "BG_036": [],
+      "BG_037": [
+        "Lucian"
+      ],
+      "BG_038": [],
+      "BG_039": [
+        "Lucian"
+      ]
+    },
+    "endings": {
+      "A": {
+        "t": {
+          "zh": "同框登頂",
+          "en": "Side by Side",
+          "ja": "並んで頂点へ",
+          "ko": "나란히 정상으로",
+          "es": "Codo con codo"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "隱於幕後",
+          "en": "Behind the Lens",
+          "ja": "レンズの向こう",
+          "ko": "렌즈 뒤에서",
+          "es": "Tras el objetivo"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "各自封神",
+          "en": "Ten Years",
+          "ja": "十年後",
+          "ko": "십 년 후",
+          "es": "Diez años después"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "雙日",
+          "en": "Two Suns",
+          "ja": "二つの太陽",
+          "ko": "두 개의 태양",
+          "es": "Dos soles"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "雙日・改",
+          "en": "Two Suns Revised",
+          "ja": "二つの太陽・改",
+          "ko": "두 개의 태양: 개정",
+          "es": "Dos soles: revisión"
+        }
+      }
+    },
+    "char_Julian": "/art/official/two-suns-v3/CHAR_001_avatar.jpg",
+    "char_Lucian": "/art/official/two-suns-v3/CHAR_002_avatar.jpg",
+    "char_Felix": "/art/official/two-suns-v3/CHAR_003_avatar.jpg",
+    "char_Miles": "/art/official/two-suns-v3/CHAR_004_avatar.jpg",
+    "char_Walt": "/art/official/two-suns-v3/CHAR_005_avatar.jpg",
+    "char_Elisabeth": "/art/official/two-suns-v3/CHAR_006_avatar.jpg",
+    "char_Edward": "/art/official/two-suns-v3/CHAR_007_avatar.jpg",
+    "char_Marcus": "/art/official/two-suns-v3/CHAR_008_avatar.jpg",
+    "char_Lila": "/art/official/two-suns-v3/CHAR_009_avatar.jpg",
+    "char_Ellis": "/art/official/two-suns-v3/CHAR_010_avatar.jpg",
+    "char_Colette": "/art/official/two-suns-v3/CHAR_011_avatar.jpg",
+    "char_Derek": "/art/official/two-suns-v3/CHAR_012_avatar.jpg",
+    "char_Bram": "/art/official/two-suns-v3/CHAR_013_avatar.jpg",
+    "char_Vera": "/art/official/two-suns-v3/CHAR_014_avatar.jpg",
+    "char_Ruth": "/art/official/two-suns-v3/CHAR_015_avatar.jpg",
+    "char_Grant": "/art/official/two-suns-v3/CHAR_016_avatar.jpg",
+    "char_Dennis": "/art/official/two-suns-v3/CHAR_017_avatar.jpg",
+    "char_Dr. Whitfield": "/art/official/two-suns-v3/CHAR_018_avatar.jpg",
+    "char_Rosa": "/art/official/two-suns-v3/CHAR_019_avatar.jpg",
+    "char_Rico": "/art/official/two-suns-v3/CHAR_020_avatar.jpg",
+    "char_Jean": "/art/official/two-suns-v3/CHAR_021_avatar.jpg",
+    "char_Andre": "/art/official/two-suns-v3/CHAR_022_avatar.jpg",
+    "char_Doyle": "/art/official/two-suns-v3/CHAR_023_avatar.jpg"
+  },
+  "games": [
+    {
+      "id": "g_two_suns_01_1",
+      "source_id": "two_suns_01_1",
+      "zh": "现场核对·THE FIRST WORD｜Boardroom 立项会议室",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Lucian迟到四分钟。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Lucian迟到四分钟。"
+      }
+    },
+    {
+      "id": "g_two_suns_01_2",
+      "source_id": "two_suns_01_2",
+      "zh": "现场核对·TWO METERS｜Elevator 电梯两米",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．会议散了。门要关上时一只手伸进来——Lucian。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：会议散了。门要关上时一只手伸进来——Lucian。"
+      }
+    },
+    {
+      "id": "g_two_suns_02_1",
+      "source_id": "two_suns_02_1",
+      "zh": "现场核对·THE READING｜Table Read 读本会",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。"
+      }
+    },
+    {
+      "id": "g_two_suns_02_2",
+      "source_id": "two_suns_02_2",
+      "zh": "现场核对·THE HALLWAY｜Back Hallway 后台走廊",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．散会。Lucian经过停了一步。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：散会。Lucian经过停了一步。"
+      }
+    },
+    {
+      "id": "g_two_suns_03_1",
+      "source_id": "two_suns_03_1",
+      "zh": "现场核对·RAIN CALL｜Wardrobe 雨戏准备",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。"
+      }
+    },
+    {
+      "id": "g_two_suns_03_2",
+      "source_id": "two_suns_03_2",
+      "zh": "现场核对·LONG STREET｜Rain Set 雨街第一条",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．三条take拍完，Walt都喊cut。第五条Lucian走错位。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：三条take拍完，Walt都喊cut。第五条Lucian走错位。"
+      }
+    },
+    {
+      "id": "g_two_suns_04_1",
+      "source_id": "two_suns_04_1",
+      "zh": "现场核对·STUDIO LOT｜片场停车场早晨",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．他还没意识到这意味着什么。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：他还没意识到这意味着什么。"
+      }
+    },
+    {
+      "id": "g_two_suns_04_2",
+      "source_id": "two_suns_04_2",
+      "zh": "现场核对·PRODUCER CREDIT｜Call Sheet 排期表",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Walt在过排期表。他盯着看了三秒，抬头看Lucian。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Walt在过排期表。他盯着看了三秒，抬头看Lucian。"
+      }
+    },
+    {
+      "id": "g_two_suns_05_1",
+      "source_id": "two_suns_05_1",
+      "zh": "现场核对·FIVE TAKES｜Five Takes 前五条",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。"
+      }
+    },
+    {
+      "id": "g_two_suns_05_2",
+      "source_id": "two_suns_05_2",
+      "zh": "现场核对·TAKE SIX｜The Sixth 第六条（核心场）",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。"
+      }
+    },
+    {
+      "id": "g_two_suns_06_1",
+      "source_id": "two_suns_06_1",
+      "zh": "现场核对·WRAP PARTY｜Wrap Party 杀青宴",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Chateau Marmont私人宴会厅。剧组杀青party。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Chateau Marmont私人宴会厅。剧组杀青party。"
+      }
+    },
+    {
+      "id": "g_two_suns_06_2",
+      "source_id": "two_suns_06_2",
+      "zh": "现场核对·BATHROOM ENCOUNTER｜Men's Room 洗手间",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。"
+      }
+    },
+    {
+      "id": "g_two_suns_07_1",
+      "source_id": "two_suns_07_1",
+      "zh": "现场核对·CALLBACK｜Set 回到片场",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。"
+      }
+    },
+    {
+      "id": "g_two_suns_07_2",
+      "source_id": "two_suns_07_2",
+      "zh": "现场核对·ACCIDENT｜Stunt Scene 动作戏小意外",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．动作戏排练。Lucian脸色白了一秒，立刻恢复面无表情。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：动作戏排练。Lucian脸色白了一秒，立刻恢复面无表情。"
+      }
+    },
+    {
+      "id": "g_two_suns_08_1",
+      "source_id": "two_suns_08_1",
+      "zh": "现场核对·SCREENING｜Dailies 看样片",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。"
+      }
+    },
+    {
+      "id": "g_two_suns_08_2",
+      "source_id": "two_suns_08_2",
+      "zh": "现场核对·07/07｜Theater Seats 座位号07/07（埋彩蛋12）",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．内部剧本讨论会在放映厅开。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：内部剧本讨论会在放映厅开。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。"
+      }
+    },
+    {
+      "id": "g_two_suns_09_1",
+      "source_id": "two_suns_09_1",
+      "zh": "现场核对·INVITATION｜Text 邀请短信",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。"
+      }
+    },
+    {
+      "id": "g_two_suns_09_2",
+      "source_id": "two_suns_09_2",
+      "zh": "现场核对·THE PARTY｜Walt's House 跨年派对",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。两人隔着整个露台对视了一秒，都没走过去。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。两人隔着整个露台对视了一秒，都没走过去。"
+      }
+    },
+    {
+      "id": "g_two_suns_10_1",
+      "source_id": "two_suns_10_1",
+      "zh": "现场核对·FIREWORKS｜Countdown 倒计时烟花",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．倒计时开始。倒数到1时全场欢呼，烟花在海上炸开。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：倒计时开始。倒数到1时全场欢呼，烟花在海上炸开。"
+      }
+    },
+    {
+      "id": "g_two_suns_10_2",
+      "source_id": "two_suns_10_2",
+      "zh": "现场核对·THE BET｜New Year Bet 跨年赌约（Ch12收账）",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．人群散了些。两人靠在栏杆上。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：人群散了些。两人靠在栏杆上。"
+      }
+    },
+    {
+      "id": "g_two_suns_11_1",
+      "source_id": "two_suns_11_1",
+      "zh": "现场核对·FIRST CUT｜First Cut Screening 初剪放映",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．初剪内部放映。剧组核心人员。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：初剪内部放映。剧组核心人员。"
+      }
+    },
+    {
+      "id": "g_two_suns_11_2",
+      "source_id": "two_suns_11_2",
+      "zh": "现场核对·ON SCREEN｜The Kiss 银幕吻戏",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．他自己也是。大银幕上的两个脸距离极近，呼吸可闻。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：他自己也是。大银幕上的两个脸距离极近，呼吸可闻。"
+      }
+    },
+    {
+      "id": "g_two_suns_12_1",
+      "source_id": "two_suns_12_1",
+      "zh": "现场核对·PRESS LINE｜Press Junket 媒体群访",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．press junket。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：press junket。"
+      }
+    },
+    {
+      "id": "g_two_suns_12_2",
+      "source_id": "two_suns_12_2",
+      "zh": "现场核对·ESCALATION｜The Question 升级逼问",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．下午群访。八卦专栏记者Dennis Kohl直接问了——\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：下午群访。八卦专栏记者Dennis Kohl直接问了——"
+      }
+    },
+    {
+      "id": "g_two_suns_13_1",
+      "source_id": "two_suns_13_1",
+      "zh": "现场核对·RED CARPET ARRIVAL｜Arrival 红毯入场",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。"
+      }
+    },
+    {
+      "id": "g_two_suns_13_2",
+      "source_id": "two_suns_13_2",
+      "zh": "现场核对·SEAT 07/07｜Premiere Seats 首映礼座位07/07（彩蛋12回收）",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．入场。Lucian的位置在他旁边07号？\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：入场。Lucian的位置在他旁边07号？"
+      }
+    },
+    {
+      "id": "g_two_suns_14_1",
+      "source_id": "two_suns_14_1",
+      "zh": "现场核对·INTERMISSION｜Intermission 中场休息",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．灯亮。两人自然分开手，各自起身。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：灯亮。两人自然分开手，各自起身。"
+      }
+    },
+    {
+      "id": "g_two_suns_14_2",
+      "source_id": "two_suns_14_2",
+      "zh": "现场核对·BEHIND THE EAR｜Take Seven 耳侧的手",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．顶层休息室。一盏台灯。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：顶层休息室。一盏台灯。"
+      }
+    },
+    {
+      "id": "g_two_suns_15_1",
+      "source_id": "two_suns_15_1",
+      "zh": "现场核对·THIRTY DAYS｜到期日",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．制片人会议室。合约摊开，日期被荧光笔圈了。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：制片人会议室。合约摊开，日期被荧光笔圈了。"
+      }
+    },
+    {
+      "id": "g_two_suns_15_2",
+      "source_id": "two_suns_15_2",
+      "zh": "现场核对·THE LIGHT UNDER THE DOOR｜门缝的光（全季唯一一次关门）",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．门缝透出暖光。Lucian在室内听到你的到来，先让出门口的位置，问这次谈话怎样安排更合适。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：门缝透出暖光。Lucian在室内听到你的到来，先让出门口的位置，问这次谈话怎样安排更合适。"
+      }
+    },
+    {
+      "id": "g_two_suns_16_1",
+      "source_id": "two_suns_16_1",
+      "zh": "现场核对·THREE-WAY PULL｜Three-Way 三方拉扯",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。"
+      }
+    },
+    {
+      "id": "g_two_suns_16_2",
+      "source_id": "two_suns_16_2",
+      "zh": "现场核对·THE SECOND CHOICE｜Public or Not 公开与否",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．天台雨停了。两人并排站着，中间放着一部手机。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：天台雨停了。两人并排站着，中间放着一部手机。"
+      }
+    },
+    {
+      "id": "g_two_suns_17_1",
+      "source_id": "two_suns_17_1",
+      "zh": "现场核对·ANNIVERSARY PREMIERE｜一年后首映礼",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．《Twin Suns》周年重映+续集官宣。人群喊他名字。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：《Twin Suns》周年重映+续集官宣。人群喊他名字。"
+      }
+    },
+    {
+      "id": "g_two_suns_17_2",
+      "source_id": "two_suns_17_2",
+      "zh": "现场核对·THREE KEYS｜三把钥匙",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。"
+      }
+    },
+    {
+      "id": "g_two_suns_18_1",
+      "source_id": "two_suns_18_1",
+      "zh": "现场核对·ENDING A · SIDE BY SIDE 同框登顶",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．A门后巨幅海报墙。灯一盏盏亮起来。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：A门后巨幅海报墙。灯一盏盏亮起来。"
+      }
+    },
+    {
+      "id": "g_two_suns_18_2",
+      "source_id": "two_suns_18_2",
+      "zh": "现场核对·ENDING B · BEHIND THE LENS 隐于幕后",
+      "en": "Scene evidence check",
+      "tpl": "c175_checks",
+      "spec": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．B门后一间没有署名的工作室。两台摄影机对着彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：B门后一间没有署名的工作室。两台摄影机对着彼此。"
+      }
+    }
+  ],
+  "chapters": 18,
+  "scenes": [
+    {
+      "id": "SCN_01_01",
+      "chapter": 1,
+      "title": "THE FIRST WORD｜Boardroom 立项会议室",
+      "bg": "BG_001",
+      "cg": [
+        "CG_001"
+      ],
+      "lines": [
+        [
+          "n",
+          "长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Lucian迟到四分钟。"
+        ],
+        [
+          "n",
+          "Felix主持会议，宣布《Twin Suns》双主官宣。话题引向billing顺序，合同第三条。"
+        ],
+        [
+          "n",
+          "Walt坐在角落，叼着没点燃的烟斗，说了全剧第一句金句。"
+        ],
+        [
+          "n",
+          "Lucian进门——只扣西装第二颗扣子，腕上旧Rolex。"
+        ],
+        [
+          "Felix",
+          "One poster. Two names. Order matters. 一张海报，两个名字。顺序要紧。"
+        ],
+        [
+          "Walt",
+          "See that fold? Nobody folds by accident. 看见折角没？没人会不小心折。"
+        ],
+        [
+          "Lucian",
+          "Relax. It's just ink. 放松。不就是墨吗。"
+        ],
+        [
+          "Lucian",
+          "Then bring a better pen. 那换支好笔。"
+        ],
+        [
+          "n",
+          "桌上座机响了。Felix接起听三秒，按在胸口——PR要中午前出声明。"
+        ]
+      ],
+      "options": [
+        {
+          "label": "先完整核对合同，不立即对外表态",
+          "stats": {},
+          "key": "A",
+          "intent": "先完整核对合同，不立即对外表态",
+          "flags": []
+        },
+        {
+          "label": "查看声明草稿后再决定，先不发布",
+          "stats": {
+            "Buzz": 6
+          },
+          "key": "B",
+          "intent": "查看声明草稿后再决定，先不发布",
+          "flags": []
+        },
+        {
+          "label": "授权发布仅涉及番位未定的职业声明",
+          "stats": {
+            "Buzz": 8,
+            "Trust": -1
+          },
+          "key": "C",
+          "intent": "授权发布仅涉及番位未定的职业声明",
+          "flags": []
+        },
+        {
+          "label": "把红笔放在合同中间，要求双方重新核对署名",
+          "stats": {
+            "Ember": 4
+          },
+          "key": "D",
+          "intent": "把红笔放在合同中间，要求双方重新核对署名",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_001⟧\n⟦CG|CG_001⟧\n\n**时间**：08:40–09:30 ｜ **BG：Boardroom**\n\n【CG 1】\n\n（长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Julian坐靠门那侧，灰色卫衣，剧本压在合同下面。Lucian迟到四分钟。）  \n（Felix主持会议，宣布《Twin Suns》双主官宣。话题引向billing顺序，合同第三条。Julian掀到第三页——那里被谁提前折了角，露出\"LEAD: LUCIAN STERLING\"。Walt坐在角落，叼着没点燃的烟斗，说了全剧第一句金句。）  \n（Lucian进门——只扣西装第二颗扣子，腕上旧Rolex。他没打招呼没看脸，目光落在Julian手边那支红笔上。）\n\n**关键高光台词（LLM对话锚点参考）**：\n\n- Felix: \"One poster. Two names. Order matters.\" / **\"一张海报，两个名字。顺序要紧。\"**\n- Walt: \"See that fold? Nobody folds by accident.\" / **\"看见折角没？没人会不小心折。\"**\n- Lucian: \"Relax. It's just ink.\" / **\"放松。不就是墨吗。\"**\n- Julian: \"Ink decides budgets.\" / **\"墨决定预算。\"**\n- Lucian: \"Then bring a better pen.\" / **\"那换支好笔。\"**\n\n**【埋彩蛋】** 1海报折角 / 6红笔 / 4他腕上旧表和Julian的表，都慢12分钟（此刻玩家不一定注意）\n\n📸 解锁照片：📸「The Fold」——合同第三页折角，LEAD: LUCIAN STERLING字样。  \n**Tension +2 ／ Suspicion +1**\n\n#### CALL 1｜Felix内线电话\n\n（桌上座机响了。Felix接起听三秒，按在胸口——PR要中午前出声明。）  \n**你会怎么做？**（四选项机制，具体对话LLM生成）\n\n- ✅ 默认：不表态，先看完合同 → 观察\n- 🔓 解锁声明草稿（Buzz+6）→ 免费预览部分内容\n- 📢 现在就发\"Billing unconfirmed\"通稿预热（Buzz+8 ／ Trust−1）\n- 🎁 把红笔推到合同正中（Ember+4）→ Lucian视线被吸引\n\n---\n\n\n⟦MG|two_suns_01_1⟧\n\n",
+      "games": [
+        "two_suns_01_1"
+      ]
+    },
+    {
+      "id": "SCN_01_02",
+      "chapter": 1,
+      "title": "TWO METERS｜Elevator 电梯两米",
+      "bg": "BG_002",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "会议散了。门要关上时一只手伸进来——Lucian。"
+        ],
+        [
+          "n",
+          "电梯里只有两人，镜面墙映出对角线站位。距离两米。"
+        ],
+        [
+          "n",
+          "楼层跳3→2→1。谁都没说话。"
+        ],
+        [
+          "n",
+          "1楼到了，Lucian先出走出去，没回头。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_002⟧\n\n**时间**：09:31–09:36 ｜ **BG：Elevator Two Meters**\n\n【CG 2】\n\n（会议散了。Julian进电梯按B1。门要关上时一只手伸进来——Lucian。他没看Julian，按了1楼。电梯里只有两人，镜面墙映出对角线站位。距离两米。楼层跳3→2→1。谁都没说话。1楼到了，Lucian先出走出去，没回头。Julian听见他对助理Ellis说\"Bring me draft seven.\"第七稿页眉7-04。）\n\n**【自由输入窗口1】（建议4-6轮）**\n\n- 电梯里六秒钟，你想开口说什么？\n- 先看他镜中的倒影，还是盯着楼层数字？\n- 如果他先开口，你希望他说什么？\n- LLM驱动Julian回应风格参考：\"Floor first.\" / \"You're in my light.\" / （沉默，把笔帽拔了又插）\n\n**Ember +2 ／ Tension +1**\n\n---\n\n\n⟦MG|two_suns_01_2⟧\n\n",
+      "games": [
+        "two_suns_01_2"
+      ]
+    },
+    {
+      "id": "SCN_01_03",
+      "chapter": 1,
+      "title": "THE SAME MIRROR｜Makeup 定妆间",
+      "bg": "BG_003",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "定妆间。Colette说同色系镜头里配。"
+        ],
+        [
+          "n",
+          "他没换。Colette偷笑。"
+        ],
+        [
+          "Lucian",
+          "We're not matching. 我们不配。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_003⟧\n\n**时间**：10:10–11:00 ｜ **BG：Makeup Mirror** ｜ **【BGM：镜中双人】**\n\n【CG 3】\n\n（定妆间。化妆镜一圈暖光灯泡，造型师Colette在给Julian试suit颜色。门开了，Lucian走进来看色卡，又看镜子里的Julian。Colette说同色系镜头里配。Lucian说\"We're not matching.\" Julian回\"Speak for your tie.\"——Lucian低头，他的领带和Julian手里色卡是同一灰度。他没换。Colette偷笑。）\n\n**关键高光台词**：\n\n- Lucian: \"We're not matching.\" / **\"我们不配。\"**\n- Julian: \"Speak for your tie.\" / **\"说你自己的领带。\"**\n\n**【自由输入窗口2】（建议4-6轮）**\n\n- 换颜色避开他，还是故意用同一个灰度？\n- 妆面画得像，还是刻意区分？\n- 镜子里他在看你，回看还是假装没看见？\n- LLM参考回应：\"Gray stays.\" / \"He can change.\" / （对Colette）\"Same color. Don't ask why.\"\n\n📸 解锁照片：📸「Same Gray」——镜子里两人西装和领带同一灰度。  \n**Attraction +2 ／ Sparks +6**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_01_04",
+      "chapter": 1,
+      "title": "THE POSTER｜Soundstage 海报拍摄棚",
+      "bg": "BG_004",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "巨大白色背景板，海报小样摊在地上两名字一上一下。Lucian对Derek说\"He's fine where he is.\"后半句\"with me\"差点出口，硬生生咽了回去——差点说漏嘴。"
+        ],
+        [
+          "n",
+          "全场静一秒。"
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势 Aggressive",
+          "intent": "往前迈半步站到同一水平线。",
+          "stats": {
+            "Agency": 3.0,
+            "Tension": 3.0,
+            "Ember": 4.0
+          },
+          "source": "（往前迈半步站到同一水平线。）\n\n- **高光台词** Julian: \"I don't step back for posters.\" / **\"我不为海报退步。\"**\n- Lucian: \"Then don't.\" / **\"那就不退。\"**\n- **数值** Agency +3 ／ Tension +3 ／ Ember +4\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗 Flirty",
+          "intent": "退半步，但退之前冲他偏了一下头——只有他看得见。",
+          "stats": {
+            "Sparks": 12.0,
+            "Attraction": 2.0,
+            "Tension": 2.0
+          },
+          "source": "（退半步，但退之前冲他偏了一下头——只有他看得见。）\n\n- **高光台词** Julian: \"Half a step. You owe me.\" / **\"半步。你欠我的。\"**\n- Lucian: \"I'll keep count.\" / **\"我记着。\"**\n- **数值** Sparks +12 ／ Attraction +2 ／ Tension +2\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑 Witty",
+          "intent": "蹲下来用手指在海报小样两个名字间划一道等号。",
+          "stats": {
+            "Attraction": 2.0,
+            "Trust": 2.0,
+            "Buzz": 3.0
+          },
+          "source": "（蹲下来用手指在海报小样两个名字间划一道等号。）\n\n- **高光台词** Julian: \"Same size. Same ink.\" → \"Then change the rules.\" / **\"一样大。一样的墨。\"→\"那就改规矩。\"**\n- **数值** Attraction +2 ／ Trust +2 ／ Buzz+3\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真 Earnest",
+          "intent": "退半步。镜头对准瞬间看了他一眼。Lucian左手在镜头拍不到的地方轻敲两下裤缝。",
+          "stats": {
+            "Ember": 6.0,
+            "Trust": 3.0,
+            "Tension": 2.0
+          },
+          "source": "（退半步。镜头对准瞬间看了他一眼。Lucian左手在镜头拍不到的地方轻敲两下裤缝。）\n\n- **高光台词** Julian: \"Take the picture.\" / **\"拍吧。\"**\n- Lucian（默念）: \"Eyes on camera.\" / **\"看镜头。\"**\n- **数值** Ember +6 ／ Trust +3 ／ Tension +2\n\n📸 解锁照片：📸「Half Step」——红毯前站位，谁也没退。\n\n---\n\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_004⟧\n\n**时间**：11:20–12:40 ｜ **BG：Poster Soundstage** ｜ **【BGM：闪光灯海】**\n\n【CG 4】\n\n（巨大白色背景板，海报小样摊在地上两名字一上一下。摄影师Derek让Julian退半步——Lucian的位置高半个台阶。Julian没退。Lucian对Derek说\"He's fine where he is.\"后半句\"with me\"差点出口，硬生生咽了回去——差点说漏嘴。全场静一秒。）\n\n## CHOICE 1｜番位站位：你退不退？\n\n**A｜强势 Aggressive**  \n（往前迈半步站到同一水平线。）\n\n- **高光台词** Julian: \"I don't step back for posters.\" / **\"我不为海报退步。\"**\n- Lucian: \"Then don't.\" / **\"那就不退。\"**\n- **数值** Agency +3 ／ Tension +3 ／ Ember +4\n\n**B｜挑逗 Flirty**  \n（退半步，但退之前冲他偏了一下头——只有他看得见。）\n\n- **高光台词** Julian: \"Half a step. You owe me.\" / **\"半步。你欠我的。\"**\n- Lucian: \"I'll keep count.\" / **\"我记着。\"**\n- **数值** Sparks +12 ／ Attraction +2 ／ Tension +2\n\n**C｜玩笑 Witty**  \n（蹲下来用手指在海报小样两个名字间划一道等号。）\n\n- **高光台词** Julian: \"Same size. Same ink.\" → \"Then change the rules.\" / **\"一样大。一样的墨。\"→\"那就改规矩。\"**\n- **数值** Attraction +2 ／ Trust +2 ／ Buzz+3\n\n**D｜认真 Earnest**  \n（退半步。镜头对准瞬间看了他一眼。Lucian左手在镜头拍不到的地方轻敲两下裤缝。）\n\n- **高光台词** Julian: \"Take the picture.\" / **\"拍吧。\"**\n- Lucian（默念）: \"Eyes on camera.\" / **\"看镜头。\"**\n- **数值** Ember +6 ／ Trust +3 ／ Tension +2\n\n📸 解锁照片：📸「Half Step」——红毯前站位，谁也没退。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_02_01",
+      "chapter": 2,
+      "title": "THE READING｜Table Read 读本会",
+      "bg": "BG_005",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。"
+        ],
+        [
+          "n",
+          "对完后Walt说\"That's not it. You're both acting like you don't care.\"两人抬眼对视，谁都没躲。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_005⟧\n\n**时间**：14:00–16:00 ｜ **BG：Table Read**\n\n【CG 5】\n\n（长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。对完后Walt说\"That's not it. You're both acting like you don't care.\"两人抬眼对视，谁都没躲。）\n\n## GAME 1｜猜谜：台词里的第七个字\n\n- **阶段一·出题**：Walt让翻到第一场第四页，猜Lucian会怎么念台词里第七个字（重音/轻读/停顿）。\n- **阶段二·反常手**：Lucian本可以按剧本念重音版——他选了b，轻读几乎听不见。\n- **阶段三·揭底**：第七个字是\"stay\"。他念轻了，因为那个角色在说stay时自己也不确定要不要留下。Julian第一次发现——他对剧本的理解和自己一样深。\n- **高光台词** Julian: \"You went soft.\" → Lucian: \"The line's soft.\" / **\"你念轻了。\"→\"那句本来就轻。\"**\n\n**Sparks +8 ／ Attraction +2 ／ Ember +2**\n\n**【自由输入窗口3】（建议5-7轮）**\n\n- 对完戏想讨论剧本还是直接走？\n- 他念轻了是专业好还是在示弱？\n- 即兴台词加什么？\n- LLM参考：\"Take seven again.\" / \"Not bad for a Brit.\" / （在剧本上用红笔圈出\"stay\"字推给他看）\n\n---\n\n\n⟦MG|two_suns_02_1⟧\n\n",
+      "games": [
+        "two_suns_02_1"
+      ]
+    },
+    {
+      "id": "SCN_02_02",
+      "chapter": 2,
+      "title": "THE HALLWAY｜Back Hallway 后台走廊",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "散会。Lucian经过停了一步。"
+        ],
+        [
+          "n",
+          "Lucian:\"You shouldn't have to be.\"转身走了。"
+        ],
+        [
+          "Lucian",
+          "You shouldn't have to be. 你不该习惯。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：16:00–16:40 ｜ **BG：Parking Garage B3**（走廊尽头通车库）\n\n【CG 6】\n\n（散会。Julian在走廊接Miles电话。Lucian经过停了一步。等Julian挂电话，Lucian说\"You hate this.\"——番位、海报、这些问题。Julian说习惯了。Lucian:\"You shouldn't have to be.\"转身走了。Julian抬头看他背影，第一次觉得这句话不只是客套。）\n\n\n**关键高光台词**：\n\n- Lucian: \"You shouldn't have to be.\" / **\"你不该习惯。\"**（全章情绪转折点）\n\n#### SOCIAL 1｜Twitter实时热榜\n\n手机震——热榜第一条：`#TwinSonsBilling`。热评：\"Poster's out. Sterling on top. Voss below. Oscar nominee carrying water for the Brit?\"\n\n- ✅ 默认扣下手机不看\n- 🔓 解锁热评第三条（是Lucian工作室点过赞的）\n- 📢 点赞\"Work speaks louder than billing\"评论（Buzz+6 ／ Trust+1）\n- 🎁 截热评发给Miles（Ember+4）\n\n## GAME 2｜掷飞镖：谁先转身（走廊道具墙旧飞镖靶）\n\n- **定注**：Lucian拿起一支镖，\"Loser turns first.\" / **\"输的人先转身。\"**\n- **三镖**：Julian第一镖中内圈；Lucian第二镖手偏了——本可中靶心，却压在Julian那支旁边。Julian:\"You missed on purpose.\" Lucian:\"Prove it.\"\n- **收镖**：第三镖Julian中靶心，Lucian没再投。两人对视十秒，Felix电话打破沉默。这笔账记着以后收。\n- **数值** Sparks +8 ／ Tension +2\n\n---\n\n\n⟦MG|two_suns_02_2⟧\n\n",
+      "games": [
+        "two_suns_02_2"
+      ]
+    },
+    {
+      "id": "SCN_02_03",
+      "chapter": 2,
+      "title": "THE GARAGE｜Parking B3 地下车库",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "收工去B3取车。冷白灯管。"
+        ],
+        [
+          "Lucian",
+          "Long day. 今天长。"
+        ],
+        [
+          "Lucian",
+          "The fold wasn't me. 折角不是我弄的。"
+        ],
+        [
+          "n",
+          "这是全季第一次信任微裂缝。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：21:30–22:20 ｜ **BG：Parking Garage B3** ｜ **【BGM：冷光对峙（延续）】**\n\n【CG 7】\n\n（收工去B3取车。冷白灯管。Lucian的vintage Mustang停在Julian的Porsche旁边。他靠车门抽烟——Julian第一次见他抽烟。看见Julian来，他把烟摁灭在车门烟灰缸里。）  \n（Julian开车门，他没拦，但说了一句关键话——）\n\n**关键高光台词**：\n\n- Julian: \"You smoke.\" → **\"你抽烟。\"**\n- Lucian: \"Long day.\" → **\"今天长。\"**\n- Julian: \"They all are.\" → **\"哪天不长。\"**\n- **Lucian（全场最重一句）**: \"The fold wasn't me.\" / **\"折角不是我弄的。\"**\n- Julian（停顿，没回头）: \"I know.\" / **\"我知道。\"**\n\n（——Julian说\"我知道\"的瞬间，Lucian抬眼看他背影，表情微变。这是全季第一次信任微裂缝。）\n\n**Ember +6 ／ Trust +2 ／ Suspicion −1**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_02_04",
+      "chapter": 2,
+      "title": "THE WATCH｜Car Mirror 车里后视镜",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "后视镜里看见Lucian还靠在Mustang车门上看着他车尾。他不知道的是，Lucian此刻也在看自己的Rolex，时间同样慢12分钟。"
+        ],
+        [
+          "n",
+          "这是巧合，还是别的什么？今天还没有答案。"
+        ],
+        [
+          "n",
+          "你开车离开车库。手机震了一下——Walt发了条短信：\"Tomorrow. Rain scene. Be ready to get wet.\""
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：22:20–22:30 ｜ **BG：Parking Garage B3（车内视角）**\n\n【CG 8】\n\n（Julian坐进车里，发动引擎。后视镜里看见Lucian还靠在Mustang车门上看着他车尾。Julian低头看自己的Omega——慢12分钟。他不知道的是，Lucian此刻也在看自己的Rolex，时间同样慢12分钟。这是巧合，还是别的什么？今天还没有答案。）  \n（你开车离开车库。手机震了一下——Walt发了条短信：\"Tomorrow. Rain scene. Be ready to get wet.\"）\n\n**【埋彩蛋】** 4两块表都慢12分钟（深化暗示）  \n**Ember +2 ／ Sparks +2**\n\n---\n\n**第一章完。累计：Ember 24 ／ Sparks 52 ／ Buzz 14。**  \n**解锁MEMORY：The Fold｜折角；Second Name｜第二个名字；Draft 7｜第七稿。**  \n**章尾钩子**：明天雨戏——导演说\"Be ready to get wet\"，他指的是雨，还是别的什么？\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_03_01",
+      "chapter": 3,
+      "title": "RAIN CALL｜Wardrobe 雨戏准备",
+      "bg": "BG_003",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。"
+        ],
+        [
+          "n",
+          "戏中两人的角色是宿敌也是同类，长街两头雨里不说话。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_003⟧\n\n**时间**：D-1拍摄日 08:00–09:00 ｜ **BG：Makeup Mirror（wardrobe区）**  \n（wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。Julian注意到但没问。戏中两人的角色是宿敌也是同类，长街两头雨里不说话。）  \n**Sparks +2**\n\n---\n\n\n⟦MG|two_suns_03_1⟧\n\n",
+      "games": [
+        "two_suns_03_1"
+      ]
+    },
+    {
+      "id": "SCN_03_02",
+      "chapter": 3,
+      "title": "LONG STREET｜Rain Set 雨街第一条",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "三条take拍完，Walt都喊cut。第五条Lucian走错位。"
+        ],
+        [
+          "n",
+          "两人浑身湿透。Walt喊\"Ten minutes\"离场。"
+        ],
+        [
+          "n",
+          "片场只剩两人和雨声。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：09:00–12:00 ｜ **BG：Stage 12（半条街雨景）** ｜ **【BGM：银幕雨景】**  \n【CG 1】  \n（三条take拍完，Walt都喊cut。第四条Julian忘词。第五条Lucian走错位。两人浑身湿透。Walt喊\"Ten minutes\"离场。片场只剩两人和雨声。）\n\n**【自由输入窗口1】（建议4-6轮）**\n\n- 淋着雨等下一条，你说什么打破沉默？\n- 注意到他左肩不自然，问还是不问？\n- 借给他干毛巾还是自己先擦？\n- LLM参考：递毛巾不说\"给你\"而是扔给他 / \"Your shoulder.\"（不解释，让他自己接）\n\n**Attraction +2 ／ Ember +2**\n\n---\n\n\n⟦MG|two_suns_03_2⟧\n\n",
+      "games": [
+        "two_suns_03_2"
+      ]
+    },
+    {
+      "id": "SCN_03_03",
+      "chapter": 3,
+      "title": "TWO KNOTS｜Table Edge 桌沿两下（暗号诞生）",
+      "bg": "BG_008",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "休息间。片场工作人员在外面喊\"Resetting rain!\"。"
+        ],
+        [
+          "n",
+          "他手指无意识在桌沿敲了两下。三秒后，对面传来闷闷的两下——Lucian没抬头，手指在自己那边桌沿回了两下，像是回应，像是无意。"
+        ],
+        [
+          "Lucian",
+          "Next line's yours. 下句是你的词。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_008⟧\n\n**时间**：12:30–13:00 ｜ **BG：Green Room（休息间）**  \n【CG 2】  \n（休息间。Julian在擦头发，Lucian坐在对面翻剧本。片场工作人员在外面喊\"Resetting rain!\"。Julian紧张等下一条雨戏——长镜头情绪重。他手指无意识在桌沿敲了两下。三秒后，对面传来闷闷的两下——Lucian没抬头，手指在自己那边桌沿回了两下，像是回应，像是无意。Julian停手抬头，Lucian翻了一页剧本，像什么都没发生。）  \n（——**暗号系统建立**。两下=\"我在/我听到了/你不是一个人\"。埋彩蛋2）\n\n**高光台词锚点**：\n\n- Julian（试探）: \"You—\" → **\"你——\"**\n- Lucian（不抬头翻剧本）: \"Next line's yours.\" / **\"下句是你的词。\"**（他不承认敲了）\n\n**Ember +6 ／ Sparks +8**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_03_04",
+      "chapter": 3,
+      "title": "STAIRS ECHO｜Stairwell 楼梯间回响",
+      "bg": "BG_009",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "三秒后，楼上几层传来闷闷的一下（不是两下）。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_009⟧\n\n**时间**：14:00–15:00 ｜ **BG：（消防楼梯间，灰墙）**  \n（Julian下楼去拿咖啡，在楼梯间停步——他在墙上敲了两下。三秒后，楼上几层传来闷闷的一下（不是两下）。Julian笑了——Lucian故意回一下，在逗他。）  \n**Sparks +6 ／ Ember +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_03_05",
+      "chapter": 3,
+      "title": "ROOFTOP WIND｜Rooftop Dartboard 天台风硬",
+      "bg": "BG_010",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "日落天台。两罐IPA放在消防箱上。"
+        ],
+        [
+          "n",
+          "Lucian左肩微僵——刚才雨戏旧伤可能扯到了。"
+        ],
+        [
+          "Lucian",
+          "Touche. 算你狠。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_010⟧\n\n**时间**：18:30–20:00 ｜ **BG：Rooftop Dartboard** ｜ **【BGM：天台风硬】**  \n【CG 3】  \n（日落天台。Julian上来透气，发现Lucian已经在这里，投飞镖。两罐IPA放在消防箱上。Lucian左肩微僵——刚才雨戏旧伤可能扯到了。他递给Julian一支镖没说话。Julian接过来。）\n\n## GAME 1｜掷飞镖：天台三镖\n\n- **定注**：Lucian:\"Bullseye buys dinner.\" / **\"中靶心请晚饭。\"**\n- **三镖**：Julian第一镖内圈，第二镖偏了；Lucian前两镖都中靶心附近但不是正中心——他在让。Julian第三镖故意偏出靶，让Lucian赢。\n- **反常手**：Lucian本可以中靶心让Julian请客——他却在最后一镖偏到Julian第一镖旁边（和Ch1走廊同款手法）。\n- **收镖**：Lucian看了Julian一眼：\"You missed on purpose.\" Julian:\"Prove it.\"（把Ch1的话原样还回去。）\n- **高光台词** Lucian（停顿，嘴角微动）: \"Touche.\" / **\"算你狠。\"**\n\n**高光场景（挑逗互动点）**：Julian扔完镖转身要走，天台风大他脚步不稳——Lucian伸手抓住他手腕拉回来。力道不大但握得稳，停了一秒松开。两人距离半臂。Lucian没道歉，只说\"Wind's strong.\" Julian没说谢谢，只说\"Your shoulder's acting up again.\" Lucian表情微变——这是第一次有人直接点出他旧伤。\n\n**Sparks +10 ／ Ember +4 ／ Trust +2**  \n**【埋彩蛋】** 10左肩旧伤（Julian第一次主动点破）\n\n📸 解锁照片：📸「Rooftop Grip」——天台上Lucian握Julian手腕，风把两人风衣吹起来。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_03_06",
+      "chapter": 3,
+      "title": "WRAP NOTE｜Trailer Door 拖车门便签",
+      "bg": "BG_011",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "门上贴了一张便签，没有署名，只有两行字：\"Your watch is 12 minutes slow.\" / \"你的表慢12分钟。他留了那张便签，没扔。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_011⟧\n\n**时间**：22:00–22:30 ｜ **BG：（Julian trailer外）**  \n（Julian收工回trailer。门上贴了一张便签，没有署名，只有两行字：\"Your watch is 12 minutes slow.\" / \"你的表慢12分钟。\"下面没有签名——但用的是Julian丢在会议桌上的一只备用红笔芯写的。Julian摸口袋——他确实丢了一支红笔芯。他留了那张便签，没扔。）\n\n**高光台词（Julian自语）**：\"Asshole.\" / **\"混蛋。\"**（但嘴角动了一下）  \n**Ember +4 ／ Sparks +6 ／ Suspicion +1**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_03_07",
+      "chapter": 3,
+      "title": "TWO KNOTS CLOSED｜Bed 睡前两下",
+      "bg": "BG_012",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "洗完澡躺在床上看剧本。他鬼使神差地在床头柜上敲了两下——公寓里只有他一个人，没人回应。"
+        ],
+        [
+          "n",
+          "他笑自己傻，把灯关了。"
+        ],
+        [
+          "n",
+          "黑屏。三秒后。"
+        ],
+        [
+          "n",
+          "一声手机震动。来自Lucian——一条空白短信，什么字都没有，只有发送时间：23:47。"
+        ],
+        [
+          "n",
+          "但他把手机扣在胸口，没调表。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_012⟧\n\n**时间**：23:30 ｜ **BG：（Julian公寓卧室暗场）**  \n（Julian回到家。洗完澡躺在床上看剧本。他鬼使神差地在床头柜上敲了两下——公寓里只有他一个人，没人回应。他笑自己傻，把灯关了。）  \n（黑屏。三秒后。一声手机震动。来自Lucian——一条空白短信，什么字都没有，只有发送时间：23:47。Julian盯着屏幕看了三十秒，没回。但他把手机扣在胸口，没调表。）\n\n**【自由输入窗口2】（建议3-5轮）**\n\n- 收到空白短信你回不回？回什么？\n- 你调表吗？\n- 你意识到这是他在回应你刚才在床头柜敲的那两下吗？\n\n**Ember +4 ／ Sparks +4**\n\n---\n\n**第二章完。累计：Ember 54 ／ Sparks 110 ／ Buzz 24。**  \n**解锁MEMORY：Two Knocks｜两下轻敲；The Shoulder｜左肩；Blank Text｜空白短信。**  \n**埋彩蛋2（两下暗号）建立完成，将贯穿全季。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_04_01",
+      "chapter": 4,
+      "title": "STUDIO LOT｜片场停车场早晨",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "他还没意识到这意味着什么。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：08:00 ｜ **BG：Parking Garage B3**  \n（Julian到片场，发现自己常用的停车位被一辆黑色Bentley占了。Felix过来道歉：\"Lucian's car. He's early. Again.\" Julian注意到那辆Bentley车牌是\"STRLNG-1\"——Sterling Pictures的车牌。他还没意识到这意味着什么。）\n\n---\n\n\n⟦MG|two_suns_04_1⟧\n\n",
+      "games": [
+        "two_suns_04_1"
+      ]
+    },
+    {
+      "id": "SCN_04_02",
+      "chapter": 4,
+      "title": "PRODUCER CREDIT｜Call Sheet 排期表",
+      "bg": "BG_005",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Walt在过排期表。他盯着看了三秒，抬头看Lucian。"
+        ],
+        [
+          "n",
+          "直到散会他把call sheet拍在Lucian面前。"
+        ],
+        [
+          "Lucian",
+          "Yes. 是。"
+        ],
+        [
+          "Lucian",
+          "You were cast for your work, not my money. 选你是因为你的演技，不是我的钱。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_005⟧\n\n**时间**：10:00 ｜ **BG：Table Read（长桌）**  \n【CG 1】  \n（Walt在过排期表。Julian拿过最新call sheet翻到最后——制片人名单里有Sterling Pictures。他盯着看了三秒，抬头看Lucian。Lucian坐在对面翻剧本没抬头，但Julian注意到他翻页的手指停了。Julian没当场发作。直到散会他把call sheet拍在Lucian面前。）\n\n**关键高光台词（对峙高光）**：\n\n- Julian（压低声）: \"Sterling Pictures is producing.\" / **\"Sterling Pictures是出品方。\"**\n- Lucian（合起剧本，终于抬头）: \"Yes.\" / **\"是。\"**\n- Julian: \"You didn't think that was relevant?\" / **\"你觉得这不需要说？\"**\n- Lucian: \"You were cast for your work, not my money.\" / **\"选你是因为你的演技，不是我的钱。\"**\n- Julian: \"Bullshit.\" / **\"放屁。\"**（Julian转身走了）\n\n**Trust −3 ／ Tension +4 ／ Suspicion +3**  \n**这是全季第一个实质性裂痕。**\n\n---\n\n\n⟦MG|two_suns_04_2⟧\n\n",
+      "games": [
+        "two_suns_04_2"
+      ]
+    },
+    {
+      "id": "SCN_04_03",
+      "chapter": 4,
+      "title": "WARDROBE MIRROR｜Fitting 第二次定妆（镜像）",
+      "bg": "BG_003",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "wardrobe第二次fitting，黑色tie event。Colette不在。"
+        ],
+        [
+          "n",
+          "镜中两人像镜像——身高差三英寸，一个深棕发一个深金发，灰绿眼睛对上冰蓝眼睛。气氛因为上午的对峙紧绷。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_003⟧\n\n**时间**：13:00–15:00 ｜ **BG：Makeup Mirror（wardrobe大镜前）**  \n【CG 2】  \n（wardrobe第二次fitting，黑色tie event。Julian和Lucian都穿同款黑色tuxedo，在full-length mirror前并排站着调整领结。Colette不在。镜中两人像镜像——身高差三英寸，一个深棕发一个深金发，灰绿眼睛对上冰蓝眼睛。气氛因为上午的对峙紧绷。）\n\n**【自由输入窗口1】（建议4-6轮）**\n\n- 你先提出品人的事还是先沉默？\n- 镜子里他看你你看哪？\n- 领结歪了你自己调还是让他帮？或者你帮他？\n- LLM驱动Julian的情绪：冷、带刺、不主动开口但不回避对视\n\n**关键挑逗/张力锚点（LLM可自由延展）**：Lucian先打破沉默——\"Your tie's crooked.\" 他伸手，不是帮Julian整理，而是直接把Julian的领结抽掉重打。动作很轻很专业，指尖碰到Julian喉结时停了半秒。Julian没动，在镜中盯着他。打完后Lucian退后一步：\"There.\" Julian：\"You didn't answer my question.\" Lucian：\"I know.\"\n\n**Sparks +12 ／ Ember +4 ／ Tension +2**  \n📸 解锁照片：📸「Mirror Tie」——镜中Lucian在帮Julian打领结，两人视线在镜中交汇。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_04_04",
+      "chapter": 4,
+      "title": "SCRIPTS REWRITE｜Writer's Room 剧本重写会议",
+      "bg": "BG_005",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Walt宣布重写第三幕——两个男主的关系比原剧本更复杂。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_005⟧\n\n**时间**：16:00–18:00 ｜ **BG：Table Read**  \n（Walt宣布重写第三幕——两个男主的关系比原剧本更复杂。重写过程中Julian故意提了几个针对出品人权力的问题\"Should the producer's character have final cut?\"，Lucian全程面不改色接招\"Only if he earns it.\" Walt在旁边看热闹。）  \n**Trust +1（Julian看到Lucian没有利用出品人身份改戏）**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_04_05",
+      "chapter": 4,
+      "title": "NIGHT SHOOT｜Back Lot 夜戏街头",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "夜戏。两人对戏，情绪爆发戏——角色吵架。"
+        ],
+        [
+          "n",
+          "Lucian递给他一瓶水。"
+        ],
+        [
+          "Lucian",
+          "Jules."
+        ],
+        [
+          "Lucian",
+          "Why not? 为什么？"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：22:00–01:00 ｜ **BG：Stage 12（夜街）**  \n【CG 3】  \n（夜戏。两人对戏，情绪爆发戏——角色吵架。导演喊cut后Julian没立刻出戏，眼里还有情绪。Lucian递给他一瓶水。Julian接了没说话。收工时Lucian叫住他——\"Jules.\"）  \n（全剧第一次Lucian喊Julian的昵称\"Jules\"。不是\"Voss\"不是\"Hey you\"，是\"Jules\"。）  \n（Julian停步但没回头。）\n\n**高光台词锚点**：\n\n- Lucian（第一次）: \"Jules.\"\n- Julian（背对着他，停顿）: \"Don't call me that.\" / **\"别这么叫我。\"**\n- Lucian: \"Why not?\" / **\"为什么？\"**\n- Julian: \"Because you don't get to.\" / **\"因为你没资格。\"**（Julian走了。Lucian站在原地看着他背影。）\n\n**Ember +4 ／ Sparks +6 ／ Tension +2**（虽然吵架但Sparks涨——因为Julian在意）\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_04_06",
+      "chapter": 4,
+      "title": "CAR LIGHTS｜Mustang 车灯",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "车灯没开，引擎没熄。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：01:30 ｜ **BG：Parking Garage B3**  \n（Julian走向自己的车，发现Lucian的Mustang停在他车旁边没走。车灯没开，引擎没熄。Julian经过时车窗降下来——Lucian在里面，没抽烟，只是看着他。）\n\n**【自由输入窗口2】（建议3-5轮）**\n\n- 你停下还是直接走？\n- 你要他解释出品人的事吗？\n- 他喊了你Jules，你什么感受？\n\n**关键锚点（Julian不走的话）**：Lucian只说一句话：\"I didn't cast you because I wanted something from you. I cast you because nobody else could do it.\" / **\"我选你不是因为想从你这里得到什么。是因为除了你没人能演。\"** Julian没回答，上了自己的车。但他在车里坐了五分钟才发动。\n\n**Trust +2 ／ Ember +4**\n\n---\n\n**第三章完。累计：Ember 82 ／ Sparks 156 ／ Buzz 36。**  \n**解锁MEMORY：Producer｜出品人揭露；Mirror Tie｜镜中领结；Jules｜第一次喊昵称。**  \n**章尾状态**：信任危机开始融化但未解决；Julian知道Lucian是老板了，但也开始承认他没滥用权力。\n\n---\n\n# 【第二幕 · 越界】\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_05_01",
+      "chapter": 5,
+      "title": "FIVE TAKES｜Five Takes 前五条",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。"
+        ],
+        [
+          "n",
+          "Walt喊\"Take six.\"他看了两人一眼，什么都没多说。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：拍摄日 14:00–18:00 ｜ **BG：Stage 12（雨街）**  \n【CG 1】  \n（雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。前五条Walt都喊cut：Take 1 Julian太早出情绪；Take 2 Lucian左肩犯了；Take 3雨太大听不清台词；Take 4两人都对但Walt说\"Too safe\"；Take 5摄影机进雨。）  \n（Walt喊\"Take six.\"他看了两人一眼，什么都没多说。）\n\n**高光导演指令（Walt）**：\n\n- \"Forget the lines. Just walk.\" / **\"忘了台词。走就好。\"**\n\n---\n\n\n⟦MG|two_suns_05_1⟧\n\n",
+      "games": [
+        "two_suns_05_1"
+      ]
+    },
+    {
+      "id": "SCN_05_02",
+      "chapter": 5,
+      "title": "TAKE SIX｜The Sixth 第六条（核心场）",
+      "bg": "BG_007",
+      "cg": [
+        "CG_002"
+      ],
+      "lines": [
+        [
+          "n",
+          "场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。"
+        ],
+        [
+          "n",
+          "这次不按剧本——剧本里应该在相距五米处停下对台词。但Lucian没停，继续走。"
+        ],
+        [
+          "n",
+          "两人走到相距半米。雨把两人淋透。"
+        ],
+        [
+          "n",
+          "他抬起手——剧本里他应该推开对方。但他的手停在Lucian左肩那里，没推下去，落在湿透的风衣上。"
+        ],
+        [
+          "n",
+          "没有碰到。半秒。"
+        ],
+        [
+          "n",
+          "雨一直下。监视器后面Walt叼着烟斗，手停在半空——他没喊卡。"
+        ],
+        [
+          "n",
+          "全场工作人员都不敢出声。三秒。"
+        ],
+        [
+          "n",
+          "五秒。七秒。"
+        ],
+        [
+          "n",
+          "最后是Lucian先退开半步。他低声说了句\"Sorry\"。"
+        ],
+        [
+          "n",
+          "Walt这才——慢悠悠地——喊了一声：\"Cut. Print that one.\""
+        ],
+        [
+          "n",
+          "全场沉默一秒，然后炸了。"
+        ]
+      ],
+      "options": [
+        {
+          "label": "确认这一次拍摄中的贴近和颈侧接触范围，并保留随时喊停的权利",
+          "flags": [
+            "ts_take6_contact"
+          ],
+          "key": "A",
+          "intent": "确认这一次拍摄中的贴近和颈侧接触范围，并保留随时喊停的权利",
+          "stats": {}
+        },
+        {
+          "label": "改用错位表演和镜头语言，不接受颈侧接触",
+          "key": "B",
+          "intent": "改用错位表演和镜头语言，不接受颈侧接触",
+          "stats": {},
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_007⟧\n⟦CG|CG_002⟧\n\n**时间**：18:22（夕阳从棚顶漏进来混合雨光） ｜ **BG：Stage 12（雨街）** ｜ **【BGM：耳侧温度】**  \n【CG 2 · 全季核心CG】  \n（场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。这次不按剧本——剧本里应该在相距五米处停下对台词。但Lucian没停，继续走。Julian也没停。两人走到相距半米。雨把两人淋透。Lucian看着Julian的眼睛，在角色里说了一句不在剧本里的话——）\n\n**Lucian（在角色里，高光台词锚点）**：\n\n> \"What if we don't stop?\" / **\"如果我们不停下来呢？\"**\n\n（Julian在角色里，没有回答。他抬起手——剧本里他应该推开对方。但他的手停在Lucian左肩那里，没推下去，落在湿透的风衣上。Lucian靠近了半步——Julian能感觉到他的呼吸在耳侧。Lucian的嘴唇停在Julian肩窝上方半寸。没有碰到。半秒。雨一直下。监视器后面Walt叼着烟斗，手停在半空——他没喊卡。全场工作人员都不敢出声。三秒。五秒。七秒。）  \n（最后是Lucian先退开半步。他低声说了句\"Sorry\"。Walt这才——慢悠悠地——喊了一声：\"Cut. Print that one.\"）  \n（全场沉默一秒，然后炸了。）\n\n**数值爆发**：Ember +16 ／ Sparks +24 ／ Tension +4  \n**亲密L4**：肩窝半秒（全季最高级留白之一，没吻但比吻更重）  \n**【埋彩蛋7】**：Take Six场记板——Ch12终章Cold Open回接\n\n📸 解锁照片：📸「Take Six」——雨中Lucian唇停在Julian肩窝半寸，Julian手落在他左肩，Walt在监视器后没举手。\n\n**【自由输入窗口1】（建议6-8轮 · 全章最重要自由互动点）**\n\n- Cut之后你第一反应是什么？看他还是看导演？\n- 他说Sorry你回什么？\n- 全场在鼓掌起哄，但你脑子里在想什么？\n- 你会怪他越界还是承认自己也没停下？\n- 你意识到自己的手还搭在他肩上没松开吗？\n- LLM驱动Julian情绪：混乱、不肯承认、呼吸急促但表面冷，第一反应是抽手转身\n\n---\n\n\n⟦MG|two_suns_05_2⟧\n\n",
+      "games": [
+        "two_suns_05_2"
+      ]
+    },
+    {
+      "id": "SCN_05_03",
+      "chapter": 5,
+      "title": "AFTER TAKE｜Reset 重制间隙",
+      "bg": "BG_008",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "休息间。两人都没说话。"
+        ],
+        [
+          "n",
+          "助理Ellis递毛巾。气氛凝固。"
+        ],
+        [
+          "n",
+          "Walt走进来，像什么都没发生一样：\"Good take. We're moving on.\" 他看了两人一眼，加了一句：\"Don't overthink it.\" 然后走了。"
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势（假装无事发生",
+          "intent": "强势（假装无事发生",
+          "stats": {
+            "Agency": 2.0,
+            "Tension": 3.0,
+            "Ember": 2.0
+          },
+          "source": "- Julian擦头发，面无表情：\"That wasn't in the script.\" / **\"剧本里没这段。\"**\n- Lucian：\"No.\" / **\"是没有。\"**\n- Julian：\"Don't do it again.\" / **\"下次别这样。\"**\n- Lucian（停顿）：\"No promises.\" / **\"不保证。\"**\n- **数值** Agency +2 ／ Tension +3 ／ Ember +2\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗（顺水推舟",
+          "intent": "挑逗（顺水推舟",
+          "stats": {
+            "Sparks": 14.0,
+            "Attraction": 2.0
+          },
+          "source": "- Julian擦头发，从毛巾上方看他：\"Ad lib?\" / **\"即兴？\"**\n- Lucian：\"Felt right for the character.\" / **\"角色需要。\"**\n- Julian（微微勾嘴角）：\"Which character?\" / **\"哪个角色？\"**\n- Lucian（沉默一秒）：\"The one standing in the rain.\" / **\"站在雨里那个。\"**\n- **数值** Sparks +14 ／ Attraction +2\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑（消解",
+          "intent": "玩笑（消解",
+          "stats": {
+            "Trust": 2.0,
+            "Ember": 2.0,
+            "Buzz": 2.0
+          },
+          "source": "- Julian（把湿毛巾扔他身上）：\"You missed your mark. By about half an inch.\" / **\"你走位错了。偏了半寸。\"**\n- Lucian接住毛巾，嘴角微动：\"Seemed like the right distance to me.\" / **\"我觉得那距离刚好。\"**\n- **数值** Trust +2 ／ Ember +2 ／ Buzz+2（工作人员听到传八卦）\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真（沉默离开",
+          "intent": "认真（沉默离开",
+          "stats": {
+            "Ember": 8.0,
+            "Trust": 2.0,
+            "Tension": 2.0
+          },
+          "source": "- Julian什么都没说。把毛巾放下，走出去。经过Lucian时停了一步，没看他：\"Sixth take's the one, I guess.\" / **\"那就第六条吧。\"**\n- Lucian在他身后：\"Jules.\"\n- Julian没停也没回头。\n- **数值** Ember +8 ／ Trust +2 ／ Tension +2\n\n---\n\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_008⟧\n\n**时间**：18:30–18:50 ｜ **BG：Green Room（休息间）**  \n（休息间。两人都没说话。助理Ellis递毛巾。Lucian先接过去，自己没擦——递给了Julian。Julian没接，自己拿了另一条。气氛凝固。Walt走进来，像什么都没发生一样：\"Good take. We're moving on.\" 他看了两人一眼，加了一句：\"Don't overthink it.\" 然后走了。）\n\n\n**【CHOICE 1｜Take Six之后你怎么处理？】**\n\n**A｜强势（假装无事发生）**\n- Julian擦头发，面无表情：\"That wasn't in the script.\" / **\"剧本里没这段。\"**\n- Lucian：\"No.\" / **\"是没有。\"**\n- Julian：\"Don't do it again.\" / **\"下次别这样。\"**\n- Lucian（停顿）：\"No promises.\" / **\"不保证。\"**\n- **数值** Agency +2 ／ Tension +3 ／ Ember +2\n\n**B｜挑逗（顺水推舟）**\n- Julian擦头发，从毛巾上方看他：\"Ad lib?\" / **\"即兴？\"**\n- Lucian：\"Felt right for the character.\" / **\"角色需要。\"**\n- Julian（微微勾嘴角）：\"Which character?\" / **\"哪个角色？\"**\n- Lucian（沉默一秒）：\"The one standing in the rain.\" / **\"站在雨里那个。\"**\n- **数值** Sparks +14 ／ Attraction +2\n\n**C｜玩笑（消解）**\n- Julian（把湿毛巾扔他身上）：\"You missed your mark. By about half an inch.\" / **\"你走位错了。偏了半寸。\"**\n- Lucian接住毛巾，嘴角微动：\"Seemed like the right distance to me.\" / **\"我觉得那距离刚好。\"**\n- **数值** Trust +2 ／ Ember +2 ／ Buzz+2（工作人员听到传八卦）\n\n**D｜认真（沉默离开）**\n- Julian什么都没说。把毛巾放下，走出去。经过Lucian时停了一步，没看他：\"Sixth take's the one, I guess.\" / **\"那就第六条吧。\"**\n- Lucian在他身后：\"Jules.\"\n- Julian没停也没回头。\n- **数值** Ember +8 ／ Trust +2 ／ Tension +2\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_05_04",
+      "chapter": 5,
+      "title": "WRAPPED｜Wrap Seal 杀青封条",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "当日拍摄全部结束。剧组工作人员在Stage 12门上贴\"WRAPPED\"封条——主要拍摄结束。"
+        ],
+        [
+          "n",
+          "两人之间半米距离。雨已经停了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：20:00–22:00 ｜ **BG：Stage 12（封条贴上）**\n【CG 3】\n（当日拍摄全部结束。剧组工作人员在Stage 12门上贴\"WRAPPED\"封条——主要拍摄结束。Julian站在远处看着封条贴上。Walt走过来，递给他一罐啤酒：\"You two gave me something I didn't write.\" Julian：\"Is that a good thing?\" Walt：\"It's why I make films.\" 走了。）\n（Lucian从另一边走过来，和Julian并肩看着封条，没说话。两人之间半米距离。雨已经停了。）\n\n**【埋彩蛋7】**：Stage 12封条——Ch11封条从里面被撕开回收\n**Ember +4 ／ Sparks +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_06_01",
+      "chapter": 6,
+      "title": "WRAP PARTY｜Wrap Party 杀青宴",
+      "bg": "BG_013",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Chateau Marmont私人宴会厅。剧组杀青party。"
+        ],
+        [
+          "n",
+          "音乐，酒，人声嘈杂。Lucian在另一头被制片人围着说话。"
+        ],
+        [
+          "n",
+          "两人没主动找对方。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_013⟧\n\n**时间**：23:00–02:00 ｜ **BG：（Chateau Marmont私人宴会厅）** ｜ **【BGM：爵士黑胶】**\n【CG 4】\n（Chateau Marmont私人宴会厅。剧组杀青party。音乐，酒，人声嘈杂。Julian穿深灰西装没打领带，在吧台喝bourbon。Lucian在另一头被制片人围着说话。两人没主动找对方。但整个晚上Julian的视线会不自觉飘过去——他发现Lucian左肩又在僵硬（可能雨戏扯到了），但他端着酒杯没动。）\n\n**【自由输入窗口2】（建议4-6轮）**\n- 你主动过去找他，还是等他过来？\n- 有人问你第六条是怎么演的，你怎么答？\n- 喝几杯？喝多了会做什么？\n- LLM参考：喝到第三杯时去找他，不说第六条，只说\"Your shoulder. Ice it.\"然后走掉。\n\n**SOCIAL互动锚点**：杀青宴合影——摄影师Derek喊\"Two leads together!\"。两人站在一起，距离礼貌。Julian闻到Lucian身上Scotch和aftershave的味道。快门响的瞬间Lucian在Julian后腰虚扶了一下（没碰到衣服，手悬空半寸），放下。Julian身体微僵但没躲。\n**Sparks +6 ／ Ember +2**\n\n---\n\n\n⟦MG|two_suns_06_1⟧\n\n",
+      "games": [
+        "two_suns_06_1"
+      ]
+    },
+    {
+      "id": "SCN_06_02",
+      "chapter": 6,
+      "title": "BATHROOM ENCOUNTER｜Men's Room 洗手间",
+      "bg": "BG_014",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。"
+        ],
+        [
+          "n",
+          "两人在狭窄走廊里，距离太近。"
+        ],
+        [
+          "n",
+          "三秒。动作很轻。"
+        ],
+        [
+          "Lucian",
+          "You have— 你身上沾了——"
+        ],
+        [
+          "Lucian",
+          "Right. 好。"
+        ],
+        [
+          "n",
+          "两人都没动。走廊里有人走来的脚步声。"
+        ],
+        [
+          "n",
+          "Lucian先退开一步，走出去。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_014⟧\n\n**时间**：01:30 ｜ **BG：（Marmont男洗手间，冷白瓷砖）**\n【CG 5】\n（Julian去洗手间。出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。Julian靠在洗手台边看他挂电话。两人在狭窄走廊里，距离太近。）\n（Julian问了一句\"Problem?\" Lucian没回答，只是看着他。三秒。Lucian伸手——Julian以为他要做什么，身体本能绷紧——Lucian只是从Julian领口拈掉一片掉落的confetti。动作很轻。Julian没动。）\n\n**高光台词锚点**：\n- Lucian（拈完confetti没退开）: \"You have—\" / **\"你身上沾了——\"**\n- Julian（呼吸微紧）: \"I know.\" / **\"我知道。\"**\n- Lucian（停了一秒收回手）: \"Right.\" / **\"好。\"**\n（两人都没动。走廊里有人走来的脚步声。Lucian先退开一步，走出去。）\n\n**Sparks +8 ／ Tension +2**\n\n---\n\n\n⟦MG|two_suns_06_2⟧\n\n",
+      "games": [
+        "two_suns_06_2"
+      ]
+    },
+    {
+      "id": "SCN_06_03",
+      "chapter": 6,
+      "title": "CAR DOOR｜Valet 代驾",
+      "bg": "BG_015",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Lucian的车先到——他的Mustang。Lucian没说再见，发动车。"
+        ],
+        [
+          "n",
+          "车开走了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_015⟧\n\n**时间**：02:00 ｜ **BG：（Marmont门口valet区）**\n（Julian等valet取车。Lucian的车先到——他的Mustang。他上车前回头看了Julian一眼。Julian靠在柱子上看他。Lucian没说再见，发动车。车开出去时减速了一秒——车窗降下来半寸，Julian听见他说（声音很小几乎被引擎盖过）：\"Good night, Jules.\" Julian没回。车开走了。）\n**Ember +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_06_04",
+      "chapter": 6,
+      "title": "SLEEP｜Alone 独自",
+      "bg": "BG_012",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "没开灯直接坐在床边。他肩膀是湿的——不是雨，是刚才走廊里Lucian手悬在他后腰时他出的冷汗。"
+        ],
+        [
+          "n",
+          "他躺下去，盯着天花板。他鬼使神差地在自己肩窝那里碰了一下——刚才Lucian嘴唇停过的位置。"
+        ],
+        [
+          "n",
+          "他骂了一声Scheiße，翻身把灯关掉。"
+        ],
+        [
+          "n",
+          "黑屏。手机震了一下——没有新消息。"
+        ],
+        [
+          "n",
+          "是他自己的错觉。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_012⟧\n\n**时间**：03:00 ｜ **BG：（Julian公寓床，暗场）**\n（Julian回到家。没开灯直接坐在床边。他肩膀是湿的——不是雨，是刚才走廊里Lucian手悬在他后腰时他出的冷汗。他躺下去，盯着天花板。他鬼使神差地在自己肩窝那里碰了一下——刚才Lucian嘴唇停过的位置。他骂了一声Scheiße，翻身把灯关掉。）\n（黑屏。手机震了一下——没有新消息。是他自己的错觉。）\n\n**【自由输入窗口3】（建议3-5轮，睡前反思）**\n- 你在想什么？第六条？他的手？他喊你Jules？\n- 你承认你没推开他吗？\n- 明天你要怎么面对他？\n\n**Ember +4 ／ Sparks +4**\n\n---\n\n**第四章完。累计：Ember 122 ／ Sparks 228 ／ Buzz 54。**\n**解锁MEMORY：Take Six｜第六条；Collarbone｜肩窝半秒；Wrapped｜封条。**\n**全季第一个高潮章完成。亲密L4达成。彩蛋7埋入。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_07_01",
+      "chapter": 7,
+      "title": "CALLBACK｜Set 回到片场",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。"
+        ],
+        [
+          "n",
+          "片场所有人都感觉到了，但没人说。工作人员在他们之间会莫名紧张。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：补拍周 09:00 ｜ **BG：Stage 12（重开）**\n（补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。片场所有人都感觉到了，但没人说。工作人员在他们之间会莫名紧张。）\n**Tension +2**\n\n---\n\n\n⟦MG|two_suns_07_1⟧\n\n",
+      "games": [
+        "two_suns_07_1"
+      ]
+    },
+    {
+      "id": "SCN_07_02",
+      "chapter": 7,
+      "title": "ACCIDENT｜Stunt Scene 动作戏小意外",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "动作戏排练。Lucian脸色白了一秒，立刻恢复面无表情。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：11:00 ｜ **BG：Stage 12（动作戏布景）**\n（动作戏排练。一个推拉动作中，跟Julian对戏的stunt man（特技指导Rico Barrett手下）失手，Julian差点摔进道具架——Lucian从旁边一步跨过来拉住他，把他拽向自己怀里。力道很大，Julian撞在他胸口，听见Lucian闷哼一声——他左肩承了力，旧伤扯到了。Julian站稳后立刻退开。Lucian脸色白了一秒，立刻恢复面无表情。）\n**高光台词** Julian：\"I'm fine.\" Lucian（揉左肩，声音紧）：\"Good.\" 谁都没提他又救了他一次。\n**Ember +4 ／ Trust +2**\n\n---\n\n\n⟦MG|two_suns_07_2⟧\n\n",
+      "games": [
+        "two_suns_07_2"
+      ]
+    },
+    {
+      "id": "SCN_07_03",
+      "chapter": 7,
+      "title": "MAKEUP WALL｜Dressing Room Divider 化妆间隔断墙",
+      "bg": "BG_003",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "隔着一堵墙，他听见隔壁Lucian的化妆间里有动静——瓶子碰倒、一声压低的咒骂（英式\"bloody hell\"）、是护腕/绷带的声音。他在处理左肩。"
+        ],
+        [
+          "n",
+          "他靠在隔断墙上，手指在墙上敲了两下——意思\"你还好吗\"。沉默三秒。"
+        ],
+        [
+          "n",
+          "墙那边闷闷回了两下——\"没事\"。\"墙那边停了五秒。"
+        ],
+        [
+          "n",
+          "回了一下——\"别管\"。他在墙上又敲了两下——\"我知道你在撒谎\"。"
+        ],
+        [
+          "n",
+          "这次墙那边没有回应。隔着一堵墙，两人就这么坐着。"
+        ],
+        [
+          "n",
+          "十分钟。谁都没说话，谁都没走。"
+        ],
+        [
+          "n",
+          "——暗号升级：一下=\"否认/别问\"，两下=\"我在/没事\"，沉默+不动=\"我知道你在\"。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_003⟧\n\n**时间**：14:00 ｜ **BG：Makeup Mirror（两人化妆间共用一堵墙）** ｜ **【BGM：镜中双人→暗号回声】**\n【CG 1】\n（Julian在自己化妆间卸妆。隔着一堵墙，他听见隔壁Lucian的化妆间里有动静——瓶子碰倒、一声压低的咒骂（英式\"bloody hell\"）、是护腕/绷带的声音。他在处理左肩。Julian没出声。他靠在隔断墙上，手指在墙上敲了两下——意思\"你还好吗\"。沉默三秒。墙那边闷闷回了两下——\"没事\"。Julian没走，又敲了一下——\"真的？\"墙那边停了五秒。回了一下——\"别管\"。Julian笑了。他在墙上又敲了两下——\"我知道你在撒谎\"。这次墙那边没有回应。但Julian听见椅子挪动——Lucian靠到墙这边来了。隔着一堵墙，两人就这么坐着。十分钟。谁都没说话，谁都没走。）\n（——暗号升级：一下=\"否认/别问\"，两下=\"我在/没事\"，沉默+不动=\"我知道你在\"。）\n\n**Sparks +10 ／ Ember +6 ／ Trust +4**\n📸 解锁照片：📸「Wall Between」——隔断墙两侧，两人背靠同一面墙坐着。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_07_04",
+      "chapter": 7,
+      "title": "TRAILER DOOR｜Trailer 他门口的医药包",
+      "bg": "BG_011",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "是Lucian的旧羊绒围巾（片场一直在用的那条深蓝围巾）。便签只有一个字：\"Cold tonight.\" / \"今晚冷。"
+        ],
+        [
+          "n",
+          "\"没署名。"
+        ],
+        [
+          "n",
+          "但第二天早上他trailer里温度调高了两度。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_011⟧\n\n**时间**：17:00 ｜ **BG：（trailer区）**\n【CG 2】\n（Julian让Miles去买了专业运动护肩和冰敷带——他没亲自送，让助理Ellis放在Lucian trailer门口，没署名，只贴了一张便签：\"For the shoulder.\" 没有签名但用的是红笔写的。）\n（三十分钟后Julian回自己trailer——门把上挂着一样东西。是Lucian的旧羊绒围巾（片场一直在用的那条深蓝围巾）。便签只有一个字：\"Cold tonight.\" / **\"今晚冷。\"**没署名。）\n（Julian把围巾留在trailer里，没还也没戴。但第二天早上他trailer里温度调高了两度。）\n**Ember +6 ／ Sparks +6 ／ Trust +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_07_05",
+      "chapter": 7,
+      "title": "CILANTRO｜Catering 香菜梗事件（埋彩蛋9）",
+      "bg": "BG_016",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "craft service午餐。他皱眉挑出来。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_016⟧\n\n**时间**：午餐时间 ｜ **BG：（craft service长桌）**\n（craft service午餐。Julian取餐时发现沙拉里全是cilantro——他最讨厌的东西。他皱眉挑出来。抬头看见Lucian在另一头跟catering主管Rosa说话，指了指Julian的方向。Rosa点点头，五分钟后给Julian换了一盘没有cilantro的。Julian抬头看Lucian——Lucian已经转身和Felix说话，像什么都没做。）\n（——**埋彩蛋9**：香菜。Lucian记住了他的喜好。Julian此刻不知道是他做的，直到Ch8才确认。）\n**Ember +2 ／ Sparks +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_07_06",
+      "chapter": 7,
+      "title": "EMPTY BASKET｜Stage Door empty flower basket 空花篮",
+      "bg": "BG_017",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "收工。卡片上写着\"Congratulations on wrap\"但没有署名，花店标签被撕掉了。"
+        ],
+        [
+          "n",
+          "或者花被拿走了？他不知道。"
+        ],
+        [
+          "n",
+          "他让Miles把花篮收起来。Miles小声说\"这是Lucian Sterling's usual florist\"。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_017⟧\n\n**时间**：20:00 ｜ **BG：（Stage 12门口）**\n【CG 3】\n（收工。Julian走出Stage 12，门口地上放着一个花篮——花篮是空的，没有花。卡片上写着\"Congratulations on wrap\"但没有署名，花店标签被撕掉了。Julian盯着花篮看——送花的人来了，但没把花留下？或者花被拿走了？他不知道。他让Miles把花篮收起来。Miles小声说\"这是Lucian Sterling's usual florist\"。Julian没说话。）\n（——**埋彩蛋5**：空署名花篮。花本来是给Julian的，但Lucian最后让花店把花撤了只留篮子——他怕署名太明显给Julian带来麻烦。Ch8回收。）\n\n**Ember +2 ／ Suspicion +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_07_07",
+      "chapter": 7,
+      "title": "THE WALL AT NIGHT｜Night Knock 夜里两下",
+      "bg": "BG_012",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "手机放在旁边。他想起下午隔墙那十分钟。"
+        ],
+        [
+          "n",
+          "他在床头柜上敲了两下——这次不是他一个人，他不期待回应。但十秒后手机震了。"
+        ],
+        [
+          "n",
+          "一条短信，来自Lucian：\"Stop knocking on furniture.\" / \"别敲家具了。他回了一条：\"How do you know what I'm doing?\" 五分钟后Lucian回：\"I don't.\" 撒谎。"
+        ],
+        [
+          "n",
+          "那一晚两人没再发短信，但都没关手机。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_012⟧\n\n**时间**：23:30（Julian公寓） ｜ **BG：（Julian公寓床头）**\n（Julian在家背剧本。手机放在旁边。他想起下午隔墙那十分钟。他在床头柜上敲了两下——这次不是他一个人，他不期待回应。但十秒后手机震了。一条短信，来自Lucian：\"Stop knocking on furniture.\" / **\"别敲家具了。\"**Julian盯着屏幕——他怎么知道我在敲？他回了一条：\"How do you know what I'm doing?\" 五分钟后Lucian回：\"I don't.\" 撒谎。Julian笑了，回了一个句号\".\"。那一晚两人没再发短信，但都没关手机。）\n\n**【自由输入窗口2-3】（建议5-7轮）**\n- 你怎么回他那条\"Stop knocking on furniture\"？\n- 你要他承认他在想你吗？\n- 你要不要戴他那条围巾拍张照发给他？\n- LLM参考：发一张围巾搭在沙发上的照片，不附文字\n\n**Ember +4 ／ Sparks +8**\n\n---\n\n**第五章完。累计：Ember 156 ／ Sparks 288 ／ Buzz 64。**\n**解锁MEMORY：Wall Between｜隔墙；Scarf｜围巾；Empty Basket｜空花篮。**\n**暗号系统升级完成；彩蛋5（空花篮）、彩蛋9（香菜）埋入。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_08_01",
+      "chapter": 8,
+      "title": "SCREENING｜Dailies 看样片",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。"
+        ],
+        [
+          "n",
+          "他感觉Lucian在看他。样片结束Walt说\"Going in the picture\"，没人反对。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：10:00–12:00 ｜ **BG：（小型放映厅）** ｜ **【BGM：银幕雨景】**\n（剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。Julian盯着银幕没看旁边。他感觉Lucian在看他。样片结束Walt说\"Going in the picture\"，没人反对。）\n**Sparks +4 ／ Tension +2**\n\n---\n\n\n⟦MG|two_suns_08_1⟧\n\n",
+      "games": [
+        "two_suns_08_1"
+      ]
+    },
+    {
+      "id": "SCN_08_02",
+      "chapter": 8,
+      "title": "07/07｜Theater Seats 座位号07/07（埋彩蛋12）",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "内部剧本讨论会在放映厅开。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。"
+        ],
+        [
+          "n",
+          "他坐了。两人隔一个过道，都是07号。"
+        ],
+        [
+          "n",
+          "暗场里谁也看不见谁，但暗号对上了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：14:00–15:00 ｜ **BG：Theater Seats（另一个放映厅，剧本讨论会）**\n【CG 1】\n（内部剧本讨论会在放映厅开。Julian坐第7排07号。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。他坐了。两人隔一个过道，都是07号。Julian注意到了没说话。讨论到激烈处Julian手指在扶手上敲了两下——三秒后隔着过道那边扶手传来两下回应。暗场里谁也看不见谁，但暗号对上了。）\n（——**埋彩蛋12**：07/07座位号，全季暗线，Ch10首映礼回收。）\n**Ember +4 ／ Sparks +6**\n\n---\n\n\n⟦MG|two_suns_08_2⟧\n\n",
+      "games": [
+        "two_suns_08_2"
+      ]
+    },
+    {
+      "id": "SCN_08_03",
+      "chapter": 8,
+      "title": "THE QUESTION｜Confrontation 折角当面对质",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "散会后车库。Miles在远处等，Felix不在。"
+        ],
+        [
+          "Lucian",
+          "..."
+        ],
+        [
+          "Lucian",
+          "Does it matter? 重要吗？"
+        ],
+        [
+          "Lucian",
+          "I can't answer that. 我不能回答。"
+        ],
+        [
+          "Lucian",
+          "Jules—"
+        ],
+        [
+          "n",
+          "Lucian站在车边没追。他选了沉默。"
+        ],
+        [
+          "n",
+          "这是Lucian的典型错误——保护型沉默。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：17:00 ｜ **BG：Parking Garage B3（两人单独）** ｜ **【BGM：冷光对峙（最高压）】**\n【CG 2】\n（散会后车库。Julian拦住Lucian。Miles在远处等，Felix不在。Julian把那份合同（他一直带在身边）摔在Lucian车引擎盖上，翻到折角页。）\n\n**关键高光台词（全章最重对峙）**：\n- Julian（压着怒）: \"Tell me the truth. The fold. Was that you?\" / **\"告诉我实话。折角。是不是你？\"**\n- Lucian（看着折角，沉默三秒）: \"...\"（不回答）\n- Julian: \"Answer me.\" / **\"回答我。\"**\n- Lucian: \"Does it matter?\" / **\"重要吗？\"**\n- Julian: \"It matters to me.\" / **\"对我重要。\"**\n- Lucian（停顿很久）: \"I can't answer that.\" / **\"我不能回答。\"**\n- Julian（冷笑一声后退一步）: \"Can't, or won't?\" / **\"不能，还是不想？\"**\n- Lucian: \"Jules—\"\n- Julian: \"Don't call me that.\" / **\"别这么叫我。\"**\n（Julian拿起合同转身走了。Lucian站在车边没追。他不能说——因为说是Felix做的，Felix会被开除/项目会乱；说是自己做的，Julian会彻底不信任他。他选了沉默。这是Lucian的典型错误——保护型沉默。）\n\n**Trust −5 ／ Tension +5 ／ Ember −2**\n**信任危机爆发。Julian开始冷战。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_08_04",
+      "chapter": 8,
+      "title": "SILENT WEEK｜Cold Week 冷战一周",
+      "bg": "BG_019",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "一周时间。片场两人零交流——不对视，不在同一帧，对戏只说台词不说多余一个字。"
+        ],
+        [
+          "n",
+          "工作人员都感觉到了。Walt不干预，只跟助理Ellis说\"Good, they're using it\"。"
+        ],
+        [
+          "n",
+          "暗号停了。Lucian也不回了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_019⟧\n\n**时间**：一周蒙太奇 ｜ **BG：多个场景快速切换**\n（一周时间。片场两人零交流——不对视，不在同一帧，对戏只说台词不说多余一个字。工作人员都感觉到了。Walt不干预，只跟助理Ellis说\"Good, they're using it\"。暗号停了。Julian不敲了。Lucian也不回了。Miles试图问Julian怎么了，Julian只说\"Work\"。）\n**Sparks −4（冷战）**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_08_05",
+      "chapter": 8,
+      "title": "ROOFTOP 2｜Rooftop Darts Again 天台第二次飞镖",
+      "bg": "BG_010",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Lucian已经在那里，飞镖靶前。两人都不说话。"
+        ],
+        [
+          "n",
+          "两人投了十几分钟，谁都没开口。"
+        ],
+        [
+          "Lucian",
+          "I didn't fold the corner. 折角不是我折的。"
+        ],
+        [
+          "Lucian",
+          "I'm answering now. 我现在在回答。"
+        ],
+        [
+          "Lucian",
+          "..."
+        ],
+        [
+          "Lucian",
+          "I'm protecting you. 我在保护你。"
+        ],
+        [
+          "Lucian",
+          "From knowing how ugly this business can get. 免得你看见这行有多脏。"
+        ],
+        [
+          "Lucian",
+          "I know you don't need it. But I'm still doing it. 我知道你不需要。但我还是要做。"
+        ],
+        [
+          "n",
+          "他没问\"是谁折的\"。他把最后一支镖投向靶心——中了。"
+        ],
+        [
+          "n",
+          "然后他说了一句话——"
+        ],
+        [
+          "Lucian",
+          "Next time. 下次。"
+        ],
+        [
+          "n",
+          "冷战结束。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_010⟧\n\n**时间**：第7天 20:00 ｜ **BG：Rooftop Dartboard** ｜ **【BGM：天台风硬】**\n【CG 3】\n（Julian上天台透气。Lucian已经在那里，飞镖靶前。两人都不说话。Lucian递给Julian一支镖。Julian接了。两人投了十几分钟，谁都没开口。最后Julian投了一支中靶心，转身要走。）\n\n**高光台词（破冰起点）**：\n- Lucian（在他身后）: \"I didn't fold the corner.\" / **\"折角不是我折的。\"**\n- Julian（停步没回头）: \"You said you couldn't answer.\" / **\"你说你不能回答。\"**\n- Lucian: \"I'm answering now.\" / **\"我现在在回答。\"**\n- Julian: \"Who did?\" / **\"谁做的？\"**\n- Lucian（沉默）: \"...\"\n- Julian（转过身看他）: \"You're still protecting someone.\" / **\"你还在保护别人。\"**\n- Lucian: \"I'm protecting you.\" / **\"我在保护你。\"**\n- Julian（停顿，冷笑）: \"From what?\" / **\"保护我什么？\"**\n- Lucian: \"From knowing how ugly this business can get.\" / **\"免得你看见这行有多脏。\"**\n- Julian（走近一步）: \"I've seen ugly. I grew up in independent film. I don't need your protection.\" / **\"我见过脏的。独立电影圈摸爬滚打出来的。不需要你保护。\"**\n- Lucian（看着他，声音低）: \"I know you don't need it. But I'm still doing it.\" / **\"我知道你不需要。但我还是要做。\"**\n\n（Julian盯着他看了很久。他没问\"是谁折的\"。他把最后一支镖投向靶心——中了。然后他说了一句话——）\n\n- Julian: \"Next time, trust me enough to tell me.\" / **\"下次，信我，告诉我。\"**\n- Lucian（点头，很轻）: \"Next time.\" / **\"下次。\"**\n\n（冷战结束。虽然答案不完整，但Julian选择了接受——不是因为信了答案，是因为信了\"我在保护你\"这句话。）\n\n## GAME 1｜掷飞镖：天台第二次\n- **定注**：两人不说话投了十几镖。\n- **反常手**：这次Lucian没让——但也没赢Julian。两人平分。\n- **收镖**：Lucian: \"We're even.\" Julian: \"For now.\" / **\"平了。\"→\"暂时。\"**\n\n**Trust +4 ／ Ember +8 ／ Sparks +8**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_08_06",
+      "chapter": 8,
+      "title": "SCAR STORY｜Old Scar 左肩旧伤故事（彩蛋10回收部分）",
+      "bg": "BG_010",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "冷战破冰后两人没下去。坐在天台边沿，城市灯火在脚下。"
+        ],
+        [
+          "Lucian",
+          "Wire broke on a stunt. 2019. Fell three stories. 19年拍动作戏威亚断了。摔了三层楼。"
+        ],
+        [
+          "Lucian",
+          "Yeah. 是。"
+        ],
+        [
+          "Lucian",
+          "At the time. 当时觉得值。"
+        ],
+        [
+          "Lucian",
+          "Now I think about what would've happened if the wire hadn't held at all. 现在我会想，如果威亚当时根本没拉住会怎样。"
+        ],
+        [
+          "n",
+          "——这句话没说出口的下半句是\"我就遇不到你了\"。他没接话，但把手里那罐啤酒和Lucian的碰了一下。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_010⟧\n\n**时间**：21:30 ｜ **BG：Rooftop Dartboard（两人坐在天台边沿）**\n【CG 4】\n（冷战破冰后两人没下去。坐在天台边沿，城市灯火在脚下。Lucian开了第二罐IPA递给Julian。Julian接了。沉默很久，Julian开口问了左肩。）\n\n**高光台词（旧伤故事）**：\n- Julian: \"The shoulder. How'd it happen?\" / **\"你的肩怎么伤的？\"**\n- Lucian（沉默，喝了口酒）: \"Wire broke on a stunt. 2019. Fell three stories.\" / **\"19年拍动作戏威亚断了。摔了三层楼。\"**\n- Julian: \"That's the film you won the Oscar for.\" / **\"就是你拿奥斯卡那部。\"**\n- Lucian: \"Yeah.\" / **\"是。\"**\n- Julian: \"Was it worth it?\" / **\"值得吗？\"**\n- Lucian（看着远方）: \"At the time.\" / **\"当时觉得值。\"**\n- Julian（停顿）: \"And now?\" / **\"现在呢？\"**\n- Lucian（转头看Julian，很认真）: \"Now I think about what would've happened if the wire hadn't held at all.\" / **\"现在我会想，如果威亚当时根本没拉住会怎样。\"**\n（——这句话没说出口的下半句是\"我就遇不到你了\"。Julian听懂了。他没接话，但把手里那罐啤酒和Lucian的碰了一下。）\n\n\n**【埋彩蛋10·深化】**：左肩旧伤完整故事。\n**Ember +8 ／ Trust +4 ／ Sparks +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_08_07",
+      "chapter": 8,
+      "title": "GOODNIGHT JULES｜Goodnight 晚安Jules",
+      "bg": "BG_020",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "两人下楼。在楼梯口分别。"
+        ],
+        [
+          "Lucian",
+          "Good night, Jules."
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_020⟧\n\n**时间**：23:00 ｜ **BG：（天台下去的楼梯口）**\n（两人下楼。在楼梯口分别。Julian往自己trailer方向走，Lucian往停车场走。走了几步Julian停下没回头——）\n**Julian（背对着）**: \"Lucian.\"（全季第一次Julian主动喊Lucian全名，不是\"Hey\"不是沉默。）\nLucian停步。\nJulian: \"Good night.\"\nLucian（停顿，声音里有一点笑意）: \"Good night, Jules.\"\n（这一次Julian没说\"Don't call me that\"。）\n\n**【自由输入窗口3】（建议4-6轮）**\n- 你为什么主动喊他名字？\n- 他喊你Jules你这次为什么没反驳？\n- 你要回trailer还是跟他去喝点什么？\n- LLM参考：回到trailer发现他那条围巾折得整整齐齐放在枕头上（Miles放的？），你拿起来闻了一下，然后立刻塞回柜子里\n\n**Ember +4 ／ Sparks +6**\n\n---\n\n**第六章完。累计：Ember 192 ／ Sparks 356 ／ Buzz 76。**\n**解锁MEMORY：Confrontation｜折角对质；The Scar｜左肩故事；07/07｜双号座位。**\n**彩蛋10旧伤故事深化；彩蛋12座位号埋入。信任危机渡过但暗伤留痕。**\n\n\n---\n\n# 【第三幕 · 确认】\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_09_01",
+      "chapter": 9,
+      "title": "INVITATION｜Text 邀请短信",
+      "bg": "BG_012",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_012⟧\n\n**时间**：NYE 18:00 ｜ **BG：（Julian公寓）**\n（Julian在公寓穿衣服准备去Walt家跨年party。手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。Julian私人短信里多了一条，来自Lucian，三小时前发的：\"You coming tonight?\" 只有三个字。Julian盯着看了二十秒，回：\"Maybe.\" 十秒后Lucian回：\"See you there.\"）\n**Ember +2 ／ Sparks +2**\n\n---\n\n\n⟦MG|two_suns_09_1⟧\n\n",
+      "games": [
+        "two_suns_09_1"
+      ]
+    },
+    {
+      "id": "SCN_09_02",
+      "chapter": 9,
+      "title": "THE PARTY｜Walt's House 跨年派对",
+      "bg": "BG_021",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。两人隔着整个露台对视了一秒，都没走过去。"
+        ],
+        [
+          "n",
+          "接下来两个小时两人没说一句话。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n\n**时间**：21:00–23:30 ｜ **BG：NYE Rooftop（Walt家Malibu别墅顶楼露台）**\n【CG 1】\n（Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。Julian到了之后在人群里找Lucian——他靠在露台最远端栏杆边，在抽烟，身边围了几个制片人但他没怎么说话，只是看着海。两人隔着整个露台对视了一秒，都没走过去。）\n（接下来两个小时两人没说一句话。各自应酬，各自喝酒，但Julian的注意力永远在露台那头那个角落。Lucian也是——有人跟Julian说话凑太近时，Lucian会抬头看一眼，但不干预。）\n\n**【吃醋互动锚点（LLM驱动）】**：一个年轻男演员（Ch3搭戏的新人）过来跟Julian搭话，手搭在Julian胳膊上笑得灿烂。Julian礼貌应对但没刻意躲。露台那头Lucian摁灭了烟头，对身边制片人说了句Excuse me，开始往这边走——但走了一半停住，转而去了吧台倒了两杯酒。他没走到Julian这边来，但他出现在了Julian视野范围内（吃醋行为模式：出现但不打断）。Julian注意到了，嘴角动了一下，跟那个新人保持了半步距离。\n\n**Sparks +8 ／ Tension +1**\n\n---\n\n\n⟦MG|two_suns_09_2⟧\n\n",
+      "games": [
+        "two_suns_09_2"
+      ]
+    },
+    {
+      "id": "SCN_09_03",
+      "chapter": 9,
+      "title": "EMPTY CHAIR｜Balcony Chair 空椅",
+      "bg": "BG_021",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "两分钟后Lucian走过来，在另一把椅子坐下。没问\"Anyone sitting here\"，直接坐。"
+        ],
+        [
+          "n",
+          "两人并肩坐，看着海，谁都没说话。他记住了。"
+        ],
+        [
+          "Lucian",
+          "Too many people. 人太多了。"
+        ],
+        [
+          "Lucian",
+          "Guess I wanted to see someone. 大概是想见某个人。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n\n**时间**：23:40 ｜ **BG：NYE Rooftop（露台角落）**\n【CG 2】\n（Julian去露台角落透气——那里有两把空椅子，他坐了一把。两分钟后Lucian走过来，在另一把椅子坐下。没问\"Anyone sitting here\"，直接坐。两人并肩坐，看着海，谁都没说话。中间放着Lucian刚才从吧台拿的两杯Scotch——他给Julian也拿了一杯。Julian端起来喝了一口，是他喝的牌子。他记住了。）\n\n**高光台词锚点**：\n- Julian（看着海）: \"Crowded.\" / **\"人真多。\"**\n- Lucian: \"Too many people.\" / **\"人太多了。\"**\n- Julian: \"Then why come?\" / **\"那你为什么来？\"**\n- Lucian（转头看他）: \"Guess I wanted to see someone.\" / **\"大概是想见某个人。\"**\n（Julian没接话，但喝了一口酒，耳尖红了。）\n\n**Ember +8 ／ Sparks +10**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_10_01",
+      "chapter": 10,
+      "title": "FIREWORKS｜Countdown 倒计时烟花",
+      "bg": "BG_021",
+      "cg": [
+        "CG_003"
+      ],
+      "lines": [
+        [
+          "n",
+          "倒计时开始。倒数到1时全场欢呼，烟花在海上炸开。"
+        ],
+        [
+          "n",
+          "光忽明忽暗照亮两人的脸——距离一米。烟花炸开的声音里没有人说话。"
+        ],
+        [
+          "n",
+          "谁都没走过去。谁都没碰对方。"
+        ],
+        [
+          "n",
+          "但三秒的对视比任何接触都重。"
+        ],
+        [
+          "n",
+          "新年到了。人群在拥抱欢呼。"
+        ],
+        [
+          "n",
+          "两人站在露台角落各自端着酒，对视。碰杯。"
+        ],
+        [
+          "n",
+          "没说\"Happy New Year\"。碰杯声代替了一切。"
+        ],
+        [
+          "Lucian",
+          "Happy new year, Jules."
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n⟦CG|CG_003⟧\n\n**时间**：23:59–00:05 ｜ **BG：NYE Rooftop** ｜ **【BGM：暗号回声】**\n【CG 3】\n（倒计时开始。全场一起喊10-9-8……Julian和Lucian都站起来但没往人群靠。倒数到1时全场欢呼，烟花在海上炸开。光忽明忽暗照亮两人的脸——距离一米。Lucian在烟花亮的瞬间看着Julian。Julian也在看他。烟花炸开的声音里没有人说话。谁都没走过去。谁都没碰对方。但三秒的对视比任何接触都重。）\n（新年到了。人群在拥抱欢呼。两人站在露台角落各自端着酒，对视。最后是Lucian先举起酒杯，Julian也举。碰杯。没说\"Happy New Year\"。碰杯声代替了一切。）\n\n**高光碰杯时刻台词**（碰杯后，几乎耳语）：\n- Lucian: \"Happy new year, Jules.\"\n- Julian（停顿，声音很轻）: \"Happy new year, Lu.\"（第二次他喊Lucian的昵称\"Lu\"。Lucian表情有一瞬间的震动——除了他母亲没人叫他Lu。）\n\n**Ember +10 ／ Sparks +12**\n📸 解锁照片：📸「Fireworks」——烟花在海上炸开，两人隔一米碰杯，光照在脸上。\n\n---\n\n\n⟦MG|two_suns_10_1⟧\n\n",
+      "games": [
+        "two_suns_10_1"
+      ]
+    },
+    {
+      "id": "SCN_10_02",
+      "chapter": 10,
+      "title": "THE BET｜New Year Bet 跨年赌约（Ch12收账）",
+      "bg": "BG_021",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "人群散了些。两人靠在栏杆上。"
+        ],
+        [
+          "Lucian",
+          "Bet. 打赌。"
+        ],
+        [
+          "Lucian",
+          "Whoever texts first this year loses. 今年谁先发消息谁输。"
+        ],
+        [
+          "Lucian",
+          "Owes the other one an answer. Any question. No lying. 欠对方一个回答。任何问题。"
+        ],
+        [
+          "Lucian",
+          "不许撒谎。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n\n**时间**：00:30 ｜ **BG：NYE Rooftop（人少了，角落）**\n（人群散了些。两人靠在栏杆上。Lucian点了一根烟——这是Julian第二次见他抽烟。）\n\n**GAME 1｜打赌：谁先发消息谁输**\n- **阶段一·定注**：\n  - Lucian（吐烟）: \"Bet.\" / **\"打赌。\"**\n  - Julian: \"What kind?\" / **\"赌什么？\"**\n  - Lucian: \"Whoever texts first this year loses.\" / **\"今年谁先发消息谁输。\"**\n  - Julian: \"Loses what?\" / **\"输了怎样？\"**\n  - Lucian: \"Owes the other one an answer. Any question. No lying.\" / **\"欠对方一个回答。任何问题。不许撒谎。\"**\n  - Julian（伸手）: \"Deal.\" / **\"成交。\"**\n  - 两人握手——第一次正式握手。Lucian的手很暖，指节有修跑车留下的疤。握了三秒松开。\n\n- **阶段二·反常手**：\n  Lucian本可以不打这个赌——他是老板，没必要。但他打了。这意味着他想给自己一个理由——如果Julian先找他，那他就有理由回应；如果不先找，他也可以用\"不认输\"来克制自己。Julian也知道这一点——但他还是握了手。\n\n- **阶段三·收账（伏笔→Ch12 GAME 1）**：\n  一整年的赌约。谁都不先联系。这个赌约将在Ch12终章收账——两人都没输，也都赢了。\n\n**Ember +4 ／ Sparks +6 ／ Trust +2**\n\n---\n\n\n⟦MG|two_suns_10_2⟧\n\n",
+      "games": [
+        "two_suns_10_2"
+      ]
+    },
+    {
+      "id": "SCN_10_03",
+      "chapter": 10,
+      "title": "MOTHER'S DAY｜Mother's Death 母亲忌日",
+      "bg": "BG_021",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "大部分人散了。Walt过来递了最后一轮酒，说了句\"You kids behave\"就下去找他太太了。"
+        ],
+        [
+          "n",
+          "露台只剩两人。Lucian已经抽了第二根烟。"
+        ],
+        [
+          "n",
+          "他突然说了句——"
+        ],
+        [
+          "Lucian",
+          "Today's the day she died. 今天是她忌日。"
+        ],
+        [
+          "Lucian",
+          "Five years. 五年了。"
+        ],
+        [
+          "Lucian",
+          "That's why I didn't want to be alone. 所以我不想一个人待着。"
+        ],
+        [
+          "n",
+          "他没说\"I'm here for you\"那种话。他只是把自己椅上搭的那条——Lucian之前给他的羊绒围巾——拿起来，搭在Lucian肩上。"
+        ],
+        [
+          "n",
+          "Lucian没拒绝。两人就这么坐着直到天快亮。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n\n**时间**：02:00 ｜ **BG：NYE Rooftop（只剩两人和Walt）**\n【CG 4】\n（大部分人散了。Walt过来递了最后一轮酒，说了句\"You kids behave\"就下去找他太太了。露台只剩两人。Lucian已经抽了第二根烟。他突然说了句——）\n\n**关键高光台词（Lucian脆弱时刻）**：\n- Lucian（声音比平时低）: \"Today's the day she died.\" / **\"今天是她忌日。\"**\n- Julian（停顿，没问\"谁\"——他知道是母亲，Lucian以前采访提过）: \"I'm sorry.\" / **\"节哀。\"**\n- Lucian: \"Five years.\" / **\"五年了。\"**\n- Julian: \"That's why you came tonight?\" / **\"所以你今晚来了？\"**\n- Lucian: \"That's why I didn't want to be alone.\" / **\"所以我不想一个人待着。\"**\n（Julian什么都没说。他没说\"I'm here for you\"那种话。他只是把自己椅上搭的那条——Lucian之前给他的羊绒围巾——拿起来，搭在Lucian肩上。Lucian没拒绝。两人就这么坐着直到天快亮。）\n（这是Julian第一次主动给Lucian照顾——不是借毛巾不是递水，是盖围巾。）\n\n**Ember +8 ／ Trust +4 ／ Vulnerability+1**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_10_04",
+      "chapter": 10,
+      "title": "GOING HOME｜Separate Cars 各自回家",
+      "bg": "BG_022",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "天亮前两人离开。各自的车在车道上并排停着。"
+        ],
+        [
+          "Lucian",
+          "The bet starts now. 赌约现在开始。"
+        ],
+        [
+          "Lucian",
+          "You either. 你也是。"
+        ],
+        [
+          "n",
+          "两人各自上车开走。方向相反。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_022⟧\n\n**时间**：05:00 ｜ **BG：（Walt家车道）**\n（天亮前两人离开。各自的车在车道上并排停着。Julian要上Porsche时Lucian叫住他——）\n**Lucian**: \"The bet starts now.\" / **\"赌约现在开始。\"**\n**Julian（在车门边回头）**: \"Don't lose.\" / **\"别输。\"**\n**Lucian（嘴角微动）**: \"You either.\" / **\"你也是。\"**\n（两人各自上车开走。方向相反。但Julian在后视镜里看了一眼他的车灯。）\n\n**【自由输入窗口2-3】（建议5-7轮）**\n- 你会不会忍不住先发消息？\n- 你知道他母亲忌日这件事改变了什么？\n- 你回家后会调表吗？（提示：表还是慢12分钟）\n- LLM参考：回到家坐在床边，手机编辑框里打了\"Thanks for tonight\"删了，又打\"Take care of your shoulder\"删了，最后锁手机。但他没关机，等了一整夜。\n\n**Sparks +4**\n\n---\n\n**第七章完。累计：Ember 224 ／ Sparks 414 ／ Buzz 84。**\n**解锁MEMORY：The Bet｜跨年赌约；Fireworks｜烟花对视；His Mother｜母亲忌日。**\n**全季赌约埋入Ch12收账。Lucian脆弱面第一次主动暴露。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_11_01",
+      "chapter": 11,
+      "title": "FIRST CUT｜First Cut Screening 初剪放映",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "初剪内部放映。剧组核心人员。"
+        ],
+        [
+          "n",
+          "灯暗了。两人肩膀之间隔五厘米。"
+        ],
+        [
+          "n",
+          "Walt在前面说了句\"No talking\"就开映。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：二月 19:00 ｜ **BG：Theater Seats（小型放映厅）** ｜ **【BGM：银幕雨景】**\n【CG 1】\n（初剪内部放映。剧组核心人员。Julian到得早坐第7排07号（他习惯的位置）。灯暗了。Lucian晚到——他在Julian旁边那个空位坐下，不是隔过道那个，是紧挨着的那个。Julian没看他但也没换位置。两人肩膀之间隔五厘米。Walt在前面说了句\"No talking\"就开映。）\n**Tension +2 ／ Sparks +4**\n\n---\n\n\n⟦MG|two_suns_11_1⟧\n\n",
+      "games": [
+        "two_suns_11_1"
+      ]
+    },
+    {
+      "id": "SCN_11_02",
+      "chapter": 11,
+      "title": "ON SCREEN｜The Kiss 银幕吻戏",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "他自己也是。大银幕上的两个脸距离极近，呼吸可闻。"
+        ],
+        [
+          "n",
+          "放映厅里没人出声。他感觉到Lucian转头看了他一眼。"
+        ],
+        [
+          "n",
+          "他没回看。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：放映至45分钟 ｜ **BG：Theater Seats（暗场）**\n【CG 2】\n（银幕放到关键戏——Julian和Lucian角色之间的那个\"almost kiss\"镜头（不是Take Six，是剧本里的情绪临界点，没碰到但张力拉满）。暗场里Julian感觉Lucian的身体微微绷紧。他自己也是。大银幕上的两个脸距离极近，呼吸可闻。放映厅里没人出声。Julian下意识吞了一下口水——声音在安静里格外响。他感觉到Lucian转头看了他一眼。他没回看。）\n**Sparks +8 ／ Tension +2**\n\n---\n\n\n⟦MG|two_suns_11_2⟧\n\n",
+      "games": [
+        "two_suns_11_2"
+      ]
+    },
+    {
+      "id": "SCN_11_03",
+      "chapter": 11,
+      "title": "TWO KNOTS IN THE DARK｜Armrest 黑暗扶手两下（核心确认场）",
+      "bg": "BG_018",
+      "cg": [
+        "CG_004"
+      ],
+      "lines": [
+        [
+          "n",
+          "银幕放到安静的独白段，音乐极轻。他犹豫了很久——在黑暗里，在没人看得见的地方，他伸出食指，在两人之间的共用扶手上，轻轻敲了两下。"
+        ],
+        [
+          "n",
+          "一秒。两秒。"
+        ],
+        [
+          "n",
+          "三秒。他感觉Lucian的手移动了——不是碰他，是在扶手上他手指旁边，回了两下。"
+        ],
+        [
+          "n",
+          "不重，不轻，刚好是回应的力度。整场放映剩下的时间他们都没动，没再敲，没说话，也没收回手。"
+        ],
+        [
+          "n",
+          "——这是全季最安静也最重的确认。不是表白，不是吻，是黑暗里扶手旁的两下轻敲和三厘米距离。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n⟦CG|CG_004⟧\n\n**时间**：放映至1小时10分钟 ｜ **BG：Theater Seats** ｜ **【BGM：暗号回声（极轻）】**\n【CG 3】\n（银幕放到安静的独白段，音乐极轻。Julian的手放在自己扶手上。他犹豫了很久——在黑暗里，在没人看得见的地方，他伸出食指，在两人之间的共用扶手上，轻轻敲了两下。一秒。两秒。三秒。他感觉Lucian的手移动了——不是碰他，是在扶手上他手指旁边，回了两下。不重，不轻，刚好是回应的力度。Julian没转头，Lucian也没转头。两人看着银幕，但Julian的手指留在扶手上，Lucian的手指就在他手指旁边三厘米处。整场放映剩下的时间他们都没动，没再敲，没说话，也没收回手。）\n（——这是全季最安静也最重的确认。不是表白，不是吻，是黑暗里扶手旁的两下轻敲和三厘米距离。）\n\n**Ember +12 ／ Sparks +18 ／ Trust +4**\n**亲密L3.5**：黑暗扶手（没有触碰，但距离比触碰更近）\n📸 解锁照片：📸「Dark Armrest」——暗场银幕光下，两人手在扶手上相距三厘米。\n\n**【自由输入窗口1】（建议5-7轮）**\n- 敲完两下你心跳多快？\n- 他回了两下你什么感觉？\n- 你要不要再靠近一厘米碰他手指？\n- 银幕上放什么你已经看不进去了，对吗？\n- LLM驱动Julian：手指几乎要碰到但停住——不是因为不敢，是因为三厘米刚刚好，不需要更近了\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_11_04",
+      "chapter": 11,
+      "title": "LIGHTS UP｜Post-Screening 灯亮之后",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "灯亮。两人同时收回手，像商量好的一样自然。"
+        ],
+        [
+          "n",
+          "Walt在前面问感想，大家开始讨论。谁都没提刚才那两下。"
+        ],
+        [
+          "n",
+          "Miles看了他一眼没说话。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：21:30 ｜ **BG：Theater Seats（灯亮）**\n（灯亮。两人同时收回手，像商量好的一样自然。Walt在前面问感想，大家开始讨论。Lucian站起来和Felix说话，Julian和Miles说话。谁都没提刚才那两下。但Julian端水杯时手有点抖。Miles看了他一眼没说话。）\n**Ember +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_11_05",
+      "chapter": 11,
+      "title": "FLOWERS REVEAL｜Empty Basket Truth 空花篮真相（彩蛋5回收）",
+      "bg": "BG_023",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "散场。但他明白了：那天的空花篮是Lucian送的。"
+        ],
+        [
+          "n",
+          "他送了花，但因为不能署名，他让人把花撤了只留了篮子——他觉得没有署名的花不如不送。Miles来找他时他只说了句\"Let's go\"。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_023⟧\n\n**时间**：散场后 22:00 ｜ **BG：（放映厅外走廊）**\n【CG 4】\n（散场。Julian在走廊撞见Lucian的助理Ellis在打电话——\"Yes, he sent the flowers to the stage door that night. No, he told me to take them back before anyone saw. He said if they couldn't have a name on the card, there shouldn't be flowers.\" 电话挂了Ellis转头看见Julian——脸白了。Julian什么都没说。但他明白了：那天的空花篮是Lucian送的。他送了花，但因为不能署名，他让人把花撤了只留了篮子——他觉得没有署名的花不如不送。Julian站在走廊里很久。Miles来找他时他只说了句\"Let's go\"。）\n（——**彩蛋5回收**：空花篮真相。花是Lucian送的，撤花也是他做的。笨拙又克制的关心。）\n\n**Ember +6 ／ Trust +4 ／ Sparks +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_11_06",
+      "chapter": 11,
+      "title": "CILANTRO REVEAL｜Cilantro Truth 香菜真相（彩蛋9回收）",
+      "bg": "BG_024",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "after party在餐厅。他抬头看向长桌另一头——Lucian在和Walt说话没看他。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_024⟧\n\n**时间**：22:30 ｜ **BG：（after party餐厅）** ｜ **【BGM：爵士黑胶】**\n（after party在餐厅。Julian入座，面前的沙拉——没有cilantro。他抬头看catering区方向——主管Rosa笑着朝Lucian那边点了下头：\"Mr. Sterling said no cilantro anywhere near your table. Allergic, he said.\" Julian：\"I'm not allergic.\" Rosa愣了：\"He said you hated it with a passion.\" Julian没说话。他抬头看向长桌另一头——Lucian在和Walt说话没看他。但他右手指在桌沿轻轻敲了两下（背对着Julian，像是不经意）。Julian在自己这边回了两下。）\n（——**彩蛋9回收**：香菜。Lucian不仅记住了，还以\"过敏\"为由给全桌都去掉了cilantro。笨拙到可爱的保护型关心。）\n\n**Ember +4 ／ Sparks +6 ／ Amusement+1**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_11_07",
+      "chapter": 11,
+      "title": "FIREWORKS ROOFTOP｜After Party Rooftop after party天台隔空两下",
+      "bg": "BG_021",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "整个天台只有他一个人——他以为。远处城市夜景好看，有零星烟花（某家私人party在放）。"
+        ],
+        [
+          "n",
+          "他靠在栏杆上给妈妈打电话——说了五分钟德语挂掉。转身时发现天台另一端有个人影——Lucian。"
+        ],
+        [
+          "n",
+          "两人隔着整个天台。谁都没走过去。"
+        ],
+        [
+          "n",
+          "三秒后天台那头Lucian也抬起手，回了两下。烟花在两人之间的天空炸开。"
+        ],
+        [
+          "n",
+          "谁都没走过去。但这一次，隔着整个天台的距离，他们都笑了。"
+        ],
+        [
+          "n",
+          "——暗号升级为跨空间语言。不需要靠近，不需要说话，两下就够了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_021⟧\n\n**时间**：00:00 ｜ **BG：NYE Rooftop（餐厅顶楼，能看到远处Hollywood Hills）**\n【CG 5】\n（after party散场前Julian上天台透气。整个天台只有他一个人——他以为。远处城市夜景好看，有零星烟花（某家私人party在放）。他靠在栏杆上给妈妈打电话——说了五分钟德语挂掉。转身时发现天台另一端有个人影——Lucian。两人隔着整个天台。谁都没走过去。Julian抬起手，在空气里敲了两下（隔空）。三秒后天台那头Lucian也抬起手，回了两下。烟花在两人之间的天空炸开。谁都没走过去。但这一次，隔着整个天台的距离，他们都笑了。）\n（——暗号升级为跨空间语言。不需要靠近，不需要说话，两下就够了。）\n\n**【自由输入窗口2-3】（建议5-7轮）**\n- 隔空敲完两下你会不会走过去？\n- 你知道花篮和香菜的真相后想对他说什么？\n- 赌约在，你不能主动发消息，但你能在这里走过去算不算违规？\n- LLM参考：不走过去，也不走开。就靠在栏杆上，和他隔着整个天台，看完那波烟花再下去。\n\n**Ember +4 ／ Sparks +6**\n\n---\n\n**第八章完。累计：Ember 262 ／ Sparks 484 ／ Buzz 94。**\n**解锁MEMORY：Dark Armrest｜黑暗扶手；The Flowers｜花篮真相；Cilantro｜香菜真相。**\n**彩蛋5、彩蛋9回收完成。黑暗扶手完成全季最安静的情感确认。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_12_01",
+      "chapter": 12,
+      "title": "PRESS LINE｜Press Junket 媒体群访",
+      "bg": "BG_025",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "press junket。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_025⟧\n\n**时间**：三月 press day 10:00 ｜ **BG：Premiere Red Carpet（press room）**\n（press junket。Julian和Lucian分开受访。Julian这边的问题从片子开始逐渐跑偏——记者开始问\"Are you seeing anyone?\"\"What's your type?\"\"You and Lucian Sterling have a lot of chemistry on screen, is that just acting?\" Julian用标准公关回答应对：\"I'm here to talk about the film.\"\"We're both professionals.\"但记者不依不饶。）\n**Buzz +6（开始升温）**\n\n---\n\n\n⟦MG|two_suns_12_1⟧\n\n",
+      "games": [
+        "two_suns_12_1"
+      ]
+    },
+    {
+      "id": "SCN_12_02",
+      "chapter": 12,
+      "title": "ESCALATION｜The Question 升级逼问",
+      "bg": "BG_025",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "下午群访。八卦专栏记者Dennis Kohl直接问了——"
+        ],
+        [
+          "n",
+          "全场静了。Miles在后面脸色变了准备冲上来。"
+        ],
+        [
+          "n",
+          "全场哗然。快门声炸了。"
+        ],
+        [
+          "n",
+          "他在公开场合第一次完整说出\"Lucian Sterling\"全名——不是\"Sterling\"不是\"him\"不是\"my co-star\"，是全名。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_025⟧\n\n**时间**：14:00 ｜ **BG：Premiere Red Carpet（群访区）** ｜ **【BGM：闪光灯海（最高压）】**\n【CG 1】\n（下午群访。八卦专栏记者Dennis Kohl直接问了——）\n**Dennis Kohl**: \"Julian, there are rumors you and Lucian Sterling are more than co-stars. Care to comment? Are you gay?\" / **\"传闻说你和Lucian Sterling不止是同事。你是gay吗？\"**\n（全场静了。镜头对准Julian。Miles在后面脸色变了准备冲上来。Julian拿着话筒，沉默三秒。他看见远处Lucian正在另一个采访区——Lucian也听见了，转头看向这边，表情冷硬，准备走过来挡在Julian前面。）\n（Julian没有等Lucian过来。）\n\n\n**关键高光台词（全季Julian高光时刻·破防）**：\n- Julian（看着Dennis Kohl，声音平稳但有力）: \"I don't answer questions about my personal life. But I'll say this—Lucian Sterling is the best actor I've ever worked with. And any person who would reduce a performance like his to gossip doesn't deserve to be in this room.\" / **\"我不回答私人问题。但我要说——Lucian Sterling是我合作过最好的演员。任何把这种表演矮化成八卦的人，不配待在这个房间。\"**\n（全场哗然。快门声炸了。他在公开场合第一次完整说出\"Lucian Sterling\"全名——不是\"Sterling\"不是\"him\"不是\"my co-star\"，是全名。）\n（远处Lucian停下脚步，看着Julian的方向，表情变化——不是感动，是某种更深的东西。他没走过来，因为他知道Julian不需要他救。）\n\n**高光台词后续**：\n- Julian放下话筒，对公关说\"I'm done here.\" 直接离场。\n- **数值** Ember +10 ／ Sparks +10 ／ Buzz +12（热榜爆炸）／ Agency +4 ／ Trust +3\n\n📸 解锁照片：📸「His Name」——Julian拿着话筒面对镜头，眼神冷硬，背景里Lucian在远处停下脚步看着他。\n\n---\n\n\n⟦MG|two_suns_12_2⟧\n\n",
+      "games": [
+        "two_suns_12_2"
+      ]
+    },
+    {
+      "id": "SCN_12_03",
+      "chapter": 12,
+      "title": "AFTERMATH｜Backstage 后台",
+      "bg": "BG_023",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "媒体群访刚结束，后台还听得见记者追问性向的余声。采访提纲和已经录下的公开发言放在一旁，接下来的工作回应与私人界线都还可以说清。"
+        ],
+        [
+          "Lucian",
+          "你要先把下一轮采访的边界列出来，还是先让我把刚才的话解释完？"
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势",
+          "intent": "强势",
+          "stats": {
+            "Agency": 2.0,
+            "Ember": 2.0
+          },
+          "source": "- Julian（擦身而过）: \"Don't look at me like that.\" / **\"别用那种眼神看我。\"**\n- Lucian: \"Like what?\" / **\"什么眼神？\"**\n- Julian: \"Like I needed saving.\" / **\"像我需要被救。\"**\n- Lucian（停顿）: \"I know you don't.\" / **\"我知道你不需要。\"**\n- **数值** Agency +2 ／ Ember +2\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗",
+          "intent": "挑逗",
+          "stats": {
+            "Sparks": 14.0,
+            "Ember": 4.0
+          },
+          "source": "- Julian（在他面前停步）: \"Did I say your name right?\" / **\"你名字我念对了吗？\"**\n- Lucian（声音低）: \"You've never said it before.\" / **\"你以前从没说过。\"**\n- Julian: \"Figured it was about time.\" / **\"差不多该说了。\"**\n- **数值** Sparks +14 ／ Ember +4\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑",
+          "intent": "玩笑",
+          "stats": {
+            "Trust": 3.0,
+            "Ember": 2.0
+          },
+          "source": "- Julian: \"Relax, I didn't out us. I just said you were a decent actor.\" / **\"放松，我没官宣咱俩。我只说你演得还行。\"**\n- Lucian（嘴角微动）: \"Decent?\" / **\"还行？\"**\n- Julian: \"Don't let it go to your head.\" / **\"别飘。\"**\n- **数值** Trust +3 ／ Ember +2\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真",
+          "intent": "两人对视三秒。Miles在远处假装看手机。",
+          "stats": {
+            "Ember": 10.0,
+            "Trust": 4.0
+          },
+          "source": "- Julian（停顿，看着他）: \"I meant what I said.\" / **\"我说的是认真的。\"**\n- Lucian（声音很低）: \"Which part?\" / **\"哪部分？\"**\n- Julian: \"All of it.\" / **\"全部。\"**\n（两人对视三秒。Miles在远处假装看手机。）\n- **数值** Ember +10 ／ Trust +4\n\n---\n\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_023⟧\n\n**时间**：14:20 ｜ **BG：（后台走廊）**\n（Julian走进后台走廊深呼吸。Miles追上来：\"That was either the best or the worst thing you've ever done.\" Julian:\"It was the right thing.\" 拐角处Lucian靠在墙上等他——不知道等了多久。）\n\n**【CHOICE 1｜后台和Lucian第一句话】**\n\n**A｜强势**\n- Julian（擦身而过）: \"Don't look at me like that.\" / **\"别用那种眼神看我。\"**\n- Lucian: \"Like what?\" / **\"什么眼神？\"**\n- Julian: \"Like I needed saving.\" / **\"像我需要被救。\"**\n- Lucian（停顿）: \"I know you don't.\" / **\"我知道你不需要。\"**\n- **数值** Agency +2 ／ Ember +2\n\n**B｜挑逗**\n- Julian（在他面前停步）: \"Did I say your name right?\" / **\"你名字我念对了吗？\"**\n- Lucian（声音低）: \"You've never said it before.\" / **\"你以前从没说过。\"**\n- Julian: \"Figured it was about time.\" / **\"差不多该说了。\"**\n- **数值** Sparks +14 ／ Ember +4\n\n**C｜玩笑**\n- Julian: \"Relax, I didn't out us. I just said you were a decent actor.\" / **\"放松，我没官宣咱俩。我只说你演得还行。\"**\n- Lucian（嘴角微动）: \"Decent?\" / **\"还行？\"**\n- Julian: \"Don't let it go to your head.\" / **\"别飘。\"**\n- **数值** Trust +3 ／ Ember +2\n\n**D｜认真**\n- Julian（停顿，看着他）: \"I meant what I said.\" / **\"我说的是认真的。\"**\n- Lucian（声音很低）: \"Which part?\" / **\"哪部分？\"**\n- Julian: \"All of it.\" / **\"全部。\"**\n（两人对视三秒。Miles在远处假装看手机。）\n- **数值** Ember +10 ／ Trust +4\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_12_04",
+      "chapter": 12,
+      "title": "RED PEN｜Red Pen Loan 红笔借出（彩蛋6深化）",
+      "bg": "BG_003",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "补妆间。Lucian走进来借笔签几个autograph——他的笔没水了。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_003⟧\n\n**时间**：16:00 ｜ **BG：Makeup Mirror（补妆间）**\n【CG 2】\n（补妆间。Julian在翻采访笔记。Lucian走进来借笔签几个autograph——他的笔没水了。Julian没说话，把自己那支红Montblanc递给他。Lucian接过去，用笔的时候停了一下——他认得这支笔，Ch1会议桌上那支，Julian从不离身的那支。他签完名还回来时，笔帽没盖（Julian的习惯是写完立刻盖）。Julian接过来自己盖了，没说什么。）\n（——**彩蛋6深化**：红笔是Julian最私人的物件之一，他把红笔借给Lucian，等于把一点自己给了他。Ch12终章Lucian用这支红笔的笔帽做戒指。）\n**Ember +4 ／ Trust +2 ／ Sparks +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_12_05",
+      "chapter": 12,
+      "title": "HEADLINES｜Social Storm 社交媒体风暴",
+      "bg": "BG_026",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Twitter/Instagram/TikTok全部在剪他那句话的clip。Miles在打电话跟Ruth Calloway的crisis team。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_026⟧\n\n**时间**：18:00 ｜ **BG：（Julian车里）**\n（Julian上车。手机震得停不下来——热榜爆了：`#JulianVossLucianSterling` #1。Twitter/Instagram/TikTok全部在剪他那句话的clip。Miles在打电话跟Ruth Calloway的crisis team。）\n\n**SOCIAL 1｜舆论风暴**\n- 热评1：\"Did he just indirectly confirm???\"\n- 热评2：\"That voice when he said 'Lucian Sterling'—that man is NOT just acting.\"\n- 热评3：\"Sterling's face in the background. HE WAS WATCHING HIM.\"\n- ✅ 默认：不看手机让Miles处理\n- 🔓 解锁热评\"Lucian Sterling just liked Julian's comment\"（解锁Buzz+8）\n- 📢 发一条模糊的Instagram story（黑白片场still，caption \"Work.\"）（Buzz+10但降温）\n- 🎁 截图那个说\"HE WAS WATCHING HIM\"的评论发给谁（Miles？Lucian？不发给任何人）（Ember+4）\n\n**Buzz +6（SOCIAL累计+12）**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_12_06",
+      "chapter": 12,
+      "title": "PARKING LOT 2｜Paparazzi 狗仔车库围堵",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Lucian踩油门开出去，把狗仔甩在后面。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：20:00 ｜ **BG：Parking Garage B3（出口被狗仔堵）**\n【CG 3】\n（Julian从后门出去——B3出口被狗仔堵了。十几个人举着相机喊\"Julian! Are you dating Lucian Sterling?\"\"Julian over here!\"Julian被围在车边寸步难行，闪光灯晃得眼睛疼。就在这时一辆Mustang从斜后方开过来挡在Julian和狗仔之间——是Lucian。他摇下车窗对Julian喊：\"Get in.\" / **\"上车。\"**Julian没犹豫，拉开副驾门上了车。Lucian踩油门开出去，把狗仔甩在后面。）\n**高光台词**：Julian（系安全带）: \"I could've handled that.\" Lucian（看后视镜）: \"I know. But you didn't have to.\" / **\"我知道。但你没必要。\"**\n**Ember +6 ／ Trust +3 ／ Sparks +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_12_07",
+      "chapter": 12,
+      "title": "STEERING WHEEL｜Two Knocks Driving 方向盘两下",
+      "bg": "BG_027",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "车里没放音乐，只有引擎声。两人没怎么说话。"
+        ],
+        [
+          "n",
+          "沉默了一会儿。Lucian一手握方向盘，另一只手在方向盘上敲了两下——不客气。"
+        ],
+        [
+          "Lucian",
+          "Yeah?"
+        ],
+        [
+          "Lucian",
+          "Anytime. 随时。"
+        ],
+        [
+          "n",
+          "他上楼后在窗边看了一眼——Lucian的车没立刻开走，在楼下停了三分钟才走。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_027⟧\n\n**时间**：20:40 ｜ **BG：（Mustang车内，夜路）** ｜ **【BGM：暗号回声（车轮声做底）】**\n【CG 4】\n（Lucian开车送Julian回家。车里没放音乐，只有引擎声。两人没怎么说话。开到Julian公寓楼下，Julian没立刻下车。沉默了一会儿。Julian手指在车门把手上敲了两下——谢谢。Lucian一手握方向盘，另一只手在方向盘上敲了两下——不客气。Julian下车前说了句——）\n\n**高光台词（车边告别）**：\n- Julian（在车门口）: \"Lucian.\"\n- Lucian: \"Yeah?\"\n- Julian: \"Thanks. For the ride.\" / **\"谢了。送我回来。\"**\n- Lucian（看着前方，没看他）: \"Anytime.\" / **\"随时。\"**\n（Julian关车门上楼。他上楼后在窗边看了一眼——Lucian的车没立刻开走，在楼下停了三分钟才走。）\n\n**【自由输入窗口2-3】（建议5-7轮）**\n- 你上楼后会不会给他发消息（赌约在）？\n- 你今天说了他全名，你后悔吗？\n- 狗仔围堵时他开车过来你第一反应是什么？\n- 你知道他在楼下停了三分钟才走吗？你会在窗边偷看吗？\n- LLM参考：不发消息（赌约），但在窗边站着看车尾灯消失才去洗澡。洗澡时发现自己口袋里有什么——是Lucian签完名后偷偷塞进去的一张小纸条，写着\"You were incredible today.\"没有署名，但字是他的。Julian把纸条夹在剧本7-04页里。\n\n**Ember +4 ／ Sparks +6**\n\n---\n\n**第九章完（第一部分完结章·破防章）。累计：Ember 298 ／ Sparks 544 ／ Buzz 118。**\n**解锁MEMORY：His Name｜他的全名；Red Pen｜红笔借出；The Drive｜他的车。**\n**彩蛋6红笔深化（为终章戒指铺垫）。第一幕-第三幕（入局-越界-确认）完成。进入第四幕高光章Ch10首映礼。**\n\n\n---\n\n# 【第四幕 · 抉择】\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_13_01",
+      "chapter": 13,
+      "title": "RED CARPET ARRIVAL｜Arrival 红毯入场",
+      "bg": "BG_025",
+      "cg": [
+        "CG_005"
+      ],
+      "lines": [
+        [
+          "n",
+          "《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。"
+        ],
+        [
+          "n",
+          "他下车时闪光灯炸成白海。人群喊他名字。"
+        ],
+        [
+          "n",
+          "他走红毯签名、摆拍。走到一半停下——红毯那头Lucian刚到。"
+        ],
+        [
+          "n",
+          "他穿黑色Brioni三件套，第二颗扣子。两人在红毯中段\"偶遇\"——按公关安排应该并排走最后一段。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_025⟧\n⟦CG|CG_005⟧\n\n**时间**：19:00 ｜ **BG：Premiere Red Carpet（Dolby Theatre）** ｜ **【BGM：闪光灯海】**\n【CG 1】\n（《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。Julian坐车到——深灰Tom Ford定制西装，腕上Omega（没调，还是慢12分钟），红笔在西装内袋。他下车时闪光灯炸成白海。人群喊他名字。他走红毯签名、摆拍。走到一半停下——红毯那头Lucian刚到。他穿黑色Brioni三件套，第二颗扣子。两人在红毯中段\"偶遇\"——按公关安排应该并排走最后一段。）\n\n**高光时刻**：两人对视一秒。Julian伸出手——Lucian握了。快门声震耳欲聋。两人松手后自然地并排走（不是Julian退半步，不是Lucian站高台阶——两人并排），距离刚好。大屏海报上两个名字一上一下，但红毯上两人是并排的。\n**【埋彩蛋4·回收起点】**：Julian走红毯时低头看了一眼表——还是慢12分钟。\n\n**Ember +4 ／ Sparks +6 ／ Buzz +8**\n\n---\n\n\n⟦MG|two_suns_13_1⟧\n\n",
+      "games": [
+        "two_suns_13_1"
+      ]
+    },
+    {
+      "id": "SCN_13_02",
+      "chapter": 13,
+      "title": "SEAT 07/07｜Premiere Seats 首映礼座位07/07（彩蛋12回收）",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "入场。Lucian的位置在他旁边07号？"
+        ],
+        [
+          "n",
+          "不对——首映礼座位表上Lucian应该坐第一排嘉宾席。"
+        ],
+        [
+          "Lucian",
+          "I like the view from here better. 这里视野好。"
+        ],
+        [
+          "n",
+          "两人肩膀几乎挨着。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：19:40 ｜ **BG：Theater Seats（Dolby Theatre放映厅）**\n【CG 2】\n（入场。引座员带Julian到第7排——07号。Lucian的位置在他旁边07号？不对——首映礼座位表上Lucian应该坐第一排嘉宾席。但引座员说：\"Mr. Sterling asked to move. He's in 07 next to you.\" Julian转头——Lucian已经在07号座位上坐下，像本来就该在那里。）\n（——**彩蛋12回收**：07/07座位号，从Ch6讨论会到首映礼，始终双号并排。）\n\n**高光台词**：\n- Julian（坐下）: \"You're supposed to be front row.\" / **\"你该坐第一排。\"**\n- Lucian: \"I like the view from here better.\" / **\"这里视野好。\"**\n（Julian没反驳。两人并排坐下，中间扶手——这次Julian主动把扶手抬起来了。两人肩膀几乎挨着。）\n\n**Ember +6 ／ Trust +2 ／ Sparks +6**\n**彩蛋12回收。**\n\n---\n\n\n⟦MG|two_suns_13_2⟧\n\n",
+      "games": [
+        "two_suns_13_2"
+      ]
+    },
+    {
+      "id": "SCN_13_03",
+      "chapter": 13,
+      "title": "TWELVE MINUTES｜Watch Sync 表准了（彩蛋4回收）",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Lucian把自己的旧表转向灯光，表盘同样慢了十二分钟。他停在座位边，留出可以比较两只表的位置。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：20:00（放映即将开始） ｜ **BG：Theater Seats（灯暗）**\n（灯暗了。银幕亮起前最后一秒，Julian又看了一眼表——慢12分钟。他伸手想调，Lucian的手在黑暗中覆盖过来，按住他的手腕——不是阻止，是让他看Lucian自己的表。Lucian的Rolex——也慢12分钟。一直都是。两人在黑暗中对视一眼。Lucian做了个动作——他把自己的表拧了12分钟，调到准确时间。然后他看着Julian，示意他也调。Julian犹豫一秒——拧了表冠。十二年的父亲遗物，慢了十二年的十二分钟，在首映礼这一秒，准了。）\n（——**彩蛋4回收**：表慢12分。不是坏了，是Julian故意停的；Lucian的表也慢12分钟不是巧合——他知道Julian的表慢多少，他故意让自己的表也慢。同步调表=两个人都愿意从过去走出来，走到同一时间里。）\n\n**高光沉默时刻**：两人同时调完表，秒针开始同步走。在黑暗里谁都没说话，但Julian手腕还在Lucian手里。三秒后Lucian松开。银幕亮了。\n\n**Ember +12 ／ Sparks +10 ／ Trust +6**\n📸 解锁照片：📸「Sync」——黑暗中两只旧表并排，秒针同时开始走。\n**彩蛋4回收。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_13_04",
+      "chapter": 13,
+      "title": "TWO KNOTS ACHIEVEMENT｜Two Knocks Achievement 两下暗号成就（彩蛋2回收）",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "银幕放到Take Six那条——雨，长街，两人走向彼此。全场观众都在屏息看。"
+        ],
+        [
+          "n",
+          "他在自己膝上回了两下。然后两人的小指就碰在一起，没再分开，直到那场戏结束。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：放映至中段 ｜ **BG：Theater Seats** ｜ **【BGM：暗号回声（嵌入银幕配乐）】**\n（银幕放到Take Six那条——雨，长街，两人走向彼此。全场观众都在屏息看。Julian的手放在膝盖上。在Lucian角色在银幕上说\"What if we don't stop?\"的瞬间，Julian感觉旁边Lucian的手指轻轻碰了一下他的小指——不是握手，是碰了一下。然后他在Julian膝上敲了两下。Julian没转头看他。他在自己膝上回了两下。然后两人的小指就碰在一起，没再分开，直到那场戏结束。）\n（——**彩蛋2回收·成就「Two Knocks」达成**：两下暗号从Ch2桌沿诞生，走过天台、隔墙、楼梯间、暗场扶手、隔空天台，到今天首映礼，在两千人的放映厅里，两人小指相碰。暗号系统全季闭环。）\n\n**Ember +10 ／ Sparks +18 ／ Trust +4**\n**亲密L4**：小指相碰（两千人面前最隐秘的接触）\n**彩蛋2回收。成就「Two Knocks」解锁。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_13_05",
+      "chapter": 13,
+      "title": "TAKE SIX ON SCREEN｜Take Six on Screen 银幕上的第六条",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "银幕上放到肩窝半秒那段。全场观众倒吸一口气。"
+        ],
+        [
+          "n",
+          "他自己也是。观众席里有人小声\"oh my god\"。"
+        ],
+        [
+          "n",
+          "小指还碰在一起。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：放映至Take Six段 ｜ **BG：Theater Seats**\n（银幕上放到肩窝半秒那段。全场观众倒吸一口气。Julian感觉Lucian的呼吸变了一拍。他自己也是。大银幕上那个半秒被放大到三十英尺高——嘴唇在湿发上方半寸，Julian的手在Lucian左肩。观众席里有人小声\"oh my god\"。Julian和Lucian都没动。小指还碰在一起。）\n**Sparks +6 ／ Tension +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_14_01",
+      "chapter": 14,
+      "title": "INTERMISSION｜Intermission 中场休息",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "灯亮。两人自然分开手，各自起身。"
+        ],
+        [
+          "n",
+          "休息厅里人来人往，大家都在讨论电影。Lucian被投资人拉走。"
+        ],
+        [
+          "n",
+          "Miles过来说\"Your phone's been blowing up\"。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：21:00 ｜ **BG：Theater Seats（休息厅）**\n（灯亮。两人自然分开手，各自起身。休息厅里人来人往，大家都在讨论电影。Lucian被投资人拉走。Julian去吧台喝水。Miles过来说\"Your phone's been blowing up\"。Julian看了一眼——妈妈发了一条短信：\"The boy with the watch. He looks at you like you hung the moon.\" Julian回：\"Mom.\"妈妈回了个wink emoji。）\n**Ember +2**\n\n---\n\n\n⟦MG|two_suns_14_1⟧\n\n",
+      "games": [
+        "two_suns_14_1"
+      ]
+    },
+    {
+      "id": "SCN_14_02",
+      "chapter": 14,
+      "title": "BEHIND THE EAR｜Take Seven 耳侧的手",
+      "bg": "BG_008",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "顶层休息室。一盏台灯。"
+        ],
+        [
+          "n",
+          "门关了，只有两人。"
+        ],
+        [
+          "Lucian",
+          "I want to. 我想。"
+        ],
+        [
+          "Lucian",
+          "Let them. 让他们来。"
+        ],
+        [
+          "Lucian",
+          "I've been careful for five months. 我小心了五个月。"
+        ],
+        [
+          "Lucian",
+          "After that? 五分钟之后呢？"
+        ],
+        [
+          "n",
+          "一秒。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_008⟧\n\n**时间**：20:40（按时间轴应为散场前休息室，此处实际是放映后庆功前） ｜ **BG：Green Room** ｜ **【BGM：耳侧温度】**\n【CG 3】\n（顶层休息室。一盏台灯。Lucian让Julian先进去——有狗仔在堵侧门需要换路。门关了，只有两人。Lucian伸手帮Julian把耳后的碎发别到后面——指尖悬在耳侧一寸，没落。）\n\n**高光台词（耳侧）**：\n- Julian: \"You don't have to do that.\" / **\"你不用动手。\"**\n- Lucian: \"I want to.\" / **\"我想。\"**\n- Julian: \"Someone could walk in.\" / **\"会有人进来。\"**\n- Lucian: \"Let them.\" / **\"让他们来。\"**\n- Julian: \"You're being reckless.\" / **\"你在乱来。\"**\n- Lucian: \"I've been careful for five months.\" / **\"我小心了五个月。\"**\n- Julian: \"Then five more minutes.\" / **\"那就再小心五分钟。\"**\n- Lucian: \"After that?\" / **\"五分钟之后呢？\"**\n- Julian: \"We'll see.\" / **\"再说。\"**\n（Lucian指尖终于落下——在Julian耳后，很轻碰了一下，然后收回。一秒。）\n\n**Sparks +14 ／ Ember +4 ／ Tension +2**\n**亲密L4.5**：耳侧手。\n📸 解锁照片：📸「Behind the Ear」——指腹悬在耳后一寸。\n\n---\n\n\n⟦MG|two_suns_14_2⟧\n\n",
+      "games": [
+        "two_suns_14_2"
+      ]
+    },
+    {
+      "id": "SCN_14_03",
+      "chapter": 14,
+      "title": "SEVENTEEN TAPS｜Seventeen 十七下（暗号变奏）",
+      "bg": "BG_008",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "休息室桌沿两道旧痕——以前有人敲过暗号留下的。两人数了数，两道痕之间有十七下敲击痕迹。"
+        ],
+        [
+          "Lucian",
+          "I'm here. Don't be nervous. 我在。别紧张。"
+        ],
+        [
+          "Lucian",
+          "Tonight needs more. 今晚需要多一点。"
+        ],
+        [
+          "n",
+          "暗号从2→3→17，今晚确实需要更多。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_008⟧\n\n**时间**：21:20 ｜ **BG：Green Room（桌沿）** ｜ **【BGM：暗号回声变奏】**\n（休息室桌沿两道旧痕——以前有人敲过暗号留下的。两人数了数，两道痕之间有十七下敲击痕迹。）\n**高光台词**：\n- Julian: \"Seventeen. What does it mean?\" / **\"十七下。什么意思？\"**\n- Lucian: \"I'm here. Don't be nervous.\" / **\"我在。别紧张。\"**\n- Julian: \"Two knocks isn't enough?\" / **\"两下不够？\"**\n- Lucian: \"Tonight needs more.\" / **\"今晚需要多一点。\"**\n（Lucian在桌沿敲了十七下——轻，慢，最后两下停在Julian面前。暗号从2→3→17，今晚确实需要更多。）\n**Sparks +6 ／ Ember +4**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_14_04",
+      "chapter": 14,
+      "title": "ULTIMATUM｜Backstage 后台最后通牒",
+      "bg": "BG_023",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "后台通道。Felix在转角等，手里拿手机。"
+        ],
+        [
+          "Felix",
+          "Ten minutes. The board wants a statement. About you two. Are you together or not? 十分钟。董事会要声明。"
+        ],
+        [
+          "Felix",
+          "你们在不在一起？"
+        ],
+        [
+          "Miles",
+          "If you deny it, he loses three brand deals."
+        ],
+        [
+          "Felix",
+          "Pick. 选。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_023⟧\n\n**时间**：21:20 ｜ **BG：（后台走廊）** ｜ **【BGM：冷光对峙（重启）】**\n（后台通道。Felix在转角等，手里拿手机。Julian团队、Lucian团队、投资方三拨人在同一个电话会议。）\n**Felix**: \"Ten minutes. The board wants a statement. About you two. Are you together or not?\" / **\"十分钟。董事会要声明。你们在不在一起？\"**\n- Lucian经纪人：\"If you confirm tonight, 'Twin Suns' loses two sponsors.\"\n- Miles：\"If you deny it, he loses three brand deals.\"\n- Felix：\"Pick.\" / **\"选。\"**\n\n**【自由输入窗口1-3】（建议4-6轮）**\n- 三拨人都在等答复，你先看谁？\n- 你想和他先商量还是自己决定？\n- 赞助商、代言、片子——在他面前你把什么排第一？\n- LLM驱动Julian在压力下反应：沉默、攥紧红笔、看Lucian等他反应\n\n**Buzz +7 ／ Ember +4 ／ Tension +3**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_14_05",
+      "chapter": 14,
+      "title": "THE QUESTION｜Stage Answer 全场等答案",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "庆功。主持人Grant Meyers举着话筒上台。"
+        ],
+        [
+          "n",
+          "大屏是《Twin Suns》海报——两个名字一上一下。"
+        ],
+        [
+          "n",
+          "全场安静。三百个镜头转向两人。"
+        ],
+        [
+          "n",
+          "热榜实时刷新。Felix攥着手机。"
+        ],
+        [
+          "n",
+          "Walt在台下看戏。"
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势",
+          "intent": "强势",
+          "stats": {
+            "Agency": 3.0,
+            "Attraction": 2.0,
+            "Buzz": 3.0,
+            "Trust": -1.0
+          },
+          "source": "- Julian（上前拿话筒）: \"Top isn't a place. It's who the light hits first.\" / **\"最上面不是个位置，是谁先被光照到。\"**\n- 全场哗然。答完了——但没答私人问题。\n- **数值** Agency +3 ／ Attraction +2 ／ Buzz+3 ／ Trust−1\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗",
+          "intent": "挑逗",
+          "stats": {
+            "Sparks": 14.0,
+            "Attraction": 3.0,
+            "Ember": 6.0
+          },
+          "source": "- 把话筒推回给Lucian，在他耳边低声：\"Say it. Slow.\" / **\"你说。慢点。\"**\n- Lucian（对全场）: \"Side by side.\" / **\"并排。\"**\n- 全场不懂，只有Julian懂。\n- **数值** Sparks +14 ／ Attraction +3 ／ Ember +6\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑",
+          "intent": "玩笑",
+          "stats": {
+            "Attraction": 2.0,
+            "Trust": 2.0,
+            "Buzz": 3.0
+          },
+          "source": "- Julian（冲台上摆手）: \"Ask the poster. It's a spoiler.\" / **\"问海报。那是剧透。\"**\n- 全场笑了。把最重的问题变成最轻的一句话。\n- **数值** Attraction +2 ／ Trust +2 ／ Buzz+3\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真",
+          "intent": "认真",
+          "stats": {
+            "Ember": 8.0,
+            "Trust": 2.0,
+            "Tension": 2.0
+          },
+          "source": "- Julian（接过话筒看海报再看他）: \"Ask me after a year. We'll know then.\" / **\"一年后再问我。那时就知道了。\"**\n- 把答案推到未来。\n- **数值** Ember +8 ／ Trust +2 ／ Tension +2\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：21:40 ｜ **BG：Theater Seats（灯亮庆功）**\n【CG 4】\n（庆功。主持人Grant Meyers举着话筒上台。大屏是《Twin Suns》海报——两个名字一上一下。）\n**Grant Meyers**: \"One question. Whose name comes first?\" / **\"一个问题。谁的名字在前面？\"**\n（全场安静。三百个镜头转向两人。热榜实时刷新。Felix攥着手机。Walt在台下看戏。Lucian没拿话筒——他看向Julian，在等他先答。）\n\n**Julian（内心）**: \"Two suns. One sky.\" / **\"两个太阳，一片天。\"**\n\n## CHOICE 2｜章中炸弹：谁来答？\n**A｜强势**\n- Julian（上前拿话筒）: \"Top isn't a place. It's who the light hits first.\" / **\"最上面不是个位置，是谁先被光照到。\"**\n- 全场哗然。答完了——但没答私人问题。\n- **数值** Agency +3 ／ Attraction +2 ／ Buzz+3 ／ Trust−1\n\n**B｜挑逗**\n- 把话筒推回给Lucian，在他耳边低声：\"Say it. Slow.\" / **\"你说。慢点。\"**\n- Lucian（对全场）: \"Side by side.\" / **\"并排。\"**\n- 全场不懂，只有Julian懂。\n- **数值** Sparks +14 ／ Attraction +3 ／ Ember +6\n\n**C｜玩笑**\n- Julian（冲台上摆手）: \"Ask the poster. It's a spoiler.\" / **\"问海报。那是剧透。\"**\n- 全场笑了。把最重的问题变成最轻的一句话。\n- **数值** Attraction +2 ／ Trust +2 ／ Buzz+3\n\n**D｜认真**\n- Julian（接过话筒看海报再看他）: \"Ask me after a year. We'll know then.\" / **\"一年后再问我。那时就知道了。\"**\n- 把答案推到未来。\n- **数值** Ember +8 ／ Trust +2 ／ Tension +2\n\n## GAME 2｜打赌：赌奖项（庆功宴散场）\n- Walt举杯：\"Bet on Best Actor.\"\n- Lucian: \"He'll win.\" / **\"他会拿。\"**\n- Julian: \"Don't be so sure.\"\n- Lucian: \"I'm always sure about you.\" / **\"对你的事我永远肯定。\"**\n（这笔赌账记着→Ch12颁奖季收。）\n**Ember +4 ／ Sparks +4**\n\n## CHOICE 3｜章尾选择（决定Ch11开局门缝状态）\n**你会怎么做？**\n- **A｜今晚就给他答案**（→Ch11门缝光明亮）\n- **B｜把答案留到明天**（→Ch11门缝虚掩如旧）\n- **C｜先去找Walt看片子**（→Ch11门缝只剩细线）\n- **D｜什么都不做，看着他走过来**（→Ch11门关无光）\n\n---\n\n**第十章完（高光章）。累计：Ember 379 ／ Sparks 694 ／ Buzz 140。**\n**解锁MEMORY：Twelve No More｜表准了；Two For Two｜两下归位；07/07｜双号并排。**\n**收彩蛋4（表慢12分）· 彩蛋12（07/07）· 彩蛋2（两下暗号成就达成）。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_15_01",
+      "chapter": 15,
+      "title": "THIRTY DAYS｜到期日",
+      "bg": "BG_001",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "制片人会议室。合约摊开，日期被荧光笔圈了。"
+        ],
+        [
+          "n",
+          "Felix坐主位，两人分坐两头。"
+        ],
+        [
+          "Felix",
+          "Thirty days. Sign or walk. From each other. From the next film. From the company."
+        ],
+        [
+          "Lucian",
+          "He signs first."
+        ],
+        [
+          "Lucian",
+          "Because if you don't, I won't either."
+        ],
+        [
+          "Felix",
+          "If neither signs, 'Twin Suns 2' dies."
+        ],
+        [
+          "n",
+          "合约、事业、真心——三线并列。三十天。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_001⟧\n\n**时间**：D-30 ｜ **BG：Boardroom**\n【CG 1】\n（制片人会议室。合约摊开，日期被荧光笔圈了。Felix坐主位，两人分坐两头。）\n**Felix**: \"Thirty days. Sign or walk. From each other. From the next film. From the company.\"\n（Julian看Lucian——他面前合同乙方栏是空的，没签。）\n**Lucian**: \"He signs first.\"\n**Julian**: \"Why me?\"\n**Lucian**: \"Because if you don't, I won't either.\"\n**Felix**: \"If neither signs, 'Twin Suns 2' dies.\"\n（合约、事业、真心——三线并列。三十天。）\n**Tension +3 ／ Ember +4**\n\n---\n\n\n⟦MG|two_suns_15_1⟧\n\n",
+      "games": [
+        "two_suns_15_1"
+      ]
+    },
+    {
+      "id": "SCN_15_02",
+      "chapter": 15,
+      "title": "THE LIGHT UNDER THE DOOR｜门缝的光（全季唯一一次关门）",
+      "bg": "BG_028",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "门缝透出暖光。Lucian在室内听到你的到来，先让出门口的位置，问这次谈话怎样安排更合适。"
+        ],
+        [
+          "Lucian",
+          "你想让门开着，还是为了安静合上？不锁。"
+        ],
+        [
+          "Lucian",
+          "你可以随时离开。"
+        ],
+        [
+          "n",
+          "桌上放着未拆封的水和两张椅子，工作文件收在另一边。"
+        ]
+      ],
+      "options": [
+        {
+          "label": "为了安静交谈把门合上，保持未上锁并可随时离开",
+          "key": "A",
+          "intent": "为了安静交谈把门合上，保持未上锁并可随时离开",
+          "stats": {},
+          "flags": []
+        },
+        {
+          "label": "让门保持打开，在自己认可的距离交谈",
+          "key": "B",
+          "intent": "让门保持打开，在自己认可的距离交谈",
+          "stats": {},
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_028⟧\n\n**时间**：D-28 ｜ **BG：His Hallway** ｜ **【BGM：门缝的光】**\n【CG 2】\n（深夜。Julian在Lucian家走廊，Lucian在屋里。门虚掩——缝的宽度取决于Ch10章尾选择：\n- A（今晚给答案）：门缝宽，光很亮；\n- B（答案留明天）：门缝虚掩如旧；\n- C（先看片子）：门缝只剩一条细线；\n- D（看着他走来）：门关着，没光。）\n（Julian在门外站了很久。然后——门从里面被关上了。全季唯一一次。光没了。Julian敲两下门。没人回。他走了。）\n（——**全季唯一一次关门**。留白：没看见门后面发生什么（Lucian在里面靠着门滑坐在地上，手按着眼，他关上门是因为他差一点就要开门把Julian拉进来，但他知道如果Julian进来了他就再也不会让他走——而他的保护逻辑告诉他\"他不能留\"）。Julian不知道门后面是什么。）\n📸 解锁照片：📸「Light Out」——门缝下的光灭了。\n**Ember +6 ／ Tension +3 ／ Sparks +4**\n**Flag F11-1门关过写入（隐藏结局前置条件）。**\n\n---\n\n\n⟦MG|two_suns_15_2⟧\n\n",
+      "games": [
+        "two_suns_15_2"
+      ]
+    },
+    {
+      "id": "SCN_15_03",
+      "chapter": 15,
+      "title": "DOUBLE SINK｜Two Cups 洗手台双杯",
+      "bg": "BG_029",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "洗手台上放着两只杯子，其中一只还没有拆封。备用物件留在一侧，住处、作息与是否留宿都可以另行商量。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_029⟧\n\n**时间**：D-26 ｜ **BG：Double Sink** ｜ **【BGM：留白（水声）】**\n【CG 3】\n（第二天早上Julian又去了——门没锁。浴室洗手台上两只漱口杯并排——深灰和深蓝。深蓝那件是新的，标签没剪（Lucian买了但没好意思拿出来）。镜子旁挂钩上两件男款浴袍，深蓝那件新的标签没剪。Julian没碰那只杯子。但在镜子前站了很久。）\n📸 解锁照片：📸「Two Cups」——洗手台上够两个人用。\n**Ember +4 ／ Sparks +6**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_15_04",
+      "chapter": 15,
+      "title": "THE SLATE｜Take Seven 纸条7-04（彩蛋3+7回收）",
+      "bg": "BG_007",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Stage 12——封条从里面被撕开了。门开着。"
+        ],
+        [
+          "n",
+          "Walt和Lucian都在。棚里搭回了第一场那条半条街。"
+        ],
+        [
+          "n",
+          "老场记板靠墙上写着7-04。场记板下压着一张纸条。"
+        ],
+        [
+          "n",
+          "正面Walt的字：\"One more take?\"背面——Lucian的字：\"Don't go.\" / \"别走。\""
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_007⟧\n\n**时间**：D-20 ｜ **BG：Stage 12（封条从里面被撕开）** ｜ **【BGM：暗号回声回忆变奏】**\n【CG 4】\n（Stage 12——封条从里面被撕开了。门开着。Walt和Lucian都在。棚里搭回了第一场那条半条街。老场记板靠墙上写着7-04。场记板下压着一张纸条。正面Walt的字：\"One more take?\"背面——Lucian的字：\"Don't go.\" / \"别走。\"）\n（——**彩蛋3回收**：7-04页眉；**彩蛋7回收**：Stage 12封条从里面被撕开，不是闯入，是主人自己开的门。）\n\n## GAME 1｜猜谜：纸条背面第二行/戒圈\n- 翻不翻？\n- **反常手**：Lucian本可以只写正面——他在背面多写了\"Don't go\"。那是他欠Ch10的半句话。\n- **F11-2戒**：Julian注意到Lucian右手无名指有一圈很浅的量尺寸痕迹——他去量过戒指。是Julian的尺寸。\n**Ember +6 ／ Sparks +6 ／ Trust +2**\n📸 解锁照片：📸「7-04」——老场记板上的字。\n**Flag F11-2戒圈写入。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_15_05",
+      "chapter": 15,
+      "title": "COAT HOOK｜Key Hook 玄关钥匙",
+      "bg": "BG_030",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "玄关四个挂钩——他三件外套，少了一件。是Lucian上次落在这里的深灰大衣，挂了一个月今天不见了。"
+        ],
+        [
+          "n",
+          "留了一个东西在挂钩上——一枚钥匙刻着\"12\"。十二楼的钥匙。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_030⟧\n\n**时间**：D-14 ｜ **BG：（Julian家玄关）**\n（Julian回家。玄关四个挂钩——他三件外套，少了一件。是Lucian上次落在这里的深灰大衣，挂了一个月今天不见了。挂钩上Miles便签：\"He came today, took the coat.\"他来拿衣服但没见Julian。留了一个东西在挂钩上——一枚钥匙刻着\"12\"。十二楼的钥匙。他给了Julian自己公寓的钥匙。）\n📸 解锁照片：📸「Empty Hook」——四个钩只剩三个，钥匙挂着。\n**Ember +4 ／ Sparks +8 ／ Trust +2**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_16_01",
+      "chapter": 16,
+      "title": "THREE-WAY PULL｜Three-Way 三方拉扯",
+      "bg": "BG_001",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "三份文件。"
+        ],
+        [
+          "Felix",
+          "Pick one. Company, career, or him."
+        ],
+        [
+          "Lucian",
+          "That's not a choice."
+        ],
+        [
+          "Felix",
+          "It's the only one you've got."
+        ],
+        [
+          "n",
+          "MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_001⟧\n\n**时间**：D-7 ｜ **BG：Boardroom** ｜ **【BGM：冷光对峙最高压】**\n（会议室三方：Felix、Lucian团队、Julian团队。三份文件。）\n**Felix**: \"Pick one. Company, career, or him.\"\n**Lucian**: \"That's not a choice.\"\n**Felix**: \"It's the only one you've got.\"\n（MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。）\n\n**【自由输入窗口1】（建议5-7轮）**\n- 那封00:12的邮件谁发的？\n- 三方里你最想说服谁？\n- \"公司、事业、他\"——排序是什么？\n**Buzz +7**\n\n---\n\n\n⟦MG|two_suns_16_1⟧\n\n",
+      "games": [
+        "two_suns_16_1"
+      ]
+    },
+    {
+      "id": "SCN_16_02",
+      "chapter": 16,
+      "title": "THE SECOND CHOICE｜Public or Not 公开与否",
+      "bg": "BG_010",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "天台雨停了。两人并排站着，中间放着一部手机。"
+        ],
+        [
+          "Lucian",
+          "One of us goes public. One pays."
+        ],
+        [
+          "Lucian",
+          "The one with a career to lose."
+        ],
+        [
+          "Lucian",
+          "It could be me."
+        ],
+        [
+          "Lucian",
+          "I can buy it back."
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势（不公开",
+          "intent": "强势（不公开",
+          "stats": {
+            "Agency": 2.0,
+            "Ember": 4.0,
+            "Tension": 3.0
+          },
+          "source": "- \"Nobody goes public.\" → \"That's surviving.\" → \"I call it smart.\"\n- **数值** Agency +2 ／ Ember +4 ／ Tension +3\n- **Flag F11-3=未公开**\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗（你公开我买单",
+          "intent": "挑逗（你公开我买单",
+          "stats": {
+            "Sparks": 12.0,
+            "Attraction": 2.0
+          },
+          "source": "- \"You go public. I'll pay.\" → \"Then change how it works.\" → \"You always let me.\"\n- **数值** Sparks +12 ／ Attraction +2\n- **Flag F11-3=他公开**\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑（抛硬币",
+          "intent": "玩笑（抛硬币",
+          "stats": {
+            "Trust": 2.0,
+            "Ember": 2.0
+          },
+          "source": "- \"Flip a coin. Heads both public, tails both quit.\" → \"You knew that when you met me.\"\n- **数值** Trust +2 ／ Ember +2\n- **Flag F11-3=赌约式**\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真（一起买单",
+          "intent": "认真（一起买单",
+          "stats": {
+            "Ember": 10.0,
+            "Trust": 3.0,
+            "Tension": 2.0
+          },
+          "source": "- \"We both pay. Or neither.\" → \"Then we make them.\" → \"Everything or nothing.\"\n- 他点头。\n- **数值** Ember +10 ／ Trust +3 ／ Tension +2\n- **Flag F11-3=共担**\n\n---\n\n\n⟦MG|two_suns_16_2⟧\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_010⟧\n\n**时间**：D-3 ｜ **BG：Rooftop Dartboard（雨夜）** ｜ **【BGM：至暗空房间（雨）】**\n【CG 5】\n（天台雨停了。两人并排站着，中间放着一部手机。）\n**Lucian**: \"One of us goes public. One pays.\"\n**Julian**: \"Which one?\"\n**Lucian**: \"The one with a career to lose.\"\n**Julian**: \"That's me.\"\n**Lucian**: \"It could be me.\"\n**Julian**: \"You're the producer. You can't.\"\n**Lucian**: \"I can buy it back.\"\n**Julian**: \"Not yourself.\"\n\n## CHOICE 2｜公开还是不公开？\n**A｜强势**（不公开）\n- \"Nobody goes public.\" → \"That's surviving.\" → \"I call it smart.\"\n- **数值** Agency +2 ／ Ember +4 ／ Tension +3\n- **Flag F11-3=未公开**\n\n**B｜挑逗**（你公开我买单）\n- \"You go public. I'll pay.\" → \"Then change how it works.\" → \"You always let me.\"\n- **数值** Sparks +12 ／ Attraction +2\n- **Flag F11-3=他公开**\n\n**C｜玩笑**（抛硬币）\n- \"Flip a coin. Heads both public, tails both quit.\" → \"You knew that when you met me.\"\n- **数值** Trust +2 ／ Ember +2\n- **Flag F11-3=赌约式**\n\n**D｜认真**（一起买单）\n- \"We both pay. Or neither.\" → \"Then we make them.\" → \"Everything or nothing.\"\n- 他点头。\n- **数值** Ember +10 ／ Trust +3 ／ Tension +2\n- **Flag F11-3=共担**\n\n---\n\n\n⟦MG|two_suns_16_2⟧\n\n",
+      "games": [
+        "two_suns_16_2"
+      ]
+    },
+    {
+      "id": "SCN_16_03",
+      "chapter": 16,
+      "title": "THE DARK ROOM｜Darkest Night 至暗",
+      "bg": "BG_031",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "D-1前夜。黑窗帘没开灯。"
+        ],
+        [
+          "n",
+          "行李箱合着，台词本摊开7-04页。手机不断亮起——Miles、Felix、Lucian。"
+        ],
+        [
+          "n",
+          "七个未接都是Lucian。他一个都没接。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_031⟧\n\n**时间**：D-1前夜 ｜ **BG：Dark Room Suitcase** ｜ **【BGM：至暗空房间最低谷】**\n【CG 6】\n（D-1前夜。黑窗帘没开灯。Julian一个人坐在空房间里。行李箱合着，台词本摊开7-04页。手机不断亮起——Miles、Felix、Lucian。七个未接都是Lucian。他一个都没接。）\n**【自由输入窗口2】（建议5-7轮）**\n- D-day前一夜你最怕什么？\n- 七个未接你为什么不接？\n- 明天签的是什么合约？\n**Ember +6 ／ Tension +3**\n📸 解锁照片：📸「Seven Missed」——屏幕亮了又灭。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_16_04",
+      "chapter": 16,
+      "title": "HOSPITAL CALL｜Miles's Sister Miles妹妹病危电话（转折点）",
+      "bg": "BG_006",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "手机响了——是医院。Miles的妹妹Lila先天性心脏病突发，病危。"
+        ],
+        [
+          "n",
+          "Miles在电话里哭说不出话。这时一辆Mustang开过来——Lucian。"
+        ],
+        [
+          "n",
+          "他怎么知道？十分钟全部搞定。"
+        ],
+        [
+          "n",
+          "全程没说谢谢，Lucian也没说什么。"
+        ],
+        [
+          "n",
+          "——至暗章的光：最低谷时他不是来谈合约，是来帮他的。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_006⟧\n\n**时间**：D-1夜 ｜ **BG：Parking Garage B3** ｜ **【BGM：至暗→双日同升（转折点）】**\n【CG 7】\n（深夜Julian出门去车库——不知道要去哪。手机响了——是医院。Miles的妹妹Lila先天性心脏病突发，病危。Miles在电话里哭说不出话。这时一辆Mustang开过来——Lucian。他怎么知道？他一直在Julian楼下。他下车看见Julian脸色什么都没问——接过电话安排好了医院、主治医生Dr. Whitfield、病房、护工、手术团队。十分钟全部搞定。扶Julian上车送他去医院。全程没说谢谢，Lucian也没说什么。但握着Julian的手一直没松。）\n（——至暗章的光：最低谷时他不是来谈合约，是来帮他的。）\n**高光台词**：Lucian接电话说\"We're on our way.\" / **\"我们马上到。\"**他说\"我们\"不是\"你\"。\n**Ember +8 ／ Trust +3 ／ Sparks +6**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_16_05",
+      "chapter": 16,
+      "title": "LAX｜Who Steps Back 机场谁让一步",
+      "bg": "BG_032",
+      "cg": [
+        "CG_006"
+      ],
+      "lines": [
+        [
+          "n",
+          "D-Day清晨机场。Lucian买了单程机票——他要走。"
+        ],
+        [
+          "n",
+          "站在安检口拉杆箱在手里。"
+        ],
+        [
+          "Lucian",
+          "If I leave, you don't have to choose."
+        ],
+        [
+          "Lucian",
+          "Nobody. But it's the only way to protect you."
+        ],
+        [
+          "Lucian",
+          "I know."
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "强势（撕机票",
+          "intent": "强势（撕机票",
+          "stats": {
+            "Agency": 3.0,
+            "Ember": 8.0,
+            "Trust": 3.0
+          },
+          "source": "- 跨过黄线夺过登机牌撕了。\n- \"You don't get to decide for me.\" → \"We both stay. We both sign. We both pay.\" → \"Then we lose everything together.\"\n- 他笑了——全季笑得最开的一次。\n- **数值** Agency +3 ／ Ember +8 ／ Trust +3\n",
+          "flags": []
+        },
+        {
+          "key": "B",
+          "label": "挑逗（还钥匙",
+          "intent": "挑逗（还钥匙",
+          "stats": {
+            "Sparks": 12.0,
+            "Attraction": 3.0
+          },
+          "source": "- 把\"12\"钥匙放进他西装口袋。\n- \"If you leave, I'm changing the locks.\" → \"All of them.\" → \"Then don't leave.\"\n- **数值** Sparks +12 ／ Attraction +3\n",
+          "flags": []
+        },
+        {
+          "key": "C",
+          "label": "玩笑（合影",
+          "intent": "玩笑（合影",
+          "stats": {
+            "Trust": 3.0,
+            "Ember": 4.0
+          },
+          "source": "- 掏出手机前置摄像头拍合影。\n- \"Smile. For posterity.\" → \"Then it's a bad photo. Take a better one when you come back.\"\n- 他笑了，把机票扔进垃圾桶。\n- **数值** Trust +3 ／ Ember +4\n",
+          "flags": []
+        },
+        {
+          "key": "D",
+          "label": "认真（暗号三下",
+          "intent": "认真（暗号三下",
+          "stats": {
+            "Ember": 12.0,
+            "Trust": 3.0,
+            "Sparks": 12.0
+          },
+          "source": "- 在栏杆上敲两下，再第三下，摊开掌心。\n- \"Two knocks means I'm here. Three means—I'm here, and I'm staying.\"\n- 他放下箱子走出黄线握住Julian的手。全机场在看他不在乎。\n- \"Two suns.\" → \"One sky.\"\n- **数值** Ember +12 ／ Trust +3 ／ Sparks +12\n\n📸 解锁照片：📸「LAX Railing」——栏杆上两下三下敲击痕迹，手掌摊开。\n\n**Flag F11-4谁走谁留=留；F11-5赌账待Ch12收；F11-6合约=签。全部传入Ch12。**\n\n---\n\n**第十一章完（至暗章·谷底反弹）。累计：Ember 419 ／ Sparks 782 ／ Buzz 154。**\n**收彩蛋3（7-04）· 彩蛋7（Stage 12封条）。**\n\n---\n\n# 【第五幕 · 终章】\n\n---\n\n",
+          "flags": []
+        }
+      ],
+      "source": "\n⟦BG|BG_032⟧\n⟦CG|CG_006⟧\n\n**时间**：D-Day清晨 ｜ **BG：LAX Security** ｜ **【BGM：双日同升（弦乐低响）】**\n【CG 8】\n（D-Day清晨机场。Lucian买了单程机票——他要走。站在安检口拉杆箱在手里。Julian站在黄线外。如果他走，合约失效《Twin Suns 2》告吹，但Julian不用签字不用公开不用买单——Lucian用\"走\"替Julian做选择。）\n**Lucian**: \"If I leave, you don't have to choose.\"\n**Julian**: \"Who said I wanted you to leave?\"\n**Lucian**: \"Nobody. But it's the only way to protect you.\"\n**Julian**: \"I don't need protecting.\"\n**Lucian**: \"I know.\"\n**Julian**: \"Then stay.\"\n\n## CHOICE 3｜章尾：谁让一步？\n**A｜强势（撕机票）**\n- 跨过黄线夺过登机牌撕了。\n- \"You don't get to decide for me.\" → \"We both stay. We both sign. We both pay.\" → \"Then we lose everything together.\"\n- 他笑了——全季笑得最开的一次。\n- **数值** Agency +3 ／ Ember +8 ／ Trust +3\n\n**B｜挑逗（还钥匙）**\n- 把\"12\"钥匙放进他西装口袋。\n- \"If you leave, I'm changing the locks.\" → \"All of them.\" → \"Then don't leave.\"\n- **数值** Sparks +12 ／ Attraction +3\n\n**C｜玩笑（合影）**\n- 掏出手机前置摄像头拍合影。\n- \"Smile. For posterity.\" → \"Then it's a bad photo. Take a better one when you come back.\"\n- 他笑了，把机票扔进垃圾桶。\n- **数值** Trust +3 ／ Ember +4\n\n**D｜认真（暗号三下）**\n- 在栏杆上敲两下，再第三下，摊开掌心。\n- \"Two knocks means I'm here. Three means—I'm here, and I'm staying.\"\n- 他放下箱子走出黄线握住Julian的手。全机场在看他不在乎。\n- \"Two suns.\" → \"One sky.\"\n- **数值** Ember +12 ／ Trust +3 ／ Sparks +12\n\n📸 解锁照片：📸「LAX Railing」——栏杆上两下三下敲击痕迹，手掌摊开。\n\n**Flag F11-4谁走谁留=留；F11-5赌账待Ch12收；F11-6合约=签。全部传入Ch12。**\n\n---\n\n**第十一章完（至暗章·谷底反弹）。累计：Ember 419 ／ Sparks 782 ／ Buzz 154。**\n**收彩蛋3（7-04）· 彩蛋7（Stage 12封条）。**\n\n---\n\n# 【第五幕 · 终章】\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_17_01",
+      "chapter": 17,
+      "title": "ANNIVERSARY PREMIERE｜一年后首映礼",
+      "bg": "BG_025",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "《Twin Suns》周年重映+续集官宣。人群喊他名字。"
+        ],
+        [
+          "n",
+          "大屏周年海报名字并排。Lucian站在红毯尽头等他。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_025⟧\n\n**时间**：一年后19:00 ｜ **BG：Premiere Red Carpet**\n【CG 1】\n（《Twin Suns》周年重映+续集官宣。红毯Julian下车——比一年前更稳。人群喊他名字。大屏周年海报名字并排。Lucian站在红毯尽头等他。）\n**Ember +4 ／ Sparks +6**\n📸 解锁照片：📸「One Year Later」——红毯尽头他在等，名字并排。\n\n---\n\n\n⟦MG|two_suns_17_1⟧\n\n",
+      "games": [
+        "two_suns_17_1"
+      ]
+    },
+    {
+      "id": "SCN_17_02",
+      "chapter": 17,
+      "title": "THREE KEYS｜三把钥匙",
+      "bg": "BG_001",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。"
+        ],
+        [
+          "Felix",
+          "Three keys. Three doors. He picked the doors. You pick the key."
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_001⟧\n\n**时间**：19:20 ｜ **BG：Boardroom（后台保险箱）**\n【CG 2】\n（Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。钥匙圈还挂着一枚戒指尺寸小铁环——他一直把Julian尺寸带在身上。）\n**Felix**: \"Three keys. Three doors. He picked the doors. You pick the key.\"\n**Tension +2 ／ Trust +2**\n📸 解锁照片：📸「Three Keys」——三把钥匙一把归你。\n\n---\n\n\n⟦MG|two_suns_17_2⟧\n\n",
+      "games": [
+        "two_suns_17_2"
+      ]
+    },
+    {
+      "id": "SCN_17_03",
+      "chapter": 17,
+      "title": "THE POST｜Instagram官宣",
+      "bg": "BG_033",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "夜航的机舱里，Lucian把手机停在编辑页。草稿是一张双方都看过的红毯影像，配字尚未发布。"
+        ],
+        [
+          "Lucian",
+          "我想把我们的关系公开。你愿意确认这张照片、可见范围和发布时间吗？"
+        ],
+        [
+          "n",
+          "屏幕上可以检查影像与配字，也可以把这次发布留在草稿。"
+        ]
+      ],
+      "options": [
+        {
+          "label": "确认照片、账号与公开范围，授权这一次发布",
+          "flags": [
+            "ts_post_confirmed"
+          ],
+          "key": "A",
+          "intent": "确认照片、账号与公开范围，授权这一次发布",
+          "stats": {}
+        },
+        {
+          "label": "这次不发，保留私人来往",
+          "flags": [
+            "ts_post_declined"
+          ],
+          "key": "B",
+          "intent": "这次不发，保留私人来往",
+          "stats": {}
+        },
+        {
+          "label": "暂缓发布，先核对影像授权与可见范围",
+          "flags": [
+            "ts_post_pending"
+          ],
+          "key": "C",
+          "intent": "暂缓发布，先核对影像授权与可见范围",
+          "stats": {}
+        }
+      ],
+      "source": "\n⟦BG|BG_033⟧\n\n**时间**：20:00 ｜ **BG：Private Jet Night（夜航去影展路上）**\n【CG 3】\n（私人飞机。只有两人。Lucian打开手机停在编辑页很久。）\n**Lucian**: \"I'm posting it.\"\n**Julian**: \"What?\"\n**Lucian**: \"Us.\"\n（他按下发送。Instagram一条动态：只有一张Ch10红毯并排的照片（两个影子重叠），配字\"Two suns. One sky.\"。十秒评论爆了，服务器卡三分钟。）\n**Ember +6 ／ Sparks +8 ／ Buzz +6**（若F11-3=未公开则Buzz+14）\n📸 解锁照片：📸「One Post」——两个太阳一片天。\n\n**【自由输入窗口1】（建议3-5轮）**\n- 他按发送那一刻你什么反应？\n- 转发吗说什么？\n- 评论炸了你敢看吗？\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_17_04",
+      "chapter": 17,
+      "title": "12TH FLOOR｜Penthouse Window 十二楼的窗",
+      "bg": "BG_034",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "十二楼的客厅留着备用杯子和两份可修改的日程。窗外城市灯火正在亮起，会面、工作合同和住所安排分列在不同页上。"
+        ],
+        [
+          "Lucian",
+          "我想知道你希望以后怎样见面。钥匙和杯子都不算回答。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_034⟧\n\n**时间**：20:30 ｜ **BG：12th Floor Penthouse**\n【CG 4】\n（首映前回十二楼——Lucian给Julian钥匙那间公寓。落地窗外城市灯火。隔半张沙发坐。窗玻璃映两个影子——比上次近。洗手台上两只漱口杯都用过了（Ch11 Flag兑现）。）\n**Julian**: \"You moved my cup.\"\n**Lucian**: \"You left it here.\"\n**Julian**: \"So you used it.\"\n**Lucian**: \"Every day.\"\n**Ember +4 ／ Sparks +6**\n📸 解锁照片：📸「12th Floor」——窗玻璃映他坐在身后。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_17_05",
+      "chapter": 17,
+      "title": "THE FORK｜三结局分叉点",
+      "bg": "BG_018",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "影厅中央立着三扇门A/B/C。大屏滚动播放一年前首映礼、杀青日、第一次对戏。"
+        ],
+        [
+          "Walt",
+          "You don't get to write the ending. But you pick which door to open."
+        ],
+        [
+          "Lucian",
+          "I chose you. The first day when I saw you pick up the red pen. I chose you on Take Six. I chose you when I cleared the garage. I chose you at the airport. I choose you now. 第一天看见你拿起红笔我就选了你。"
+        ],
+        [
+          "Lucian",
+          "第六条我选了你。车库我选了你。"
+        ],
+        [
+          "Lucian",
+          "机场我选了你。现在我还是选你。"
+        ],
+        [
+          "n",
+          "全季所有欠账Ch6飞镖/Ch7跨年/Ch10打赌全部收账双向还清。"
+        ]
+      ],
+      "options": [
+        {
+          "key": "A",
+          "label": "选择同框登顶，在台前争取平等署名",
+          "flags": [
+            "ts_primary_A"
+          ],
+          "intent": "选择同框登顶，在台前争取平等署名",
+          "stats": {}
+        },
+        {
+          "key": "B",
+          "label": "选择隐于幕后，讨论双方都认可的幕后合作",
+          "flags": [
+            "ts_primary_B"
+          ],
+          "intent": "选择隐于幕后，讨论双方都认可的幕后合作",
+          "stats": {}
+        },
+        {
+          "key": "C",
+          "label": "选择各自发展，保留各自事业与以后再见的可能",
+          "flags": [
+            "ts_primary_C"
+          ],
+          "intent": "选择各自发展，保留各自事业与以后再见的可能",
+          "stats": {}
+        }
+      ],
+      "source": "\n⟦BG|BG_018⟧\n\n**时间**：21:00 ｜ **BG：Theater Seats（三扇门）**\n【CG 5】\n（影厅中央立着三扇门A/B/C。大屏滚动播放一年前首映礼、杀青日、第一次对戏。）\n**Walt（画外）**: \"You don't get to write the ending. But you pick which door to open.\"\n\n## GAME 1｜打赌收账：Ch7跨年赌约兑现\n- **收账**：一年前赌约\"谁先发消息谁输，欠一个回答\"。两人都没先发——都输了，都欠对方一个回答。\n- **Lucian（高光台词·全季剖白）**: \"I chose you. The first day when I saw you pick up the red pen. I chose you on Take Six. I chose you when I cleared the garage. I chose you at the airport. I choose you now.\" / **\"第一天看见你拿起红笔我就选了你。第六条我选了你。车库我选了你。机场我选了你。现在我还是选你。\"**\n（全季所有欠账Ch6飞镖/Ch7跨年/Ch10打赌全部收账双向还清。）\n**Ember +6 ／ Sparks +10**\n\n## CHOICE 2｜开哪扇门？\n### 🔑 KEY A → ENDING A · SIDE BY SIDE 同框登顶\n- **Julian**: \"I picked both of us.\"\n- 进入SCENE 6。\n\n### 🔑 KEY B → ENDING B · BEHIND THE LENS 隐于幕后\n- **Julian**: \"I picked behind the lens.\" → **Lucian**: \"Together?\" → **Julian**: \"Always.\"\n- 进入SCENE 7。\n\n### 🔑 KEY C → ENDING C · TEN YEARS 各自封神\n- **Julian**: \"I picked the dart.\" → **Lucian**: \"Ten years?\" → **Julian**: \"Ten years is worth it.\"\n- 进入SCENE 8。\n\n📸 解锁照片：📸「Two Suns Sky」——白昼谁也没遮住谁。\n**【自由输入窗口2】（建议5-7轮）**\n- 选之前犹豫吗？\n- 希望门后面是什么？\n- 最害怕哪扇门？\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_18_01",
+      "chapter": 18,
+      "title": "ENDING A · SIDE BY SIDE 同框登顶",
+      "bg": "BG_035",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "A门后巨幅海报墙。灯一盏盏亮起来。"
+        ],
+        [
+          "n",
+          "海报两名字并排，没有\"第一\"。Ch1折角被抚平了，红笔压痕还在。"
+        ],
+        [
+          "n",
+          "谁也没往上一步。"
+        ],
+        [
+          "Lucian",
+          "I put us side by side."
+        ],
+        [
+          "Lucian",
+          "Fine. We did."
+        ],
+        [
+          "Lucian",
+          "The names go side by side. 两个名字，并排。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_035⟧\n\n**时间**：21:30 ｜ **BG：Giant Poster Wall** ｜ **【BGM：双日同升最高潮】**\n【CG 6】\n（A门后巨幅海报墙。灯一盏盏亮起来。海报两名字**并排**，没有\"第一\"。Ch1折角被抚平了，红笔压痕还在。Lucian站到Julian左边，Julian站到他右边。谁也没往上一步。）\n**高光台词**：\n- **Julian**: \"They put us side by side.\"\n- **Lucian**: \"I put us side by side.\"\n- **Julian**: \"Don't take credit.\"\n- **Lucian**: \"Fine. We did.\"\n- **Lucian**: \"The names go side by side.\" / **\"两个名字，并排。\"**\n（彩蛋8「谁的名字在上面」解法A：并排。成就「Side by Side」达成。）\n**结局A数值**：Ember +8 ／ Sparks +78 ／ Attraction+3 ／ Trust+3\n**亲密结局-A**：并肩站在海报前，红笔放在海报中央。\n\n---\n\n\n⟦MG|two_suns_18_1⟧\n\n",
+      "games": [
+        "two_suns_18_1"
+      ]
+    },
+    {
+      "id": "SCN_18_02",
+      "chapter": 18,
+      "title": "ENDING B · BEHIND THE LENS 隐于幕后",
+      "bg": "BG_036",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "B门后一间没有署名的工作室。两台摄影机对着彼此。"
+        ],
+        [
+          "n",
+          "墙上便签：\"We stopped counting.\"两人都在镜头后。"
+        ],
+        [
+          "n",
+          "不再争一番，两人都退到光后做彼此观众。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_036⟧\n\n**时间**：21:30 ｜ **BG：No-Name Studio** ｜ **【BGM：暗号回声沉淀版】**\n【CG 7】\n（B门后一间没有署名的工作室。两台摄影机对着彼此。墙上便签：\"We stopped counting.\"两人都在镜头后。）\n**高光台词**：\n- **Julian**: \"No poster?\" → **Lucian**: \"No names.\"\n- **Julian**: \"Then nobody's first.\" → **Lucian**: \"Nobody's second.\"\n- **Julian**: \"Who's watching who?\" → **Lucian**: \"We stopped counting.\"\n（不再争一番，两人都退到光后做彼此观众。）\n**结局B数值**：Ember +12 ／ Sparks +96 ／ Trust+3 ／ Protection+2\n**亲密结局-B**：两台摄影机对着彼此，REC红灯同时亮起。\n\n---\n\n\n⟦MG|two_suns_18_2⟧\n\n",
+      "games": [
+        "two_suns_18_2"
+      ]
+    },
+    {
+      "id": "SCN_18_03",
+      "chapter": 18,
+      "title": "ENDING C · TEN YEARS 各自封神",
+      "bg": "BG_037",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "C门后十年后旧酒馆。墙上褪色《Twin Suns》海报只剩一个名字——Julian的。"
+        ],
+        [
+          "n",
+          "各自登顶十年。今夜第一次重逢。"
+        ],
+        [
+          "n",
+          "座位号都是07。飞镖靶一模一样。"
+        ],
+        [
+          "Lucian",
+          "Took you long enough."
+        ],
+        [
+          "Lucian",
+          "Still two knocks?"
+        ],
+        [
+          "n",
+          "桌上敲两下，回两下。十年暗号还对。"
+        ],
+        [
+          "Lucian",
+          "We don't let each other win anymore."
+        ],
+        [
+          "n",
+          "相视一笑。各自封神，最好对手，最久的人。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_037⟧\n\n**时间**：十年后21:30 ｜ **BG：Bar Ten Years** ｜ **【BGM：十年酒馆】**\n【CG 8】\n（C门后十年后旧酒馆。墙上褪色《Twin Suns》海报只剩一个名字——Julian的。电视里Lucian头发灰了一点接受采访：\"Best actor I've worked with? Julian Voss.\"酒馆门开了。影史大满贯影帝的Julian走进来，Lucian已是最佳导演/制片人。各自登顶十年。今夜第一次重逢。座位号都是07。飞镖靶一模一样。）\n**高光台词**：\n- **Lucian**: \"Took you long enough.\"\n- **Julian**: \"Still with the 07 thing?\"\n- **Lucian**: \"Still two knocks?\"\n（桌上敲两下，回两下。十年暗号还对。）\n\n## GAME 2｜飞镖：酒馆结局C\n- Lucian第一镖中靶心——十年后他不让了。\n- **Julian**: \"You didn't let me win this time.\"\n- **Lucian**: \"We don't let each other win anymore.\"\n- **Julian**: \"Because we both already won.\"\n（相视一笑。各自封神，最好对手，最久的人。）\n**结局C数值**：Ember +14 ／ Sparks +100 ／ Respect+3 ／ Closure+3\n**亲密结局-C**：两杯single malt碰在一起，两镖中靶心。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_18_04",
+      "chapter": 18,
+      "title": "HIDDEN ENDING · TWO SUNS 隐藏结局：双日",
+      "bg": "BG_038",
+      "cg": [],
+      "lines": [
+        [
+          "Walt",
+          "Cut."
+        ],
+        [
+          "n",
+          "黑屏字幕：TWO SUNS. ONE SKY."
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_038⟧\n\n**触发条件**：三结局任一通关 + Ember≥450 + F11-1门关过 + F11-3未公开（一路留白到最后）+ 全彩蛋收集\n**BG：Two Suns Sky** ｜ **【BGM：双日主题最高潮】**\n【CG 9】\n（字幕后隐藏彩蛋。白昼天空两个太阳并排升到最高。空影厅最后一排没有人看。他轻轻牵住你的手，你没抽走。大屏《Twin Suns》最后一镜——雨，两个人在长街两头，Walt终于喊了\"Cut.\"）\n**Walt**: \"Cut.\"\n（黑屏字幕：**TWO SUNS. ONE SKY.**）\n（所有彩蛋1-12全部回收：1折角/2两下/3 7-04/4表慢12/5空花篮/6红笔/7 Stage12封条/8名字在上/9香菜/10左肩/11全名/12 07/07。）\n**隐藏双日数值**：Ember+10 ／ Sparks+20\n**成就「Two Suns」解锁。**\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_18_05",
+      "chapter": 18,
+      "title": "HIDDEN ENDING · TWO SUNS REVISED 隐藏：双日·改",
+      "bg": "BG_039",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "空影厅最后一排。"
+        ],
+        [
+          "Lucian",
+          "No diamond. It's made from the red pen."
+        ],
+        [
+          "n",
+          "两个太阳，两个人，两枚戒指。不是买的，是对方给过的东西做的。"
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_039⟧\n\n**触发条件**：Sparks≥900 且 Ember≥430 + CHOICE选B（调情线累计≥60%）+ F11-2戒圈发现\n（空影厅最后一排。Lucian从口袋拿出一枚戒指——不是钻戒，是用那支红钢笔帽改造的铁圈，和Ch4借Julian那支红笔是同一支。）\n**高光台词**：\n- **Lucian**: \"No diamond. It's made from the red pen.\"\n- **Julian**: \"Good. Then it's perfect.\"\n（Lucian把铁圈套在Julian无名指。Julian也掏出另一枚——用Lucian旧Rolex拆下来的齿轮做的——套在Lucian无名指。两个太阳，两个人，两枚戒指。不是买的，是对方给过的东西做的。）\n**隐藏双日·改数值**：Ember+6 ／ Sparks+30\n**全季最终亲密**：互戴自制戒指，没有婚礼没有官宣，只有空影厅和一片天。\n\n---\n\n\n",
+      "games": []
+    },
+    {
+      "id": "SCN_18_06",
+      "chapter": 18,
+      "title": "CREDITS｜片尾：所有两下",
+      "bg": "BG_038",
+      "cg": [],
+      "lines": [
+        [
+          "n",
+          "片尾是全季所有\"两下轻敲\"瞬间回放一镜一秒：Ch2天台/Ch3楼梯间/Ch5隔墙/Ch6后台/Ch8放映厅/Ch8烟花隔空/Ch9方向盘/Ch10首映小指/Ch11机场三下/Ch12酒馆。"
+        ],
+        [
+          "n",
+          "最后黑屏。两声轻敲。"
+        ],
+        [
+          "n",
+          "第三声。安静。"
+        ],
+        [
+          "n",
+          "字幕THE END"
+        ],
+        [
+          "n",
+          "小字："
+        ]
+      ],
+      "options": [],
+      "source": "\n⟦BG|BG_038⟧\n\n**时间**：21:50–剧终 ｜ **BG：Two Suns Sky** ｜ **【BGM：片尾曲·Two Knocks】**\n（片尾是全季所有\"两下轻敲\"瞬间回放一镜一秒：Ch2天台/Ch3楼梯间/Ch5隔墙/Ch6后台/Ch8放映厅/Ch8烟花隔空/Ch9方向盘/Ch10首映小指/Ch11机场三下/Ch12酒馆。）\n（最后黑屏。两声轻敲。第三声。安静。）\n（字幕**THE END**）\n（小字：）\n> `Two knocks means \"I'm here.\"`\n> `Three knocks means \"I'm here, and I'm staying.\"`\n> `Two suns. One sky.`\n\n**【自由输入窗口3】（散场终章）**\n- 字幕后你想对他说最后一句什么？\n- 全季结束你最想回到哪个瞬间？\n- 你想给你们的故事起什么名字？\n\n---\n\n",
+      "games": []
+    }
+  ],
+  "source_scene_count": 95,
+  "provided_locales": {
+    "work.title": {
+      "en": "TWO SUNS",
+      "ja": "王不見王 ―二つの太陽―",
+      "ko": "왕불견왕: 두 개의 태양",
+      "zh-Hant": "王不見王",
+      "es": "Dos soles"
+    },
+    "work.tagline": {
+      "en": "Two rivals. One film. A love that can’t be cut.",
+      "ja": "二人のライバル、一つの映画。カットできない恋。",
+      "ko": "두 라이벌, 한 편의 영화. 컷 할 수 없는 사랑.",
+      "zh-Hant": "兩個對手，一部電影，一段無法喊卡的愛情。",
+      "es": "Dos rivales. Una película. Un amor que no admite cortes."
+    },
+    "work.intro": {
+      "en": "You are Julian Voss, an acclaimed actor fighting for equal billing opposite Oscar winner Lucian Sterling. Five months on set will test your craft, your independence and your feelings.",
+      "ja": "あなたは実力派俳優ジュリアン・ヴォス。オスカー俳優ルシアン・スターリングと主演の序列を争うことになる。五か月の撮影が、演技も自立も心も試す。",
+      "ko": "당신은 실력파 배우 줄리언 보스. 오스카 수상 배우 루시언 스털링과 주연 크레디트 순서를 두고 맞선다. 다섯 달의 촬영이 연기와 독립성, 마음을 시험한다.",
+      "zh-Hant": "你是實力派演員朱利安・沃斯，與奧斯卡影帝盧西安・史特林爭取平等番位。五個月的拍攝將考驗你的專業、獨立與感情。",
+      "es": "Eres Julian Voss, un actor de prestigio que disputa el orden de los créditos con Lucian Sterling, ganador de un Óscar. Cinco meses de rodaje pondrán a prueba tu oficio, tu independencia y tus sentimientos."
+    },
+    "ui.start": {
+      "en": "Start",
+      "ja": "はじめる",
+      "ko": "시작",
+      "zh-Hant": "開始",
+      "es": "Empezar"
+    },
+    "ui.continue": {
+      "en": "Continue",
+      "ja": "続ける",
+      "ko": "계속하기",
+      "zh-Hant": "繼續",
+      "es": "Continuar"
+    },
+    "ui.language": {
+      "en": "Language",
+      "ja": "言語",
+      "ko": "언어",
+      "zh-Hant": "語言",
+      "es": "Idioma"
+    },
+    "ui.input": {
+      "en": "Say or do something…",
+      "ja": "話す・行動する…",
+      "ko": "말하거나 행동해 보세요…",
+      "zh-Hant": "輸入想說的話或行動…",
+      "es": "Di o haz algo…"
+    },
+    "ui.send": {
+      "en": "Send",
+      "ja": "送信",
+      "ko": "보내기",
+      "zh-Hant": "送出",
+      "es": "Enviar"
+    },
+    "ui.goal": {
+      "en": "Chapter objective",
+      "ja": "章の目標",
+      "ko": "챕터 목표",
+      "zh-Hant": "章節目標",
+      "es": "Objetivo del capítulo"
+    },
+    "ui.next": {
+      "en": "Next chapter",
+      "ja": "次の章",
+      "ko": "다음 챕터",
+      "zh-Hant": "下一章",
+      "es": "Capítulo siguiente"
+    },
+    "ui.skip": {
+      "en": "Skip",
+      "ja": "スキップ",
+      "ko": "건너뛰기",
+      "zh-Hant": "略過",
+      "es": "Omitir"
+    },
+    "ui.decline": {
+      "en": "Decline",
+      "ja": "断る",
+      "ko": "거절하기",
+      "zh-Hant": "拒絕",
+      "es": "Rechazar"
+    },
+    "ui.retry": {
+      "en": "Try again",
+      "ja": "もう一度試す",
+      "ko": "다시 시도",
+      "zh-Hant": "再試一次",
+      "es": "Reintentar"
+    },
+    "ui.save": {
+      "en": "Save",
+      "ja": "セーブ",
+      "ko": "저장",
+      "zh-Hant": "儲存",
+      "es": "Guardar"
+    },
+    "ui.load": {
+      "en": "Load",
+      "ja": "ロード",
+      "ko": "불러오기",
+      "zh-Hant": "讀取",
+      "es": "Cargar"
+    },
+    "ui.gallery": {
+      "en": "Gallery",
+      "ja": "ギャラリー",
+      "ko": "갤러리",
+      "zh-Hant": "圖庫",
+      "es": "Galería"
+    },
+    "ui.game": {
+      "en": "Minigame",
+      "ja": "ミニゲーム",
+      "ko": "미니게임",
+      "zh-Hant": "小遊戲",
+      "es": "Minijuego"
+    },
+    "ui.win": {
+      "en": "Success",
+      "ja": "成功",
+      "ko": "성공",
+      "zh-Hant": "成功",
+      "es": "Éxito"
+    },
+    "ui.loss": {
+      "en": "Try another approach",
+      "ja": "別の方法を試す",
+      "ko": "다른 방법을 시도하세요",
+      "zh-Hant": "試試其他方法",
+      "es": "Prueba otra estrategia"
+    },
+    "ui.ending": {
+      "en": "Ending",
+      "ja": "エンディング",
+      "ko": "엔딩",
+      "zh-Hant": "結局",
+      "es": "Final"
+    },
+    "ui.back": {
+      "en": "Back",
+      "ja": "戻る",
+      "ko": "뒤로",
+      "zh-Hant": "返回",
+      "es": "Volver"
+    },
+    "ui.error": {
+      "en": "Text unavailable. Try again.",
+      "ja": "テキストを表示できません。再試行してください。",
+      "ko": "텍스트를 표시할 수 없습니다. 다시 시도하세요.",
+      "zh-Hant": "暫時無法顯示文字，請再試一次。",
+      "es": "No se puede mostrar el texto. Inténtalo de nuevo."
+    },
+    "CH_01": {
+      "en": "Billing (1/2)",
+      "ja": "クレジットの順番 (1/2)",
+      "ko": "크레디트 순서 (1/2)",
+      "zh-Hant": "番位 (1/2)",
+      "es": "Orden de los créditos (1/2)"
+    },
+    "CH_02": {
+      "en": "Billing (2/2)",
+      "ja": "クレジットの順番 (2/2)",
+      "ko": "크레디트 순서 (2/2)",
+      "zh-Hant": "番位 (2/2)",
+      "es": "Orden de los créditos (2/2)"
+    },
+    "CH_03": {
+      "en": "Two Knots",
+      "ja": "二度のノック",
+      "ko": "두 번의 노크",
+      "zh-Hant": "暗號",
+      "es": "Dos golpecitos"
+    },
+    "CH_04": {
+      "en": "The Same Gray",
+      "ja": "同じグレー",
+      "ko": "같은 회색",
+      "zh-Hant": "同色系",
+      "es": "El mismo gris"
+    },
+    "CH_05": {
+      "en": "Take Six (1/2)",
+      "ja": "テイク6 (1/2)",
+      "ko": "여섯 번째 테이크 (1/2)",
+      "zh-Hant": "第六條 (1/2)",
+      "es": "Toma seis (1/2)"
+    },
+    "CH_06": {
+      "en": "Take Six (2/2)",
+      "ja": "テイク6 (2/2)",
+      "ko": "여섯 번째 테이크 (2/2)",
+      "zh-Hant": "第六條 (2/2)",
+      "es": "Toma seis (2/2)"
+    },
+    "CH_07": {
+      "en": "Wall Between",
+      "ja": "壁一枚隔てて",
+      "ko": "우리 사이의 벽",
+      "zh-Hant": "隔牆",
+      "es": "Una pared entre los dos"
+    },
+    "CH_08": {
+      "en": "Darts & Taps",
+      "ja": "ダーツと賭け",
+      "ko": "다트와 내기",
+      "zh-Hant": "飛鏢與賭注",
+      "es": "Dardos y apuestas"
+    },
+    "CH_09": {
+      "en": "New Year (1/2)",
+      "ja": "新年 (1/2)",
+      "ko": "새해 (1/2)",
+      "zh-Hant": "跨年 (1/2)",
+      "es": "Año Nuevo (1/2)"
+    },
+    "CH_10": {
+      "en": "New Year (2/2)",
+      "ja": "新年 (2/2)",
+      "ko": "새해 (2/2)",
+      "zh-Hant": "跨年 (2/2)",
+      "es": "Año Nuevo (2/2)"
+    },
+    "CH_11": {
+      "en": "Dark Room",
+      "ja": "暗い試写室",
+      "ko": "어두운 시사회실",
+      "zh-Hant": "放映廳",
+      "es": "Sala a oscuras"
+    },
+    "CH_12": {
+      "en": "His Name",
+      "ja": "彼の名前",
+      "ko": "그의 이름",
+      "zh-Hant": "他的名字",
+      "es": "Su nombre"
+    },
+    "CH_13": {
+      "en": "Premiere (1/2)",
+      "ja": "プレミア (1/2)",
+      "ko": "프리미어 (1/2)",
+      "zh-Hant": "首映禮 (1/2)",
+      "es": "Estreno (1/2)"
+    },
+    "CH_14": {
+      "en": "Premiere (2/2)",
+      "ja": "プレミア (2/2)",
+      "ko": "프리미어 (2/2)",
+      "zh-Hant": "首映禮 (2/2)",
+      "es": "Estreno (2/2)"
+    },
+    "CH_15": {
+      "en": "Who Steps Back (1/2)",
+      "ja": "どちらが一歩引くか (1/2)",
+      "ko": "누가 한발 물러설까 (1/2)",
+      "zh-Hant": "誰讓一步 (1/2)",
+      "es": "Quién da un paso atrás (1/2)"
+    },
+    "CH_16": {
+      "en": "Who Steps Back (2/2)",
+      "ja": "どちらが一歩引くか (2/2)",
+      "ko": "누가 한발 물러설까 (2/2)",
+      "zh-Hant": "誰讓一步 (2/2)",
+      "es": "Quién da un paso atrás (2/2)"
+    },
+    "CH_17": {
+      "en": "Two Suns (1/2)",
+      "ja": "二つの太陽 (1/2)",
+      "ko": "두 개의 태양 (1/2)",
+      "zh-Hant": "王不見王 (1/2)",
+      "es": "Dos soles (1/2)"
+    },
+    "CH_18": {
+      "en": "Two Suns (2/2)",
+      "ja": "二つの太陽 (2/2)",
+      "ko": "두 개의 태양 (2/2)",
+      "zh-Hant": "王不見王 (2/2)",
+      "es": "Dos soles (2/2)"
+    },
+    "CHAR_001": {
+      "en": "Julian Voss",
+      "ja": "ジュリアン・ヴォス",
+      "ko": "줄리언 보스",
+      "zh-Hant": "朱利安・沃斯",
+      "es": "Julian Voss"
+    },
+    "CHAR_002": {
+      "en": "Lucian Sterling",
+      "ja": "ルシアン・スターリング",
+      "ko": "루시언 스털링",
+      "zh-Hant": "盧西安・史特林",
+      "es": "Lucian Sterling"
+    },
+    "CHAR_003": {
+      "en": "Felix Carter",
+      "ja": "フェリックス・カーター",
+      "ko": "펠릭스 카터",
+      "zh-Hant": "菲利克斯・卡特",
+      "es": "Felix Carter"
+    },
+    "CHAR_004": {
+      "en": "Miles Reed",
+      "ja": "マイルズ・リード",
+      "ko": "마일스 리드",
+      "zh-Hant": "麥爾斯・里德",
+      "es": "Miles Reed"
+    },
+    "CHAR_005": {
+      "en": "Walter \"Walt\" Hayes",
+      "ja": "ウォルター・ヘイズ",
+      "ko": "월터 헤이스",
+      "zh-Hant": "華特・海斯",
+      "es": "Walter \"Walt\" Hayes"
+    },
+    "CHAR_006": {
+      "en": "Elisabeth Voss",
+      "ja": "エリザベート・ヴォス",
+      "ko": "엘리자베트 보스",
+      "zh-Hant": "伊莉莎白・沃斯",
+      "es": "Elisabeth Voss"
+    },
+    "CHAR_007": {
+      "en": "Sir Edward Sterling",
+      "ja": "エドワード・スターリング卿",
+      "ko": "에드워드 스털링 경",
+      "zh-Hant": "愛德華・史特林爵士",
+      "es": "Sir Edward Sterling"
+    },
+    "CHAR_008": {
+      "en": "Marcus Vale",
+      "ja": "マーカス・ヴェイル",
+      "ko": "마커스 베일",
+      "zh-Hant": "馬庫斯・維爾",
+      "es": "Marcus Vale"
+    },
+    "CHAR_009": {
+      "en": "Lila Reed",
+      "ja": "ライラ・リード",
+      "ko": "라일라 리드",
+      "zh-Hant": "萊拉・里德",
+      "es": "Lila Reed"
+    },
+    "CHAR_010": {
+      "en": "Ellis Vaughn",
+      "ja": "エリス・ヴォーン",
+      "ko": "엘리스 본",
+      "zh-Hant": "艾利斯・沃恩",
+      "es": "Ellis Vaughn"
+    },
+    "CHAR_011": {
+      "en": "Colette Laurent",
+      "ja": "コレット・ローラン",
+      "ko": "콜레트 로랑",
+      "zh-Hant": "柯蕾特・洛朗",
+      "es": "Colette Laurent"
+    },
+    "CHAR_012": {
+      "en": "Derek Sharpe",
+      "ja": "デレク・シャープ",
+      "ko": "데릭 샤프",
+      "zh-Hant": "德瑞克・夏普",
+      "es": "Derek Sharpe"
+    },
+    "CHAR_013": {
+      "en": "Bram Novak",
+      "ja": "ブラム・ノヴァク",
+      "ko": "브램 노박",
+      "zh-Hant": "布拉姆・諾瓦克",
+      "es": "Bram Novak"
+    },
+    "CHAR_014": {
+      "en": "Vera Lindqvist",
+      "ja": "ヴェラ・リンドクヴィスト",
+      "ko": "베라 린드크비스트",
+      "zh-Hant": "薇拉・林德奎斯特",
+      "es": "Vera Lindqvist"
+    },
+    "CHAR_015": {
+      "en": "Ruth Calloway",
+      "ja": "ルース・キャロウェイ",
+      "ko": "루스 캘러웨이",
+      "zh-Hant": "露絲・卡洛威",
+      "es": "Ruth Calloway"
+    },
+    "CHAR_016": {
+      "en": "Grant Meyers",
+      "ja": "グラント・マイヤーズ",
+      "ko": "그랜트 마이어스",
+      "zh-Hant": "葛蘭特・梅耶斯",
+      "es": "Grant Meyers"
+    },
+    "CHAR_017": {
+      "en": "Dennis Kohl",
+      "ja": "デニス・コール",
+      "ko": "데니스 콜",
+      "zh-Hant": "丹尼斯・科爾",
+      "es": "Dennis Kohl"
+    },
+    "CHAR_018": {
+      "en": "Dr. Whitfield",
+      "ja": "ホイットフィールド医師",
+      "ko": "휘트필드 의사",
+      "zh-Hant": "惠特菲爾德醫師",
+      "es": "Dr. Whitfield"
+    },
+    "CHAR_019": {
+      "en": "Rosa Delgado",
+      "ja": "ローザ・デルガド",
+      "ko": "로사 델가도",
+      "zh-Hant": "蘿莎・德爾加多",
+      "es": "Rosa Delgado"
+    },
+    "CHAR_020": {
+      "en": "Rico Barrett",
+      "ja": "リコ・バレット",
+      "ko": "리코 배럿",
+      "zh-Hant": "里科・巴雷特",
+      "es": "Rico Barrett"
+    },
+    "CHAR_021": {
+      "en": "Jean Hayes",
+      "ja": "ジーン・ヘイズ",
+      "ko": "진 헤이스",
+      "zh-Hant": "珍・海斯",
+      "es": "Jean Hayes"
+    },
+    "CHAR_022": {
+      "en": "Andre Bouchard",
+      "ja": "アンドレ・ブシャール",
+      "ko": "앙드레 부샤르",
+      "zh-Hant": "安德烈・布夏爾",
+      "es": "Andre Bouchard"
+    },
+    "CHAR_023": {
+      "en": "Chairman Doyle",
+      "ja": "ドイル会長",
+      "ko": "도일 회장",
+      "zh-Hant": "道爾主席",
+      "es": "Chairman Doyle"
+    },
+    "term.billing": {
+      "en": "Top billing",
+      "ja": "トップクレジット",
+      "ko": "최상단 크레디트",
+      "zh-Hant": "首位署名",
+      "es": "Primer nombre en los créditos"
+    },
+    "term.morals": {
+      "en": "Morals clause",
+      "ja": "品行条項",
+      "ko": "품위 유지 조항",
+      "zh-Hant": "道德條款",
+      "es": "Cláusula de moralidad"
+    },
+    "term.take": {
+      "en": "Take",
+      "ja": "テイク",
+      "ko": "테이크",
+      "zh-Hant": "拍攝條次",
+      "es": "Toma"
+    },
+    "term.redpen": {
+      "en": "Red pen",
+      "ja": "赤い万年筆",
+      "ko": "빨간 만년필",
+      "zh-Hant": "紅鋼筆",
+      "es": "Pluma roja"
+    },
+    "term.watch": {
+      "en": "Twelve minutes slow",
+      "ja": "12分遅れ",
+      "ko": "12분 느린 시계",
+      "zh-Hant": "慢十二分鐘",
+      "es": "Doce minutos de retraso"
+    },
+    "term.taps": {
+      "en": "Two taps",
+      "ja": "二度のノック",
+      "ko": "두 번 두드리기",
+      "zh-Hant": "輕敲兩下",
+      "es": "Dos golpecitos"
+    },
+    "term.cut": {
+      "en": "Cut",
+      "ja": "カット",
+      "ko": "컷",
+      "zh-Hant": "喊卡",
+      "es": "Corten"
+    },
+    "term.twin": {
+      "en": "Twin Suns",
+      "ja": "Twin Suns",
+      "ko": "Twin Suns",
+      "zh-Hant": "Twin Suns",
+      "es": "Twin Suns"
+    },
+    "A": {
+      "en": "Side by Side",
+      "ja": "並んで頂点へ",
+      "ko": "나란히 정상으로",
+      "zh-Hant": "同框登頂",
+      "es": "Codo con codo"
+    },
+    "B": {
+      "en": "Behind the Lens",
+      "ja": "レンズの向こう",
+      "ko": "렌즈 뒤에서",
+      "zh-Hant": "隱於幕後",
+      "es": "Tras el objetivo"
+    },
+    "C": {
+      "en": "Ten Years",
+      "ja": "十年後",
+      "ko": "십 년 후",
+      "zh-Hant": "各自封神",
+      "es": "Diez años después"
+    },
+    "hidden": {
+      "en": "Two Suns",
+      "ja": "二つの太陽",
+      "ko": "두 개의 태양",
+      "zh-Hant": "雙日",
+      "es": "Dos soles"
+    },
+    "hidden_revised": {
+      "en": "Two Suns Revised",
+      "ja": "二つの太陽・改",
+      "ko": "두 개의 태양: 개정",
+      "zh-Hant": "雙日・改",
+      "es": "Dos soles: revisión"
+    },
+    "角色": {
+      "en": "en-US",
+      "ja": "ja-JP",
+      "ko": "ko-KR",
+      "zh-Hant": "zh-TW",
+      "es": "es-ES"
+    },
+    "Julian（玩家）": {
+      "en": "US dry wit; optional German interjections",
+      "ja": "短い皮肉、ドイツ語の間投詞を残す",
+      "ko": "짧은 반문, 독일어 감탄사 유지",
+      "zh-Hant": "短句冷幽默，保留德語語助詞",
+      "es": "Ironía seca, interjecciones alemanas puntuales"
+    },
+    "Lucian": {
+      "en": "Terse British cadence; restrained",
+      "ja": "短く抑制、丁寧すぎない",
+      "ko": "짧고 절제된 말투",
+      "zh-Hant": "克制寡言，英式冷幽默",
+      "es": "Frases breves, ironía contenida"
+    },
+    "Felix": {
+      "en": "Deal-making jargon",
+      "ja": "契約・交渉用語",
+      "ko": "계약·협상 용어",
+      "zh-Hant": "交易、合約術語",
+      "es": "Jerga contractual y de negocios"
+    },
+    "Miles": {
+      "en": "Fast, loyal, informal",
+      "ja": "早口、親しみ",
+      "ko": "빠르고 친근한 말투",
+      "zh-Hant": "急促、熟稔",
+      "es": "Rápido, cercano"
+    },
+    "Walt": {
+      "en": "Plainspoken film mentor",
+      "ja": "現場の簡潔な助言",
+      "ko": "현장 중심의 짧은 조언",
+      "zh-Hant": "簡潔的片場導師語氣",
+      "es": "Consejos directos de rodaje"
+    }
+  },
+  "ready": true
+}

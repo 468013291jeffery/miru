@@ -1,0 +1,462 @@
+[
+  {
+    "slot": "BG_008",
+    "path": "art/official/two-suns-v3/BG_008.jpg",
+    "sha256": "f2af94dfacd583836db6f87c2110c664f6e7066f935fc0e0e2005d78805ce732"
+  },
+  {
+    "slot": "BG_020",
+    "path": "art/official/two-suns-v3/BG_020.jpg",
+    "sha256": "f393ad23daeef4dce4ced1dc54b694997450a192be13b791599751bbc8bd692a"
+  },
+  {
+    "slot": "BG_034",
+    "path": "art/official/two-suns-v3/BG_034.jpg",
+    "sha256": "a6b9943d8d65130c959ed611f8c96c2a35d26dbcfaf0169420265f96610a8d5e"
+  },
+  {
+    "slot": "CHAR_003",
+    "path": "art/official/two-suns-v3/CHAR_003.jpg",
+    "sha256": "5b2abc54c8113a0f5176367aa7ca910fd71b7473bcd8558159f58c6354f0a0da"
+  },
+  {
+    "slot": "CHAR_003_avatar",
+    "path": "art/official/two-suns-v3/CHAR_003_avatar.jpg",
+    "sha256": "225e53fce3d057dd310aff3e991ac938b7ddb0149cc60c4207f0e85f866aa748"
+  },
+  {
+    "slot": "CHAR_017",
+    "path": "art/official/two-suns-v3/CHAR_017.jpg",
+    "sha256": "a32b40acaf3cbd2cfea51be3992de27a2ee05a855fb944316e79f81ac2508437"
+  },
+  {
+    "slot": "CHAR_017_avatar",
+    "path": "art/official/two-suns-v3/CHAR_017_avatar.jpg",
+    "sha256": "c7f13b7f7cdb13a39d4939e19687c1cc37353a7a901803795eeb1437391dcf50"
+  },
+  {
+    "slot": "CHAR_016",
+    "path": "art/official/two-suns-v3/CHAR_016.jpg",
+    "sha256": "b1a4ff0f48682d00b854ec49cc39520e918eec851d76f3f1a56972191bcad3b0"
+  },
+  {
+    "slot": "CHAR_016_avatar",
+    "path": "art/official/two-suns-v3/CHAR_016_avatar.jpg",
+    "sha256": "89aa8703775dc8ac495efcdb6093a46115028d7a50f61ae68d93f3eeac96f3e6"
+  },
+  {
+    "slot": "CHAR_002",
+    "path": "art/official/two-suns-v3/CHAR_002.jpg",
+    "sha256": "b6392fa4c87b29e0ade7c267319fae0a121b1ea22fbba07576ee8fb1391a4525"
+  },
+  {
+    "slot": "CHAR_002_avatar",
+    "path": "art/official/two-suns-v3/CHAR_002_avatar.jpg",
+    "sha256": "20e1c06648c7e1d674d2880817e90ff97c165bc65c927a28369fdc5fb3252e17"
+  },
+  {
+    "slot": "BG_035",
+    "path": "art/official/two-suns-v3/BG_035.jpg",
+    "sha256": "5155e7ac63a3f6f6b26d923ee7db7924bd100045620c0fe44182844ae7cae5bd"
+  },
+  {
+    "slot": "BG_021",
+    "path": "art/official/two-suns-v3/BG_021.jpg",
+    "sha256": "1f9066bec03f2eb8effdc267d32ebb3ada663eb45a194b735e16f6b6fc0ad388"
+  },
+  {
+    "slot": "BG_009",
+    "path": "art/official/two-suns-v3/BG_009.jpg",
+    "sha256": "8051c9fc0a00ff1e77aaf4dfd3948d5de58690c561e4fe43ef8a740be1dc1a94"
+  },
+  {
+    "slot": "BG_037",
+    "path": "art/official/two-suns-v3/BG_037.jpg",
+    "sha256": "e754c8366b105b5af9eb82754ebd300bc9994bdddfec13f976f399b8860ea1f9"
+  },
+  {
+    "slot": "BG_023",
+    "path": "art/official/two-suns-v3/BG_023.jpg",
+    "sha256": "60581eb8c46b14baf2744b5ceea4e84fcb6fdd3cb43a5ceab011b73d580c4c88"
+  },
+  {
+    "slot": "CHAR_014",
+    "path": "art/official/two-suns-v3/CHAR_014.jpg",
+    "sha256": "4fe6a6030e41e93983c63d8480c6c19103f98981f9f6ea123662656a762af8aa"
+  },
+  {
+    "slot": "CHAR_014_avatar",
+    "path": "art/official/two-suns-v3/CHAR_014_avatar.jpg",
+    "sha256": "f60218cb6763ddaba4e7d27670a39c2af3a5646afdb369b89aea88476d2f4845"
+  },
+  {
+    "slot": "CHAR_001",
+    "path": "art/official/two-suns-v3/CHAR_001.jpg",
+    "sha256": "0dfeeb864b3a6869ca78980402ec48fd030ac9c2c3989c90982f014df0ad25f0"
+  },
+  {
+    "slot": "CHAR_001_avatar",
+    "path": "art/official/two-suns-v3/CHAR_001_avatar.jpg",
+    "sha256": "c128de60e24e81784715cea433a4408f5aa2210c227674a6c203f9f78b005619"
+  },
+  {
+    "slot": "CHAR_015",
+    "path": "art/official/two-suns-v3/CHAR_015.jpg",
+    "sha256": "27703bbb567dba5fb297269ca5b456240a56a02f60721b8f85cf44eff8412581"
+  },
+  {
+    "slot": "CHAR_015_avatar",
+    "path": "art/official/two-suns-v3/CHAR_015_avatar.jpg",
+    "sha256": "cf95d68cc822031d07a5c96b10d6de50fa79c96584fba2eaa4d6a4bfd21c186d"
+  },
+  {
+    "slot": "BG_022",
+    "path": "art/official/two-suns-v3/BG_022.jpg",
+    "sha256": "3af048922232998b5cd2b0cae0680d908cb467cca8e44c41fcd13fec2baacf7b"
+  },
+  {
+    "slot": "BG_036",
+    "path": "art/official/two-suns-v3/BG_036.jpg",
+    "sha256": "1443ec1232bf2a18a45571e0872cb1de7f91a30e36aba8e32949ec0846238806"
+  },
+  {
+    "slot": "BG_032",
+    "path": "art/official/two-suns-v3/BG_032.jpg",
+    "sha256": "23a413187a132e2da4121ab55ea4a45d445bd2e6f74e9777032347642afb1650"
+  },
+  {
+    "slot": "BG_026",
+    "path": "art/official/two-suns-v3/BG_026.jpg",
+    "sha256": "62a397227e6e34a288cc54db53920c094b1d78f7f391a67c7cf2fe6ccd1378ca"
+  },
+  {
+    "slot": "CHAR_011",
+    "path": "art/official/two-suns-v3/CHAR_011.jpg",
+    "sha256": "d8497b9705eefd5587c092b23b3ec1e5f362f3da835f702bc2bbaa6e1031fc5f"
+  },
+  {
+    "slot": "CHAR_011_avatar",
+    "path": "art/official/two-suns-v3/CHAR_011_avatar.jpg",
+    "sha256": "35507371cc2eb479bdc33ae583294e68ece26c9ed3c89d91372f55d514e9672d"
+  },
+  {
+    "slot": "CHAR_005",
+    "path": "art/official/two-suns-v3/CHAR_005.jpg",
+    "sha256": "2e18325e4fd865c59a9519b5a79c0ad9db201296c942972cb65d91e95a8db09c"
+  },
+  {
+    "slot": "CHAR_005_avatar",
+    "path": "art/official/two-suns-v3/CHAR_005_avatar.jpg",
+    "sha256": "26da3ea32c26b313e7fff8507383cef888907af73d8033487f17eb124367455a"
+  },
+  {
+    "slot": "CHAR_004",
+    "path": "art/official/two-suns-v3/CHAR_004.jpg",
+    "sha256": "a60142b9edff7ca588ab23d866e2e531a6def314c75256f8ee660fb7137834d1"
+  },
+  {
+    "slot": "CHAR_004_avatar",
+    "path": "art/official/two-suns-v3/CHAR_004_avatar.jpg",
+    "sha256": "ab5a43531cd0970ebee48dceb7ae5ba7bebdfea302deb32cfaa4510a24ac928a"
+  },
+  {
+    "slot": "CHAR_010",
+    "path": "art/official/two-suns-v3/CHAR_010.jpg",
+    "sha256": "cf8c9140adc35cd76452067867f3a4500dfd8c9105bf49bc59295fde9468f2e0"
+  },
+  {
+    "slot": "CHAR_010_avatar",
+    "path": "art/official/two-suns-v3/CHAR_010_avatar.jpg",
+    "sha256": "41a274689bf660e12ee53fd2be7cd24f15ef41e46bafe75077aa1bb400b086e7"
+  },
+  {
+    "slot": "BG_027",
+    "path": "art/official/two-suns-v3/BG_027.jpg",
+    "sha256": "1b3e4753623d3af0564721631d401438d5466dd0d4f13e5adb807c235ef78f15"
+  },
+  {
+    "slot": "BG_033",
+    "path": "art/official/two-suns-v3/BG_033.jpg",
+    "sha256": "5b5cc2947d7da75baf19ecfcbe0444e3aed2b7daecce3b17d7c5b24d02f51c0a"
+  },
+  {
+    "slot": "BG_025",
+    "path": "art/official/two-suns-v3/BG_025.jpg",
+    "sha256": "413527af114001c04d90bdf82f606c29277b33244f48eb4837831615410a91aa"
+  },
+  {
+    "slot": "BG_031",
+    "path": "art/official/two-suns-v3/BG_031.jpg",
+    "sha256": "650f76d9cabc98648430ab7e50542c13bd26e469ecbc41f387b195f5366bd31c"
+  },
+  {
+    "slot": "BG_019",
+    "path": "art/official/two-suns-v3/BG_019.jpg",
+    "sha256": "c7e0d4f74885a9f3f4ae293916c88d64a8e5e4fbec28d34bf64e8ff0edc3f762"
+  },
+  {
+    "slot": "CHAR_006",
+    "path": "art/official/two-suns-v3/CHAR_006.jpg",
+    "sha256": "7af12a540fe6139458f24f4befcc337c829038a18dd21eb01b0e1f4f456ac399"
+  },
+  {
+    "slot": "CHAR_006_avatar",
+    "path": "art/official/two-suns-v3/CHAR_006_avatar.jpg",
+    "sha256": "a1ccbb9c51ab95928678f0cd71fa6a029d3fddfe87abc54ceb181019923fb5eb"
+  },
+  {
+    "slot": "CHAR_012",
+    "path": "art/official/two-suns-v3/CHAR_012.jpg",
+    "sha256": "a292b86d6cf0e3847e37a7f50bc8bd52095bd4e9a1f1e1e937a3b388556b3eba"
+  },
+  {
+    "slot": "CHAR_012_avatar",
+    "path": "art/official/two-suns-v3/CHAR_012_avatar.jpg",
+    "sha256": "875e32b664d1ba4abeeaa08a35b2eda8c42f20995ec261a0af2c0cabc1200b70"
+  },
+  {
+    "slot": "CHAR_013",
+    "path": "art/official/two-suns-v3/CHAR_013.jpg",
+    "sha256": "131cec29fdeadd1d049726e9c807cc82d6fa213ea7aad294ac35eb60315c6373"
+  },
+  {
+    "slot": "CHAR_013_avatar",
+    "path": "art/official/two-suns-v3/CHAR_013_avatar.jpg",
+    "sha256": "d728fcb64cfbbc08292939b90258e55508d8d8013970853e9cea52af35299291"
+  },
+  {
+    "slot": "CHAR_007",
+    "path": "art/official/two-suns-v3/CHAR_007.jpg",
+    "sha256": "16c4488db3686c36a24340cf2e7dcee59ebf1e7d4fb7062eed15854f5622c9e6"
+  },
+  {
+    "slot": "CHAR_007_avatar",
+    "path": "art/official/two-suns-v3/CHAR_007_avatar.jpg",
+    "sha256": "16bc9a5e0b27dad40a2dd19e65712b7d0afdac7409f0d3c2a1504723e232c9cf"
+  },
+  {
+    "slot": "BG_018",
+    "path": "art/official/two-suns-v3/BG_018.jpg",
+    "sha256": "777d07eda4e0a4a611e5ac0359216820860a42f84a3c5dc2fd979525b2a9c845"
+  },
+  {
+    "slot": "BG_030",
+    "path": "art/official/two-suns-v3/BG_030.jpg",
+    "sha256": "c9b56067207613d95398afb320feb1abec04c647d9f30521f405bff78d21eae4"
+  },
+  {
+    "slot": "BG_024",
+    "path": "art/official/two-suns-v3/BG_024.jpg",
+    "sha256": "148ab5f64db3b9d51336d7b8832616271e5fb425526c740d29f71ba263a05fa9"
+  },
+  {
+    "slot": "BG_029",
+    "path": "art/official/two-suns-v3/BG_029.jpg",
+    "sha256": "3590b24d2292b32f596d9c0a1b9f1522e2c00fd161383b79a7ab4f4424094def"
+  },
+  {
+    "slot": "BG_001",
+    "path": "art/official/two-suns-v3/BG_001.jpg",
+    "sha256": "dc47abecf57e623e25ade9a2ce26fb2c88ca87fe5c76f0a098d1fac50b2ec361"
+  },
+  {
+    "slot": "BG_015",
+    "path": "art/official/two-suns-v3/BG_015.jpg",
+    "sha256": "6909ea5e3bfee8f9127d4f0820637bee87711aeba5ecd51b90b3020ec4b4412d"
+  },
+  {
+    "slot": "CG_001",
+    "path": "art/official/two-suns-v3/CG_001.jpg",
+    "sha256": "47ba0c8422fbc7fb77ee0f804778b8abba005f6ee12a6013365b478fcc498734"
+  },
+  {
+    "slot": "CHAR_022",
+    "path": "art/official/two-suns-v3/CHAR_022.jpg",
+    "sha256": "c4e811be8365cbb6065f2ba598b74016e8a1dc88e48a2914511d5aa930f7c8e0"
+  },
+  {
+    "slot": "CHAR_022_avatar",
+    "path": "art/official/two-suns-v3/CHAR_022_avatar.jpg",
+    "sha256": "1b6eacd93fdc9a9c0983c3145beb32ce4a1832ce69317facf72c46c45492aab7"
+  },
+  {
+    "slot": "CHAR_023",
+    "path": "art/official/two-suns-v3/CHAR_023.jpg",
+    "sha256": "74d4ea2a677fdef4f249e665d3a9aa26d621d17737d395208d313a269d46f37f"
+  },
+  {
+    "slot": "CHAR_023_avatar",
+    "path": "art/official/two-suns-v3/CHAR_023_avatar.jpg",
+    "sha256": "eb63847fd252005986d7cf05cb34e5a84713a558769f94640dd470ed71fdb165"
+  },
+  {
+    "slot": "BG_014",
+    "path": "art/official/two-suns-v3/BG_014.jpg",
+    "sha256": "9e2923c59b1ff1917b84a88993224055e5c77a828d9220bd756672cd789f7360"
+  },
+  {
+    "slot": "BG_028",
+    "path": "art/official/two-suns-v3/BG_028.jpg",
+    "sha256": "6a1e41e1b51cc4de1c2533082ea4441802faa55626d33d0b9bb356b7cf492db1"
+  },
+  {
+    "slot": "COVER_001",
+    "path": "art/official/two-suns-v3/COVER_001.jpg",
+    "sha256": "c14aa852e1f168bc938ab7107e0c2bc5578df5e75ca46557f739b2be71cbed06"
+  },
+  {
+    "slot": "CG_002",
+    "path": "art/official/two-suns-v3/CG_002.jpg",
+    "sha256": "77068ad3948ddc95999076faa825d77193dcd3c67c1a676d59892bb563ac9319"
+  },
+  {
+    "slot": "BG_016",
+    "path": "art/official/two-suns-v3/BG_016.jpg",
+    "sha256": "3308be8285e9a91470e76b3745e4979536cb1ead896bf0e263a8327756c1f5e0"
+  },
+  {
+    "slot": "BG_002",
+    "path": "art/official/two-suns-v3/BG_002.jpg",
+    "sha256": "a5209ff0cff74288fc5f5fbc2cdfd1bdafdf177eca161e62bb0ad570a2277e98"
+  },
+  {
+    "slot": "CHAR_009",
+    "path": "art/official/two-suns-v3/CHAR_009.jpg",
+    "sha256": "136895fc9d0b9479942d47c8d289108651b812fe24ff74798637fa9e801d9348"
+  },
+  {
+    "slot": "CHAR_009_avatar",
+    "path": "art/official/two-suns-v3/CHAR_009_avatar.jpg",
+    "sha256": "587e8dbd24a4478176d2320cc0c581bcf852275dd0ad02a702c187cfeb5fce44"
+  },
+  {
+    "slot": "CHAR_021",
+    "path": "art/official/two-suns-v3/CHAR_021.jpg",
+    "sha256": "9adaf9411149b183bde94a79ce3b091d08f4414574ea0502b6058b4e668dd3d0"
+  },
+  {
+    "slot": "CHAR_021_avatar",
+    "path": "art/official/two-suns-v3/CHAR_021_avatar.jpg",
+    "sha256": "2dda6bd9c40fbd8e9008c01ce8ce0c6a8816b2bdf6e993fa54cecc4d4962d360"
+  },
+  {
+    "slot": "CHAR_020",
+    "path": "art/official/two-suns-v3/CHAR_020.jpg",
+    "sha256": "86e55b1c54938e771178d64928f169144e8c86d0ec5e361eb7441a8fd9f4e29c"
+  },
+  {
+    "slot": "CHAR_020_avatar",
+    "path": "art/official/two-suns-v3/CHAR_020_avatar.jpg",
+    "sha256": "e4e46cdf6bcde3991e771768601fe231487efd5aa27c2450da6244f7d312a66a"
+  },
+  {
+    "slot": "CHAR_008",
+    "path": "art/official/two-suns-v3/CHAR_008.jpg",
+    "sha256": "740c4b62171e7ff2e97c4bed1d4bfc1556f3ee211e2fc7b4c1cebc2979dd038d"
+  },
+  {
+    "slot": "CHAR_008_avatar",
+    "path": "art/official/two-suns-v3/CHAR_008_avatar.jpg",
+    "sha256": "21ed40761755e3f68110ca25b13341891cb23f7b9e2a030d8a585a4e7fbf1055"
+  },
+  {
+    "slot": "BG_003",
+    "path": "art/official/two-suns-v3/BG_003.jpg",
+    "sha256": "880da03cdc5be43c87df3779495b07917ea5a55080275f2ee59a6360fb268fd5"
+  },
+  {
+    "slot": "CG_003",
+    "path": "art/official/two-suns-v3/CG_003.jpg",
+    "sha256": "ee604fe4ba3242b066b6f4442fd5a515264cb3bb2e6ee9810db8c512aae0dd2f"
+  },
+  {
+    "slot": "BG_017",
+    "path": "art/official/two-suns-v3/BG_017.jpg",
+    "sha256": "39837dac7d72f8867dbbf9bd5da8b0ccaeadf51d071c09ddb0914819ef863356"
+  },
+  {
+    "slot": "BG_013",
+    "path": "art/official/two-suns-v3/BG_013.jpg",
+    "sha256": "89ecc1707b16a670e714ba2d0f33d122c3be8afba6b7cefbb79a29579c4bcfd1"
+  },
+  {
+    "slot": "BG_007",
+    "path": "art/official/two-suns-v3/BG_007.jpg",
+    "sha256": "b48bfea20b1c48161b2bbdb285a5b68ef8708923c0a5c654c11a3c02691d6b0f"
+  },
+  {
+    "slot": "CHAR_018",
+    "path": "art/official/two-suns-v3/CHAR_018.jpg",
+    "sha256": "845957c6bc64dc0e9726e9b9a7f09b9b1e873bcc061adfe1adab04ae3411b746"
+  },
+  {
+    "slot": "CHAR_018_avatar",
+    "path": "art/official/two-suns-v3/CHAR_018_avatar.jpg",
+    "sha256": "97b66375fce1a4734205bb8fcc3508231dd178b8d0891ed6bc5d6914af119176"
+  },
+  {
+    "slot": "CHAR_019",
+    "path": "art/official/two-suns-v3/CHAR_019.jpg",
+    "sha256": "7722ad2223dbb7810a876e7be1b56f078aa94d20ed997a44290431deb05a58b7"
+  },
+  {
+    "slot": "CHAR_019_avatar",
+    "path": "art/official/two-suns-v3/CHAR_019_avatar.jpg",
+    "sha256": "c39ea164e5c8fb3689504577d7dbf5b6666b3743890021b41b4cf794dd3bcc29"
+  },
+  {
+    "slot": "BG_006",
+    "path": "art/official/two-suns-v3/BG_006.jpg",
+    "sha256": "f2d3f07970ed2ea62ec6788d3ea47d6a79010f8d3aab1e230192f4ca3f137911"
+  },
+  {
+    "slot": "BG_012",
+    "path": "art/official/two-suns-v3/BG_012.jpg",
+    "sha256": "addf8aec6889fa284954148efa236cc1028cfe032721294fe8c79ebc7298b5b3"
+  },
+  {
+    "slot": "CG_006",
+    "path": "art/official/two-suns-v3/CG_006.jpg",
+    "sha256": "3fd72ef8d3ed6d85f0644502513e84c1acf42296d66ff7918efea7eb1e8fbbdd"
+  },
+  {
+    "slot": "BG_004",
+    "path": "art/official/two-suns-v3/BG_004.jpg",
+    "sha256": "7bcc8630e1416004959a7ecb2cfdf9b353292a937d0cf72a9b89f2386ff9b6a5"
+  },
+  {
+    "slot": "CG_004",
+    "path": "art/official/two-suns-v3/CG_004.jpg",
+    "sha256": "904554f14a33635c9f93c25627f3996de8bc9a59f74dfcd28e50827d5e2f8772"
+  },
+  {
+    "slot": "BG_010",
+    "path": "art/official/two-suns-v3/BG_010.jpg",
+    "sha256": "133d41a1cfb56742b1f7318ff76e8821af72a022b2dcbe36a1d95cfa2aa551d9"
+  },
+  {
+    "slot": "BG_038",
+    "path": "art/official/two-suns-v3/BG_038.jpg",
+    "sha256": "70d2edd57ba3d8ff0bb15bff723562b223dd0e9462ca5f763c0a52d3d338f307"
+  },
+  {
+    "slot": "BG_039",
+    "path": "art/official/two-suns-v3/BG_039.jpg",
+    "sha256": "73f08c7e0b957af1521f7607e97f422915bffacdc7cd28f822a8ec51607a5779"
+  },
+  {
+    "slot": "CG_005",
+    "path": "art/official/two-suns-v3/CG_005.jpg",
+    "sha256": "1f6ce496cd64caaba151b3cd1a7bece250f8479e14f427ef69d3eccd20b1b6c4"
+  },
+  {
+    "slot": "BG_011",
+    "path": "art/official/two-suns-v3/BG_011.jpg",
+    "sha256": "0735105e735c4fec7d697351e8be0da638a1c9d4130a592d40971a21a50f54f3"
+  },
+  {
+    "slot": "BG_005",
+    "path": "art/official/two-suns-v3/BG_005.jpg",
+    "sha256": "9b7673376224987efa7d6ea1837f0d53fa3e313076b4e9320544bc8162590480"
+  }
+]
