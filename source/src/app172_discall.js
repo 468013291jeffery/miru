@@ -7404,7 +7404,18 @@
     + P + ".m-row:not(.me) .bac b{font-weight:700}"
     + P + AI + ":not(:last-child):not(:has(+ .m-row.me)) :is(.bt86,.rg73){display:none!important}"
     + P + AI + " :is(.bt86,.rg73){opacity:.6;margin-top:6px}"
-    + P + ".m-react{font-size:14px!important;color:rgba(246,240,244,.7)!important}";
+    + P + ".m-react{font-size:14px!important;color:rgba(246,240,244,.7)!important}"
+    /* 2026-12-04 老板：文游模式好丑 —— 半透明底在花背景上看不清、一截截深浅不一、名字太淡。
+       改成一整张实色深底卷轴（左右留边、圆角、顶上一道金线），字全不透明；名字单独一行金色小字，台词亮白加粗，动作斜体，旁白正常字。 */
+    + P + AI + "{background:rgba(18,13,22,.9)!important;margin:0 10px!important;padding:8px 18px!important;color:#F4EEF2!important;opacity:1!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;font-size:15.5px!important;line-height:1.9!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
+    + P + AI + " *{opacity:1!important}"
+    + P + ".m-row:not(.me) .bubn{display:block!important;font-size:11.5px!important;color:#E8B98A!important;opacity:1!important;margin:2px 0 0!important;font-weight:700;letter-spacing:.04em}"
+    + P + ".m-row:not(.me) .bub{color:#FFF7EE!important;font-weight:600;font-size:15.5px!important;line-height:1.85!important}"
+    + P + ".m-act{font-style:italic!important;color:#D9CCE0!important}"
+    + P + ".m-narr," + P + ".m-react{color:#E9E2EC!important;font-weight:400}"
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + "," + P + AI + ":first-child{margin-top:14px!important;padding-top:16px!important;border-radius:18px 18px 0 0!important;border-top:1px solid rgba(232,185,138,.25)!important}"
+    + P + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":last-child{margin-bottom:14px!important;padding-bottom:16px!important;border-radius:0 0 18px 18px!important}"
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":first-child:last-child{border-radius:18px!important}";
   document.head.appendChild(st);
   apply();
   let q = 0;
