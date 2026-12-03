@@ -26,7 +26,7 @@ const RT=ctx.window.C175_RUNTIME;
 const qa=require('../api/_dslqa.js');
 for(const slug of ['crown-last-oath-v1','two-suns-v3']){const md=fs.readFileSync('content/official/'+slug+'/script.zh.md','utf8');assert(qa.dslQA(md).ok,JSON.stringify(qa.dslQA(md).err));const hashes=JSON.parse(fs.readFileSync('content/official/'+slug+'/media-hashes.json'));assert.equal(hashes.length,slug==='crown-last-oath-v1'?86:92);for(const x of hashes)assert.equal(require('crypto').createHash('sha256').update(fs.readFileSync(x.path)).digest('hex'),x.sha256,x.path);}
 const noChoice='# CHAPTER 1｜自由对话\n# SCENE｜会面\n旁白：他站在门外。\n⟦FREE|请回应⟧\n⟦GOAL|说明来意|说明来意⟧\n⟦DONE|say|来意|表达来意|说出判断⟧';
-assert(!qa.dslQA(noChoice).ok);assert(qa.dslQA('⟦SET|native_v2⟧\n'+noChoice).ok);assert(!qa.dslQA('⟦SET|native_v2⟧\n'+noChoice.replace(/⟦DONE[^\n]+/, '')).ok);
+assert(!qa.dslQA(noChoice).ok);assert(!qa.dslQA('⟦SET|native_v2⟧\n'+noChoice).ok);assert(qa.dslQA('⟦SET|native_v2,authored~c175_crown⟧\n'+noChoice).ok);assert(!qa.dslQA('⟦SET|native_v2,authored~c175_crown⟧\n'+noChoice.replace(/⟦DONE[^\n]+/, '')).ok);
 for(const t of ['Lucian，我不喜欢你','如果Lucian，我喜欢你','“Lucian，我喜欢你”','我喜欢你','Lucian，我想和你调情但不要碰我'])assert.equal(RT.literalRapport(t),'none');
 assert.equal(RT.literalRapport('Lucian，我信任你'),'warm');
 assert.equal(RT.literalRapport('Lucian，我想和你调情'),'flirt');

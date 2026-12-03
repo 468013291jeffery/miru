@@ -19,7 +19,8 @@ const RE_DIR = /^⟦([A-Z/]+)((?:\|[^|⟧]*)*)⟧$/;
 function dslQA(md) {
   const text = String(md || '').replace(/\r\n?/g, '\n');
   const L = text.split('\n').map(s => s.trim());
-  const nativeV2 = L.some(s => /^⟦SET\|[^⟧]*\bnative_v2\b/.test(s));
+  // Only the two reviewed new imports use this completion check; existing works keep their review rules.
+  const nativeV2 = L.some(s => /^⟦SET\|[^⟧]*\bnative_v2\b[^⟧]*authored~c175_(?:crown|two_suns)(?:,|⟧)/.test(s));
   const st = { chapters: 0, scenes: 0, choices: 0, options: 0, dots: 0, you: 0, casts: 0, lines: 0, callsOpen: 0, callsClose: 0, ifs: 0, ifEnds: 0, unknown: [], mg: 0 };
   /* 取向：⟦ORIENT|bl|gl|bg⟧ 声明，或按角色卡推断（玩家性别 × 对手戏性别）。
      2026-10-29 的真实故障就是这里没有判据：五部女性向的稿子被发布成 bl，取向选女性向的读者看不到。
