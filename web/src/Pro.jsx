@@ -625,6 +625,29 @@ function Sim({ p, upd }) {
   const s = p.sim || {};
   const put = f => upd(x => { x.sim = Object.assign({ rules: '', lore: [], identities: [], events: [] }, x.sim || {}); f(x.sim); return x; });
   const lore = s.lore || [], ids = s.identities || [], ev = s.events || [];
+  /* 2026-12-03 从「世界书」导入：把我写的 / 收藏的 / 官方的世界书条目复制进这部剧的世界书（复制件，之后可以改） */
+  const [lb, setLb] = useState(null);
+  const lbOpen = async () => {
+    const tk = token(); const h = tk ? { Authorization: 'Bearer ' + tk } : {};
+    setLb({ loading: true, books: [] });
+    const get = async q => { try { const r = await fetch('/api/lore?' + q, { headers: h }); const j = await r.json(); return (j && j.books) || []; } catch (_) { return []; } };
+    const [mine, favs, sq] = await Promise.all([tk ? get('r=mine') : [], tk ? get('r=favs') : [], get('r=list')]);
+    const seen = {}, books = [];
+    [...mine.map(b => ({ ...b, from: '我写的' })), ...favs.map(b => ({ ...b, from: '收藏' })), ...sq.map(b => ({ ...b, from: '广场' }))].forEach(b => { if (!seen[b.id]) { seen[b.id] = 1; books.push(b); } });
+    setLb({ loading: false, books });
+  };
+  const lbPick = async id => {
+    const tk = token();
+    try {
+      const r = await fetch('/api/lore?id=' + encodeURIComponent(id), { headers: tk ? { Authorization: 'Bearer ' + tk } : {} });
+      const j = await r.json(); const b = j && j.book; if (!b) return toast('这本世界书打不开了');
+      const room = 60 - lore.length; if (room <= 0) return toast('世界书已经满 60 条了');
+      const add = (b.entries || []).filter(e => e && e.text && !e.off).slice(0, room).map(e => ({ keys: [].concat(e.keys || []).filter(Boolean).slice(0, 8).length ? [].concat(e.keys).slice(0, 8) : (e.t ? [e.t] : []), text: ((e.t ? e.t + '：' : '') + e.text).slice(0, 400), always: !!e.always }));
+      put(o => { o.lore = (o.lore || []).concat(add); });
+      setLb(null); toast('已导入「' + b.title + '」的 ' + add.length + ' 条' + ((b.entries || []).length > add.length ? '（超出 60 条的没导入）' : ''));
+      try { fetch('/api/lore', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(tk ? { Authorization: 'Bearer ' + tk } : {}) }, body: JSON.stringify({ op: 'use', id, how: 'pro' }) }); } catch (_) {}
+    } catch (_) { toast('导入失败，再试一次'); }
+  };
   return (
     <div className="ppanel">
       <h3>🎲 自由模式 · 模拟器</h3>
@@ -644,7 +667,21 @@ function Sim({ p, upd }) {
           </div>
         </div>
       ))}
-      <button className="pbtn sm" disabled={lore.length >= 60} onClick={() => put(o => { o.lore.push({ keys: [], text: '' }); })}>＋ 加一条世界书</button>
+      <div className="prow" style={{ gap: 8, flexWrap: 'wrap' }}>
+        <button className="pbtn sm" disabled={lore.length >= 60} onClick={() => put(o => { o.lore.push({ keys: [], text: '' }); })}>＋ 加一条世界书</button>
+        <button className="pbtn sm" disabled={lore.length >= 60} onClick={lbOpen}>📥 从我做好的世界书导入</button>
+      </div>
+      {lb && (
+        <div className="pbox" style={{ marginTop: 10, display: 'grid', gap: 8 }}>
+          <div className="prow" style={{ justifyContent: 'space-between' }}><b>选一本世界书，条目会复制进来（之后可以改）</b><button className="pbtn ghost sm" onClick={() => setLb(null)}>关闭</button></div>
+          {lb.loading ? <p className="dim">加载中…</p> : !lb.books.length ? <p className="dim">还没有世界书。在 MIRU 创作页的「📖 世界书」里可以写一本，或者让 AI 帮你写。</p> :
+            lb.books.map(b => (
+              <button key={b.id} className="pbtn ghost" style={{ textAlign: 'left', justifyContent: 'flex-start' }} onClick={() => lbPick(b.id)}>
+                {b.title} <span className="dim" style={{ marginLeft: 8 }}>{b.from} · {b.n} 条{b.status === 'draft' ? ' · 草稿' : ''}</span>
+              </button>
+            ))}
+        </div>
+      )}
       <h4 style={{ marginTop: 22 }}>可选身份</h4>
       <p className="dim">玩家进入自由模式时，除了「我自己」「剧里的身份」「自定义」，还能选你写的这些身份。最多 4 个。</p>
       {ids.map((x, i) => (
