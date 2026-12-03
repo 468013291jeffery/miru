@@ -272,8 +272,10 @@ def _externalize(html):
                'd.innerHTML=t+\'<br><button style="margin-top:12px;padding:10px 26px;border:0;border-radius:999px;background:#e9a07a;color:#200217;font:600 15px system-ui,sans-serif">\'+(/zh/i.test(navigator.language)?"重新加载":"Reload")+"</button>";'
                'd.querySelector("button").onclick=function(){location.replace("/?r="+Date.now())};s.appendChild(d)}'
                'function load(src){var s=document.createElement("script");s.src=src;s.onload=done;s.onerror=function(){if(tries++<1){fetch("/?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(h){var m=h.match(/\\/(app\\.[0-9a-f]+\\.js)/);if(m&&("/"+m[1])!==src)load("/"+m[1]);else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")}).catch(function(){bar(/zh/i.test(navigator.language)?"网络连接不上":"No connection")})}else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")};document.body.appendChild(s)}'
-               'function go(){load("/' + name + '");setTimeout(function(){if(!ok)bar(/zh/i.test(navigator.language)?"网络有点慢……":"Slow connection…")},45000)}'
-               'if(document.readyState==="complete")setTimeout(go,0);else addEventListener("load",function(){setTimeout(go,0)})})();</script>')
+               'function note(){var s=document.getElementById("boot-splash");if(!s||ok||document.getElementById("boot-note"))return;var d=document.createElement("div");d.id="boot-note";d.style.cssText="position:absolute;left:0;right:0;bottom:22%;text-align:center;color:rgba(243,230,234,.75);font:13px system-ui,sans-serif;padding:0 24px";d.textContent=/zh/i.test(navigator.language)?"正在载入新版本，更新后第一次打开会慢一点，请稍等……":"Loading the new version — the first open after an update takes a little longer…";s.appendChild(d)}'
+               'function go(){if(go.d)return;go.d=1;load("/' + name + '");setTimeout(note,6000);setTimeout(function(){if(!ok)bar(/zh/i.test(navigator.language)?"网络有点慢……":"Slow connection…")},45000)}'
+               # 2026-12-03：以前等整页 load（海报、字体、广告都下完）才开始加载主程序，手机上白白多等好几秒；改成 HTML 解析完就开始。
+               'if(document.readyState!=="loading")setTimeout(go,0);else{document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});addEventListener("load",function(){setTimeout(go,0)})}})();</script>')
     page = html[:a] + _loader + html[b + len("\n</script>"):]
     i = page.find('<div class="app"><div class="device" id="dev"></div></div>')
     if i < 0: raise SystemExit("externalize: #dev not found")
