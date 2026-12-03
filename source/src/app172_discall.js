@@ -3712,7 +3712,7 @@
           if (parts.length >= 2 && kinds.size >= 2) {
             const th = S.threads && S.threads[curT];
             if (th && Array.isArray(th.msgs)) {
-              parts.slice(0, -1).forEach(p => th.msgs.push({ who: "me", k: p.k, txt: p.t, at: Date.now() }));
+              parts.slice(0, -1).forEach(p => { const m = { who: "me", k: p.k, txt: p.t, typed: !!typed, at: Date.now() }; if (typeof appendMsg === "function") appendMsg(th, m); else th.msgs.push(m); }); /* 2026-12-04 老板：混合发出去只剩台词 —— 前面的动作 / 心声以前只塞进记录、没画到屏幕上，改用 appendMsg 一起显示 */
               const lastP = parts[parts.length - 1];
               try { track && track("mix224", { n: parts.length }); } catch (_) {}
               return D0.call(this, lastP.t, lastP.k, typed, echoed);
