@@ -47,18 +47,21 @@ const SEED = [
     ] }
 ];
 
+/* 数据库账号没有建表权限（permission denied for schema public），世界书存在现成的 events 表里：
+   一本书 = 一行 name='lorebook'（key='lorebook:<id>'，props 里是整本书）；收藏 = name='lore_fav'（key 唯一，取消收藏就删掉这一行）；
+   使用 = name='lore_use'；举报 = name='lore_report'。热度、收藏数都从这些行算出来。 */
 async function init(sql) {
   if (ready) return;
-  await sql(`CREATE TABLE IF NOT EXISTS lorebooks (id TEXT PRIMARY KEY, author TEXT, author_name TEXT, title TEXT, cat TEXT, data JSONB, status TEXT DEFAULT 'draft', favs INT DEFAULT 0, uses INT DEFAULT 0, reports INT DEFAULT 0, created_at TIMESTAMPTZ DEFAULT now(), updated_at TIMESTAMPTZ DEFAULT now())`);
-  await sql(`CREATE INDEX IF NOT EXISTS lorebooks_status_idx ON lorebooks (status, updated_at DESC)`);
-  await sql(`CREATE TABLE IF NOT EXISTS lore_favs (user_id TEXT, lore_id TEXT, at TIMESTAMPTZ DEFAULT now(), PRIMARY KEY (user_id, lore_id))`);
   for (const b of SEED) {
-    await sql(`INSERT INTO lorebooks (id, author, author_name, title, cat, data, status) VALUES ($1,'miru','MIRU 官方',$2,$3,$4::jsonb,'live') ON CONFLICT (id) DO NOTHING`,
-      [b.id, b.title, b.cat, JSON.stringify({ intro: b.intro, tags: b.tags, cover: '', entries: b.entries })]);
+    await sql(`INSERT INTO events (name, user_id, props, key) VALUES ('lorebook', 'miru', $1::jsonb, $2) ON CONFLICT (key) DO NOTHING`,
+      [JSON.stringify({ id: b.id, author: 'miru', author_name: 'MIRU 官方', title: b.title, cat: b.cat, status: 'live', intro: b.intro, tags: b.tags, cover: '', entries: b.entries, created: Date.now(), updated: Date.now() }), 'lorebook:' + b.id]);
   }
   ready = true;
 }
-
+const STATS = `(SELECT count(*) FROM events u WHERE u.name='lore_use' AND u.props->>'lid'=e.props->>'id')::int AS uses,
+  (SELECT count(*) FROM events f WHERE f.name='lore_fav' AND f.props->>'lid'=e.props->>'id')::int AS favs,
+  (SELECT count(*) FROM events x WHERE x.name='lore_report' AND x.props->>'lid'=e.props->>'id')::int AS reports`;
+async function getBook(sql, id) { const r = await sql(`SELECT e.id AS rid, e.props AS p, ${STATS} FROM events e WHERE e.key=$1`, ['lorebook:' + id]); return r[0] || null; }
 const S = (v, n) => String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, n);
 function clean(b) {
   const entries = (Array.isArray(b.entries) ? b.entries : []).slice(0, 80).map(e => ({
@@ -69,7 +72,7 @@ function clean(b) {
   let cover = S(b.cover, 400000); if (cover && !/^(https?:\/\/|\/|data:image\/(png|jpe?g|webp);base64,)/i.test(cover)) cover = '';
   return { title: S(b.title, 60) || '未命名世界书', cat: CATS.includes(b.cat) ? b.cat : 'other', intro: S(b.intro, 800), tags: (Array.isArray(b.tags) ? b.tags : []).map(x => S(x, 16)).filter(Boolean).slice(0, 6), cover, entries };
 }
-const card = r => { const d = r.data || {}; return { id: r.id, title: r.title, cat: r.cat, intro: d.intro || '', tags: d.tags || [], cover: d.cover && String(d.cover).length < 2000 ? d.cover : (d.cover ? '/api/lore?img=' + r.id : ''), n: (d.entries || []).length, author: r.author, author_name: r.author_name, favs: r.favs, uses: r.uses, status: r.status, updated_at: r.updated_at }; };
+const card = r => { const d = r.p || {}; return { id: d.id, title: d.title, cat: d.cat, intro: d.intro || '', tags: d.tags || [], cover: d.cover && String(d.cover).length < 2000 ? d.cover : (d.cover ? '/api/lore?img=' + d.id : ''), n: (d.entries || []).length, author: d.author, author_name: d.author_name, favs: r.favs || 0, uses: r.uses || 0, status: d.status, updated_at: d.updated }; };
 
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
@@ -77,72 +80,76 @@ module.exports = L.wrap(async (req, res) => {
   const q = req.query || {}, viewer = L.who(req);
 
   if (req.method === 'GET') {
-    if (q.img) { /* 内嵌封面（data:）单独给，列表里不带大字段 */
-      const r = (await sql('SELECT data->>\'cover\' AS c FROM lorebooks WHERE id=$1', [S(q.img, 80)]))[0];
-      const m = r && /^data:(image\/[a-z]+);base64,(.+)$/i.exec(r.c || ''); if (!m) { res.statusCode = 404; return res.end(); }
+    if (q.img) {
+      const r = await getBook(sql, S(q.img, 80)); const m = r && /^data:(image\/[a-z]+);base64,(.+)$/i.exec((r.p && r.p.cover) || '');
+      if (!m) { res.statusCode = 404; return res.end(); }
       res.setHeader('Content-Type', m[1]); res.setHeader('Cache-Control', 'public, max-age=86400'); return res.end(Buffer.from(m[2], 'base64'));
     }
     if (q.r === 'list') {
-      const args = []; let where = "status='live' AND reports < 5";
-      if (CATS.includes(q.cat)) { args.push(q.cat); where += ` AND cat=$${args.length}`; }
-      if (q.q) { args.push('%' + S(q.q, 40) + '%'); where += ` AND (title ILIKE $${args.length} OR data->>'intro' ILIKE $${args.length} OR data->>'tags' ILIKE $${args.length})`; }
-      const order = q.sort === 'new' ? 'updated_at DESC' : '(uses + 3*favs) DESC, updated_at DESC';
-      const r = await sql(`SELECT * FROM lorebooks WHERE ${where} ORDER BY ${order} LIMIT 60`, args);
-      let mine = {}; if (viewer) (await sql('SELECT lore_id FROM lore_favs WHERE user_id=$1', [viewer.uid])).forEach(x => { mine[x.lore_id] = 1; });
-      return L.send(res, 200, { books: r.map(x => Object.assign(card(x), { faved: !!mine[x.id] })) });
+      const args = []; let where = "e.name='lorebook' AND e.props->>'status'='live'";
+      if (CATS.includes(q.cat)) { args.push(q.cat); where += ` AND e.props->>'cat'=$${args.length}`; }
+      if (q.q) { args.push('%' + S(q.q, 40) + '%'); where += ` AND (e.props->>'title' ILIKE $${args.length} OR e.props->>'intro' ILIKE $${args.length} OR (e.props->'tags')::text ILIKE $${args.length})`; }
+      const r = await sql(`SELECT e.id AS rid, e.props AS p, ${STATS} FROM events e WHERE ${where} LIMIT 300`, args);
+      const rows = r.filter(x => x.reports < 5).sort((a, b) => q.sort === 'new' ? (Number(b.p.updated) || 0) - (Number(a.p.updated) || 0) : (b.uses + 3 * b.favs) - (a.uses + 3 * a.favs) || (Number(b.p.updated) || 0) - (Number(a.p.updated) || 0)).slice(0, 60);
+      const mine = {}; if (viewer) (await sql("SELECT props->>'lid' AS lid FROM events WHERE name='lore_fav' AND user_id=$1", [viewer.uid])).forEach(x => { mine[x.lid] = 1; });
+      return L.send(res, 200, { books: rows.map(x => Object.assign(card(x), { faved: !!mine[x.p.id] })) });
     }
     if (q.r === 'mine' || q.r === 'favs') {
       const u = await L.needActive(req, res); if (!u) return;
-      const r = q.r === 'mine' ? await sql('SELECT * FROM lorebooks WHERE author=$1 ORDER BY updated_at DESC LIMIT 100', [u.uid])
-        : await sql("SELECT b.* FROM lore_favs f JOIN lorebooks b ON b.id=f.lore_id WHERE f.user_id=$1 AND (b.status='live' OR b.author=$1) ORDER BY f.at DESC LIMIT 100", [u.uid]);
+      const r = q.r === 'mine'
+        ? await sql(`SELECT e.id AS rid, e.props AS p, ${STATS} FROM events e WHERE e.name='lorebook' AND e.props->>'author'=$1 ORDER BY e.id DESC LIMIT 100`, [u.uid])
+        : await sql(`SELECT e.id AS rid, e.props AS p, ${STATS} FROM events f JOIN events e ON e.key = 'lorebook:' || (f.props->>'lid') WHERE f.name='lore_fav' AND f.user_id=$1 AND (e.props->>'status'='live' OR e.props->>'author'=$1) ORDER BY f.id DESC LIMIT 100`, [u.uid]);
       return L.send(res, 200, { books: r.map(x => Object.assign(card(x), { faved: q.r === 'favs' })) });
     }
     if (q.id) {
-      const r = (await sql('SELECT * FROM lorebooks WHERE id=$1', [S(q.id, 80)]))[0];
-      if (!r || (r.status !== 'live' && !(viewer && viewer.uid === r.author))) return L.send(res, 404, { error: 'not found' });
-      const faved = viewer ? !!(await sql('SELECT 1 FROM lore_favs WHERE user_id=$1 AND lore_id=$2', [viewer.uid, r.id]))[0] : false;
-      return L.send(res, 200, { book: Object.assign(card(r), { cover: (r.data || {}).cover || '', entries: (r.data || {}).entries || [], mine: !!(viewer && viewer.uid === r.author), faved }) });
+      const r = await getBook(sql, S(q.id, 80));
+      if (!r || (r.p.status !== 'live' && !(viewer && viewer.uid === r.p.author))) return L.send(res, 404, { error: 'not found' });
+      const faved = viewer ? !!(await sql('SELECT 1 FROM events WHERE key=$1', ['lore_fav:' + viewer.uid + ':' + r.p.id]))[0] : false;
+      return L.send(res, 200, { book: Object.assign(card(r), { cover: r.p.cover || '', entries: r.p.entries || [], mine: !!(viewer && viewer.uid === r.p.author), faved }) });
     }
     return L.bad(res, 'unknown request');
   }
 
   const u = await L.needActive(req, res); if (!u) return;
   const b = L.jsonBody(req) || {}; const id = S(b.id || (b.book && b.book.id), 80);
+  const own = async () => { const r = await getBook(sql, id); return r && r.p.author === u.uid ? r : null; };
   if (b.op === 'save') {
     const c = clean(b.book || {});
     if (JSON.stringify(c).length > 600000) return L.bad(res, 'too big');
-    const nm = (await sql('SELECT name FROM users WHERE id=$1', [u.uid]))[0];
-    const data = JSON.stringify({ intro: c.intro, tags: c.tags, cover: c.cover, entries: c.entries });
     if (id) {
-      const r = await sql('UPDATE lorebooks SET title=$1, cat=$2, data=$3::jsonb, updated_at=now() WHERE id=$4 AND author=$5 RETURNING *', [c.title, c.cat, data, id, u.uid]);
-      if (!r[0]) return L.send(res, 403, { error: 'not yours' });
-      return L.send(res, 200, { ok: true, book: card(r[0]) });
+      const r = await own(); if (!r) return L.send(res, 403, { error: 'not yours' });
+      const p = Object.assign({}, r.p, { title: c.title, cat: c.cat, intro: c.intro, tags: c.tags, cover: c.cover, entries: c.entries, updated: Date.now() });
+      await sql('UPDATE events SET props=$1::jsonb WHERE id=$2', [JSON.stringify(p), r.rid]);
+      return L.send(res, 200, { ok: true, book: card({ p, uses: r.uses, favs: r.favs }) });
     }
-    const n = (await sql('SELECT count(*)::int AS n FROM lorebooks WHERE author=$1', [u.uid]))[0].n; if (n >= 50) return L.bad(res, 'too many books');
+    const n = (await sql("SELECT count(*)::int AS n FROM events WHERE name='lorebook' AND props->>'author'=$1", [u.uid]))[0].n; if (n >= 50) return L.bad(res, 'too many books');
+    const nm = (await sql('SELECT name FROM users WHERE id=$1', [u.uid]))[0];
     const nid = 'lb_' + crypto.randomBytes(8).toString('hex');
-    const r = await sql("INSERT INTO lorebooks (id, author, author_name, title, cat, data, status) VALUES ($1,$2,$3,$4,$5,$6::jsonb,'draft') RETURNING *", [nid, u.uid, S((nm && nm.name) || '', 40), c.title, c.cat, data]);
-    return L.send(res, 200, { ok: true, book: card(r[0]) });
+    const p = { id: nid, author: u.uid, author_name: S((nm && nm.name) || '', 40), title: c.title, cat: c.cat, status: 'draft', intro: c.intro, tags: c.tags, cover: c.cover, entries: c.entries, created: Date.now(), updated: Date.now() };
+    await sql("INSERT INTO events (name, user_id, props, key) VALUES ('lorebook', $1, $2::jsonb, $3)", [u.uid, JSON.stringify(p), 'lorebook:' + nid]);
+    return L.send(res, 200, { ok: true, book: card({ p, uses: 0, favs: 0 }) });
   }
   if (b.op === 'publish' || b.op === 'unpublish') {
-    const r = (await sql('SELECT * FROM lorebooks WHERE id=$1 AND author=$2', [id, u.uid]))[0]; if (!r) return L.send(res, 403, { error: 'not yours' });
-    if (b.op === 'publish' && !((r.data || {}).entries || []).length) return L.bad(res, 'add at least one entry');
-    await sql('UPDATE lorebooks SET status=$1, updated_at=now() WHERE id=$2', [b.op === 'publish' ? 'live' : 'draft', id]);
-    return L.send(res, 200, { ok: true, status: b.op === 'publish' ? 'live' : 'draft' });
+    const r = await own(); if (!r) return L.send(res, 403, { error: 'not yours' });
+    if (b.op === 'publish' && !(r.p.entries || []).length) return L.bad(res, 'add at least one entry');
+    const st = b.op === 'publish' ? 'live' : 'draft';
+    await sql('UPDATE events SET props = props || $1::jsonb WHERE id=$2', [JSON.stringify({ status: st, updated: Date.now() }), r.rid]);
+    return L.send(res, 200, { ok: true, status: st });
   }
-  if (b.op === 'delete') { await sql('DELETE FROM lorebooks WHERE id=$1 AND author=$2', [id, u.uid]); return L.send(res, 200, { ok: true }); }
+  if (b.op === 'delete') { const r = await own(); if (r) await sql("UPDATE events SET name='lorebook_deleted', key=NULL WHERE id=$1", [r.rid]); return L.send(res, 200, { ok: true }); }
   if (b.op === 'fav' || b.op === 'unfav') {
-    if (b.op === 'fav') { const r = await sql('INSERT INTO lore_favs (user_id, lore_id) VALUES ($1,$2) ON CONFLICT DO NOTHING RETURNING lore_id', [u.uid, id]); if (r[0]) await sql('UPDATE lorebooks SET favs=favs+1 WHERE id=$1', [id]); }
-    else { const r = await sql('DELETE FROM lore_favs WHERE user_id=$1 AND lore_id=$2 RETURNING lore_id', [u.uid, id]); if (r[0]) await sql('UPDATE lorebooks SET favs=GREATEST(0,favs-1) WHERE id=$1', [id]); }
+    const key = 'lore_fav:' + u.uid + ':' + id;
+    if (b.op === 'fav') { if (!(await getBook(sql, id))) return L.bad(res, 'unknown book'); await sql("INSERT INTO events (name, user_id, props, key) VALUES ('lore_fav', $1, $2::jsonb, $3) ON CONFLICT (key) DO NOTHING", [u.uid, JSON.stringify({ lid: id }), key]); }
+    else await sql("DELETE FROM events WHERE key=$1 AND name='lore_fav'", [key]);
     return L.send(res, 200, { ok: true, faved: b.op === 'fav' });
   }
   if (b.op === 'use') {
     const key = 'lore_use:' + u.uid + ':' + id + ':' + new Date().toISOString().slice(0, 10);
-    try { const r = await sql("INSERT INTO events(name,user_id,props,key) VALUES('lore_use',$1,$2::jsonb,$3) ON CONFLICT (key) DO NOTHING RETURNING id", [u.uid, JSON.stringify({ lid: id, how: S(b.how, 12) }), key]); if (r[0]) await sql('UPDATE lorebooks SET uses=uses+1 WHERE id=$1', [id]); } catch (_) {}
+    try { await sql("INSERT INTO events(name,user_id,props,key) VALUES('lore_use',$1,$2::jsonb,$3) ON CONFLICT (key) DO NOTHING", [u.uid, JSON.stringify({ lid: id, how: S(b.how, 12) }), key]); } catch (_) {}
     return L.send(res, 200, { ok: true });
   }
   if (b.op === 'report') {
-    const key = 'lore_report:' + u.uid + ':' + id;
-    try { const r = await sql("INSERT INTO events(name,user_id,props,key) VALUES('lore_report',$1,$2::jsonb,$3) ON CONFLICT (key) DO NOTHING RETURNING id", [u.uid, JSON.stringify({ lid: id, reason: S(b.reason, 200) }), key]); if (r[0]) await sql('UPDATE lorebooks SET reports=reports+1 WHERE id=$1', [id]); } catch (_) {}
+    try { await sql("INSERT INTO events(name,user_id,props,key) VALUES('lore_report',$1,$2::jsonb,$3) ON CONFLICT (key) DO NOTHING", [u.uid, JSON.stringify({ lid: id, reason: S(b.reason, 200) }), 'lore_report:' + u.uid + ':' + id]); } catch (_) {}
     return L.send(res, 200, { ok: true });
   }
   return L.bad(res, 'unknown op');
