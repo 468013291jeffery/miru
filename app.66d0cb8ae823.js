@@ -37982,7 +37982,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<h3>' + T("标签", "Tags") + '</h3><div class="tags">' + TAGS.map(([g, zh]) => '<button data-tag="' + E(g) + '" class="' + ((P.tags || []).includes(g) ? "on" : "") + '">' + E(Z() ? zh : g) + "</button>").join("") + "</div>";
     if (t === "world") return '<h3>' + T("核心设定", "Core setting") + '</h3><p class="tip">' + T("世界背景、运行规则、玩家能做什么、AI 演出的风格。这是 AI 每一轮都会看的内容。", "World, rules, what the player can do, style. Sent every turn.") + "</p>" + ta("core", P.core, T("例：灵气复苏的第三百年，宗门林立……玩家从外门弟子做起，可以修炼、做任务、结交道侣……", "e.g. ..."), 8)
       + '<h3>' + T("拓展设定 · 世界书", "Lorebook") + '</h3><p class="tip">' + T("分条写人物背景、地点、势力、名词解释。勾「常驻」每轮都带上；不勾就只在玩家或 AI 提到关键词时才带上，聊再久也不跑偏、也更省。", "Always-on or keyword-triggered entries.") + "</p>"
-      + (P.lore || []).map((x, i) => '<div class="box">' + inp("lore." + i + ".kw", (x.keys || []).join("，"), T("关键词，用逗号隔开：灵根，测灵石", "Keywords, comma separated")) + ta("lore." + i + ".text", x.text, T("设定内容", "Content"), 2) + '<div class="row">' + chk("lore." + i + ".always", x.always, T("常驻", "Always on")) + chk("lore." + i + ".off", x.off, T("先关闭", "Disabled")) + del("lore." + i) + "</div></div>").join("") + add("lore", T("加一条设定", "Add entry"))
+      + (P.lore || []).map((x, i) => '<div class="box">' + inp("lore." + i + ".kw", (x.keys || []).join("，"), T("关键词，用逗号隔开：灵根，测灵石", "Keywords, comma separated")) + ta("lore." + i + ".text", x.text, T("设定内容", "Content"), 2) + '<div class="row">' + chk("lore." + i + ".always", x.always, T("常驻", "Always on")) + chk("lore." + i + ".off", x.off, T("先关闭", "Disabled")) + del("lore." + i) + "</div></div>").join("") + add("lore", T("加一条设定", "Add entry")) + ' <button class="b sm" data-sslore="1">📥 ' + T("导入我做好的世界书", "Import a world book") + "</button>"
       + '<h3>' + T("世界状态", "World status") + '</h3><p class="tip">' + T("勾选的项目显示在玩家顶部，AI 每轮自动更新。", "Shown at the top; AI updates each turn.") + "</p><div>" + [["time", T("时间", "Time")], ["date", T("日期", "Date")], ["place", T("地点", "Place")], ["region", T("地区", "Region")], ["weather", T("天气", "Weather")]].map(([k, l]) => chk("world." + k, P.world[k], l)).join("") + "</div>"
       + '<div class="row">' + inp("world.initTime", P.world.initTime, T("初始时间，例如：第1天 清晨 06:40", "Initial time")) + inp("world.initPlace", P.world.initPlace, T("初始地点，例如：外门·杂役院", "Initial place")) + "</div>"
       + F(T("时间节奏（选填）", "Time pace"), ta("rhythm", P.rhythm, T("例：每轮推进 15～60 分钟；睡觉直接跳到第二天早上", "e.g. each turn moves 15–60 minutes"), 2))
@@ -38090,6 +38090,19 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   function pick(cb) { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.onchange = () => cb(i.files && i.files[0]); i.click(); }
   document.addEventListener("click", async e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-ssloreid]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation();
+    const P = getP(CUR); if (!P) return;
+    let b = null; try { const r = await capi("/lore?id=" + encodeURIComponent(x.dataset.ssloreid)); b = r && r.ok && r.j.book; } catch (_) {}
+    if (!b) { try { toast(T("这本世界书打不开了", "Unavailable")); } catch (_) {} return; }
+    P.lore = P.lore || []; const room = 80 - P.lore.length;
+    const add = (b.entries || []).filter(en => en && en.text && !en.off).slice(0, Math.max(0, room)).map(en => ({ keys: (en.keys && en.keys.length ? en.keys : (en.t ? [en.t] : [])).slice(0, 8), text: ((en.t ? en.t + "：" : "") + en.text).slice(0, 600), always: !!en.always }));
+    P.lore = P.lore.filter(en => en && (String(en.text || "").trim() || (en.keys || []).length)).concat(add);
+    persist(); try { closeSheet(); } catch (_) {} render();
+    try { toast(T("已导入「" + b.title + "」的 " + add.length + " 条", "Imported " + add.length + " entries")); } catch (_) {}
+    try { capi("/lore", { json: { op: "use", id: b.id, how: "sim" } }); } catch (_) {}
+  }, true);
+  document.addEventListener("click", async e => {
     const t = e.target; if (!t.closest || !t.closest("#ss240")) return;
     let x;
     if (t.closest("[data-ssx]")) { document.getElementById("ss240").remove(); KIND = "sim"; return; }
@@ -38101,6 +38114,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (t.closest("[data-ssguide]")) { try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">🎲 ' + T("怎么做一个好模拟器", "How to build a simulator") + '</h3><p class="faint" style="line-height:1.7">' + T("1）世界：核心设定写清楚「玩家是谁、能做什么、世界怎么运转」；名词和人物背景放进世界书，按关键词触发。<br>2）玩家：定 3～8 个会变的数值（修为、灵石、心情……），再给几件开局物品。<br>3）角色：每个人写人设（只给 AI 看），共用一套角色属性（好感、戒备、黑化值……）。<br>4）事件：把你最想让玩家遇到的名场面写成「条件 → 剧情」，到了就一定发生。<br>5）开场：开场白 + 建档表单（种族、身份、外貌……），推进选项和快捷指令按你的玩法改。<br>6）先「仅自己可见」发布，真机试玩几轮，满意了再公开。", "...") + '</p></div>'); } catch (_) {} return; }
     const P = getP(CUR); if (!P) return;
     if ((x = t.closest("[data-tag]"))) { const g = x.dataset.tag; P.tags = (P.tags || []).includes(g) ? P.tags.filter(a => a !== g) : (P.tags || []).concat(g).slice(0, 8); persist(); render(); return; }
+    if (t.closest("[data-sslore]")) {
+      /* 2026-12-03 从「📖 世界书」导入：我写的 / 收藏的 / 广场上的，条目复制进这个模拟器的世界设定（复制件，之后可以改） */
+      const get = async q => { try { const r = await capi("/lore?" + q); return (r && r.ok && r.j.books) || []; } catch (_) { return []; } };
+      let tk = ""; try { tk = cloudInfo().token; } catch (_) {}
+      const [mine, favs, sq] = await Promise.all([tk ? get("r=mine") : [], tk ? get("r=favs") : [], get("r=list")]);
+      const seen = {}, books = [];
+      mine.map(b => Object.assign({}, b, { from: T("我写的", "Mine") })).concat(favs.map(b => Object.assign({}, b, { from: T("收藏", "Saved") })), sq.map(b => Object.assign({}, b, { from: T("广场", "Square") }))).forEach(b => { if (!seen[b.id]) { seen[b.id] = 1; books.push(b); } });
+      try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">📥 ' + T("导入世界书", "Import a world book") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("选一本，里面的条目会复制到这个模拟器的「世界设定」里，导入后可以逐条改。想自己写一本，去创作页的「📖 世界书」（可以让 AI 帮你写）。", "Entries are copied into this simulator's lore; edit them afterwards.") + "</p>" + (books.length ? books.map(b => '<button class="opt" data-ssloreid="' + E(b.id) + '"><span class="grow">' + E(b.title) + '</span><small class="faint">' + E(b.from) + " · " + b.n + T(" 条", "") + (b.status === "draft" ? T(" · 草稿", " · draft") : "") + "</small></button>").join("") : '<p class="faint">' + T("还没有世界书", "No world books yet") + "</p>") + "</div>"); } catch (_) {}
+      return;
+    }
     if ((x = t.closest("[data-add]"))) { const path = x.dataset.add; const arr = getPath(P, path) || []; if (!getPath(P, path)) setPath(P, path, arr); arr.push(NEWOF(path)); persist(); render(); return; }
     if ((x = t.closest("[data-del]"))) { const path = x.dataset.del; const ks = path.split("."); const i = +ks.pop(); const arr = getPath(P, ks.join(".")); if (Array.isArray(arr)) arr.splice(i, 1); persist(); render(); return; }
     if (t.closest("[data-upcover]")) { pick(async f => { const u = await upFile(f, "cover", P); if (u) { P.cover = u; persist(); render(); } }); return; }
@@ -40834,6 +40857,183 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#ad258 .wk{display:flex;gap:12px;align-items:center;margin-top:10px;background:none;border:0;color:inherit;text-align:left;padding:0;width:100%}#ad258 .wk .cv{flex:0 0 64px;height:86px;border-radius:8px;background:#221E29 center/cover}#ad258 .wk b{display:block;font-size:15px}#ad258 .wk small{display:block;font-size:12.5px;opacity:.7;margin-top:4px;line-height:1.5}";
   document.head.appendChild(st);
   window.AD258 = { open };
+})();
+
+/* ===== 2026-12-03 聊天输入区精简（in259）=====
+   老板：「💬台词▾」下拉、「✱（动作）」「💭（心声）」两个按钮、两行「可以混着写」提示叠在一起，重复、占地方、难看。
+   ⇒ 下拉菜单里本来就有 台词 / 动作 / 心声，两个按钮和两行提示都去掉；「可以混着写」的说明并进输入框的占位文字里。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const st = document.createElement("style");
+  st.textContent = "#s-chat .composer .qchips,#s-chat .composer .mix224{display:none!important}";
+  document.head.appendChild(st);
+  function ph() {
+    try {
+      const ta = document.getElementById("cin"); if (!ta) return;
+      const mode = (document.querySelector("#s-chat .im124 span") || {}).textContent || "";
+      if (!/台词|臺詞|Line|Say/i.test(mode)) return;
+      const p = ta.getAttribute("placeholder") || "";
+      if (/混|\*/.test(p)) return;
+      ta.setAttribute("placeholder", zh() ? "想说什么都行 · *动作*（心声）可以混着写" : "Say anything · mix *action* (thought)");
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; ph(); }, 300); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] }); } catch (_) {}
+  /* 老板：选「动作 / 心声」以前会把已经写好的整段都改成动作 / 心声，没法混着写。
+     ⇒ 现在选哪个就在光标处插一对符号（动作 *  *、心声 （  ）、台词 「  」），光标放在中间接着写；选中了文字就把选中的那段包起来。
+       已经写好的内容一个字不动，发出去时照旧按符号自动拆成几条。 */
+  const PAIRS = { act: ["*", "*"], think: ["（", "）"], say: ["「", "」"] };
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("#s-chat [data-input124]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    document.querySelectorAll(".immenu124").forEach(m => { m.hidden = true; });
+    document.querySelectorAll("[data-inputmenu124]").forEach(b => b.setAttribute("aria-expanded", "false"));
+    try { if (typeof cmode !== "undefined" && cmode !== "dir") cmode = "say"; } catch (_) {}
+    const ta = document.getElementById("cin"); if (!ta) return;
+    const k = x.dataset.input124, pr = PAIRS[k] || PAIRS.say, v = ta.value || "";
+    const s0 = ta.selectionStart == null ? v.length : ta.selectionStart, s1 = ta.selectionEnd == null ? v.length : ta.selectionEnd;
+    if (k === "say" && !v.trim()) { ta.focus(); return; }
+    const sel = v.slice(s0, s1);
+    ta.value = v.slice(0, s0) + pr[0] + sel + pr[1] + v.slice(s1);
+    const pos = s0 + pr[0].length + sel.length + (sel ? pr[1].length : 0);
+    ta.focus(); try { ta.setSelectionRange(pos, pos); } catch (_) {}
+    try { ta.dispatchEvent(new Event("input", { bubbles: true })); } catch (_) {}
+  }, true);
+})();
+
+/* ===== 2026-12-03 创作页改版（cre261）=====
+   老板：创作页很乱、要集中；分三个区，点进去是各自的创作页；游戏和模拟器合成一个区（模拟器也能做小游戏）；UI 也要更新。
+   参考：Storvia「我的创作」只有一个大入口；手机桌面那种一格一格的图标。
+   ⇒ 创作页最上面是三个大分区：📖 互动剧 / 🧬 角色 / 🎲 模拟器·游戏，点进去是那个分区的「创作台」——
+     一屏图标格子（AI 引导、一句话、专业版、二创、模板、定制故事、模拟器、小游戏、世界书……），点哪个进哪个。
+     原来散在页面上的入口卡片（创作中心、本周主题、定制故事、创作导览、游戏创作、世界书、模拟器工坊、更多玩法）都收进分区里，
+     页面上只留三个分区 + 作者中心 + 我的作品。原来的功能一个都没删，只是换了入口。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const crh = k => { const b = document.createElement("button"); b.setAttribute("data-crh", k); b.style.display = "none"; document.body.appendChild(b); b.click(); b.remove(); };
+  const clickSel = sel => { const el = document.querySelector(sel); if (el) { el.click(); return true; } return false; };
+  const draft = () => { try { return JSON.parse(localStorage.getItem("miru.creator.v2.project") || "null"); } catch (_) { return null; } };
+  const ZONES = () => [
+    { k: "story", ic: "📖", t: T("互动剧", "Stories"), d: T("写剧本 · 二创 · 定制故事", "Write · remix · custom"), bg: "linear-gradient(150deg,#5b2a4a,#24152b 70%)",
+      tools: [
+        ...(draft() && draft().title ? [["📝", T("继续草稿", "Continue"), () => crh("continue")]] : []),
+        ["🧭", T("AI 引导", "AI guided"), () => crh("guide")], ["⚡", T("一句话", "One line"), () => crh("quick")], ["▦", T("灵感模板", "Templates"), () => crh("templates")],
+        ["🛠", T("专业版", "Pro"), () => { try { if (typeof openStudioPro === "function") return openStudioPro(); } catch (_) {} crh("pro"); }], ["⑂", T("二创", "Remix"), () => crh("remix")],
+        ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
+        ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
+    { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
+      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["💭", T("定制恋人", "Custom lover"), () => clickSel(".cre172 .dr198card")],
+        ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
+        ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
+    { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
+      tools: [["🎲", T("模拟器", "Simulator"), () => clickSel(".cre172 [data-ss240]")], ["🎮", T("小游戏", "Mini game"), () => clickSel(".cre172 [data-g249open]")],
+        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("创建世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
+        ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
+  ];
+  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
+  function render() {
+    try {
+      const host = document.querySelector(".cre172"); if (!host || host.querySelector(".cz261")) return;
+      const d = document.createElement("div"); d.className = "cz261";
+      d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
+        + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+      host.insertBefore(d, host.firstChild);
+    } catch (_) {}
+  }
+  function open(k) {
+    const z = ZONES().find(a => a.k === k); if (!z) return;
+    let d = document.getElementById("cz261p"); if (!d) { d = document.createElement("div"); d.id = "cz261p"; document.body.appendChild(d); }
+    d.style.setProperty("--zbg", z.bg);
+    d.innerHTML = '<div class="top"><button data-cz261x="1">‹</button><span class="gl sm">' + z.ic + "</span><b>" + E(z.t) + '</b></div><div class="sub">' + E(z.d) + '</div><div class="grid">' + tiles(z) + "</div>";
+  }
+  function close() { const d = document.getElementById("cz261p"); if (d) d.remove(); }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if ((x = t.closest("[data-cz261]"))) { e.preventDefault(); e.stopPropagation(); open(x.dataset.cz261); return; }
+    if (t.closest("[data-cz261x]")) { e.preventDefault(); close(); return; }
+    if ((x = t.closest("[data-cz261t]"))) {
+      e.preventDefault(); e.stopPropagation();
+      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && z.tools[+i];
+      if (!it) return; const inPage = !!t.closest("#cz261p");
+      if (inPage && !/我的角色卡|My cards/.test(it[1])) close();
+      setTimeout(() => { try { it[2](); } catch (_) {} }, inPage ? 60 : 0);
+    }
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = ".cre172 .crhub,.cre172 [data-cretopic],.cre172 .dr198card,.cre172 .g225card,.cre172 .g249cre,.cre172 .ss240card,.cre172 .lab172,.cre172 .more172{display:none!important}"
+    + ".cz261{display:flex;flex-direction:column;gap:14px;margin:2px 0 6px}.cz261 .hi{font-size:13px;opacity:.65;letter-spacing:.04em}"
+    + ".cz261 .zs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"
+    + ".cz261 .z{position:relative;overflow:hidden;min-height:150px;border-radius:20px;border:1px solid rgba(255,255,255,.12);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:#F6F0F4;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}"
+    + ".cz261 .z::before{content:'';position:absolute;inset:-40% -20% auto;height:90%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}"
+    + ".cz261 .z b{font-size:15px}.cz261 .z small{font-size:10.5px;opacity:.72;line-height:1.35}"
+    + ".gl{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;line-height:1;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.28);backdrop-filter:blur(6px)}"
+    + ".gl.big{width:62px;height:62px;border-radius:20px;font-size:34px;margin-bottom:auto;margin-top:6px}.gl.sm{width:34px;height:34px;border-radius:11px;font-size:19px}"
+    + ".cz261 .qk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:14px 8px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08)}"
+    + ".tl{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:inherit;padding:0;min-width:0}.tl b{font-size:12px;font-weight:500;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tl:active .gl{transform:scale(.94)}"
+    + "#cz261p{position:fixed;inset:0;z-index:8400;overflow:auto;color:#F6F0F4;background:var(--zbg),#120f18;padding-bottom:40px}"
+    + "#cz261p::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08),transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.05),transparent 45%);pointer-events:none}"
+    + "#cz261p .top{position:relative;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 6px}#cz261p .top button{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:34px;height:34px}#cz261p .top b{font-size:18px}"
+    + "#cz261p .sub{position:relative;padding:4px 18px 10px;font-size:13px;opacity:.72}"
+    + "#cz261p .grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding:18px 14px;margin:0 12px;border-radius:24px;background:rgba(10,8,16,.35);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}"
+    + "#cz261p .gl{width:58px;height:58px;font-size:30px;border-radius:18px}";
+  document.head.appendChild(st);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; render(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.CZ261 = { open, close };
+})();
+
+/* ===== 2026-12-03 文游模式（wy262）=====
+   老板 / 创作者反馈：别家（传统文游）一次一大段，旁白和台词穿插着看很过瘾；我们一句一个气泡，沉浸感差。
+   ⇒ 新增「📜 文游模式」（默认开）：同一轮里 AI 出的旁白、动作、各角色台词连成一整张半透明长卷——
+     旁白是正常字，台词加粗带引号，多人时台词前面小字标名字；头像和每条下面的小按钮收起来，只在这一轮最后一段显示。
+     玩家自己的话照旧是右边的气泡，所以一轮一轮分得清。顶栏「📜 / 💬」随时切回原来的气泡样式。只改显示，不改内容和存档。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const KEY = "miru_wy262";
+  let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (_) {}
+  const apply = () => { document.body.classList.toggle("wy262", on); const b = document.querySelector(".wy262b"); if (b) { b.textContent = on ? "📜" : "💬"; b.title = on ? (zh() ? "文游模式（点一下换成气泡）" : "Novel mode") : (zh() ? "气泡模式（点一下换成文游长卷）" : "Bubble mode"); } };
+  function btn() {
+    try {
+      const head = document.querySelector("#s-chat .chead"); if (!head || head.querySelector(".wy262b")) return;
+      const row = head.querySelector(".row") || head, last = row.lastElementChild;
+      const b = document.createElement("button"); b.className = "wy262b"; b.setAttribute("data-wy262", "1");
+      if (last && row !== head) row.insertBefore(b, last); else row.appendChild(b);
+      apply();
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-wy262]")) return;
+    e.preventDefault(); e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (_) {} apply();
+    try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
+  }, true);
+  const P = "body.wy262 #s-chat #msgs > ";
+  const AI = ":is(.m-row:not(.me),.m-narr,.m-act,.m-react)";
+  const st = document.createElement("style");
+  st.textContent = ".wy262b{background:none;border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none}"
+    + P + AI + "{margin:0!important;padding:7px 20px!important;background:rgba(28,22,30,.62)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0!important;border:0!important;box-shadow:none!important;max-width:100%!important;width:auto!important;font-size:15.5px;line-height:1.85;color:rgba(246,240,244,.86)!important;font-style:normal!important;opacity:1!important}"
+    + P + ":is(.m-row.me) + " + AI + "," + P + AI + ":first-child{border-radius:18px 18px 0 0!important;padding-top:16px!important;margin-top:12px!important}"
+    + P + AI + ":has(+ .m-row.me)," + P + AI + ":last-child{border-radius:0 0 18px 18px!important;padding-bottom:14px!important;margin-bottom:12px!important}"
+    + P + ":is(.m-row.me) + " + AI + ":has(+ .m-row.me)," + P + AI + ":first-child:last-child{border-radius:18px!important}"
+    + P + ".m-row:not(.me){display:block!important}"
+    + P + ".m-row:not(.me) > .av{display:none!important}"
+    + "body.wy262 #s-chat #msgs{gap:0!important}" + P + AI + "{text-align:left!important}"
+    + P + ".m-row:not(.me) .bub.bubble[data-l190]," + P + ".m-row:not(.me) .bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;backdrop-filter:none!important}"
+    + P + ".m-row:not(.me) .bubn{display:inline!important;font-size:11.5px;opacity:.55;margin-right:6px;font-weight:600;letter-spacing:.02em}"
+    + P + ".m-row:not(.me) .bac{display:inline;margin:0!important;color:#FFF8F2!important;font-weight:700}"
+    + P + ".m-row:not(.me) .bac b{font-weight:700}"
+    + P + AI + ":not(:last-child):not(:has(+ .m-row.me)) :is(.bt86,.rg73){display:none!important}"
+    + P + AI + " :is(.bt86,.rg73){opacity:.6;margin-top:6px}"
+    + P + ".m-react{font-size:14px!important;color:rgba(246,240,244,.7)!important}";
+  document.head.appendChild(st);
+  apply();
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; btn(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
