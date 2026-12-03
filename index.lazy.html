@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="9b3c262b7160 2026-12-03T07:21Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="28e95c18e033 2026-12-03T07:43Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -40045,7 +40045,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const scene240 = () => {
     try {
       const th = cur(); if (!th || !th.sim) return;
-      try { const av = th.persona && th.persona.avatar, head = document.querySelector("#s-chat .chead"); if (av && head && !head.querySelector(".s254me")) head.insertAdjacentHTML("beforeend", '<img class="s254me" alt="" src="' + av + '" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(232,194,126,.6);margin-left:6px;flex:none">'); } catch (_) {}
+      try { const av = th.persona && th.persona.avatar, head = document.querySelector("#s-chat .chead"); if (av && head && !head.querySelector(".s254me")) (head.querySelector(".row") || head).insertAdjacentHTML("afterbegin", '<img class="s254me" alt="" src="' + av + '" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(232,194,126,.6);margin-left:6px;flex:none">'); } catch (_) {}
       const sp = specOf(th); if (!sp || !(sp.scenes || []).length) return;
       const s = st240(th), w = (s && s.world) || {};
       const loc = [w.place, th.status && th.status.place, w.region].filter(Boolean).join(" ");
@@ -42286,7 +42286,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         const g = host.querySelector(".g249cre"); if (g && g.nextSibling) host.insertBefore(b, g.nextSibling); else host.appendChild(b);
       }
       const th = curThread(), head = document.querySelector("#s-chat .chead");
-      if (th && head && !document.getElementById("s-chat").hidden && !head.querySelector(".lb256hb")) head.insertAdjacentHTML("beforeend", '<button class="lb256hb" data-lb256mg="1" title="' + E(T("世界书", "World books")) + '">📖' + ((th.lore || []).length ? "<sup>" + th.lore.length + "</sup>" : "") + "</button>");
+      const row = head && (head.querySelector(".row") || head), last = row && row.lastElementChild;
+      if (th && head && !document.getElementById("s-chat").hidden && !head.querySelector(".lb256hb")) (last && row !== head ? last : row).insertAdjacentHTML(last && row !== head ? "beforebegin" : "beforeend", '<button class="lb256hb" data-lb256mg="1" title="' + E(T("世界书", "World books")) + '">📖' + ((th.lore || []).length ? "<sup>" + th.lore.length + "</sup>" : "") + "</button>");
     } catch (_) {}
   }
   let q = 0;
@@ -42358,6 +42359,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#lb256 .aib{border:1px solid rgba(240,183,126,.6);background:linear-gradient(120deg,rgba(240,183,126,.16),rgba(238,111,151,.12));color:#F2D29A;border-radius:12px;padding:12px;font-size:14px;font-weight:600;text-align:left}"
     + "#lb256 .ent .sm .aie{margin-left:auto;opacity:1;color:#F0B77E}#lb256 .ent .sm .aie+button{margin-left:0}"
     + "#lb256 .add{border:1px dashed var(--line,#2A2531);background:none;color:inherit;border-radius:12px;padding:10px}"
+    + "body:has(.sheet) #lb256,body:has(.sheet) #ad258{z-index:80}" /* 底部弹层（选存档、AI 帮写、进入世界）要盖在世界书 / 日历上面 */
     + ".lb256hb{background:none;border:1px solid rgba(240,183,126,.45);color:#F0B77E;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none;position:relative}.lb256hb sup{font-size:10px;margin-left:2px}";
   document.head.appendChild(st);
   window.LORE256 = { open, importInto, loreFor, manage };
