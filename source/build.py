@@ -273,7 +273,16 @@ def _externalize(html):
                'd.querySelector("button").onclick=function(){location.replace("/?r="+Date.now())};s.appendChild(d)}'
                'function load(src){var s=document.createElement("script");s.src=src;s.onload=done;s.onerror=function(){if(tries++<1){fetch("/?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(h){var m=h.match(/\\/(app\\.[0-9a-f]+\\.js)/);if(m&&("/"+m[1])!==src)load("/"+m[1]);else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")}).catch(function(){bar(/zh/i.test(navigator.language)?"网络连接不上":"No connection")})}else bar(/zh/i.test(navigator.language)?"加载失败，请检查网络":"Couldn\'t load")};document.body.appendChild(s)}'
                'function note(){var s=document.getElementById("boot-splash");if(!s||ok||document.getElementById("boot-note"))return;var d=document.createElement("div");d.id="boot-note";d.style.cssText="position:absolute;left:0;right:0;bottom:22%;text-align:center;color:rgba(243,230,234,.75);font:13px system-ui,sans-serif;padding:0 24px";d.textContent=/zh/i.test(navigator.language)?"正在载入新版本，更新后第一次打开会慢一点，请稍等……":"Loading the new version — the first open after an update takes a little longer…";s.appendChild(d)}'
-               'function go(){if(go.d)return;go.d=1;load("/' + name + '");setTimeout(note,6000);setTimeout(function(){if(!ok)bar(/zh/i.test(navigator.language)?"网络有点慢……":"Slow connection…")},45000)}'
+               # 2026-12-04 老板：每次一更新，app 就卡在开屏页进不去。原因：更新后主程序要重新下载约 3.3MB（压缩后），服务器在美国，网络慢时要等很久。
+               # 现在：手机里如果存着上一版主程序，就先等新版最多 6 秒；6 秒还没下完，直接用上一版打开（马上能进），新版在后台继续下载，下次打开就是新版。
+               #       第一次打开（手机里没有旧版）照旧等新版。新版用 fetch 预下载，不会两版同时运行。
+               'function start(src){load(src);setTimeout(note,6000);setTimeout(function(){if(!ok)bar(/zh/i.test(navigator.language)?"网络有点慢……":"Slow connection…")},45000)}'
+               'function go(){if(go.d)return;go.d=1;var cur="/' + name + '";'
+               'if(!window.caches||!caches.open){start(cur);return}'
+               'caches.open("miru-v3-app").then(function(c){return c.keys()}).then(function(ks){var u=ks.map(function(r){try{return new URL(r.url).pathname}catch(e){return ""}}).filter(function(p){return /^\\/app\\.[0-9a-f]+\\.js$/.test(p)});'
+               'if(!u.length||u.indexOf(cur)>=0){start(cur);return}var old=u[u.length-1],won=0;'
+               'fetch(cur).then(function(r){return r.ok?r.blob():null}).then(function(b){if(!won&&b){won=1;start(cur)}}).catch(function(){});'
+               'setTimeout(function(){if(!won){won=1;start(old)}},6000)}).catch(function(){start(cur)})}'
                # 2026-12-03：以前等整页 load（海报、字体、广告都下完）才开始加载主程序，手机上白白多等好几秒；改成 HTML 解析完就开始。
                'if(document.readyState!=="loading")setTimeout(go,0);else{document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});addEventListener("load",function(){setTimeout(go,0)})}})();</script>')
     page = html[:a] + _loader + html[b + len("\n</script>"):]
