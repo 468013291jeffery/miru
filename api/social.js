@@ -17,6 +17,14 @@ async function ratings(sql, ids, uid) {
   const o = {}; r.forEach(x => { o[x.wid] = { avg: x.avg, n: x.n, mine: x.mine || null }; }); return o;
 }
 
+/* 2026-12-04 内置官方剧（heir 这类，不在 works 表里）也能评分和评论；
+   玩家自己做、没发布的本地作品（cw 开头）和下架的作品不行。 */
+async function rateable(sql, wid) {
+  if ((await sql("SELECT 1 FROM works WHERE id=$1 AND status='live'", [wid]))[0]) return true;
+  if (/^w_/.test(wid) || /^cw\d/.test(wid)) return false;
+  return /^[a-z][a-z0-9_-]{1,40}$/.test(wid);
+}
+
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db(), q = req.query || {};
@@ -51,13 +59,13 @@ module.exports = L.wrap(async (req, res) => {
   const wid = String(b.wid || '').slice(0, 80);
   if (b.op === 'rate') {
     const stars = Math.round(Number(b.stars)); if (!wid || !(stars >= 1 && stars <= 5)) return L.bad(res, 'bad rating');
-    if (!(await sql("SELECT 1 FROM works WHERE id=$1 AND status='live'", [wid]))[0]) return L.bad(res, 'unknown work');
+    if (!(await rateable(sql, wid))) return L.bad(res, 'unknown work');
     await sql("INSERT INTO events(name,user_id,props) VALUES('work_rate',$1,$2::jsonb)", [u.uid, JSON.stringify({ wid, stars })]);
     const R = await ratings(sql, [wid], u.uid); return L.send(res, 200, R[wid] || { avg: stars, n: 1, mine: stars });
   }
   if (b.op === 'comment') {
     const text = String(b.text || '').replace(/\s+/g, ' ').trim().slice(0, 300); if (!wid || !text) return L.bad(res, 'empty');
-    if (!(await sql("SELECT 1 FROM works WHERE id=$1 AND status='live'", [wid]))[0]) return L.bad(res, 'unknown work');
+    if (!(await rateable(sql, wid))) return L.bad(res, 'unknown work');
     const today = (await sql("SELECT count(*)::int AS n FROM events WHERE name='work_comment' AND user_id=$1 AND at > now() - interval '1 day'", [u.uid]))[0].n;
     if (today >= 30) return L.send(res, 429, { error: 'too many comments today' });
     const r = await sql("INSERT INTO events(name,user_id,props) VALUES('work_comment',$1,$2::jsonb) RETURNING id::text AS cid, at", [u.uid, JSON.stringify({ wid, text })]);
