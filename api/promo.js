@@ -150,7 +150,8 @@ async function eggStats(sql, author) {
    彩蛋 / 买断角色卡仍是五五分（settleEggs），不变。官方作品和作者自己在自己作品里花的不算。
    客户端每次扣钻时记一条 ugc_spend 事件（作品 id + 钻石数）；结算时每个玩家每天最多只算他当天在账本里真实扣掉的钻石数，假事件拿不到钱。
    按「新增的流水 × 当前比例」结算进创作者钱包，账本 key 以 chatshare: 开头，记着结算到的累计流水，不会重复发。 */
-const CHAT_RATE = lv => lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
+/* 2026-12-04 老板：分成按行业惯例定 —— Lv7 王牌 / 签约作者 15%（和创作者协议第 9 条一致） */
+const CHAT_RATE = lv => lv >= 7 ? 0.15 : lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
 async function chatGross(sql, author) {
   const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
       FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.author=$1 AND w.author<>'miru' AND e.user_id IS NOT NULL AND e.user_id<>$1 GROUP BY 1,2),
