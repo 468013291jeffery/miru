@@ -8530,3 +8530,23 @@
     if (pushed) { pushed = false; if (document.querySelector(".sheet")) { try { C0(); } catch (_) {} } }
   });
 })();
+
+
+/* ===== 2026-12-04 电脑上专业版在新标签页打开（pro268）=====
+   在老板电脑（Tabbit 浏览器）上复现：在 MIRU 里点「专业版」，编辑器嵌在主站页面里时整页卡死（内存涨到 1.2GB，最后崩溃）；
+   同一个编辑器单独打开（/web/dist/index.html）完全正常。⇒ 电脑网页版（不是安卓 App、屏幕够宽）点专业版时，
+   在点击的那一刻先开一个新标签页，后面的准备工作做完再把编辑器装进去；编辑器通过 window.opener 继续用主站的钻石、AI、曲库。
+   浏览器拦了新标签页就照旧嵌在页面里打开。 */
+(function () {
+  "use strict";
+  const desk = () => { try { return !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad/i.test(navigator.userAgent); } catch (_) { return false; } };
+  const wrapNow = () => {
+    const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
+    const W = function () {
+      if (desk() && !document.getElementById("prox")) { try { const w = window.open("", "miru_pro"); if (w) { try { w.document.title = "MIRU Studio Pro"; w.document.body.style.cssText = "background:#0e0b14;color:#fff;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0"; w.document.body.textContent = (typeof CL === "function" && CL() === "zh") ? "正在打开专业版…" : "Opening Studio Pro…"; } catch (_) {} window.__proWin = w; } } catch (_) {} }
+      return O.apply(this, arguments);
+    };
+    W.__pro268 = 1; window.openStudioPro = W; try { openStudioPro = W; } catch (_) {}
+  };
+  wrapNow(); setTimeout(wrapNow, 0);
+})();
