@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="28e95c18e033 2026-12-03T07:43Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="fa26b81aff99 2026-12-03T12:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -42479,6 +42479,29 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#ad258 .wk{display:flex;gap:12px;align-items:center;margin-top:10px;background:none;border:0;color:inherit;text-align:left;padding:0;width:100%}#ad258 .wk .cv{flex:0 0 64px;height:86px;border-radius:8px;background:#221E29 center/cover}#ad258 .wk b{display:block;font-size:15px}#ad258 .wk small{display:block;font-size:12.5px;opacity:.7;margin-top:4px;line-height:1.5}";
   document.head.appendChild(st);
   window.AD258 = { open };
+})();
+
+/* ===== 2026-12-03 聊天输入区精简（in259）=====
+   老板：「💬台词▾」下拉、「✱（动作）」「💭（心声）」两个按钮、两行「可以混着写」提示叠在一起，重复、占地方、难看。
+   ⇒ 下拉菜单里本来就有 台词 / 动作 / 心声，两个按钮和两行提示都去掉；「可以混着写」的说明并进输入框的占位文字里。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const st = document.createElement("style");
+  st.textContent = "#s-chat .composer .qchips,#s-chat .composer .mix224{display:none!important}";
+  document.head.appendChild(st);
+  function ph() {
+    try {
+      const ta = document.getElementById("cin"); if (!ta) return;
+      const mode = (document.querySelector("#s-chat .im124 span") || {}).textContent || "";
+      if (!/台词|臺詞|Line|Say/i.test(mode)) return;
+      const p = ta.getAttribute("placeholder") || "";
+      if (/混|\*/.test(p)) return;
+      ta.setAttribute("placeholder", zh() ? "想说什么都行 · *动作*（心声）可以混着写" : "Say anything · mix *action* (thought)");
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; ph(); }, 300); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] }); } catch (_) {}
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
