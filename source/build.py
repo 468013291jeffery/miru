@@ -281,8 +281,10 @@ def _externalize(html):
                'if(!window.caches||!caches.open){start(cur);return}'
                'caches.open("miru-v3-app").then(function(c){return c.keys()}).then(function(ks){var u=ks.map(function(r){try{return new URL(r.url).pathname}catch(e){return ""}}).filter(function(p){return /^\\/app\\.[0-9a-f]+\\.js$/.test(p)});'
                'if(!u.length||u.indexOf(cur)>=0){start(cur);return}var old=u[u.length-1],won=0;'
-               'fetch(cur).then(function(r){return r.ok?r.blob():null}).then(function(b){if(!won&&b){won=1;start(cur)}}).catch(function(){});'
-               'setTimeout(function(){if(!won){won=1;start(old)}},6000)}).catch(function(){start(cur)})}'
+               'fetch(cur).then(function(r){return r.ok?r.blob():null}).then(function(b){if(!b)return;if(!won){won=1;start(cur)}else if(won===2)ready()}).catch(function(){});'
+               'setTimeout(function(){if(!won){won=2;start(old)}},6000)}).catch(function(){start(cur)})}'
+               # 用上一版打开之后，新版在后台下好了 → 底部出一条「新版本已准备好 · 点一下更新」，点了刷新就是新版（不打断正在玩的人）
+               'function ready(){var t=function(){if(!document.body)return;var d=document.createElement("button");d.id="boot-new";d.textContent=/zh/i.test(navigator.language)?"✨ 新版本已准备好 · 点一下更新":"✨ New version ready · tap to update";d.style.cssText="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);z-index:99999;padding:10px 18px;border:0;border-radius:999px;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)";d.onclick=function(){try{typeof save==="function"&&save()}catch(e){}location.reload()};document.body.appendChild(d)};ok?t():setTimeout(function w(){ok?t():setTimeout(w,1000)},1000)}'
                # 2026-12-03：以前等整页 load（海报、字体、广告都下完）才开始加载主程序，手机上白白多等好几秒；改成 HTML 解析完就开始。
                'if(document.readyState!=="loading")setTimeout(go,0);else{document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});addEventListener("load",function(){setTimeout(go,0)})}})();</script>')
     page = html[:a] + _loader + html[b + len("\n</script>"):]
