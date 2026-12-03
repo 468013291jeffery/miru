@@ -7313,6 +7313,55 @@
   window.CZ261 = { open, close };
 })();
 
+/* ===== 2026-12-03 文游模式（wy262）=====
+   老板 / 创作者反馈：别家（传统文游）一次一大段，旁白和台词穿插着看很过瘾；我们一句一个气泡，沉浸感差。
+   ⇒ 新增「📜 文游模式」（默认开）：同一轮里 AI 出的旁白、动作、各角色台词连成一整张半透明长卷——
+     旁白是正常字，台词加粗带引号，多人时台词前面小字标名字；头像和每条下面的小按钮收起来，只在这一轮最后一段显示。
+     玩家自己的话照旧是右边的气泡，所以一轮一轮分得清。顶栏「📜 / 💬」随时切回原来的气泡样式。只改显示，不改内容和存档。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const KEY = "miru_wy262";
+  let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (_) {}
+  const apply = () => { document.body.classList.toggle("wy262", on); const b = document.querySelector(".wy262b"); if (b) { b.textContent = on ? "📜" : "💬"; b.title = on ? (zh() ? "文游模式（点一下换成气泡）" : "Novel mode") : (zh() ? "气泡模式（点一下换成文游长卷）" : "Bubble mode"); } };
+  function btn() {
+    try {
+      const head = document.querySelector("#s-chat .chead"); if (!head || head.querySelector(".wy262b")) return;
+      const row = head.querySelector(".row") || head, last = row.lastElementChild;
+      const b = document.createElement("button"); b.className = "wy262b"; b.setAttribute("data-wy262", "1");
+      if (last && row !== head) row.insertBefore(b, last); else row.appendChild(b);
+      apply();
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-wy262]")) return;
+    e.preventDefault(); e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (_) {} apply();
+    try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
+  }, true);
+  const P = "body.wy262 #s-chat #msgs > ";
+  const AI = ":is(.m-row:not(.me),.m-narr,.m-act,.m-react)";
+  const st = document.createElement("style");
+  st.textContent = ".wy262b{background:none;border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none}"
+    + P + AI + "{margin:0!important;padding:7px 20px!important;background:rgba(28,22,30,.62)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0!important;border:0!important;box-shadow:none!important;max-width:100%!important;width:auto!important;font-size:15.5px;line-height:1.85;color:rgba(246,240,244,.86)!important;font-style:normal!important;opacity:1!important}"
+    + P + ":is(.m-row.me) + " + AI + "," + P + AI + ":first-child{border-radius:18px 18px 0 0!important;padding-top:16px!important;margin-top:12px!important}"
+    + P + AI + ":has(+ .m-row.me)," + P + AI + ":last-child{border-radius:0 0 18px 18px!important;padding-bottom:14px!important;margin-bottom:12px!important}"
+    + P + ":is(.m-row.me) + " + AI + ":has(+ .m-row.me)," + P + AI + ":first-child:last-child{border-radius:18px!important}"
+    + P + ".m-row:not(.me){display:block!important}"
+    + P + ".m-row:not(.me) > .av{display:none!important}"
+    + "body.wy262 #s-chat #msgs{gap:0!important}" + P + AI + "{text-align:left!important}"
+    + P + ".m-row:not(.me) .bub.bubble[data-l190]," + P + ".m-row:not(.me) .bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;backdrop-filter:none!important}"
+    + P + ".m-row:not(.me) .bubn{display:inline!important;font-size:11.5px;opacity:.55;margin-right:6px;font-weight:600;letter-spacing:.02em}"
+    + P + ".m-row:not(.me) .bac{display:inline;margin:0!important;color:#FFF8F2!important;font-weight:700}"
+    + P + ".m-row:not(.me) .bac b{font-weight:700}"
+    + P + AI + ":not(:last-child):not(:has(+ .m-row.me)) :is(.bt86,.rg73){display:none!important}"
+    + P + AI + " :is(.bt86,.rg73){opacity:.6;margin-top:6px}"
+    + P + ".m-react{font-size:14px!important;color:rgba(246,240,244,.7)!important}";
+  document.head.appendChild(st);
+  apply();
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; btn(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
    老板：Xsolla 一直审核不通过，先把 NOWPayments 接上。
    ⇒ 网页版点钻石包：服务器配好 NOWPayments 后弹出选择 ——「💳 银行卡 / 钱包」（原来的 Xsolla 流程）和「🪙 加密货币」（USDT / BTC / ETH 等）；
