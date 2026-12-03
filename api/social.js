@@ -3,7 +3,8 @@
 //
 // GET  /api/social?r=week&limit=10        本周热门：最近 7 天开始玩的人数（去重）排序，带评分
 // GET  /api/social?r=rating&wid=<id>      某作品的评分 {avg, n, mine}
-// GET  /api/social?r=comments&wid=<id>    某作品的评论（最新 50 条）
+// GET  /api/social?r=comments&wid=<id>    某作品的评论（最新 50 条，每条带 b:{v 充值等级, c 创作者等级, ci 徽章}）
+// GET  /api/social?r=badge                 我自己的头像框 / 徽章
 // POST {op:'rate', wid, stars}            登录用户打分 1–5，同一人以最后一次为准
 // POST {op:'comment', wid, text}          登录用户发评论（1–300 字，每人每天最多 30 条）
 // POST {op:'uncomment', cid}              删除自己的评论
@@ -25,6 +26,18 @@ async function rateable(sql, wid) {
   return /^[a-z][a-z0-9_-]{1,40}$/.test(wid);
 }
 
+/* 2026-12-04 头像尊贵感（fr265）：充值等级 → 头像框（V1–V6，按累计充值到账的钻石），创作者等级 → 头像角上的徽章。
+   门槛（累计钻石）：V1 16 · V2 100 · V3 300 · V4 800 · V5 2000 · V6 5000（只算真实付款到账的订单，测试单不算） */
+const VT = [16, 100, 300, 800, 2000, 5000];
+const vOf = g => VT.filter(x => (Number(g) || 0) >= x).length;
+async function badges(sql, ids) {
+  ids = [...new Set((ids || []).filter(Boolean))].slice(0, 100); const o = {}; if (!ids.length) return o;
+  let G = {}; try { (await sql("SELECT user_id, COALESCE(sum(gems),0)::int AS g FROM orders WHERE user_id = ANY($1) AND status='paid' AND COALESCE(test,false)=false GROUP BY 1", [ids])).forEach(r => { G[r.user_id] = r.g; }); } catch (_) {}
+  let LV = {}; try { LV = (await require('./_level').all(sql)).levels || {}; } catch (_) {}
+  ids.forEach(id => { const l = LV[id]; o[id] = { v: vOf(G[id]), c: l ? l.lv : 0, ci: l ? l.icon : '' }; });
+  return o;
+}
+
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db(), q = req.query || {};
@@ -43,13 +56,15 @@ module.exports = L.wrap(async (req, res) => {
       const R = await ratings(sql, r.map(x => x.id), viewer && viewer.uid);
       return L.send(res, 200, { works: r.map((x, i) => ({ rank: i + 1, id: x.id, title: x.title, hook: x.hook, cover: x.cover, author_name: x.author_name, plays: x.plays, likes: x.likes, tags: x.tags, en: x.en || undefined, langs: x.langs || undefined, sim: x.simkind === 'sim' || undefined, week: x.n7, rating: R[x.id] || null })) });
     }
+    if (q.r === 'badge') { if (!viewer || !viewer.uid) return L.send(res, 200, { v: 0, c: 0 }); const B = await badges(sql, [viewer.uid]); return L.send(res, 200, Object.assign({ steps: VT }, B[viewer.uid] || { v: 0, c: 0 })); }
     const wid = String(q.wid || '').slice(0, 80); if (!wid) return L.bad(res, 'wid required');
     if (q.r === 'rating') { const R = await ratings(sql, [wid], viewer && viewer.uid); return L.send(res, 200, R[wid] || { avg: null, n: 0, mine: null }); }
     if (q.r === 'comments') {
       const r = await sql(`SELECT e.id::text AS cid, e.user_id, e.at, e.props->>'text' AS text, COALESCE(u.name, 'MIRU') AS name FROM events e LEFT JOIN users u ON u.id = e.user_id
           WHERE e.name='work_comment' AND e.props->>'wid' = $1 AND COALESCE(e.props->>'del','') = '' ORDER BY e.at DESC LIMIT 50`, [wid]);
       const n = (await sql("SELECT count(*)::int AS n FROM events WHERE name='work_comment' AND props->>'wid'=$1 AND COALESCE(props->>'del','')=''", [wid]))[0].n;
-      return L.send(res, 200, { n, comments: r.map(x => ({ cid: x.cid, name: String(x.name || '').slice(0, 24), text: x.text, at: x.at, mine: !!(viewer && viewer.uid === x.user_id) })) });
+      const B = await badges(sql, r.map(x => x.user_id));
+      return L.send(res, 200, { n, comments: r.map(x => ({ cid: x.cid, name: String(x.name || '').slice(0, 24), text: x.text, at: x.at, mine: !!(viewer && viewer.uid === x.user_id), b: B[x.user_id] || null })) });
     }
     return L.bad(res, 'unknown r');
   }
