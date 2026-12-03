@@ -57,7 +57,7 @@ module.exports = L.wrap(async (req, res) => {
       const R = await ratings(sql, r.map(x => x.id), viewer && viewer.uid);
       return L.send(res, 200, { works: r.map((x, i) => ({ rank: i + 1, id: x.id, title: x.title, hook: x.hook, cover: x.cover, author_name: x.author_name, plays: x.plays, likes: x.likes, tags: x.tags, en: x.en || undefined, langs: x.langs || undefined, sim: x.simkind === 'sim' || undefined, week: x.n7, rating: R[x.id] || null })) });
     }
-    if (q.r === 'badge') { if (!viewer || !viewer.uid) return L.send(res, 200, { v: 0, c: 0 }); const B = await badges(sql, [viewer.uid]); return L.send(res, 200, Object.assign({ steps: VT }, B[viewer.uid] || { v: 0, c: 0 })); }
+    if (q.r === 'badge') { if (!viewer || !viewer.uid) return L.send(res, 200, { v: 0, c: 0 }); const B = await badges(sql, [viewer.uid]); let bn = null; try { const r = await sql("SELECT props->>'v' AS v FROM events WHERE name='profile_banner' AND user_id=$1 ORDER BY id DESC LIMIT 1", [viewer.uid]); bn = (r[0] && r[0].v) || null; } catch (_) {} return L.send(res, 200, Object.assign({ steps: VT, bn }, B[viewer.uid] || { v: 0, c: 0 })); }
     const wid = String(q.wid || '').slice(0, 80); if (!wid) return L.bad(res, 'wid required');
     if (q.r === 'rating') { const R = await ratings(sql, [wid], viewer && viewer.uid); return L.send(res, 200, R[wid] || { avg: null, n: 0, mine: null }); }
     if (q.r === 'comments') {
@@ -73,6 +73,13 @@ module.exports = L.wrap(async (req, res) => {
   const u = await L.needActive(req, res); if (!u) return;
   const b = L.jsonBody(req) || {};
   const wid = String(b.wid || '').slice(0, 80);
+  /* 2026-12-04 「我的」页顶部背景：模板 tpl:N / 自己上传的图（data:image，≤120KB）/ 空 = 默认。每次存一条事件，读最新那条。 */
+  if (b.op === 'banner') {
+    const v = b.v == null ? '' : String(b.v);
+    if (v && !(/^tpl:\d{1,2}$/.test(v) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length <= 120000))) return L.bad(res, 'bad banner');
+    await sql("INSERT INTO events(name,user_id,props) VALUES('profile_banner',$1,$2::jsonb)", [u.uid, JSON.stringify({ v })]);
+    return L.send(res, 200, { ok: true, bn: v || null });
+  }
   if (b.op === 'rate') {
     const stars = Math.round(Number(b.stars)); if (!wid || !(stars >= 1 && stars <= 5)) return L.bad(res, 'bad rating');
     if (!(await rateable(sql, wid))) return L.bad(res, 'unknown work');
