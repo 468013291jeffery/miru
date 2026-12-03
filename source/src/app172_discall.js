@@ -7206,6 +7206,26 @@
   }
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; ph(); }, 300); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] }); } catch (_) {}
+  /* 老板：选「动作 / 心声」以前会把已经写好的整段都改成动作 / 心声，没法混着写。
+     ⇒ 现在选哪个就在光标处插一对符号（动作 *  *、心声 （  ）、台词 「  」），光标放在中间接着写；选中了文字就把选中的那段包起来。
+       已经写好的内容一个字不动，发出去时照旧按符号自动拆成几条。 */
+  const PAIRS = { act: ["*", "*"], think: ["（", "）"], say: ["「", "」"] };
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("#s-chat [data-input124]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    document.querySelectorAll(".immenu124").forEach(m => { m.hidden = true; });
+    document.querySelectorAll("[data-inputmenu124]").forEach(b => b.setAttribute("aria-expanded", "false"));
+    try { if (typeof cmode !== "undefined" && cmode !== "dir") cmode = "say"; } catch (_) {}
+    const ta = document.getElementById("cin"); if (!ta) return;
+    const k = x.dataset.input124, pr = PAIRS[k] || PAIRS.say, v = ta.value || "";
+    const s0 = ta.selectionStart == null ? v.length : ta.selectionStart, s1 = ta.selectionEnd == null ? v.length : ta.selectionEnd;
+    if (k === "say" && !v.trim()) { ta.focus(); return; }
+    const sel = v.slice(s0, s1);
+    ta.value = v.slice(0, s0) + pr[0] + sel + pr[1] + v.slice(s1);
+    const pos = s0 + pr[0].length + sel.length + (sel ? pr[1].length : 0);
+    ta.focus(); try { ta.setSelectionRange(pos, pos); } catch (_) {}
+    try { ta.dispatchEvent(new Event("input", { bubbles: true })); } catch (_) {}
+  }, true);
 })();
 
 /* ===== 2026-12-03 创作页收拢（cre260）=====
