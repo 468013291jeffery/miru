@@ -7228,37 +7228,89 @@
   }, true);
 })();
 
-/* ===== 2026-12-03 创作页收拢（cre260）=====
-   老板：创作页很乱，很多创作入口应该收到最上面的「创作中心」里。
-   ⇒ 「定制我的故事」「游戏创作」「世界书」「模拟器工坊」四张大卡片不再单独占一行，变成「创作中心」卡片里的一排按钮
-     （💭 定制故事 / 🎮 游戏 / 🎲 模拟器 / 📖 世界书），点按钮直接进对应的创作；原来的 AI 引导 / 一句话 / 专业版 / 角色 / 二创照旧。 */
+/* ===== 2026-12-03 创作页改版（cre261）=====
+   老板：创作页很乱、要集中；分三个区，点进去是各自的创作页；游戏和模拟器合成一个区（模拟器也能做小游戏）；UI 也要更新。
+   参考：Storvia「我的创作」只有一个大入口；手机桌面那种一格一格的图标。
+   ⇒ 创作页最上面是三个大分区：📖 互动剧 / 🧬 角色 / 🎲 模拟器·游戏，点进去是那个分区的「创作台」——
+     一屏图标格子（AI 引导、一句话、专业版、二创、模板、定制故事、模拟器、小游戏、世界书……），点哪个进哪个。
+     原来散在页面上的入口卡片（创作中心、本周主题、定制故事、创作导览、游戏创作、世界书、模拟器工坊、更多玩法）都收进分区里，
+     页面上只留三个分区 + 作者中心 + 我的作品。原来的功能一个都没删，只是换了入口。 */
 (function () {
   "use strict";
   const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
   const T = (a, b) => zh() ? a : b;
-  const ITEMS = () => [["dr", "💭", T("定制故事", "My story"), ".cre172 .dr198card"], ["game", "🎮", T("游戏", "Game"), ".cre172 [data-g249open]"], ["sim", "🎲", T("模拟器", "Simulator"), ".cre172 [data-ss240]"], ["lore", "📖", T("世界书", "World book"), ".cre172 [data-lb256home]"]];
-  function tidy() {
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const crh = k => { const b = document.createElement("button"); b.setAttribute("data-crh", k); b.style.display = "none"; document.body.appendChild(b); b.click(); b.remove(); };
+  const clickSel = sel => { const el = document.querySelector(sel); if (el) { el.click(); return true; } return false; };
+  const draft = () => { try { return JSON.parse(localStorage.getItem("miru.creator.v2.project") || "null"); } catch (_) { return null; } };
+  const ZONES = () => [
+    { k: "story", ic: "📖", t: T("互动剧", "Stories"), d: T("写剧本 · 二创 · 定制故事", "Write · remix · custom"), bg: "linear-gradient(150deg,#5b2a4a,#24152b 70%)",
+      tools: [
+        ...(draft() && draft().title ? [["📝", T("继续草稿", "Continue"), () => crh("continue")]] : []),
+        ["🧭", T("AI 引导", "AI guided"), () => crh("guide")], ["⚡", T("一句话", "One line"), () => crh("quick")], ["▦", T("灵感模板", "Templates"), () => crh("templates")],
+        ["🛠", T("专业版", "Pro"), () => { try { if (typeof openStudioPro === "function") return openStudioPro(); } catch (_) {} crh("pro"); }], ["⑂", T("二创", "Remix"), () => crh("remix")],
+        ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
+        ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
+    { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
+      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["💭", T("定制恋人", "Custom lover"), () => clickSel(".cre172 .dr198card")],
+        ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
+        ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
+    { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
+      tools: [["🎲", T("模拟器", "Simulator"), () => clickSel(".cre172 [data-ss240]")], ["🎮", T("小游戏", "Mini game"), () => clickSel(".cre172 [data-g249open]")],
+        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("创建世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
+        ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
+  ];
+  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
+  function render() {
     try {
-      const hub = document.querySelector(".cre172 .crhub"); if (!hub || hub.querySelector(".cre260")) return;
-      const tags = hub.querySelector(".crtags"); if (!tags) return;
-      const p = hub.querySelector("p"); if (p) p.textContent = T("写一部剧、定制你的故事、做游戏和模拟器、写世界书、二创别人的剧，都从这里开始。AI 一步步引导，也有专业版。", "Stories, games, simulators, world books, remixes — all start here.");
-      tags.insertAdjacentHTML("beforebegin", '<div class="cre260">' + ITEMS().map(([k, i, l]) => '<span role="button" tabindex="0" data-cre260="' + k + '"><i>' + i + "</i>" + l + "</span>").join("") + "</div>");
+      const host = document.querySelector(".cre172"); if (!host || host.querySelector(".cz261")) return;
+      const d = document.createElement("div"); d.className = "cz261";
+      d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
+        + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+      host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
+  function open(k) {
+    const z = ZONES().find(a => a.k === k); if (!z) return;
+    let d = document.getElementById("cz261p"); if (!d) { d = document.createElement("div"); d.id = "cz261p"; document.body.appendChild(d); }
+    d.style.setProperty("--zbg", z.bg);
+    d.innerHTML = '<div class="top"><button data-cz261x="1">‹</button><span class="gl sm">' + z.ic + "</span><b>" + E(z.t) + '</b></div><div class="sub">' + E(z.d) + '</div><div class="grid">' + tiles(z) + "</div>";
+  }
+  function close() { const d = document.getElementById("cz261p"); if (d) d.remove(); }
   window.addEventListener("click", e => {
-    const x = e.target && e.target.closest && e.target.closest("[data-cre260]"); if (!x) return;
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    const it = ITEMS().find(a => a[0] === x.dataset.cre260); const el = it && document.querySelector(it[3]);
-    if (el) el.click();
+    const t = e.target; if (!t.closest) return; let x;
+    if ((x = t.closest("[data-cz261]"))) { e.preventDefault(); e.stopPropagation(); open(x.dataset.cz261); return; }
+    if (t.closest("[data-cz261x]")) { e.preventDefault(); close(); return; }
+    if ((x = t.closest("[data-cz261t]"))) {
+      e.preventDefault(); e.stopPropagation();
+      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && z.tools[+i];
+      if (!it) return; const inPage = !!t.closest("#cz261p");
+      if (inPage && !/我的角色卡|My cards/.test(it[1])) close();
+      setTimeout(() => { try { it[2](); } catch (_) {} }, inPage ? 60 : 0);
+    }
   }, true);
   const st = document.createElement("style");
-  st.textContent = ".cre172 .dr198card,.cre172 .g249cre,.cre172 .ss240card{display:none!important}"
-    + ".cre260{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 2px}"
-    + ".cre260 span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;border:1px solid rgba(240,183,126,.35);background:rgba(240,183,126,.07);font-size:12.5px;font-weight:600;color:var(--text,#F1ECF3);cursor:pointer}"
-    + ".cre260 span i{font-style:normal;font-size:22px;line-height:1}.cre260 span:active{transform:scale(.97)}";
+  st.textContent = ".cre172 .crhub,.cre172 [data-cretopic],.cre172 .dr198card,.cre172 .g225card,.cre172 .g249cre,.cre172 .ss240card,.cre172 .lab172,.cre172 .more172{display:none!important}"
+    + ".cz261{display:flex;flex-direction:column;gap:14px;margin:2px 0 6px}.cz261 .hi{font-size:13px;opacity:.65;letter-spacing:.04em}"
+    + ".cz261 .zs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}"
+    + ".cz261 .z{position:relative;overflow:hidden;min-height:150px;border-radius:20px;border:1px solid rgba(255,255,255,.12);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;color:#F6F0F4;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}"
+    + ".cz261 .z::before{content:'';position:absolute;inset:-40% -20% auto;height:90%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent);pointer-events:none}"
+    + ".cz261 .z b{font-size:15px}.cz261 .z small{font-size:10.5px;opacity:.72;line-height:1.35}"
+    + ".gl{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-size:28px;line-height:1;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.28);backdrop-filter:blur(6px)}"
+    + ".gl.big{width:62px;height:62px;border-radius:20px;font-size:34px;margin-bottom:auto;margin-top:6px}.gl.sm{width:34px;height:34px;border-radius:11px;font-size:19px}"
+    + ".cz261 .qk{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;padding:14px 8px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08)}"
+    + ".tl{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;color:inherit;padding:0;min-width:0}.tl b{font-size:12px;font-weight:500;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tl:active .gl{transform:scale(.94)}"
+    + "#cz261p{position:fixed;inset:0;z-index:8400;overflow:auto;color:#F6F0F4;background:var(--zbg),#120f18;padding-bottom:40px}"
+    + "#cz261p::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08),transparent 40%),radial-gradient(circle at 90% 80%,rgba(255,255,255,.05),transparent 45%);pointer-events:none}"
+    + "#cz261p .top{position:relative;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 6px}#cz261p .top button{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:34px;height:34px}#cz261p .top b{font-size:18px}"
+    + "#cz261p .sub{position:relative;padding:4px 18px 10px;font-size:13px;opacity:.72}"
+    + "#cz261p .grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding:18px 14px;margin:0 12px;border-radius:24px;background:rgba(10,8,16,.35);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}"
+    + "#cz261p .gl{width:58px;height:58px;font-size:30px;border-radius:18px}";
   document.head.appendChild(st);
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tidy(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; render(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.CZ261 = { open, close };
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
