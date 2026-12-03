@@ -129,7 +129,10 @@
     } catch (e) {
       const m = String((e && e.name) || "") + " " + String((e && e.message) || e);
       try { if (typeof track === "function") track("play_fail", { sku: sku, m: m.slice(0, 180), dgs: "getDigitalGoodsService" in window }); } catch (e0) { console.debug("[play]", e0); }
-      if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      /* 2026-12-04 用户视频：点了礼包，Google 付款页一闪就没了（RESULT_CANCELED），弹窗还挡着回不去。
+         ⇒ 收起充值弹窗回到原来的页面；Google 自己关掉付款页时说清楚可能的原因（不是玩家点的取消）。 */
+      if (/RESULT_CANCELED/.test(m)) { try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "Google Play 没有完成这笔付款，没有扣费。请确认手机上的 Play 商店已登录、付款方式可用，稍后再试" : "Google Play didn't complete the payment — you weren't charged. Check that the Play Store is signed in with a working payment method, then try again", 6000); }
+      else if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
       else if (/show-timeout/.test(m)) toast(zh() ? "Google Play 付款窗口没有打开。请确认 App 是从 Google Play 商店安装的、Play 商店已登录，然后重新打开 App 再试" : "Google Play checkout didn't open. Make sure the app was installed from Google Play and you're signed in to the Play Store, then reopen the app and try again", 6000);
       else if (/no-dgs/.test(m)) toast(zh() ? "请从 Google Play 安装的 MIRU App 里充值" : "Please top up in the MIRU app installed from Google Play");
       else { console.warn("[play] buy", e); toast(zh() ? "这次没有付款成功，没有扣费。请确认手机上的 Google Play 商店已登录、可以正常付款后再试" : "The purchase didn't go through — you weren't charged. Check that Google Play is signed in and can take payments, then try again"); }
