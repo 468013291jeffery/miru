@@ -7855,6 +7855,7 @@
   /* 第二版（老板：这个好 low）：头像框改成整张矢量框——铜 / 银：月桂叶环；金：月桂 + 小皇冠 + 红宝石；铂金：双翼 + 皇冠；
      钻石：大翼 + 顶上钻石 + 星光；传说：彩虹环 + 大皇冠 + 金翼 + 星光。V4 起带呼吸光。 */
   /* 头像框 SVG：viewBox 0..160，头像圆心 (80,80) 半径 44 */
+  /* 第三版（老板：要动态的、会闪闪的、更好看；创作者徽章也一样）：每档加闪烁星点 + 旋转扫光，V6 彩虹环会转；徽章换成矢量金属勋章 */
   function FRSVG(v, id) {
     id = id || ("f" + v + Math.random().toString(36).slice(2, 7));
     const P = {
@@ -7877,25 +7878,45 @@
     const crown = (f, big) => { const s = big ? 1.25 : 1; const w = 30 * s, h = 18 * s, x0 = 80 - w / 2, y0 = 30 - h; return '<path d="M' + x0 + " " + (y0 + h) + " L" + x0 + " " + (y0 + 5 * s) + " L" + (x0 + w * .25) + " " + (y0 + h * .55) + " L" + (80) + " " + y0 + " L" + (x0 + w * .75) + " " + (y0 + h * .55) + " L" + (x0 + w) + " " + (y0 + 5 * s) + " L" + (x0 + w) + " " + (y0 + h) + 'Z" fill="' + f + '" stroke="' + P.b + '" stroke-width="1"/>' + '<circle cx="80" cy="' + (y0 + h * .62) + '" r="' + (2.6 * s) + '" fill="#ff4d6d"/><circle cx="' + (x0 + 4) + '" cy="' + (y0 + 5 * s) + '" r="' + (2 * s) + '" fill="' + P.a + '"/><circle cx="' + (x0 + w - 4) + '" cy="' + (y0 + 5 * s) + '" r="' + (2 * s) + '" fill="' + P.a + '"/><circle cx="80" cy="' + y0 + '" r="' + (2.2 * s) + '" fill="' + P.a + '"/>'; };
     const wing = (side, f, big) => { const k = side < 0 ? -1 : 1, s = big ? 1.15 : 1; const bx = 80 + k * 44; let p = "M" + bx + " 72 "; p += "C " + (bx + k * 18 * s) + " " + (60 - 10 * s) + ", " + (bx + k * 34 * s) + " " + (52 - 12 * s) + ", " + (bx + k * 36 * s) + " " + (44 - 10 * s) + " "; p += "C " + (bx + k * 30 * s) + " 66, " + (bx + k * 28 * s) + " 74, " + (bx + k * 22 * s) + " 82 "; p += "C " + (bx + k * 28 * s) + " 86, " + (bx + k * 26 * s) + " 92, " + (bx + k * 18 * s) + " 96 "; p += "C " + (bx + k * 14 * s) + " 94, " + (bx + k * 6) + " 90, " + bx + " 88 Z"; let feathers = ""; for (let i = 0; i < 3; i++) feathers += '<path d="M' + (bx + k * (6 + i * 7) * s) + " " + (70 + i * 6) + " q " + (k * 8 * s) + " -6 " + (k * 12 * s) + " -14" + '" stroke="' + P.a + '" stroke-width="1.1" fill="none" opacity=".7"/>'; return '<path d="' + p + '" fill="' + f + '" stroke="' + P.b + '" stroke-width="1"/>' + feathers; };
     const gem = (y, f, s) => '<path d="M80 ' + (y - 8 * s) + " L" + (80 + 7 * s) + " " + y + " L80 " + (y + 9 * s) + " L" + (80 - 7 * s) + " " + y + 'Z" fill="' + f + '" stroke="#fff" stroke-width=".8"/><path d="M80 ' + (y - 8 * s) + " L" + (80 + 2 * s) + " " + y + " L80 " + (y + 9 * s) + '" fill="rgba(255,255,255,.45)"/>';
-    let o = G;
-    o += '<circle cx="80" cy="80" r="49" fill="none" stroke="' + P.g + '" stroke-width="8" filter="url(#' + id + 'f)"/>';
-    if (v === 1) o += laurel("url(#" + id + "g)", 4, .8) + ring(47, 4, "url(#" + id + "r)") + ring(44.5, 1, P.a);
-    if (v === 2) o += laurel("url(#" + id + "g)", 5, .85) + ring(48, 5, "url(#" + id + "r)") + ring(44.5, 1.2, "#fff") + star(80, 128, 5, "#fff") + star(122, 52, 3.5, "#fff") + star(38, 52, 3.5, "#fff");
-    if (v === 3) o += laurel("url(#" + id + "g)", 6, .95) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, P.a) + crown("url(#" + id + "g)", false) + gem(129, "#ff4d6d", .7);
-    if (v === 4) o += wing(-1, "url(#" + id + "g)", false) + wing(1, "url(#" + id + "g)", false) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, "#fff") + crown("url(#" + id + "g)", false) + gem(129, "#9fd2ff", .8) + star(124, 112, 4, "#fff") + star(36, 112, 3, "#fff");
-    if (v === 5) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + ring(49, 7, "url(#" + id + "r)") + ring(44.5, 1.5, "#fff") + gem(26, "url(#" + id + "g)", 1.5) + gem(130, "#79e7ff", .9) + star(120, 30, 5, "#e9fdff") + star(40, 128, 4, "#e9fdff") + star(132, 100, 3, "#fff");
-    if (v === 6) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + ring(50, 8, "url(#" + id + "x)") + ring(45.5, 2, "url(#" + id + "r)") + crown("url(#" + id + "g)", true) + gem(131, "#ff4d6d", 1) + star(126, 28, 6, "#fff6c9") + star(30, 36, 4.5, "#fff6c9") + star(134, 104, 3.5, "#fff") + star(26, 108, 3.5, "#fff");
+    const tw = (x, y, r, f, d, dur) => '<g transform="translate(' + x + ' ' + y + ')"><path d="M0 ' + (-r) + ' Q0 0 ' + r + ' 0 Q0 0 0 ' + r + ' Q0 0 ' + (-r) + ' 0 Q0 0 0 ' + (-r) + 'Z" fill="' + f + '"><animateTransform attributeName="transform" type="scale" values="0;1.15;0" dur="' + (dur || 1.8) + 's" begin="' + d + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="' + (dur || 1.8) + 's" begin="' + d + 's" repeatCount="indefinite"/></path></g>';
+    const shine = (r, w, dur, len) => '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="url(#' + id + 's)" stroke-width="' + w + '" stroke-linecap="round" stroke-dasharray="' + len + ' ' + (2 * Math.PI * r) + '"><animateTransform attributeName="transform" type="rotate" from="0 80 80" to="360 80 80" dur="' + dur + 's" repeatCount="indefinite"/></circle>';
+    const spin = (inner, dur) => '<g>' + inner + '<animateTransform attributeName="transform" type="rotate" from="0 80 80" to="360 80 80" dur="' + dur + 's" repeatCount="indefinite"/></g>';
+    const glowp = (r, c, dur) => '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="10" filter="url(#' + id + 'f)"><animate attributeName="opacity" values=".35;1;.35" dur="' + dur + 's" repeatCount="indefinite"/></circle>';
+    let o = G.replace("</defs>", '<linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>');
+    o += glowp(49, P.g, v >= 4 ? 2.2 : 3.2);
+    if (v === 1) o += laurel("url(#" + id + "g)", 4, .8) + ring(47, 4, "url(#" + id + "r)") + ring(44.5, 1, P.a) + shine(47, 3, 4.5, 22) + tw(118, 58, 3.5, "#ffe2c4", 0) + tw(42, 110, 3, "#ffe2c4", .9);
+    if (v === 2) o += laurel("url(#" + id + "g)", 5, .85) + ring(48, 5, "url(#" + id + "r)") + ring(44.5, 1.2, "#fff") + shine(48, 4, 4, 30) + tw(80, 128, 5, "#fff", 0) + tw(122, 52, 4, "#fff", .6) + tw(38, 52, 4, "#fff", 1.2);
+    if (v === 3) o += laurel("url(#" + id + "g)", 6, .95) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, P.a) + crown("url(#" + id + "g)", false) + gem(129, "#ff4d6d", .7) + shine(48, 5, 3.5, 36) + tw(112, 30, 5, "#fff6c4", 0) + tw(44, 34, 4, "#fff6c4", .7) + tw(126, 108, 3.5, "#fff", 1.3);
+    if (v === 4) o += wing(-1, "url(#" + id + "g)", false) + wing(1, "url(#" + id + "g)", false) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, "#fff") + crown("url(#" + id + "g)", false) + gem(129, "#9fd2ff", .8) + shine(48, 5, 3, 40) + tw(124, 112, 5, "#fff", 0) + tw(36, 112, 4, "#fff", .5) + tw(30, 40, 4, "#dff0ff", 1) + tw(130, 40, 4, "#dff0ff", 1.4);
+    if (v === 5) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + ring(49, 7, "url(#" + id + "r)") + ring(44.5, 1.5, "#fff") + gem(26, "url(#" + id + "g)", 1.5) + gem(130, "#79e7ff", .9) + shine(49, 6, 2.6, 46) + shine(49, 3, 4.2, 20) + tw(120, 30, 6, "#e9fdff", 0) + tw(40, 128, 5, "#e9fdff", .4) + tw(132, 100, 4, "#fff", .8) + tw(26, 70, 4, "#c9b8ff", 1.2) + tw(46, 22, 3.5, "#fff", 1.6);
+    if (v === 6) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + spin(ring(50, 8, "url(#" + id + "x)"), 6) + ring(45.5, 2, "url(#" + id + "r)") + shine(50, 7, 2.2, 50) + crown("url(#" + id + "g)", true) + gem(131, "#ff4d6d", 1) + tw(126, 28, 7, "#fff6c9", 0) + tw(30, 36, 5.5, "#fff6c9", .35) + tw(134, 104, 4.5, "#fff", .7) + tw(26, 108, 4.5, "#fff", 1.05) + tw(80, 6, 4, "#ffe08a", 1.4) + tw(150, 70, 3.5, "#ffb3d1", 1.75) + tw(10, 72, 3.5, "#b3e5ff", .2);
     return '<svg class="frsvg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">' + o + "</svg>";
   }
+  if (typeof module !== "undefined") module.exports = FRSVG;
+  /* 创作者徽章 SVG（Lv1–8）：金属圆章 + 外圈，Lv4 起星芒外缘，Lv6 起丝带，全部带一道扫光，Lv5 起有闪烁星点 */
+  function BDSVG(lv, id) {
+    lv = Math.max(1, Math.min(8, Number(lv) || 1)); id = id || ("b" + lv + Math.random().toString(36).slice(2, 7));
+    const C = [null, ["#9be37a", "#2f8a3a", "🌱"], ["#7fe0d4", "#1f7f7a", "✏️"], ["#8fb8ff", "#2f55c8", "⭐"], ["#ffb36b", "#c8461f", "🔥"], ["#8ff0ff", "#5a5cff", "💎"], ["#ffe38a", "#b8791a", "🏅"], ["#d6a8ff", "#6a2fc8", "👑"], ["#fff1a8", "#d4572b", "🌟"]][lv];
+    const pts = n => { let p = ""; for (let i = 0; i < n * 2; i++) { const r = i % 2 ? 40 : 48, a = (i / (n * 2)) * Math.PI * 2 - Math.PI / 2; p += (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1) + " "; } return p; };
+    let o = '<defs><linearGradient id="' + id + 'm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + C[0] + '"/><stop offset=".55" stop-color="' + C[1] + '"/><stop offset="1" stop-color="' + C[0] + '"/></linearGradient><radialGradient id="' + id + 'i" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a3148"/><stop offset="1" stop-color="#120e18"/></radialGradient><linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="' + id + 'c"><circle cx="50" cy="50" r="34"/></clipPath>' + (lv === 8 ? '<linearGradient id="' + id + 'x" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f8f"/><stop offset=".33" stop-color="#ffc35e"/><stop offset=".66" stop-color="#6dc8ff"/><stop offset="1" stop-color="#c58bff"/></linearGradient>' : "") + "</defs>";
+    if (lv >= 6) o += '<path d="M30 74 L22 98 L34 92 L40 100 L46 78Z" fill="' + C[1] + '"/><path d="M70 74 L78 98 L66 92 L60 100 L54 78Z" fill="' + C[1] + '"/>';
+    o += lv >= 4 ? '<polygon points="' + pts(lv >= 7 ? 12 : 10) + '" fill="url(#' + id + (lv === 8 ? "x" : "m") + ')" stroke="rgba(255,255,255,.5)" stroke-width="1"/>' : '<circle cx="50" cy="50" r="44" fill="url(#' + id + 'm)" stroke="rgba(255,255,255,.5)" stroke-width="1"/>';
+    o += '<circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><circle cx="50" cy="50" r="34" fill="url(#' + id + 'i)"/>';
+    o += '<text x="50" y="52" text-anchor="middle" dominant-baseline="middle" font-size="36">' + C[2] + "</text>";
+    o += '<g clip-path="url(#' + id + 'c)"><rect x="-40" y="0" width="22" height="100" fill="url(#' + id + 's)" transform="skewX(-20)" opacity=".7"><animate attributeName="x" values="-60;120;120" dur="' + (lv >= 5 ? 2.6 : 3.6) + 's" repeatCount="indefinite"/></rect></g>';
+    if (lv >= 5) [[84, 16, 0], [14, 26, .7], [88, 80, 1.3]].forEach(([x, y, d]) => { o += '<g transform="translate(' + x + " " + y + ')"><path d="M0 -6 Q0 0 6 0 Q0 0 0 6 Q0 0 -6 0 Q0 0 0 -6Z" fill="#fff"><animateTransform attributeName="transform" type="scale" values="0;1.1;0" dur="1.8s" begin="' + d + 's" repeatCount="indefinite"/></path></g>'; });
+    return '<svg class="bdsvg" viewBox="0 0 100 104" xmlns="http://www.w3.org/2000/svg">' + o + "</svg>";
+  }
+
 
   function av(name, b, size) {
     b = b || {}; const v = Math.max(0, Math.min(6, Number(b.v) || 0)); size = size || 30;
-    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '"><i>' + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>" + (v ? FRSVG(v) : "") + (b.ci && b.c >= 1 ? '<em>' + E(b.ci) + "</em>" : "") + "</span>";
+    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '"><i>' + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>" + (v ? FRSVG(v) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
   }
   const st = document.createElement("style");
   st.textContent = ".fr265{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:999px;margin-right:8px;vertical-align:middle}"
     + ".fr265>i{font-style:normal;display:grid;place-items:center;width:100%;height:100%;border-radius:999px;background:linear-gradient(140deg,#b79cff,#ff8fb8);color:#fff;font-weight:800;font-size:calc(var(--s) * .45);position:relative;z-index:1}"
-    + ".fr265>em{position:absolute;right:-4px;bottom:-4px;z-index:3;font-style:normal;font-size:calc(var(--s) * .42);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}"
+    + ".fr265>em{position:absolute;right:-4px;bottom:-4px;z-index:3;font-style:normal;font-size:calc(var(--s) * .42);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.fr265>em.bd265{width:calc(var(--s) * .5);height:calc(var(--s) * .52);min-width:14px;min-height:14px;right:calc(var(--s) * -.12);bottom:calc(var(--s) * -.12)}.bdsvg{display:block;width:100%;height:100%;overflow:visible}"
     + ".fr265:not(.v0)::before{content:'';position:absolute;inset:calc(var(--s) * -.12);border-radius:999px;z-index:0;padding:calc(var(--s) * .08);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}"
     + ".fr265.v1::before{background:linear-gradient(140deg,#e0a370,#8a5530,#e8b48a)}"
     + ".fr265.v2::before{background:linear-gradient(140deg,#f4f6fa,#9aa3b2,#e6e9ef)}"
@@ -7918,7 +7939,7 @@
   async function me() { if (mine && Date.now() - at < 120000) return mine; try { const r = await capi("/social?r=badge"); if (r && r.ok) { mine = r.j; at = Date.now(); } } catch (_) {} return mine; }
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr">' + av(nm, b, 84) + "</div>"; const s = document.querySelector("#au262p .sub"); if (s && b.v) s.textContent = "V" + b.v + " " + NAMES[b.v] + " · " + s.textContent; if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
-      const lv = document.querySelector("#au262p .nm .lv"); if (lv && !lv.children.length) { const LN = ["", "新人创作者", "见习创作者", "潜力创作者", "人气创作者", "优质创作者", "金牌创作者", "王牌创作者", "殿堂创作者"]; const c = b.c || 1; lv.innerHTML = '<span class="lv267">' + (b.ci || "🌱") + " Lv" + c + " " + LN[c] + "</span>"; } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+      const lv = document.querySelector("#au262p .nm .lv"); if (lv && !lv.children.length) { const LN = ["", "新人创作者", "见习创作者", "潜力创作者", "人气创作者", "优质创作者", "金牌创作者", "王牌创作者", "殿堂创作者"]; const c = b.c || 1; lv.innerHTML = '<span class="lv267"><i class="bdi">' + BDSVG(c) + "</i> Lv" + c + " " + LN[c] + "</span>"; } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   const st2 = document.createElement("style");
   st2.textContent = ".lv267{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,185,138,.5);background:rgba(232,185,138,.12);color:#f3cf9f}#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
   document.head.appendChild(st2);
@@ -7932,10 +7953,10 @@
     const NM_EN = ["", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend"];
     const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci }, 54) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
     const next = b.v < 6 ? steps[b.v] : null;
-    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。V4 起头像框带流光，V6 传说名字也会变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
+    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。每一档都会闪光，V4 起还有呼吸光和翅膀，V6 传说彩虹环会转、名字变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
       + '<div class="now">' + av(nm, b, 64) + "<div><b>" + (b.v ? "V" + b.v + " " + (zh() ? NAMES[b.v] : NM_EN[b.v]) : T("还没有头像框", "No frame yet")) + "</b><small>" + (next ? T("累计充值到 " + next + " 💎 就升到 V" + (b.v + 1), "Reach " + next + " 💎 total for V" + (b.v + 1)) : T("已经是最高等级", "Top level reached")) + "</small></div></div>"
       + '<div class="grid">' + cells + "</div>"
-      + "<h4>" + T("创作者徽章（显示在头像右下角）", "Creator badges (bottom-right of the avatar)") + '</h4><div class="bd">' + BADGES.map((x, i) => '<span class="' + (b.c === i + 1 ? "me" : "") + '"><i>' + x[0] + "</i>Lv" + (i + 1) + " " + (zh() ? x[1] : x[2]) + "</span>").join("") + "</div>"
+      + "<h4>" + T("创作者徽章（显示在头像右下角）", "Creator badges (bottom-right of the avatar)") + '</h4><div class="bd">' + BADGES.map((x, i) => '<span class="' + (b.c === i + 1 ? "me" : "") + '"><i class="bdi">' + BDSVG(i + 1) + "</i>Lv" + (i + 1) + " " + (zh() ? x[1] : x[2]) + "</span>").join("") + "</div>"
       + '<p class="lead">' + T("创作者等级看作品的读者、点赞、粉丝和精选，在作者中心的等级徽章里能看到升级条件。", "Creator level comes from readers, likes, followers and features.") + "</p>"
       + '<button class="go" data-fr265pay="1">💎 ' + T("去充值", "Get gems") + "</button></div>");
   }
@@ -7949,10 +7970,10 @@
     + ".fr265g .now{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:14px}.fr265g .now b{display:block;font-size:16px}.fr265g .now small{display:block;font-size:12px;opacity:.65;margin-top:2px}"
     + ".fr265g .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
     + ".fr265g .c.got{opacity:1}.fr265g .c.me{border-color:#e8b98a;background:rgba(232,185,138,.1);opacity:1}.fr265g .c .fr265{margin:0}.fr265g .c b{font-size:13px}.fr265g .c small{font-size:11px;opacity:.6}"
-    + ".fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
+    + ".fr265g .bd i.bdi{display:inline-block;width:22px;height:23px}.lv267 .bdi{display:inline-block;width:17px;height:18px}.fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
     + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
   document.head.appendChild(st3);
-  window.FR265 = { av, me, gallery };
+  window.FR265 = { av, me, gallery, BDSVG };
 })();
 
 /* ===== 2026-12-04 「我的」页改版（me267）=====
