@@ -34520,14 +34520,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     /* 2026-12-01 选身份（sim190）：我自己 / 剧里的身份 / 自定义 */
     if (ident && ident.mode === "me") th.you = (p.name || LZ("你自己", "yourself")) + LZ("（玩家本人）", " (the player)");
     if (ident && ident.mode === "custom") { th.you = ident.name + (ident.you ? LZ("，", ", ") + ident.you : ""); th.persona.name = ident.name; th.sim.ident = ident; }
-    let op = null;
-    try {
+    let op = null; const pre = window.S253 && S253.takeOpening ? S253.takeOpening(wid) : "";
+    if (!pre) try {
       op = await ask("You open a FREE MODE session of an interactive romance story.\n" + th.setting + "\nCAST: " + cast.map(id => ch(id).n + " — " + L(ch(id).role)).join("; ") +
         "\nTHE PLAYER: " + (typeof personaDesc === "function" ? personaDesc(th.persona) : (th.persona.name || "")) + " — role in this world: " + th.you +
         "\nWrite the opening: 2-4 vivid sentences of narration that set time, place and who is there, end on something that invites the player to act. Do not write the player's actions." +
         "\nReturn JSON {\"opening\":\"...\",\"time\":\"short\",\"place\":\"short\"} in " + lang() + " only.", { modelTier: "default", timeout: 30000 });
     } catch (_) {}
-    const text = (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
+    const text = pre || (op && op.opening) || (L(w.premise) + LZ(" 接下来，你想做什么？", " What do you do?"));
     if (op && op.time) th.status.time = String(op.time).slice(0, 30);
     if (op && op.place) th.status.place = String(op.place).slice(0, 40);
     th.msgs.push({ who: "n", k: "act", txt: text, at: Date.now() });
@@ -38007,6 +38007,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         + '<p class="tip" style="margin:6px 0 0">' + T("结果", "Result") + "</p>" + ta("triggers." + i + ".story", x.story, T("这一轮必须发生的剧情，例：他合上手里的文件，走到你面前：“你真以为我每天留到这么晚只是为了工作？”", "What must happen this turn"), 3)
         + inp("triggers." + i + ".stat", x.stat, T("数值变化（选填），例：金钱-50，声望+5，沈既明·好感+10", "Stat changes, e.g. Money-50")) + '<div class="row">' + inp("triggers." + i + ".give", x.give, T("获得物品（选填），例：私人房卡", "Give item")) + inp("triggers." + i + ".img", x.img, T("换一张画面（图片链接，选填）", "Image URL")) + "</div></div>").join("") + add("triggers", T("加一个事件", "Add event"));
     if (t === "open") return '<h3>' + T("开场白", "Opening") + '</h3><p class="tip">' + T("玩家进入后看到的第一段（留空就由 AI 按设定写）。", "First text players see (AI writes it if empty).") + "</p>" + ta("opening", P.opening, T("例：✓ 世界载入完成 …… 你在外门杂役院醒来……", "Opening text"), 6)
+      + '<h3>' + T("其他开局情景（选填，最多 3 个）", "Alternative openings (up to 3)") + '</h3><p class="tip">' + T("学 ISEKAI ZERO：同一个世界给玩家几种不同的开场，玩家在开局页挑一个。例如「入门第一天」「三年后的大比」「被逐出师门」。", "Players pick one on the start page.") + "</p>"
+      + (P.alts || []).map((x, i) => '<div class="box">' + inp("alts." + i + ".name", x.name, T("情景名，例如：被逐出师门", "Name")) + ta("alts." + i + ".text", x.text, T("这个情景的开场白", "Opening text"), 4) + del("alts." + i) + "</div>").join("") + ((P.alts || []).length < 3 ? add("alts", T("加一个开局情景", "Add an opening")) : "")
       + '<h3>' + T("开局建档", "Character creation") + '</h3><p class="tip">' + T("玩家开始前填的表：名字一定有，下面的字段你自己定。「选择」填选项（用 / 隔开），例如种族：人类/精灵/血族；「填空」可以留空让 AI 来写。", "Players fill this before starting.") + "</p>"
       + chk("profile.on", P.profile.on !== false, T("启用开局建档", "Enable")) + (P.profile.fields || []).map((f, i) => '<div class="box"><div class="row">' + inp("profile.fields." + i + ".name", f.name, T("字段名，例如：种族", "Field name")) + sel("profile.fields." + i + ".kind", f.kind || "text", [["text", T("填空", "Text")], ["pick", T("选择", "Choice")]]) + del("profile.fields." + i) + "</div>" + (f.kind === "pick" ? inp("profile.fields." + i + ".options", f.options, T("选项，用 / 隔开：人类/林间精灵/血族", "Options, separated by /")) : inp("profile.fields." + i + ".hint", f.hint, T("提示（选填）", "Hint"))) + "</div>").join("") + add("profile.fields", T("加一个字段", "Add field"))
       + '<h3>' + T("推进选项（选填，最多 5 项）", "Choice styles (optional)") + '</h3><p class="tip">' + T("每轮结尾给玩家的 4 个选项按这里的风格出，例如「稳妥」「冒险」「暧昧」「搞事」。不填用系统默认。", "Style of the 4 choices each turn.") + "</p>"
@@ -38066,6 +38068,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   document.addEventListener("change", e => { const el = e.target; if (el.closest && el.closest("#ss240") && (el.tagName === "SELECT")) { /* handled in input */ } }, true);
   const NEWOF = path => {
     if (path === "lore") return { keys: [], text: "", always: false };
+    if (path === "alts") return { name: "", text: "" };
     if (path === "pgroups") return { name: "", attrs: [] };
     if (/^pgroups\.\d+\.attrs$/.test(path) || path === "cattrs") return { name: "", type: "num", min: 0, max: 100, init: 0 };
     if (path === "rels") return { name: "", type: "num", min: 0, max: 100 };
@@ -38132,7 +38135,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       cattrs: (P.cattrs || []).filter(a => a.name).slice(0, 20), rels: (P.rels || []).filter(a => a.name).slice(0, 3),
       chars: chars.map((c, i) => ({ key: keyOf(i), name: c.name, appear: c.appear !== false })),
       triggers: (P.triggers || []).filter(x => x && (x.story || x.stat || x.give || x.img)).slice(0, 60),
-      opening: P.opening || "", profile: P.profile, opts: (P.opts || []).filter(o => o.cmd), cmds: (P.cmds || []).filter(Boolean).slice(0, 5),
+      opening: P.opening || "", alts: (P.alts || []).filter(a => a && String(a.text || "").trim()).slice(0, 3).map(a => ({ name: String(a.name || "").slice(0, 20) || "—", text: String(a.text).slice(0, 3000) })), profile: P.profile, opts: (P.opts || []).filter(o => o.cmd), cmds: (P.cmds || []).filter(Boolean).slice(0, 5),
       gk: P.kind === "game" ? (P.mode || "deep") : undefined, theme: P.theme || null, scenes: (P.scenes || []).filter(x => x && x.img).slice(0, 30).map(x => ({ kw: String(x.kw || "").slice(0, 30), img: x.img })),
       std: P.kind === "game" ? (P.mode || "deep") !== "immersive" : !!(P.game && P.game.on && P.game.std && !P.game.html),
       game: P.game && P.game.on && P.game.html && !P.game.std && !(P.kind === "game" && (P.mode || "deep") !== "immersive") ? { html: P.game.html, name: P.game.name || "", scenes: (P.game.scenes || []).filter(x => x && x.key && x.text).slice(0, 20), v: Date.now() } : null
@@ -40048,6 +40051,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (!body0 || body0.style.display === "none" || document.querySelector(".g249gm")) return;
       if (!gl || Date.now() - gAt > 600000) { if (gBusy) return; gBusy = true; try { const r = await capi("/works?feed=game&limit=40"); gl = (r && r.ok && r.j.works) || []; gAt = Date.now(); } catch (_) { gl = []; } gBusy = false; }
       if (document.querySelector(".g249gm")) return;
+      if (typeof discChip !== "undefined" && discChip !== "main") return; /* 只放在「精选」最下面，排行等其他标签保持原样 */
       const anchor = document.getElementById("htabBody"); if (!anchor) return;
       const MK = { lite: T("轻量", "Lite"), deep: T("深度", "Deep"), immersive: T("沉浸", "Immersive") };
       anchor.insertAdjacentHTML("beforeend", '<div class="g249gm" style="margin-top:18px"><div class="cr8-h">🎮 ' + T("游戏", "Games") + '</div><div class="row9">' + gl.slice(0, 16).map(w => '<button class="gc" data-cwork="' + E(w.id) + '"><div class="gi"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>" + E(MK[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author_name || "") + "</small></button>").join("") + '<button class="gc" data-g249open="1"><div class="gi" style="display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(160deg,#2a2140,#14111c)">＋</div><b>' + (gl.length ? T("做一个游戏", "Make a game") : T("还没有游戏 · 做第一个", "No games yet · make one")) + '</b><small>' + T("AI 帮你做", "AI helps") + '</small></button>' + "</div></div>");
@@ -40123,6 +40127,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         + (intro ? '<p class="in">' + E(intro) + '</p><button class="more" data-s253more="1">' + T("展开", "More") + "</button>" : "")
         + (cs.length ? '<div class="ch">' + T("登场人物 · 点一下看简介", "Cast · tap for bio") + '</div><div class="cast">' + cs.map((c, i) => '<button class="cc" data-s253c="' + i + '"><div class="im"' + (c.img ? ' style="background-image:url(\'' + E(c.img) + '\')"' : "") + ">" + (c.img ? "" : "<i>" + E(String(c.name).slice(0, 1)) + "</i>") + "</div><b>" + E(c.name) + "</b><small>" + E(c.role) + '</small><div class="bio">' + E(c.bio) + "</div></button>").join("") + "</div>" : "")
         + "</div>"
+        + ((sp.alts || []).length ? '<div class="op"><div class="ch">' + T("选择开局情景", "Choose your opening") + '</div><div class="ops"><button class="s253o on" data-s253op="">' + T("默认开场", "Default") + "</button>" + sp.alts.map((a, i) => '<button class="s253o" data-s253op="' + i + '">' + E(a.name) + "</button>").join("") + "</div></div>" : "")
         + '<div class="bot"><button class="go" data-s240go="' + E(wid) + '">' + T("开 始", "Start") + '</button><button class="dt" data-s240story="' + E(wid) + '">' + T("作品详情", "Details") + "</button></div>"
         + '<div class="cfg" hidden><div class="box"><h3>' + T("开局设置", "Settings") + "</h3><label>" + T("叙事视角", "Point of view") + '</label><div class="row" data-s253row="pov">' + chips(POV(), P.pov, "pov") + "</div><label>" + T("每轮篇幅", "Length per turn") + '</label><div class="row" data-s253row="len">' + chips(LEN(), P.len, "len") + '</div><p class="tip">' + T("设置只影响你自己的游玩，随时可以回来改。", "Only affects your own play.") + '</p><button class="ok" data-s253ok="1">' + T("完成", "Done") + "</button></div></div>";
       document.body.appendChild(d);
@@ -40133,7 +40138,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function close() { const d = document.getElementById("s253"); if (d) d.remove(); }
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest || !t.closest("#s253")) return; let x;
-    if (t.closest("[data-s240go],[data-s240story]")) { setTimeout(close, 0); return; }
+    if ((x = t.closest("[data-s240go]"))) { try { const d = document.getElementById("s253"), i = d && d.dataset.op; if (i !== undefined && i !== "") { const w = wd(x.dataset.s240go), sp = w && ((w.pack && w.pack.sim) || w.sim240), a = sp && (sp.alts || [])[+i]; if (a) PICK = { wid: x.dataset.s240go, text: a.text, at: Date.now() }; } else PICK = null; } catch (_) {} setTimeout(close, 0); return; }
+    if (t.closest("[data-s240story]")) { setTimeout(close, 0); return; }
     if (t.closest("[data-s253x]")) { e.preventDefault(); close(); return; }
     const box = document.querySelector("#s253 .cfg");
     if (t.closest("[data-s253cfg]")) { e.preventDefault(); if (box) box.hidden = false; return; }
@@ -40141,6 +40147,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if ((x = t.closest("[data-s253set]"))) { e.preventDefault(); const [k, v] = x.dataset.s253set.split("|"); P[k] = v; keep(); const row = x.parentNode; row.querySelectorAll(".s253c").forEach(b => b.classList.toggle("on", b === x)); return; }
     if ((x = t.closest("[data-s253more]"))) { e.preventDefault(); const p = document.querySelector("#s253 .in"); if (p) { const on = p.classList.toggle("full"); x.textContent = on ? T("收起", "Less") : T("展开", "More"); } return; }
     if ((x = t.closest("[data-s253c]"))) { e.preventDefault(); x.classList.toggle("open"); return; }
+    if ((x = t.closest("[data-s253op]"))) { e.preventDefault(); x.parentNode.querySelectorAll(".s253o").forEach(b => b.classList.toggle("on", b === x)); const d = document.getElementById("s253"); if (d) d.dataset.op = x.dataset.s253op; return; }
   }, true);
   const st = document.createElement("style");
   st.textContent = "#s253{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;color:#F4EEE6;background:#0B0A0F;overflow:hidden}"
@@ -40165,6 +40172,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#s253 .bot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 22px calc(env(safe-area-inset-bottom,0px) + 18px)}"
     + "#s253 .go{width:min(320px,100%);padding:14px 0;border:0;border-radius:6px;background:linear-gradient(180deg,#F2D29A,#C9994F);color:#2A1B0B;font:600 17px/1 'Noto Serif SC',serif;letter-spacing:.3em;box-shadow:0 6px 24px rgba(201,153,79,.35)}"
     + "#s253 .dt{background:none;border:0;color:#BFB3A6;font-size:13px}"
+    + "#s253 .op{position:relative;padding:0 22px;text-align:center}#s253 .op .ch{margin:4px 0 8px}#s253 .ops{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}"
+    + "#s253 .s253o{border:1px solid rgba(232,194,126,.35);background:rgba(20,17,26,.7);color:#E6DED4;border-radius:6px;padding:7px 12px;font-size:13px}#s253 .s253o.on{border-color:#E8C27E;color:#F2D29A;background:#2c2416}"
     + "#s253 .cfg{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px}#s253 .cfg[hidden]{display:none}"
     + "#s253 .box{width:min(380px,100%);background:#17141D;border:1px solid rgba(232,194,126,.25);border-radius:16px;padding:18px;text-align:left}"
     + "#s253 .box h3{margin:0 0 12px;font-size:17px}#s253 .box label{display:block;font-size:12.5px;color:#BFB3A6;margin:12px 0 8px}"
@@ -40172,7 +40181,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#s253 .s253c.on{border-color:#E8C27E;color:#F2D29A;background:#2c2416}#s253 .tip{font-size:12px;color:#8F8597;margin:14px 0 0}"
     + "#s253 .ok{display:block;margin:14px 0 0 auto;border:0;border-radius:8px;background:#E8C27E;color:#2A1B0B;padding:8px 18px;font-weight:600}";
   document.head.appendChild(st);
-  window.S253 = { open, close, rule, prefs: () => Object.assign({}, P) };
+  let PICK = null; /* 开局页选的情景，SIM184.start 开场时取走（10 分钟内有效） */
+  const takeOpening = wid => { const p = PICK; if (p && p.wid === wid && Date.now() - p.at < 600000) { PICK = null; return p.text; } return ""; };
+  window.S253 = { open, close, rule, takeOpening, prefs: () => Object.assign({}, P) };
 })();
 
 /* ===== 2026-12-03 开局建档页（s254）=====
@@ -40336,7 +40347,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try { window.storyPage = storyPage; } catch (_) {}
   }
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; week(); try { if (typeof curStory !== "undefined" && curStory && document.querySelector("#s-story .scroll") && !document.querySelector("#s-story .s255so")) social(curStory); } catch (_) {} }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(week, 2000); }
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; /* 老板：精选、排行改回原样 —— 本周热门不再插进发现页 */ try { if (typeof curStory !== "undefined" && curStory && document.querySelector("#s-story .scroll") && !document.querySelector("#s-story .s255so")) social(curStory); } catch (_) {} }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(week, 2000); }
   const st = document.createElement("style");
   st.textContent = ".s255wk{margin:4px 0 18px}.s255wk .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.s255wk .hd b{font-size:16px}.s255wk .hd small{font-size:11.5px;opacity:.6}"
     + ".s255wk .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}"
@@ -40353,6 +40364,405 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + ".s255so .c .u button{margin-left:auto;background:none;border:0;color:inherit;opacity:.5;font-size:11.5px}.s255so .c p{margin:4px 0 0;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}";
   document.head.appendChild(st);
   window.S255 = { week, social };
+})();
+
+/* ===== 2026-12-03 世界书（s256）=====
+   学 Storvia：世界书是独立的创作资产 —— 不是一部剧，是「设定 + 规则 + 人物 + 地点 + 事件」的条目集合。
+   · 创作页「📖 世界书」：广场（按世界观 / 人物 / 地图 / 恋爱 / 事件 / 职业 / 文风 / 叙事 / 社交 / 节日分类）、我的、收藏。
+   · 编辑器：封面、标题、分类、简介、标签、条目（标题 / 类型 / 关键词 / 内容 / 常驻 / 关闭）。存草稿、发布。
+   · 导入：任何存档（互动剧、模拟器、单聊）顶栏的「📖」→ 导入世界书。导入的是复制件，原作者以后修改不影响玩家手里那份；
+     玩家可以逐条开关、移除。每轮 AI 出剧情前，只把「常驻」条目和最近对话里出现关键词的条目带进去（控制成本）。
+   · MIRU 多走一步「🌍 进入这个世界」：选世界书里的人物（或让 AI 安排一个）、填自己的名字和身份，AI 按世界书写角色和开场，
+     开一个新的单聊存档，世界书已经导入。💎2，失败退钻。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const toastX = m => { try { toast(m); } catch (_) {} };
+  const PRICE_ENTER = 2;
+  const CATS = () => [["", T("全部", "All")], ["world", T("世界观", "Worlds")], ["npc", T("人物", "Characters")], ["map", T("地图", "Places")], ["romance", T("恋爱玩法", "Romance")], ["event", T("事件", "Events")], ["job", T("职业", "Jobs")], ["style", T("文风", "Styles")], ["narrative", T("叙事规则", "Narrative")], ["social", T("社交", "Social")], ["holiday", T("节日", "Holidays")], ["other", T("其他", "Other")]];
+  const KINDS = () => [["lore", T("设定", "Lore")], ["char", T("人物", "Character")], ["place", T("地点", "Place")], ["event", T("事件", "Event")], ["rule", T("规则", "Rule")]];
+  const catName = k => (CATS().find(x => x[0] === k) || [0, T("其他", "Other")])[1];
+  const kindName = k => (KINDS().find(x => x[0] === k) || [0, T("设定", "Lore")])[1];
+  const token = () => { try { return cloudInfo().token; } catch (_) { return ""; } };
+  const curThread = () => { try { return (typeof curT !== "undefined" && curT && S.threads[curT]) || null; } catch (_) { return null; } };
+
+  /* ---------- 导入到存档（复制件）+ 每轮按关键词带入 ---------- */
+  function importInto(th, book) {
+    if (!th || !book) return false;
+    th.lore = (th.lore || []).filter(b => b.id !== book.id);
+    th.lore.push({ id: book.id, title: book.title, from: book.author_name || "", at: Date.now(), entries: (book.entries || []).filter(e => e && e.text).map(e => ({ t: e.t || "", kind: e.kind || "lore", keys: (e.keys || []).slice(0, 10), text: String(e.text).slice(0, 1500), always: !!e.always, off: !!e.off })) });
+    try { save(); } catch (_) {}
+    capi("/lore", { json: { op: "use", id: book.id, how: "import" } }).catch(() => {});
+    return true;
+  }
+  function loreFor(th, prompt) {
+    const books = (th && th.lore) || []; if (!books.length) return "";
+    const recent = ((th.msgs || []).slice(-6).map(m => String(m.txt || "")).join(" ") + " " + String(prompt || "").slice(-1500)).toLowerCase();
+    const hits = [];
+    books.forEach(b => (b.entries || []).forEach(e => { if (e.off) return; if (e.always || (e.keys || []).some(k => k && recent.indexOf(String(k).toLowerCase()) >= 0)) hits.push({ b: b.title, e }); }));
+    if (!hits.length) return "";
+    hits.sort((x, y) => (y.e.always ? 1 : 0) - (x.e.always ? 1 : 0));
+    let out = "", n = 0;
+    for (const h of hits) { const line = "- [" + h.b + (h.e.t ? " · " + h.e.t : "") + "] " + h.e.text + "\n"; if (out.length + line.length > 3500 || n >= 14) break; out += line; n++; }
+    return "\n\nPLAYER WORLD BOOK (lore the player imported into this save; treat it as true in this story and use it when relevant, without dumping it all at once):\n" + out;
+  }
+  const inst = () => {
+    if (typeof SAMPLE === "undefined" || !SAMPLE || typeof SAMPLE.json !== "function" || SAMPLE.__s256) return;
+    const J0 = SAMPLE.json;
+    SAMPLE.json = async function (input, opts) {
+      try {
+        const th = curThread();
+        if (th && th.lore && th.lore.length && typeof input === "string" && input.length > 600 && input.indexOf("PLAYER WORLD BOOK") < 0 && !(opts && opts.modelTier === "quick")) input += loreFor(th, input);
+      } catch (_) {}
+      return J0.call(this, input, opts);
+    };
+    SAMPLE.__s256 = 1;
+  };
+  setInterval(inst, 800); inst();
+
+  /* ---------- 界面：广场 / 我的 / 收藏 / 详情 / 编辑 ---------- */
+  let V = { tab: "square", cat: "", q: "", sort: "hot", pick: null }; /* pick = 要导入的存档 id */
+  function shell(inner) {
+    let d = document.getElementById("lb256");
+    if (!d) { d = document.createElement("div"); d.id = "lb256"; document.body.appendChild(d); }
+    d.innerHTML = inner; return d;
+  }
+  function close() { const d = document.getElementById("lb256"); if (d) d.remove(); }
+  function cardHTML(b) {
+    return '<button class="bk" data-lb256open="' + E(b.id) + '"><div class="cv"' + (b.cover ? ' style="background-image:url(\'' + E(b.cover) + '\')"' : "") + ">" + (b.cover ? "" : "<i>📖</i>") + (b.status === "draft" ? '<em>' + T("草稿", "Draft") + "</em>" : "") + '</div><b>' + E(b.title) + "</b><small>" + E(catName(b.cat)) + " · " + b.n + T(" 条", " entries") + "</small><span>" + E(b.author_name || "") + (b.uses ? " · " + T("导入 ", "used ") + b.uses : "") + "</span></button>";
+  }
+  async function home() {
+    const tabs = [["square", T("广场", "Square")], ["mine", T("我写的", "Mine")], ["favs", T("收藏", "Saved")]];
+    const d = shell('<div class="top"><button data-lb256x="1">‹</button><b>📖 ' + T("世界书", "World books") + '</b><button class="new" data-lb256new="1">＋ ' + T("写一本", "New") + "</button></div>"
+      + (V.pick ? '<div class="pickbar">' + T("选一本世界书导入到当前存档", "Pick a world book to import into this save") + "</div>" : "")
+      + '<div class="tabs">' + tabs.map(([k, l]) => '<button class="' + (V.tab === k ? "on" : "") + '" data-lb256tab="' + k + '">' + l + "</button>").join("") + "</div>"
+      + (V.tab === "square" ? '<div class="flt"><input data-lb256q="1" placeholder="' + E(T("搜世界书：名字、标签", "Search")) + '" value="' + E(V.q) + '"><div class="cats">' + CATS().map(([k, l]) => '<button class="' + (V.cat === k ? "on" : "") + '" data-lb256cat="' + k + '">' + l + "</button>").join("") + '</div><div class="sorts"><button class="' + (V.sort === "hot" ? "on" : "") + '" data-lb256sort="hot">' + T("最热", "Hot") + '</button><button class="' + (V.sort === "new" ? "on" : "") + '" data-lb256sort="new">' + T("最新", "New") + "</button></div></div>" : "")
+      + (V.tab === "square" && !V.pick ? '<p class="intro">' + T("世界书不是一部剧，而是一组设定和规则：世界观、人物、地点、玩法、节日……导入到你正在玩的任何故事里，AI 就会按它来写；也可以直接「进入这个世界」开一个新故事。", "A world book is a set of lore and rules you can import into any story — or enter as a new world.") + "</p>" : "")
+      + '<div class="grid"><p class="faint">…</p></div>');
+    let r;
+    if (V.tab === "square") r = await capi("/lore?r=list&sort=" + V.sort + (V.cat ? "&cat=" + V.cat : "") + (V.q ? "&q=" + encodeURIComponent(V.q) : ""));
+    else { if (!token()) { d.querySelector(".grid").innerHTML = '<p class="faint">' + T("登录后才能看到你的世界书", "Sign in to see your books") + "</p>"; return; } r = await capi("/lore?r=" + V.tab); }
+    const books = (r && r.ok && r.j.books) || [];
+    const g = d.querySelector(".grid"); if (!g) return;
+    g.innerHTML = books.length ? books.map(cardHTML).join("") : '<p class="faint">' + (V.tab === "mine" ? T("还没写过世界书，点右上角「＋ 写一本」", "No books yet — tap + New") : V.tab === "favs" ? T("还没收藏世界书", "Nothing saved yet") : T("这个分类还没有世界书", "Nothing here yet")) + "</p>";
+  }
+  let BOOK = null;
+  async function detail(id) {
+    const d = shell('<div class="top"><button data-lb256back="1">‹</button><b>📖</b><span></span></div><div class="dt"><p class="faint">…</p></div>');
+    const r = await capi("/lore?id=" + encodeURIComponent(id));
+    if (!r || !r.ok) { d.querySelector(".dt").innerHTML = '<p class="faint">' + T("这本世界书打不开了（可能已下架）", "This book is unavailable") + "</p>"; return; }
+    const b = BOOK = r.j.book, th = V.pick ? S.threads[V.pick] : null;
+    d.querySelector(".dt").innerHTML = '<div class="hero"' + (b.cover ? ' style="background-image:url(\'' + E(b.cover) + '\')"' : "") + '><div class="vl"></div><div class="cap"><small>' + E(catName(b.cat)) + (b.status === "draft" ? " · " + T("草稿（只有你能看到）", "Draft (only you)") : "") + "</small><h2>" + E(b.title) + "</h2><span>" + E(b.author_name || "") + " · " + (b.entries || []).length + T(" 条", " entries") + (b.uses ? " · " + T("导入 ", "used ") + b.uses : "") + "</span></div></div>"
+      + (b.intro ? '<p class="in">' + E(b.intro) + "</p>" : "") + ((b.tags || []).length ? '<div class="tags">' + b.tags.map(x => "<span>#" + E(x) + "</span>").join("") + "</div>" : "")
+      + '<div class="acts">'
+      + (th ? '<button class="pri" data-lb256imp="1">📥 ' + T("导入到「", "Import into “") + E(th.title || "") + T("」", "”") + "</button>" : '<button class="pri" data-lb256enter="1">🌍 ' + T("进入这个世界 · 💎", "Enter this world · 💎") + PRICE_ENTER + '</button><button data-lb256impto="1">📥 ' + T("导入到我的存档", "Import into a save") + "</button>")
+      + (b.mine ? '<button data-lb256edit="1">✎ ' + T("编辑", "Edit") + "</button>" + (b.status === "live" ? '<button data-lb256pub="unpublish">' + T("取消发布", "Unpublish") + "</button>" : '<button data-lb256pub="publish">🚀 ' + T("发布到广场", "Publish") + "</button>") + '<button class="dl" data-lb256del="1">' + T("删除", "Delete") + "</button>"
+        : '<button data-lb256fav="1">' + (b.faved ? "★ " + T("已收藏", "Saved") : "☆ " + T("收藏", "Save")) + '</button><button class="dl" data-lb256rep="1">' + T("举报", "Report") + "</button>")
+      + "</div>"
+      + '<div class="sec">' + T("条目", "Entries") + " · " + (b.entries || []).length + "</div>"
+      + (b.entries || []).map(e => '<details class="en"><summary><em>' + E(kindName(e.kind)) + "</em><b>" + E(e.t || String(e.text).slice(0, 18)) + "</b>" + (e.always ? '<i>' + T("常驻", "Always") + "</i>" : (e.keys || []).length ? '<small>' + E(e.keys.slice(0, 4).join(" / ")) + "</small>" : "") + "</summary><p>" + E(e.text) + "</p></details>").join("");
+  }
+  /* 编辑器 */
+  let ED = null;
+  function edit(b) {
+    ED = b ? JSON.parse(JSON.stringify(b)) : { id: "", title: "", cat: "world", intro: "", tags: [], cover: "", entries: [{ t: "", kind: "lore", keys: [], text: "", always: true }] };
+    paintEd();
+  }
+  function paintEd() {
+    const b = ED;
+    shell('<div class="top"><button data-lb256edx="1">‹</button><b>' + (b.id ? T("编辑世界书", "Edit book") : T("写一本世界书", "New world book")) + '</b><button class="new" data-lb256save="1">' + T("保存", "Save") + "</button></div>"
+      + '<div class="ed"><div class="row"><button class="cvb" data-lb256cv="1"' + (b.cover ? ' style="background-image:url(\'' + E(b.cover) + '\')"' : "") + ">" + (b.cover ? "" : "＋<small>" + T("封面", "Cover") + "</small>") + '</button><div class="col"><input data-lbk="title" maxlength="60" placeholder="' + E(T("书名，例如：纽约吸血鬼世界", "Title")) + '" value="' + E(b.title) + '"><select data-lbk="cat">' + CATS().slice(1).map(([k, l]) => '<option value="' + k + '"' + (b.cat === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select><input data-lbk="tags" placeholder="' + E(T("标签，用逗号隔开：吸血鬼，都市，恋爱", "Tags, comma separated")) + '" value="' + E((b.tags || []).join("，")) + '"></div></div>'
+      + '<textarea data-lbk="intro" rows="3" maxlength="800" placeholder="' + E(T("简介：这本世界书讲什么、适合导入什么样的故事", "What is this book about?")) + '">' + E(b.intro) + "</textarea>"
+      + '<p class="tip">' + T("每个条目是一条设定。「关键词」出现在对话里时 AI 才会读到这条；勾「常驻」就每轮都带上（总规则、世界基调用常驻，其他尽量用关键词，省成本也更准）。人物条目会出现在「进入这个世界」的角色列表里。", "Entries are read by AI when a keyword appears; ‘Always’ entries are read every turn.") + "</p>"
+      + (b.entries || []).map((e, i) => '<div class="ent"><div class="row"><input data-lbe="' + i + '.t" maxlength="40" placeholder="' + E(T("条目名，例如：血族议会", "Entry title")) + '" value="' + E(e.t) + '"><select data-lbe="' + i + '.kind">' + KINDS().map(([k, l]) => '<option value="' + k + '"' + (e.kind === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select></div><input data-lbe="' + i + '.keys" placeholder="' + E(T("关键词，用逗号隔开：议会，长老", "Keywords")) + '" value="' + E((e.keys || []).join("，")) + '"><textarea data-lbe="' + i + '.text" rows="3" maxlength="1500" placeholder="' + E(T("内容：写给 AI 看的设定，越具体越好", "Content for the AI")) + '">' + E(e.text) + '</textarea><div class="row sm"><label><input type="checkbox" data-lbe="' + i + '.always"' + (e.always ? " checked" : "") + "> " + T("常驻", "Always") + '</label><label><input type="checkbox" data-lbe="' + i + '.off"' + (e.off ? " checked" : "") + "> " + T("先关闭", "Off") + '</label><button data-lb256edel="' + i + '">' + T("删除这条", "Delete") + "</button></div></div>").join("")
+      + '<button class="add" data-lb256eadd="1">＋ ' + T("加一个条目", "Add entry") + "</button>"
+      + '<div class="acts"><button data-lb256save="1">' + T("保存草稿", "Save draft") + '</button><button class="pri" data-lb256save="pub">🚀 ' + T("保存并发布", "Save & publish") + "</button></div></div>");
+  }
+  function readEd() {
+    const d = document.getElementById("lb256"); if (!d || !ED) return;
+    d.querySelectorAll("[data-lbk]").forEach(el => { const k = el.dataset.lbk; ED[k] = k === "tags" ? String(el.value || "").split(/[,，、]+/).map(x => x.trim()).filter(Boolean).slice(0, 6) : el.value; });
+    d.querySelectorAll("[data-lbe]").forEach(el => { const [i, k] = el.dataset.lbe.split("."); const e = ED.entries[+i]; if (!e) return; e[k] = el.type === "checkbox" ? el.checked : k === "keys" ? String(el.value || "").split(/[,，、]+/).map(x => x.trim()).filter(Boolean).slice(0, 10) : el.value; });
+  }
+  async function saveEd(pub) {
+    readEd(); if (!token()) return toastX(T("请先登录账号", "Please sign in first"));
+    if (!String(ED.title || "").trim()) return toastX(T("先写书名", "Add a title first"));
+    if (!ED.entries.some(e => String(e.text || "").trim())) return toastX(T("至少写一条条目", "Add at least one entry"));
+    const r = await capi("/lore", { json: { op: "save", book: ED } });
+    if (!r || !r.ok) return toastX(T("保存失败：", "Save failed: ") + ((r && r.j && r.j.error) || ""));
+    ED.id = r.j.book.id;
+    if (pub) { const p = await capi("/lore", { json: { op: "publish", id: ED.id } }); toastX(p && p.ok ? T("已发布到世界书广场", "Published") : T("已保存，发布失败", "Saved; publish failed")); }
+    else toastX(T("已保存草稿", "Draft saved"));
+    detail(ED.id);
+  }
+  function cover() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { readEd(); const W = 480, H = 640, c = document.createElement("canvas"), r = Math.max(W / im.width, H / im.height); c.width = W; c.height = H; c.getContext("2d").drawImage(im, (W - im.width * r) / 2, (H - im.height * r) / 2, im.width * r, im.height * r); ED.cover = c.toDataURL("image/jpeg", 0.78); paintEd(); }; im.src = rd.result; }; rd.readAsDataURL(f); };
+    inp.click();
+  }
+  /* 选存档导入 */
+  function chooseSave(book) {
+    const ths = Object.values(S.threads || {}).filter(t => t && t.msgs && t.msgs.length).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 20);
+    if (!ths.length) return toastX(T("你还没有存档，先去玩一个故事，或者点「进入这个世界」", "No saves yet — play a story or enter this world"));
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">📥 ' + T("导入到哪个存档？", "Import into which save?") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("导入的是复制件，之后你可以在存档顶栏的 📖 里逐条开关。", "A copy is imported; toggle entries later via 📖 in the chat header.") + "</p>" + ths.map(t => '<button class="opt" data-lb256to="' + E(t.id) + '"><span class="grow">' + E(t.title || "") + '</span><small class="faint">' + ((t.lore || []).some(b => b.id === book.id) ? T("已导入", "imported") : "") + "</small></button>").join("") + "</div>"); } catch (_) {}
+  }
+  /* 存档里的世界书管理（顶栏 📖） */
+  function manage(th) {
+    const books = th.lore || [];
+    try {
+      sheet('<div class="stack lb256m" style="gap:10px"><h3 style="margin:0">📖 ' + T("这个存档的世界书", "World books in this save") + "</h3>"
+        + (books.length ? books.map((b, bi) => '<div class="card" style="padding:10px"><div class="row" style="align-items:center"><b class="grow">' + E(b.title) + '</b><button class="chip" data-lb256rm="' + bi + '">' + T("移除", "Remove") + "</button></div>" + (b.entries || []).map((e, ei) => '<label class="row" style="gap:8px;align-items:flex-start;margin-top:8px;font-size:13px"><input type="checkbox" data-lb256tg="' + bi + "." + ei + '"' + (e.off ? "" : " checked") + '><span><b>' + E(e.t || kindName(e.kind)) + "</b> " + (e.always ? '<span class="faint">' + T("常驻", "always") + "</span>" : '<span class="faint">' + E((e.keys || []).join(" / ")) + "</span>") + "</span></label>").join("") + "</div>").join("")
+          : '<p class="faint" style="margin:0">' + T("还没有导入世界书。导入后，AI 会在对话里提到相关关键词时按世界书来写。", "No world books yet.") + "</p>")
+        + '<button class="btn btn-p btn-block" data-lb256addto="' + E(th.id) + '">＋ ' + T("导入世界书", "Import a world book") + "</button></div>");
+    } catch (_) {}
+  }
+  /* 进入这个世界 */
+  function enterSheet(b) {
+    const chars = (b.entries || []).filter(e => e.kind === "char" && !e.off);
+    const me = (typeof persona === "function" ? (persona() || {}).name : "") || "";
+    try {
+      sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">🌍 ' + T("进入「", "Enter “") + E(b.title) + T("」", "”") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("选一个你想遇见的人，AI 会按这本世界书写出 TA 和你们的开场，开一个新存档（世界书已导入）。", "Pick who you want to meet; AI writes them and your opening.") + "</p>"
+        + '<div class="faint" style="font-size:12px">' + T("你想遇见谁", "Who do you want to meet") + '</div><div class="row wrap" style="gap:6px">' + chars.map((e, i) => '<button class="chip' + (i === 0 ? " on" : "") + '" data-lb256who="' + i + '">' + E(e.t || String(e.text).slice(0, 8)) + "</button>").join("") + '<button class="chip' + (chars.length ? "" : " on") + '" data-lb256who="ai">✨ ' + T("让 AI 安排", "Let AI decide") + "</button></div>"
+        + '<label><div class="faint" style="font-size:12px">' + T("TA 的性别", "Their gender") + '</div><div class="row" style="gap:6px"><button class="chip on" data-lb256g="m">' + T("男", "Male") + '</button><button class="chip" data-lb256g="f">' + T("女", "Female") + '</button><button class="chip" data-lb256g="">' + T("不限", "Any") + "</button></div></label>"
+        + '<label><div class="faint" style="font-size:12px">' + T("你的名字", "Your name") + '</div><input id="lb256n" maxlength="20" value="' + E(me) + '" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit"></label>'
+        + '<label><div class="faint" style="font-size:12px">' + T("你在这个世界的身份（选填）", "Your role in this world (optional)") + '</div><input id="lb256y" maxlength="60" placeholder="' + E(T("例如：刚搬来的插画师", "e.g. a newly arrived illustrator")) + '" style="width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit"></label>'
+        + '<button class="btn btn-p btn-block" data-lb256go="1">🌍 ' + T("生成并进入 · 💎", "Generate & enter · 💎") + PRICE_ENTER + T("（约 20 秒）", " (~20s)") + "</button></div>");
+    } catch (_) {}
+  }
+  async function enterGo(btn) {
+    const b = BOOK; if (!b) return;
+    const box = btn.closest(".stack"); const whoB = box.querySelector("[data-lb256who].on"), gB = box.querySelector("[data-lb256g].on");
+    const chars = (b.entries || []).filter(e => e.kind === "char" && !e.off), pickC = whoB && whoB.dataset.lb256who !== "ai" ? chars[+whoB.dataset.lb256who] : null;
+    const name = String((box.querySelector("#lb256n") || {}).value || "").trim().slice(0, 20), you = String((box.querySelector("#lb256y") || {}).value || "").trim().slice(0, 60);
+    if (typeof ask !== "function") return toastX(T("现在连不上 AI，稍后再试", "AI unavailable"));
+    if (typeof spend === "function" && !spend(PRICE_ENTER, "event")) return;
+    btn.disabled = true; btn.textContent = T("🌍 正在生成这个世界…（约 20 秒，别关）", "🌍 Building the world… (~20s)");
+    const world = (b.entries || []).filter(e => !e.off).map(e => "- [" + kindName(e.kind) + (e.t ? " · " + e.t : "") + "] " + String(e.text).slice(0, 500)).join("\n").slice(0, 7000);
+    let r = null;
+    try {
+      r = await ask("You are setting up a new interactive romance story inside a creator's WORLD BOOK.\nWORLD BOOK \"" + b.title + "\":\n" + (b.intro ? b.intro + "\n" : "") + world
+        + "\n\nTHE PLAYER: name " + (name || "(player)") + (you ? "; role in this world: " + you : "; role: AI decides something that fits") + "."
+        + "\nTHE CHARACTER THE PLAYER MEETS: " + (pickC ? "use this character from the world book — " + (pickC.t || "") + ": " + String(pickC.text).slice(0, 600) : "invent one compelling adult character who belongs in this world") + (gB && gB.dataset.lb256g ? " (gender: " + (gB.dataset.lb256g === "m" ? "male" : "female") + ")" : "") + ". The character is a fictional adult (21+)."
+        + "\nWrite the character and the opening scene. The opening (solo) is 3-6 short lines: narration lines wrapped in *asterisks* setting time and place from the world book, then the character's first spoken line(s) to the player. Do not write the player's actions."
+        + "\nReturn ONLY JSON {\"n\":\"name\",\"g\":\"m|f\",\"age\":25,\"role\":\"one line\",\"looks\":\"one line\",\"vibe\":\"personality + way of speaking, one line\",\"solo\":\"opening\",\"place\":\"short place\",\"time\":\"short time\"} in " + (zh() ? "Simplified Chinese" : "English") + ".", { modelTier: "complex", timeout: 45000 });
+    } catch (_) {}
+    if (!r || !r.n || !r.solo) { try { S.keys = (S.keys || 0) + PRICE_ENTER; save(); } catch (_) {} btn.disabled = false; btn.textContent = T("再试一次", "Try again"); return toastX(T("这次没生成出来，💎 已退回，再试一次", "Didn't work — 💎 refunded")); }
+    const bi = v => ({ zh: String(v || ""), en: String(v || "") });
+    const id = "lw" + Date.now().toString(36);
+    S.mine = S.mine || {}; S.mine.chars = S.mine.chars || {};
+    S.mine.chars[id] = { n: String(r.n).slice(0, 20), g: r.g === "f" ? "f" : "m", age: Math.max(21, Math.min(60, parseInt(r.age) || 25)), by: "@" + (b.author_name || "MIRU"), pal: ["#2B2238", "#0E0B14"], v: { pitch: 1, rate: 1 },
+      role: bi(String(r.role || "").slice(0, 80)), looks: bi(String(r.looks || "").slice(0, 120)), vibe: bi(String(r.vibe || "").slice(0, 160)), solo: bi(String(r.solo).slice(0, 1200)), lb256: b.id };
+    if (b.cover && S.art) S.art[id] = b.cover;
+    let th = null; try { th = newThread("solo", id); } catch (_) {}
+    if (!th) { toastX(T("开存档失败", "Couldn't start")); return; }
+    th.title = String(r.n).slice(0, 20) + " · " + b.title;
+    if (name) { th.persona = th.persona || {}; th.persona.name = name; }
+    if (you) th.you = you;
+    th.status = th.status || {}; if (r.place) th.status.place = String(r.place).slice(0, 40); if (r.time) th.status.time = String(r.time).slice(0, 30);
+    importInto(th, b);
+    capi("/lore", { json: { op: "use", id: b.id, how: "enter" } }).catch(() => {});
+    try { closeSheet(); } catch (_) {} close();
+    try { openThread(th.id); } catch (_) {}
+    try { track && track("lore_enter", { lid: b.id }); } catch (_) {}
+  }
+
+  /* ---------- 入口 ---------- */
+  function open(pickThread) { V.pick = pickThread || null; V.tab = "square"; home(); }
+  function entry() {
+    try {
+      const host = document.querySelector(".cre172"); if (host && !host.querySelector(".lb256cre")) {
+        const b = document.createElement("button"); b.className = "g249cre lb256cre"; b.setAttribute("data-lb256home", "1");
+        b.innerHTML = "<i>📖</i><span><b>" + T("世界书", "World books") + "</b><small>" + T("写设定、人物、玩法，导入任何故事；也能直接「进入这个世界」", "Lore & rules you can import into any story — or enter as a world") + "</small></span><em>›</em>";
+        const g = host.querySelector(".g249cre"); if (g && g.nextSibling) host.insertBefore(b, g.nextSibling); else host.appendChild(b);
+      }
+      const th = curThread(), head = document.querySelector("#s-chat .chead");
+      if (th && head && !document.getElementById("s-chat").hidden && !head.querySelector(".lb256hb")) head.insertAdjacentHTML("beforeend", '<button class="lb256hb" data-lb256mg="1" title="' + E(T("世界书", "World books")) + '">📖' + ((th.lore || []).length ? "<sup>" + th.lore.length + "</sup>" : "") + "</button>");
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; entry(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(entry, 1500); }
+
+  window.addEventListener("input", e => { const t = e.target; if (t && t.matches && t.matches("[data-lb256q]")) { clearTimeout(t._tm); t._tm = setTimeout(() => { V.q = t.value.trim(); home(); }, 500); } }, true);
+  window.addEventListener("click", async e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-lb256home]")) { e.preventDefault(); e.stopPropagation(); open(null); return; }
+    if (t.closest("[data-lb256mg]")) { e.preventDefault(); e.stopPropagation(); const th = curThread(); if (th) manage(th); return; }
+    if ((x = t.closest("[data-lb256addto]"))) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} open(x.dataset.lb256addto); return; }
+    if ((x = t.closest("[data-lb256rm]"))) { e.preventDefault(); const th = curThread(); if (!th) return; th.lore.splice(+x.dataset.lb256rm, 1); try { save(); } catch (_) {} manage(th); return; }
+    if ((x = t.closest("[data-lb256tg]"))) { const th = curThread(); if (!th) return; const [bi, ei] = x.dataset.lb256tg.split(".").map(Number); const en = th.lore[bi] && th.lore[bi].entries[ei]; if (en) { en.off = !x.checked; try { save(); } catch (_) {} } return; }
+    if ((x = t.closest("[data-lb256to]"))) { e.preventDefault(); e.stopPropagation(); const th = S.threads[x.dataset.lb256to]; if (importInto(th, BOOK)) { try { closeSheet(); } catch (_) {} toastX(T("已导入到「", "Imported into “") + (th.title || "") + T("」", "”")); } return; }
+    if ((x = t.closest("[data-lb256who]")) || (x = t.closest("[data-lb256g]"))) { e.preventDefault(); x.parentNode.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === x)); return; }
+    if ((x = t.closest("[data-lb256go]"))) { e.preventDefault(); e.stopPropagation(); enterGo(x); return; }
+    const d = t.closest("#lb256"); if (!d) return;
+    if (t.closest("[data-lb256x]")) { close(); return; }
+    if ((x = t.closest("[data-lb256tab]"))) { V.tab = x.dataset.lb256tab; home(); return; }
+    if ((x = t.closest("[data-lb256cat]"))) { V.cat = x.dataset.lb256cat; home(); return; }
+    if ((x = t.closest("[data-lb256sort]"))) { V.sort = x.dataset.lb256sort; home(); return; }
+    if ((x = t.closest("[data-lb256open]"))) { detail(x.dataset.lb256open); return; }
+    if (t.closest("[data-lb256back]")) { home(); return; }
+    if (t.closest("[data-lb256new]")) { if (!token()) return toastX(T("请先登录账号", "Please sign in first")); edit(null); return; }
+    if (t.closest("[data-lb256edit]")) { edit(BOOK); return; }
+    if (t.closest("[data-lb256edx]")) { if (ED && ED.id) detail(ED.id); else home(); return; }
+    if (t.closest("[data-lb256cv]")) { cover(); return; }
+    if (t.closest("[data-lb256eadd]")) { readEd(); ED.entries.push({ t: "", kind: "lore", keys: [], text: "", always: false }); paintEd(); const ents = document.querySelectorAll("#lb256 .ent"); if (ents.length) ents[ents.length - 1].scrollIntoView({ block: "center" }); return; }
+    if ((x = t.closest("[data-lb256edel]"))) { readEd(); ED.entries.splice(+x.dataset.lb256edel, 1); paintEd(); return; }
+    if ((x = t.closest("[data-lb256save]"))) { saveEd(x.dataset.lb256save === "pub"); return; }
+    if ((x = t.closest("[data-lb256pub]"))) { const r = await capi("/lore", { json: { op: x.dataset.lb256pub, id: BOOK.id } }); toastX(r && r.ok ? (x.dataset.lb256pub === "publish" ? T("已发布到世界书广场", "Published") : T("已取消发布", "Unpublished")) : T("操作失败", "Failed")); detail(BOOK.id); return; }
+    if ((x = t.closest("[data-lb256del]"))) { if (x.dataset.sure !== "1") { x.dataset.sure = "1"; x.textContent = T("再点一次确认删除", "Tap again to delete"); return; } await capi("/lore", { json: { op: "delete", id: BOOK.id } }); toastX(T("已删除", "Deleted")); V.tab = "mine"; home(); return; }
+    if (t.closest("[data-lb256fav]")) { if (!token()) return toastX(T("请先登录账号", "Please sign in first")); const r = await capi("/lore", { json: { op: BOOK.faved ? "unfav" : "fav", id: BOOK.id } }); if (r && r.ok) { BOOK.faved = r.j.faved; detail(BOOK.id); } return; }
+    if (t.closest("[data-lb256rep]")) { if (!token()) return toastX(T("请先登录账号", "Please sign in first")); await capi("/lore", { json: { op: "report", id: BOOK.id, reason: "user report" } }); toastX(T("已收到举报，我们会尽快处理", "Reported — thanks")); return; }
+    if (t.closest("[data-lb256imp]")) { const th = S.threads[V.pick]; if (importInto(th, BOOK)) { toastX(T("已导入，AI 从下一轮开始参考这本世界书", "Imported")); close(); } return; }
+    if (t.closest("[data-lb256impto]")) { chooseSave(BOOK); return; }
+    if (t.closest("[data-lb256enter]")) { if (!token()) return toastX(T("请先登录账号", "Please sign in first")); enterSheet(BOOK); return; }
+  }, true);
+
+  const st = document.createElement("style");
+  st.textContent = "#lb256{position:fixed;inset:0;z-index:8500;background:var(--bg,#0C0B10);color:var(--text,#F1ECF3);display:flex;flex-direction:column;overflow:auto}"
+    + "#lb256 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:var(--bg,#0C0B10);border-bottom:1px solid var(--line,#2A2531)}"
+    + "#lb256 .top b{flex:1;font-size:16px}#lb256 .top button{background:none;border:1px solid var(--line,#2A2531);color:inherit;border-radius:999px;padding:5px 12px}#lb256 .top .new{border-color:#F0B77E;color:#F0B77E}"
+    + "#lb256 .pickbar{margin:10px 14px 0;padding:8px 12px;border-radius:10px;background:rgba(240,183,126,.12);color:#F0B77E;font-size:13px}"
+    + "#lb256 .tabs{display:flex;gap:18px;padding:10px 16px 0}#lb256 .tabs button{background:none;border:0;color:inherit;opacity:.6;font-size:15px;padding:4px 0;border-bottom:2px solid transparent}#lb256 .tabs button.on{opacity:1;border-color:#F0B77E}"
+    + "#lb256 .flt{padding:10px 14px 0;display:flex;flex-direction:column;gap:8px}#lb256 .flt input{padding:9px 12px;border-radius:10px;border:1px solid var(--line,#2A2531);background:var(--panel2,#1d1a25);color:inherit;font:inherit}"
+    + "#lb256 .cats,#lb256 .sorts{display:flex;gap:6px;overflow-x:auto}#lb256 .cats button,#lb256 .sorts button{flex:none;border:1px solid var(--line,#2A2531);background:var(--panel,#16141C);color:inherit;border-radius:999px;padding:5px 12px;font-size:12.5px}#lb256 .cats button.on,#lb256 .sorts button.on{border-color:#F0B77E;color:#F0B77E}"
+    + "#lb256 .intro{margin:10px 16px 0;font-size:12.5px;line-height:1.7;opacity:.7}"
+    + "#lb256 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px 16px 40px}"
+    + "#lb256 .bk{text-align:left;background:none;border:0;color:inherit;display:flex;flex-direction:column;gap:4px;padding:0;min-width:0}"
+    + "#lb256 .bk .cv{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,#2a2140,#14111c) center/cover;display:flex;align-items:center;justify-content:center;border:1px solid var(--line,#2A2531)}#lb256 .bk .cv i{font-style:normal;font-size:38px}"
+    + "#lb256 .bk .cv em{position:absolute;top:6px;left:6px;font-style:normal;font-size:11px;background:rgba(0,0,0,.6);border-radius:4px;padding:1px 6px}"
+    + "#lb256 .bk b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lb256 .bk small,#lb256 .bk span{font-size:11.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"
+    + "#lb256 .dt{padding-bottom:40px}#lb256 .hero{position:relative;height:240px;background:linear-gradient(160deg,#2a2140,#14111c) center/cover}#lb256 .hero .vl{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg,#0C0B10))}"
+    + "#lb256 .hero .cap{position:absolute;left:16px;right:16px;bottom:12px}#lb256 .hero small{color:#F0B77E;font-size:12px}#lb256 .hero h2{margin:4px 0;font-size:24px}#lb256 .hero span{font-size:12px;opacity:.7}"
+    + "#lb256 .in{margin:12px 16px 0;font-size:14px;line-height:1.75;white-space:pre-wrap}#lb256 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 16px 0}#lb256 .tags span{font-size:12px;border:1px solid var(--line,#2A2531);border-radius:999px;padding:2px 10px;opacity:.75}"
+    + "#lb256 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 0}#lb256 .acts button{border:1px solid var(--line,#2A2531);background:var(--panel,#16141C);color:inherit;border-radius:10px;padding:9px 14px;font-size:13.5px}#lb256 .acts .pri{background:#F0B77E;color:#2A1B0B;border-color:#F0B77E;font-weight:600}#lb256 .acts .dl{opacity:.6}"
+    + "#lb256 .sec{margin:18px 16px 6px;font-size:13px;opacity:.7}#lb256 .en{margin:0 16px;border-bottom:1px solid var(--line,#2A2531);padding:10px 0}#lb256 .en summary{display:flex;gap:8px;align-items:baseline;cursor:pointer;list-style:none}"
+    + "#lb256 .en em{font-style:normal;font-size:11px;border:1px solid rgba(240,183,126,.5);color:#F0B77E;border-radius:4px;padding:0 5px}#lb256 .en b{font-size:14px}#lb256 .en i{font-style:normal;font-size:11px;opacity:.6}#lb256 .en small{font-size:11.5px;opacity:.55;margin-left:auto}#lb256 .en p{margin:8px 0 0;font-size:13.5px;line-height:1.7;white-space:pre-wrap;opacity:.85}"
+    + "#lb256 .ed{padding:14px 16px 60px;display:flex;flex-direction:column;gap:10px;max-width:640px;width:100%;margin:0 auto;box-sizing:border-box}#lb256 .ed .row{display:flex;gap:10px}#lb256 .ed .col{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}"
+    + "#lb256 .ed input,#lb256 .ed select,#lb256 .ed textarea{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid var(--line,#2A2531);background:var(--panel2,#1d1a25);color:inherit;font:inherit;font-size:14px}#lb256 .ed input[type=checkbox]{width:auto}"
+    + "#lb256 .cvb{flex:0 0 96px;height:128px;border-radius:10px;border:1px dashed rgba(240,183,126,.5);background:#1b1722 center/cover;color:#F0B77E;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}#lb256 .cvb small{font-size:11px;opacity:.7}"
+    + "#lb256 .tip{margin:4px 0;font-size:12px;line-height:1.65;opacity:.65}#lb256 .ent{border:1px solid var(--line,#2A2531);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--panel,#16141C)}"
+    + "#lb256 .ent .row select{flex:0 0 96px}#lb256 .ent .sm{align-items:center;font-size:12.5px;gap:14px}#lb256 .ent .sm button{margin-left:auto;background:none;border:0;color:inherit;opacity:.55}"
+    + "#lb256 .add{border:1px dashed var(--line,#2A2531);background:none;color:inherit;border-radius:12px;padding:10px}"
+    + ".lb256hb{background:none;border:1px solid rgba(240,183,126,.45);color:#F0B77E;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none;position:relative}.lb256hb sup{font-size:10px;margin-left:2px}";
+  document.head.appendChild(st);
+  window.LORE256 = { open, importInto, loreFor, manage };
+})();
+
+/* ===== 2026-12-03 圣诞倒数日历（s258）=====
+   学 ISEKAI ZERO：12 月 1–25 日每天开一扇门。门后是「今日小剧场」（一句圣诞情景，可以直接带进任何存档）+ 一部今日推荐作品，
+   还能一键给存档装上官方「🎄 圣诞节扩展包」世界书。没到日子的门锁着；开过的门记在本机。入口：发现页「挑战」标签最上面。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SCENES = [
+    ["十二月的第一天，TA 把一本倒数日历塞给你：「每天拆一格，不许偷看。」", "Day one of December: they hand you an advent calendar — “One door a day. No peeking.”"],
+    ["加班到很晚，楼下的便利店换上了圣诞音乐，TA 拎着两杯热可可在门口等你。", "Working late; the corner store plays Christmas songs, and they wait outside with two hot cocoas."],
+    ["TA 说要带你去挑一棵真正的圣诞树，结果两个人抬着树挤进了电梯。", "They insist on a real Christmas tree — and now you’re both wedged into the elevator with it."],
+    ["初雪落下的时候，你的手机亮了：「往窗外看。」", "First snow. Your phone lights up: “Look out the window.”"],
+    ["圣诞集市人太多，TA 很自然地牵住了你的手：「别走丢了。」", "The market is packed; they take your hand without a word — “Don’t get lost.”"],
+    ["你们比赛做姜饼人，TA 的那个怎么看都像你。", "A gingerbread contest — and theirs looks suspiciously like you."],
+    ["TA 偷偷打听你想要什么礼物，问得一点都不隐蔽。", "They try to find out what gift you want. Subtle, they are not."],
+    ["公司年会抽到了和 TA 一组表演节目，排练的时候 TA 一直在笑场。", "Paired with them for the year-end party skit; they can’t stop laughing in rehearsal."],
+    ["下雪天停电了，整栋楼只有蜡烛的光，TA 敲响了你的门。", "A snowy blackout; the whole building is candlelit when they knock on your door."],
+    ["TA 第一次给你织围巾，针脚歪歪扭扭，却很暖。", "Their first hand-knitted scarf for you — crooked stitches, very warm."],
+    ["在溜冰场，TA 嘴上说「我会」，然后抓着你不放。", "At the ice rink they swear they can skate — then refuse to let go of you."],
+    ["你收到一张没有署名的圣诞卡，字迹有点眼熟。", "An unsigned Christmas card arrives. The handwriting looks familiar."],
+    ["TA 拉你去听圣诞音乐会，散场时外面下着细雪。", "They drag you to a Christmas concert; it’s lightly snowing when you step out."],
+    ["你们一起给朋友们包礼物，胶带全粘在了 TA 头发上。", "Wrapping gifts for friends; somehow all the tape ends up in their hair."],
+    ["门框上挂着一枝槲寄生，你们刚好同时站在了下面。", "Mistletoe over the doorway — and you both stop right under it."],
+    ["TA 生病了还嘴硬说没事，你煮了一锅姜汤过去。", "They’re sick but insist they’re fine; you show up with ginger soup."],
+    ["深夜，TA 带你爬上天台看城市的圣诞灯光。", "Late at night they take you up to the rooftop to see the city lights."],
+    ["你们在旧货店翻到一只音乐盒，打开是一首老圣诞歌。", "In a thrift store you find a music box that plays an old carol."],
+    ["TA 说要给你一个惊喜，结果厨房冒出了烟。", "They promised a surprise dinner. The kitchen is now smoking."],
+    ["圣诞前的周末，你们窝在家里看一整天的老电影。", "The last weekend before Christmas: a whole day of old movies on the couch."],
+    ["TA 把你介绍给家人：「这是我……很重要的人。」", "They introduce you to their family: “This is someone… important to me.”"],
+    ["你们在许愿树上挂卡片，TA 不让你看 TA 写了什么。", "Hanging wishes on the wishing tree; they won’t let you see theirs."],
+    ["回家的末班车上，TA 靠在你肩上睡着了。", "On the last train home, they fall asleep on your shoulder."],
+    ["平安夜，钟声快响的时候，TA 说有话要告诉你。", "Christmas Eve. As the bells are about to ring, they say there’s something they need to tell you."],
+    ["圣诞节早上，门口放着一个系着红丝带的盒子。", "Christmas morning: a box with a red ribbon waits at your door."]
+  ];
+  const KEY = "miru_ad258";
+  let opened = {}; try { opened = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (_) {} };
+  function today() { const d = new Date(Date.now() + 9 * 3600e3); return { m: d.getUTCMonth() + 1, d: d.getUTCDate(), y: d.getUTCFullYear() }; } /* 日本时间 */
+  const live = () => { const t = today(); return t.m === 12 && t.d <= 31; };
+  let PICKS = null;
+  async function picks() { if (PICKS) return PICKS; try { const r = await capi("/social?r=week&limit=25"); PICKS = (r && r.ok && r.j.works) || []; } catch (_) { PICKS = []; } return PICKS; }
+  async function open() {
+    const t = today(), d0 = t.m === 12 ? t.d : 0;
+    let d = document.getElementById("ad258"); if (!d) { d = document.createElement("div"); d.id = "ad258"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="top"><button data-ad258x="1">‹</button><b>🎄 ' + T("圣诞倒数日历", "Christmas countdown") + "</b></div>"
+      + '<p class="sub">' + T("12 月 1 日到 25 日，每天开一扇门：一个圣诞小剧场 + 一部今日推荐。没到日子的门还锁着哦。", "One door a day, Dec 1–25: a Christmas scene + today’s pick.") + "</p>"
+      + '<div class="doors">' + Array.from({ length: 25 }, (_, i) => { const n = i + 1, ok = n <= d0, op = opened[t.y + "-" + n]; return '<button class="dr' + (ok ? "" : " lk") + (op ? " op" : "") + (n === d0 ? " td" : "") + '" data-ad258d="' + n + '"' + (ok ? "" : " disabled") + "><b>" + n + "</b><small>" + (ok ? (op ? "✓" : "🎁") : "🔒") + "</small></button>"; }).join("") + "</div><div class=\"pane\"></div>";
+    if (d0 >= 1 && d0 <= 25) door(d0);
+  }
+  async function door(n) {
+    const t = today(); opened[t.y + "-" + n] = 1; keep();
+    const btn = document.querySelector('#ad258 [data-ad258d="' + n + '"]'); if (btn) { btn.classList.add("op"); const s = btn.querySelector("small"); if (s) s.textContent = "✓"; }
+    const sc = SCENES[n - 1], pane = document.querySelector("#ad258 .pane"); if (!pane) return;
+    pane.innerHTML = '<div class="card"><div class="ey">' + T("第 " + n + " 天 · 今日小剧场", "Day " + n + " · Today’s scene") + '</div><p class="sc">' + E(zh() ? sc[0] : sc[1]) + '</p><div class="row"><button data-ad258use="' + n + '">💬 ' + T("把这个情景带进我的存档", "Use this scene in a save") + '</button><button data-ad258xmas="1">🎄 ' + T("给存档装上圣诞扩展包", "Add the Christmas world book") + '</button></div></div><div class="card pk"><div class="ey">' + T("今日推荐", "Today’s pick") + "</div><p class=\"faint\">…</p></div>";
+    const P = await picks(), w = P.length ? P[(n - 1) % P.length] : null, pk = document.querySelector("#ad258 .pk");
+    if (pk) pk.innerHTML = '<div class="ey">' + T("今日推荐", "Today’s pick") + "</div>" + (w ? '<button class="wk" data-cwork="' + E(w.id) + '" data-ad258go="1"><div class="cv"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + '></div><div><b>' + E(zh() ? (w.title && w.title.zh) || w.title : (w.en && w.en.title) || w.title) + "</b><small>" + E(zh() ? (w.hook && w.hook.zh) || w.hook : (w.en && w.en.hook) || w.hook) + "</small></div></button>" : '<p class="faint">' + T("今天的推荐还在路上", "Coming soon") + "</p>");
+  }
+  function threadsSheet(kind, n) {
+    const ths = Object.values(S.threads || {}).filter(t => t && t.msgs && t.msgs.length).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 15);
+    if (!ths.length) { try { toast(T("你还没有存档，先去玩一个故事吧", "No saves yet")); } catch (_) {} return; }
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">' + (kind === "use" ? T("带进哪个存档？", "Which save?") : T("装到哪个存档？", "Which save?")) + "</h3>" + ths.map(t => '<button class="opt" data-ad258to="' + E(t.id) + '" data-k="' + kind + '" data-n="' + n + '"><span class="grow">' + E(t.title || "") + "</span></button>").join("") + "</div>"); } catch (_) {}
+  }
+  async function apply(id, kind, n) {
+    const th = S.threads[id]; if (!th) return;
+    if (kind === "use") {
+      const sc = SCENES[n - 1];
+      th.msgs.push({ who: "n", k: "act", txt: "🎄 " + (zh() ? sc[0] : sc[1]).replace(/TA/g, th.cast && th.cast[0] && typeof ch === "function" && ch(th.cast[0]) ? String(ch(th.cast[0]).n || "TA").split(/[\s·]/)[0] : "TA"), at: Date.now() });
+      try { save(); } catch (_) {} try { closeSheet(); } catch (_) {} const d = document.getElementById("ad258"); if (d) d.remove();
+      try { openThread(id); } catch (_) {}
+      return;
+    }
+    const r = await capi("/lore?id=lb_miru_xmas"); const b = r && r.ok && r.j.book;
+    if (b && window.LORE256 && LORE256.importInto(th, b)) { try { closeSheet(); } catch (_) {} try { toast(T("🎄 圣诞扩展包已装到「", "🎄 Added to “") + (th.title || "") + T("」", "”")); } catch (_) {} }
+  }
+  /* 入口：发现页「挑战」标签最上面一条横幅（12 月才显示） */
+  function banner() {
+    try {
+      if (!live()) return; const body = document.getElementById("htabBody");
+      if (!body || body.style.display === "none" || body.querySelector(".ad258b")) return;
+      if (typeof discChip !== "undefined" && discChip !== "quest") return;
+      const t = today(), left = Math.max(0, 25 - t.d);
+      body.insertAdjacentHTML("afterbegin", '<button class="ad258b" data-ad258open="1"><b>🎄 ' + T("圣诞倒数日历", "Christmas countdown") + "</b><small>" + (t.d <= 25 ? T("今天第 " + t.d + " 扇门已经可以打开 · 距离圣诞还有 " + left + " 天", "Door " + t.d + " is open · " + left + " days to Christmas") : T("圣诞快乐！25 扇门都开了", "Merry Christmas!")) + "</small><em>›</em></button>");
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; banner(); }, 450); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-ad258open]")) { e.preventDefault(); e.stopPropagation(); open(); return; }
+    if ((x = t.closest("[data-ad258to]"))) { e.preventDefault(); e.stopPropagation(); apply(x.dataset.ad258to, x.dataset.k, +x.dataset.n); return; }
+    if (!t.closest("#ad258")) return;
+    if (t.closest("[data-ad258x]")) { document.getElementById("ad258").remove(); return; }
+    if ((x = t.closest("[data-ad258d]"))) { door(+x.dataset.ad258d); return; }
+    if ((x = t.closest("[data-ad258use]"))) { threadsSheet("use", +x.dataset.ad258use); return; }
+    if (t.closest("[data-ad258xmas]")) { threadsSheet("xmas", 0); return; }
+    if (t.closest("[data-ad258go]")) { setTimeout(() => { const d = document.getElementById("ad258"); if (d) d.remove(); }, 0); return; }
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = ".ad258b{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:4px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(214,69,69,.45);background:linear-gradient(120deg,rgba(120,20,30,.55),rgba(20,60,40,.55));color:#F6EFE6}"
+    + ".ad258b b{font-size:15px;white-space:nowrap}.ad258b small{flex:1;font-size:12px;opacity:.85}.ad258b em{font-style:normal;opacity:.7}"
+    + "#ad258{position:fixed;inset:0;z-index:8600;overflow:auto;background:radial-gradient(circle at 20% 0%,#3a1018 0%,transparent 50%),radial-gradient(circle at 90% 20%,#0f3a26 0%,transparent 45%),#0B0A0F;color:#F6EFE6;padding-bottom:40px}"
+    + "#ad258 .top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 6px}#ad258 .top button{background:none;border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;padding:5px 12px}#ad258 .top b{font-size:17px}"
+    + "#ad258 .sub{margin:4px 16px 12px;font-size:12.5px;opacity:.75;line-height:1.6}"
+    + "#ad258 .doors{display:grid;align-content:start;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 16px;max-width:520px;margin:0 auto}"
+    + "#ad258 .dr{aspect-ratio:1;border-radius:10px;border:1px solid rgba(232,194,126,.4);background:linear-gradient(160deg,#5a1620,#2a0d12);color:#F6EFE6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}"
+    + "#ad258 .dr:nth-child(even){background:linear-gradient(160deg,#16452f,#0b2219)}#ad258 .dr b{font:700 18px/1 Georgia,serif}#ad258 .dr small{font-size:12px}#ad258 .dr.lk{opacity:.4}#ad258 .dr.op{border-color:rgba(255,255,255,.15)}#ad258 .dr.td{box-shadow:0 0 0 2px #F2D29A}"
+    + "#ad258 .pane{padding:24px 16px 16px;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}#ad258 .card{border:1px solid rgba(232,194,126,.3);border-radius:14px;padding:14px;background:rgba(20,16,22,.75)}"
+    + "#ad258 .ey{font-size:12px;letter-spacing:.08em;color:#F2D29A}#ad258 .sc{margin:8px 0 12px;font-size:15.5px;line-height:1.75}#ad258 .row{display:flex;flex-wrap:wrap;gap:8px}"
+    + "#ad258 .row button{border:1px solid rgba(232,194,126,.45);background:rgba(232,194,126,.1);color:#F2D29A;border-radius:9px;padding:8px 12px;font-size:13px}"
+    + "#ad258 .wk{display:flex;gap:12px;align-items:center;margin-top:10px;background:none;border:0;color:inherit;text-align:left;padding:0;width:100%}#ad258 .wk .cv{flex:0 0 64px;height:86px;border-radius:8px;background:#221E29 center/cover}#ad258 .wk b{display:block;font-size:15px}#ad258 .wk small{display:block;font-size:12.5px;opacity:.7;margin-top:4px;line-height:1.5}";
+  document.head.appendChild(st);
+  window.AD258 = { open };
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
