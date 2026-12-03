@@ -7162,6 +7162,29 @@
   window.AD258 = { open };
 })();
 
+/* ===== 2026-12-03 聊天输入区精简（in259）=====
+   老板：「💬台词▾」下拉、「✱（动作）」「💭（心声）」两个按钮、两行「可以混着写」提示叠在一起，重复、占地方、难看。
+   ⇒ 下拉菜单里本来就有 台词 / 动作 / 心声，两个按钮和两行提示都去掉；「可以混着写」的说明并进输入框的占位文字里。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const st = document.createElement("style");
+  st.textContent = "#s-chat .composer .qchips,#s-chat .composer .mix224{display:none!important}";
+  document.head.appendChild(st);
+  function ph() {
+    try {
+      const ta = document.getElementById("cin"); if (!ta) return;
+      const mode = (document.querySelector("#s-chat .im124 span") || {}).textContent || "";
+      if (!/台词|臺詞|Line|Say/i.test(mode)) return;
+      const p = ta.getAttribute("placeholder") || "";
+      if (/混|\*/.test(p)) return;
+      ta.setAttribute("placeholder", zh() ? "想说什么都行 · *动作*（心声）可以混着写" : "Say anything · mix *action* (thought)");
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; ph(); }, 300); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] }); } catch (_) {}
+})();
+
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
    老板：Xsolla 一直审核不通过，先把 NOWPayments 接上。
    ⇒ 网页版点钻石包：服务器配好 NOWPayments 后弹出选择 ——「💳 银行卡 / 钱包」（原来的 Xsolla 流程）和「🪙 加密货币」（USDT / BTC / ETH 等）；
