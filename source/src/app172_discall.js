@@ -8471,3 +8471,34 @@
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.CARD251 = { openCard, publishChar, packOfChar, games, cards };
 })();
+
+
+/* ===== 2026-12-04 专业版卡死诊断（prodiag）=====
+   老板电脑上（Tabbit 浏览器）：单独打开 /web/dist 的专业版很正常，但在 MIRU 里点「专业版」整页卡住好几分钟。
+   打开 https://miru.plus/?prodiag=1 ：页面加载完 8 秒后自动点开专业版，记录 25 秒里主线程被卡住的长任务、
+   框里编辑器页面的状态、本地存档大小，结果显示在左上角并上报一条 prodiag 事件，方便定位到底是谁卡住了主线程。 */
+(function () {
+  "use strict";
+  if (!/[?&]prodiag=1/.test(location.search)) return;
+  const L = [], t0 = Date.now(); let lagMax = 0, last = performance.now();
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => { L.push([Math.round(e.startTime), Math.round(e.duration), (e.attribution && e.attribution[0] && (e.attribution[0].containerSrc || e.attribution[0].containerType || e.attribution[0].name)) || ""]); })).observe({ entryTypes: ["longtask"] }); } catch (_) {}
+  const lagIv = setInterval(() => { const n = performance.now(); lagMax = Math.max(lagMax, n - last - 200); last = n; }, 200);
+  setTimeout(() => {
+    const tOpen = Date.now(); let tReady = 0;
+    try { openStudioPro(); } catch (e) { L.push(["open-err", String(e)]); }
+    const iv = setInterval(() => { try { const d = document.querySelector("#prox iframe").contentDocument; const r = d && d.getElementById("root"); if (!tReady && r && r.querySelectorAll("*").length > 25) tReady = Date.now(); } catch (_) {} }, 250);
+    setTimeout(() => {
+      clearInterval(iv); clearInterval(lagIv);
+      let st = "";
+      try { const f = document.querySelector("#prox iframe"), d = f.contentDocument; st = d.readyState + "|" + d.location.pathname + "|root=" + (d.getElementById("root") ? d.getElementById("root").querySelectorAll("*").length : "-") + "|pe=" + JSON.stringify(f.contentWindow.__pe || []); } catch (e) { st = "err " + e.message; }
+      let ls = 0, big = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k) || ""; ls += v.length; big.push([k, v.length]); } big.sort((a, b) => b[1] - a[1]); big = big.slice(0, 6); } catch (_) {}
+      const app = [...document.scripts].map(s => s.src).filter(s => /app\./.test(s)).join(",");
+      const longs = L.filter(x => typeof x[1] === "number" && x[0] >= tOpen - t0 - 500);
+      const rep = { app, readyMs: tReady ? tReady - tOpen : -1, ifr: st, lagMax: Math.round(lagMax), longN: longs.length, longSum: longs.reduce((a, x) => a + x[1], 0), longTop: longs.sort((a, b) => b[1] - a[1]).slice(0, 8), ls, big, ua: navigator.userAgent.slice(0, 120) };
+      const x = document.createElement("pre"); x.style.cssText = "position:fixed;left:10px;top:10px;z-index:2147483647;background:#fff;color:#000;font:12px/1.4 monospace;padding:10px;max-width:92vw;max-height:80vh;overflow:auto;white-space:pre-wrap;border:3px solid #e33";
+      x.textContent = "PRODIAG\n" + JSON.stringify(rep, null, 1); document.body.appendChild(x);
+      try { track && track("prodiag", rep); } catch (_) {}
+      try { capi("/events", { json: { events: [{ name: "prodiag", props: rep }] } }); } catch (_) {}
+    }, 25000);
+  }, 8000);
+})();
