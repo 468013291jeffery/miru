@@ -7843,9 +7843,45 @@
   "use strict";
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const NAMES = ["", "铜", "银", "金", "铂金", "钻石", "传说"];
+  /* 第二版（老板：这个好 low）：头像框改成整张矢量框——铜 / 银：月桂叶环；金：月桂 + 小皇冠 + 红宝石；铂金：双翼 + 皇冠；
+     钻石：大翼 + 顶上钻石 + 星光；传说：彩虹环 + 大皇冠 + 金翼 + 星光。V4 起带呼吸光。 */
+  /* 头像框 SVG：viewBox 0..160，头像圆心 (80,80) 半径 44 */
+  function FRSVG(v, id) {
+    id = id || ("f" + v + Math.random().toString(36).slice(2, 7));
+    const P = {
+      1: { a: "#f2c08f", b: "#8a4f26", c: "#d9955e", g: "rgba(217,149,94,.0)" },
+      2: { a: "#ffffff", b: "#8d97a8", c: "#d6dbe4", g: "rgba(214,219,228,.35)" },
+      3: { a: "#fff1a8", b: "#b8791a", c: "#f2c443", g: "rgba(242,196,67,.45)" },
+      4: { a: "#ffffff", b: "#8fb2d9", c: "#cfe0f5", g: "rgba(170,205,255,.55)" },
+      5: { a: "#e9fdff", b: "#7b5cff", c: "#79e7ff", g: "rgba(140,170,255,.7)" },
+      6: { a: "#fff6c9", b: "#d4572b", c: "#ffcf4a", g: "rgba(255,190,90,.85)" }
+    }[v];
+    if (!P) return "";
+    const G = '<defs><linearGradient id="' + id + 'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + P.a + '"/><stop offset=".5" stop-color="' + P.b + '"/><stop offset="1" stop-color="' + P.a + '"/></linearGradient>'
+      + '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + P.a + '"/><stop offset="1" stop-color="' + P.b + '"/></linearGradient>'
+      + (v === 6 ? '<linearGradient id="' + id + 'x" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5f8f"/><stop offset=".25" stop-color="#ffc35e"/><stop offset=".5" stop-color="#7dfcc0"/><stop offset=".75" stop-color="#6dc8ff"/><stop offset="1" stop-color="#c58bff"/></linearGradient>' : "")
+      + '<filter id="' + id + 'f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>';
+    const ring = (r, w, fill) => '<circle cx="80" cy="80" r="' + r + '" fill="none" stroke="' + fill + '" stroke-width="' + w + '"/>';
+    const leaf = (x, y, rot, s, f) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (3.2 * s) + '" ry="' + (7 * s) + '" transform="rotate(' + rot + ' ' + x + ' ' + y + ')" fill="' + f + '"/>';
+    function laurel(f, n, s) { let o = ""; for (let i = 0; i < n; i++) { const L = 165 - i * (60 / n), R = 15 + i * (60 / n); [L, R].forEach((d, k) => { const t = d * Math.PI / 180, r = 53; o += leaf(80 + r * Math.cos(t), 80 + r * Math.sin(t), d + (k ? -25 : 25), s, f); }); } return o; }
+    const star = (x, y, r, f) => '<path d="M' + x + " " + (y - r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y + r) + " Q" + x + " " + y + " " + (x - r) + " " + y + " Q" + x + " " + y + " " + x + " " + (y - r) + 'Z" fill="' + f + '"/>';
+    const crown = (f, big) => { const s = big ? 1.25 : 1; const w = 30 * s, h = 18 * s, x0 = 80 - w / 2, y0 = 30 - h; return '<path d="M' + x0 + " " + (y0 + h) + " L" + x0 + " " + (y0 + 5 * s) + " L" + (x0 + w * .25) + " " + (y0 + h * .55) + " L" + (80) + " " + y0 + " L" + (x0 + w * .75) + " " + (y0 + h * .55) + " L" + (x0 + w) + " " + (y0 + 5 * s) + " L" + (x0 + w) + " " + (y0 + h) + 'Z" fill="' + f + '" stroke="' + P.b + '" stroke-width="1"/>' + '<circle cx="80" cy="' + (y0 + h * .62) + '" r="' + (2.6 * s) + '" fill="#ff4d6d"/><circle cx="' + (x0 + 4) + '" cy="' + (y0 + 5 * s) + '" r="' + (2 * s) + '" fill="' + P.a + '"/><circle cx="' + (x0 + w - 4) + '" cy="' + (y0 + 5 * s) + '" r="' + (2 * s) + '" fill="' + P.a + '"/><circle cx="80" cy="' + y0 + '" r="' + (2.2 * s) + '" fill="' + P.a + '"/>'; };
+    const wing = (side, f, big) => { const k = side < 0 ? -1 : 1, s = big ? 1.15 : 1; const bx = 80 + k * 44; let p = "M" + bx + " 72 "; p += "C " + (bx + k * 18 * s) + " " + (60 - 10 * s) + ", " + (bx + k * 34 * s) + " " + (52 - 12 * s) + ", " + (bx + k * 36 * s) + " " + (44 - 10 * s) + " "; p += "C " + (bx + k * 30 * s) + " 66, " + (bx + k * 28 * s) + " 74, " + (bx + k * 22 * s) + " 82 "; p += "C " + (bx + k * 28 * s) + " 86, " + (bx + k * 26 * s) + " 92, " + (bx + k * 18 * s) + " 96 "; p += "C " + (bx + k * 14 * s) + " 94, " + (bx + k * 6) + " 90, " + bx + " 88 Z"; let feathers = ""; for (let i = 0; i < 3; i++) feathers += '<path d="M' + (bx + k * (6 + i * 7) * s) + " " + (70 + i * 6) + " q " + (k * 8 * s) + " -6 " + (k * 12 * s) + " -14" + '" stroke="' + P.a + '" stroke-width="1.1" fill="none" opacity=".7"/>'; return '<path d="' + p + '" fill="' + f + '" stroke="' + P.b + '" stroke-width="1"/>' + feathers; };
+    const gem = (y, f, s) => '<path d="M80 ' + (y - 8 * s) + " L" + (80 + 7 * s) + " " + y + " L80 " + (y + 9 * s) + " L" + (80 - 7 * s) + " " + y + 'Z" fill="' + f + '" stroke="#fff" stroke-width=".8"/><path d="M80 ' + (y - 8 * s) + " L" + (80 + 2 * s) + " " + y + " L80 " + (y + 9 * s) + '" fill="rgba(255,255,255,.45)"/>';
+    let o = G;
+    o += '<circle cx="80" cy="80" r="49" fill="none" stroke="' + P.g + '" stroke-width="8" filter="url(#' + id + 'f)"/>';
+    if (v === 1) o += laurel("url(#" + id + "g)", 4, .8) + ring(47, 4, "url(#" + id + "r)") + ring(44.5, 1, P.a);
+    if (v === 2) o += laurel("url(#" + id + "g)", 5, .85) + ring(48, 5, "url(#" + id + "r)") + ring(44.5, 1.2, "#fff") + star(80, 128, 5, "#fff") + star(122, 52, 3.5, "#fff") + star(38, 52, 3.5, "#fff");
+    if (v === 3) o += laurel("url(#" + id + "g)", 6, .95) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, P.a) + crown("url(#" + id + "g)", false) + gem(129, "#ff4d6d", .7);
+    if (v === 4) o += wing(-1, "url(#" + id + "g)", false) + wing(1, "url(#" + id + "g)", false) + ring(48, 6, "url(#" + id + "r)") + ring(44.5, 1.3, "#fff") + crown("url(#" + id + "g)", false) + gem(129, "#9fd2ff", .8) + star(124, 112, 4, "#fff") + star(36, 112, 3, "#fff");
+    if (v === 5) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + ring(49, 7, "url(#" + id + "r)") + ring(44.5, 1.5, "#fff") + gem(26, "url(#" + id + "g)", 1.5) + gem(130, "#79e7ff", .9) + star(120, 30, 5, "#e9fdff") + star(40, 128, 4, "#e9fdff") + star(132, 100, 3, "#fff");
+    if (v === 6) o += wing(-1, "url(#" + id + "g)", true) + wing(1, "url(#" + id + "g)", true) + ring(50, 8, "url(#" + id + "x)") + ring(45.5, 2, "url(#" + id + "r)") + crown("url(#" + id + "g)", true) + gem(131, "#ff4d6d", 1) + star(126, 28, 6, "#fff6c9") + star(30, 36, 4.5, "#fff6c9") + star(134, 104, 3.5, "#fff") + star(26, 108, 3.5, "#fff");
+    return '<svg class="frsvg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">' + o + "</svg>";
+  }
+
   function av(name, b, size) {
     b = b || {}; const v = Math.max(0, Math.min(6, Number(b.v) || 0)); size = size || 30;
-    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '"><i>' + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>" + (b.ci && b.c >= 1 ? '<em>' + E(b.ci) + "</em>" : "") + "</span>";
+    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '"><i>' + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>" + (v ? FRSVG(v) : "") + (b.ci && b.c >= 1 ? '<em>' + E(b.ci) + "</em>" : "") + "</span>";
   }
   const st = document.createElement("style");
   st.textContent = ".fr265{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:999px;margin-right:8px;vertical-align:middle}"
@@ -7860,6 +7896,10 @@
     + ".fr265.v6::before{background:conic-gradient(from 0deg,#ff5f6d,#ffc371,#ffe66d,#6dffb0,#6dc8ff,#b46dff,#ff5f6d);animation:fr265r 2.4s linear infinite;box-shadow:0 0 14px rgba(255,195,113,.7)}"
     + ".fr265.v6::after{content:'✦';position:absolute;top:calc(var(--s) * -.32);left:50%;transform:translateX(-50%);z-index:3;font-size:calc(var(--s) * .38);color:#ffe28a;text-shadow:0 0 6px #ffb84d}"
     + "@keyframes fr265r{to{filter:hue-rotate(360deg)}}"
+    + ".fr265:not(.v0)::before{display:none!important}.fr265.v6::after{display:none!important}"
+    + ".fr265 .frsvg{position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.82);height:calc(var(--s) * 1.82);transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}"
+    + ".fr265.v4 .frsvg,.fr265.v5 .frsvg,.fr265.v6 .frsvg{animation:frglow 2.6s ease-in-out infinite}@keyframes frglow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 7px rgba(255,220,160,.75))}}"
+    + ".fr265:not(.v0){margin:calc(var(--s) * .2) calc(var(--s) * .35) calc(var(--s) * .2) calc(var(--s) * .2)}.fr265g .c .fr265{margin:12px 0 6px}.fr265g .grid .c{padding-top:22px}"
     + ".fr265nm{background:linear-gradient(90deg,#ffd36b,#ff8fb8,#ffd36b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fr265n 3s linear infinite}@keyframes fr265n{to{background-position:200% 0}}"
     + ".s255so .c .u{display:flex;align-items:center}"
     + "@media (prefers-reduced-motion:reduce){.fr265::before,.fr265nm{animation:none!important}}";
@@ -7868,9 +7908,10 @@
   let mine = null, at = 0;
   async function me() { if (mine && Date.now() - at < 120000) return mine; try { const r = await capi("/social?r=badge"); if (r && r.ok) { mine = r.j; at = Date.now(); } } catch (_) {} return mine; }
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr">' + av(nm, b, 84) + "</div>"; const s = document.querySelector("#au262p .sub"); if (s && b.v) s.textContent = "V" + b.v + " " + NAMES[b.v] + " · " + s.textContent; if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr">' + av(nm, b, 84) + "</div>"; const s = document.querySelector("#au262p .sub"); if (s && b.v) s.textContent = "V" + b.v + " " + NAMES[b.v] + " · " + s.textContent; if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
+      const lv = document.querySelector("#au262p .nm .lv"); if (lv && !lv.children.length) { const LN = ["", "新人创作者", "见习创作者", "潜力创作者", "人气创作者", "优质创作者", "金牌创作者", "王牌创作者", "殿堂创作者"]; const c = b.c || 1; lv.innerHTML = '<span class="lv267">' + (b.ci || "🌱") + " Lv" + c + " " + LN[c] + "</span>"; } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   const st2 = document.createElement("style");
-  st2.textContent = "#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
+  st2.textContent = ".lv267{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,185,138,.5);background:rgba(232,185,138,.12);color:#f3cf9f}#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
   document.head.appendChild(st2);
   /* 老板：不同等级的头像框能不能预览给用户 ⇒ 点作者中心的头像（或「🖼 头像框」按钮）弹出一张卡：六档头像框全部展示，
      标出我现在是哪一档、离下一档还差多少钻石；下面是创作者徽章一览。 */
@@ -7903,6 +7944,67 @@
     + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
   document.head.appendChild(st3);
   window.FR265 = { av, me, gallery };
+})();
+
+/* ===== 2026-12-04 「我的」页改版（me267）=====
+   老板发了 Storvia / Rubii 的个人页做参考：「参考这些给我的重新设计一下，保留现在的元素」。
+   ⇒ 最上面换成个人主页式的头部：渐变横幅 + 大头像（带充值等级头像框和创作者徽章）+ 名字 + 等级标签 + 登录方式（邮箱只露前几位），
+     一行数据（作品 / 已发布 / 游玩 / 获赞），一排圆角按钮（💎 钻石 · 📣 我的推广 · 🖼 头像框 · ⚙️ 账号管理）。
+     原来的账号卡、钻石卡、推广卡收进这些按钮里（账号管理点开还是原来的登出 / 退出所有设备 / 删除账号）；
+     现在没有会员，钻石卡里的 MIRU+ 一行不再显示。下面「故事与关系」「我的身份」等原有内容全部保留。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let st = null, stAt = 0, badge = null;
+  async function loadStats() {
+    if (st && Date.now() - stAt < 120000) return st;
+    try { const r = await capi("/works?mine=1"); const L = (r && r.ok && r.j && r.j.works) || []; st = { pub: L.filter(x => x.status === "live").length, plays: L.reduce((a, x) => a + (Number(x.plays) || 0), 0), likes: L.reduce((a, x) => a + (Number(x.likes) || 0), 0) }; stAt = Date.now(); } catch (_) {}
+    try { if (window.FR265) badge = await FR265.me(); } catch (_) {}
+    return st;
+  }
+  const maskMail = s => s.replace(/([A-Za-z0-9._%+-]{1,4})[A-Za-z0-9._%+-]*(@[A-Za-z0-9.-]+)/g, "$1•••$2");
+  function mine() { try { const W = (S.mine && S.mine.worlds) || {}; return Object.keys(W).filter(id => W[id] && !W[id].official && !W[id].community).length; } catch (_) { return 0; } }
+  function paint() {
+    const m = document.querySelector("#s-main .me12"); if (!m) return;
+    const acct = m.querySelector(":scope>.acct68"); if (!acct) return;
+    let h = m.querySelector(":scope>.me267");
+    const name = (acct.querySelector(".grow b") || {}).textContent || T("我", "Me");
+    const line = maskMail(((acct.querySelector(".grow p") || {}).textContent || "").trim());
+    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, mine(), document.body.classList.contains("me267acct")].join("|");
+    if (h && h.dataset.sig === sig) return;
+    if (!h) { h = document.createElement("div"); h.className = "me267"; m.insertBefore(h, m.firstChild); }
+    h.dataset.sig = sig;
+    const b = badge || { v: 0 };
+    const av = window.FR265 ? FR265.av(name, b, 84) : '<span class="av0">' + E(name.charAt(0)) + "</span>";
+    const vt = b.v ? '<span class="tag v">V' + b.v + " " + (["", "铜", "银", "金", "铂金", "钻石", "传说"][b.v]) + "</span>" : "";
+    const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
+    h.innerHTML = '<div class="bn"></div><div class="hd"><div class="avw" data-me267="frame">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
+      + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
+      + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
+  }
+  window.addEventListener("click", e => {
+    const x = e.target.closest && e.target.closest("[data-me267]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); const k = x.dataset.me267;
+    if (k === "wallet") { const b = document.querySelector(".me12 [data-keysadd]"); if (b) b.click(); else try { paySheet(); } catch (_) {} }
+    else if (k === "promo") { const b = document.querySelector(".me12 [data-pr167me]"); if (b) b.click(); }
+    else if (k === "frame") { try { window.FR265 && FR265.gallery(); } catch (_) {} }
+    else if (k === "acct") { document.body.classList.toggle("me267acct"); const a = document.querySelector(".me12 .acct68"); if (a) { a.classList.add("open"); if (document.body.classList.contains("me267acct")) a.scrollIntoView({ behavior: "smooth", block: "center" }); } paint(); }
+  }, true);
+  const css = document.createElement("style");
+  css.textContent = ".me12>.me267{order:-10}"
+    + "body:not(.me267acct) .me12>.acct68,.me12>.me-wallet,.me12>.pr167card{display:none!important}body.me267acct .me12>.acct68{order:-9}"
+    + ".me267{position:relative;margin:-6px -16px 6px;padding:0 16px 6px}.me267 .bn{position:absolute;left:0;right:0;top:0;height:150px;background:radial-gradient(120% 90% at 15% 0%,rgba(158,123,255,.5),transparent 60%),radial-gradient(90% 80% at 95% 10%,rgba(255,140,180,.32),transparent 60%),linear-gradient(180deg,#2a2240,transparent);pointer-events:none;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}"
+    + ".me267 .hd{position:relative;padding-top:70px}.me267 .avw{display:inline-block;cursor:pointer;padding:6px}.me267 .avw .fr265{margin:0}.me267 .avw .fr265>i{border:3px solid var(--bg,#0d0b12)}"
+    + ".me267 .nm{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.me267 .nm>b{font-size:24px;letter-spacing:.01em}.me267 .tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06)}.me267 .tag.v{border-color:rgba(232,185,138,.5);color:#f3cf9f}"
+    + ".me267 .ln{font-size:12.5px;opacity:.55;margin-top:4px;word-break:break-all}"
+    + ".me267 .sts{display:flex;gap:18px;margin-top:14px;font-size:13px;opacity:.85;flex-wrap:wrap}.me267 .sts b{font-size:17px;margin-right:2px}"
+    + ".me267 .pl{display:flex;gap:8px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.me267 .pl button{flex:none;width:auto!important;display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;font-size:14px;font-weight:600}"
+    + ".me267 .pl .w{background:rgba(158,123,255,.22);border-color:rgba(158,123,255,.6)}.me267 .pl .w i{font-style:normal;font-size:12px;opacity:.8;margin-left:2px;padding-left:8px;border-left:1px solid rgba(255,255,255,.25)}";
+  document.head.appendChild(css);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#s-main .me12")) { paint(); if (!st || Date.now() - stAt > 120000) loadStats().then(paint); } }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 
