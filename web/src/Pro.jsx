@@ -8,7 +8,8 @@ import './pro.css';
    （api/_dslqa.js + api/_package.js），App 用同一个导入器播放：背景 / 插图 / 视频 / 来电 / 条件分支 / 小游戏 / 多语言版本都一样。
    在 MIRU 里打开时（创作中心 → 专业模式），AI 和钻石走主站同一个账户（parent.ask / parent.spend）；单独打开也能写、能检查、能导出。 */
 
-const P = (() => { try { return window.parent !== window && window.parent.MIRU_BRIDGE ? window.parent : null; } catch (_) { return null; } })();
+/* 2026-12-04 电脑上专业版改在新标签页打开（嵌在主站里时有的电脑会整页卡死）：新标签页里通过 window.opener 用主站的钻石 / AI / 曲库 */
+const P = (() => { try { const o = window.opener; if (o && o !== window && o.MIRU_BRIDGE) return o; return window.parent !== window && window.parent.MIRU_BRIDGE ? window.parent : null; } catch (_) { return null; } })();
 const KEY = 'miru_pro_v1';
 const LN = { zh: '中文', en: 'English', ja: '日本語', ko: '한국어', es: 'Español' };
 const NAMES = { en: 'English (American)', ja: 'Japanese', ko: 'Korean', es: 'Spanish (Latin American)', zh: 'Simplified Chinese' };
@@ -1055,7 +1056,7 @@ function Publish({ p, upd, qa, script }) {
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || (j.reasons || []).join(', ') || r.status);
       upd(x => Object.assign(x, { testId: j.id }));
-      const W = window.parent;
+      const W = P || window.parent;
       const ok = W && W !== window && W.MIRU_TESTPLAY225 ? await W.MIRU_TESTPLAY225(j.id) : false;
       toast(ok ? '▶ 已用真实播放器打开试玩版：和玩家看到的完全一样，只有你自己能看到' : '试玩版已生成（只有你自己能看到），到「我的故事」里找「【试玩】' + (p.title || '未命名') + '」');
     } catch (e) { toast('试玩没成功：' + (e.message || e)); }
@@ -1065,7 +1066,7 @@ function Publish({ p, upd, qa, script }) {
      这里再立刻同步到账号云端（换设备、清缓存、无痕模式关掉都不丢），在「我的 → 我的故事 → 草稿」里能找到。 */
   const saveDraft = async () => {
     upd(x => x);
-    const W = window.parent;
+    const W = P || window.parent;
     if (!token()) return toast('已存在这台设备上。登录后会同步到云端草稿箱，换设备、清缓存都不会丢（无痕模式关掉后会清空，请先登录）');
     try { if (W && W !== window && typeof W.save === 'function') W.save(); if (W && typeof W.cloudPush === 'function') await W.cloudPush(); toast('💾 已存入草稿箱（云端）。在「我的 → 我的故事 → 草稿」里点「继续写」就能接着改'); }
     catch (_) { toast('已存在这台设备上；云端同步稍后会自动再试'); }
