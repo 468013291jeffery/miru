@@ -40934,7 +40934,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
       tools: [["🎲", T("模拟器", "Simulator"), () => clickSel(".cre172 [data-ss240]")], ["🎮", T("小游戏", "Mini game"), () => clickSel(".cre172 [data-g249open]")],
-        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("创建世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
+        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("平行世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
         ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
   ];
   function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
@@ -40944,7 +40944,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const d = document.createElement("div"); d.className = "cz261";
       d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
         + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
-        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
       host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
@@ -40988,6 +40988,51 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; render(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.CZ261 = { open, close };
+})();
+
+/* ===== 2026-12-04 作者中心单独成页（au262）=====
+   老板：作者中心点了进不去；下面「已发布到社区 / 我的作品」和作者中心重复；之前的平行世界、拍贴机不见了。
+   查到：作者中心卡点一下是「滚到我的作品」，而「我的作品」标题就在卡片正上方，看起来像没反应。
+   ⇒ 点作者中心打开一整页：等级、已发布到社区、我的作品（编辑 / 专业版 / 打开）、我的创作者主页、我关注的创作者都在里面；
+     创作页本身只留 作者中心卡 + 三个分区 + 图标格子（格子里补回 📸 拍贴机、🌍 平行世界，还有定制故事、灵感模板）。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const SEL = ".cre172>.sec,.cre172>.pub210,.cre172>div.card,.cre172>p.empty,.cre172>.au240card";
+  let moved = [];
+  function open() {
+    const host = document.querySelector(".cre172"); if (!host) return;
+    let d = document.getElementById("au262p"); if (!d) { d = document.createElement("div"); d.id = "au262p"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="top"><button data-au262x="1">‹</button><span class="gl sm">📚</span><b>' + T("作者中心", "Creator Center") + '</b></div><div class="bd"></div>';
+    const bd = d.querySelector(".bd");
+    moved = [...host.querySelectorAll(SEL)];
+    const rank = el => el.classList.contains("sec") ? 0 : el.classList.contains("pub210") ? 1 : el.matches("div.card,p.empty") ? 2 : 3;
+    moved.slice().sort((a, b) => rank(a) - rank(b)).forEach(el => bd.appendChild(el));
+    if (!moved.length) bd.innerHTML = '<p class="faint" style="padding:20px">' + T("还没有作品，去做第一部吧", "No works yet") + "</p>";
+  }
+  function close() {
+    const d = document.getElementById("au262p"); if (!d) return;
+    const host = document.querySelector(".cre172");
+    if (host && !host.querySelector(".pub210,.cre172>.sec")) moved.forEach(el => host.appendChild(el));
+    moved = []; d.remove();
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.closest(".cre172 .auth190")) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); open(); return; }
+    if (t.closest("[data-au262x]")) { e.preventDefault(); close(); return; }
+    /* 在作者中心里点了会跳走的按钮（编辑 / 专业版 / 打开 / 主页），先把这页收起来 */
+    if (t.closest("#au262p .bd") && t.closest("button,a,[role=button]")) setTimeout(() => { if (!document.querySelector(".sheet")) close(); }, 350);
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = SEL.split(",").map(x => x).join(",") + "{display:none!important}"
+    + "#au262p{position:fixed;inset:0;z-index:8300;overflow:auto;background:var(--bg,#0d0b12);color:var(--text,#F1ECF3);padding-bottom:60px}"
+    + "#au262p .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(180deg,var(--bg,#0d0b12) 70%,transparent)}"
+    + "#au262p .top button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;width:34px;height:34px}#au262p .top b{font-size:18px}"
+    + "#au262p .bd{display:flex;flex-direction:column;gap:12px;padding:6px 16px}#au262p .bd>*{display:block;margin:0}#au262p .bd>.sec,#au262p .bd>.pub210,#au262p .bd>.au240card{display:flex}"
+    + "body:has(.sheet) #au262p{z-index:80}";
+  document.head.appendChild(st);
+  window.AU262 = { open, close };
 })();
 
 /* ===== 2026-12-03 文游模式（wy262）=====
