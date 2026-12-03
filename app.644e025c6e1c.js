@@ -28884,6 +28884,12 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
     if (!c.token) { toast(zh() ? "请先登录账号再充值" : "Please sign in to top up"); return; }
     let w = null; try { w = window.open("", "_blank"); } catch (_) {}
     toast(zh() ? "正在打开付款页…" : "Opening checkout…");
+    /* 2026-12-04 先走 Stripe（银行卡 / Google Pay / Apple Pay）；服务器没配 Stripe（501）才退回 Xsolla */
+    try {
+      const s = await capi("/stripe", { json: { op: "create", sku, lang: typeof CL === "function" ? CL() : "en" } });
+      if (s && s.ok && s.j && s.j.url) { try { if (typeof track === "function") track("stripe_open", { sku }); } catch (_) {} if (w && !w.closed) { w.location.href = s.j.url; watch(); } else { location.href = s.j.url; } return; }
+      if (s && s.status !== 501) { try { if (w) w.close(); } catch (_) {} toast((zh() ? "下单失败：" : "Checkout failed: ") + ((s.j && (s.j.detail || s.j.error)) || s.status)); return; }
+    } catch (_) {}
     const r = await capi("/wallet", { json: { op: "xs_create", sku, lang: typeof CL === "function" ? CL() : "en" } });
     if (!r.ok || !r.j || !r.j.url) {
       try { if (w) w.close(); } catch (_) {}
