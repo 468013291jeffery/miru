@@ -8502,3 +8502,31 @@
     }, 25000);
   }, 8000);
 })();
+
+
+/* ===== 2026-12-04 返回键关闭弹窗（back268）=====
+   用户反馈（安卓 App）：充值弹窗打开后付款失败，按返回键退不出来 / 直接退出了 App。
+   ⇒ 打开任何底部弹窗时记一条浏览历史，按手机返回键（或浏览器后退）先关掉弹窗，而不是离开页面。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function" || typeof closeSheet !== "function") return;
+  const S0 = sheet, C0 = closeSheet;
+  let pushed = false, inner = false, skip = 0;
+  try {
+    sheet = function () {
+      inner = true; let r; try { r = S0.apply(this, arguments); } finally { inner = false; }
+      if (!pushed && document.querySelector(".sheet")) { try { history.pushState(Object.assign({}, history.state || {}, { sh268: 1 }), ""); pushed = true; } catch (_) {} }
+      return r;
+    };
+    closeSheet = function () {
+      const r = C0.apply(this, arguments);
+      if (!inner && pushed && !document.querySelector(".sheet")) { pushed = false; try { if (history.state && history.state.sh268) { skip++; history.back(); } } catch (_) {} }
+      return r;
+    };
+    window.sheet = sheet; window.closeSheet = closeSheet;
+  } catch (_) { return; }
+  window.addEventListener("popstate", () => {
+    if (skip) { skip--; return; }
+    if (pushed) { pushed = false; if (document.querySelector(".sheet")) { try { C0(); } catch (_) {} } }
+  });
+})();
