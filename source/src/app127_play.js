@@ -92,7 +92,11 @@
   });
   async function buy(sku) {
     if (store === "aptoide") return aptoideBuy(sku);
-    if (busy) return; busy = true;
+    /* 2026-12-04 用户视频：App 里点钻石包完全没反应。⇒ 一点就先提示「正在打开 Google Play 付款…」；上一笔还没结束时也明确说出来；
+       Google 的付款窗口 25 秒都没弹出来 → 结束这次并说明原因（不再静悄悄地卡 90 秒）。 */
+    if (busy) { toast(zh() ? "上一笔付款还在进行中，请稍等几秒" : "A payment is already in progress — please wait a moment"); return; }
+    busy = true;
+    toast(zh() ? "正在打开 Google Play 付款…" : "Opening Google Play checkout…");
     /* 2026-11-28 有用户反馈「点充值没反应」：以前失败原因只写在浏览器控制台，后台看不到。
        现在每次点击、每次失败都记一条事件（play_start / play_fail，带错误名和说明，不含任何付款信息），方便定位；
        另外 90 秒后自动解除「正在付款」状态，避免 Google 的付款窗口卡住后再点就没反应。 */
@@ -101,7 +105,12 @@
     try {
       await service();
       const req = new PaymentRequest([{ supportedMethods: PLAY_METHOD, data: { sku: sku } }], { total: { label: "Total", amount: { currency: "USD", value: "0" } } });
-      const resp = await req.show();
+      /* 付款窗口弹出时页面会失去焦点 / 被遮住 —— 以此判断「已经打开」，打开了就不计时（玩家慢慢付也没关系） */
+      let opened = false; const seen = () => { if (document.hidden || !document.hasFocus()) opened = true; };
+      window.addEventListener("blur", seen); document.addEventListener("visibilitychange", seen);
+      let resp;
+      try { resp = await Promise.race([req.show(), new Promise((_, rej) => { const chk = () => { if (opened) return; if (Date.now() - t0 > 25000) { try { req.abort(); } catch (_) {} rej(new Error("show-timeout")); } else setTimeout(chk, 1000); }; const t0 = Date.now(); setTimeout(chk, 1000); })]); }
+      finally { window.removeEventListener("blur", seen); document.removeEventListener("visibilitychange", seen); }
       const token = resp && resp.details && resp.details.purchaseToken;
       if (!token) { await resp.complete("fail"); throw new Error("no-token"); }
       const r = await capi("/wallet", { json: { op: "play", sku: sku, token: token } });
@@ -121,6 +130,7 @@
       const m = String((e && e.name) || "") + " " + String((e && e.message) || e);
       try { if (typeof track === "function") track("play_fail", { sku: sku, m: m.slice(0, 180), dgs: "getDigitalGoodsService" in window }); } catch (e0) { console.debug("[play]", e0); }
       if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      else if (/show-timeout/.test(m)) toast(zh() ? "Google Play 付款窗口没有打开。请确认 App 是从 Google Play 商店安装的、Play 商店已登录，然后重新打开 App 再试" : "Google Play checkout didn't open. Make sure the app was installed from Google Play and you're signed in to the Play Store, then reopen the app and try again", 6000);
       else if (/no-dgs/.test(m)) toast(zh() ? "请从 Google Play 安装的 MIRU App 里充值" : "Please top up in the MIRU app installed from Google Play");
       else { console.warn("[play] buy", e); toast(zh() ? "这次没有付款成功，没有扣费。请确认手机上的 Google Play 商店已登录、可以正常付款后再试" : "The purchase didn't go through — you weren't charged. Check that Google Play is signed in and can take payments, then try again"); }
     } finally { clearTimeout(lock); busy = false; }
