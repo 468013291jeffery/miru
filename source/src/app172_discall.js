@@ -7909,12 +7909,26 @@
   }
 
 
+  /* 2026-12-04 头像本体：自己上传的图 / 模板 / 默认首字母（老板：点头像要能上传自己的头像，也做些好看的模板直接选） */
+  const AVT_L = [["#ffb3c7", "#ff6f9f", "🐱"], ["#ffd6e8", "#c79bff", "🐰"], ["#ffcf8a", "#ff7a45", "🦊"], ["#f0d2b0", "#a8714a", "🐻"], ["#eef2f8", "#8e9ab0", "🐼"], ["#a8e0ff", "#4a7cff", "🐧"], ["#ffd1f5", "#8fc8ff", "🦄"], ["#ffe6a8", "#f0a040", "🐶"], ["#4a3c8a", "#120e2a", "🌙"], ["#ffe0ec", "#ff8fb8", "🌸"], ["#ffd0d0", "#ff4d6d", "🍓"], ["#fff1a8", "#ffb347", "⭐"], ["#b3f0ff", "#2f8fd8", "🌊"], ["#d8ffd0", "#3fb86b", "🍀"], ["#ece8ff", "#a99cff", "👻"], ["#3a2c6e", "#c58bff", "🪐"], ["#ffe1c9", "#ff9a8b", "🍑"], ["#c9f7ef", "#6c8cff", "🐬"], ["#2b1d3a", "#ff6f9f", "🌹"], ["#fff3d6", "#ffbe55", "🐥"]];
+  function AVT(n) {
+    const t = AVT_L[(Number(n) || 0) % AVT_L.length], id = "t" + n + Math.random().toString(36).slice(2, 6);
+    let dots = ""; for (let k = 0; k < 7; k++) { const a = k * 2.1 + n, r = 30 + (k * 7) % 14; dots += '<circle cx="' + (50 + r * Math.cos(a)).toFixed(1) + '" cy="' + (50 + r * Math.sin(a)).toFixed(1) + '" r="' + (1 + (k % 3) * .7) + '" fill="#fff" opacity="' + (.35 + (k % 3) * .15) + '"/>'; }
+    return '<svg class="avt" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t[0] + '"/><stop offset="1" stop-color="' + t[1] + '"/></linearGradient><radialGradient id="' + id + 'h" cx=".3" cy=".22" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="100" height="100" fill="url(#' + id + ')"/><rect width="100" height="100" fill="url(#' + id + 'h)"/>' + dots + '<ellipse cx="50" cy="84" rx="26" ry="6" fill="#000" opacity=".12"/><text x="50" y="56" text-anchor="middle" dominant-baseline="middle" font-size="52">' + t[2] + "</text></svg>";
+  }
+  function face(name, b) {
+    const A = String((b && b.a) || "");
+    if (/^tpl:\d+$/.test(A)) return '<i class="im">' + AVT(+A.slice(4)) + "</i>";
+    if (/^(data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+|https:\/\/[^"'()\s]+)$/.test(A)) return '<i class="im" style="background:#222 center/cover no-repeat url(&quot;' + A.replace(/"/g, "") + '&quot;)"></i>';
+    return "<i>" + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>";
+  }
   function av(name, b, size) {
     b = b || {}; const v = Math.max(0, Math.min(6, Number(b.v) || 0)); size = size || 30;
-    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '"><i>' + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>" + (v ? FRSVG(v) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
+    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '">' + face(name, b) + (v ? FRSVG(v) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
   }
   const st = document.createElement("style");
   st.textContent = ".fr265{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:999px;margin-right:8px;vertical-align:middle}"
+    + ".fr265>i.im{overflow:hidden}.fr265>i.im .avt{display:block;width:100%;height:100%}"
     + ".fr265>i{font-style:normal;display:grid;place-items:center;width:100%;height:100%;border-radius:999px;background:linear-gradient(140deg,#b79cff,#ff8fb8);color:#fff;font-weight:800;font-size:calc(var(--s) * .45);position:relative;z-index:1}"
     + ".fr265>em{position:absolute;right:-4px;bottom:-4px;z-index:3;font-style:normal;font-size:calc(var(--s) * .42);line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.fr265>em.bd265{width:calc(var(--s) * .5);height:calc(var(--s) * .52);min-width:14px;min-height:14px;right:calc(var(--s) * -.12);bottom:calc(var(--s) * -.12)}.bdsvg{display:block;width:100%;height:100%;overflow:visible}"
     + ".fr265:not(.v0)::before{content:'';position:absolute;inset:calc(var(--s) * -.12);border-radius:999px;z-index:0;padding:calc(var(--s) * .08);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}"
@@ -7962,7 +7976,7 @@
   }
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest) return;
-    if (t.closest("#au262p .av, [data-fr265g]")) { e.preventDefault(); e.stopPropagation(); gallery(); return; }
+    if (t.closest("[data-fr265g]")) { e.preventDefault(); e.stopPropagation(); gallery(); return; }
     if (t.closest("[data-fr265pay]")) { e.preventDefault(); try { closeSheet(); paySheet(); } catch (_) {} }
   }, true);
   const st3 = document.createElement("style");
@@ -7973,7 +7987,7 @@
     + ".fr265g .bd i.bdi{display:inline-block;width:22px;height:23px}.lv267 .bdi{display:inline-block;width:17px;height:18px}.fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
     + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
   document.head.appendChild(st3);
-  window.FR265 = { av, me, gallery, BDSVG };
+  window.FR265 = { av, me, gallery, BDSVG, AVT, AVT_N: AVT_L.length, setMine: a => { if (mine) mine.a = a || undefined; } };
 })();
 
 /* ===== 2026-12-04 「我的」页改版（me267）=====
@@ -8002,7 +8016,7 @@
     let h = m.querySelector(":scope>.me267");
     const name = (acct.querySelector(".grow b") || {}).textContent || T("我", "Me");
     const line = maskMail(((acct.querySelector(".grow p") || {}).textContent || "").trim());
-    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, mine(), document.body.classList.contains("me267acct")].join("|");
+    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, badge && badge.a ? String(badge.a).length + String(badge.a).slice(-12) : "", mine(), document.body.classList.contains("me267acct")].join("|");
     if (h && h.dataset.sig === sig) return;
     if (!h) { h = document.createElement("div"); h.className = "me267"; m.insertBefore(h, m.firstChild); }
     h.dataset.sig = sig;
@@ -8010,7 +8024,7 @@
     const av = window.FR265 ? FR265.av(name, b, 84) : '<span class="av0">' + E(name.charAt(0)) + "</span>";
     const vt = b.v ? '<span class="tag v">V' + b.v + " " + (["", "铜", "银", "金", "铂金", "钻石", "传说"][b.v]) + "</span>" : "";
     const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
-    h.innerHTML = '<div class="bn"></div><div class="hd"><div class="avw" data-me267="frame">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
+    h.innerHTML = '<div class="bn"></div><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
       + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
       + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
   }
@@ -8035,6 +8049,72 @@
   document.head.appendChild(css);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; if (document.querySelector("#s-main .me12")) { paint(); if (!st || Date.now() - stAt > 120000) loadStats().then(paint); } }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+
+/* ===== 2026-12-04 自定义头像（av268）=====
+   老板：点头像得能上传自己的头像；另外做一些好看的模板，直接选也行。
+   ⇒ 「我的」页大头像、作者中心大头像点一下 → 「更换头像」：📷 上传照片（自动裁成正方形、压到很小）/ 20 个模板 / 恢复默认，
+     预览里直接带上自己的头像框和创作者徽章。存到账号上（users.avatar），评论区里别人也能看到。头像框等级一览挪到「🖼 头像框」按钮。
+   同时：「情侣房」「你的恋爱人格」两张卡有用户反馈点不进去（我这边复现不出来）⇒ 在最外层先接住这两个点击，直接打开，不再依赖后面的监听。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  let cur = "", b0 = null, nm = "M";
+  function myName() { const a = document.querySelector(".me12 .acct68 .grow b"); return (a && a.textContent) || ((typeof persona === "function" && persona()) || {}).name || "M"; }
+  function pv() { const p = document.querySelector(".av268 .pv"); if (p && window.FR265) p.innerHTML = FR265.av(nm, Object.assign({}, b0 || {}, { a: cur }), 84); document.querySelectorAll(".av268 [data-av268t]").forEach(x => x.classList.toggle("on", cur === "tpl:" + x.dataset.av268t)); }
+  async function open() {
+    if (!window.FR265) return;
+    nm = myName(); b0 = (await FR265.me()) || { v: 0, c: 1 }; cur = b0.a || "";
+    let g = ""; for (let i = 0; i < (FR265.AVT_N || 20); i++) g += '<button data-av268t="' + i + '">' + FR265.AVT(i) + "</button>";
+    sheet('<div class="av268"><h3>' + T("更换头像", "Change avatar") + '</h3><div class="pv"></div>'
+      + '<div class="bt"><button class="up" data-av268up="1">📷 ' + T("上传照片", "Upload photo") + '</button><button data-av268rs="1">' + T("恢复默认", "Reset") + "</button></div>"
+      + "<h4>" + T("或者选一个模板", "Or pick a template") + '</h4><div class="g">' + g + "</div>"
+      + '<button class="ok" data-av268ok="1">' + T("保存", "Save") + '</button><button class="fr" data-fr265g="1">🖼 ' + T("看看头像框等级", "Avatar frame levels") + '</button><input type="file" accept="image/*" hidden id="av268f"></div>');
+    pv();
+  }
+  function crop(file) {
+    return new Promise((res, rej) => {
+      const u = URL.createObjectURL(file), im = new Image();
+      im.onload = () => { try { const S2 = 192, c = document.createElement("canvas"); c.width = c.height = S2; const k = Math.min(im.naturalWidth, im.naturalHeight), sx = (im.naturalWidth - k) / 2, sy = (im.naturalHeight - k) / 2 * .6; c.getContext("2d").drawImage(im, sx, sy, k, k, 0, 0, S2, S2); let q = .86, d = c.toDataURL("image/jpeg", q); while (d.length > 56000 && q > .4) { q -= .12; d = c.toDataURL("image/jpeg", q); } URL.revokeObjectURL(u); res(d); } catch (e) { rej(e); } };
+      im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u;
+    });
+  }
+  async function save() {
+    const btn = document.querySelector("[data-av268ok]"); if (btn) { btn.disabled = true; btn.textContent = "…"; }
+    let ok = false; try { const r = await capi("/auth", { json: { op: "avatar", avatar: cur || null } }); ok = !!(r && r.ok); } catch (_) {}
+    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = T("保存", "Save"); } toast(T("保存失败，请确认已登录后再试", "Couldn't save — please sign in and try again")); return; }
+    FR265.setMine(cur); try { closeSheet(); } catch (_) {}
+    const b = Object.assign({}, b0 || {}, { a: cur });
+    document.querySelectorAll("#au262p .av.fr").forEach(x => { x.innerHTML = FR265.av(nm, b, 84); });
+    const h = document.querySelector(".me267"); if (h) h.dataset.sig = "";
+    toast(T("头像已更新", "Avatar updated"));
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return;
+    /* 情侣房 / 恋爱人格：最外层直接打开 */
+    if (t.closest("[data-couple]") && typeof coupleRoom === "function") { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); try { coupleRoom(); } catch (err) { console.warn(err); } return; }
+    if (t.closest("[data-lplist96]") && typeof lpList96 === "function") { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); try { lpList96(); } catch (err) { console.warn(err); } return; }
+    if (t.closest('[data-me267="avatar"], #au262p .av')) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); open(); return; }
+    let x;
+    if ((x = t.closest("[data-av268t]"))) { e.preventDefault(); cur = "tpl:" + x.dataset.av268t; pv(); return; }
+    if (t.closest("[data-av268rs]")) { e.preventDefault(); cur = ""; pv(); return; }
+    if (t.closest("[data-av268up]")) { e.preventDefault(); const f = document.getElementById("av268f"); if (f) { f.value = ""; f.click(); } return; }
+    if (t.closest("[data-av268ok]")) { e.preventDefault(); save(); return; }
+  }, true);
+  document.addEventListener("change", async e => {
+    if (!e.target || e.target.id !== "av268f") return; const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { cur = await crop(f); pv(); } catch (_) { toast(T("这张图读不出来，换一张试试", "Couldn't read that image")); }
+  });
+  const st = document.createElement("style");
+  st.textContent = ".av268{display:flex;flex-direction:column;gap:12px}.av268 h3{margin:0;font-size:19px}.av268 h4{margin:4px 0 0;font-size:13.5px;opacity:.7}"
+    + ".av268 .pv{display:flex;justify-content:center;padding:18px 0 8px}.av268 .pv .fr265{margin:0}"
+    + ".av268 .bt{display:flex;gap:8px}.av268 .bt button{flex:1;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font-size:14.5px;font-weight:700}.av268 .bt .up{background:linear-gradient(135deg,rgba(158,123,255,.35),rgba(255,143,184,.3));border-color:rgba(200,160,255,.55)}"
+    + ".av268 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.av268 .g button{aspect-ratio:1;max-width:100%;padding:0;border-radius:50%;overflow:hidden;border:2px solid transparent;background:none;transition:transform .15s}.av268 .g button svg{display:block;width:100%;height:100%}.av268 .g button.on{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.3);transform:scale(1.06)}"
+    + ".av268 .ok{padding:13px;border-radius:999px;border:0;background:linear-gradient(135deg,#9e7bff,#ff8fb8);color:#fff;font-size:15.5px;font-weight:800}.av268 .ok:disabled{opacity:.6}.av268 .fr{background:none;border:0;color:inherit;opacity:.7;font-size:13.5px;padding:4px}";
+  document.head.appendChild(st);
+  window.AV268 = { open };
 })();
 
 
