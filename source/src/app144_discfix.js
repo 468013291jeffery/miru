@@ -5825,6 +5825,8 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
   "use strict";
   window.openStudioPro = function () {
     if (document.getElementById("prox")) return;
+    /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
+    try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
     d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0e0b14";
     d.innerHTML = '<iframe title="MIRU Studio Pro" src="/web/dist/index.html?v=' + Date.now() + '#pro" style="border:0;width:100%;height:100%"></iframe>';
