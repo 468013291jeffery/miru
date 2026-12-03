@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="42a388ae8c6c 2026-12-03T18:15Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="5d5406a23b1c 2026-12-03T18:23Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37875,7 +37875,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const iv = setInterval(() => {
         if (!document.body.contains(d)) { clearInterval(iv); return; }
         if (ready()) { clearInterval(iv); ov.remove(); x.style.display = "none"; return; }
-        if (Date.now() - t0 > 12000) { const t = ov.querySelector(".pro205t"); if (t) t.textContent = Z() ? "打开得有点慢，网络可能不太好" : "This is taking a while — the network may be slow"; const b = ov.querySelector(".pro205b"); if (b) b.style.display = "flex"; const s = ov.querySelector(".pro205s"); if (s) s.style.display = "none"; }
+        if (Date.now() - t0 > 12000) { const t = ov.querySelector(".pro205t"); if (t) t.textContent = Z() ? "打开得有点慢，网络可能不太好" : "This is taking a while — the network may be slow"; const b = ov.querySelector(".pro205b"); if (b) b.style.display = "flex"; const s = ov.querySelector(".pro205s"); if (s) s.style.display = "none";
+          /* 2026-12-04 老板：电脑上专业版一直打不开 ⇒ 卡住时查一下原因写在提示里（编辑器文件 404 / 网络错误 / 页面报错），再给一个「在新标签页打开」 */
+          if (!ov.dataset.diag) { ov.dataset.diag = 1; (async () => { let why = "";
+            try { const doc = f && f.contentDocument; const sc = doc && doc.querySelector('script[type="module"][src]'); const src = sc ? sc.src : null;
+              if (!doc || !doc.body) why = Z() ? "编辑器页面没有载入" : "Editor page didn't load";
+              else if (src) { const r = await fetch(src, { method: "GET", cache: "no-store" }); if (!r.ok) why = (Z() ? "编辑器文件取不到（" : "Editor file failed (") + r.status + (Z() ? "），请按 Ctrl+Shift+R 强制刷新整个网站后再试" : ") — hard-refresh the site (Ctrl+Shift+R) and retry"); else why = Z() ? "编辑器文件已下载但没有显示，可能是浏览器插件拦截了脚本" : "Editor downloaded but didn't start — a browser extension may be blocking scripts"; }
+            } catch (e2) { why = (Z() ? "网络错误：" : "Network error: ") + String(e2 && e2.message || e2).slice(0, 60); }
+            const t2 = ov.querySelector(".pro205t"); if (t2 && why) t2.innerHTML = t2.textContent + '<br><small style="opacity:.7;font-size:12.5px">' + why.replace(/[<>&]/g, "") + "</small>";
+            const bx = ov.querySelector(".pro205b"); if (bx && !bx.querySelector(".pro205n")) { const a2 = document.createElement("a"); a2.className = "pro205n"; a2.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = Z() ? "在新标签页打开" : "Open in new tab"; a2.style.cssText = "padding:9px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:14px"; bx.appendChild(a2); }
+          })(); } }
       }, 300);
       d.addEventListener("click", e => {
         const b = e.target.closest && e.target.closest("[data-pro205]"); if (!b) return;
