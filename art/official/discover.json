@@ -1510,6 +1510,31 @@
     "drama"
    ],
    "intensity": "spicy"
+  },
+  "w_scmx7px10cdd0cc36440": {
+   "rel": "bg",
+   "cast": "multi",
+   "identity": [
+    "royalty",
+    "mythic"
+   ],
+   "persona": [
+    "protective",
+    "cold",
+    "gentle"
+   ],
+   "trope": [
+    "enemies",
+    "forbidden",
+    "slow_burn",
+    "triangle"
+   ],
+   "mood": [
+    "fantasy",
+    "dark",
+    "mystery"
+   ],
+   "intensity": "steamy"
   }
  }
 }
