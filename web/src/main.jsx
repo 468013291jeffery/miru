@@ -13,7 +13,7 @@ class Guard extends React.Component {
   render() {
     if (!this.state.err) return this.props.children;
     const msg = String((this.state.err && (this.state.err.stack || this.state.err.message)) || this.state.err).slice(0, 600);
-    const close = () => { try { if (window.parent && window.parent !== window && window.parent.closeStudioPro) { window.parent.closeStudioPro(); return; } } catch (_) {} location.href = '/'; };
+    const close = () => { try { if (window.opener && window.opener !== window) { window.close(); return; } } catch (_) {} try { if (window.parent && window.parent !== window && window.parent.closeStudioPro) { window.parent.closeStudioPro(); return; } } catch (_) {} location.href = '/'; };
     return (
       <div style={{ minHeight: '100vh', background: '#0e0b14', color: '#fff', padding: '28px 20px', fontFamily: 'system-ui, sans-serif' }}>
         <h2 style={{ margin: '0 0 8px', fontSize: 20 }}>编辑器出了点问题</h2>
