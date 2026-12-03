@@ -37386,7 +37386,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
           if (parts.length >= 2 && kinds.size >= 2) {
             const th = S.threads && S.threads[curT];
             if (th && Array.isArray(th.msgs)) {
-              parts.slice(0, -1).forEach(p => th.msgs.push({ who: "me", k: p.k, txt: p.t, at: Date.now() }));
+              parts.slice(0, -1).forEach(p => { const m = { who: "me", k: p.k, txt: p.t, typed: !!typed, at: Date.now() }; if (typeof appendMsg === "function") appendMsg(th, m); else th.msgs.push(m); }); /* 2026-12-04 老板：混合发出去只剩台词 —— 前面的动作 / 心声以前只塞进记录、没画到屏幕上，改用 appendMsg 一起显示 */
               const lastP = parts[parts.length - 1];
               try { track && track("mix224", { n: parts.length }); } catch (_) {}
               return D0.call(this, lastP.t, lastP.k, typed, echoed);
@@ -40335,6 +40335,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* ---- ② 作品页：评分 + 评论 ---- */
   async function social(id) {
     try {
+      if (/^cw\d/.test(String(id || ""))) return; /* 自己做的本地作品（没发布）不显示评分评论 */
       const box = document.querySelector("#s-story .scroll"); if (!box || box.querySelector(".s255so")) return;
       let aid = ""; try { const w = typeof wd === "function" ? wd(id) : null; aid = (w && (w.author_id || (w.pack && w.pack.meta && w.pack.meta.author_id))) || ""; } catch (_) {}
       box.insertAdjacentHTML("beforeend", '<div class="s255so" data-wid="' + E(id) + '">' + (aid && aid !== "miru" ? '<button class="au" data-au240="' + E(aid) + '">👤 ' + T("作者主页 · 关注作者", "Author page · Follow") + " ›</button>" : "") + '<div class="sec"><b>⭐ ' + T("评分", "Rating") + '</b><span class="avg">…</span></div><div class="stars">' + [1, 2, 3, 4, 5].map(i => '<button data-s255rate="' + i + '">★</button>').join("") + '<small class="mine"></small></div>'
@@ -40356,12 +40357,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const cs = (r && r.comments) || []; n.textContent = r && r.n ? r.n + T(" 条", "") : "";
     l.innerHTML = cs.length ? cs.map(cmHTML).join("") : '<p class="faint">' + T("还没有评论，说第一句吧", "No comments yet") + "</p>";
   }
+  /* 失败时带上原因，方便排查（2026-12-04） */
+  const why = r => { const m = String((r && r.j && r.j.error) || ""); if (/unknown work/.test(m)) return T("（作品还没发布或已下架）", " (not published)"); if (r && r.status === 403) return T("（账号暂时不能发言）", " (account restricted)"); return r && r.status ? "（" + r.status + (m ? " " + m.slice(0, 40) : "") + "）" : T("（网络问题）", " (network)"); };
   const needLogin = r => { if (r && r.status === 401) { toastX(T("请先登录账号", "Please sign in first")); return true; } return false; };
   window.addEventListener("click", async e => {
     const t = e.target; if (!t.closest) return; let x;
     const so = t.closest(".s255so"); if (!so) return; const id = so.dataset.wid;
-    if ((x = t.closest("[data-s255rate]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "rate", wid: id, stars: +x.dataset.s255rate } }); if (needLogin(r)) return; if (r && r.ok) { paintRate(so, r.j); toastX(T("谢谢评分", "Thanks for rating")); } else toastX(T("这部作品暂时不能评分", "Rating unavailable")); return; }
-    if (t.closest("[data-s255send]")) { e.preventDefault(); const inp = so.querySelector(".cin input"), text = String(inp.value || "").trim(); if (!text) return; const r = await capi("/social", { json: { op: "comment", wid: id, text } }); if (needLogin(r)) return; if (r && r.ok && r.j.comment) { inp.value = ""; const l = so.querySelector(".cl"); if (l.querySelector("p.faint")) l.innerHTML = ""; l.insertAdjacentHTML("afterbegin", cmHTML(r.j.comment)); } else toastX(r && r.status === 429 ? T("今天评论太多了，明天再来", "Too many comments today") : T("发送失败", "Failed to send")); return; }
+    if ((x = t.closest("[data-s255rate]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "rate", wid: id, stars: +x.dataset.s255rate } }); if (needLogin(r)) return; if (r && r.ok) { paintRate(so, r.j); toastX(T("谢谢评分", "Thanks for rating")); } else toastX(T("这部作品暂时不能评分", "Rating unavailable") + why(r)); return; }
+    if (t.closest("[data-s255send]")) { e.preventDefault(); const inp = so.querySelector(".cin input"), text = String(inp.value || "").trim(); if (!text) return; const r = await capi("/social", { json: { op: "comment", wid: id, text } }); if (needLogin(r)) return; if (r && r.ok && r.j.comment) { inp.value = ""; const l = so.querySelector(".cl"); if (l.querySelector("p.faint")) l.innerHTML = ""; l.insertAdjacentHTML("afterbegin", cmHTML(r.j.comment)); } else toastX(r && r.status === 429 ? T("今天评论太多了，明天再来", "Too many comments today") : T("发送失败", "Failed to send") + why(r)); return; }
     if ((x = t.closest("[data-s255del]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "uncomment", cid: x.dataset.s255del } }); if (r && r.ok) { const c = x.closest(".c"); if (c) c.remove(); } return; }
   }, true);
   if (typeof storyPage === "function") {
@@ -40931,7 +40934,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
       tools: [["🎲", T("模拟器", "Simulator"), () => clickSel(".cre172 [data-ss240]")], ["🎮", T("小游戏", "Mini game"), () => clickSel(".cre172 [data-g249open]")],
-        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("创建世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
+        ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("平行世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
         ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
   ];
   function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
@@ -40941,7 +40944,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const d = document.createElement("div"); d.className = "cz261";
       d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
         + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
-        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
       host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
@@ -40985,6 +40988,112 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; render(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.CZ261 = { open, close };
+})();
+
+/* ===== 2026-12-04 作者中心单独成页（au262）=====
+   老板：作者中心点了进不去；下面「已发布到社区 / 我的作品」和作者中心重复；之前的平行世界、拍贴机不见了。
+   查到：作者中心卡点一下是「滚到我的作品」，而「我的作品」标题就在卡片正上方，看起来像没反应。
+   ⇒ 点作者中心打开一整页：等级、已发布到社区、我的作品（编辑 / 专业版 / 打开）、我的创作者主页、我关注的创作者都在里面；
+     创作页本身只留 作者中心卡 + 三个分区 + 图标格子（格子里补回 📸 拍贴机、🌍 平行世界，还有定制故事、灵感模板）。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const SEL = ".cre172>.sec,.cre172>.pub210,.cre172>div.card,.cre172>p.empty,.cre172>.au240card";
+  let moved = [];
+  function open() {
+    const host = document.querySelector(".cre172"); if (!host) return;
+    let d = document.getElementById("au262p"); if (!d) { d = document.createElement("div"); d.id = "au262p"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="top"><button data-au262x="1">‹</button><span class="gl sm">📚</span><b>' + T("作者中心", "Creator Center") + '</b></div><div class="bd"></div>';
+    const bd = d.querySelector(".bd");
+    moved = [...host.querySelectorAll(SEL)];
+    const rank = el => el.classList.contains("sec") ? 0 : el.classList.contains("pub210") ? 1 : el.matches("div.card,p.empty") ? 2 : 3;
+    moved.slice().sort((a, b) => rank(a) - rank(b)).forEach(el => bd.appendChild(el));
+    if (!moved.length) bd.innerHTML = '<p class="faint" style="padding:20px">' + T("还没有作品，去做第一部吧", "No works yet") + "</p>";
+  }
+  function close() {
+    const d = document.getElementById("au262p"); if (!d) return;
+    const host = document.querySelector(".cre172");
+    if (host && !host.querySelector(".pub210,.cre172>.sec")) moved.forEach(el => host.appendChild(el));
+    moved = []; d.remove();
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.closest(".cre172 .auth190")) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); open(); return; }
+    if (t.closest("[data-au262x]")) { e.preventDefault(); close(); return; }
+    /* 在作者中心里点了会跳走的按钮（编辑 / 专业版 / 打开 / 主页），先把这页收起来 */
+    if (t.closest("#au262p .bd") && t.closest("button,a,[role=button]")) setTimeout(() => { if (!document.querySelector(".sheet")) close(); }, 350);
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = SEL.split(",").map(x => x).join(",") + "{display:none!important}"
+    + "#au262p{position:fixed;inset:0;z-index:8300;overflow:auto;background:var(--bg,#0d0b12);color:var(--text,#F1ECF3);padding-bottom:60px}"
+    + "#au262p .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:linear-gradient(180deg,var(--bg,#0d0b12) 70%,transparent)}"
+    + "#au262p .top button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;width:34px;height:34px}#au262p .top b{font-size:18px}"
+    + "#au262p .bd{display:flex;flex-direction:column;gap:12px;padding:6px 16px}#au262p .bd>*{display:block;margin:0}#au262p .bd>.sec,#au262p .bd>.pub210,#au262p .bd>.au240card{display:flex}"
+    + "body:has(.sheet) #au262p{z-index:80}";
+  document.head.appendChild(st);
+  window.AU262 = { open, close };
+})();
+
+/* ===== 2026-12-03 文游模式（wy262）=====
+   老板 / 创作者反馈：别家（传统文游）一次一大段，旁白和台词穿插着看很过瘾；我们一句一个气泡，沉浸感差。
+   ⇒ 新增「📜 文游模式」（2026-12-04 起默认关）：同一轮里 AI 出的旁白、动作、各角色台词连成一整张半透明长卷——
+     旁白是正常字，台词加粗带引号，多人时台词前面小字标名字；头像和每条下面的小按钮收起来，只在这一轮最后一段显示。
+     玩家自己的话照旧是右边的气泡，所以一轮一轮分得清。顶栏「📜 / 💬」随时切回原来的气泡样式。只改显示，不改内容和存档。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  /* 2026-12-04 老板：普通版本远远不如以前好看 ⇒ 默认改回原来的气泡样式；文游模式要在顶栏 💬/📜 自己打开（换了新键，所有人先回到气泡） */
+  const KEY = "miru_wy262b";
+  let on = false; try { on = localStorage.getItem(KEY) === "1"; } catch (_) {}
+  const apply = () => { document.body.classList.toggle("wy262", on); const b = document.querySelector(".wy262b"); if (b) { b.textContent = on ? "📜" : "💬"; b.title = on ? (zh() ? "文游模式（点一下换成气泡）" : "Novel mode") : (zh() ? "气泡模式（点一下换成文游长卷）" : "Bubble mode"); } };
+  function btn() {
+    try {
+      const head = document.querySelector("#s-chat .chead"); if (!head || head.querySelector(".wy262b")) return;
+      const row = head.querySelector(".row") || head, last = row.lastElementChild;
+      const b = document.createElement("button"); b.className = "wy262b"; b.setAttribute("data-wy262", "1");
+      if (last && row !== head) row.insertBefore(b, last); else row.appendChild(b);
+      apply();
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    if (!e.target.closest || !e.target.closest("[data-wy262]")) return;
+    e.preventDefault(); e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (_) {} apply();
+    try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
+  }, true);
+  const P = "body.wy262 #s-chat #msgs > ";
+  const AI = ":is(.m-row:not(.me),.m-narr,.m-act,.m-react)";
+  const st = document.createElement("style");
+  st.textContent = ".wy262b{background:none;border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none}"
+    + P + AI + "{margin:0!important;padding:7px 20px!important;background:rgba(28,22,30,.62)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0!important;border:0!important;box-shadow:none!important;max-width:100%!important;width:auto!important;font-size:15.5px;line-height:1.85;color:rgba(246,240,244,.86)!important;font-style:normal!important;opacity:1!important}"
+    + P + ":is(.m-row.me) + " + AI + "," + P + AI + ":first-child{border-radius:18px 18px 0 0!important;padding-top:16px!important;margin-top:12px!important}"
+    + P + AI + ":has(+ .m-row.me)," + P + AI + ":last-child{border-radius:0 0 18px 18px!important;padding-bottom:14px!important;margin-bottom:12px!important}"
+    + P + ":is(.m-row.me) + " + AI + ":has(+ .m-row.me)," + P + AI + ":first-child:last-child{border-radius:18px!important}"
+    + P + ".m-row:not(.me){display:block!important}"
+    + P + ".m-row:not(.me) > .av{display:none!important}"
+    + "body.wy262 #s-chat #msgs{gap:0!important}" + P + AI + "{text-align:left!important}"
+    + P + ".m-row:not(.me) .bub.bubble[data-l190]," + P + ".m-row:not(.me) .bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;backdrop-filter:none!important}"
+    + P + ".m-row:not(.me) .bubn{display:inline!important;font-size:11.5px;opacity:.55;margin-right:6px;font-weight:600;letter-spacing:.02em}"
+    + P + ".m-row:not(.me) .bac{display:inline;margin:0!important;color:#FFF8F2!important;font-weight:700}"
+    + P + ".m-row:not(.me) .bac b{font-weight:700}"
+    + P + AI + ":not(:last-child):not(:has(+ .m-row.me)) :is(.bt86,.rg73){display:none!important}"
+    + P + AI + " :is(.bt86,.rg73){opacity:.6;margin-top:6px}"
+    + P + ".m-react{font-size:14px!important;color:rgba(246,240,244,.7)!important}"
+    /* 2026-12-04 老板：文游模式好丑 —— 半透明底在花背景上看不清、一截截深浅不一、名字太淡。
+       改成一整张实色深底卷轴（左右留边、圆角、顶上一道金线），字全不透明；名字单独一行金色小字，台词亮白加粗，动作斜体，旁白正常字。 */
+    + P + AI + "{background:rgba(18,13,22,.9)!important;margin:0 10px!important;padding:8px 18px!important;color:#F4EEF2!important;opacity:1!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;font-size:15.5px!important;line-height:1.9!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}"
+    + P + AI + " *{opacity:1!important}"
+    + P + ".m-row:not(.me) .bubn{display:block!important;font-size:11.5px!important;color:#E8B98A!important;opacity:1!important;margin:2px 0 0!important;font-weight:700;letter-spacing:.04em}"
+    + P + ".m-row:not(.me) .bub{color:#FFF7EE!important;font-weight:600;font-size:15.5px!important;line-height:1.85!important}"
+    + P + ".m-act{font-style:italic!important;color:#D9CCE0!important}"
+    + P + ".m-narr," + P + ".m-react{color:#E9E2EC!important;font-weight:400}"
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + "," + P + AI + ":first-child{margin-top:14px!important;padding-top:16px!important;border-radius:18px 18px 0 0!important;border-top:1px solid rgba(232,185,138,.25)!important}"
+    + P + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":last-child{margin-bottom:14px!important;padding-bottom:16px!important;border-radius:0 0 18px 18px!important}"
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":first-child:last-child{border-radius:18px!important}";
+  document.head.appendChild(st);
+  apply();
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; btn(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
