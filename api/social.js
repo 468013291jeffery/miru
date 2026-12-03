@@ -34,7 +34,8 @@ async function badges(sql, ids) {
   ids = [...new Set((ids || []).filter(Boolean))].slice(0, 100); const o = {}; if (!ids.length) return o;
   let G = {}; try { (await sql("SELECT user_id, COALESCE(sum(gems),0)::int AS g FROM orders WHERE user_id = ANY($1) AND status='paid' AND COALESCE(test,false)=false GROUP BY 1", [ids])).forEach(r => { G[r.user_id] = r.g; }); } catch (_) {}
   let LV = {}; try { LV = (await require('./_level').all(sql)).levels || {}; } catch (_) {}
-  ids.forEach(id => { const l = LV[id]; o[id] = { v: vOf(G[id]), c: l ? l.lv : 1, ci: l ? l.icon : '🌱' }; }); /* 还没有上线作品的也是 Lv1 新人创作者 🌱 */
+  let AV = {}; try { (await sql("SELECT id, avatar FROM users WHERE id = ANY($1) AND avatar IS NOT NULL", [ids])).forEach(r => { const v = String(r.avatar || ''); if (/^tpl:\d+$/.test(v) || /^https:\/\//.test(v) || (/^data:image\//.test(v) && v.length <= 60000)) AV[r.id] = v; }); } catch (_) {}
+  ids.forEach(id => { const l = LV[id]; o[id] = { v: vOf(G[id]), c: l ? l.lv : 1, ci: l ? l.icon : '🌱' }; if (AV[id]) o[id].a = AV[id]; }); /* 还没有上线作品的也是 Lv1 新人创作者 🌱 */
   return o;
 }
 
