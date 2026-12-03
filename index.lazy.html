@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="fa26b81aff99 2026-12-03T12:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="13d4557b6899 2026-12-03T13:15Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -39627,7 +39627,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<h3>' + T("标签", "Tags") + '</h3><div class="tags">' + TAGS.map(([g, zh]) => '<button data-tag="' + E(g) + '" class="' + ((P.tags || []).includes(g) ? "on" : "") + '">' + E(Z() ? zh : g) + "</button>").join("") + "</div>";
     if (t === "world") return '<h3>' + T("核心设定", "Core setting") + '</h3><p class="tip">' + T("世界背景、运行规则、玩家能做什么、AI 演出的风格。这是 AI 每一轮都会看的内容。", "World, rules, what the player can do, style. Sent every turn.") + "</p>" + ta("core", P.core, T("例：灵气复苏的第三百年，宗门林立……玩家从外门弟子做起，可以修炼、做任务、结交道侣……", "e.g. ..."), 8)
       + '<h3>' + T("拓展设定 · 世界书", "Lorebook") + '</h3><p class="tip">' + T("分条写人物背景、地点、势力、名词解释。勾「常驻」每轮都带上；不勾就只在玩家或 AI 提到关键词时才带上，聊再久也不跑偏、也更省。", "Always-on or keyword-triggered entries.") + "</p>"
-      + (P.lore || []).map((x, i) => '<div class="box">' + inp("lore." + i + ".kw", (x.keys || []).join("，"), T("关键词，用逗号隔开：灵根，测灵石", "Keywords, comma separated")) + ta("lore." + i + ".text", x.text, T("设定内容", "Content"), 2) + '<div class="row">' + chk("lore." + i + ".always", x.always, T("常驻", "Always on")) + chk("lore." + i + ".off", x.off, T("先关闭", "Disabled")) + del("lore." + i) + "</div></div>").join("") + add("lore", T("加一条设定", "Add entry"))
+      + (P.lore || []).map((x, i) => '<div class="box">' + inp("lore." + i + ".kw", (x.keys || []).join("，"), T("关键词，用逗号隔开：灵根，测灵石", "Keywords, comma separated")) + ta("lore." + i + ".text", x.text, T("设定内容", "Content"), 2) + '<div class="row">' + chk("lore." + i + ".always", x.always, T("常驻", "Always on")) + chk("lore." + i + ".off", x.off, T("先关闭", "Disabled")) + del("lore." + i) + "</div></div>").join("") + add("lore", T("加一条设定", "Add entry")) + ' <button class="b sm" data-sslore="1">📥 ' + T("导入我做好的世界书", "Import a world book") + "</button>"
       + '<h3>' + T("世界状态", "World status") + '</h3><p class="tip">' + T("勾选的项目显示在玩家顶部，AI 每轮自动更新。", "Shown at the top; AI updates each turn.") + "</p><div>" + [["time", T("时间", "Time")], ["date", T("日期", "Date")], ["place", T("地点", "Place")], ["region", T("地区", "Region")], ["weather", T("天气", "Weather")]].map(([k, l]) => chk("world." + k, P.world[k], l)).join("") + "</div>"
       + '<div class="row">' + inp("world.initTime", P.world.initTime, T("初始时间，例如：第1天 清晨 06:40", "Initial time")) + inp("world.initPlace", P.world.initPlace, T("初始地点，例如：外门·杂役院", "Initial place")) + "</div>"
       + F(T("时间节奏（选填）", "Time pace"), ta("rhythm", P.rhythm, T("例：每轮推进 15～60 分钟；睡觉直接跳到第二天早上", "e.g. each turn moves 15–60 minutes"), 2))
@@ -39735,6 +39735,19 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   function pick(cb) { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.onchange = () => cb(i.files && i.files[0]); i.click(); }
   document.addEventListener("click", async e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-ssloreid]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation();
+    const P = getP(CUR); if (!P) return;
+    let b = null; try { const r = await capi("/lore?id=" + encodeURIComponent(x.dataset.ssloreid)); b = r && r.ok && r.j.book; } catch (_) {}
+    if (!b) { try { toast(T("这本世界书打不开了", "Unavailable")); } catch (_) {} return; }
+    P.lore = P.lore || []; const room = 80 - P.lore.length;
+    const add = (b.entries || []).filter(en => en && en.text && !en.off).slice(0, Math.max(0, room)).map(en => ({ keys: (en.keys && en.keys.length ? en.keys : (en.t ? [en.t] : [])).slice(0, 8), text: ((en.t ? en.t + "：" : "") + en.text).slice(0, 600), always: !!en.always }));
+    P.lore = P.lore.filter(en => en && (String(en.text || "").trim() || (en.keys || []).length)).concat(add);
+    persist(); try { closeSheet(); } catch (_) {} render();
+    try { toast(T("已导入「" + b.title + "」的 " + add.length + " 条", "Imported " + add.length + " entries")); } catch (_) {}
+    try { capi("/lore", { json: { op: "use", id: b.id, how: "sim" } }); } catch (_) {}
+  }, true);
+  document.addEventListener("click", async e => {
     const t = e.target; if (!t.closest || !t.closest("#ss240")) return;
     let x;
     if (t.closest("[data-ssx]")) { document.getElementById("ss240").remove(); KIND = "sim"; return; }
@@ -39746,6 +39759,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (t.closest("[data-ssguide]")) { try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">🎲 ' + T("怎么做一个好模拟器", "How to build a simulator") + '</h3><p class="faint" style="line-height:1.7">' + T("1）世界：核心设定写清楚「玩家是谁、能做什么、世界怎么运转」；名词和人物背景放进世界书，按关键词触发。<br>2）玩家：定 3～8 个会变的数值（修为、灵石、心情……），再给几件开局物品。<br>3）角色：每个人写人设（只给 AI 看），共用一套角色属性（好感、戒备、黑化值……）。<br>4）事件：把你最想让玩家遇到的名场面写成「条件 → 剧情」，到了就一定发生。<br>5）开场：开场白 + 建档表单（种族、身份、外貌……），推进选项和快捷指令按你的玩法改。<br>6）先「仅自己可见」发布，真机试玩几轮，满意了再公开。", "...") + '</p></div>'); } catch (_) {} return; }
     const P = getP(CUR); if (!P) return;
     if ((x = t.closest("[data-tag]"))) { const g = x.dataset.tag; P.tags = (P.tags || []).includes(g) ? P.tags.filter(a => a !== g) : (P.tags || []).concat(g).slice(0, 8); persist(); render(); return; }
+    if (t.closest("[data-sslore]")) {
+      /* 2026-12-03 从「📖 世界书」导入：我写的 / 收藏的 / 广场上的，条目复制进这个模拟器的世界设定（复制件，之后可以改） */
+      const get = async q => { try { const r = await capi("/lore?" + q); return (r && r.ok && r.j.books) || []; } catch (_) { return []; } };
+      let tk = ""; try { tk = cloudInfo().token; } catch (_) {}
+      const [mine, favs, sq] = await Promise.all([tk ? get("r=mine") : [], tk ? get("r=favs") : [], get("r=list")]);
+      const seen = {}, books = [];
+      mine.map(b => Object.assign({}, b, { from: T("我写的", "Mine") })).concat(favs.map(b => Object.assign({}, b, { from: T("收藏", "Saved") })), sq.map(b => Object.assign({}, b, { from: T("广场", "Square") }))).forEach(b => { if (!seen[b.id]) { seen[b.id] = 1; books.push(b); } });
+      try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">📥 ' + T("导入世界书", "Import a world book") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("选一本，里面的条目会复制到这个模拟器的「世界设定」里，导入后可以逐条改。想自己写一本，去创作页的「📖 世界书」（可以让 AI 帮你写）。", "Entries are copied into this simulator's lore; edit them afterwards.") + "</p>" + (books.length ? books.map(b => '<button class="opt" data-ssloreid="' + E(b.id) + '"><span class="grow">' + E(b.title) + '</span><small class="faint">' + E(b.from) + " · " + b.n + T(" 条", "") + (b.status === "draft" ? T(" · 草稿", " · draft") : "") + "</small></button>").join("") : '<p class="faint">' + T("还没有世界书", "No world books yet") + "</p>") + "</div>"); } catch (_) {}
+      return;
+    }
     if ((x = t.closest("[data-add]"))) { const path = x.dataset.add; const arr = getPath(P, path) || []; if (!getPath(P, path)) setPath(P, path, arr); arr.push(NEWOF(path)); persist(); render(); return; }
     if ((x = t.closest("[data-del]"))) { const path = x.dataset.del; const ks = path.split("."); const i = +ks.pop(); const arr = getPath(P, ks.join(".")); if (Array.isArray(arr)) arr.splice(i, 1); persist(); render(); return; }
     if (t.closest("[data-upcover]")) { pick(async f => { const u = await upFile(f, "cover", P); if (u) { P.cover = u; persist(); render(); } }); return; }
@@ -42502,6 +42525,39 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; ph(); }, 300); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["placeholder"] }); } catch (_) {}
+})();
+
+/* ===== 2026-12-03 创作页收拢（cre260）=====
+   老板：创作页很乱，很多创作入口应该收到最上面的「创作中心」里。
+   ⇒ 「定制我的故事」「游戏创作」「世界书」「模拟器工坊」四张大卡片不再单独占一行，变成「创作中心」卡片里的一排按钮
+     （💭 定制故事 / 🎮 游戏 / 🎲 模拟器 / 📖 世界书），点按钮直接进对应的创作；原来的 AI 引导 / 一句话 / 专业版 / 角色 / 二创照旧。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const ITEMS = () => [["dr", "💭", T("定制故事", "My story"), ".cre172 .dr198card"], ["game", "🎮", T("游戏", "Game"), ".cre172 [data-g249open]"], ["sim", "🎲", T("模拟器", "Simulator"), ".cre172 [data-ss240]"], ["lore", "📖", T("世界书", "World book"), ".cre172 [data-lb256home]"]];
+  function tidy() {
+    try {
+      const hub = document.querySelector(".cre172 .crhub"); if (!hub || hub.querySelector(".cre260")) return;
+      const tags = hub.querySelector(".crtags"); if (!tags) return;
+      const p = hub.querySelector("p"); if (p) p.textContent = T("写一部剧、定制你的故事、做游戏和模拟器、写世界书、二创别人的剧，都从这里开始。AI 一步步引导，也有专业版。", "Stories, games, simulators, world books, remixes — all start here.");
+      tags.insertAdjacentHTML("beforebegin", '<div class="cre260">' + ITEMS().map(([k, i, l]) => '<span role="button" tabindex="0" data-cre260="' + k + '"><i>' + i + "</i>" + l + "</span>").join("") + "</div>");
+    } catch (_) {}
+  }
+  window.addEventListener("click", e => {
+    const x = e.target && e.target.closest && e.target.closest("[data-cre260]"); if (!x) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    const it = ITEMS().find(a => a[0] === x.dataset.cre260); const el = it && document.querySelector(it[3]);
+    if (el) el.click();
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = ".cre172 .dr198card,.cre172 .g249cre,.cre172 .ss240card{display:none!important}"
+    + ".cre260{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 2px}"
+    + ".cre260 span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;border:1px solid rgba(240,183,126,.35);background:rgba(240,183,126,.07);font-size:12.5px;font-weight:600;color:var(--text,#F1ECF3);cursor:pointer}"
+    + ".cre260 span i{font-style:normal;font-size:22px;line-height:1}.cre260 span:active{transform:scale(.97)}";
+  document.head.appendChild(st);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; tidy(); }, 250); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
