@@ -17,6 +17,8 @@ const crypto = require('crypto');
 
 /* 价格（美元）和网页版钻石包一致 */
 const PRICE = { gems_5: 99, gems_16: 299, gems_28: 499, gems_60: 999, gems_125: 1999, gems_330: 4999, gems_700: 9999 };
+/* Stripe Managed Payments 要求每个商品带税码；默认「电子提供的服务」，可用环境变量 STRIPE_TAX_CODE 换 */
+const TAX = process.env.STRIPE_TAX_CODE || 'txcd_10000000';
 const GEMS = { gems_5: 5, gems_16: 16, gems_28: 28, gems_60: 60, gems_125: 125, gems_330: 330, gems_700: 700 };
 
 async function sec(sql, k) { try { const r = (await sql('SELECT value FROM config WHERE key=$1', [k]))[0]; return r && typeof r.value === 'string' ? r.value : ''; } catch (_) { return ''; } }
@@ -116,7 +118,7 @@ module.exports = L.wrap(async (req, res) => {
       success_url: 'https://miru.plus/?xs=done',
       cancel_url: 'https://miru.plus/',
       locale: lang === 'zh' ? 'zh' : lang,
-      line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: PRICE[sku], product_data: { name: 'MIRU ' + GEMS[sku] + ' Diamonds', description: 'MIRU in-app diamonds (' + sku + ')' } } } },
+      line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: PRICE[sku], product_data: { name: 'MIRU ' + GEMS[sku] + ' Diamonds', description: 'MIRU in-app diamonds (' + sku + ')', tax_code: TAX } } } },
       metadata: { uid: String(u.uid), sku },
       payment_intent_data: { metadata: { uid: String(u.uid), sku } }
     };
