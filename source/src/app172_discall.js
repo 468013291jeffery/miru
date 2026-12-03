@@ -6707,7 +6707,7 @@
   const T = (a, b) => zh() ? a : b;
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const toastX = m => { try { toast(m); } catch (_) {} };
-  const PRICE_ENTER = 2;
+  const PRICE_ENTER = 2, PRICE_BOOK = 3, PRICE_ENTRY = 1; /* 按成本约 5 倍定价（和游戏 AI 创作一致） */
   const CATS = () => [["", T("全部", "All")], ["world", T("世界观", "Worlds")], ["npc", T("人物", "Characters")], ["map", T("地图", "Places")], ["romance", T("恋爱玩法", "Romance")], ["event", T("事件", "Events")], ["job", T("职业", "Jobs")], ["style", T("文风", "Styles")], ["narrative", T("叙事规则", "Narrative")], ["social", T("社交", "Social")], ["holiday", T("节日", "Holidays")], ["other", T("其他", "Other")]];
   const KINDS = () => [["lore", T("设定", "Lore")], ["char", T("人物", "Character")], ["place", T("地点", "Place")], ["event", T("事件", "Event")], ["rule", T("规则", "Rule")]];
   const catName = k => (CATS().find(x => x[0] === k) || [0, T("其他", "Other")])[1];
@@ -6801,9 +6801,10 @@
     const b = ED;
     shell('<div class="top"><button data-lb256edx="1">‹</button><b>' + (b.id ? T("编辑世界书", "Edit book") : T("写一本世界书", "New world book")) + '</b><button class="new" data-lb256save="1">' + T("保存", "Save") + "</button></div>"
       + '<div class="ed"><div class="row"><button class="cvb" data-lb256cv="1"' + (b.cover ? ' style="background-image:url(\'' + E(b.cover) + '\')"' : "") + ">" + (b.cover ? "" : "＋<small>" + T("封面", "Cover") + "</small>") + '</button><div class="col"><input data-lbk="title" maxlength="60" placeholder="' + E(T("书名，例如：纽约吸血鬼世界", "Title")) + '" value="' + E(b.title) + '"><select data-lbk="cat">' + CATS().slice(1).map(([k, l]) => '<option value="' + k + '"' + (b.cat === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select><input data-lbk="tags" placeholder="' + E(T("标签，用逗号隔开：吸血鬼，都市，恋爱", "Tags, comma separated")) + '" value="' + E((b.tags || []).join("，")) + '"></div></div>'
+      + '<button class="aib" data-lb256ai="1">✨ ' + T("AI 帮我写 · 说一句想法，AI 写出整本世界书 · 💎", "AI writes it for me · 💎") + PRICE_BOOK + "</button>"
       + '<textarea data-lbk="intro" rows="3" maxlength="800" placeholder="' + E(T("简介：这本世界书讲什么、适合导入什么样的故事", "What is this book about?")) + '">' + E(b.intro) + "</textarea>"
       + '<p class="tip">' + T("每个条目是一条设定。「关键词」出现在对话里时 AI 才会读到这条；勾「常驻」就每轮都带上（总规则、世界基调用常驻，其他尽量用关键词，省成本也更准）。人物条目会出现在「进入这个世界」的角色列表里。", "Entries are read by AI when a keyword appears; ‘Always’ entries are read every turn.") + "</p>"
-      + (b.entries || []).map((e, i) => '<div class="ent"><div class="row"><input data-lbe="' + i + '.t" maxlength="40" placeholder="' + E(T("条目名，例如：血族议会", "Entry title")) + '" value="' + E(e.t) + '"><select data-lbe="' + i + '.kind">' + KINDS().map(([k, l]) => '<option value="' + k + '"' + (e.kind === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select></div><input data-lbe="' + i + '.keys" placeholder="' + E(T("关键词，用逗号隔开：议会，长老", "Keywords")) + '" value="' + E((e.keys || []).join("，")) + '"><textarea data-lbe="' + i + '.text" rows="3" maxlength="1500" placeholder="' + E(T("内容：写给 AI 看的设定，越具体越好", "Content for the AI")) + '">' + E(e.text) + '</textarea><div class="row sm"><label><input type="checkbox" data-lbe="' + i + '.always"' + (e.always ? " checked" : "") + "> " + T("常驻", "Always") + '</label><label><input type="checkbox" data-lbe="' + i + '.off"' + (e.off ? " checked" : "") + "> " + T("先关闭", "Off") + '</label><button data-lb256edel="' + i + '">' + T("删除这条", "Delete") + "</button></div></div>").join("")
+      + (b.entries || []).map((e, i) => '<div class="ent"><div class="row"><input data-lbe="' + i + '.t" maxlength="40" placeholder="' + E(T("条目名，例如：血族议会", "Entry title")) + '" value="' + E(e.t) + '"><select data-lbe="' + i + '.kind">' + KINDS().map(([k, l]) => '<option value="' + k + '"' + (e.kind === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select></div><input data-lbe="' + i + '.keys" placeholder="' + E(T("关键词，用逗号隔开：议会，长老", "Keywords")) + '" value="' + E((e.keys || []).join("，")) + '"><textarea data-lbe="' + i + '.text" rows="3" maxlength="1500" placeholder="' + E(T("内容：写给 AI 看的设定，越具体越好", "Content for the AI")) + '">' + E(e.text) + '</textarea><div class="row sm"><label><input type="checkbox" data-lbe="' + i + '.always"' + (e.always ? " checked" : "") + "> " + T("常驻", "Always") + '</label><label><input type="checkbox" data-lbe="' + i + '.off"' + (e.off ? " checked" : "") + "> " + T("先关闭", "Off") + '</label><button class="aie" data-lb256aie="' + i + '">✨ ' + T("AI 补全这条 · 💎", "AI fill · 💎") + PRICE_ENTRY + '</button><button data-lb256edel="' + i + '">' + T("删除这条", "Delete") + "</button></div></div>").join("")
       + '<button class="add" data-lb256eadd="1">＋ ' + T("加一个条目", "Add entry") + "</button>"
       + '<div class="acts"><button data-lb256save="1">' + T("保存草稿", "Save draft") + '</button><button class="pri" data-lb256save="pub">🚀 ' + T("保存并发布", "Save & publish") + "</button></div></div>");
   }
@@ -6827,6 +6828,68 @@
     const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
     inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { readEd(); const W = 480, H = 640, c = document.createElement("canvas"), r = Math.max(W / im.width, H / im.height); c.width = W; c.height = H; c.getContext("2d").drawImage(im, (W - im.width * r) / 2, (H - im.height * r) / 2, im.width * r, im.height * r); ED.cover = c.toDataURL("image/jpeg", 0.78); paintEd(); }; im.src = rd.result; }; rd.readAsDataURL(f); };
     inp.click();
+  }
+  /* ✨ AI 帮写：整本 / 单条 */
+  const refundX = n => { try { S.keys = (S.keys || 0) + n; save(); } catch (_) {} toastX(T("没写成功，💎" + n + " 已退回", "Failed — 💎" + n + " refunded")); };
+  const IDEAS = () => zh() ? ["纽约地下的吸血鬼世界：血族议会、猎人公会、只在夜里营业的酒吧", "修仙宗门扩展包：灵根、宗门大比、秘境、师徒规矩", "豪门生活扩展包：家族晚宴、继承权之争、私人飞机和管家", "校园恋爱玩法包：社团、考试周、文化祭、天台", "末日废土世界：辐射区、避难所、交易站和变异生物"] : ["Vampire New York: the Blood Council, hunters’ guild, a bar open only at night", "Cultivation sect pack: spirit roots, sect tournament, secret realms", "High-society pack: family dinners, inheritance fights, private jets", "Campus romance pack: clubs, exam week, school festival, the rooftop", "Post-apocalyptic wasteland: radiation zones, shelters, trading posts"];
+  function aiSheet() {
+    readEd();
+    try {
+      sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 帮你写世界书", "AI writes your world book") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("说说你想要什么样的世界、玩法或扩展包，越具体越好。AI 会写出书名、简介、标签和 8–12 个条目（设定、人物、地点、事件、规则，都配好关键词）。写完你还可以逐条改。", "Describe the world or pack you want; AI writes the title, intro, tags and 8–12 entries you can edit.") + "</p>"
+        + '<textarea id="lb256idea" rows="4" maxlength="600" placeholder="' + E(IDEAS()[0]) + '" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:inherit;font:inherit">' + E(ED.intro && !ED.entries.some(e => e.text) ? ED.intro : "") + "</textarea>"
+        + '<div class="row wrap" style="gap:6px">' + IDEAS().slice(0, 4).map(x => '<button class="chip" data-lb256idea="' + E(x) + '">' + E(x.split(/[：:]/)[0]) + "</button>").join("") + "</div>"
+        + (ED.entries.some(e => String(e.text || "").trim()) ? '<label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="lb256keep" checked> ' + T("保留我已经写的条目，AI 写的接在后面", "Keep my entries and append AI ones") + "</label>" : "")
+        + '<button class="btn btn-p btn-block" data-lb256aigo="1">✨ ' + T("开始写 · 💎", "Write it · 💎") + PRICE_BOOK + T("（约 30 秒）", " (~30s)") + "</button></div>");
+    } catch (_) {}
+  }
+  async function aiBook(btn) {
+    const box = btn.closest(".stack"), idea = String((box.querySelector("#lb256idea") || {}).value || "").trim(), keepOld = !!(box.querySelector("#lb256keep") || {}).checked;
+    if (idea.length < 4) return toastX(T("先写一句你的想法", "Describe your idea first"));
+    if (typeof ask !== "function") return toastX(T("现在连不上 AI，稍后再试", "AI unavailable"));
+    if (typeof spend === "function" && !spend(PRICE_BOOK, "event")) return;
+    btn.disabled = true; btn.textContent = T("✨ AI 正在写…（约 30 秒，别关）", "✨ Writing… (~30s)");
+    const cats = CATS().slice(1).map(x => x[0]).join("|");
+    let r = null;
+    try {
+      r = await ask("You are a skilled worldbuilder writing a WORLD BOOK (lorebook) for an AI interactive-romance story platform. A world book is NOT a story: it is a set of entries the AI storyteller reads when keywords come up in play, and it can be imported into any story."
+        + "\nTHE CREATOR'S IDEA: " + idea.slice(0, 600)
+        + (ED.title ? "\nTITLE SO FAR: " + ED.title : "") + (keepOld && ED.entries.length ? "\nENTRIES THE CREATOR ALREADY HAS (don't repeat them): " + ED.entries.filter(e => e.text).map(e => (e.t || "") + ": " + String(e.text).slice(0, 80)).join(" | ").slice(0, 1500) : "")
+        + "\nWrite 8-12 entries. Mix kinds: 1-2 'rule' entries marked always=true for the overall tone and core rules (keep these short); the rest triggered by keywords — places ('place'), characters ('char', fictional adults 21+, with look, personality, way of speaking, what they want), factions/terms/backstory ('lore'), and situations that can happen ('event'). Each entry 60-250 characters, concrete and usable by a storyteller, written as facts about the world (not a story). Each non-always entry gets 2-5 short keywords that players would naturally type (include synonyms). All original — no existing franchises or real people."
+        + "\nReturn ONLY JSON {\"title\":\"short evocative title with one emoji\",\"cat\":\"" + cats + "\",\"intro\":\"2-3 sentences: what this book adds and what stories it suits\",\"tags\":[\"3-5 short tags\"],\"entries\":[{\"t\":\"entry title\",\"kind\":\"lore|char|place|event|rule\",\"keys\":[\"keyword\"],\"text\":\"...\",\"always\":false}]} in " + (zh() ? "Simplified Chinese" : "English") + ".", { modelTier: "complex", timeout: 60000, maxTokens: 6000 });
+    } catch (_) {}
+    const ents = r && Array.isArray(r.entries) ? r.entries.filter(e => e && e.text).slice(0, 14) : [];
+    if (!ents.length) { btn.disabled = false; btn.textContent = T("再试一次", "Try again"); return refundX(PRICE_BOOK); }
+    const K = KINDS().map(x => x[0]), C2 = CATS().slice(1).map(x => x[0]);
+    const mapped = ents.map(e => ({ t: String(e.t || "").slice(0, 40), kind: K.includes(e.kind) ? e.kind : "lore", keys: (Array.isArray(e.keys) ? e.keys : []).map(k => String(k).slice(0, 24)).filter(Boolean).slice(0, 8), text: String(e.text).slice(0, 1500), always: !!e.always }));
+    ED.entries = keepOld ? ED.entries.filter(e => String(e.text || "").trim()).concat(mapped) : mapped;
+    if (!String(ED.title || "").trim() && r.title) ED.title = String(r.title).slice(0, 60);
+    if (!String(ED.intro || "").trim() && r.intro) ED.intro = String(r.intro).slice(0, 800);
+    if (!(ED.tags || []).length && Array.isArray(r.tags)) ED.tags = r.tags.map(x => String(x).slice(0, 16)).filter(Boolean).slice(0, 6);
+    if (r.cat && C2.includes(r.cat) && (!ED.id || ED.cat === "world")) ED.cat = r.cat;
+    try { closeSheet(); } catch (_) {}
+    paintEd(); toastX(T("写好了 " + mapped.length + " 条，看看哪里要改，满意就保存或发布", mapped.length + " entries written — edit, then save"));
+    try { track && track("lore_ai_book", { n: mapped.length }); } catch (_) {}
+  }
+  async function aiEntry(i, btn) {
+    readEd(); const e = ED.entries[i]; if (!e) return;
+    if (!String(e.t || "").trim() && !(e.keys || []).length && !String(e.text || "").trim()) return toastX(T("先写个条目名或几个字，AI 才知道要补什么", "Write a title or a few words first"));
+    if (typeof ask !== "function") return toastX(T("现在连不上 AI，稍后再试", "AI unavailable"));
+    if (typeof spend === "function" && !spend(PRICE_ENTRY, "event")) return;
+    btn.disabled = true; btn.textContent = T("✨ 写…", "✨ …");
+    let r = null;
+    try {
+      r = await ask("You help a creator write ONE entry of a world book (lorebook) for an AI interactive-romance story platform. The AI storyteller reads this entry when its keywords come up."
+        + "\nWORLD BOOK: " + (ED.title || "(untitled)") + (ED.intro ? " — " + String(ED.intro).slice(0, 300) : "")
+        + "\nOTHER ENTRIES: " + ED.entries.filter((x, j) => j !== i && x.t).map(x => x.t).join(", ").slice(0, 600)
+        + "\nTHIS ENTRY — kind: " + e.kind + "; title: " + (e.t || "(none)") + "; keywords: " + ((e.keys || []).join(", ") || "(none)") + "; draft: " + (String(e.text || "").slice(0, 600) || "(empty)")
+        + "\nWrite or improve it: 80-250 characters, concrete facts usable by a storyteller (characters are fictional adults 21+). Keep anything the creator already wrote. Original content only."
+        + "\nReturn ONLY JSON {\"t\":\"title\",\"keys\":[\"2-5 keywords players would type\"],\"text\":\"...\"} in " + (zh() ? "Simplified Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+    } catch (_) {}
+    if (!r || !r.text) { btn.disabled = false; btn.textContent = T("再试一次", "Retry"); return refundX(PRICE_ENTRY); }
+    if (!String(e.t || "").trim() && r.t) e.t = String(r.t).slice(0, 40);
+    if (!(e.keys || []).length && Array.isArray(r.keys)) e.keys = r.keys.map(k => String(k).slice(0, 24)).filter(Boolean).slice(0, 8);
+    e.text = String(r.text).slice(0, 1500);
+    paintEd();
   }
   /* 选存档导入 */
   function chooseSave(book) {
@@ -6921,6 +6984,8 @@
     if ((x = t.closest("[data-lb256to]"))) { e.preventDefault(); e.stopPropagation(); const th = S.threads[x.dataset.lb256to]; if (importInto(th, BOOK)) { try { closeSheet(); } catch (_) {} toastX(T("已导入到「", "Imported into “") + (th.title || "") + T("」", "”")); } return; }
     if ((x = t.closest("[data-lb256who]")) || (x = t.closest("[data-lb256g]"))) { e.preventDefault(); x.parentNode.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b === x)); return; }
     if ((x = t.closest("[data-lb256go]"))) { e.preventDefault(); e.stopPropagation(); enterGo(x); return; }
+    if ((x = t.closest("[data-lb256idea]"))) { e.preventDefault(); const ta = document.getElementById("lb256idea"); if (ta) ta.value = x.dataset.lb256idea; return; }
+    if ((x = t.closest("[data-lb256aigo]"))) { e.preventDefault(); e.stopPropagation(); aiBook(x); return; }
     const d = t.closest("#lb256"); if (!d) return;
     if (t.closest("[data-lb256x]")) { close(); return; }
     if ((x = t.closest("[data-lb256tab]"))) { V.tab = x.dataset.lb256tab; home(); return; }
@@ -6932,6 +6997,8 @@
     if (t.closest("[data-lb256edit]")) { edit(BOOK); return; }
     if (t.closest("[data-lb256edx]")) { if (ED && ED.id) detail(ED.id); else home(); return; }
     if (t.closest("[data-lb256cv]")) { cover(); return; }
+    if (t.closest("[data-lb256ai]")) { aiSheet(); return; }
+    if ((x = t.closest("[data-lb256aie]"))) { aiEntry(+x.dataset.lb256aie, x); return; }
     if (t.closest("[data-lb256eadd]")) { readEd(); ED.entries.push({ t: "", kind: "lore", keys: [], text: "", always: false }); paintEd(); const ents = document.querySelectorAll("#lb256 .ent"); if (ents.length) ents[ents.length - 1].scrollIntoView({ block: "center" }); return; }
     if ((x = t.closest("[data-lb256edel]"))) { readEd(); ED.entries.splice(+x.dataset.lb256edel, 1); paintEd(); return; }
     if ((x = t.closest("[data-lb256save]"))) { saveEd(x.dataset.lb256save === "pub"); return; }
@@ -6969,6 +7036,8 @@
     + "#lb256 .cvb{flex:0 0 96px;height:128px;border-radius:10px;border:1px dashed rgba(240,183,126,.5);background:#1b1722 center/cover;color:#F0B77E;font-size:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}#lb256 .cvb small{font-size:11px;opacity:.7}"
     + "#lb256 .tip{margin:4px 0;font-size:12px;line-height:1.65;opacity:.65}#lb256 .ent{border:1px solid var(--line,#2A2531);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--panel,#16141C)}"
     + "#lb256 .ent .row select{flex:0 0 96px}#lb256 .ent .sm{align-items:center;font-size:12.5px;gap:14px}#lb256 .ent .sm button{margin-left:auto;background:none;border:0;color:inherit;opacity:.55}"
+    + "#lb256 .aib{border:1px solid rgba(240,183,126,.6);background:linear-gradient(120deg,rgba(240,183,126,.16),rgba(238,111,151,.12));color:#F2D29A;border-radius:12px;padding:12px;font-size:14px;font-weight:600;text-align:left}"
+    + "#lb256 .ent .sm .aie{margin-left:auto;opacity:1;color:#F0B77E}#lb256 .ent .sm .aie+button{margin-left:0}"
     + "#lb256 .add{border:1px dashed var(--line,#2A2531);background:none;color:inherit;border-radius:12px;padding:10px}"
     + ".lb256hb{background:none;border:1px solid rgba(240,183,126,.45);color:#F0B77E;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none;position:relative}.lb256hb sup{font-size:10px;margin-left:2px}";
   document.head.appendChild(st);
