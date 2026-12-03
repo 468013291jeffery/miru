@@ -7363,14 +7363,15 @@
 
 /* ===== 2026-12-03 文游模式（wy262）=====
    老板 / 创作者反馈：别家（传统文游）一次一大段，旁白和台词穿插着看很过瘾；我们一句一个气泡，沉浸感差。
-   ⇒ 新增「📜 文游模式」（默认开）：同一轮里 AI 出的旁白、动作、各角色台词连成一整张半透明长卷——
+   ⇒ 新增「📜 文游模式」（2026-12-04 起默认关）：同一轮里 AI 出的旁白、动作、各角色台词连成一整张半透明长卷——
      旁白是正常字，台词加粗带引号，多人时台词前面小字标名字；头像和每条下面的小按钮收起来，只在这一轮最后一段显示。
      玩家自己的话照旧是右边的气泡，所以一轮一轮分得清。顶栏「📜 / 💬」随时切回原来的气泡样式。只改显示，不改内容和存档。 */
 (function () {
   "use strict";
   const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
-  const KEY = "miru_wy262";
-  let on = true; try { on = localStorage.getItem(KEY) !== "0"; } catch (_) {}
+  /* 2026-12-04 老板：普通版本远远不如以前好看 ⇒ 默认改回原来的气泡样式；文游模式要在顶栏 💬/📜 自己打开（换了新键，所有人先回到气泡） */
+  const KEY = "miru_wy262b";
+  let on = false; try { on = localStorage.getItem(KEY) === "1"; } catch (_) {}
   const apply = () => { document.body.classList.toggle("wy262", on); const b = document.querySelector(".wy262b"); if (b) { b.textContent = on ? "📜" : "💬"; b.title = on ? (zh() ? "文游模式（点一下换成气泡）" : "Novel mode") : (zh() ? "气泡模式（点一下换成文游长卷）" : "Bubble mode"); } };
   function btn() {
     try {
