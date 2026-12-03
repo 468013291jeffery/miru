@@ -13,7 +13,7 @@ const LEVELS = [
   { lv: 4, icon: '🔥', zh: '人气创作者', en: 'Rising creator', xp: 6000, need: { featured: 1 }, perks: { zh: ['作品审核优先处理', 'AI 对话分成提高到 7%'], en: ['Priority review', 'AI chat share up to 7%'] } },
   { lv: 5, icon: '💎', zh: '优质创作者', en: 'Quality creator', xp: 20000, need: { followers: 100 }, perks: { zh: ['优先进入「创作者精选」候选'], en: ['Priority for Creator Picks'] } },
   { lv: 6, icon: '🏅', zh: '金牌创作者', en: 'Gold creator', xp: 60000, need: { featured: 3 }, perks: { zh: ['每月 1 次首页推荐位（运营排期）', 'AI 对话分成提高到 10%'], en: ['One homepage feature slot per month', 'AI chat share up to 10%'] } },
-  { lv: 7, icon: '👑', zh: '王牌创作者', en: 'Top creator', xp: 150000, need: { followers: 1000 }, perks: { zh: ['运营一对一对接', '可受邀签约 / 参与官方合作剧'], en: ['Dedicated partner manager', 'Invitations to sign / co-create official stories'] } },
+  { lv: 7, icon: '👑', zh: '王牌创作者', en: 'Top creator', xp: 150000, need: { followers: 1000 }, perks: { zh: ['运营一对一对接', '可受邀签约 / 参与官方合作剧', 'AI 对话分成提高到 15%'], en: ['Dedicated partner manager', 'Invitations to sign / co-create official stories', 'AI chat share up to 15%'] } },
   { lv: 8, icon: '🌟', zh: '殿堂创作者', en: 'Hall of Fame creator', xp: 400000, need: { manual: true }, perks: { zh: ['年度荣誉榜'], en: ['Annual Hall of Fame'] } },
 ];
 const RULES = { live: 50, liveCap: 20, featured: 500, reader: 2, legacyPlay: 1, like: 10, follower: 30 };
