@@ -40335,6 +40335,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* ---- ② 作品页：评分 + 评论 ---- */
   async function social(id) {
     try {
+      if (/^cw\d/.test(String(id || ""))) return; /* 自己做的本地作品（没发布）不显示评分评论 */
       const box = document.querySelector("#s-story .scroll"); if (!box || box.querySelector(".s255so")) return;
       let aid = ""; try { const w = typeof wd === "function" ? wd(id) : null; aid = (w && (w.author_id || (w.pack && w.pack.meta && w.pack.meta.author_id))) || ""; } catch (_) {}
       box.insertAdjacentHTML("beforeend", '<div class="s255so" data-wid="' + E(id) + '">' + (aid && aid !== "miru" ? '<button class="au" data-au240="' + E(aid) + '">👤 ' + T("作者主页 · 关注作者", "Author page · Follow") + " ›</button>" : "") + '<div class="sec"><b>⭐ ' + T("评分", "Rating") + '</b><span class="avg">…</span></div><div class="stars">' + [1, 2, 3, 4, 5].map(i => '<button data-s255rate="' + i + '">★</button>').join("") + '<small class="mine"></small></div>'
@@ -40356,12 +40357,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const cs = (r && r.comments) || []; n.textContent = r && r.n ? r.n + T(" 条", "") : "";
     l.innerHTML = cs.length ? cs.map(cmHTML).join("") : '<p class="faint">' + T("还没有评论，说第一句吧", "No comments yet") + "</p>";
   }
+  /* 失败时带上原因，方便排查（2026-12-04） */
+  const why = r => { const m = String((r && r.j && r.j.error) || ""); if (/unknown work/.test(m)) return T("（作品还没发布或已下架）", " (not published)"); if (r && r.status === 403) return T("（账号暂时不能发言）", " (account restricted)"); return r && r.status ? "（" + r.status + (m ? " " + m.slice(0, 40) : "") + "）" : T("（网络问题）", " (network)"); };
   const needLogin = r => { if (r && r.status === 401) { toastX(T("请先登录账号", "Please sign in first")); return true; } return false; };
   window.addEventListener("click", async e => {
     const t = e.target; if (!t.closest) return; let x;
     const so = t.closest(".s255so"); if (!so) return; const id = so.dataset.wid;
-    if ((x = t.closest("[data-s255rate]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "rate", wid: id, stars: +x.dataset.s255rate } }); if (needLogin(r)) return; if (r && r.ok) { paintRate(so, r.j); toastX(T("谢谢评分", "Thanks for rating")); } else toastX(T("这部作品暂时不能评分", "Rating unavailable")); return; }
-    if (t.closest("[data-s255send]")) { e.preventDefault(); const inp = so.querySelector(".cin input"), text = String(inp.value || "").trim(); if (!text) return; const r = await capi("/social", { json: { op: "comment", wid: id, text } }); if (needLogin(r)) return; if (r && r.ok && r.j.comment) { inp.value = ""; const l = so.querySelector(".cl"); if (l.querySelector("p.faint")) l.innerHTML = ""; l.insertAdjacentHTML("afterbegin", cmHTML(r.j.comment)); } else toastX(r && r.status === 429 ? T("今天评论太多了，明天再来", "Too many comments today") : T("发送失败", "Failed to send")); return; }
+    if ((x = t.closest("[data-s255rate]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "rate", wid: id, stars: +x.dataset.s255rate } }); if (needLogin(r)) return; if (r && r.ok) { paintRate(so, r.j); toastX(T("谢谢评分", "Thanks for rating")); } else toastX(T("这部作品暂时不能评分", "Rating unavailable") + why(r)); return; }
+    if (t.closest("[data-s255send]")) { e.preventDefault(); const inp = so.querySelector(".cin input"), text = String(inp.value || "").trim(); if (!text) return; const r = await capi("/social", { json: { op: "comment", wid: id, text } }); if (needLogin(r)) return; if (r && r.ok && r.j.comment) { inp.value = ""; const l = so.querySelector(".cl"); if (l.querySelector("p.faint")) l.innerHTML = ""; l.insertAdjacentHTML("afterbegin", cmHTML(r.j.comment)); } else toastX(r && r.status === 429 ? T("今天评论太多了，明天再来", "Too many comments today") : T("发送失败", "Failed to send") + why(r)); return; }
     if ((x = t.closest("[data-s255del]"))) { e.preventDefault(); const r = await capi("/social", { json: { op: "uncomment", cid: x.dataset.s255del } }); if (r && r.ok) { const c = x.closest(".c"); if (c) c.remove(); } return; }
   }, true);
   if (typeof storyPage === "function") {
