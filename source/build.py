@@ -297,7 +297,9 @@ def _externalize(html):
     j = page.find('<meta charset="utf-8">')
     if j >= 0:
         j += len('<meta charset="utf-8">')
-        page = page[:j] + "\n" + BOOT_CSS + "\n" + BOOT_PRELOAD + '\n<script>try{fetch("/' + name + '").catch(function(){})}catch(e){}</script>' + page[j:]
+        # 2026-12-04 专业版卡死排查：?prodiag=2 时最先装上「谁卡住了主线程」记录（src/pd2_inline.js，不带参数时什么都不做）
+        _pd2 = '<script>' + open(os.path.join(HERE, "src", "pd2_inline.js"), encoding="utf8").read().strip() + '</script>'
+        page = page[:j] + "\n" + _pd2 + "\n" + BOOT_CSS + "\n" + BOOT_PRELOAD + '\n<script>try{fetch("/' + name + '").catch(function(){})}catch(e){}</script>' + page[j:]
     # 2026-11-28 顶部细加载条：页面里的 AdSense 脚本和 Google 字体在国内经常连不上，会一直挂着，
     # 页面迟迟算不上「加载完成」，浏览器 / App 外壳顶部的加载进度条就一直停在 80% 左右。
     # 改成整页加载完以后再拉（AdSense 晚 2 秒）；站点验证靠 <meta name="google-adsense-account">，不受影响。
