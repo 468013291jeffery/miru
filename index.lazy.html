@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="1c9280307b42 2026-12-03T20:41Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="96d4a6df4fdf 2026-12-03T20:44Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -23350,7 +23350,10 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     } catch (e) {
       const m = String((e && e.name) || "") + " " + String((e && e.message) || e);
       try { if (typeof track === "function") track("play_fail", { sku: sku, m: m.slice(0, 180), dgs: "getDigitalGoodsService" in window }); } catch (e0) { console.debug("[play]", e0); }
-      if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      /* 2026-12-04 用户视频：点了礼包，Google 付款页一闪就没了（RESULT_CANCELED），弹窗还挡着回不去。
+         ⇒ 收起充值弹窗回到原来的页面；Google 自己关掉付款页时说清楚可能的原因（不是玩家点的取消）。 */
+      if (/RESULT_CANCELED/.test(m)) { try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "Google Play 没有完成这笔付款，没有扣费。请确认手机上的 Play 商店已登录、付款方式可用，稍后再试" : "Google Play didn't complete the payment — you weren't charged. Check that the Play Store is signed in with a working payment method, then try again", 6000); }
+      else if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
       else if (/show-timeout/.test(m)) toast(zh() ? "Google Play 付款窗口没有打开。请确认 App 是从 Google Play 商店安装的、Play 商店已登录，然后重新打开 App 再试" : "Google Play checkout didn't open. Make sure the app was installed from Google Play and you're signed in to the Play Store, then reopen the app and try again", 6000);
       else if (/no-dgs/.test(m)) toast(zh() ? "请从 Google Play 安装的 MIRU App 里充值" : "Please top up in the MIRU app installed from Google Play");
       else { console.warn("[play] buy", e); toast(zh() ? "这次没有付款成功，没有扣费。请确认手机上的 Google Play 商店已登录、可以正常付款后再试" : "The purchase didn't go through — you weren't charged. Check that Google Play is signed in and can take payments, then try again"); }
@@ -43850,6 +43853,34 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try { capi("/events", { json: { events: [{ name: "prodiag", props: rep }] } }); } catch (_) {}
     }, 25000);
   }, 8000);
+})();
+
+
+/* ===== 2026-12-04 返回键关闭弹窗（back268）=====
+   用户反馈（安卓 App）：充值弹窗打开后付款失败，按返回键退不出来 / 直接退出了 App。
+   ⇒ 打开任何底部弹窗时记一条浏览历史，按手机返回键（或浏览器后退）先关掉弹窗，而不是离开页面。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function" || typeof closeSheet !== "function") return;
+  const S0 = sheet, C0 = closeSheet;
+  let pushed = false, inner = false, skip = 0;
+  try {
+    sheet = function () {
+      inner = true; let r; try { r = S0.apply(this, arguments); } finally { inner = false; }
+      if (!pushed && document.querySelector(".sheet")) { try { history.pushState(Object.assign({}, history.state || {}, { sh268: 1 }), ""); pushed = true; } catch (_) {} }
+      return r;
+    };
+    closeSheet = function () {
+      const r = C0.apply(this, arguments);
+      if (!inner && pushed && !document.querySelector(".sheet")) { pushed = false; try { if (history.state && history.state.sh268) { skip++; history.back(); } } catch (_) {} }
+      return r;
+    };
+    window.sheet = sheet; window.closeSheet = closeSheet;
+  } catch (_) { return; }
+  window.addEventListener("popstate", () => {
+    if (skip) { skip--; return; }
+    if (pushed) { pushed = false; if (document.querySelector(".sheet")) { try { C0(); } catch (_) {} } }
+  });
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
