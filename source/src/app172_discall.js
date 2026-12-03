@@ -7576,7 +7576,7 @@
       return '<div class="narration">' + E(l) + "</div>";
     }).join("");
   }
-  function myWorlds() { try { const W = (S.mine && S.mine.worlds) || {}; return Object.keys(W).map(id => Object.assign({ _id: id }, W[id])).filter(w => w && !w.official); } catch (_) { return []; } }
+  function myWorlds() { try { const W = (S.mine && S.mine.worlds) || {}; return Object.keys(W).map(id => Object.assign({ _id: id }, W[id])).filter(w => w && !w.official && !w.community); } catch (_) { return []; } } /* 只列自己做的（装来玩的社区 / 官方作品不算） */
   function studio(wid) {
     const L = myWorlds(); if (!L.length) { try { toast(T("先做一部自己的作品，再来给它做美化", "Make a story first")); } catch (_) {} return; }
     const w0 = (wid && L.find(w => w._id === wid || w.id === wid)) || L[0];
@@ -7624,7 +7624,7 @@
     + ".m-sk263 .options{display:flex;flex-direction:column;gap:6px}.m-sk263 .option{font:inherit;color:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,26,.75)}"
     + ".m-sk263 .sk263:not(.t-status):not(.options){padding:10px 14px;background:rgba(20,16,26,.78);border:1px solid rgba(255,255,255,.1);line-height:1.8}.m-sk263 .name{display:block;font-size:11.5px;opacity:.75;font-weight:700}.m-sk263 .sep{opacity:.4;font-style:normal}"
     + "#sk263p{position:fixed;inset:0;z-index:8400;overflow:auto;background:#0d0b12;color:#F1ECF3}#sk263p .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:#0d0b12;border-bottom:1px solid rgba(255,255,255,.07)}"
-    + "#sk263p .top b{flex:1;font-size:17px}#sk263p .top button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;min-width:34px;height:34px;padding:0 12px}#sk263p .top .sv{background:linear-gradient(140deg,#8b5cff,#ff7fb0);border:0;font-weight:700}"
+    + "#sk263p .top b{flex:1;font-size:17px}#sk263p .top button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;min-width:34px;height:34px;padding:0 12px}#sk263p .top .sv{background:linear-gradient(140deg,#8b5cff,#ff7fb0);border:0;font-weight:700;flex:none;width:auto!important}#sk263p .top button{flex:none;width:auto!important}"
     + "#sk263p .wrap{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 16px 40px}@media(min-width:760px){#sk263p .wrap{grid-template-columns:1fr 1fr}#sk263p .pv{position:sticky;top:70px;align-self:start}}"
     + "#sk263p label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-bottom:12px}#sk263p label small{font-weight:400;opacity:.5;font-family:ui-monospace,monospace;font-size:11px}#sk263p label.on{flex-direction:row;align-items:center;font-weight:500}"
     + "#sk263p textarea,#sk263p select{width:100%;background:#16131d;color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px;font:13px/1.55 ui-monospace,Menlo,monospace}#sk263p select{font-family:inherit;font-size:14px}"
@@ -7719,7 +7719,7 @@
     if (box) box.innerHTML = made.map(([to, id, g, n]) => "✅ " + LNAME[to] + (g < n ? T("（" + (n - g) + " 段没翻好，保留原文）", " (" + (n - g) + " parts kept original)") : "")).join("<br>") + "<br><small>" + T("译本已放进「我的作品」，检查后可以单独发布", "Copies are in My works — review, then publish") + "</small>";
     try { if (typeof renderCreate === "function" && document.querySelector(".cre172")) renderCreate(); } catch (_) {}
   }
-  function myWorlds() { try { const W = (S.mine && S.mine.worlds) || {}; return Object.keys(W).filter(id => W[id] && !W[id].official && !W[id].tr264From).map(id => [id, (typeof Lz === "function" ? Lz(W[id].title) : W[id].title) || id]); } catch (_) { return []; } }
+  function myWorlds() { try { const W = (S.mine && S.mine.worlds) || {}; return Object.keys(W).filter(id => W[id] && !W[id].official && !W[id].community && !W[id].tr264From).map(id => [id, (typeof Lz === "function" ? Lz(W[id].title) : W[id].title) || id]); } catch (_) { return []; } }
   function open(wid) {
     const L = myWorlds(); if (!L.length) { try { toast(T("先做一部自己的作品", "Make a story first")); } catch (_) {} return; }
     const w0 = wid && L.find(x => x[0] === wid) ? wid : L[0][0];
