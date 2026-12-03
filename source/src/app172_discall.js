@@ -7414,7 +7414,7 @@
     d.innerHTML = '<div class="hero"><div class="bar"><button data-au262x="1">‹</button><span class="wal" data-au262w="1">💎 <b>' + (S.keys || 0) + '</b><em>＋</em></span></div></div>'
       + '<div class="me"><div class="av">' + E(String(name).trim().charAt(0).toUpperCase() || "M") + '</div><div class="nm"><b>' + E(name) + '</b><span class="lv"></span></div><div class="sub">' + T("MIRU 创作者 · 作者中心", "MIRU creator · Creator Center") + "</div>"
       + '<div class="stats"><span>' + T("正在读取…", "Loading…") + "</span></div>"
-      + '<div class="pills"><button data-au262w="1">💎 ' + T("钱包", "Wallet") + '</button><button data-au262go="me">👤 ' + T("我的主页", "My page") + '</button><button data-au262go="fl">⭐ ' + T("我关注的", "Following") + '</button><button data-au262go="tr">🌐 ' + T("一键翻译", "Translate") + '</button><button data-au262go="new">✨ ' + T("新建", "Create") + "</button></div>"
+      + '<div class="pills"><button data-au262w="1">💎 ' + T("钱包", "Wallet") + '</button><button data-au262go="me">👤 ' + T("我的主页", "My page") + '</button><button data-au262go="fl">⭐ ' + T("我关注的", "Following") + '</button><button data-fr265g="1">🖼 ' + T("头像框", "Frames") + '</button><button data-au262go="tr">🌐 ' + T("一键翻译", "Translate") + '</button><button data-au262go="new">✨ ' + T("新建", "Create") + "</button></div>"
       + "</div>"
       + '<div class="tabs">' + [["pub", T("已发布", "Published")], ["mine", T("我的作品", "My works")], ["lore", T("世界书", "World books")], ["char", T("角色卡", "Characters")]].map(([k, l]) => '<button data-au262tab="' + k + '">' + l + "</button>").join("") + "</div>"
       + '<div class="pane" data-k="pub"></div><div class="pane" data-k="mine"></div>'
@@ -7822,7 +7822,9 @@
     if (t.closest("[data-tr264open]")) { e.preventDefault(); e.stopPropagation(); open(t.closest("[data-tr264open]").dataset.tr264open || null); }
   }, true);
   /* 发布译本时，标成译本的语言（发现页按语言推） */
-  if (typeof workPayload === "function") { const P0 = workPayload; workPayload = function (wid) { const p = P0.apply(this, arguments); try { const w = wd(wid); if (p && w && w.lang264) p.lang = w.lang264; } catch (_) {} return p; }; }
+  /* 二创拆分：发布二创时把原作的社区作品编号写进作品包（world.remixOrigin），服务器按它把分成 70 / 30 拆给二创作者和原作者 */
+  if (typeof workPayload === "function") { const P0 = workPayload; workPayload = function (wid) { const p = P0.apply(this, arguments); try { const w = wd(wid); if (p && w && w.lang264) p.lang = w.lang264;
+    if (p && w && w.remixOf && p.pack && p.pack.world) { const o = wd(w.remixOf); const oid = (o && (o.community || o.cloudId)) || (/^w_/.test(String(w.remixOf)) ? w.remixOf : null); if (oid && oid !== w.cloudId) p.pack.world.remixOrigin = String(oid).slice(0, 80); } } catch (_) {} return p; }; }
   const st = document.createElement("style");
   st.textContent = ".tr264 h3{margin:2px 0 10px;font-size:17px}.tr264 label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}.tr264 select{background:#16131d;color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px;font-size:14px}"
     + ".tr264 .lb{font-size:12.5px;opacity:.65;margin:12px 2px 6px}.tr264 .ls{display:flex;flex-wrap:wrap;gap:8px}.tr264 .ck{flex-direction:row;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);font-weight:500}"
@@ -7870,7 +7872,37 @@
   const st2 = document.createElement("style");
   st2.textContent = "#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
   document.head.appendChild(st2);
-  window.FR265 = { av, me };
+  /* 老板：不同等级的头像框能不能预览给用户 ⇒ 点作者中心的头像（或「🖼 头像框」按钮）弹出一张卡：六档头像框全部展示，
+     标出我现在是哪一档、离下一档还差多少钻石；下面是创作者徽章一览。 */
+  const BADGES = [["🌱", "新人", "New"], ["✏️", "见习", "Apprentice"], ["⭐", "潜力", "Promising"], ["🔥", "人气", "Rising"], ["💎", "优质", "Quality"], ["🏅", "金牌", "Gold"], ["👑", "王牌", "Top"], ["🌟", "殿堂", "Hall of Fame"]];
+  async function gallery() {
+    const zh = () => (typeof CL === "function" ? CL() === "zh" : true), T = (x, y) => zh() ? x : y;
+    const b = (await me()) || { v: 0, c: 0 }; const steps = b.steps || [16, 100, 300, 800, 2000, 5000];
+    const p = (typeof persona === "function" && persona()) || {}; const nm = p.name || "M";
+    const NM_EN = ["", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend"];
+    const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci }, 54) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
+    const next = b.v < 6 ? steps[b.v] : null;
+    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。V4 起头像框带流光，V6 传说名字也会变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
+      + '<div class="now">' + av(nm, b, 64) + "<div><b>" + (b.v ? "V" + b.v + " " + (zh() ? NAMES[b.v] : NM_EN[b.v]) : T("还没有头像框", "No frame yet")) + "</b><small>" + (next ? T("累计充值到 " + next + " 💎 就升到 V" + (b.v + 1), "Reach " + next + " 💎 total for V" + (b.v + 1)) : T("已经是最高等级", "Top level reached")) + "</small></div></div>"
+      + '<div class="grid">' + cells + "</div>"
+      + "<h4>" + T("创作者徽章（显示在头像右下角）", "Creator badges (bottom-right of the avatar)") + '</h4><div class="bd">' + BADGES.map((x, i) => '<span class="' + (b.c === i + 1 ? "me" : "") + '"><i>' + x[0] + "</i>Lv" + (i + 1) + " " + (zh() ? x[1] : x[2]) + "</span>").join("") + "</div>"
+      + '<p class="lead">' + T("创作者等级看作品的读者、点赞、粉丝和精选，在作者中心的等级徽章里能看到升级条件。", "Creator level comes from readers, likes, followers and features.") + "</p>"
+      + '<button class="go" data-fr265pay="1">💎 ' + T("去充值", "Get gems") + "</button></div>");
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.closest("#au262p .av, [data-fr265g]")) { e.preventDefault(); e.stopPropagation(); gallery(); return; }
+    if (t.closest("[data-fr265pay]")) { e.preventDefault(); try { closeSheet(); paySheet(); } catch (_) {} }
+  }, true);
+  const st3 = document.createElement("style");
+  st3.textContent = ".fr265g h3{margin:2px 0 6px;font-size:17px}.fr265g h4{margin:16px 0 8px;font-size:14px}.fr265g .lead{font-size:12.5px;opacity:.65;line-height:1.6;margin:0 0 10px}"
+    + ".fr265g .now{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:14px}.fr265g .now b{display:block;font-size:16px}.fr265g .now small{display:block;font-size:12px;opacity:.65;margin-top:2px}"
+    + ".fr265g .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
+    + ".fr265g .c.got{opacity:1}.fr265g .c.me{border-color:#e8b98a;background:rgba(232,185,138,.1);opacity:1}.fr265g .c .fr265{margin:0}.fr265g .c b{font-size:13px}.fr265g .c small{font-size:11px;opacity:.6}"
+    + ".fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
+    + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
+  document.head.appendChild(st3);
+  window.FR265 = { av, me, gallery };
 })();
 
 
