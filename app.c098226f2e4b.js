@@ -39107,6 +39107,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         + '<div class="row"><button class="b' + (std ? " p" : "") + '" data-g246sample="1">' + (std ? "✓ " : "") + T("MIRU 标准界面（推荐）", "MIRU standard UI") + '</button><button class="b' + (!std ? " p" : "") + '" data-g249aiui="1">✨ ' + T("AI 帮我设计界面", "AI designs a UI") + "</button></div>")
       + '<div class="box"><b>' + T("当前界面", "Current UI") + '</b><div class="tip" style="margin:0">' + status + '</div><div class="row"><button class="b" data-g246prev="1">👁 ' + T("试玩看看", "Preview") + "</button>" + (g.html ? '<button class="b" data-g249aiui="1">✨ ' + T("让 AI 改一改", "Ask AI to change it") + "</button>" : "") + "</div></div>"
       + '<details class="box" style="display:block"><summary style="cursor:pointer"><b>🛠 ' + T("开发者选项（会写代码才需要）", "Developer options (coders only)") + '</b></summary><p class="tip" style="margin:8px 0">' + T("自己用 HTML / JavaScript 写游戏，上传单个 .html 或打包好的 .zip（≤ 900KB）。也可以复制 SDK 文档给 Claude / ChatGPT 帮你写。", "Upload your own HTML/ZIP game, or copy the SDK doc for an AI coding assistant.") + "</p>"
+        + '<div class="row"><button class="b p" data-g266live="1">💻 ' + T("在线写代码 · 实时预览", "Code editor · live preview") + '</button></div>'
         + '<div class="row"><button class="b" data-g246up="1">⬆ ' + T("上传 .html / .zip", "Upload .html / .zip") + '</button><button class="b" data-g246doc="1">📋 ' + T("复制 SDK 文档", "Copy SDK doc") + "</button></div>"
         + '<p class="tip" style="margin:10px 0 4px"><b>' + T("场景设定（sceneKey）", "Scenes (sceneKey)") + "</b> · " + T("游戏调用 AI 时传 sceneKey，带上对应设定", "Pass sceneKey to include a setting") + "</p>"
         + sc.map((x, i) => '<div class="box"><div class="row">' + inp("game.scenes." + i + ".key", x.key, T("场景 key，例如 dm / live", "key, e.g. dm")) + '<button class="b d sm" data-del="game.scenes.' + i + '">' + T("删除", "Delete") + "</button></div>" + ta("game.scenes." + i + ".text", x.text, T("这个场景下 AI 要遵守的设定", "Setting for this scene")) + "</div>").join("")
@@ -39196,10 +39197,71 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     ].join("\n");
   }
 
+  /* ---- 2026-12-04 在线写代码 · 实时预览（g266）----
+     老板：游戏「开发者选项」里要能边写代码边看页面效果，不用每次上传 / 保存。
+     ⇒ 开发者选项里「💻 在线写代码」：左边（手机在上面）是代码，右边是实时预览，停手 0.5 秒自动刷新；
+       预览里有一个模拟的 miru SDK（对话会回一句示例文字、状态读写在内存里），方便调界面；真正的 AI 对话在「试玩看看」里。
+       「保存为游戏界面」才会替换作品当前的界面；没保存就关掉会提醒。可以从当前界面、空白模板开始，也能一键复制 SDK 文档。 */
+  const MOCK = "<scr" + "ipt>(function(){var st={world:{time:'夜晚',location:'预览场景'},player:{name:'玩家'},custom:{},save:{},memory:'',inv:{},chars:[{name:'示例角色',intro:'预览里的角色'}]};"
+    + "var ok=function(v){return function(){return Promise.resolve(v===undefined?{}:(typeof v==='function'?v.apply(null,arguments):v));};};"
+    + "window.miru={chat:{send:ok(function(o){return {id:Date.now(),content:'（预览模式：这里会是 AI 对「'+((o&&o.message)||'')+'」的回复。真实对话请在「试玩看看」里测试）',changes:['好感 10→12'],delta:{},options:['继续','离开']};}),generate:ok({content:'（预览：AI 接着演的内容）'}),once:ok({content:'（预览：一次性生成）',data:{}}),save:ok({}),messages:ok([]),edit:ok({}),delete:ok({}),retry:ok({content:'（预览：重新生成）'}),rollback:ok({})},"
+    + "world:{get:ok(function(){return st.world;}),update:ok(function(o){Object.assign(st.world,o||{});return st.world;})},"
+    + "player:{get:ok(function(){return st.player;}),update:ok(function(o){Object.assign(st.player,o||{});return st.player;}),state:{get:ok({}),update:ok({}),remove:ok({}),removeGroup:ok({})}},"
+    + "characters:{list:ok(function(){return st.chars;}),get:ok(function(n){return st.chars[0];}),create:ok({}),update:ok({}),remove:ok({}),state:{get:ok({}),update:ok({})}},"
+    + "relationships:{list:ok([]),set:ok({}),remove:ok({})},inventory:{list:ok(function(){return st.inv;}),add:ok({}),remove:ok({})},"
+    + "custom:{get:ok(function(k){return k?st.custom[k]:st.custom;}),set:ok(function(k,v){st.custom[k]=v;}),update:ok(function(o){Object.assign(st.custom,o||{});})},"
+    + "save:{get:ok(function(){return st.save;}),set:ok(function(o){st.save=o||{};}),clear:ok({})},memory:{get:ok(function(){return st.memory;}),set:ok(function(t){st.memory=t;}),append:ok(function(t){st.memory+=t;})},"
+    + "state:{get:ok(function(){return st;})},game:{info:ok({title:'预览',sessionId:'preview',lang:'zh',assets:{cover:'',scenes:[],characters:[]}}),newSession:ok({})},"
+    + "toast:function(t){var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:999px;font:13px system-ui;z-index:99999';document.body.appendChild(d);setTimeout(function(){d.remove()},1800);}};"
+    + "window.extractFieldValue=function(v){return v&&typeof v==='object'&&'value' in v?v.value:v;};"
+    + "window.addEventListener('error',function(e){parent.postMessage({g266err:String(e.message||e)+(e.lineno?' （第 '+e.lineno+' 行）':'')},'*');});})();</scr" + "ipt>";
+  const STARTER = '<!doctype html>\n<html lang="zh">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>\n  body{margin:0;font:15px/1.7 system-ui;background:#120f18;color:#f2eef8}\n  #log{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:70vh}\n  .ai{background:#221b2e;border-radius:14px;padding:10px 14px}\n  .me{align-self:flex-end;background:linear-gradient(140deg,#8b5cff,#ff7fb0);border-radius:14px;padding:8px 12px}\n  form{display:flex;gap:8px;padding:12px;position:sticky;bottom:0;background:#120f18}\n  input{flex:1;padding:10px;border-radius:10px;border:1px solid #333;background:#1b1724;color:inherit}\n  button{padding:0 16px;border:0;border-radius:10px;background:#f0b77e;font-weight:700}\n</style>\n</head>\n<body>\n<div id="log"><div class="ai">欢迎来到这个世界。说点什么吧。</div></div>\n<form id="f"><input id="in" placeholder="说点什么…"><button>发送</button></form>\n<script>\n  const log = document.getElementById("log");\n  document.getElementById("f").onsubmit = async e => {\n    e.preventDefault();\n    const v = document.getElementById("in").value.trim(); if (!v) return;\n    log.insertAdjacentHTML("beforeend", "<div class=me></div>"); log.lastChild.textContent = v;\n    document.getElementById("in").value = "";\n    const r = await miru.chat.send({ message: v });\n    log.insertAdjacentHTML("beforeend", "<div class=ai></div>"); log.lastChild.textContent = r.content;\n  };\n</script>\n</body>\n</html>';
+  function live(P) {
+    const cur = (P.game && P.game.html) || STARTER;
+    let d = document.getElementById("g266"); if (!d) { d = document.createElement("div"); d.id = "g266"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="hd"><button data-g266x="1">‹</button><b>💻 ' + T("在线写代码", "Code editor") + '</b><span class="st"></span><button class="g266sv" data-g266save="1">' + T("保存为游戏界面", "Save as game UI") + "</button></div>"
+      + '<div class="tb"><button data-g266tpl="cur">' + T("从当前界面开始", "From current UI") + '</button><button data-g266tpl="new">' + T("空白模板", "Starter template") + '</button><button data-g266doc="1">📋 SDK</button><button data-g266full="1">⛶ ' + T("放大预览", "Bigger preview") + "</button></div>"
+      + '<div class="bd"><textarea spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="pv"><iframe sandbox="allow-scripts allow-modals" referrerpolicy="no-referrer"></iframe><div class="err"></div></div></div>';
+    const ta = d.querySelector("textarea"), fr = d.querySelector("iframe"), er = d.querySelector(".err"), stt = d.querySelector(".st");
+    ta.value = cur; d.dataset.pid = P.id; d._P = P; d._saved = cur;
+    const run = () => { er.textContent = ""; const h = ta.value; const inj = /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + MOCK) : MOCK + h; fr.srcdoc = inj; stt.textContent = (ta.value === d._saved ? "" : "● ") + Math.round(h.length / 1024) + "KB"; };
+    let tm = 0; ta.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(run, 500); stt.textContent = "● " + Math.round(ta.value.length / 1024) + "KB"; });
+    ta.addEventListener("keydown", e => { if (e.key === "Tab") { e.preventDefault(); const a = ta.selectionStart, b = ta.selectionEnd; ta.value = ta.value.slice(0, a) + "  " + ta.value.slice(b); ta.selectionStart = ta.selectionEnd = a + 2; ta.dispatchEvent(new Event("input")); } });
+    run();
+  }
+  window.addEventListener("message", e => { const d = document.getElementById("g266"); if (!d || !e.data || !e.data.g266err) return; const er = d.querySelector(".err"); if (er) er.textContent = "⚠ " + e.data.g266err; });
+  window.addEventListener("click", async e => {
+    const t = e.target; if (!t.closest || !t.closest("#g266")) return; const d = document.getElementById("g266"), P = d._P, ta = d.querySelector("textarea");
+    if (t.closest("[data-g266x]")) { if (ta.value !== d._saved && !d._warned) { d._warned = 1; toastS(T("还没保存，再点一次 ‹ 就不保存直接关掉", "Not saved — tap ‹ again to discard")); return; } d.remove(); return; }
+    if (t.closest("[data-g266tpl]")) { ta.value = t.closest("[data-g266tpl]").dataset.g266tpl === "new" ? STARTER : ((P.game && P.game.html) || STARTER); ta.dispatchEvent(new Event("input")); return; }
+    if (t.closest("[data-g266full]")) { d.classList.toggle("big"); return; }
+    if (t.closest("[data-g266doc]")) { try { await navigator.clipboard.writeText(sdkDoc(P)); toastS(T("✓ 已复制 SDK 文档", "✓ Copied")); } catch (_) { toastS(T("复制失败，可以在开发者选项里点「复制 SDK 文档」", "Copy failed")); } return; }
+    if (t.closest("[data-g266save]")) {
+      const html = ta.value;
+      if (!/<html|<body|<script|<div/i.test(html)) return toastS(T("这不像一个网页文件", "This doesn't look like an HTML file"));
+      if (html.length > MAXH) return toastS(T("代码 " + Math.round(html.length / 1024) + "KB，超过 900KB", "Over 900KB"));
+      if (/sk-[a-z0-9_-]{16,}/i.test(html)) return toastS(T("代码里像是有 API 密钥，请删掉后再保存", "Looks like an API key is inside"));
+      P.game = Object.assign(P.game || {}, { on: true, std: false, ai: false, html, name: "code.html", at: Date.now() }); window.SS240_PERSIST && window.SS240_PERSIST();
+      d._saved = html; d._warned = 0; d.querySelector(".st").textContent = Math.round(html.length / 1024) + "KB ✓"; toastS(T("✓ 已保存为游戏界面，可以点「试玩看看」测真实对话", "✓ Saved — use Preview to test real AI")); window.SS240_RENDER && window.SS240_RENDER();
+    }
+  }, true);
+  { const c2 = document.createElement("style");
+    c2.textContent = "#g266{position:fixed;inset:0;z-index:8500;display:flex;flex-direction:column;background:#0c0a10;color:#f2eef8}"
+      + "#g266 .hd{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 8px;background:#15111d}#g266 .hd b{flex:1;font-size:15px}#g266 .hd .st{font-size:12px;opacity:.6}"
+      + "#g266 .hd button{flex:none;width:auto!important;height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit}#g266 .hd .g266sv{position:static!important;inset:auto!important;background:linear-gradient(140deg,#8b5cff,#ff7fb0);border:0;font-weight:700}"
+      + "#g266 .tb{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:#120e18;border-bottom:1px solid rgba(255,255,255,.06)}#g266 .tb button{flex:none;width:auto!important;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-size:12.5px}"
+      + "#g266 .bd{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr}@media(min-width:760px){#g266 .bd{grid-template-rows:none;grid-template-columns:1fr 1fr}}"
+      + "#g266 textarea{width:100%;height:100%;resize:none;border:0;outline:0;padding:12px;background:#0f0c15;color:#e9e3f3;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}"
+      + "#g266 .pv{position:relative;min-height:0;border-left:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.08);background:#fff}#g266 iframe{width:100%;height:100%;border:0;display:block;background:#fff}"
+      + "#g266 .err{position:absolute;left:8px;right:8px;bottom:8px;font:12px/1.5 ui-monospace,monospace;color:#ffb3b3;background:rgba(40,0,0,.85);border-radius:8px;padding:0 8px}#g266 .err:empty{display:none}#g266 .err:not(:empty){padding:6px 8px}"
+      + "#g266.big .bd{grid-template-rows:1fr 3fr}@media(min-width:760px){#g266.big .bd{grid-template-rows:none;grid-template-columns:1fr 2fr}}";
+    document.head.appendChild(c2); }
+
   document.addEventListener("click", async e => {
     const t = e.target; if (!t.closest || !t.closest("#ss240")) return;
     const pid = (document.getElementById("ss240") || {}).dataset && document.getElementById("ss240").dataset.pid;
     const P = pid && S.ss240 && (S.ss240.projects || []).find(p => p.id === pid); if (!P) return;
+    if (t.closest("[data-g266live]")) { e.preventDefault(); e.stopPropagation(); live(P); return; }
     if (t.closest("[data-g246up]")) { e.preventDefault(); e.stopPropagation(); upload(P); return; }
     if (t.closest("[data-g246sample]")) { e.preventDefault(); e.stopPropagation(); P.game = Object.assign(P.game || {}, { on: true, std: true, html: "", name: "", at: Date.now() }); P.theme = P.theme || { k: "night" }; window.SS240_PERSIST && window.SS240_PERSIST(); window.SS240_RENDER && window.SS240_RENDER(); toastS(T("已换成 MIRU 标准游戏界面，点「预览」看看", "Standard UI on — try Preview")); return; }
     if (t.closest("[data-g246doc]")) { e.preventDefault(); e.stopPropagation(); const d = sdkDoc(P); try { await navigator.clipboard.writeText(d); toastS(T("✓ 已复制 SDK 文档，贴给 AI 编程助手就行", "✓ Copied")); } catch (_) { try { sheet('<div class="stack"><h3 style="margin:0">SDK</h3><textarea style="width:100%;height:60vh;font-size:12px">' + E(d) + "</textarea></div>"); } catch (__) {} } return; }
@@ -41267,15 +41329,13 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const L = myWorlds(); if (!L.length) { try { toast(T("先做一部自己的作品，再来给它做美化", "Make a story first")); } catch (_) {} return; }
     const w0 = (wid && L.find(w => w._id === wid || w.id === wid)) || L[0];
     let d = document.getElementById("sk263p"); if (!d) { d = document.createElement("div"); d.id = "sk263p"; document.body.appendChild(d); }
-    d.innerHTML = '<div class="top"><button data-sk263x="1">‹</button><b>🎨 ' + T("美化工坊", "Style studio") + '</b><button class="sv" data-sk263save="1">' + T("保存", "Save") + "</button></div>"
-      + '<div class="wrap"><div class="ed">'
-      + '<label>' + T("作品", "Story") + '<select data-sk263w>' + L.map(w => '<option value="' + E(w._id) + '"' + (w === w0 ? " selected" : "") + ">" + E((typeof Lz === "function" ? Lz(w.title) : w.title) || w._id) + "</option>").join("") + "</select></label>"
-      + '<label class="on"><input type="checkbox" data-sk263on> ' + T("在聊天里启用这套格式和样式", "Use this format & style in chat") + "</label>"
-      + '<label>' + T("输出格式（告诉 AI 每轮带哪些标签）", "Output format (tags the AI adds each turn)") + '<textarea data-sk263f rows="6"></textarea></label>'
-      + '<label>' + T("全局 CSS", "Global CSS") + '<small>.narration .bubble .name .action .player .options .option .t-标签名</small><textarea data-sk263c rows="9" spellcheck="false"></textarea></label>'
-      + '<label>' + T("示例回复（改了马上看到效果）", "Sample reply (live preview)") + '<textarea data-sk263t rows="7"></textarea></label>'
-      + '<div class="btns"><button data-sk263tpl="1">' + T("套用示例模板", "Use example template") + '</button><button data-sk263clr="1">' + T("清空样式", "Clear CSS") + "</button></div>"
-      + '</div><div class="pv"><div class="pvh">' + T("实时预览", "Live preview") + '</div><div class="host"></div></div></div>';
+    d.innerHTML = '<div class="top"><button data-sk263x="1">‹</button><b>🎨 ' + T("美化工坊", "Style studio") + '</b><button class="sk263sv" data-sk263save="1">' + T("保存", "Save") + "</button></div>"
+      + '<div class="wrap"><div class="meta"><select data-sk263w>' + L.map(w => '<option value="' + E(w._id) + '"' + (w === w0 ? " selected" : "") + ">" + E((typeof Lz === "function" ? Lz(w.title) : w.title) || w._id) + "</option>").join("") + '</select><label class="sw"><input type="checkbox" data-sk263on><i></i><span>' + T("聊天里启用", "Use in chat") + "</span></label></div>"
+      + '<div class="pv"><div class="pvh"><span>👁 ' + T("实时预览", "Live preview") + '</span><button data-sk263tpl="1">✨ ' + T("套用示例模板", "Use example") + '</button></div><div class="host"></div></div>'
+      + '<div class="tabs"><button data-sk263tab="f" class="on">' + T("输出格式", "Format") + '</button><button data-sk263tab="c">' + T("样式 CSS", "CSS") + '</button><button data-sk263tab="t">' + T("示例回复", "Sample") + "</button></div>"
+      + '<div class="pane" data-p="f"><p class="hint">' + T("告诉 AI 每一轮要带哪些标签，标签会在聊天里变成卡片。", "Tags the AI adds each turn; they render as cards in chat.") + '</p><textarea data-sk263f rows="6" placeholder="' + E(T("例：每轮最后带上 <status>时间｜地点｜好感</status>，再给 3 个选项 <options><option>…</option></options>。点下面「套用示例模板」看完整写法", "e.g. end each turn with <status>time | place | affection</status> and 3 <options>. Tap “Use example template” below")) + '"></textarea></div>'
+      + '<div class="pane" data-p="c" hidden><p class="hint">' + T("可用的类名：", "Classes: ") + '<code>.narration .bubble .name .action .player .options .option .t-标签名</code><button data-sk263clr="1">' + T("清空", "Clear") + '</button></p><textarea data-sk263c rows="9" spellcheck="false" placeholder=".bubble{ background:#2a1f3d; border-radius:16px }\n.name{ color:#ffb86b }\n.t-status{ text-align:center }"></textarea></div>'
+      + '<div class="pane" data-p="t" hidden><p class="hint">' + T("贴一段回复：「旁白：」「名字：」「*动作*」「你：」和标签都能识别。", "Paste a reply: Narration:, Name:, *action*, You: and tags.") + '</p><textarea data-sk263t rows="8"></textarea></div></div>';
     const host = d.querySelector(".host"); const sh = host.attachShadow({ mode: "open" });
     const fill = w => { const s = w.skin263 || {}; d.querySelector("[data-sk263on]").checked = s.on !== false && !!(s.css || s.fmt); d.querySelector("[data-sk263f]").value = s.fmt || ""; d.querySelector("[data-sk263c]").value = s.css || ""; d.querySelector("[data-sk263t]").value = s.sample || SAMPLE_TXT; render(); };
     const render = () => { const css = d.querySelector("[data-sk263c]").value, txt = d.querySelector("[data-sk263t]").value; sh.innerHTML = "<style>" + BASE + "\n" + css.replace(/<\/style/gi, "") + '</style><div class="chat">' + sampleHTML(txt) + "</div>"; };
@@ -41288,6 +41348,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest || !t.closest("#sk263p")) return; const d = document.getElementById("sk263p");
     if (t.closest("[data-sk263x]")) { d.remove(); return; }
+    { const tb = t.closest("[data-sk263tab]"); if (tb) { const k = tb.dataset.sk263tab; d.querySelectorAll("[data-sk263tab]").forEach(b => b.classList.toggle("on", b === tb)); d.querySelectorAll(".pane").forEach(p => p.hidden = p.dataset.p !== k); return; } }
     if (t.closest("[data-sk263tpl]")) { d.querySelector("[data-sk263f]").value = SAMPLE_FMT; d.querySelector("[data-sk263c]").value = SAMPLE_CSS; d.querySelector("[data-sk263t]").value = SAMPLE_TXT; d.querySelector("[data-sk263on]").checked = true; d._render(); return; }
     if (t.closest("[data-sk263clr]")) { d.querySelector("[data-sk263c]").value = ""; d._render(); return; }
     if (t.closest("[data-sk263save]")) {
@@ -41309,13 +41370,22 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + ".m-sk263 .t-status{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:12.5px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);align-self:center}"
     + ".m-sk263 .options{display:flex;flex-direction:column;gap:6px}.m-sk263 .option{font:inherit;color:inherit;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,26,.75)}"
     + ".m-sk263 .sk263:not(.t-status):not(.options){padding:10px 14px;background:rgba(20,16,26,.78);border:1px solid rgba(255,255,255,.1);line-height:1.8}.m-sk263 .name{display:block;font-size:11.5px;opacity:.75;font-weight:700}.m-sk263 .sep{opacity:.4;font-style:normal}"
-    + "#sk263p{position:fixed;inset:0;z-index:8400;overflow:auto;background:#0d0b12;color:#F1ECF3}#sk263p .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:#0d0b12;border-bottom:1px solid rgba(255,255,255,.07)}"
-    + "#sk263p .top b{flex:1;font-size:17px}#sk263p .top button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;min-width:34px;height:34px;padding:0 12px}#sk263p .top .sv{background:linear-gradient(140deg,#8b5cff,#ff7fb0);border:0;font-weight:700;flex:none;width:auto!important}#sk263p .top button{flex:none;width:auto!important}"
-    + "#sk263p .wrap{display:grid;grid-template-columns:1fr;gap:14px;padding:14px 16px 40px}@media(min-width:760px){#sk263p .wrap{grid-template-columns:1fr 1fr}#sk263p .pv{position:sticky;top:70px;align-self:start}}"
-    + "#sk263p label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-bottom:12px}#sk263p label small{font-weight:400;opacity:.5;font-family:ui-monospace,monospace;font-size:11px}#sk263p label.on{flex-direction:row;align-items:center;font-weight:500}"
-    + "#sk263p textarea,#sk263p select{width:100%;background:#16131d;color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px;font:13px/1.55 ui-monospace,Menlo,monospace}#sk263p select{font-family:inherit;font-size:14px}"
-    + "#sk263p .btns{display:flex;gap:8px}#sk263p .btns button{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit}"
-    + "#sk263p .pv{border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden}#sk263p .pvh{font-size:12px;opacity:.6;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08)}#sk263p .host{min-height:320px}";
+    + "#sk263p{position:fixed;inset:0;z-index:8400;display:flex;flex-direction:column;background:#0d0b12;color:#F1ECF3}"
+    + "#sk263p .top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;border-bottom:1px solid rgba(255,255,255,.07)}#sk263p .top b{flex:1;font-size:17px}"
+    + "#sk263p .top button{flex:none;width:auto!important;height:34px;min-width:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit}"
+    + "#sk263p .top .sk263sv{position:static!important;inset:auto!important;background:linear-gradient(140deg,#8b5cff,#ff7fb0);border:0;font-weight:700}"
+    + "#sk263p .wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10px 14px 14px;overflow:auto}"
+    + "#sk263p .meta{display:flex;gap:10px;align-items:center}#sk263p .meta select{flex:1;min-width:0;height:40px;background:#16131d;color:inherit;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:0 10px;font-size:14px}"
+    + "#sk263p .sw{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap;cursor:pointer}#sk263p .sw input{display:none}#sk263p .sw i{width:40px;height:24px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:.2s}"
+    + "#sk263p .sw i::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:999px;background:#fff;transition:.2s}#sk263p .sw input:checked+i{background:#8b5cff}#sk263p .sw input:checked+i::after{left:19px}"
+    + "#sk263p .pv{flex:none;height:42vh;min-height:240px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:#120f18}"
+    + "#sk263p .pvh{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 12px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.08)}"
+    + "#sk263p .pvh button{width:auto!important;padding:5px 12px;border-radius:999px;border:1px solid rgba(158,123,255,.5);background:rgba(158,123,255,.16);color:inherit;font-size:12px}#sk263p .host{flex:1;min-height:0;overflow:auto}"
+    + "#sk263p .tabs{display:flex;gap:4px;padding:3px;border-radius:12px;background:rgba(255,255,255,.05)}#sk263p .tabs button{flex:1;width:auto!important;padding:8px 6px;border:0;border-radius:10px;background:none;color:inherit;opacity:.6;font-size:13.5px;font-weight:600}#sk263p .tabs button.on{background:rgba(255,255,255,.1);opacity:1}"
+    + "#sk263p .pane{flex:1;min-height:180px;display:flex;flex-direction:column;gap:6px}#sk263p .pane[hidden]{display:none}"
+    + "#sk263p .hint{margin:0;font-size:12px;opacity:.6;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sk263p .hint code{font:11px ui-monospace,monospace;opacity:.9}#sk263p .hint button{width:auto!important;margin-left:auto;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:none;color:inherit;font-size:11.5px}"
+    + "#sk263p textarea{flex:1;min-height:160px;width:100%;resize:vertical;background:#16131d;color:inherit;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;font:13px/1.6 ui-monospace,Menlo,monospace}"
+    + "@media(min-width:760px){#sk263p .wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;align-content:start}#sk263p .meta,#sk263p .tabs,#sk263p .pane{grid-column:1}#sk263p .pv{grid-column:2;grid-row:1/4;height:auto;min-height:70vh}}";
   document.head.appendChild(st);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; hdrBtn(); applyChat(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
