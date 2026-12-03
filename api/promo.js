@@ -131,10 +131,22 @@ async function saveCfg(sql, v, who) {
    玩家解锁彩蛋走服务器 {op:'egg'}：价格按作品包里创作者填的来（不信客户端）、从钱包扣钻、记一条 egg_buy 事件；
    创作者应得 = 自己作品被买的钻石总数的一半（向下取整，零头留着凑下次），已发的看 ledger 里 key 以 eggshare: 开头的记录，不会重复发。
    官方作品（作者 miru）和作者自己买自己的不分成。 */
+/* 2026-12-04 二创拆分（老板：需要拆分）：二创作品产生的创作者分成，二创作者 70%、原作者 30%（创作者协议第 9 条）。
+   二创作品 = 作品包里 world.remixOrigin 指向另一部社区作品（发布时客户端填），且原作者不是同一个人、不是官方。 */
+const RX_ORIGIN = 0.3;
+async function remixLinks(sql) {
+  try {
+    return await sql(`SELECT r.id AS rid, r.author AS ra, o.author AS oa FROM works r JOIN works o ON o.id = r.pack->'world'->>'remixOrigin'
+      WHERE r.pack->'world'->>'remixOrigin' IS NOT NULL AND o.author IS NOT NULL AND o.author <> 'miru' AND o.author <> r.author`);
+  } catch (_) { return []; }
+}
 async function settleEggs(sql, author) {
   if (!author) return;
   const s = (await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1", [author]))[0];
-  const due = Math.floor(Number(s && s.n) / 2);
+  const links = await remixLinks(sql); const mineRx = links.filter(x => x.ra === author).map(x => x.rid), fromRx = links.filter(x => x.oa === author).map(x => x.rid);
+  const sumW = async ids => ids.length ? Number(((await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'wid' = ANY($1)", [ids]))[0] || {}).n) || 0 : 0;
+  const rxN = await sumW(mineRx), orN = await sumW(fromRx);
+  const due = Math.floor((Number(s && s.n) - rxN) / 2 + rxN / 2 * (1 - RX_ORIGIN) + orN / 2 * RX_ORIGIN);
   const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
   const add = due - paid;
   if (add > 0) await W.apply(sql, author, add, 'egg_share', 'eggshare:' + author + ':' + due);
@@ -159,9 +171,21 @@ async function chatGross(sql, author) {
     SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross, count(DISTINCT e.user_id)::int AS players FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [author]);
   return r[0] || { gross: 0, players: 0 };
 }
+/* 二创作品的对话流水：二创作者算 70%，原作者算 30%（各自按自己的等级比例） */
+async function chatGrossWorks(sql, ids) {
+  if (!ids.length) return 0;
+  const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
+      FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.id = ANY($1) AND e.user_id IS NOT NULL AND e.user_id<>w.author GROUP BY 1,2),
+    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [ids]);
+  return Number((r[0] || {}).gross) || 0;
+}
 async function settleChat(sql, author) {
   if (!author || author === 'miru') return null;
-  const g = await chatGross(sql, author);
+  const g0 = await chatGross(sql, author);
+  const links = await remixLinks(sql);
+  const rxG = await chatGrossWorks(sql, links.filter(x => x.ra === author).map(x => x.rid)), orG = await chatGrossWorks(sql, links.filter(x => x.oa === author).map(x => x.rid));
+  const g = { gross: Math.floor(g0.gross - rxG * RX_ORIGIN + orG * RX_ORIGIN), players: g0.players };
   const last = await sql("SELECT key FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%' ORDER BY id DESC LIMIT 1", [author]);
   const done = last[0] ? Number(String(last[0].key).split(':')[2]) || 0 : 0;
   const lv = (await require('./_level').of(sql, author)).lv, rate = CHAT_RATE(lv);
@@ -243,7 +267,7 @@ module.exports = L.wrap(async (req, res) => {
     return L.send(res, 200, { ok: true, gems: r.gems, dup: !!r.dup, n });
   }
   if (req.method === 'GET' && q.r === 'chatshare') {
-    return L.send(res, 200, Object.assign({ ok: true, tiers: [{ lv: '1–3', rate: 0.05 }, { lv: '4–5', rate: 0.07 }, { lv: '6+', rate: 0.10 }] }, await settleChat(sql, u.uid)));
+    return L.send(res, 200, Object.assign({ ok: true, tiers: [{ lv: '1–3', rate: 0.05 }, { lv: '4–5', rate: 0.07 }, { lv: '6', rate: 0.10 }, { lv: '7+', rate: 0.15 }] }, await settleChat(sql, u.uid)));
   }
   if (req.method === 'GET' && q.r === 'egg') {
     await settleEggs(sql, u.uid);
