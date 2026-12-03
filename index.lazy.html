@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="81f4d43800ea 2026-12-03T16:15Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="037afdad7a1e 2026-12-03T16:25Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -39031,7 +39031,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
           if (parts.length >= 2 && kinds.size >= 2) {
             const th = S.threads && S.threads[curT];
             if (th && Array.isArray(th.msgs)) {
-              parts.slice(0, -1).forEach(p => th.msgs.push({ who: "me", k: p.k, txt: p.t, at: Date.now() }));
+              parts.slice(0, -1).forEach(p => { const m = { who: "me", k: p.k, txt: p.t, typed: !!typed, at: Date.now() }; if (typeof appendMsg === "function") appendMsg(th, m); else th.msgs.push(m); }); /* 2026-12-04 老板：混合发出去只剩台词 —— 前面的动作 / 心声以前只塞进记录、没画到屏幕上，改用 appendMsg 一起显示 */
               const lastP = parts[parts.length - 1];
               try { track && track("mix224", { n: parts.length }); } catch (_) {}
               return D0.call(this, lastP.t, lastP.k, typed, echoed);
