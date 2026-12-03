@@ -2551,7 +2551,7 @@
       x.style.cssText = "position:absolute;top:10px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:16px";
       if (!document.getElementById("pro205k")) { const k = document.createElement("style"); k.id = "pro205k"; k.textContent = "@keyframes pro205{to{transform:rotate(360deg)}}"; document.head.appendChild(k); }
       d.append(ov, x);
-      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; return !!(b && (b.innerText || "").trim().length > 20); } catch (_) { return false; } };
+      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; const rt = b && b.querySelector("#root"); return !!(b && ((b.innerText || "").trim().length > 20 || (rt && rt.querySelectorAll("*").length > 25))); } catch (_) { return false; } };
       const t0 = Date.now();
       const iv = setInterval(() => {
         if (!document.body.contains(d)) { clearInterval(iv); return; }
@@ -2563,6 +2563,7 @@
               if (!doc || !doc.body) why = Z() ? "编辑器页面没有载入" : "Editor page didn't load";
               else if (src) { const r = await fetch(src, { method: "GET", cache: "no-store" }); if (!r.ok) why = (Z() ? "编辑器文件取不到（" : "Editor file failed (") + r.status + (Z() ? "），请按 Ctrl+Shift+R 强制刷新整个网站后再试" : ") — hard-refresh the site (Ctrl+Shift+R) and retry"); else why = Z() ? "编辑器文件已下载但没有显示，可能是浏览器插件拦截了脚本" : "Editor downloaded but didn't start — a browser extension may be blocking scripts"; }
             } catch (e2) { why = (Z() ? "网络错误：" : "Network error: ") + String(e2 && e2.message || e2).slice(0, 60); }
+            try { const pe = (f && f.contentWindow && f.contentWindow.__pe) || []; if (pe.length) why = (why ? why + " · " : "") + pe.slice(0, 2).join(" | ").slice(0, 160); const b0 = f && f.contentDocument && f.contentDocument.body; track && track("pro205_fail", { why: why.slice(0, 300), len: b0 ? (b0.innerText || "").length : -1, kids: b0 ? b0.querySelectorAll("*").length : -1, ua: navigator.userAgent.slice(0, 120) }); } catch (_) {}
             const t2 = ov.querySelector(".pro205t"); if (t2 && why) t2.innerHTML = t2.textContent + '<br><small style="opacity:.7;font-size:12.5px">' + why.replace(/[<>&]/g, "") + "</small>";
             const bx = ov.querySelector(".pro205b"); if (bx && !bx.querySelector(".pro205n")) { const a2 = document.createElement("a"); a2.className = "pro205n"; a2.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = Z() ? "在新标签页打开" : "Open in new tab"; a2.style.cssText = "padding:9px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:14px"; bx.appendChild(a2); }
           })(); } }
@@ -7922,9 +7923,17 @@
     if (/^(data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+|https:\/\/[^"'()\s]+)$/.test(A)) return '<i class="im" style="background:#222 center/cover no-repeat url(&quot;' + A.replace(/"/g, "") + '&quot;)"></i>';
     return "<i>" + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>";
   }
+  /* 2026-12-04 第四版（老板：高等级还是不够尊贵、不够华丽）：大头像（≥46px：我的页、作者中心、头像框一览、换头像预览）
+     换成精绘的头像框图（铜月桂 / 银珍珠 / 金冠宝石 / 铂金天使翼 / 钻石水晶翼 / 传说凤凰金翼），上面再叠闪烁星光；
+     小头像（评论区等）仍用矢量版，免得翅膀压到旁边的文字。 */
+  const TWP = { 1: [[78, 30, 4], [24, 60, 3]], 2: [[50, 14, 4], [86, 44, 3.5], [16, 70, 3]], 3: [[50, 8, 5], [84, 38, 4], [18, 34, 3.5], [70, 88, 3.5]], 4: [[50, 10, 6], [92, 34, 5], [8, 38, 4.5], [80, 84, 4], [22, 86, 3.5]], 5: [[50, 8, 7], [90, 30, 5.5], [10, 30, 5], [86, 78, 4.5], [14, 78, 4.5], [50, 94, 4]], 6: [[50, 4, 7], [96, 22, 6], [4, 24, 6], [90, 70, 5], [10, 72, 5], [62, 96, 4.5], [34, 12, 4], [72, 14, 4]] };
+  function RFR(v) {
+    let tw = ""; (TWP[v] || []).forEach((p, i) => { tw += '<g transform="translate(' + p[0] + " " + p[1] + ')"><path d="M0 ' + (-p[2]) + " Q0 0 " + p[2] + " 0 Q0 0 0 " + p[2] + " Q0 0 " + (-p[2]) + " 0 Q0 0 0 " + (-p[2]) + 'Z" fill="#fff"><animateTransform attributeName="transform" type="scale" values="0;1.1;0" dur="' + (1.6 + (i % 3) * .35) + 's" begin="' + (i * .37).toFixed(2) + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="' + (1.6 + (i % 3) * .35) + 's" begin="' + (i * .37).toFixed(2) + 's" repeatCount="indefinite"/></path></g>'; });
+    return '<span class="rfw"><img class="rfi" src="/art/ui/fr' + v + '.webp" alt="" draggable="false" loading="lazy"><svg class="rft" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + tw + "</svg></span>";
+  }
   function av(name, b, size) {
     b = b || {}; const v = Math.max(0, Math.min(6, Number(b.v) || 0)); size = size || 30;
-    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '">' + face(name, b) + (v ? FRSVG(v) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
+    return '<span class="fr265 v' + v + (v && size >= 46 ? " rf" : "") + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '">' + face(name, b) + (v ? (size >= 46 ? RFR(v) : FRSVG(v)) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
   }
   const st = document.createElement("style");
   st.textContent = ".fr265{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:999px;margin-right:8px;vertical-align:middle}"
@@ -7943,6 +7952,10 @@
     + ".fr265:not(.v0)::before{display:none!important}.fr265.v6::after{display:none!important}"
     + ".fr265 .frsvg{position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.82);height:calc(var(--s) * 1.82);transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}"
     + ".fr265.v4 .frsvg,.fr265.v5 .frsvg,.fr265.v6 .frsvg{animation:frglow 2.6s ease-in-out infinite}@keyframes frglow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 7px rgba(255,220,160,.75))}}"
+    + ".fr265 .rfw{position:absolute;left:50%;top:50%;width:calc(var(--s) * 3.4);height:calc(var(--s) * 3.4);transform:translate(-50%,-50%);pointer-events:none;z-index:2}.fr265 .rfi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}.fr265 .rft{position:absolute;left:12%;top:10%;width:76%;height:76%;overflow:visible}"
+    + ".fr265.rf.v4 .rfi,.fr265.rf.v5 .rfi{animation:rfglow 2.8s ease-in-out infinite}.fr265.rf.v6 .rfi{animation:rfglow6 2.4s ease-in-out infinite}@keyframes rfglow{0%,100%{filter:drop-shadow(0 0 3px rgba(190,220,255,.35))}50%{filter:drop-shadow(0 0 12px rgba(200,180,255,.9)) brightness(1.08)}}@keyframes rfglow6{0%,100%{filter:drop-shadow(0 0 4px rgba(255,190,90,.5))}50%{filter:drop-shadow(0 0 16px rgba(255,170,60,.95)) brightness(1.12) saturate(1.1)}}"
+    + ".fr265.rf.v6::before{content:'';display:block!important;position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.9);height:calc(var(--s) * 1.9);transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,95,109,.0),rgba(255,195,113,.55),rgba(109,200,255,.0),rgba(180,109,255,.5),rgba(255,95,109,.0));filter:blur(10px);z-index:0;animation:rf6spin 5s linear infinite}@keyframes rf6spin{to{transform:translate(-50%,-50%) rotate(360deg)}}"
+    + ".fr265.rf{margin:calc(var(--s) * .55) calc(var(--s) * .6)!important}.fr265.rf.v4,.fr265.rf.v5,.fr265.rf.v6{margin:calc(var(--s) * .7) calc(var(--s) * 1.1)!important}.fr265.rf>em.bd265{z-index:3}"
     + ".fr265:not(.v0){margin:calc(var(--s) * .2) calc(var(--s) * .35) calc(var(--s) * .2) calc(var(--s) * .2)}.fr265g .c .fr265{margin:12px 0 6px}.fr265g .grid .c{padding-top:22px}"
     + ".fr265nm{background:linear-gradient(90deg,#ffd36b,#ff8fb8,#ffd36b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fr265n 3s linear infinite}@keyframes fr265n{to{background-position:200% 0}}"
     + ".s255so .c .u{display:flex;align-items:center}"
@@ -7965,9 +7978,9 @@
     const b = (await me()) || { v: 0, c: 0 }; const steps = b.steps || [16, 100, 300, 800, 2000, 5000];
     const p = (typeof persona === "function" && persona()) || {}; const nm = p.name || "M";
     const NM_EN = ["", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend"];
-    const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci }, 54) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
+    const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci, a: b.a }, 56) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
     const next = b.v < 6 ? steps[b.v] : null;
-    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。每一档都会闪光，V4 起还有呼吸光和翅膀，V6 传说彩虹环会转、名字变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
+    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。铜 → 银 → 金冠 → 铂金天使翼 → 钻石水晶翼 → 传说凤凰金翼，每一档都会闪光；V4 起头像框会呼吸发光，V6 传说背后还有流光、名字变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
       + '<div class="now">' + av(nm, b, 64) + "<div><b>" + (b.v ? "V" + b.v + " " + (zh() ? NAMES[b.v] : NM_EN[b.v]) : T("还没有头像框", "No frame yet")) + "</b><small>" + (next ? T("累计充值到 " + next + " 💎 就升到 V" + (b.v + 1), "Reach " + next + " 💎 total for V" + (b.v + 1)) : T("已经是最高等级", "Top level reached")) + "</small></div></div>"
       + '<div class="grid">' + cells + "</div>"
       + "<h4>" + T("创作者徽章（显示在头像右下角）", "Creator badges (bottom-right of the avatar)") + '</h4><div class="bd">' + BADGES.map((x, i) => '<span class="' + (b.c === i + 1 ? "me" : "") + '"><i class="bdi">' + BDSVG(i + 1) + "</i>Lv" + (i + 1) + " " + (zh() ? x[1] : x[2]) + "</span>").join("") + "</div>"
@@ -7982,7 +7995,7 @@
   const st3 = document.createElement("style");
   st3.textContent = ".fr265g h3{margin:2px 0 6px;font-size:17px}.fr265g h4{margin:16px 0 8px;font-size:14px}.fr265g .lead{font-size:12.5px;opacity:.65;line-height:1.6;margin:0 0 10px}"
     + ".fr265g .now{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:14px}.fr265g .now b{display:block;font-size:16px}.fr265g .now small{display:block;font-size:12px;opacity:.65;margin-top:2px}"
-    + ".fr265g .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
+    + ".fr265g .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fr265g .grid .c{overflow:visible}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
     + ".fr265g .c.got{opacity:1}.fr265g .c.me{border-color:#e8b98a;background:rgba(232,185,138,.1);opacity:1}.fr265g .c .fr265{margin:0}.fr265g .c b{font-size:13px}.fr265g .c small{font-size:11px;opacity:.6}"
     + ".fr265g .bd i.bdi{display:inline-block;width:22px;height:23px}.lv267 .bdi{display:inline-block;width:17px;height:18px}.fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
     + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
@@ -8016,7 +8029,7 @@
     let h = m.querySelector(":scope>.me267");
     const name = (acct.querySelector(".grow b") || {}).textContent || T("我", "Me");
     const line = maskMail(((acct.querySelector(".grow p") || {}).textContent || "").trim());
-    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, badge && badge.a ? String(badge.a).length + String(badge.a).slice(-12) : "", mine(), document.body.classList.contains("me267acct")].join("|");
+    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, badge && badge.a ? String(badge.a).length + String(badge.a).slice(-12) : "", badge && badge.bn ? String(badge.bn).length + String(badge.bn).slice(-12) : "", mine(), document.body.classList.contains("me267acct")].join("|");
     if (h && h.dataset.sig === sig) return;
     if (!h) { h = document.createElement("div"); h.className = "me267"; m.insertBefore(h, m.firstChild); }
     h.dataset.sig = sig;
@@ -8024,7 +8037,7 @@
     const av = window.FR265 ? FR265.av(name, b, 84) : '<span class="av0">' + E(name.charAt(0)) + "</span>";
     const vt = b.v ? '<span class="tag v">V' + b.v + " " + (["", "铜", "银", "金", "铂金", "钻石", "传说"][b.v]) + "</span>" : "";
     const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
-    h.innerHTML = '<div class="bn"></div><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
+    h.innerHTML = '<div class="bn"' + (window.BN268 ? BN268.style(b.bn) : "") + '></div><button class="bn268b" data-bn268="1">🖼 ' + T("换背景", "Cover") + '</button><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
       + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
       + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
   }
@@ -8114,6 +8127,55 @@
     + ".av268 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.av268 .g button{aspect-ratio:1;max-width:100%;padding:0;border-radius:50%;overflow:hidden;border:2px solid transparent;background:none;transition:transform .15s}.av268 .g button svg{display:block;width:100%;height:100%}.av268 .g button.on{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.3);transform:scale(1.06)}"
     + ".av268 .ok{padding:13px;border-radius:999px;border:0;background:linear-gradient(135deg,#9e7bff,#ff8fb8);color:#fff;font-size:15.5px;font-weight:800}.av268 .ok:disabled{opacity:.6}.av268 .fr{background:none;border:0;color:inherit;opacity:.7;font-size:13.5px;padding:4px}";
   document.head.appendChild(st);
+  /* ---- 「我的」页顶部背景（老板：背景也可以换，做一些模板，用户也能上传自己的照片） ---- */
+  const BNT = [
+    ["url(/art/ui/b1.webp)", "星夜"], ["url(/art/ui/b2.webp)", "樱花"], ["url(/art/ui/b3.webp)", "海上日落"],
+    ["radial-gradient(80% 120% at 20% 0%,rgba(110,255,200,.55),transparent 60%),radial-gradient(70% 120% at 85% 10%,rgba(150,110,255,.6),transparent 60%),linear-gradient(180deg,#0b1430,#141022)", "极光"],
+    ["radial-gradient(90% 130% at 80% 0%,rgba(255,60,110,.55),transparent 60%),radial-gradient(60% 100% at 10% 20%,rgba(120,0,40,.7),transparent 60%),linear-gradient(180deg,#2a0612,#120509)", "玫瑰"],
+    ["radial-gradient(70% 120% at 15% 10%,rgba(255,60,200,.6),transparent 55%),radial-gradient(70% 120% at 90% 0%,rgba(0,230,255,.5),transparent 55%),linear-gradient(180deg,#140a2e,#0a0816)", "霓虹"],
+    ["radial-gradient(90% 140% at 50% 0%,rgba(255,210,120,.6),transparent 60%),linear-gradient(120deg,#2a1d08,#0e0b06 60%,#3a2a0c)", "鎏金"],
+    ["radial-gradient(80% 130% at 30% 0%,rgba(120,200,255,.55),transparent 60%),radial-gradient(60% 120% at 90% 20%,rgba(60,90,255,.5),transparent 60%),linear-gradient(180deg,#071a33,#060c18)", "深海"],
+    ["radial-gradient(80% 130% at 20% 0%,rgba(255,190,220,.6),transparent 60%),radial-gradient(70% 120% at 85% 0%,rgba(200,170,255,.55),transparent 60%),linear-gradient(180deg,#3a2440,#181020)", "棉花糖"]
+  ];
+  function bnCss(v) { v = String(v || ""); if (/^tpl:\d+$/.test(v)) { const t = BNT[+v.slice(4)]; return t ? t[0] : ""; } if (/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(v)) return 'url("' + v + '")'; return ""; }
+  function bnStyle(v) { const c = bnCss(v); return c ? ' style="background:' + c.replace(/"/g, "&quot;") + ' center/cover no-repeat"' : ""; }
+  let bcur = "";
+  function bpv() { const p = document.querySelector(".bn268 .pv"); if (p) { const c = bnCss(bcur); p.style.background = c ? c + " center/cover no-repeat" : ""; p.classList.toggle("df", !c); } document.querySelectorAll(".bn268 [data-bn268t]").forEach(x => x.classList.toggle("on", bcur === "tpl:" + x.dataset.bn268t)); }
+  async function bopen() {
+    const b = window.FR265 ? ((await FR265.me()) || {}) : {}; bcur = b.bn || "";
+    sheet('<div class="bn268 av268"><h3>' + T("更换背景", "Change cover") + '</h3><div class="pv"></div><div class="bt"><button class="up" data-bn268up="1">📷 ' + T("上传照片", "Upload photo") + '</button><button data-bn268rs="1">' + T("恢复默认", "Reset") + "</button></div><h4>" + T("或者选一个模板", "Or pick a template") + '</h4><div class="g2">'
+      + BNT.map((t, i) => '<button data-bn268t="' + i + '" style="background:' + t[0].replace(/"/g, "&quot;") + ' center/cover no-repeat"><span>' + (zh() ? t[1] : "") + "</span></button>").join("") + '</div><button class="ok" data-bn268ok="1">' + T("保存", "Save") + '</button><input type="file" accept="image/*" hidden id="bn268f"></div>');
+    bpv();
+  }
+  function bcrop(file) {
+    return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { try { const W = 900, H = 330, c = document.createElement("canvas"); c.width = W; c.height = H; const r = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = W / r, h = H / r; c.getContext("2d").drawImage(im, (im.naturalWidth - w) / 2, (im.naturalHeight - h) / 2, w, h, 0, 0, W, H); let q = .82, d = c.toDataURL("image/jpeg", q); while (d.length > 115000 && q > .35) { q -= .1; d = c.toDataURL("image/jpeg", q); } URL.revokeObjectURL(u); res(d); } catch (e) { rej(e); } }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u; });
+  }
+  async function bsave() {
+    const btn = document.querySelector("[data-bn268ok]"); if (btn) { btn.disabled = true; btn.textContent = "…"; }
+    let ok = false; try { const r = await capi("/social", { json: { op: "banner", v: bcur || null } }); ok = !!(r && r.ok); } catch (_) {}
+    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = T("保存", "Save"); } toast(T("保存失败，请确认已登录后再试", "Couldn't save — please sign in and try again")); return; }
+    try { const m = await FR265.me(); if (m) m.bn = bcur || null; } catch (_) {}
+    try { closeSheet(); } catch (_) {}
+    const bn = document.querySelector(".me267 .bn"); if (bn) { const c = bnCss(bcur); bn.style.background = c ? c + " center/cover no-repeat" : ""; }
+    const h = document.querySelector(".me267"); if (h) h.dataset.sig = "";
+    toast(T("背景已更新", "Cover updated"));
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-bn268]")) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); bopen(); return; }
+    if ((x = t.closest("[data-bn268t]"))) { e.preventDefault(); bcur = "tpl:" + x.dataset.bn268t; bpv(); return; }
+    if (t.closest("[data-bn268rs]")) { e.preventDefault(); bcur = ""; bpv(); return; }
+    if (t.closest("[data-bn268up]")) { e.preventDefault(); const f = document.getElementById("bn268f"); if (f) { f.value = ""; f.click(); } return; }
+    if (t.closest("[data-bn268ok]")) { e.preventDefault(); bsave(); return; }
+  }, true);
+  document.addEventListener("change", async e => { if (!e.target || e.target.id !== "bn268f") return; const f = e.target.files && e.target.files[0]; if (!f) return; try { bcur = await bcrop(f); bpv(); } catch (_) { toast(T("这张图读不出来，换一张试试", "Couldn't read that image")); } });
+  const st2 = document.createElement("style");
+  st2.textContent = ".bn268 .pv{height:120px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background-size:cover;background-position:center}.bn268 .pv.df{background:radial-gradient(120% 90% at 15% 0%,rgba(158,123,255,.5),transparent 60%),radial-gradient(90% 80% at 95% 10%,rgba(255,140,180,.32),transparent 60%),linear-gradient(180deg,#2a2240,#14111b)}"
+    + ".bn268 .g2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bn268 .g2 button{aspect-ratio:2.2;border-radius:12px;border:2px solid transparent;position:relative;overflow:hidden;padding:0}.bn268 .g2 button span{position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;font-weight:700}.bn268 .g2 button.on{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.3)}"
+    + ".me267 .bn268b{position:absolute;right:12px;top:10px;z-index:3;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:12.5px;font-weight:600;backdrop-filter:blur(6px);width:auto!important}"
+    + ".me267 .bn{height:170px!important}.me267 .hd{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:62px!important}.me267 .nm,.me267 .sts{justify-content:center}.me267 .pl{align-self:stretch}";
+  document.head.appendChild(st2);
+  window.BN268 = { open: bopen, style: bnStyle };
   window.AV268 = { open };
 })();
 
