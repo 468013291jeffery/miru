@@ -39456,6 +39456,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       "\nCONVERSATION (topic " + topic + "):\n" + hist.map(m => (m.role === "user" ? "PLAYER" : m.role === "system" ? "SYSTEM" : "AI") + ": " + m.content).join("\n") +
       (o.message != null ? "\nPLAYER: " + o.message : "") + (o.instruction ? "\nDIRECTOR NOTE FOR THIS REPLY: " + o.instruction : (o.message == null ? "\nContinue the scene (no new player input)." : "")) +
       "\nWrite the next reply (vivid, in character; the player's own actions are never written for them). Then update the state to reflect what happened." +
+      ((() => { let ln = "mid", pv = "2"; try { ln = localStorage.getItem("miru_len190") || "mid"; pv = localStorage.getItem("miru_pov263") || "2"; } catch (_) {} /* 2026-12-05 老板：模拟器也要像剧本一样有篇幅 / 视角，文游排版 */ return "\nREPLY FORMAT: novel style. Narration in its own short paragraphs (one paragraph per line). Every spoken line on its own line as Name：“line” (Chinese) / Name: \"line\"." + (ln === "long" ? " LENGTH: long and immersive, 5-9 short paragraphs (about 350-600 Chinese characters), weaving narration, small actions and lines." : ln === "short" ? " LENGTH: short, 2-4 brief lines." : " LENGTH: adapt, brief for small talk, 3-6 paragraphs when the plot moves.") + (pv === "1" ? " POV: narration in first person from the main character's own perspective." : pv === "3" ? " POV: narration in third person; call the player by name, never you in narration." : " POV: second person; narration calls the player 你 / you.") + " Include \"options\": 3 short things the player could say or do next, in the player's own voice."; })()) +
       "\nReturn ONLY JSON: {\"reply\":\"...\",\"state\":{\"world\":{},\"player\":{\"<group>\":{\"<field>\":<value>}},\"characters\":{\"<name>\":{\"<group>\":{\"<field>\":<value>}}},\"relationships\":[{\"a\":\"<name or player>\",\"b\":\"<name or player>\",\"label\":\"...\"}],\"inventory\":{\"add\":[{\"group\":\"\",\"name\":\"\",\"count\":1,\"description\":\"\"}],\"remove\":[{\"name\":\"\",\"count\":1}]},\"custom\":{},\"newCharacters\":[{\"name\":\"\",\"description\":\"persona, AI-only\",\"intro\":\"short public intro\"}]}} — include only what changed. For player and characters use ONLY the group and field names that already exist in CURRENT GAME STATE, and every value is a plain number or a short text (never an object). Also add a top-level key \"options\":[3 short, different next actions the player could take, written from the player's side, max 18 characters each]. Language: " + (Z() ? "Simplified Chinese" : "English") + ".";
     let r = null; try { r = await ask(prompt, { modelTier: "default", timeout: 60000, maxTokens: 2400 }); } catch (e) { throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again")); }
     const reply = String((r && (r.reply || r.text || r.content)) || "").trim(); if (!reply) throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again"));
@@ -39555,7 +39556,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
     let box = document.getElementById("g246");
     if (!box) { box = document.createElement("div"); box.id = "g246"; (document.querySelector("#dev") || document.body).appendChild(box); }
-    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
+    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
     FRAME = document.createElement("iframe");
     /* 2026-12-04 老板：模拟器里没有文游模式 —— 游戏界面在独立的沙盒页面里，聊天页的设置传不进去 ⇒ 顶栏加 📜/💬，和聊天页共用同一个开关，加载后告诉游戏页 */
     FRAME.addEventListener("load", () => { try { FRAME.contentWindow.postMessage({ g246wy: wyOn() }, "*"); } catch (_) {} });
@@ -39978,7 +39979,11 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + ".spk{display:flex;align-items:center;gap:8px;margin:-2px 0 8px}.spk i{width:30px;height:30px;border-radius:50%;background:center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.spk b{font-family:var(--hfont);font-size:14px;color:var(--acc)}"
     + ".ai.hasp{position:relative;padding-right:96px;overflow:hidden}.ai.hasp:after{content:'';position:absolute;right:-6px;bottom:0;width:104px;height:100%;max-height:220px;background:var(--por) center top/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}"
     /* 文游模式（body.wy）：每一轮铺成整宽的一段长卷，不要气泡尖角和头像竖条；名字一行金色小字，正文行距放宽 */
-    + "body.wy #log{gap:10px}body.wy #log .ai{max-width:100%;border-radius:16px;box-shadow:none;padding:16px 18px;font-size:15.5px;line-height:1.9;border-color:rgba(232,185,138,.22)}body.wy #log .ai.hasp{padding-right:18px}body.wy #log .ai.hasp:after{display:none}body.wy #log .ai p{margin:0 0 .7em}body.wy #log .ai q{color:inherit;font-weight:700}body.wy .spk i{display:none}body.wy .spk b{font-size:12px;letter-spacing:.06em}body.wy .me{margin:2px 0}"
+    + "body.wy #log{gap:6px}body.wy #log .ai,body.hasbg.wy #log .ai{max-width:100%;border:0;border-radius:16px;box-shadow:none;padding:6px 10px;font-size:15.5px;line-height:1.95;background:rgba(8,6,12,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}body.wy #log .ai.hasp{padding-right:10px}body.wy #log .ai.hasp:after{display:none}body.wy #log .ai>.spk{display:none}"
+    + "body.wy #log .ai p{margin:.5em 0;color:#F4EFF6;text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)}body.wy #log .ai q{color:inherit;font-weight:700}"
+    + "body.wy #log .ai p.say{margin:.7em 0;padding:10px 14px;border-radius:14px;background:rgba(16,12,22,.86);border:1px solid rgba(232,185,138,.18);color:#FFF7EE;font-weight:600;text-shadow:none}body.wy #log .ai p.say b.who{display:block;font-size:12px;letter-spacing:.05em;color:#E8B98A;margin:0 0 3px;font-weight:700}"
+    + "body.wy #log .chips{display:none}body.wy .me{margin:6px 0}"
+    + "body.wy #opts{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none}body.wy #opts::-webkit-scrollbar{display:none}body.wy #opts button{flex:none;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;padding:7px 14px;background:rgba(16,12,22,.82);border-color:rgba(232,185,138,.3);font-size:13.5px}body.wy #opts button em{font-style:normal;opacity:.6;margin-right:2px}"
     + "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}";
   const STD = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>' + STD_CSS + '</style></head><body><div id="bg"></div><div id="hud"></div><div id="log"></div><div id="opts"></div><div id="cmds"></div><div id="bar"><textarea id="in" rows="1"></textarea><button id="go">发送</button></div><div id="pan"></div><div id="splash"></div><script>(' + stdGame.toString() + ")(" + JSON.stringify(THEMES).replace(/</g, "\\u003c") + ");</scr" + "ipt></body></html>";
 
@@ -41159,7 +41164,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
         ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["🌐", T("一键翻译", "Translate"), () => window.TR264 && TR264.open()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
-      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
+      tools: [["🧬", T("做角色卡", "New character"), () => { if (window.CARD270 && CARD270.open) return CARD270.open(null); crh("char"); }], ["📥", T("导入酒馆卡", "Import card"), () => { if (!(window.CARD270 && CARD270.open)) return crh("char"); CARD270.open(null); setTimeout(() => { const b = document.querySelector("#c270 [data-c270imp]"); if (b) b.click(); }, 80); }], ["⚡", T("快速捏人", "Quick builder"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
         ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
@@ -42069,11 +42074,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     /* 2026-12-04 老板：模拟器那边也要接进文游长卷 —— 模拟器 / 自由模式里 AI 的纯旁白是 .m-box.ctx（里面一段段 .bn），
        开了「作品旁白」的剧还会把每段做成带「旁白」小标题的深色卡片（narrative135）。文游模式下这些都并进同一张长卷：去掉卡片底色、左边线和「旁白」标签，旁白就是正文。 */
     + P + ".m-box.ctx{display:block!important}"
-    + P + ".m-box.ctx :is(.bn,.bth,.bac,.bn.narrative135)," + P + ".m-narr.narrative135{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 .55em!important;box-shadow:none!important;max-width:100%!important;color:#E9E2EC!important;font-style:normal!important;font-size:15.5px!important;line-height:1.9!important}"
+    + P + ".m-narr.narrative135{font-family:inherit!important;font-style:normal!important;color:#E9E2EC!important;font-size:15.5px!important;line-height:1.9!important}"   /* 2026-12-05 老板：文游模式下旁白是衬线字、直接压在图上，很乱 ⇒ 旁白留在深色长卷里，字体和台词统一 */
+    + P + ".m-box.ctx :is(.bn,.bth,.bac,.bn.narrative135){background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 .55em!important;box-shadow:none!important;max-width:100%!important;color:#E9E2EC!important;font-style:normal!important;font-size:15.5px!important;line-height:1.9!important}"
     + P + ".m-box.ctx :is(.bn,.bth,.bac):last-child{margin-bottom:0!important}"
     + P + ".m-box.ctx .bac{color:#FFF7EE!important;font-weight:600}"
     + P + ".m-box.ctx .bth{font-style:italic!important;color:#D9CCE0!important}"
-    + "body.wy262 #s-chat #msgs .narrative135-label{display:none!important}";
+    + "body.wy262 #s-chat #msgs .narrative135-label{display:none!important}"
+    /* 2026-12-05 老板：剧本页背景图上的旁白是直接压在图上的字，看不清 ⇒ 所有模式下旁白都加一层文字阴影 */
+    + "#s-chat #msgs :is(.m-narr,.m-box.ctx .bn,.m-act){text-shadow:0 0 2px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.75)}";
   document.head.appendChild(st);
   apply();
   let q = 0;
@@ -42604,7 +42612,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   function frame(html, h) {
     const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:">'
-      + '<style>html,body{margin:0;padding:8px;background:transparent;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
+      + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
     f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer"); f.setAttribute("loading", "lazy");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
@@ -42756,7 +42764,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + "#c270 .pv{position:sticky;top:64px;align-self:start;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:#120e19;overflow:hidden;max-height:calc(100vh - 90px);display:flex;flex-direction:column}"
       + "#c270 .pvh{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .pvh i{width:40px;height:40px;border-radius:50%;background:#2b2238 center/cover;flex:none}#c270 .pvh b{display:block}#c270 .pvh small{opacity:.7;font-size:12px}"
       + "#c270 .pvb{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}#c270 .bub{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.7;white-space:pre-wrap;font-size:14px}#c270 .bub em{opacity:.7}"
-      + "#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
+      + "#c270 .sec,#c270 .sec h4,#c270 .row,#c270 .ed,#c270 .ent{text-align:left!important;justify-content:flex-start!important}#c270 .sec,#c270 .ent{align-items:stretch!important}#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
       + "@media (max-width:860px){#c270 .wrap{grid-template-columns:minmax(0,1fr);padding:0}#c270 .tabs270{display:flex}#c270 .wrap[data-tab=ed] .pv{display:none}#c270 .wrap[data-tab=pv] .ed{display:none}#c270 .pv{position:static;max-height:none;margin:12px;border-radius:20px}}";
     document.head.appendChild(st);
   })();
@@ -42998,6 +43006,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* ---------- 入口：创作页「我的角色卡」+ 新建按钮 ---------- */
   function entries() {
     try {
+      return;   /* 2026-12-05 老板：入口放进「角色」分区（做角色卡 / 导入酒馆卡），不在创作页底部单独放大按钮 */
       const host = document.querySelector(".cre172"); if (!host || host.querySelector(".c270new")) return;
       const b = document.createElement("div"); b.className = "c270new"; b.style.cssText = "margin:12px 0";
       b.innerHTML = '<button class="btn" data-c270open="" style="width:100%">🎭 ' + T("新建角色卡（专业编辑 · 可导入酒馆卡 / 世界书 / 变量 / 状态栏）", "New character card (pro editor · import Tavern cards, world books, variables, status bars)") + "</button>";
