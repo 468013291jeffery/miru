@@ -483,7 +483,8 @@
           "en": "The Story Continues in Life"
         }
       }
-    }
+    },
+    "vid_open": "/video/toward-you-with-earth-v1/trailer-99a516c34f77.mp4"
   },
   "chapters": 16,
   "scene_declarations": 65,
@@ -875,5 +876,21 @@
         "answer": "1：旧测站的自动求援灯，在闸门外的地图上亮起。"
       }
     }
-  ]
+  ],
+  "video": {
+    "bytes": 6094211,
+    "sha256": "99a516c34f77349a0ec1f92c62c83051d1050f6367a15868cd445eb005e184c0",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      724,
+      1284
+    ],
+    "fast_start": true,
+    "path": "video/toward-you-with-earth-v1/trailer-99a516c34f77.mp4",
+    "container": "mp4"
+  }
 }

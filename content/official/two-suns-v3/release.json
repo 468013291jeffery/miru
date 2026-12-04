@@ -529,7 +529,8 @@
     "char_Rico": "/art/official/two-suns-v3/CHAR_020_avatar.jpg",
     "char_Jean": "/art/official/two-suns-v3/CHAR_021_avatar.jpg",
     "char_Andre": "/art/official/two-suns-v3/CHAR_022_avatar.jpg",
-    "char_Doyle": "/art/official/two-suns-v3/CHAR_023_avatar.jpg"
+    "char_Doyle": "/art/official/two-suns-v3/CHAR_023_avatar.jpg",
+    "vid_open": "/video/two-suns-v3/trailer-0300202688b4.mp4"
   },
   "games": [
     {
@@ -4551,5 +4552,21 @@
       "es": "Consejos directos de rodaje"
     }
   },
-  "ready": true
+  "ready": true,
+  "video": {
+    "bytes": 9346882,
+    "sha256": "0300202688b44b69ab1bb8f2ec2f629a4d0bc804127c470c4686d9d0d70ed0b2",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      724,
+      1284
+    ],
+    "fast_start": true,
+    "path": "video/two-suns-v3/trailer-0300202688b4.mp4",
+    "container": "mp4"
+  }
 }

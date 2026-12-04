@@ -349,7 +349,8 @@
     "char_礼官": "/art/official/crown-last-oath-v1/CHAR_005_avatar.jpg",
     "char_档案管理员": "/art/official/crown-last-oath-v1/CHAR_006_avatar.jpg",
     "char_西境长老": "/art/official/crown-last-oath-v1/CHAR_007_avatar.jpg",
-    "char_莱昂王子": "/art/official/crown-last-oath-v1/CHAR_008_avatar.jpg"
+    "char_莱昂王子": "/art/official/crown-last-oath-v1/CHAR_008_avatar.jpg",
+    "vid_open": "/video/crown-last-oath-v1/trailer-2226a764d43c.mp4"
   },
   "games": [
     {
@@ -4498,5 +4499,21 @@
       "es": "Cortés, eufemismos políticos"
     }
   },
-  "ready": true
+  "ready": true,
+  "video": {
+    "bytes": 16560884,
+    "sha256": "2226a764d43ca6dba33ca202b9aee6d64366ea9618529030c836014e127c55a3",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      724,
+      1284
+    ],
+    "fast_start": true,
+    "path": "video/crown-last-oath-v1/trailer-2226a764d43c.mp4",
+    "container": "mp4"
+  }
 }

@@ -470,7 +470,8 @@
     "char_薇娅": "/art/official/star-bell-academy-v1/char_via_avatar.jpg",
     "char_奥黛尔": "/art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
     "char_艾琳": "/art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
-    "char_奈芙": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg"
+    "char_奈芙": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg",
+    "vid_open": "/video/star-bell-academy-v1/trailer-939b2704dc9d.mp4"
   },
   "chapters": 18,
   "scene_declarations": 59,
@@ -1173,5 +1174,21 @@
         "bond_own_way"
       ]
     }
-  ]
+  ],
+  "video": {
+    "bytes": 15534430,
+    "sha256": "939b2704dc9d817cccb4803a42dfe080fad7a505143890b1fcff6ad7003c8fb7",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      724,
+      1284
+    ],
+    "fast_start": true,
+    "path": "video/star-bell-academy-v1/trailer-939b2704dc9d.mp4",
+    "container": "mp4"
+  }
 }

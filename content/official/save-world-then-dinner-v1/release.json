@@ -555,7 +555,8 @@
     "char_罗德": "/art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg",
     "char_斯特兰奇": "/art/official/save-world-then-dinner-v1/avatars/char_strange.jpg",
     "char_弗瑞": "/art/official/save-world-then-dinner-v1/avatars/char_fury.jpg",
-    "char_维尔": "/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg"
+    "char_维尔": "/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg",
+    "vid_open": "/video/save-world-then-dinner-v1/trailer-3a66a5be8347.mp4"
   },
   "chapters": 16,
   "scene_declarations": 67,
@@ -947,5 +948,21 @@
         "answer": "1：佩珀把临时调查权限放到你面前。"
       }
     }
-  ]
+  ],
+  "video": {
+    "bytes": 13291774,
+    "sha256": "3a66a5be8347e22b673678f5eb64d537f316ef46e04ab5726d207c5ab554679f",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      720,
+      1280
+    ],
+    "fast_start": true,
+    "path": "video/save-world-then-dinner-v1/trailer-3a66a5be8347.mp4",
+    "container": "mp4"
+  }
 }

@@ -356,7 +356,8 @@
     "char_贾斯珀": "/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
     "char_西拉斯": "/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
     "char_朱利安": "/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
-    "char_艾达": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg"
+    "char_艾达": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg",
+    "vid_open": "/video/dont-pick-my-next-stop-v1/trailer-9b2cdd647522.mp4"
   },
   "chapters": 15,
   "scene_declarations": 45,
@@ -920,5 +921,21 @@
         "road_own_way"
       ]
     }
-  ]
+  ],
+  "video": {
+    "bytes": 9955463,
+    "sha256": "9b2cdd647522a27cf1b5340d457e3ddfcf294ac4c36df13df7c32db71de891fa",
+    "codecs": [
+      "mp4a",
+      "avc1"
+    ],
+    "duration_seconds": 10.042,
+    "coded_dimensions": [
+      724,
+      1284
+    ],
+    "fast_start": true,
+    "path": "video/dont-pick-my-next-stop-v1/trailer-9b2cdd647522.mp4",
+    "container": "mp4"
+  }
 }
