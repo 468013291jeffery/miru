@@ -2540,7 +2540,7 @@
   const O = window.openStudioPro;
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   window.openStudioPro = function () {
-    const r = O.apply(this, arguments);
+    (window.__bc||function(){})("p205:start"); const r = O.apply(this, arguments); (window.__bc||function(){})("p205:orig-done");
     try {
       const d = document.getElementById("prox"); if (!d || d.querySelector(".pro205")) return r;
       const f = d.querySelector("iframe"); if (f) { f.style.position = "relative"; f.style.zIndex = "1"; }
@@ -3621,17 +3621,17 @@
     const wrapped = async function () {
       const args = arguments, self = this;
       try {
-        const db = proDB(); let ch = fillAll(db);
+        (window.__bc||function(){})("imp:start"); const db = proDB(); (window.__bc||function(){})("imp:db", { n: (db.projects || []).length, len: (lsG("miru_pro_v1") || "").length }); let ch = fillAll(db); (window.__bc||function(){})("imp:fill", { ch });
         const want = lsG("miru_pro_open"), p = want && (db.projects || []).find(x => x && x.id === want);
         if (p && p.cloudId && !named(p) && !p._pack221) {
-          p._pack221 = 1; ch++;
+          p._pack221 = 1; ch++; (window.__bc||function(){})("imp:cloud", { id: p.cloudId });
           const r = await Promise.race([capi("/works?id=" + encodeURIComponent(p.cloudId)), new Promise(res => setTimeout(() => res(null), 3500))]);
           const pk = r && r.ok && r.j && r.j.pack;
-          if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; }
+          (window.__bc||function(){})("imp:pack", { ok: !!pk, len: pk && pk.script ? pk.script.length : 0 }); if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; } (window.__bc||function(){})("imp:cast");
         }
-        if (ch) saveDB(db);
+        if (ch) saveDB(db); (window.__bc||function(){})("imp:saved");
       } catch (_) {}
-      return O.apply(self, args);
+      (window.__bc||function(){})("imp:call"); const rr = O.apply(self, args); (window.__bc||function(){})("imp:done"); return rr;
     };
     window.openStudioPro = wrapped;
     try { openStudioPro = wrapped; } catch (_) {}
@@ -8532,6 +8532,18 @@
 })();
 
 
+/* ===== 2026-12-04 专业版卡死定位（prodiag=3）：URL 带 ?prodiag=3 时，点专业版的每一步都用 sendBeacon 报给服务器
+   （主线程卡死前已经交给浏览器网络进程，卡死后也能送到），再加每 0.5 秒一次心跳，看最后停在哪一步。 */
+(function () {
+  "use strict";
+  let on = false; try { if (/[?&]prodiag=3/.test(location.search)) sessionStorage.setItem("pd3", "1"); on = sessionStorage.getItem("pd3") === "1"; } catch (_) {}
+  if (!on) return;
+  const sid = Math.random().toString(36).slice(2, 8); let n = 0; const t0 = Date.now();
+  window.__bc = function (step, extra) { try { const b = JSON.stringify({ events: [{ name: "prodiag", props: Object.assign({ pd3: 1, sid, n: ++n, step, ms: Date.now() - t0 }, extra || {}) }] }); navigator.sendBeacon("/api/events", new Blob([b], { type: "application/json" })); } catch (_) {} };
+  window.__bc("boot");
+  let hb = 0; window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-cz261t]")) { window.__bc("click", { txt: (t.closest("[data-cz261t]").textContent || "").slice(0, 20) }); if (!hb) hb = setInterval(() => window.__bc("hb"), 500); setTimeout(() => { clearInterval(hb); }, 30000); } }, true);
+})();
+
 /* ===== 2026-12-04 电脑上专业版在新标签页打开（pro268）=====
    在老板电脑（Tabbit 浏览器）上复现：在 MIRU 里点「专业版」，编辑器嵌在主站页面里时整页卡死（内存涨到 1.2GB，最后崩溃）；
    同一个编辑器单独打开（/web/dist/index.html）完全正常。⇒ 电脑网页版（不是安卓 App、屏幕够宽）点专业版时，
@@ -8543,8 +8555,9 @@
   const wrapNow = () => {
     const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
     const W = function () {
+      (window.__bc||function(){})("w:start", { desk: desk() });
       if (desk() && !document.getElementById("prox")) { try { const w = window.open("", "miru_pro"); if (w) { try { w.document.title = "MIRU Studio Pro"; w.document.body.style.cssText = "background:#0e0b14;color:#fff;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0"; w.document.body.textContent = (typeof CL === "function" && CL() === "zh") ? "正在打开专业版…" : "Opening Studio Pro…"; } catch (_) {} window.__proWin = w; } } catch (_) {} }
-      return O.apply(this, arguments);
+      (window.__bc||function(){})("w:opened", { win: !!window.__proWin }); return O.apply(this, arguments);
     };
     W.__pro268 = 1; window.openStudioPro = W; try { openStudioPro = W; } catch (_) {}
   };
