@@ -42355,6 +42355,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       toastS(r.j.status === "private" ? T("🔒 已私密发布：只有你自己能看到", "🔒 Published privately") : r.j.status === "live" ? T("🌐 已上线发现页「角色 · 社区角色」", "🌐 Live in Discover") : T("🌐 已提交审核，通过后出现在发现页", "🌐 Submitted for review"));
       CARDS = null; mine();
       tr("card_publish", { priv: priv ? 1 : 0 });
+      return true;
     } catch (e) { toastS(String((e && e.message) || e).slice(0, 120)); }
   }
   function mine() {
@@ -42791,7 +42792,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + "#c270 .av{width:84px;height:84px;border-radius:18px;background:rgba(255,255,255,.06) center/cover;border:1px dashed rgba(255,255,255,.2);color:inherit;font-size:12px;cursor:pointer;flex:none}"
       + "#c270 .gbtn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:none;color:inherit;cursor:pointer;font-size:13px}#c270 .pri{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border:0;font-weight:700}"
       + "#c270 .ent{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}#c270 details summary{cursor:pointer;font-size:13px;opacity:.85}"
-      + "#c270 .pv{position:sticky;top:64px;align-self:start;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:#120e19;overflow:hidden;max-height:calc(100vh - 90px);display:flex;flex-direction:column}"
+      + "#c270 .pv{position:sticky;top:64px;align-self:start;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:#120e19;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 90px);display:flex;flex-direction:column}#c270 .tc{margin:10px 12px 14px;border:1px solid rgba(232,185,138,.25);border-radius:16px;background:rgba(255,255,255,.03);display:flex;flex-direction:column}#c270 .tc .tch{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}#c270 .tc .tch small{opacity:.6;font-size:11px;flex:1}#c270 .tc .tcl{display:flex;flex-direction:column;gap:6px;padding:8px 10px;max-height:340px;overflow-y:auto}#c270 .tc .tcl .u{align-self:flex-end;background:rgba(158,123,255,.25);border-radius:14px 14px 4px 14px;padding:6px 10px;max-width:85%;font-size:13px;white-space:pre-wrap}#c270 .tc .tcl .bub{max-width:92%}#c270 .tc .ch{display:flex;flex-wrap:wrap;gap:4px;font-size:11px}#c270 .tc .ch span{padding:1px 7px;border-radius:999px;background:rgba(232,185,138,.15);color:#E8B98A}#c270 .tc .tcin{display:flex;gap:6px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.08)}#c270 .tc .tcin input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:999px;color:inherit;padding:8px 12px;font:inherit;font-size:13px}#c270 .pvf{resize:vertical;min-height:120px}"
       + "#c270 .pvh{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .pvh i{width:40px;height:40px;border-radius:50%;background:#2b2238 center/cover;flex:none}#c270 .pvh b{display:block}#c270 .pvh small{opacity:.7;font-size:12px}"
       + "#c270 .pvb{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}#c270 .bub{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.7;white-space:pre-wrap;font-size:14px}#c270 .bub em{opacity:.7}"
       + "#c270 .sec,#c270 .sec h4,#c270 .row,#c270 .ed,#c270 .ent{text-align:left!important;justify-content:flex-start!important}#c270 .sec,#c270 .ent{align-items:stretch!important}#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
@@ -42876,10 +42877,53 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
-    const html = panelHTML(fake, null, opTags || null), host = pv.querySelector("#c270pvp");
-    if (host && html) host.appendChild(frame(html, 150));
+    if (TC && TC.msgs.length) fake.card270.mvu.init = TC.v;   /* 测试聊天时，状态栏显示聊出来的变量 */
+    const html = panelHTML(fake, null, (TC && TC.raw) || opTags || null), host = pv.querySelector("#c270pvp");
+    if (host && html) { const fr = frame(html, 300); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
+    pv.insertAdjacentHTML("beforeend", tcHTML());
   }
+  /* ---------- 2026-12-05 李逵：预览区「测试聊天」—— 在编辑页直接和角色聊几轮，看变量怎么变、状态栏长什么样（不扣钻、不保存，每次打开最多 20 轮） ---------- */
+  let TC = null;
+  const TCMAX = 20;
+  function tcHTML() {
+    const L = TC ? TC.msgs : [];
+    return '<div class="tc"><div class="tch"><b>💬 ' + T("测试聊天", "Test chat") + "</b><small>" + T("不扣钻 · 不保存 · 最多 " + TCMAX + " 轮", "Free · not saved · up to " + TCMAX + " turns") + "</small>" + (L.length ? '<button class="gbtn" data-c270tcr="1">↺ ' + T("重来", "Reset") + "</button>" : "") + "</div>"
+      + '<div class="tcl" id="c270tcl">' + (L.length ? L.map(m => m.u ? '<div class="u">' + E(m.t) + "</div>" : bubble(m.t) + (m.ch && m.ch.length ? '<div class="ch">' + m.ch.map(x => "<span>" + E(x) + "</span>").join("") + "</div>" : "")).join("") : '<p class="cnt">' + T("写好人设、变量和状态栏后，在这里说一句话，看看角色怎么回、变量怎么变、上面的状态栏怎么刷新。", "Say something to see how the character replies and how variables and the status bar update.") + "</p>") + (TC && TC.busy ? '<p class="cnt">' + T("对方正在输入…", "Typing…") + "</p>" : "") + "</div>"
+      + '<div class="tcin"><input data-c270tci="1" maxlength="400" placeholder="' + E(T("说点什么试试…（回车发送）", "Say something… (Enter)")) + '"' + (TC && TC.busy ? " disabled" : "") + '><button class="gbtn" data-c270tcs="1">' + T("发送", "Send") + "</button></div></div>";
+  }
+  function tcScroll() { const l = document.getElementById("c270tcl"); if (l) l.scrollTop = l.scrollHeight; }
+  async function tcSend() {
+    const D = ED, inp = document.querySelector("#c270 [data-c270tci]"); if (!D || !inp) return;
+    const tx = String(inp.value || "").trim(); if (!tx || (TC && TC.busy)) return;
+    if (typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
+    if (!TC) TC = { msgs: [], v: norm(safeJ(D.mvu, {})), raw: "", n: 0 };
+    if (TC.n >= TCMAX) return toastX(T("测试聊天最多 " + TCMAX + " 轮，点「重来」再试", "Test chat limit reached — tap Reset"));
+    TC.n++; TC.busy = 1; TC.msgs.push({ u: 1, t: tx }); paintPreview(); tcScroll();
+    const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "", hasV = Object.keys(TC.v || {}).length;
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g;
+    try {
+      const r = await ask("You are playing this character card in a short TEST chat inside the card editor. Stay fully in character. Reply in " + (Z() ? "Simplified Chinese" : "English") + ", 60-260 characters, actions in *asterisks*, address the player as 你/you. All characters are adults; no explicit sexual content.\nCHARACTER NAME: " + (D.n || "") + "\nCARD:\n" + String(D.persona || "").slice(0, 6000) + "\nEXAMPLE DIALOGUE:\n" + String(D.examples || "").slice(0, 1500) + "\nOPENING MESSAGE (already shown to the player):\n" + String(op).replace(TG, "").slice(0, 800)
+        + (hasV ? "\nGAME VARIABLES NOW (JSON):\n" + JSON.stringify(TC.v).slice(0, 2500) + "\nVARIABLE RULES:\n" + String(D.rules || "").slice(0, 1500) + "\nAfter your reply, decide which variables change because of this turn (use dot paths like 好感度 or 角色.心情; numbers stay numbers)." : "")
+        + "\nCHAT SO FAR:\n" + TC.msgs.slice(-12).map(m => (m.u ? "Player: " : (D.n || "Character") + ": ") + m.t).join("\n")
+        + "\nReturn ONLY JSON {\"reply\":\"...\"" + (hasV ? ",\"set\":{\"path\":newValue}" : "") + "}.", { modelTier: "default", timeout: 45000, maxTokens: 1200 });
+      let reply = String((r && (r.reply || r.text)) || "").trim(); if (!reply) throw new Error("empty");
+      const ch = [];
+      reply = stripSets(reply, (p, v) => { if (setPath(TC.v, p, v)) ch.push(p + " → " + v); });
+      const tags = reply.match(TG); if (tags) { TC.raw = tags.join("\n"); reply = reply.replace(TG, "").trim(); }
+      Object.entries((r && r.set && typeof r.set === "object") ? r.set : {}).slice(0, 12).forEach(([p, v]) => { if (v && typeof v === "object") return; const old = getPath(TC.v, p); if (old === v) return; if (setPath(TC.v, p, v)) ch.push(p + " " + (old === undefined ? "" : old + " ") + "→ " + getPath(TC.v, p)); });
+      TC.msgs.push({ t: reply, ch });
+      try { if (typeof track === "function") track("card270_testchat", { n: TC.n }); } catch (_) {}
+    } catch (e) { TC.msgs.push({ t: T("（AI 这次没回上来，再发一次试试）", "(No reply this time — try again)"), ch: [] }); }
+    TC.busy = 0; paintPreview(); tcScroll();
+    const i2 = document.querySelector("#c270 [data-c270tci]"); if (i2) i2.focus();
+  }
+  document.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest || !t.closest("#c270")) return;
+    if (t.closest("[data-c270tcs]")) { e.preventDefault(); tcSend(); }
+    else if (t.closest("[data-c270tcr]")) { e.preventDefault(); TC = null; paintPreview(); }
+  });
+  document.addEventListener("keydown", e => { const t = e.target; if (t && t.dataset && t.dataset.c270tci && e.key === "Enter" && !e.isComposing) { e.preventDefault(); tcSend(); } });
   function paintCost() {
     const el = document.getElementById("c270cost"); if (!el || !ED) return; const est = estimate(ED);
     el.innerHTML = "💎 " + T("这张卡每轮约 <b>" + est.gems + " 💎</b>（" + est.u + " 个 AI 单位）· 每轮固定发送约 " + est.chars.toLocaleString() + " 字", "About <b>" + est.gems + " 💎</b> per turn (" + est.u + " AI units) · ~" + est.chars.toLocaleString() + " chars sent each turn")
@@ -42888,7 +42932,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let paintT = 0;
   function soft() { clearTimeout(paintT); paintT = setTimeout(() => { paintPreview(); paintCost(); const pc = document.getElementById("c270pc"); if (pc) pc.innerHTML = cnt(ED.persona.length, LIM.persona); const ec = document.getElementById("c270ec"); if (ec) ec.innerHTML = cnt(ED.examples.length, LIM.examples); }, 250); }
 
-  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
+  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; TC = null; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
   /* 草稿每 3 秒存一份到 sessionStorage：页面刷新（比如发新版本）后回来自动恢复，不丢 */
   setInterval(() => { try { if (ED && document.getElementById("c270")) sessionStorage.setItem("c270draft", JSON.stringify({ at: Date.now(), D: ED, pv: pvIdx })); } catch (_) {} }, 3000);
   try { const j = JSON.parse(sessionStorage.getItem("c270draft") || "null"); if (j && j.D && Date.now() - j.at < 30 * 60e3) setTimeout(() => { if (!document.getElementById("c270")) { ED = j.D; pvIdx = j.pv || 0; render(); toastX(T("已恢复刚才没保存完的角色卡", "Restored your unsaved card")); } }, 3000); } catch (_) {}
@@ -43074,7 +43118,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try { Object.values(S.threads || {}).forEach(th => { if (th && th.kind === "solo" && th.cast && th.cast[0] === id && th.mvu270) { const fresh = norm(clone(mv)); Object.keys(fresh).forEach(key => { if (!(key in th.mvu270)) th.mvu270[key] = fresh[key]; }); } }); } catch (_) {}
     save(); ED.id = id; toastX(T("已保存", "Saved"));
     try { if (typeof track === "function") track("card270_save", { len: k.persona.length, lore: (w && w.lore || []).length, mvu: Object.keys(mv).length ? 1 : 0, fe: (k.html || k.regex.length) ? 1 : 0 }); } catch (_) {}
-    if (publish !== null && window.CARD251 && CARD251.publishChar) CARD251.publishChar(id, !!publish);
+    if (publish !== null && window.CARD251 && CARD251.publishChar) {
+      /* 2026-12-05 老板：发布完应该直接去试玩 ⇒ 发布成功后关掉编辑页，打开和这张卡的聊天 */
+      Promise.resolve(CARD251.publishChar(id, !!publish)).then(ok => { if (!ok) return; ED = null; TC = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} try { closeSheet(); } catch (_) {} setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 200); });
+    }
     render();
   }
 
@@ -43093,6 +43140,68 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let eq = 0; try { new MutationObserver(() => { if (eq) return; eq = 1; setTimeout(() => { eq = 0; entries(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 
   window.CARD270 = { open: openEditor, fromST, stExtras, loreFromJSON, applyRegex, panelHTML, setPath, getPath, stripSets, norm, yamlish, weight, gemsPerTurn, LIM };
+})();
+
+
+/* ===== 2026-12-05 李逵：角色卡发布后「打开」成了剧本、「编辑」跳去剧本制作台（card272）=====
+   原因：「我的作品 / 我的故事」列表把所有发布的作品都当剧本处理（installWork → openStory，编辑走专业版工程）。
+   ⇒ 角色卡（pack.meta.format = card，或本机角色卡里记着 c251cloud 的）：
+     「打开」= 直接进和这个角色的聊天（状态栏、变量、开场白都在）；「编辑」= 打开角色卡编辑页。
+     这台设备上没有这张卡的（别的设备做的）：先从发布的版本还原成本地角色卡，再打开编辑页。 */
+(function () {
+  "use strict";
+  const T = (zh, en) => { try { return CL() === "zh" ? zh : en; } catch (_) { return zh; } };
+  const toastY = m => { try { toast(m); } catch (_) {} };
+  const FMT = {};   /* 作品 id → 是不是角色卡 */
+  const mineChars = () => (typeof S !== "undefined" && S.mine && S.mine.chars) || {};
+  const localOf = wid => { const m = mineChars(); return Object.keys(m).find(k => m[k] && m[k].c251cloud === wid) || null; };
+  async function fetchWork(wid) { try { const r = await capi("/works?id=" + encodeURIComponent(wid)); return r && r.ok ? (r.j.work || r.j) : null; } catch (_) { return null; } }
+  async function isCard(wid) {
+    if (localOf(wid)) return true;
+    if (wid in FMT) return FMT[wid];
+    const w = await fetchWork(wid); const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+  }
+  const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
+  async function ensureLocal(wid) {
+    let id = localOf(wid); if (id) return id;
+    const w = await fetchWork(wid); const L = w && w.pack && w.pack.meta && (w.pack.meta.leads || [])[0]; if (!L) return null;
+    const nm = (L.n && typeof L.n === "object" ? (L.n.zh || L.n.en) : L.n) || w.title || "";
+    id = "u" + Date.now(); const cw = "uw" + Date.now(), by = "@" + String((typeof me === "function" && me()) || "you").toLowerCase().replace(/\s+/g, "").slice(0, 24);
+    const c = S.mine.chars[id] = { n: nm, age: Number(L.age) || 25, g: L.g === "f" ? "f" : "m", h: "", w: cw, pal: ["#2B2238", "#0E0B14"], a: "charm", v: { pitch: 1, rate: 1 }, by,
+      role: bi(L.role), looks: bi(L.looks), vibe: bi(L.vibe), tells: { en: [], zh: [] }, twist: bi(""), likes: bi(L.likes), secret: bi(L.secret), pitch: bi(L.pitch), solo: bi(L.solo), boundary: bi(L.boundary), c251cloud: wid, c251st: w.status };
+    if (L.card270 && typeof L.card270 === "object") { try { c.card270 = JSON.parse(JSON.stringify(L.card270)); if (c.card270.examples) c.examples = c.card270.examples; } catch (_) {} }
+    S.mine.worlds[cw] = { id: cw, or: c.g === "f" ? "gl" : "bl", cover: null, pal: c.pal, author: by, official: false, stats: [0, 0, 0], heat: S.heat, cast: [id], tags: [], title: bi(nm), hook: bi(w.hook || ""), premise: bi(""), you: bi(""), warn: bi(""), rel: [], status: { time: bi(""), place: bi("") }, openings: [], lore: Array.isArray(L.lore) ? L.lore : [] };
+    const pic = L.art || w.cover; if (pic) { S.art = S.art || {}; S.art[id] = pic; }
+    S.works = S.works || []; S.works.unshift({ id, kind: "char", title: nm, at: Date.now(), seed: 0 });
+    try { save(); } catch (_) {}
+    return id;
+  }
+  function chat(id) { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const a = t.closest("[data-wedit210],[data-wopen210]"); if (!a || a.dataset.c272pass) return;
+    const edit = a.hasAttribute("data-wedit210"), id = a.getAttribute(edit ? "data-wedit210" : "data-wopen210");
+    const charId = mineChars()[id] ? id : null;
+    if (!charId && typeof wd === "function" && wd(id)) return;   /* 本机的剧本：照旧 */
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    (async () => {
+      const card = charId ? true : await isCard(id);
+      if (!card) { a.dataset.c272pass = "1"; try { a.click(); } finally { delete a.dataset.c272pass; } return; }   /* 不是角色卡：交回原来的逻辑 */
+      try { closeSheet(); } catch (_) {}
+      if (edit) {
+        const lid = charId || await ensureLocal(id);
+        if (lid && window.CARD270 && CARD270.open) return CARD270.open(lid);
+        return toastY(T("这张角色卡暂时打不开", "Can't open this card"));
+      }
+      const lid = charId || localOf(id);
+      if (lid) return chat(lid);
+      if (window.CARD251 && CARD251.openCard) CARD251.openCard(id);
+    })();
+  }, true);
+  /* 「🎭 我的角色卡」每张卡加「💬 试玩」：直接进聊天 */
+  window.addEventListener("click", e => { const x = e.target && e.target.closest && e.target.closest("[data-c272play]"); if (!x) return; e.preventDefault(); e.stopPropagation(); chat(x.dataset.c272play); }, true);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { document.querySelectorAll(".c251mine .card").forEach(card => { if (card.querySelector("[data-c272play]")) return; const b = card.querySelector("[data-c270open]"); const id = b && b.dataset.c270open; const row = card.querySelector(".row2"); if (!id || !row) return; row.insertAdjacentHTML("afterbegin", '<button class="btn btn-sm" data-c272play="' + String(id).replace(/[^\w-]/g, "") + '">💬 ' + T("试玩", "Try") + "</button>"); }); } catch (_) {} }, 700); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
