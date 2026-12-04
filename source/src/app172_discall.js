@@ -8612,12 +8612,22 @@
     const r = await capi("/alipay", { json: { op: "create" } });
     if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
     try { track && track("ap_open", {}); } catch (_) {}
-    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+    /* 2026-12-04 一人付返回的 url 是 alipays:// 唤起支付宝 App 的链接，电脑上打不开 ⇒ 电脑打开 qr（支付宝的扫码页，用手机支付宝扫）；
+       手机直接唤起支付宝，2.5 秒后页面还在前台（没装支付宝）就改开扫码页。记一个「付款中」，回到网站时继续查到账。 */
+    try { sessionStorage.setItem("ap268_pending", String(Date.now())); } catch (_) {}
+    const mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    const qr = r.j.qr || "", app = r.j.url;
+    watch();
+    if (!mob) { if (w && !w.closed) w.location.href = qr || app; else location.href = qr || app; return; }
+    try { if (w) w.close(); } catch (_) {}
+    location.href = app;
+    if (qr) setTimeout(() => { if (document.visibilityState === "visible") location.href = qr; }, 2500);
   }
   /* 付款方式弹窗里插入「支付宝」 */
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
+  try { const t = Number(sessionStorage.getItem("ap268_pending") || 0); if (t && Date.now() - t < 30 * 60e3 && !/[?&]ap=done/.test(location.search)) setTimeout(() => { syncOnce().then(ok => { if (ok) { try { sessionStorage.removeItem("ap268_pending"); } catch (_) {} } else watch(); }); }, 2500); } catch (_) {}
   try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
   window.AP268 = { pay, syncOnce };
 })();
