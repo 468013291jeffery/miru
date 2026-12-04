@@ -5799,13 +5799,16 @@
   /* 2026-12-03 老板：打开模拟器，后台一直在放八王子的视频 → 游戏打开期间把页面上其它视频全部暂停、静音 */
   let vidT = null;
   function hushVideos() { try { document.querySelectorAll("video").forEach(v => { if (!v.closest("#g246") && !v.paused) { v.dataset.g246p = "1"; v.pause(); } }); } catch (_) {} }
+  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") === "1"; } catch (_) { return false; } };
   function mount() {
     if (!CTX) return;
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
     let box = document.getElementById("g246");
     if (!box) { box = document.createElement("div"); box.id = "g246"; (document.querySelector("#dev") || document.body).appendChild(box); }
-    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
+    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
     FRAME = document.createElement("iframe");
+    /* 2026-12-04 老板：模拟器里没有文游模式 —— 游戏界面在独立的沙盒页面里，聊天页的设置传不进去 ⇒ 顶栏加 📜/💬，和聊天页共用同一个开关，加载后告诉游戏页 */
+    FRAME.addEventListener("load", () => { try { FRAME.contentWindow.postMessage({ g246wy: wyOn() }, "*"); } catch (_) {} });
     FRAME.setAttribute("sandbox", "allow-scripts allow-forms allow-pointer-lock");
     FRAME.setAttribute("allow", "autoplay");
     FRAME.srcdoc = srcdoc(CTX.html);
@@ -5837,6 +5840,7 @@
     const t = e.target; if (!t.closest) return; let x;
     if (t.closest("[data-g246x]")) { e.preventDefault(); const b = document.getElementById("g246"); if (b) b.remove(); FRAME = null; CTX = null; return; }
     if (t.closest("[data-g246s]")) { e.preventDefault(); savesSheet(); return; }
+    { const wb = t.closest("[data-g246wy]"); if (wb) { e.preventDefault(); const on = !wyOn(); try { localStorage.setItem("miru_wy262b", on ? "1" : "0"); } catch (_) {} wb.textContent = on ? "📜" : "💬"; try { document.body.classList.toggle("wy262", on); } catch (_) {} try { FRAME && FRAME.contentWindow.postMessage({ g246wy: on }, "*"); } catch (_) {} toastS(on ? T("📜 文游模式：一轮连成一整段", "Novel mode") : T("💬 气泡模式", "Bubble mode")); return; } }
     if (t.closest("[data-g246new]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} CTX.sess = newSession(CTX); persist(); mount(); return; }
     if ((x = t.closest("[data-g246ld]"))) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} const G = DB()[CTX.wid]; const s = G && G.sessions[x.dataset.g246ld]; if (s) { CTX.sess = s; s.at = Date.now(); persist(); mount(); } }
   }, true);
@@ -6032,6 +6036,7 @@
   /* ================= MIRU 标准游戏界面（在沙箱 iframe 里跑，只用 SDK） ================= */
   function stdGame(TH) {
     var miru, info = {}, ZH = true, busy = false, last = null, ptab = "me", lastUserId = null;
+    window.addEventListener("message", function (e) { var d = e.data; if (d && typeof d === "object" && "g246wy" in d) document.body.classList.toggle("wy", !!d.g246wy); });
     function L(a, b) { return ZH ? a : b; }
     function $(s) { return document.querySelector(s); }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -6222,6 +6227,8 @@
     + ".cast{display:flex;gap:10px;overflow-x:auto;margin:-2px 0 8px;scrollbar-width:none}.cast::-webkit-scrollbar{display:none}.cm{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;width:52px}.cm i{width:44px;height:44px;border-radius:50%;background:center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.cm b{font-size:11px;font-weight:600;max-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
     + ".spk{display:flex;align-items:center;gap:8px;margin:-2px 0 8px}.spk i{width:30px;height:30px;border-radius:50%;background:center/cover no-repeat;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;font-weight:700;box-shadow:0 0 0 2px var(--acc)}.spk b{font-family:var(--hfont);font-size:14px;color:var(--acc)}"
     + ".ai.hasp{position:relative;padding-right:96px;overflow:hidden}.ai.hasp:after{content:'';position:absolute;right:-6px;bottom:0;width:104px;height:100%;max-height:220px;background:var(--por) center top/cover no-repeat;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}"
+    /* 文游模式（body.wy）：每一轮铺成整宽的一段长卷，不要气泡尖角和头像竖条；名字一行金色小字，正文行距放宽 */
+    + "body.wy #log{gap:10px}body.wy #log .ai{max-width:100%;border-radius:16px;box-shadow:none;padding:16px 18px;font-size:15.5px;line-height:1.9;border-color:rgba(232,185,138,.22)}body.wy #log .ai.hasp{padding-right:18px}body.wy #log .ai.hasp:after{display:none}body.wy #log .ai p{margin:0 0 .7em}body.wy #log .ai q{color:inherit;font-weight:700}body.wy .spk i{display:none}body.wy .spk b{font-size:12px;letter-spacing:.06em}body.wy .me{margin:2px 0}"
     + "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}";
   const STD = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><style>' + STD_CSS + '</style></head><body><div id="bg"></div><div id="hud"></div><div id="log"></div><div id="opts"></div><div id="cmds"></div><div id="bar"><textarea id="in" rows="1"></textarea><button id="go">发送</button></div><div id="pan"></div><div id="splash"></div><script>(' + stdGame.toString() + ")(" + JSON.stringify(THEMES).replace(/</g, "\\u003c") + ");</scr" + "ipt></body></html>";
 
