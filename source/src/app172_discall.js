@@ -8607,7 +8607,7 @@
   async function pay() {
     const c = typeof cloudInfo === "function" ? cloudInfo() : {};
     if (!c.token) { toast(T("请先登录账号再充值", "Please sign in to top up")); return; }
-    let w = null; try { w = window.open("", "_blank"); } catch (_) {}
+    const w = null; /* 2026-12-04 不再先开空白标签页：电脑上在本页弹二维码，手机直接唤起支付宝 */
     toast(T("正在打开支付宝…", "Opening Alipay…"));
     const r = await capi("/alipay", { json: { op: "create" } });
     if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
@@ -8618,7 +8618,18 @@
     const mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
     const qr = r.j.qr || "", app = r.j.url;
     watch();
-    if (!mob) { if (w && !w.closed) w.location.href = qr || app; else location.href = qr || app; return; }
+    if (!mob) {
+      if (!qr) { if (w && !w.closed) w.location.href = app; else location.href = app; return; }
+      try { if (w) w.close(); } catch (_) {}
+      const Eq = x => String(x).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      try {
+        sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
+          + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 1 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 1 diamond). Diamonds arrive automatically.") + '</p>'
+          + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
+      } catch (_) { location.href = qr; }
+      return;
+    }
     try { if (w) w.close(); } catch (_) {}
     location.href = app;
     if (qr) setTimeout(() => { if (document.visibilityState === "visible") location.href = qr; }, 2500);
