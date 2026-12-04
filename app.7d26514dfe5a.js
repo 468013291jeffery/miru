@@ -1384,6 +1384,44 @@ const LANGS=[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국�
   SV.reset = function () { SV.n = 0; SV.ms = 0; SV.max = 0; SV.byCaller = {}; SV.slow = []; SV.unchanged = 0; SV.checked = 0; SV.uniq = [] };
 
   window.SAVE = SV;
+
+  /* ===== 2026-12-04 合并写入（save268）=====
+     老板：网页版很多人反映卡，专业版打不开，充值点了半天才弹窗，有时整页「崩溃啦」。
+     查到：诊断记录里本地存档 miru_v2 有 1.37MB，而 save() 每次都把整个存档 JSON.stringify 再同步写进 localStorage，
+     全仓 397 个调用点，一次操作里能连写几十上百次（量到过 288 次 / 60ms）—— 存档越大的老用户越卡，严重时页面直接卡死。
+     ⇒ save() 只记「要存」，同一轮操作里的多次保存合并成一次真正的写入（下一个任务里写；距上次写不到 300ms 就等到 300ms）。
+       不丢数据：页面隐藏 / 关闭 / 刷新前立刻写；有人直接读 miru_v2 时先把没写的写掉；有人直接写 / 删 miru_v2（比如云端恢复）
+       时作废还没写的那次，不会用旧存档覆盖。内存里的 S 一直是最新的，读 S 不受影响。 */
+  (function () {
+    const KEY = "miru_v2", GAP = 300;
+    const measured = SV.go;
+    let pend = null, tm = 0, last = 0, busy = false;
+    function flush() {
+      if (tm) { clearTimeout(tm); tm = 0; }
+      if (!pend || busy) return;
+      const r = pend; pend = null; busy = true;
+      try { measured(r); } catch (_) {} finally { busy = false; last = Date.now(); }
+    }
+    SV.go = function (raw) {
+      pend = raw;
+      if (!tm) tm = setTimeout(flush, Math.max(0, GAP - (Date.now() - last)));
+    };
+    SV.flush = flush;
+    SV.pending = () => !!pend;
+    try {
+      const P = Storage.prototype, GI = P.getItem, SI = P.setItem, RI = P.removeItem, CL = P.clear;
+      P.getItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) flush(); return GI.apply(this, arguments); };
+      P.setItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return SI.apply(this, arguments); };
+      P.removeItem = function (k) { if (pend && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return RI.apply(this, arguments); };
+      P.clear = function () { if (this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return CL.apply(this, arguments); };
+    } catch (_) {}
+    try {
+      addEventListener("pagehide", flush, true);
+      addEventListener("beforeunload", flush, true);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }, true);
+      addEventListener("freeze", flush, true);
+    } catch (_) {}
+  })();
   window.__save = function (detail) {
     const top = Object.entries(SV.byCaller).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([k, v]) => ({ 调用点: k, 抽样次数: v }));
@@ -21668,7 +21706,11 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   });
   async function buy(sku) {
     if (store === "aptoide") return aptoideBuy(sku);
-    if (busy) return; busy = true;
+    /* 2026-12-04 用户视频：App 里点钻石包完全没反应。⇒ 一点就先提示「正在打开 Google Play 付款…」；上一笔还没结束时也明确说出来；
+       Google 的付款窗口 25 秒都没弹出来 → 结束这次并说明原因（不再静悄悄地卡 90 秒）。 */
+    if (busy) { toast(zh() ? "上一笔付款还在进行中，请稍等几秒" : "A payment is already in progress — please wait a moment"); return; }
+    busy = true;
+    toast(zh() ? "正在打开 Google Play 付款…" : "Opening Google Play checkout…");
     /* 2026-11-28 有用户反馈「点充值没反应」：以前失败原因只写在浏览器控制台，后台看不到。
        现在每次点击、每次失败都记一条事件（play_start / play_fail，带错误名和说明，不含任何付款信息），方便定位；
        另外 90 秒后自动解除「正在付款」状态，避免 Google 的付款窗口卡住后再点就没反应。 */
@@ -21677,7 +21719,12 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     try {
       await service();
       const req = new PaymentRequest([{ supportedMethods: PLAY_METHOD, data: { sku: sku } }], { total: { label: "Total", amount: { currency: "USD", value: "0" } } });
-      const resp = await req.show();
+      /* 付款窗口弹出时页面会失去焦点 / 被遮住 —— 以此判断「已经打开」，打开了就不计时（玩家慢慢付也没关系） */
+      let opened = false; const seen = () => { if (document.hidden || !document.hasFocus()) opened = true; };
+      window.addEventListener("blur", seen); document.addEventListener("visibilitychange", seen);
+      let resp;
+      try { resp = await Promise.race([req.show(), new Promise((_, rej) => { const chk = () => { if (opened) return; if (Date.now() - t0 > 25000) { try { req.abort(); } catch (_) {} rej(new Error("show-timeout")); } else setTimeout(chk, 1000); }; const t0 = Date.now(); setTimeout(chk, 1000); })]); }
+      finally { window.removeEventListener("blur", seen); document.removeEventListener("visibilitychange", seen); }
       const token = resp && resp.details && resp.details.purchaseToken;
       if (!token) { await resp.complete("fail"); throw new Error("no-token"); }
       const r = await capi("/wallet", { json: { op: "play", sku: sku, token: token } });
@@ -21696,7 +21743,11 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     } catch (e) {
       const m = String((e && e.name) || "") + " " + String((e && e.message) || e);
       try { if (typeof track === "function") track("play_fail", { sku: sku, m: m.slice(0, 180), dgs: "getDigitalGoodsService" in window }); } catch (e0) { console.debug("[play]", e0); }
-      if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      /* 2026-12-04 用户视频：点了礼包，Google 付款页一闪就没了（RESULT_CANCELED），弹窗还挡着回不去。
+         ⇒ 收起充值弹窗回到原来的页面；Google 自己关掉付款页时说清楚可能的原因（不是玩家点的取消）。 */
+      if (/RESULT_CANCELED/.test(m)) { try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "Google Play 没有完成这笔付款，没有扣费。请确认手机上的 Play 商店已登录、付款方式可用，稍后再试" : "Google Play didn't complete the payment — you weren't charged. Check that the Play Store is signed in with a working payment method, then try again", 6000); }
+      else if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      else if (/show-timeout/.test(m)) toast(zh() ? "Google Play 付款窗口没有打开。请确认 App 是从 Google Play 商店安装的、Play 商店已登录，然后重新打开 App 再试" : "Google Play checkout didn't open. Make sure the app was installed from Google Play and you're signed in to the Play Store, then reopen the app and try again", 6000);
       else if (/no-dgs/.test(m)) toast(zh() ? "请从 Google Play 安装的 MIRU App 里充值" : "Please top up in the MIRU app installed from Google Play");
       else { console.warn("[play] buy", e); toast(zh() ? "这次没有付款成功，没有扣费。请确认手机上的 Google Play 商店已登录、可以正常付款后再试" : "The purchase didn't go through — you weren't charged. Check that Google Play is signed in and can take payments, then try again"); }
     } finally { clearTimeout(lock); busy = false; }
@@ -28874,6 +28925,12 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
     if (!c.token) { toast(zh() ? "请先登录账号再充值" : "Please sign in to top up"); return; }
     let w = null; try { w = window.open("", "_blank"); } catch (_) {}
     toast(zh() ? "正在打开付款页…" : "Opening checkout…");
+    /* 2026-12-04 先走 Stripe（银行卡 / Google Pay / Apple Pay）；服务器没配 Stripe（501）才退回 Xsolla */
+    try {
+      const s = await capi("/stripe", { json: { op: "create", sku, lang: typeof CL === "function" ? CL() : "en" } });
+      if (s && s.ok && s.j && s.j.url) { try { if (typeof track === "function") track("stripe_open", { sku }); } catch (_) {} if (w && !w.closed) { w.location.href = s.j.url; watch(); } else { location.href = s.j.url; } return; }
+      if (s && s.status !== 501) { try { if (w) w.close(); } catch (_) {} toast((zh() ? "下单失败：" : "Checkout failed: ") + ((s.j && (s.j.detail || s.j.error)) || s.status)); return; }
+    } catch (_) {}
     const r = await capi("/wallet", { json: { op: "xs_create", sku, lang: typeof CL === "function" ? CL() : "en" } });
     if (!r.ok || !r.j || !r.j.url) {
       try { if (w) w.close(); } catch (_) {}
@@ -29686,11 +29743,13 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
 (function () {
   "use strict";
   window.openStudioPro = function () {
-    if (document.getElementById("prox")) return;
+    if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
+    /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
+    try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
     d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0e0b14";
     d.innerHTML = '<iframe title="MIRU Studio Pro" src="/web/dist/index.html?v=' + Date.now() + '#pro" style="border:0;width:100%;height:100%"></iframe>';
-    document.body.appendChild(d);
+    (window.__bc||function(){})("orig:append"); document.body.appendChild(d); (window.__bc||function(){})("orig:appended");
   };
   /* Studio Pro 在同源 iframe 里通过 parent 读钻石和游戏库：S / MG100 是脚本级常量，不在 window 上，这里挂个只读入口 */
   try { if (!("S" in window)) Object.defineProperty(window, "S", { get: () => S, configurable: true }); if (!("MG100" in window)) Object.defineProperty(window, "MG100", { get: () => MG100, configurable: true }); } catch (_) {}
@@ -36228,7 +36287,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const O = window.openStudioPro;
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   window.openStudioPro = function () {
-    const r = O.apply(this, arguments);
+    (window.__bc||function(){})("p205:start"); const r = O.apply(this, arguments); (window.__bc||function(){})("p205:orig-done");
     try {
       const d = document.getElementById("prox"); if (!d || d.querySelector(".pro205")) return r;
       const f = d.querySelector("iframe"); if (f) { f.style.position = "relative"; f.style.zIndex = "1"; }
@@ -36239,7 +36298,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       x.style.cssText = "position:absolute;top:10px;right:12px;z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4);color:#fff;font-size:16px";
       if (!document.getElementById("pro205k")) { const k = document.createElement("style"); k.id = "pro205k"; k.textContent = "@keyframes pro205{to{transform:rotate(360deg)}}"; document.head.appendChild(k); }
       d.append(ov, x);
-      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; return !!(b && (b.innerText || "").trim().length > 20); } catch (_) { return false; } };
+      const ready = () => { try { const b = f && f.contentDocument && f.contentDocument.body; const rt = b && b.querySelector("#root"); return !!(b && ((b.innerText || "").trim().length > 20 || (rt && rt.querySelectorAll("*").length > 25))); } catch (_) { return false; } };
       const t0 = Date.now();
       const iv = setInterval(() => {
         if (!document.body.contains(d)) { clearInterval(iv); return; }
@@ -36251,6 +36310,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
               if (!doc || !doc.body) why = Z() ? "编辑器页面没有载入" : "Editor page didn't load";
               else if (src) { const r = await fetch(src, { method: "GET", cache: "no-store" }); if (!r.ok) why = (Z() ? "编辑器文件取不到（" : "Editor file failed (") + r.status + (Z() ? "），请按 Ctrl+Shift+R 强制刷新整个网站后再试" : ") — hard-refresh the site (Ctrl+Shift+R) and retry"); else why = Z() ? "编辑器文件已下载但没有显示，可能是浏览器插件拦截了脚本" : "Editor downloaded but didn't start — a browser extension may be blocking scripts"; }
             } catch (e2) { why = (Z() ? "网络错误：" : "Network error: ") + String(e2 && e2.message || e2).slice(0, 60); }
+            try { const pe = (f && f.contentWindow && f.contentWindow.__pe) || []; if (pe.length) why = (why ? why + " · " : "") + pe.slice(0, 2).join(" | ").slice(0, 160); const b0 = f && f.contentDocument && f.contentDocument.body; track && track("pro205_fail", { why: why.slice(0, 300), len: b0 ? (b0.innerText || "").length : -1, kids: b0 ? b0.querySelectorAll("*").length : -1, ua: navigator.userAgent.slice(0, 120) }); } catch (_) {}
             const t2 = ov.querySelector(".pro205t"); if (t2 && why) t2.innerHTML = t2.textContent + '<br><small style="opacity:.7;font-size:12.5px">' + why.replace(/[<>&]/g, "") + "</small>";
             const bx = ov.querySelector(".pro205b"); if (bx && !bx.querySelector(".pro205n")) { const a2 = document.createElement("a"); a2.className = "pro205n"; a2.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = Z() ? "在新标签页打开" : "Open in new tab"; a2.style.cssText = "padding:9px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;font-size:14px"; bx.appendChild(a2); }
           })(); } }
@@ -37308,17 +37368,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const wrapped = async function () {
       const args = arguments, self = this;
       try {
-        const db = proDB(); let ch = fillAll(db);
+        (window.__bc||function(){})("imp:start"); const db = proDB(); (window.__bc||function(){})("imp:db", { n: (db.projects || []).length, len: (lsG("miru_pro_v1") || "").length }); let ch = fillAll(db); (window.__bc||function(){})("imp:fill", { ch });
         const want = lsG("miru_pro_open"), p = want && (db.projects || []).find(x => x && x.id === want);
         if (p && p.cloudId && !named(p) && !p._pack221) {
-          p._pack221 = 1; ch++;
+          p._pack221 = 1; ch++; (window.__bc||function(){})("imp:cloud", { id: p.cloudId });
           const r = await Promise.race([capi("/works?id=" + encodeURIComponent(p.cloudId)), new Promise(res => setTimeout(() => res(null), 3500))]);
           const pk = r && r.ok && r.j && r.j.pack;
-          if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; }
+          (window.__bc||function(){})("imp:pack", { ok: !!pk, len: pk && pk.script ? pk.script.length : 0 }); if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; } (window.__bc||function(){})("imp:cast");
         }
-        if (ch) saveDB(db);
+        if (ch) saveDB(db); (window.__bc||function(){})("imp:saved");
       } catch (_) {}
-      return O.apply(self, args);
+      (window.__bc||function(){})("imp:call"); const rr = O.apply(self, args); (window.__bc||function(){})("imp:done"); return rr;
     };
     window.openStudioPro = wrapped;
     try { openStudioPro = wrapped; } catch (_) {}
@@ -41610,9 +41670,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (/^(data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+|https:\/\/[^"'()\s]+)$/.test(A)) return '<i class="im" style="background:#222 center/cover no-repeat url(&quot;' + A.replace(/"/g, "") + '&quot;)"></i>';
     return "<i>" + E(String(name || "M").trim().charAt(0).toUpperCase() || "M") + "</i>";
   }
+  /* 2026-12-04 第四版（老板：高等级还是不够尊贵、不够华丽）：大头像（≥46px：我的页、作者中心、头像框一览、换头像预览）
+     换成精绘的头像框图（铜月桂 / 银珍珠 / 金冠宝石 / 铂金天使翼 / 钻石水晶翼 / 传说凤凰金翼），上面再叠闪烁星光；
+     小头像（评论区等）仍用矢量版，免得翅膀压到旁边的文字。 */
+  const TWP = { 1: [[78, 30, 4], [24, 60, 3]], 2: [[50, 14, 4], [86, 44, 3.5], [16, 70, 3]], 3: [[50, 8, 5], [84, 38, 4], [18, 34, 3.5], [70, 88, 3.5]], 4: [[50, 10, 6], [92, 34, 5], [8, 38, 4.5], [80, 84, 4], [22, 86, 3.5]], 5: [[50, 8, 7], [90, 30, 5.5], [10, 30, 5], [86, 78, 4.5], [14, 78, 4.5], [50, 94, 4]], 6: [[50, 4, 7], [96, 22, 6], [4, 24, 6], [90, 70, 5], [10, 72, 5], [62, 96, 4.5], [34, 12, 4], [72, 14, 4]] };
+  function RFR(v) {
+    let tw = ""; (TWP[v] || []).forEach((p, i) => { tw += '<g transform="translate(' + p[0] + " " + p[1] + ')"><path d="M0 ' + (-p[2]) + " Q0 0 " + p[2] + " 0 Q0 0 0 " + p[2] + " Q0 0 " + (-p[2]) + " 0 Q0 0 0 " + (-p[2]) + 'Z" fill="#fff"><animateTransform attributeName="transform" type="scale" values="0;1.1;0" dur="' + (1.6 + (i % 3) * .35) + 's" begin="' + (i * .37).toFixed(2) + 's" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="' + (1.6 + (i % 3) * .35) + 's" begin="' + (i * .37).toFixed(2) + 's" repeatCount="indefinite"/></path></g>'; });
+    return '<span class="rfw"><img class="rfi" src="/art/ui/fr' + v + '.webp" alt="" draggable="false" loading="lazy"><svg class="rft" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + tw + "</svg></span>";
+  }
   function av(name, b, size) {
     b = b || {}; const v = Math.max(0, Math.min(6, Number(b.v) || 0)); size = size || 30;
-    return '<span class="fr265 v' + v + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '">' + face(name, b) + (v ? FRSVG(v) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
+    return '<span class="fr265 v' + v + (v && size >= 46 ? " rf" : "") + '" style="--s:' + size + 'px" title="' + (v ? "V" + v + " " + NAMES[v] : "") + '">' + face(name, b) + (v ? (size >= 46 ? RFR(v) : FRSVG(v)) : "") + (b.c >= 1 || b.ci ? '<em class="bd265">' + BDSVG(b.c || 1) + "</em>" : "") + "</span>";
   }
   const st = document.createElement("style");
   st.textContent = ".fr265{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);border-radius:999px;margin-right:8px;vertical-align:middle}"
@@ -41631,6 +41699,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + ".fr265:not(.v0)::before{display:none!important}.fr265.v6::after{display:none!important}"
     + ".fr265 .frsvg{position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.82);height:calc(var(--s) * 1.82);transform:translate(-50%,-50%);pointer-events:none;z-index:2;overflow:visible}"
     + ".fr265.v4 .frsvg,.fr265.v5 .frsvg,.fr265.v6 .frsvg{animation:frglow 2.6s ease-in-out infinite}@keyframes frglow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,255,255,.25))}50%{filter:drop-shadow(0 0 7px rgba(255,220,160,.75))}}"
+    + ".fr265 .rfw{position:absolute;left:50%;top:50%;width:calc(var(--s) * 3.4);height:calc(var(--s) * 3.4);transform:translate(-50%,-50%);pointer-events:none;z-index:2}.fr265 .rfi{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}.fr265 .rft{position:absolute;left:12%;top:10%;width:76%;height:76%;overflow:visible}"
+    + ".fr265.rf.v4 .rfi,.fr265.rf.v5 .rfi{animation:rfglow 2.8s ease-in-out infinite}.fr265.rf.v6 .rfi{animation:rfglow6 2.4s ease-in-out infinite}@keyframes rfglow{0%,100%{filter:drop-shadow(0 0 3px rgba(190,220,255,.35))}50%{filter:drop-shadow(0 0 12px rgba(200,180,255,.9)) brightness(1.08)}}@keyframes rfglow6{0%,100%{filter:drop-shadow(0 0 4px rgba(255,190,90,.5))}50%{filter:drop-shadow(0 0 16px rgba(255,170,60,.95)) brightness(1.12) saturate(1.1)}}"
+    + ".fr265.rf.v6::before{content:'';display:block!important;position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.9);height:calc(var(--s) * 1.9);transform:translate(-50%,-50%);border-radius:50%;background:conic-gradient(from 0deg,rgba(255,95,109,.0),rgba(255,195,113,.55),rgba(109,200,255,.0),rgba(180,109,255,.5),rgba(255,95,109,.0));filter:blur(10px);z-index:0;animation:rf6spin 5s linear infinite}@keyframes rf6spin{to{transform:translate(-50%,-50%) rotate(360deg)}}"
+    + ".fr265.rf{margin:calc(var(--s) * .55) calc(var(--s) * .6)!important}.fr265.rf.v4,.fr265.rf.v5,.fr265.rf.v6{margin:calc(var(--s) * .7) calc(var(--s) * 1.1)!important}.fr265.rf>em.bd265{z-index:3}"
     + ".fr265:not(.v0){margin:calc(var(--s) * .2) calc(var(--s) * .35) calc(var(--s) * .2) calc(var(--s) * .2)}.fr265g .c .fr265{margin:12px 0 6px}.fr265g .grid .c{padding-top:22px}"
     + ".fr265nm{background:linear-gradient(90deg,#ffd36b,#ff8fb8,#ffd36b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fr265n 3s linear infinite}@keyframes fr265n{to{background-position:200% 0}}"
     + ".s255so .c .u{display:flex;align-items:center}"
@@ -41653,9 +41725,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const b = (await me()) || { v: 0, c: 0 }; const steps = b.steps || [16, 100, 300, 800, 2000, 5000];
     const p = (typeof persona === "function" && persona()) || {}; const nm = p.name || "M";
     const NM_EN = ["", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Legend"];
-    const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci }, 54) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
+    const cells = [1, 2, 3, 4, 5, 6].map(v => '<div class="c' + (b.v === v ? " me" : "") + (b.v >= v ? " got" : "") + '">' + av(nm, { v, c: b.c, ci: b.ci, a: b.a }, 56) + "<b" + (v >= 6 ? ' class="fr265nm"' : "") + ">V" + v + " " + (zh() ? NAMES[v] : NM_EN[v]) + "</b><small>" + T("累计 ", "") + steps[v - 1] + " 💎" + (b.v >= v ? " ✓" : "") + "</small></div>").join("");
     const next = b.v < 6 ? steps[b.v] : null;
-    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。每一档都会闪光，V4 起还有呼吸光和翅膀，V6 传说彩虹环会转、名字变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
+    sheet('<div class="fr265g"><h3>' + T("头像框 · 尊贵等级", "Avatar frames") + '</h3><p class="lead">' + T("按累计充值到账的钻石升级，永久保留。铜 → 银 → 金冠 → 铂金天使翼 → 钻石水晶翼 → 传说凤凰金翼，每一档都会闪光；V4 起头像框会呼吸发光，V6 传说背后还有流光、名字变成流金色。", "Earned by total gems purchased — permanent. Animated from V4; V6 also gets a golden name.") + "</p>"
       + '<div class="now">' + av(nm, b, 64) + "<div><b>" + (b.v ? "V" + b.v + " " + (zh() ? NAMES[b.v] : NM_EN[b.v]) : T("还没有头像框", "No frame yet")) + "</b><small>" + (next ? T("累计充值到 " + next + " 💎 就升到 V" + (b.v + 1), "Reach " + next + " 💎 total for V" + (b.v + 1)) : T("已经是最高等级", "Top level reached")) + "</small></div></div>"
       + '<div class="grid">' + cells + "</div>"
       + "<h4>" + T("创作者徽章（显示在头像右下角）", "Creator badges (bottom-right of the avatar)") + '</h4><div class="bd">' + BADGES.map((x, i) => '<span class="' + (b.c === i + 1 ? "me" : "") + '"><i class="bdi">' + BDSVG(i + 1) + "</i>Lv" + (i + 1) + " " + (zh() ? x[1] : x[2]) + "</span>").join("") + "</div>"
@@ -41670,7 +41742,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const st3 = document.createElement("style");
   st3.textContent = ".fr265g h3{margin:2px 0 6px;font-size:17px}.fr265g h4{margin:16px 0 8px;font-size:14px}.fr265g .lead{font-size:12.5px;opacity:.65;line-height:1.6;margin:0 0 10px}"
     + ".fr265g .now{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);margin-bottom:14px}.fr265g .now b{display:block;font-size:16px}.fr265g .now small{display:block;font-size:12px;opacity:.65;margin-top:2px}"
-    + ".fr265g .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
+    + ".fr265g .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.fr265g .grid .c{overflow:visible}.fr265g .c{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 4px 10px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);opacity:.8}"
     + ".fr265g .c.got{opacity:1}.fr265g .c.me{border-color:#e8b98a;background:rgba(232,185,138,.1);opacity:1}.fr265g .c .fr265{margin:0}.fr265g .c b{font-size:13px}.fr265g .c small{font-size:11px;opacity:.6}"
     + ".fr265g .bd i.bdi{display:inline-block;width:22px;height:23px}.lv267 .bdi{display:inline-block;width:17px;height:18px}.fr265g .bd{display:flex;flex-wrap:wrap;gap:6px}.fr265g .bd span{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:12px}.fr265g .bd span.me{border-color:#e8b98a;background:rgba(232,185,138,.12)}.fr265g .bd i{font-style:normal}"
     + ".fr265g .go{width:100%;margin-top:14px;padding:12px;border-radius:14px;border:0;background:linear-gradient(140deg,#8b5cff,#ff7fb0);color:#fff;font-weight:700}#au262p .av{cursor:pointer}";
@@ -41704,7 +41776,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     let h = m.querySelector(":scope>.me267");
     const name = (acct.querySelector(".grow b") || {}).textContent || T("我", "Me");
     const line = maskMail(((acct.querySelector(".grow p") || {}).textContent || "").trim());
-    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, badge && badge.a ? String(badge.a).length + String(badge.a).slice(-12) : "", mine(), document.body.classList.contains("me267acct")].join("|");
+    const sig = [name, line, S.keys, st && st.pub, st && st.plays, badge && badge.v, badge && badge.a ? String(badge.a).length + String(badge.a).slice(-12) : "", badge && badge.bn ? String(badge.bn).length + String(badge.bn).slice(-12) : "", mine(), document.body.classList.contains("me267acct")].join("|");
     if (h && h.dataset.sig === sig) return;
     if (!h) { h = document.createElement("div"); h.className = "me267"; m.insertBefore(h, m.firstChild); }
     h.dataset.sig = sig;
@@ -41712,7 +41784,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const av = window.FR265 ? FR265.av(name, b, 84) : '<span class="av0">' + E(name.charAt(0)) + "</span>";
     const vt = b.v ? '<span class="tag v">V' + b.v + " " + (["", "铜", "银", "金", "铂金", "钻石", "传说"][b.v]) + "</span>" : "";
     const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
-    h.innerHTML = '<div class="bn"></div><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
+    h.innerHTML = '<div class="bn"' + (window.BN268 ? BN268.style(b.bn) : "") + '></div><button class="bn268b" data-bn268="1">🖼 ' + T("换背景", "Cover") + '</button><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
       + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
       + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
   }
@@ -41802,6 +41874,55 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + ".av268 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.av268 .g button{aspect-ratio:1;max-width:100%;padding:0;border-radius:50%;overflow:hidden;border:2px solid transparent;background:none;transition:transform .15s}.av268 .g button svg{display:block;width:100%;height:100%}.av268 .g button.on{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.3);transform:scale(1.06)}"
     + ".av268 .ok{padding:13px;border-radius:999px;border:0;background:linear-gradient(135deg,#9e7bff,#ff8fb8);color:#fff;font-size:15.5px;font-weight:800}.av268 .ok:disabled{opacity:.6}.av268 .fr{background:none;border:0;color:inherit;opacity:.7;font-size:13.5px;padding:4px}";
   document.head.appendChild(st);
+  /* ---- 「我的」页顶部背景（老板：背景也可以换，做一些模板，用户也能上传自己的照片） ---- */
+  const BNT = [
+    ["url(/art/ui/b1.webp)", "星夜"], ["url(/art/ui/b2.webp)", "樱花"], ["url(/art/ui/b3.webp)", "海上日落"],
+    ["radial-gradient(80% 120% at 20% 0%,rgba(110,255,200,.55),transparent 60%),radial-gradient(70% 120% at 85% 10%,rgba(150,110,255,.6),transparent 60%),linear-gradient(180deg,#0b1430,#141022)", "极光"],
+    ["radial-gradient(90% 130% at 80% 0%,rgba(255,60,110,.55),transparent 60%),radial-gradient(60% 100% at 10% 20%,rgba(120,0,40,.7),transparent 60%),linear-gradient(180deg,#2a0612,#120509)", "玫瑰"],
+    ["radial-gradient(70% 120% at 15% 10%,rgba(255,60,200,.6),transparent 55%),radial-gradient(70% 120% at 90% 0%,rgba(0,230,255,.5),transparent 55%),linear-gradient(180deg,#140a2e,#0a0816)", "霓虹"],
+    ["radial-gradient(90% 140% at 50% 0%,rgba(255,210,120,.6),transparent 60%),linear-gradient(120deg,#2a1d08,#0e0b06 60%,#3a2a0c)", "鎏金"],
+    ["radial-gradient(80% 130% at 30% 0%,rgba(120,200,255,.55),transparent 60%),radial-gradient(60% 120% at 90% 20%,rgba(60,90,255,.5),transparent 60%),linear-gradient(180deg,#071a33,#060c18)", "深海"],
+    ["radial-gradient(80% 130% at 20% 0%,rgba(255,190,220,.6),transparent 60%),radial-gradient(70% 120% at 85% 0%,rgba(200,170,255,.55),transparent 60%),linear-gradient(180deg,#3a2440,#181020)", "棉花糖"]
+  ];
+  function bnCss(v) { v = String(v || ""); if (/^tpl:\d+$/.test(v)) { const t = BNT[+v.slice(4)]; return t ? t[0] : ""; } if (/^data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+$/.test(v)) return 'url("' + v + '")'; return ""; }
+  function bnStyle(v) { const c = bnCss(v); return c ? ' style="background:' + c.replace(/"/g, "&quot;") + ' center/cover no-repeat"' : ""; }
+  let bcur = "";
+  function bpv() { const p = document.querySelector(".bn268 .pv"); if (p) { const c = bnCss(bcur); p.style.background = c ? c + " center/cover no-repeat" : ""; p.classList.toggle("df", !c); } document.querySelectorAll(".bn268 [data-bn268t]").forEach(x => x.classList.toggle("on", bcur === "tpl:" + x.dataset.bn268t)); }
+  async function bopen() {
+    const b = window.FR265 ? ((await FR265.me()) || {}) : {}; bcur = b.bn || "";
+    sheet('<div class="bn268 av268"><h3>' + T("更换背景", "Change cover") + '</h3><div class="pv"></div><div class="bt"><button class="up" data-bn268up="1">📷 ' + T("上传照片", "Upload photo") + '</button><button data-bn268rs="1">' + T("恢复默认", "Reset") + "</button></div><h4>" + T("或者选一个模板", "Or pick a template") + '</h4><div class="g2">'
+      + BNT.map((t, i) => '<button data-bn268t="' + i + '" style="background:' + t[0].replace(/"/g, "&quot;") + ' center/cover no-repeat"><span>' + (zh() ? t[1] : "") + "</span></button>").join("") + '</div><button class="ok" data-bn268ok="1">' + T("保存", "Save") + '</button><input type="file" accept="image/*" hidden id="bn268f"></div>');
+    bpv();
+  }
+  function bcrop(file) {
+    return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { try { const W = 900, H = 330, c = document.createElement("canvas"); c.width = W; c.height = H; const r = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = W / r, h = H / r; c.getContext("2d").drawImage(im, (im.naturalWidth - w) / 2, (im.naturalHeight - h) / 2, w, h, 0, 0, W, H); let q = .82, d = c.toDataURL("image/jpeg", q); while (d.length > 115000 && q > .35) { q -= .1; d = c.toDataURL("image/jpeg", q); } URL.revokeObjectURL(u); res(d); } catch (e) { rej(e); } }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u; });
+  }
+  async function bsave() {
+    const btn = document.querySelector("[data-bn268ok]"); if (btn) { btn.disabled = true; btn.textContent = "…"; }
+    let ok = false; try { const r = await capi("/social", { json: { op: "banner", v: bcur || null } }); ok = !!(r && r.ok); } catch (_) {}
+    if (!ok) { if (btn) { btn.disabled = false; btn.textContent = T("保存", "Save"); } toast(T("保存失败，请确认已登录后再试", "Couldn't save — please sign in and try again")); return; }
+    try { const m = await FR265.me(); if (m) m.bn = bcur || null; } catch (_) {}
+    try { closeSheet(); } catch (_) {}
+    const bn = document.querySelector(".me267 .bn"); if (bn) { const c = bnCss(bcur); bn.style.background = c ? c + " center/cover no-repeat" : ""; }
+    const h = document.querySelector(".me267"); if (h) h.dataset.sig = "";
+    toast(T("背景已更新", "Cover updated"));
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t.closest) return; let x;
+    if (t.closest("[data-bn268]")) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); bopen(); return; }
+    if ((x = t.closest("[data-bn268t]"))) { e.preventDefault(); bcur = "tpl:" + x.dataset.bn268t; bpv(); return; }
+    if (t.closest("[data-bn268rs]")) { e.preventDefault(); bcur = ""; bpv(); return; }
+    if (t.closest("[data-bn268up]")) { e.preventDefault(); const f = document.getElementById("bn268f"); if (f) { f.value = ""; f.click(); } return; }
+    if (t.closest("[data-bn268ok]")) { e.preventDefault(); bsave(); return; }
+  }, true);
+  document.addEventListener("change", async e => { if (!e.target || e.target.id !== "bn268f") return; const f = e.target.files && e.target.files[0]; if (!f) return; try { bcur = await bcrop(f); bpv(); } catch (_) { toast(T("这张图读不出来，换一张试试", "Couldn't read that image")); } });
+  const st2 = document.createElement("style");
+  st2.textContent = ".bn268 .pv{height:120px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background-size:cover;background-position:center}.bn268 .pv.df{background:radial-gradient(120% 90% at 15% 0%,rgba(158,123,255,.5),transparent 60%),radial-gradient(90% 80% at 95% 10%,rgba(255,140,180,.32),transparent 60%),linear-gradient(180deg,#2a2240,#14111b)}"
+    + ".bn268 .g2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bn268 .g2 button{aspect-ratio:2.2;border-radius:12px;border:2px solid transparent;position:relative;overflow:hidden;padding:0}.bn268 .g2 button span{position:absolute;left:6px;bottom:4px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000;font-weight:700}.bn268 .g2 button.on{border-color:#ffd36b;box-shadow:0 0 0 3px rgba(255,211,107,.3)}"
+    + ".me267 .bn268b{position:absolute;right:12px;top:10px;z-index:3;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:12.5px;font-weight:600;backdrop-filter:blur(6px);width:auto!important}"
+    + ".me267 .bn{height:170px!important}.me267 .hd{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:62px!important}.me267 .nm,.me267 .sts{justify-content:center}.me267 .pl{align-self:stretch}";
+  document.head.appendChild(st2);
+  window.BN268 = { open: bopen, style: bnStyle };
   window.AV268 = { open };
 })();
 
@@ -41910,7 +42031,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const X = window.__webpay; if (typeof X !== "function" || X.__np) return;
     ORIG = X;
     const wrapped = async function (sku, n) {
-      if (!(await probe())) return X.apply(this, arguments);
+      /* 2026-12-04 不再先等服务器回话再弹窗（网络慢时要等 20 多秒，用户以为点了没反应）：已知没开加密货币就直接走原来的；
+         否则马上弹出选择窗口，后台再确认，确认没开就把「加密货币」按钮去掉。 */
+      if (npOn === false) return X.apply(this, arguments);
+      if (npOn === null) probe().then(v => { if (!v) { const el = document.querySelector('.sheet [data-np250="crypto"]'); if (el) { const t = document.querySelector("[data-np250tip]"); el.remove(); if (t) t.remove(); } } });
       try {
         sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
           + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
@@ -41923,6 +42047,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     wrapped.__np = 1; window.__webpay = wrapped;
   };
   install(); setTimeout(install, 1500); setTimeout(install, 5000);
+  setTimeout(() => { try { if (cloudInfo().token) probe(); } catch (_) {} }, 6000);
   window.addEventListener("click", e => {
     const x = e.target && e.target.closest && e.target.closest("[data-np250]"); if (!x) return;
     e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {}
@@ -42096,6 +42221,131 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.CARD251 = { openCard, publishChar, packOfChar, games, cards };
+})();
+
+
+/* ===== 2026-12-04 专业版卡死诊断（prodiag）=====
+   老板电脑上（Tabbit 浏览器）：单独打开 /web/dist 的专业版很正常，但在 MIRU 里点「专业版」整页卡住好几分钟。
+   打开 https://miru.plus/?prodiag=1 ：页面加载完 8 秒后自动点开专业版，记录 25 秒里主线程被卡住的长任务、
+   框里编辑器页面的状态、本地存档大小，结果显示在左上角并上报一条 prodiag 事件，方便定位到底是谁卡住了主线程。 */
+(function () {
+  "use strict";
+  if (!/[?&]prodiag=1/.test(location.search)) return;
+  const L = [], t0 = Date.now(); let lagMax = 0, last = performance.now();
+  try { new PerformanceObserver(l => l.getEntries().forEach(e => { L.push([Math.round(e.startTime), Math.round(e.duration), (e.attribution && e.attribution[0] && (e.attribution[0].containerSrc || e.attribution[0].containerType || e.attribution[0].name)) || ""]); })).observe({ entryTypes: ["longtask"] }); } catch (_) {}
+  const lagIv = setInterval(() => { const n = performance.now(); lagMax = Math.max(lagMax, n - last - 200); last = n; }, 200);
+  setTimeout(() => {
+    const tOpen = Date.now(); let tReady = 0;
+    try { openStudioPro(); } catch (e) { L.push(["open-err", String(e)]); }
+    const iv = setInterval(() => { try { const d = document.querySelector("#prox iframe").contentDocument; const r = d && d.getElementById("root"); if (!tReady && r && r.querySelectorAll("*").length > 25) tReady = Date.now(); } catch (_) {} }, 250);
+    setTimeout(() => {
+      clearInterval(iv); clearInterval(lagIv);
+      let st = "";
+      try { const f = document.querySelector("#prox iframe"), d = f.contentDocument; st = d.readyState + "|" + d.location.pathname + "|root=" + (d.getElementById("root") ? d.getElementById("root").querySelectorAll("*").length : "-") + "|pe=" + JSON.stringify(f.contentWindow.__pe || []); } catch (e) { st = "err " + e.message; }
+      let ls = 0, big = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), v = localStorage.getItem(k) || ""; ls += v.length; big.push([k, v.length]); } big.sort((a, b) => b[1] - a[1]); big = big.slice(0, 6); } catch (_) {}
+      const app = [...document.scripts].map(s => s.src).filter(s => /app\./.test(s)).join(",");
+      const longs = L.filter(x => typeof x[1] === "number" && x[0] >= tOpen - t0 - 500);
+      const rep = { app, readyMs: tReady ? tReady - tOpen : -1, ifr: st, lagMax: Math.round(lagMax), longN: longs.length, longSum: longs.reduce((a, x) => a + x[1], 0), longTop: longs.sort((a, b) => b[1] - a[1]).slice(0, 8), ls, big, ua: navigator.userAgent.slice(0, 120) };
+      const x = document.createElement("pre"); x.style.cssText = "position:fixed;left:10px;top:10px;z-index:2147483647;background:#fff;color:#000;font:12px/1.4 monospace;padding:10px;max-width:92vw;max-height:80vh;overflow:auto;white-space:pre-wrap;border:3px solid #e33";
+      x.textContent = "PRODIAG\n" + JSON.stringify(rep, null, 1); document.body.appendChild(x);
+      try { track && track("prodiag", rep); } catch (_) {}
+      try { capi("/events", { json: { events: [{ name: "prodiag", props: rep }] } }); } catch (_) {}
+    }, 25000);
+  }, 8000);
+})();
+
+
+/* ===== 2026-12-04 返回键关闭弹窗（back268）=====
+   用户反馈（安卓 App）：充值弹窗打开后付款失败，按返回键退不出来 / 直接退出了 App。
+   ⇒ 打开任何底部弹窗时记一条浏览历史，按手机返回键（或浏览器后退）先关掉弹窗，而不是离开页面。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function" || typeof closeSheet !== "function") return;
+  const S0 = sheet, C0 = closeSheet;
+  let pushed = false, inner = false, skip = 0;
+  try {
+    sheet = function () {
+      inner = true; let r; try { r = S0.apply(this, arguments); } finally { inner = false; }
+      if (!pushed && document.querySelector(".sheet")) { try { history.pushState(Object.assign({}, history.state || {}, { sh268: 1 }), ""); pushed = true; } catch (_) {} }
+      return r;
+    };
+    closeSheet = function () {
+      const r = C0.apply(this, arguments);
+      if (!inner && pushed && !document.querySelector(".sheet")) { pushed = false; try { if (history.state && history.state.sh268) { skip++; history.back(); } } catch (_) {} }
+      return r;
+    };
+    window.sheet = sheet; window.closeSheet = closeSheet;
+  } catch (_) { return; }
+  window.addEventListener("popstate", () => {
+    if (skip) { skip--; return; }
+    if (pushed) { pushed = false; if (document.querySelector(".sheet")) { try { C0(); } catch (_) {} } }
+  });
+})();
+
+
+/* ===== 2026-12-04 专业版卡死定位（prodiag=3）：URL 带 ?prodiag=3 时，点专业版的每一步都用 sendBeacon 报给服务器
+   （主线程卡死前已经交给浏览器网络进程，卡死后也能送到），再加每 0.5 秒一次心跳，看最后停在哪一步。 */
+(function () {
+  "use strict";
+  let on = false; try { if (/[?&]prodiag=3/.test(location.search)) sessionStorage.setItem("pd3", "1"); on = sessionStorage.getItem("pd3") === "1"; } catch (_) {}
+  if (!on) return;
+  const sid = Math.random().toString(36).slice(2, 8); let n = 0; const t0 = Date.now();
+  window.__bc = function (step, extra) { try { const b = JSON.stringify({ events: [{ name: "prodiag", props: Object.assign({ pd3: 1, sid, n: ++n, step, ms: Date.now() - t0 }, extra || {}) }] }); navigator.sendBeacon("/api/events", new Blob([b], { type: "application/json" })); } catch (_) {} };
+  window.__bc("boot");
+  let hb = 0; window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-cz261t]")) { window.__bc("click", { txt: (t.closest("[data-cz261t]").textContent || "").slice(0, 20) }); if (!hb) hb = setInterval(() => window.__bc("hb"), 500); setTimeout(() => { clearInterval(hb); }, 30000); } }, true);
+})();
+
+/* ===== 2026-12-04 电脑上专业版在新标签页打开（pro268）=====
+   在老板电脑（Tabbit 浏览器）上复现：在 MIRU 里点「专业版」，编辑器嵌在主站页面里时整页卡死（内存涨到 1.2GB，最后崩溃）；
+   同一个编辑器单独打开（/web/dist/index.html）完全正常。⇒ 电脑网页版（不是安卓 App、屏幕够宽）点专业版时，
+   在点击的那一刻先开一个新标签页，后面的准备工作做完再把编辑器装进去；编辑器通过 window.opener 继续用主站的钻石、AI、曲库。
+   浏览器拦了新标签页就照旧嵌在页面里打开。 */
+(function () {
+  "use strict";
+  const desk = () => { try { return !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad/i.test(navigator.userAgent); } catch (_) { return false; } };
+  const wrapNow = () => {
+    const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
+    const W = function () {
+      (window.__bc||function(){})("w:start", { desk: desk() });
+      if (desk() && !document.getElementById("prox")) { try { const w = window.open("", "miru_pro"); if (w) { try { w.document.title = "MIRU Studio Pro"; w.document.body.style.cssText = "background:#0e0b14;color:#fff;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0"; w.document.body.textContent = (typeof CL === "function" && CL() === "zh") ? "正在打开专业版…" : "Opening Studio Pro…"; } catch (_) {} window.__proWin = w; } } catch (_) {} }
+      (window.__bc||function(){})("w:opened", { win: !!window.__proWin }); return O.apply(this, arguments);
+    };
+    W.__pro268 = 1; window.openStudioPro = W; try { openStudioPro = W; } catch (_) {}
+  };
+  wrapNow(); setTimeout(wrapNow, 0);
+})();
+
+
+/* ===== 2026-12-04 支付宝充值（ap268 · 一人付）=====
+   网页版充值选付款方式时多一个「支付宝」：服务器向一人付要支付宝购买入口，新标签页打开，用户在支付宝里选钻石套餐付款；
+   付完回来（或在原页面等着）每 6 秒问一次服务器，服务器查支付宝积分余额、核销、加钻，到账就提示。1 积分 = 1 钻石。
+   只在网页版显示（Google Play 渠道包不能用其它付款方式）；服务器没配好一人付凭证时不显示。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
+  let on = null, poll = null;
+  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { return false; /* 网络失败不记住，下次再问 */ } return on; }
+  const allowed = () => { try { return !(window.MIRU_TWA && window.MIRU_STORE !== "web"); } catch (_) { return true; } };
+  async function wallet() { try { const r = await capi("/wallet"); if (r && r.ok && typeof r.j.gems === "number") { S.keys = r.j.gems; try { const c = cloudInfo(); c.known = r.j.gems; } catch (_) {} save(); if (typeof keysChip === "function") keysChip(); return r.j.gems; } } catch (_) {} return null; }
+  async function syncOnce() { try { const r = await capi("/alipay", { json: { op: "sync" } }); if (r && r.ok && r.j.added > 0) { const g = await wallet(); toast(T("支付宝充值到账 +" + r.j.added + " 💎", "Alipay top-up: +" + r.j.added + " 💎") + (g != null ? T("，现在有 ", " · now ") + g : "")); return true; } } catch (_) {} return false; }
+  function watch() { if (poll) clearInterval(poll); let n = 0; poll = setInterval(async () => { n++; if ((await syncOnce()) || n > 100) { clearInterval(poll); poll = null; } }, 6000); }
+  async function pay() {
+    const c = typeof cloudInfo === "function" ? cloudInfo() : {};
+    if (!c.token) { toast(T("请先登录账号再充值", "Please sign in to top up")); return; }
+    let w = null; try { w = window.open("", "_blank"); } catch (_) {}
+    toast(T("正在打开支付宝…", "Opening Alipay…"));
+    const r = await capi("/alipay", { json: { op: "create" } });
+    if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
+    try { track && track("ap_open", {}); } catch (_) {}
+    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+  }
+  /* 付款方式弹窗里插入「支付宝」 */
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
+  try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
+  window.AP268 = { pay, syncOnce };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
