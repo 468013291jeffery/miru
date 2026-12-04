@@ -583,6 +583,7 @@ async function reply(th,ctx,silent){
   }catch(_){return ""}})()||"",
   packPrompt(th),
   (typeof loreBlock==="function"?loreBlock(th,ctx):""),
+  (typeof card270Block==="function"?card270Block(th,ctx):""),   // card270：完整人设 / 常驻世界书 / 当前变量
   (typeof turnBlock==="function"?turnBlock(th,ctx):""),
   (typeof reactBlock==="function"?reactBlock(th):""),
   (th.pk&&th.pk.me)?"THE PLAYER is the story's lead (the one the script calls 你/you), played as THEMSELF, from their role card: "+personaDesc(p)+" The cast knows the player by this name and these facts — use them naturally (call them by name, notice their looks, remember their likes/dislikes) and never contradict them. Never write the player's lines, actions or feelings.":
@@ -633,6 +634,7 @@ async function reply(th,ctx,silent){
   "",
   'Reply with ONLY this JSON: {"beats":[{"who":"<cast id or n for narration>","kind":"say|act|think","text":"...","pose":"idle|smile|close|angry|sad|away|surprised|think"}],"status":{"time":"...","place":"...","mood":{"<cast id>":"1-3 words"}},"love":{"<cast id>":0-6},"suggest":[{"mode":"say","text":"..."},{"mode":"act","text":"..."},{"mode":"think","text":"..."}],"reaction":"<one short line the player SEES as feedback - what just changed in the room or in him, no numbers>","goals":[<indexes of quest goals completed in this reply>]}',
   "beats: "+(deep?"5 to 9":"3 to 6")+" items, each under "+(deep?"45":"32")+" words; pose = that speaker's body language in the beat (it animates their portrait). act lines are first-person from that character (\"I …\"). suggest: offer 2–3 items the PLAYER could tap next. They are the user\u2019s own words or actions - never a line, a decision, or anything only a character could do. Use typed objects with mode and text. say is the actual words spoken by the player; act is a visible player action attempt; think is a private thought nobody hears. Never use an instruction such as “let Noah explain” as spoken dialogue. Never a name prefix. reaction (REQUIRED on every single reply - never omit this key, never leave it empty) = one short line the player actually sees after this beat, describing what visibly changed (a movement, a silence, something in his face). No numbers, no inner monologue, no summary.",
+  (typeof card270Json==="function"?card270Json(th):""),
   window.FXBUS?FXBUS.promptBlock(th,false)+'\nAdd to the same JSON: "fx":{"ambient":null,"moment":null}':""
  ].filter(Boolean).join("\n");
  let r=null;
