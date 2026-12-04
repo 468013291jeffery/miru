@@ -7409,7 +7409,7 @@
         ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
         ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["🌐", T("一键翻译", "Translate"), () => window.TR264 && TR264.open()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
-      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
+      tools: [["🧬", T("做角色卡", "New character"), () => { if (window.CARD270 && CARD270.open) return CARD270.open(null); crh("char"); }], ["📥", T("导入酒馆卡", "Import card"), () => { if (!(window.CARD270 && CARD270.open)) return crh("char"); CARD270.open(null); setTimeout(() => { const b = document.querySelector("#c270 [data-c270imp]"); if (b) b.click(); }, 80); }], ["⚡", T("快速捏人", "Quick builder"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
         ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
@@ -9248,6 +9248,7 @@
   /* ---------- 入口：创作页「我的角色卡」+ 新建按钮 ---------- */
   function entries() {
     try {
+      return;   /* 2026-12-05 老板：入口放进「角色」分区（做角色卡 / 导入酒馆卡），不在创作页底部单独放大按钮 */
       const host = document.querySelector(".cre172"); if (!host || host.querySelector(".c270new")) return;
       const b = document.createElement("div"); b.className = "c270new"; b.style.cssText = "margin:12px 0";
       b.innerHTML = '<button class="btn" data-c270open="" style="width:100%">🎭 ' + T("新建角色卡（专业编辑 · 可导入酒馆卡 / 世界书 / 变量 / 状态栏）", "New character card (pro editor · import Tavern cards, world books, variables, status bars)") + "</button>";
