@@ -584,8 +584,8 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (r === 'secret') {
     if (!need('config')) return;
-    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', nowpay_api: 'secret_nowpay_api', nowpay_ipn: 'secret_nowpay_ipn', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model', stripe_sk: 'secret_stripe_sk' };
-    if (req.method === 'GET') { const rows = await sql("SELECT key, updated_at, CASE WHEN key IN ('secret_xsolla_mode','secret_openrouter_model') THEN value END AS value FROM config WHERE key LIKE 'secret_%'"); const out = { stripe_wh: { set: !!rows.find(r => r.key === 'secret_stripe_wh') } }; for (const [n, k] of Object.entries(NAMES)) { const x = rows.find(r => r.key === k); out[n] = { set: !!x, at: x ? x.updated_at : null }; if ((n === 'xsolla_mode' || n === 'openrouter_model') && x) out[n].value = x.value; } return L.send(res, 200, out); }
+    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', nowpay_api: 'secret_nowpay_api', nowpay_ipn: 'secret_nowpay_ipn', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model', stripe_sk: 'secret_stripe_sk', opcpay_key: 'secret_opcpay_key' };
+    if (req.method === 'GET') { const rows = await sql("SELECT key, updated_at, CASE WHEN key IN ('secret_xsolla_mode','secret_openrouter_model') THEN value END AS value FROM config WHERE key LIKE 'secret_%'"); const out = { stripe_wh: { set: !!rows.find(r => r.key === 'secret_stripe_wh') }, opcpay_wh: { set: !!rows.find(r => r.key === 'secret_opcpay_wh') } }; for (const [n, k] of Object.entries(NAMES)) { const x = rows.find(r => r.key === k); out[n] = { set: !!x, at: x ? x.updated_at : null }; if ((n === 'xsolla_mode' || n === 'openrouter_model') && x) out[n].value = x.value; } return L.send(res, 200, out); }
     const key = NAMES[String(b.name || '')]; if (!key) return L.bad(res, '未知的密钥名');
     const val = String(b.value || '').trim();
     if (key === 'secret_unity_s2s' && !/^[0-9a-fA-F]{16,128}$/.test(val)) return L.bad(res, '密钥格式不对');
@@ -598,11 +598,13 @@ module.exports = L.wrap(async (req, res) => {
     if (key === 'secret_openrouter' && !/^sk-or-[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'OpenRouter Key 格式不对（应以 sk-or- 开头）');
     if (key === 'secret_openrouter_model' && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/.test(val)) return L.bad(res, '模型名格式不对，例如 google/gemma-4-31b-it');
     if (key === 'secret_xsolla_mode' && !/^(sandbox|live)$/.test(val)) return L.bad(res, '模式只能是 sandbox 或 live');
+    if (key === 'secret_opcpay_key' && !/^yrp_(live|test)_[A-Za-z0-9_-]{8,250}$/.test(val)) return L.bad(res, '一人付 API Key 格式不对（应以 yrp_live_ 开头）');
     if (key === 'secret_stripe_sk' && !/^(sk|rk)_(live|test)_[A-Za-z0-9]{16,250}$/.test(val)) return L.bad(res, 'Stripe 私钥格式不对（应以 sk_live_ 或 sk_test_ 开头）');
     if (key === 'secret_google_sa') { let o = null; try { o = JSON.parse(val); } catch (_) {} if (!o || !o.client_email || !o.private_key || val.length > 20000) return L.bad(res, '请粘贴完整的服务账号 JSON（里面要有 client_email 和 private_key）'); }
     await sql('INSERT INTO config (key, value, updated_by, updated_at) VALUES ($1,$2::jsonb,$3,now()) ON CONFLICT (key) DO UPDATE SET value=$2::jsonb, updated_by=$3, updated_at=now()', [key, JSON.stringify(val), A.name || A.username]); L.configReset(); if (/^secret_openrouter/.test(key) && L.loadOpenRouter) await L.loadOpenRouter(true);
     await log('secret_update', 'secret', key, { set: true });
     /* 2026-12-04 Stripe：保存私钥后自动在 Stripe 建 Webhook（指向 /api/stripe?r=webhook）并保存签名密钥 */
+    if (key === 'secret_opcpay_key') { let wh = null; try { wh = await require('./alipay').ensureWebhook(sql, val, A.name || A.username); } catch (e) { wh = { ok: false, error: String(e && e.message || e).slice(0, 200) }; } return L.send(res, 200, { ok: true, webhook: wh }); }
     if (key === 'secret_stripe_sk') { let wh = null; try { wh = await require('./stripe').ensureWebhook(sql, val, A.name || A.username); } catch (e) { wh = { ok: false, error: String(e && e.message || e).slice(0, 200) }; } return L.send(res, 200, { ok: true, webhook: wh }); }
     return L.send(res, 200, { ok: true });
   }
