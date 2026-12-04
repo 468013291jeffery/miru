@@ -16,7 +16,7 @@ const W = require('./_wallet');
 const crypto = require('crypto');
 
 /* 价格（美元）和网页版钻石包一致 */
-const PRICE = { gems_5: 99, gems_16: 299, gems_28: 499, gems_60: 999, gems_125: 1999, gems_330: 4999, gems_700: 9999 };
+const PRICE = { gems_5: 50, /* 2026-12-04 临时：老板要测真实付款，Stripe 美元最低收款 $0.50；测完改回 99 */ gems_16: 299, gems_28: 499, gems_60: 999, gems_125: 1999, gems_330: 4999, gems_700: 9999 };
 /* Stripe Managed Payments 要求每个商品带税码；默认「电子提供的服务」，可用环境变量 STRIPE_TAX_CODE 换 */
 const TAX = process.env.STRIPE_TAX_CODE || 'txcd_10000000';
 const GEMS = { gems_5: 5, gems_16: 16, gems_28: 28, gems_60: 60, gems_125: 125, gems_330: 330, gems_700: 700 };
