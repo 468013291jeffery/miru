@@ -116,7 +116,7 @@ module.exports = L.wrap(async (req, res) => {
     const site = 'https://miru.plus';
     const body = {
       price_amount: Number((mapped.usd / 100).toFixed(2)), price_currency: 'usd', order_id: oid,
-      order_description: 'MIRU ' + mapped.gems + ' diamonds',
+      order_description: 'MIRU ' + (mapped.gems * 10) + ' diamonds',
       ipn_callback_url: site + '/api/nowpay?r=ipn', success_url: site + '/?np=done', cancel_url: site + '/?np=cancel'
     };
     let j = null, st = 0;
