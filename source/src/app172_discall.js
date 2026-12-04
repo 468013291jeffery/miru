@@ -2968,7 +2968,9 @@
     const t = e.target, a = t.closest && t.closest("[data-wedit210]");
     if (a) { e.preventDefault(); e.stopPropagation(); editWork(a.getAttribute("data-wedit210")); return; }
     const o = t.closest && t.closest("[data-wopen210]");
-    if (o) { e.preventDefault(); e.stopPropagation(); try { openStory(o.getAttribute("data-wopen210")); } catch (_) {} }
+    /* 2026-12-04 老板：私密发布后在作者中心点「打开」测试，直接跳回创作页 —— 这里传的是社区作品编号，本机没装过这部作品时 openStory 找不到。
+       ⇒ 本机没有就先从服务器装进来（和社区里点开作品同一条路），再打开；模拟器 / 游戏会走开始游戏的弹窗。 */
+    if (o) { e.preventDefault(); e.stopPropagation(); const id = o.getAttribute("data-wopen210"); (async () => { let wid = null; try { if (typeof wd === "function" && wd(id)) wid = id; else if (typeof installWork === "function") wid = await installWork(id); } catch (_) {} if (wid) { try { openStory(wid); } catch (_) {} } })(); }
   }, true);
   if (typeof renderCreate === "function") {
     const R = renderCreate;
@@ -6510,7 +6512,18 @@
   (function wrapTurns() {
     const H = window.ENGINE246 && ENGINE246._H; if (!H || H.__g249) return; H.__g249 = 1;
     const cost = () => { try { return typeof aiCost === "function" ? aiCost() : 1; } catch (_) { return 1; } };
-    const gate = () => { try { if (typeof aiGate === "function" && !aiGate()) throw new Error(T("AI 回合用完了，买一些回合后接着玩", "Out of AI turns — top up to keep playing")); } catch (e) { throw e; } };
+    /* 2026-12-04 老板：钻石够，试玩游戏还是「AI 回合用完了」—— 回合（AI 回合）和钻石是两样，买回合的弹窗开在游戏画面后面看不见。
+       ⇒ 回合不够时直接用钻石换一包回合（和「AI 回合」弹窗里的按钮同价），提示一下；钻石也不够才报错。 */
+    const gate = () => {
+      try {
+        const need = cost(), left = typeof unitsLeft === "function" ? unitsLeft() : 99, live = typeof liveOn !== "function" || liveOn();
+        if (live && left < need && typeof TOPUP !== "undefined" && typeof uState === "function" && typeof spend === "function" && (S.keys || 0) >= TOPUP.cost && spend(TOPUP.cost, "units")) {
+          uState().pack += TOPUP.n; save(); try { unitChip(); } catch (_) {}
+          toastS(T("AI 回合用完了，已用 💎" + TOPUP.cost + " 换了 " + TOPUP.n + " 个回合", "Out of AI turns — used 💎" + TOPUP.cost + " for " + TOPUP.n + " turns"));
+        }
+      } catch (_) {}
+      if (typeof aiGate === "function" && !aiGate()) { try { closeSheet(); } catch (_) {} throw new Error(T("AI 回合和钻石都不够了，先去「我的 → 储值」充一点再接着玩", "Out of AI turns and diamonds — top up in Me → Wallet")); }
+    };
     const take = n => { try { if (typeof useUnits === "function") useUnits(n); } catch (_) {} };
     ["chat.send", "chat.generate", "chat.retry"].forEach(k => { const f = H[k]; if (typeof f !== "function") return; H[k] = async function (a) { gate(); const r = await f.call(this, a); take(cost()); return r; }; });
     const fo = H["chat.once"]; if (typeof fo === "function") H["chat.once"] = async function (a) { gate(); const r = await fo.call(this, a); take(1); return r; };
@@ -8268,6 +8281,36 @@
   apply();
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; btn(); }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+/* ===== 2026-12-04 被挡住的视频自动暂停（vid269）=====
+   老板：做模拟器的时候，首页推荐的短剧一直在后台播，有声音。
+   ⇒ 每秒看一次：正在播的视频如果被别的界面盖住（编辑器、游戏、弹窗）、或者根本不在屏幕上、或者网页切到后台，就暂停；
+     重新露出来时，只恢复由这里暂停的那几个。全屏过场视频本身就在最上层，不受影响。 */
+(function () {
+  "use strict";
+  const mine = new Set();
+  function covered(v) {
+    try {
+      if (document.visibilityState !== "visible") return true;
+      const r = v.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return true;
+      const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 0), innerHeight - 1);
+      if (r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return true;
+      const el = document.elementFromPoint(x, y); if (!el) return true;
+      const card = v.closest(".fcard,.hk64s,.m-row,.sheet,article,section") || v.parentElement;
+      return !(el === v || v.contains(el) || (card && card.contains(el)));
+    } catch (_) { return false; }
+  }
+  function tick() {
+    try {
+      document.querySelectorAll("video").forEach(v => {
+        if (!v.paused && !v.ended) { if (covered(v)) { try { v.pause(); mine.add(v); } catch (_) {} } }
+        else if (mine.has(v)) { if (!v.isConnected) { mine.delete(v); return; } if (!covered(v)) { mine.delete(v); try { v.play().catch(() => {}); } catch (_) {} } }
+      });
+    } catch (_) {}
+  }
+  setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", tick);
 })();
 
 /* ===== 2026-12-03 网页充值加「加密货币支付」（pay250 · NOWPayments）=====
