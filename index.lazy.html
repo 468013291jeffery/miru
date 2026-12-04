@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="20865333aaee 2026-12-04T19:17Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="20bf786d198a 2026-12-04T19:35Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -16812,8 +16812,8 @@ paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh
   '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=p.bonus?Math.round(p.bonus/p.gems*100):0;
    return '<button class="pack'+(p.best?" best":"")+'" data-buy="'+n+'">'+(p.best?'<i>'+t("pay.best")+'</i>':pct?'<i>+'+pct+'%</i>':'')+
     '<b>💎 '+n+'</b>'+(p.bonus?'<small>'+p.gems+' + '+p.bonus+(zh?' 赠送':' bonus')+'</small>':'<small>'+(zh?'最低充值':'smallest pack')+'</small>')+
-    (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
-  (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：基础钻石翻倍":"First top-up: base diamonds doubled")+'</p>':'')+
+    (first&&p.gems<=15?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
+  (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：$0.99 / $2.99 两档基础钻石翻倍":"First top-up: base diamonds doubled on the $0.99 / $2.99 packs")+'</p>':'')+
   (typeof ciHTML==="function"?ciHTML():"")+
   '<p class="xs faint" style="margin-top:10px;line-height:1.55">'+(zh?"没有会员，用多少花多少：AI 图片 💎"+PRICES.img+" · 通话 💎"+PRICES.callMin+"/分钟 · 视频 💎"+PRICES.video+" · 前 3 集免费，之后每集 💎"+PRICES.ep+"（或等 23 小时免费解锁一集）。钻石永远买不到角色的感情。":
    "No membership — pay only for what you use: AI picture 💎"+PRICES.img+" · call 💎"+PRICES.callMin+"/min · video 💎"+PRICES.video+" · episodes 1–3 free, then 💎"+PRICES.ep+" each (or wait 23h for a free one). Diamonds never buy a character's feelings.")+'</p>')};
@@ -41112,6 +41112,19 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     return { reply, delta, options, changes };
   }
   const H = {
+    /* 2026-12-05 老板：模拟器也要有剧本里每条消息下面的 🔊 配音、🖼 生图 —— 游戏页在沙盒里，通过这两个接口请主页面代办 */
+    "ui.tts": async a => { const tx = String((a && a.text) || "").replace(/<[^>]+>/g, "").replace(/^[^：:\n]{1,10}[：:]/gm, "").slice(0, 600).trim(); if (!tx) return false; try { speak(tx, null); return true; } catch (_) { return false; } },
+    "ui.image": async a => {
+      if (typeof AIG === "undefined" || !AIG.mcp) throw new Error(T("这里暂时不能生图", "Image generation isn't available here"));
+      const price = (typeof PRICES === "object" && PRICES.img) || 2;
+      if (typeof spend === "function" && !spend(price, "img")) throw new Error(T("钻石不够", "Not enough diamonds"));
+      const sp = CTX.spec || {}; let prompt = "";
+      try { const r = await ask("Write ONE English prompt (max 70 words) for the FLUX text-to-image model: a photoreal cinematic vertical still of this exact moment of an interactive story. Adults only, fully clothed, no text or letters in the image. Output JSON {\"prompt\":\"...\"}.\nWORLD: " + String(sp.rules || "").slice(0, 600) + "\nMOMENT: " + String((a && a.text) || "").slice(0, 900), { modelTier: "quick", timeout: 20000 }); prompt = String((r && (r.prompt || r.text)) || ""); } catch (_) {}
+      if (!prompt) prompt = "cinematic vertical still, moody light, " + String((a && a.text) || "").slice(0, 200);
+      const res = await AIG.mcp.callTool(AIG.srv, AIG.tool, { prompt, width: 576, height: 1024, num_inference_steps: 24, randomize_seed: true }, { cache: false });
+      const src = typeof aiImgFrom === "function" ? aiImgFrom(res) : null; if (!src) throw new Error(T("这次没画出来，再试一次", "Couldn't draw it — try again"));
+      return { src };
+    },
     "chat.send": async a => { const s = ctxSession(), topic = a.topic || "main"; if (!a.message) throw new Error("message required"); const L = s.msgs[topic] = s.msgs[topic] || []; const um = { id: uid("u"), role: "user", content: String(a.message).slice(0, 4000), at: Date.now() }; s.snaps[um.id] = clone({ world: s.world, player: s.player, chars: s.chars, rels: s.rels, inv: s.inv, custom: s.custom, memory: s.memory }); const r = await aiTurn({ topic, sceneKey: a.sceneKey, message: um.content, histBefore: true }); L.push(um); const am = { id: uid("a"), role: "assistant", content: r.reply, at: Date.now() }; L.push(am); persist(); return { id: am.id, userId: um.id, content: r.reply, delta: r.delta, changes: r.changes, options: r.options, full: full(s), createdNames: r.delta.createdNames || [] }; },
     "chat.generate": async a => { const s = ctxSession(), topic = a.topic || "main"; const r = await aiTurn({ topic, sceneKey: a.sceneKey, instruction: a.instruction }); const am = { id: uid("a"), role: "assistant", content: r.reply, at: Date.now() }; if (a.save !== false) { (s.msgs[topic] = s.msgs[topic] || []).push(am); } persist(); return { id: am.id, content: r.reply, delta: r.delta, changes: r.changes, options: r.options, full: full(s), createdNames: r.delta.createdNames || [] }; },
     "chat.once": async a => { const sp = CTX.spec || {}; const q = "Game world (for context): " + String(sp.rules || "").slice(0, 2500) + "\nTASK: " + String(a.prompt || a.message || "").slice(0, 4000) + (a.json ? "\nReturn ONLY the JSON object the task asks for." : "\nReturn ONLY JSON {\"text\":\"...\"}."); const r = await ask(q, { modelTier: "default", timeout: 45000 }); return a.json ? { data: r } : { content: String((r && (r.text || r.content || r.reply)) || "") }; },
@@ -41163,6 +41176,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     function call(m, a) { return new Promise(function (res, rej) { var id = ++seq; wait[id] = [res, rej]; parent.postMessage({ g246: 1, id: id, m: m, a: a || {} }, "*"); }); }
     function streamWrap(m, a) { a = a || {}; var cb = { c: a.onChunk, d: a.onDone, s: a.onState, n: a.onCreatedCharacters }; var clean = {}; Object.keys(a).forEach(function (k) { if (typeof a[k] !== "function") clean[k] = a[k]; }); return call(m, clean).then(function (r) { try { (function lbl(o) { if (!o || typeof o !== "object") return; Object.keys(o).forEach(function (k) { lbl(o[k]); }); try { Object.defineProperty(o, "toString", { enumerable: false, configurable: true, value: function () { var self = this; return Object.keys(self).map(function (k) { var v = self[k]; return (/^\d+$/.test(k) ? "" : k + " ") + (v && typeof v === "object" ? String(v) : v); }).join("，"); } }); } catch (_) {} })(r && r.delta); } catch (_) {} try { if (cb.c) cb.c(r.content); if (cb.s && r.delta && Object.keys(r.delta).length) cb.s(r.delta, r.full); if (cb.n && r.createdNames && r.createdNames.length) cb.n(r.createdNames); if (cb.d) cb.d(r.id, { truncated: false }); } catch (_) {} return r; }); }
     var miru = {
+      ui: { tts: function (t) { return call("ui.tts", { text: t }); }, image: function (t) { return call("ui.image", { text: t }); } },
       chat: { send: function (a) { return streamWrap("chat.send", a); }, generate: function (a) { return streamWrap("chat.generate", a); }, once: function (a) { return call("chat.once", a); }, save: function (a) { return call("chat.save", a); }, messages: function (a) { return call("chat.messages", a); }, edit: function (a) { return call("chat.edit", a); }, "delete": function (a) { return call("chat.delete", a); }, retry: function (a) { return streamWrap("chat.retry", a); }, rollback: function (a) { return call("chat.rollback", a); } },
       world: { get: function () { return call("world.get"); }, update: function (a) { return call("world.update", a); } },
       player: { get: function () { return call("player.get"); }, update: function (a) { return call("player.update", a); }, state: { get: function (g) { return call("player.state.get", { group: g }); }, update: function (g, v) { return call("player.state.update", { group: g, values: v }); }, remove: function (g, k) { return call("player.state.remove", { group: g, keys: k }); }, removeGroup: function (g) { return call("player.state.removeGroup", { group: g }); } } },
@@ -41475,6 +41489,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     function hud(s) {
       var w = s.world || {}, chips = [];
       ["time", "date", "region", "weather"].forEach(function (k) { if (w[k]) chips.push("<span>" + WI[k] + " " + esc(w[k]) + "</span>"); });
+      try { var pres = (s.characters || []).filter(function (c) { return c && c.name && !c.hidden; }).map(function (c) { return c.name; }).slice(0, 5); if (pres.length) chips.push("<span>👥 " + esc(pres.join("、")) + "</span>"); } catch (e) {}   /* 「在场人物」和剧本一样 */
       var stats = [];
       var ps = (s.player && s.player.state) || {};
       Object.keys(ps).forEach(function (g) { Object.keys(ps[g] || {}).forEach(function (k) { var o = ps[g][k]; var v = val(o); if (v === "" || v == null) return;
@@ -41508,7 +41523,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     var log;
     function scroll() { log.scrollTop = log.scrollHeight; }
     function addMe(t) { var d = document.createElement("div"); d.className = "me"; d.textContent = t; log.appendChild(d); scroll(); return d; }
-    function addAi(t) { var d = document.createElement("div"); d.className = "ai"; var sp = speakerOf(t), a = sp && avatarOf(sp); d.innerHTML = (sp ? '<div class="spk">' + (a ? '<i style="background-image:url(\'' + esc(a) + '\')"></i>' : '<i style="background:hsl(' + hue(sp) + ',55%,52%)">' + esc(sp.charAt(0)) + "</i>") + "<b>" + esc(sp) + "</b></div>" : "") + fmt(t); if (a) { d.classList.add("hasp"); d.style.setProperty("--por", 'url("' + String(a).replace(/"/g, "") + '")'); } log.appendChild(d); scroll(); return d; }
+    function addAi(t) { var d = document.createElement("div"); d.className = "ai"; var sp = speakerOf(t), a = sp && avatarOf(sp); d.innerHTML = (sp ? '<div class="spk">' + (a ? '<i style="background-image:url(\'' + esc(a) + '\')"></i>' : '<i style="background:hsl(' + hue(sp) + ',55%,52%)">' + esc(sp.charAt(0)) + "</i>") + "<b>" + esc(sp) + "</b></div>" : "") + fmt(t); if (a) { d.classList.add("hasp"); d.style.setProperty("--por", 'url("' + String(a).replace(/"/g, "") + '")'); } tbar(d, t); log.appendChild(d); scroll(); return d; }
+    /* 每条 AI 回复下面：😊 表情 · 🔊 配音 · 🖼 生图（和剧本一样） */
+    function tbar(d, t) {
+      var bar = document.createElement("div"); bar.className = "mt"; bar.innerHTML = '<span class="re"></span><button data-mr="1">😊</button><button data-mv="1">🔊</button><button data-mi="1">🖼</button>'; d.appendChild(bar);
+      bar.querySelector("[data-mr]").onclick = function () { var pk = bar.querySelector(".pk"); if (pk) { pk.remove(); return; } pk = document.createElement("span"); pk.className = "pk"; ["❤️", "😊", "😳", "😢", "😡", "😂"].forEach(function (e) { var b = document.createElement("button"); b.textContent = e; b.onclick = function () { bar.querySelector(".re").textContent = e; pk.remove(); }; pk.appendChild(b); }); bar.insertBefore(pk, bar.firstChild); };
+      bar.querySelector("[data-mv]").onclick = function () { try { miru.ui.tts(t); } catch (e) {} };
+      bar.querySelector("[data-mi]").onclick = function () { var b = this; if (b.disabled) return; b.disabled = true; b.textContent = "…"; miru.ui.image(t).then(function (r) { if (r && r.src) { var im = document.createElement("img"); im.className = "gimg"; im.src = r.src; d.insertBefore(im, bar); scroll(); } }).catch(function (e) { var s = document.createElement("small"); s.className = "ger"; s.textContent = (e && e.message) || "error"; bar.appendChild(s); setTimeout(function () { s.remove(); }, 4000); }).then(function () { b.disabled = false; b.textContent = "🖼"; }); };
+    }
     function typing() { var d = document.createElement("div"); d.className = "ai typing"; d.innerHTML = "<span></span><span></span><span></span>"; log.appendChild(d); scroll(); return d; }
     function tools() { var old = log.querySelector(".tools"); if (old) old.remove(); var d = document.createElement("div"); d.className = "tools"; d.innerHTML = '<button data-retry="1">↻ ' + L("换个回复", "Regenerate") + "</button>" + (lastUserId ? '<button data-undo="1">↶ ' + L("撤回这一步", "Undo") + "</button>" : ""); log.appendChild(d); }
     function options(list) {
@@ -41627,6 +41649,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "body.wy #log{gap:6px}body.wy #log .ai,body.hasbg.wy #log .ai{max-width:100%;border:0;border-radius:16px;box-shadow:none;padding:6px 10px;font-size:15.5px;line-height:1.95;background:rgba(8,6,12,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}body.wy #log .ai.hasp{padding-right:10px}body.wy #log .ai.hasp:after{display:none}body.wy #log .ai>.spk{display:none}"
     + "body.wy #log .ai p{margin:.5em 0;color:#F4EFF6;text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)}body.wy #log .ai q{color:inherit;font-weight:700}"
     + "body.wy #log .ai p.say{margin:.7em 0;padding:10px 14px;border-radius:14px;background:rgba(16,12,22,.86);border:1px solid rgba(232,185,138,.18);color:#FFF7EE;font-weight:600;text-shadow:none}body.wy #log .ai p.say b.who{display:block;font-size:12px;letter-spacing:.05em;color:#E8B98A;margin:0 0 3px;font-weight:700}"
+    + "#log .ai .mt{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}#log .ai .mt button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;color:inherit;font-size:13px;line-height:1;padding:5px 9px;cursor:pointer}#log .ai .mt .re{margin-right:auto;font-size:18px}#log .ai .mt .pk{display:flex;gap:4px;margin-right:auto}#log .ai .mt .ger{opacity:.7;font-size:12px}#log .ai .gimg{display:block;width:100%;max-width:360px;border-radius:12px;margin:8px 0}"
     + "body.wy #log .chips{display:none}body.wy .me{margin:6px 0}"
     + "body.wy #opts{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none}body.wy #opts::-webkit-scrollbar{display:none}body.wy #opts button{flex:none;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;padding:7px 14px;background:rgba(16,12,22,.82);border-color:rgba(232,185,138,.3);font-size:13.5px}body.wy #opts button em{font-style:normal;opacity:.6;margin-right:2px}"
     + "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}";
@@ -44471,10 +44494,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       /* ⑤ MVU */
       + '<div class="sec"><h4>⑤ ' + T("变量（MVU）", "Variables (MVU)") + " <small>" + T("生命值、蓝条、金币、好感度…… AI 每轮按规则更新，数值由系统计算", "HP, MP, gold, affection… updated by the app each turn") + "</small></h4>"
       + '<textarea data-k="mvu" rows="7" style="font-family:monospace" placeholder=\'{"player":{"hp":{"value":100,"min":0,"max":100},"mp":50,"gold":10},"affection":0}\'>' + E(D.mvu) + "</textarea>" + (mvuOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>")
-      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea></div>"
+      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea>" + '<button class="gbtn" data-c270ai="mvu">✨ ' + T("AI 帮我写 / 修正变量（根据人设生成）", "AI: write / fix variables from the persona") + "</button></div>"
       /* ⑥ 前端 */
       + '<div class="sec"><h4>⑥ ' + T("状态栏 / 前端美化", "Status bar / HTML") + " <small>" + T("HTML + CSS，用 {{getvar::路径}} 显示变量；在沙盒里显示，不运行 JS", "HTML + CSS, {{getvar::path}} shows a variable; rendered in a sandbox without JS") + "</small></h4>"
-      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>"
+      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>" + '<button class="gbtn" data-c270ai="html">✨ ' + T("AI 帮我写 / 修正状态栏（用上面的变量）", "AI: write / fix the status bar from your variables") + "</button>"
       + '<details' + (D.regex.trim() !== "[]" ? " open" : "") + '><summary>' + T("正则脚本（从酒馆卡导入，高级）", "Regex scripts (imported, advanced)") + '</summary><textarea data-k="regex" rows="5" style="font-family:monospace;margin-top:8px" placeholder=\'[{"find":"<status>([\\\\s\\\\S]*?)</status>","replace":"<div class=s>$1</div>"}]\'>' + E(D.regex) + "</textarea>" + (rxOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>") + "</details></div>"
       + '<div class="row" style="padding-bottom:40px"><button class="gbtn pri grow" data-c270save="1">' + T("保存", "Save") + '</button><button class="gbtn grow" data-c270pub="1">🌐 ' + T("保存并公开发布", "Save & publish") + '</button><button class="gbtn grow" data-c270priv="1">🔒 ' + T("保存并私密发布", "Save & publish privately") + "</button></div>"
       + '</div><div class="pv" id="c270pv"></div></div>');
@@ -44535,12 +44558,30 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (t.closest("[data-c270lj]")) { pick(".json,application/json", async f => { const n = loreFromJSON(safeJ(await f.text(), null)); if (!n.length) return toastX(T("没在文件里找到世界书条目", "No entries found")); ED.lore = ED.lore.concat(n).slice(0, LIM.entries); toastX(T("导入了 " + n.length + " 条", "Imported " + n.length)); render(); }); return; }
       if (t.closest("[data-c270av]")) { pick("image/*", async f => { try { ED.av = await shrinkImg(f); render(); } catch (_) { toastX(T("图片读不了", "Couldn't read the image")); } }); return; }
       if (t.closest("[data-c270imp]")) { importInto(); return; }
+      if ((x = t.closest("[data-c270ai]"))) { aiFix(x.dataset.c270ai, x); return; }
       if (t.closest("[data-c270save]")) { commit(null); return; }
       if (t.closest("[data-c270pub]")) { commit(false); return; }
       if (t.closest("[data-c270priv]")) { commit(true); return; }
     }, true);
   }
   bindEditor();
+  /* ✨ AI 帮我写 / 修正：变量（MVU）和状态栏 —— 写错了也能一键修好 */
+  async function aiFix(kind, btn) {
+    if (!ED || typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
+    const old = btn.textContent; btn.disabled = true; btn.textContent = T("✨ AI 正在写…", "✨ Writing…");
+    try {
+      if (kind === "mvu") {
+        const r = await ask("You design game-state variables (MVU) for an AI roleplay character card.\nCHARACTER CARD:\n" + String(ED.persona || "").slice(0, 3000) + "\nWHAT THE CREATOR WROTE IN THE VARIABLES BOX (may be broken or plain words):\n" + String(ED.mvu || "").slice(0, 1500) + "\nCREATOR RULES:\n" + String(ED.rules || "").slice(0, 1500) + "\nReturn ONLY JSON {\"init\":{...},\"rules\":\"...\"}. init: 3-8 variables that fit this character (e.g. affection, trust, location, mood, hp), numbers as {\"value\":N,\"min\":0,\"max\":100}, text as plain strings; keep any sensible variable the creator already meant. rules: short plain-language update rules in " + (Z() ? "Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+        const init = r && r.init && typeof r.init === "object" ? r.init : null; if (!init) throw new Error("no json");
+        ED.mvu = JSON.stringify(init, null, 2); if (r.rules) ED.rules = String(r.rules).slice(0, 3000);
+      } else {
+        const r = await ask("Write a compact status bar for an AI chat, as HTML + inline CSS only (no <script>, no external images or fonts). Dark translucent card, rounded, small gold labels, works at 360px width. Show these variables with the placeholder {{getvar::PATH}} (PATH uses dots for nesting):\n" + String(ED.mvu || "{}").slice(0, 2000) + "\nCharacter: " + String(ED.n || "") + ". Existing attempt (may be broken): " + String(ED.html || "").slice(0, 1500) + "\nReturn ONLY JSON {\"html\":\"...\"}.", { modelTier: "default", timeout: 30000 });
+        const h = r && r.html ? String(r.html).replace(/<script[\s\S]*?<\/script>/gi, "") : ""; if (!h) throw new Error("no html");
+        ED.html = h.slice(0, LIM.html);
+      }
+      toastX(T("✨ 写好了，看看右边预览；不满意可以再点一次", "Done — check the preview")); render();
+    } catch (e) { toastX(T("AI 这次没写好，再点一次试试", "AI couldn't do it — try again")); btn.disabled = false; btn.textContent = old; }
+  }
   function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(inp); setTimeout(() => { try { inp.remove(); } catch (_) {} }, 120000); /* iOS Safari：不在页面里的 input 点了没反应 */ inp.addEventListener("change", () => { try { inp.remove(); } catch (_) {} const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
   async function shrinkImg(f) {
     const url = URL.createObjectURL(f);
@@ -44632,8 +44673,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const bad = k => { try { const el = document.querySelector('#c270 [data-k="' + k + '"]'); if (el) { el.style.borderColor = "#ff6b6b"; const dt = el.closest("details"); if (dt) dt.open = true; el.scrollIntoView({ block: "center", behavior: "smooth" }); } } catch (_) {} };   /* 2026-12-05 老板：点保存没反应 —— 其实是变量 JSON 不对，提示被编辑页挡住了 ⇒ 提示放到最上层，并把出错的那一栏标红滚过去 */
     if (!D.n.trim()) { bad("n"); return toastX(T("先写名字", "Name is required")); }
     if (D.persona.length > LIM.persona) return toastX(T("人设超过 " + LIM.persona + " 字了", "Persona is over the limit"));
-    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { bad("mvu"); return toastX(T("⑤ 变量这一栏要写成 JSON，例如 {\"好感\":0}；不用变量就清空，再保存", "Variables must be JSON like {\"trust\":0}, or leave it empty")); }
-    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { bad("regex"); return toastX(T("正则脚本这一栏 JSON 格式不对；不用就清空成 []", "Regex JSON is invalid; leave it as []")); }
+    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { const y = yamlish(D.mvu); if (y) mv = norm(y); else { mv = {}; if (String(D.mvu || "").replace(/[{}\s]/g, "")) { D.rules = (D.rules ? D.rules + "\n" : "") + String(D.mvu).replace(/^\s*\{\s*\}\s*/, "").trim(); D.mvu = "{}"; toastX(T("变量栏不是 JSON：这段文字已挪到「变量规则」，其余照常保存。点「✨ AI 帮我写」可以自动转成变量", "Variables weren't JSON: moved the text into rules and saved")); } } }   /* 2026-12-05 老板：变量写错就整张卡存不了 ⇒ 不再拦，自动兜底 */
+    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { rx = []; D.regex = "[]"; }
     const age = Math.max(18, Math.min(999, parseInt(D.age, 10) || 25));
     if (/未成年|小学|初中|\bminor\b|\bloli\b|\bshota\b|\bchild\b/i.test(D.persona.slice(0, 3000) + " " + D.tagline) && age < 21) return toastX(T("⛔ 角色必须是成年人", "⛔ Characters must be adults"));
     let id = D.id, c = id ? S.mine.chars[id] : null;
