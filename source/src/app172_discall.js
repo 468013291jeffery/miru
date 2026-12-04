@@ -9099,10 +9099,10 @@
       /* ⑤ MVU */
       + '<div class="sec"><h4>⑤ ' + T("变量（MVU）", "Variables (MVU)") + " <small>" + T("生命值、蓝条、金币、好感度…… AI 每轮按规则更新，数值由系统计算", "HP, MP, gold, affection… updated by the app each turn") + "</small></h4>"
       + '<textarea data-k="mvu" rows="7" style="font-family:monospace" placeholder=\'{"player":{"hp":{"value":100,"min":0,"max":100},"mp":50,"gold":10},"affection":0}\'>' + E(D.mvu) + "</textarea>" + (mvuOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>")
-      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea></div>"
+      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea>" + '<button class="gbtn" data-c270ai="mvu">✨ ' + T("AI 帮我写 / 修正变量（根据人设生成）", "AI: write / fix variables from the persona") + "</button></div>"
       /* ⑥ 前端 */
       + '<div class="sec"><h4>⑥ ' + T("状态栏 / 前端美化", "Status bar / HTML") + " <small>" + T("HTML + CSS，用 {{getvar::路径}} 显示变量；在沙盒里显示，不运行 JS", "HTML + CSS, {{getvar::path}} shows a variable; rendered in a sandbox without JS") + "</small></h4>"
-      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>"
+      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>" + '<button class="gbtn" data-c270ai="html">✨ ' + T("AI 帮我写 / 修正状态栏（用上面的变量）", "AI: write / fix the status bar from your variables") + "</button>"
       + '<details' + (D.regex.trim() !== "[]" ? " open" : "") + '><summary>' + T("正则脚本（从酒馆卡导入，高级）", "Regex scripts (imported, advanced)") + '</summary><textarea data-k="regex" rows="5" style="font-family:monospace;margin-top:8px" placeholder=\'[{"find":"<status>([\\\\s\\\\S]*?)</status>","replace":"<div class=s>$1</div>"}]\'>' + E(D.regex) + "</textarea>" + (rxOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>") + "</details></div>"
       + '<div class="row" style="padding-bottom:40px"><button class="gbtn pri grow" data-c270save="1">' + T("保存", "Save") + '</button><button class="gbtn grow" data-c270pub="1">🌐 ' + T("保存并公开发布", "Save & publish") + '</button><button class="gbtn grow" data-c270priv="1">🔒 ' + T("保存并私密发布", "Save & publish privately") + "</button></div>"
       + '</div><div class="pv" id="c270pv"></div></div>');
@@ -9163,12 +9163,30 @@
       if (t.closest("[data-c270lj]")) { pick(".json,application/json", async f => { const n = loreFromJSON(safeJ(await f.text(), null)); if (!n.length) return toastX(T("没在文件里找到世界书条目", "No entries found")); ED.lore = ED.lore.concat(n).slice(0, LIM.entries); toastX(T("导入了 " + n.length + " 条", "Imported " + n.length)); render(); }); return; }
       if (t.closest("[data-c270av]")) { pick("image/*", async f => { try { ED.av = await shrinkImg(f); render(); } catch (_) { toastX(T("图片读不了", "Couldn't read the image")); } }); return; }
       if (t.closest("[data-c270imp]")) { importInto(); return; }
+      if ((x = t.closest("[data-c270ai]"))) { aiFix(x.dataset.c270ai, x); return; }
       if (t.closest("[data-c270save]")) { commit(null); return; }
       if (t.closest("[data-c270pub]")) { commit(false); return; }
       if (t.closest("[data-c270priv]")) { commit(true); return; }
     }, true);
   }
   bindEditor();
+  /* ✨ AI 帮我写 / 修正：变量（MVU）和状态栏 —— 写错了也能一键修好 */
+  async function aiFix(kind, btn) {
+    if (!ED || typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
+    const old = btn.textContent; btn.disabled = true; btn.textContent = T("✨ AI 正在写…", "✨ Writing…");
+    try {
+      if (kind === "mvu") {
+        const r = await ask("You design game-state variables (MVU) for an AI roleplay character card.\nCHARACTER CARD:\n" + String(ED.persona || "").slice(0, 3000) + "\nWHAT THE CREATOR WROTE IN THE VARIABLES BOX (may be broken or plain words):\n" + String(ED.mvu || "").slice(0, 1500) + "\nCREATOR RULES:\n" + String(ED.rules || "").slice(0, 1500) + "\nReturn ONLY JSON {\"init\":{...},\"rules\":\"...\"}. init: 3-8 variables that fit this character (e.g. affection, trust, location, mood, hp), numbers as {\"value\":N,\"min\":0,\"max\":100}, text as plain strings; keep any sensible variable the creator already meant. rules: short plain-language update rules in " + (Z() ? "Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+        const init = r && r.init && typeof r.init === "object" ? r.init : null; if (!init) throw new Error("no json");
+        ED.mvu = JSON.stringify(init, null, 2); if (r.rules) ED.rules = String(r.rules).slice(0, 3000);
+      } else {
+        const r = await ask("Write a compact status bar for an AI chat, as HTML + inline CSS only (no <script>, no external images or fonts). Dark translucent card, rounded, small gold labels, works at 360px width. Show these variables with the placeholder {{getvar::PATH}} (PATH uses dots for nesting):\n" + String(ED.mvu || "{}").slice(0, 2000) + "\nCharacter: " + String(ED.n || "") + ". Existing attempt (may be broken): " + String(ED.html || "").slice(0, 1500) + "\nReturn ONLY JSON {\"html\":\"...\"}.", { modelTier: "default", timeout: 30000 });
+        const h = r && r.html ? String(r.html).replace(/<script[\s\S]*?<\/script>/gi, "") : ""; if (!h) throw new Error("no html");
+        ED.html = h.slice(0, LIM.html);
+      }
+      toastX(T("✨ 写好了，看看右边预览；不满意可以再点一次", "Done — check the preview")); render();
+    } catch (e) { toastX(T("AI 这次没写好，再点一次试试", "AI couldn't do it — try again")); btn.disabled = false; btn.textContent = old; }
+  }
   function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(inp); setTimeout(() => { try { inp.remove(); } catch (_) {} }, 120000); /* iOS Safari：不在页面里的 input 点了没反应 */ inp.addEventListener("change", () => { try { inp.remove(); } catch (_) {} const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
   async function shrinkImg(f) {
     const url = URL.createObjectURL(f);
@@ -9260,8 +9278,8 @@
     const bad = k => { try { const el = document.querySelector('#c270 [data-k="' + k + '"]'); if (el) { el.style.borderColor = "#ff6b6b"; const dt = el.closest("details"); if (dt) dt.open = true; el.scrollIntoView({ block: "center", behavior: "smooth" }); } } catch (_) {} };   /* 2026-12-05 老板：点保存没反应 —— 其实是变量 JSON 不对，提示被编辑页挡住了 ⇒ 提示放到最上层，并把出错的那一栏标红滚过去 */
     if (!D.n.trim()) { bad("n"); return toastX(T("先写名字", "Name is required")); }
     if (D.persona.length > LIM.persona) return toastX(T("人设超过 " + LIM.persona + " 字了", "Persona is over the limit"));
-    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { bad("mvu"); return toastX(T("⑤ 变量这一栏要写成 JSON，例如 {\"好感\":0}；不用变量就清空，再保存", "Variables must be JSON like {\"trust\":0}, or leave it empty")); }
-    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { bad("regex"); return toastX(T("正则脚本这一栏 JSON 格式不对；不用就清空成 []", "Regex JSON is invalid; leave it as []")); }
+    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { const y = yamlish(D.mvu); if (y) mv = norm(y); else { mv = {}; if (String(D.mvu || "").replace(/[{}\s]/g, "")) { D.rules = (D.rules ? D.rules + "\n" : "") + String(D.mvu).replace(/^\s*\{\s*\}\s*/, "").trim(); D.mvu = "{}"; toastX(T("变量栏不是 JSON：这段文字已挪到「变量规则」，其余照常保存。点「✨ AI 帮我写」可以自动转成变量", "Variables weren't JSON: moved the text into rules and saved")); } } }   /* 2026-12-05 老板：变量写错就整张卡存不了 ⇒ 不再拦，自动兜底 */
+    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { rx = []; D.regex = "[]"; }
     const age = Math.max(18, Math.min(999, parseInt(D.age, 10) || 25));
     if (/未成年|小学|初中|\bminor\b|\bloli\b|\bshota\b|\bchild\b/i.test(D.persona.slice(0, 3000) + " " + D.tagline) && age < 21) return toastX(T("⛔ 角色必须是成年人", "⛔ Characters must be adults"));
     let id = D.id, c = id ? S.mine.chars[id] : null;
