@@ -1,0 +1,53 @@
+{
+  "title": "我爱上了闺蜜的前夫",
+  "en": "Her Ex, My Secret",
+  "type": "三人本",
+  "city": "美国都市（未指定城市）",
+  "tag": [
+    "forbidden romance",
+    "angst",
+    "friendship",
+    "slow burn"
+  ],
+  "major": [
+    1,
+    4,
+    5,
+    7,
+    9,
+    13
+  ],
+  "ends": [
+    {
+      "title": "三个人的新生活",
+      "condition": "双方自愿恋爱且Chloe愿意重建友情；不强制同桌。"
+    },
+    {
+      "title": "爱你，但她需要时间",
+      "condition": "双方自愿恋爱，Chloe仍选择距离；不把她的拒绝写成恶意。"
+    },
+    {
+      "title": "十年的友情，新的边界",
+      "condition": "玩家不与Ryan恋爱，且Chloe愿意修复友情。"
+    },
+    {
+      "title": "我选择我自己",
+      "condition": "玩家结束或暂停两段关系，独立生活。"
+    }
+  ],
+  "player_age": 30,
+  "chapters": 16,
+  "scenes": 48,
+  "status": "v0.9: six-language chapter-complete drafts; ja(ex) and ko(all) are 4-line scene adaptations, not line-by-line translations; not release-certified",
+  "script_locales": [
+    "zh-CN",
+    "zh-TW",
+    "en-US",
+    "es",
+    "ja",
+    "ko"
+  ],
+  "home_locale_mapping": {
+    "en-US": "en"
+  }
+}

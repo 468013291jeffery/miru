@@ -1,0 +1,190 @@
+{
+  "bgm": [
+    {
+      "id": "urban_slowburn",
+      "prompt": "原创或已授权现代都市极简钢琴与微弱合成器底音，无人声，72 BPM，60秒可循环，留出对话频段。"
+    },
+    {
+      "id": "tension_low",
+      "prompt": "原创或已授权低音弦乐与稀疏脉冲，64 BPM，60秒无缝循环，无惊吓音。"
+    },
+    {
+      "id": "warm_piano",
+      "prompt": "原创或已授权温暖电钢琴与轻柔室内混响，76 BPM，60秒循环，无人声。"
+    }
+  ],
+  "mix": {
+    "bgm_under_dialogue_db": -18,
+    "ambient_under_dialogue_db": -24,
+    "fade_in_ms": 600,
+    "fade_out_ms": 500,
+    "duck_during_voice_db": -6
+  },
+  "games": [
+    {
+      "id": "friday_g01",
+      "name": "今晚属于谁",
+      "scene_id": "friday_c01s02",
+      "mechanic": "select",
+      "items": [
+        "已完成交班",
+        "必须立刻安排恋爱",
+        "可以独自吃饭",
+        "可以选择不谈过去"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "休息不是必须以社交换取的奖励。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g01_win",
+      "skip_flag": "mg_friday_g01_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "选择所有符合本场已知事实或明确要求的卡片；answer为零起始索引列表。"
+    },
+    {
+      "id": "friday_g02",
+      "name": "救救他的晚餐",
+      "scene_id": "friday_c03s01",
+      "mechanic": "match",
+      "items": [
+        "柠檬",
+        "面包",
+        "焦锅"
+      ],
+      "answer": [
+        2,
+        1,
+        0
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "做坏一道菜也可以笑着重来。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g02_win",
+      "skip_flag": "mg_friday_g02_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "targets": [
+        "关火",
+        "佐餐",
+        "清爽调味"
+      ],
+      "instructions": "将左侧卡片拖到对应的右侧卡片；answer[i]为第i张左卡匹配的右卡下标。"
+    },
+    {
+      "id": "friday_g03",
+      "name": "倒计时日历",
+      "scene_id": "friday_c05s03",
+      "mechanic": "sequence",
+      "items": [
+        "租约入住日",
+        "第8个周五",
+        "第4个周五",
+        "第1个周五"
+      ],
+      "answer": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "职业期限与约会意愿是不同的日期。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g03_win",
+      "skip_flag": "mg_friday_g03_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将卡片按剧情中发生的先后顺序排列；answer为原items的零起始索引顺序。"
+    },
+    {
+      "id": "friday_g04",
+      "name": "失约的短信",
+      "scene_id": "friday_c08s01",
+      "mechanic": "sort",
+      "items": [
+        "提出替代安排",
+        "确认对方是否方便",
+        "及时说明变更"
+      ],
+      "answer": [
+        2,
+        1,
+        0
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "可靠不是永不失约，而是及时沟通。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g04_win",
+      "skip_flag": "mg_friday_g04_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将卡片按剧情中发生的先后顺序排列；answer为原items的零起始索引顺序。"
+    },
+    {
+      "id": "friday_g05",
+      "name": "三种工作方案",
+      "scene_id": "friday_c10s01",
+      "mechanic": "categorize",
+      "items": [
+        "本地团队成本",
+        "远程客户收入",
+        "外地雇主薪酬"
+      ],
+      "answer": [
+        "local",
+        "remote",
+        "relocate"
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "三个方案各有真实成本，不能替对方决定。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g05_win",
+      "skip_flag": "mg_friday_g05_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "将各卡片放入对应分类；answer按原items顺序列出类别ID。",
+      "categories": [
+        "local",
+        "remote",
+        "relocate"
+      ]
+    },
+    {
+      "id": "friday_g06",
+      "name": "两份日历",
+      "scene_id": "friday_c13s03",
+      "mechanic": "select",
+      "items": [
+        "双方确认的休息日",
+        "未经确认的临时上门",
+        "提前商量的旅行时间",
+        "个人独处时间"
+      ],
+      "answer": [
+        0,
+        2,
+        3
+      ],
+      "input": "拖拽排序/分类或点击选中，依mechanic映射；plan允许所有可行安排",
+      "max_attempts": 3,
+      "skip_allowed": true,
+      "success_feedback": "把独处和共同时间都保留下来。",
+      "failure_feedback": "可重试，也可跳过；不影响主线完成条件。",
+      "success_flag": "mg_friday_g06_win",
+      "skip_flag": "mg_friday_g06_skip",
+      "state_effect": "optional_game_results only; no forced love or chapter gate",
+      "instructions": "选择所有符合本场已知事实或明确要求的卡片；answer为零起始索引列表。"
+    }
+  ],
+  "integration_status": "设计配置；未生成实际音频，未测试游戏接口"
+}

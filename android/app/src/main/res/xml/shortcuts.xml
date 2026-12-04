@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2026-12-01 长按桌面图标出现的快捷入口（原生功能） -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="continue" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_continue" android:shortcutLongLabel="@string/sc_continue_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.miru.plus.app"
+            android:targetClass="com.miru.plus.app.MiruLauncher" android:data="https://miru.plus/?src=shortcut" />
+    </shortcut>
+    <shortcut android:shortcutId="settings" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_settings" android:shortcutLongLabel="@string/sc_settings_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.miru.plus.app"
+            android:targetClass="com.miru.plus.app.NativeHub" />
+    </shortcut>
+</shortcuts>

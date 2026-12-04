@@ -1,0 +1,133 @@
+{
+  "integration_status": "design configuration; player interface untested",
+  "routes": [
+    {
+      "id": "office_ending_A",
+      "flag": "office_c16_A",
+      "localized": {
+        "en-US": {
+          "intent": "Mutually agree to date in the same city after conflicts of interest are resolved and work locations align",
+          "narration": "Narrator：Months later, two tickets to a weekend exhibition lie on the dining table. Adrian can finally ask you to dinner without going through your assistant. This time he is waiting for your answer, not a work email."
+        },
+        "es": {
+          "intent": "Acordar una relación en la misma ciudad tras resolver los conflictos de intereses y coincidir los lugares de trabajo",
+          "narration": "Narración：Meses después, hay dos entradas para una exposición de fin de semana sobre la mesa. Adrian por fin puede invitarte a cenar sin pasar por tu asistente. Esta vez espera tu respuesta, no un correo de trabajo."
+        },
+        "ja": {
+          "intent": "利益相反が解消され、勤務地が同じ街になったあと、双方の意思で交際する",
+          "narration": "ナレーター：数か月後、食卓には週末の展覧会のチケットが二枚置かれている。Adrianはもう秘書を通さずに食事に誘える。今度待っているのは仕事のメールではなく、あなたの返事だ。"
+        },
+        "ko": {
+          "intent": "이해관계가 해소되고 근무지가 맞을 때 서로 동의해 같은 도시에서 연애한다",
+          "narration": "내레이션：몇 달 뒤 식탁에 주말 전시 티켓 두 장이 놓인다. 그는 업무 비서 없이 직접 저녁 약속을 묻는다. 답을 기다리는 휴대폰에는 업무 알림이 없다."
+        },
+        "zh-CN": {
+          "intent": "双方同意同城恋爱，直属利益关系解除，工作地兼容。",
+          "narration": "旁白：几个月后，餐桌上放着两张周末展览票。Adrian终于不用经过你的助理约你吃饭；这一次，他等的是你的回答，而不是工作邮件。"
+        },
+        "zh-TW": {
+          "intent": "雙方同意同城戀愛，直屬利益關係解除，工作地兼容。",
+          "narration": "旁白：幾個月後，餐桌上放著兩張週末展覽票。Adrian終於不用透過你的助理約你吃飯；這次，他等的是你的回答，而不是工作郵件。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "office_ending_B",
+      "flag": "office_c16_B",
+      "localized": {
+        "en-US": {
+          "intent": "Mutually agree to try long-distance dating after direct reporting ends, with different work locations",
+          "narration": "Narrator：Outside the station’s glass doors, he waits with a ticket for the date you agreed on. This is not a business trip. Two independent calendars finally share a weekend."
+        },
+        "es": {
+          "intent": "Acordar una relación a distancia, una vez terminada la supervisión directa y trabajando en ciudades distintas",
+          "narration": "Narración：Tras las puertas de cristal de la estación, espera con un boleto para la fecha acordada. No es un viaje de trabajo. Dos agendas independientes por fin comparten un fin de semana."
+        },
+        "ja": {
+          "intent": "直属の関係が終わり、勤務地が別々になったあと、双方の意思で遠距離恋愛を始める",
+          "narration": "ナレーター：駅のガラス扉の向こうで、彼は二人で決めた日付の切符を手に待っている。出張ではない。別々の予定表に、共に過ごす週末ができた。"
+        },
+        "ko": {
+          "intent": "직속 관계가 끝나고 근무지가 다를 때 서로 동의해 장거리 연애를 시도한다",
+          "narration": "내레이션：역 유리문 밖에서 그는 서로 확인한 날짜의 표를 들고 기다린다. 출장이 아닌 만남이다. 두 개의 독립된 달력에 함께 보내는 주말이 생긴다."
+        },
+        "zh-CN": {
+          "intent": "双方同意异地试行且工作地不同，直属关系解除。",
+          "narration": "旁白：车站玻璃门外，他带着双方确认日期的车票。这不是出差，两份独立的日历终于有了共同的周末。"
+        },
+        "zh-TW": {
+          "intent": "雙方同意異地試行且工作地不同，直屬關係解除。",
+          "narration": "旁白：車站玻璃門外，他帶著雙方確認日期的車票。這不是出差，兩份獨立的行事曆終於有了共同的週末。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "office_ending_C",
+      "flag": "office_c16_C",
+      "localized": {
+        "en-US": {
+          "intent": "Prefer to rebuild trust slowly, without a romantic commitment for now",
+          "narration": "Narrator：After a bookstore event, he leaves a reading list on the table. You can exchange contact details or simply take the list home. Trust does not have to return today."
+        },
+        "es": {
+          "intent": "Preferir recuperar la confianza poco a poco, sin compromiso romántico por ahora",
+          "narration": "Narración：Al terminar una actividad en la librería, deja una lista de lecturas sobre la mesa. Puedes intercambiar tus datos de contacto o llevarte la lista. No hace falta recuperar la confianza hoy."
+        },
+        "ja": {
+          "intent": "今は恋愛の約束をせず、ゆっくり信頼を取り戻したい",
+          "narration": "ナレーター：書店のイベントの後、彼はおすすめの本のリストを机に置く。連絡先を交換しても、リストだけ持ち帰ってもいい。信頼を今日取り戻す必要はない。"
+        },
+        "ko": {
+          "intent": "연애 약속 없이 천천히 신뢰를 다시 쌓는다",
+          "narration": "내레이션：서점 행사 후 추천 도서 목록이 테이블에 놓인다. 연락처를 남길지 책 목록만 가져갈지는 당신이 정한다."
+        },
+        "zh-CN": {
+          "intent": "玩家愿意慢慢重建信任，当前无恋爱承诺。",
+          "narration": "旁白：书店活动结束后，他把推荐书单放在桌边。你可以留下联系方式，也可以带走书单，信任不必今天就恢复。"
+        },
+        "zh-TW": {
+          "intent": "玩家願意慢慢重建信任，當前無戀愛承諾。",
+          "narration": "旁白：書店活動結束後，他把推薦書單放在桌邊。你可以留下聯絡方式，也可以帶走書單，信任不必今天就恢復。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    },
+    {
+      "id": "office_ending_D",
+      "flag": "office_c16_D",
+      "localized": {
+        "en-US": {
+          "intent": "End or decline the personal relationship",
+          "narration": "Narrator：The award notice for your new project credits the entire team accurately. Adrian sends a brief congratulations through an authorized professional channel, without a private invitation. Your name needs no romance to validate it."
+        },
+        "es": {
+          "intent": "Poner fin a la relación personal o rechazarla",
+          "narration": "Narración：El aviso del premio de tu nuevo proyecto reconoce a todo el equipo. Adrian te felicita brevemente por un canal profesional autorizado, sin una invitación privada. Tu nombre no necesita el respaldo del amor."
+        },
+        "ja": {
+          "intent": "個人的な関係を終える、または断る",
+          "narration": "ナレーター：新しい仕事の受賞通知にはチーム全員の名前が正しく記される。Adrianは許可された仕事の連絡先から短い祝福を送り、私的な誘いはしない。あなたの名前に恋愛の証明はいらない。"
+        },
+        "ko": {
+          "intent": "사적인 관계를 끝내거나 거절한다",
+          "narration": "내레이션：새 프로젝트 수상 알림에 팀의 정확한 이름이 적혀 있다. 허락된 공식 채널로 짧은 축하가 전해지고 더 이상의 사적 초대는 없다."
+        },
+        "zh-CN": {
+          "intent": "玩家结束或拒绝私人关系。",
+          "narration": "旁白：新项目的获奖通知列着团队准确的署名。Adrian仅通过获准的正式渠道祝贺，不再提出私人邀约。你自己的名字，不需要爱情证明。"
+        },
+        "zh-TW": {
+          "intent": "玩家結束或拒絕私人關係。",
+          "narration": "旁白：新專案的獲獎通知列著團隊正確的署名。Adrian僅透過獲准的正式管道祝賀，不再提出私人邀約。自己的名字不需要愛情證明。"
+        }
+      },
+      "condition_source": "chapter 16 explicit choice plus director eligibility check",
+      "fallback": "Do not assign a romantic outcome without mutual agreement; ask player to choose again or allow pause."
+    }
+  ]
+}

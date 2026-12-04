@@ -69,16 +69,18 @@ const TRD={/* en → [ja, ko, es]: the UI lines that most often fall back to Eng
  "Character voices":["キャラクターボイス","캐릭터 음성","Voces de personajes"],"Natural":["ナチュラル","자연스러운 목소리","Natural"],"Device":["端末の音声","기기 음성","Del dispositivo"],"Try":["試聴","들어보기","Probar"],
  "Skip":["スキップ","건너뛰기","Omitir"],"Browse":["見て回る","둘러보기","Explorar"],"Taste":["好み","취향","Gustos"],"What happens next is up to you.":["この先は、あなたが演じる。","이다음은 당신이 연기할 차례.","Lo que pasa después depende de ti."],
  "Walk in as yourself":["自分としてこのシーンに入る","나 자신으로 이 장면에 들어가기","Entra como tú"],"Direct it":["演出する","연출하기","Dirígelo"],"Watch the full short first":["先にショートドラマを最後まで見る","먼저 숏드라마 끝까지 보기","Ver primero el corto completo"],
- "Back to the story":["ストーリーに戻る","이야기로 돌아가기","Volver a la historia"],"You did it!":["成功！","성공!","¡Lo lograste!"],"So close…":["あと少し…","아깝다…","Casi…"],"Got it":["OK","확인","Entendido"]};
+ "Back to the story":["ストーリーに戻る","이야기로 돌아가기","Volver a la historia"],"You did it!":["成功！","성공!","¡Lo lograste!"],"So close…":["あと少し…","아깝다…","Casi…"],"Got it":["OK","확인","Entendido"],"MIRU New":["MIRU新作","MIRU 신작","Nuevo en MIRU"],"The Lead":["主人公","주인공","Protagonista"],"Tap to fill in":["タップして入力","눌러서 입력","Toca para completar"]};
 const TR={map:{},q:new Set(),busy:false,lang:null,obs:null,orig:new WeakMap(),fail:0};
 try{["zh","en","ja","ko","es"].forEach(lang=>localStorage.removeItem("miru_tr_"+lang))}catch(_){}
 function trKey(){return "miru_tr_private_v2_"+S.lang}
 function trLoad(){if(TR.lang===S.lang)return;TR.lang=S.lang;TR.map={};try{TR.map=JSON.parse(localStorage.getItem(trKey())||"{}")}catch(_){}
+ /* 2026-11-28 提前翻好的界面文字（tr_ui.json，tools/tr-ui-build.mjs 生成）：先铺进来，页面上直接是目标语言，不用再实时翻 */
+ const U0=window.TR_UI&&window.TR_UI[S.lang];if(U0)Object.keys(U0).forEach(k=>{if(TR.map[k]==null)TR.map[k]=U0[k]});
  const i={ja:0,ko:1,es:2}[S.lang];if(i!=null)Object.keys(TRD).forEach(k=>{TR.map[k]=TRD[k][i]})
  let bad=0;Object.keys(TR.map).forEach(k=>{if(!needsTr(k)||!trFits(TR.map[k])){delete TR.map[k];bad++}});if(bad)trSave()}
 /* a translation must be written in the target language's script */
 function trFits(v){v=String(v||"");const L=S.lang;if(L==="zh")return RX.han.test(v)&&!/[一-鿿][a-z]|[a-z][一-鿿]/.test(v);if(L==="en")return !RX.han.test(v)&&!RX.kana.test(v)&&!RX.hang.test(v);if(L==="ja")return RX.kana.test(v)||RX.han.test(v);if(L==="ko")return RX.hang.test(v);if(L==="es")return !RX.han.test(v);return true}
-function trSave(){try{const keys=Object.keys(TR.map);if(keys.length>6000)keys.slice(0,keys.length-6000).forEach(k=>delete TR.map[k]);localStorage.setItem(trKey(),JSON.stringify(TR.map))}catch(_){}}
+function trSave(){try{const U1=window.TR_UI&&window.TR_UI[S.lang];const keys=Object.keys(TR.map).filter(k=>!(U1&&U1[k]===TR.map[k]));if(keys.length>6000)keys.slice(0,keys.length-6000).forEach(k=>delete TR.map[k]);const keep={};keys.forEach(k=>keep[k]=TR.map[k]);localStorage.setItem(trKey(),JSON.stringify(keep))}catch(_){}}
 const RX={han:/[一-鿿]/,kana:/[぀-ヿ]/,hang:/[가-힯]/,words:/[A-Za-z]{2,}[^\n]*\s+[A-Za-z]{2,}/};
 function needsTr(t){if(!t||t.length<2||t.length>600)return false;if(!/[A-Za-z一-鿿]/.test(t))return false;const L=S.lang;
  if(L==="en")return RX.han.test(t)&&!RX.kana.test(t);
@@ -90,7 +92,16 @@ function needsTr(t){if(!t||t.length<2||t.length>600)return false;if(!/[A-Za-z一
 function trSkip(el){return !el||el.closest&&el.closest("[data-notr],textarea,input,script,style,code,.m.me,.mine,.mb-me,[contenteditable]")}
 function trNode(n){const raw=n.nodeValue,t=raw.trim();if(!t||(TR.me&&TR.me.has(t)))return;const o=TR.orig.get(n);const src=o&&o.tr===raw?o.src:t;
  if(TR.map[src]!=null&&needsTr(src)&&trFits(TR.map[src])){const out=raw.replace(t,TR.map[src]);if(out!==raw){TR.orig.set(n,{src,tr:out});n.nodeValue=out}return}
+ {const alt=trAlt(src);if(alt){const out=raw.replace(t,alt);if(out!==raw){TR.orig.set(n,{src,tr:out});n.nodeValue=out}return}}
  if(needsTr(src))TR.q.add(src)}
+/* 2026-11-28 词表对不上的两种情况也直接用提前翻好的：
+   1) 前面带符号的（「⇧ Import card」→ 按「Import card」查）；
+   2) 带数字的（「0 Story Packs owned」→ 按词表里的「{a} Story Packs owned」套模板，把数字填回去）。 */
+let TPL67=null,TPLL67=null;
+function trTpl(){if(TPLL67===S.lang&&TPL67)return TPL67;TPLL67=S.lang;TPL67=[];const U=window.TR_UI&&window.TR_UI[S.lang];
+ if(U)Object.keys(U).forEach(k=>{if(!/\{\w+\}/.test(k)||k.length>200)return;const keys=[];try{const rx=new RegExp("^"+k.replace(/[.*+?^$()|[\]\\]/g,"\\$&").replace(/\{(\w+)\}/g,(_,nm)=>{keys.push(nm);return "(.+?)"})+"$");TPL67.push([rx,keys,U[k]])}catch(_){}});return TPL67}
+function trAlt(s){try{if(!needsTr(s))return null;const m=s.match(/^([^A-Za-z一-鿿]+)([\s\S]+)$/);if(m&&TR.map[m[2]]!=null&&trFits(TR.map[m[2]]))return m[1]+TR.map[m[2]];
+ for(const [rx,keys,dst] of trTpl()){const mm=s.match(rx);if(mm&&trFits(dst)){let o=dst;keys.forEach((k,i)=>{o=o.split("{"+k+"}").join(mm[i+1])});return o}}}catch(_){}return null}
 function trAttr(el,a){const v=el.getAttribute(a);if(!v)return;const o=el["__tro_"+a]||v;if(TR.map[o]!=null&&needsTr(o)&&trFits(TR.map[o])){el["__tro_"+a]=o;el.setAttribute(a,TR.map[o])}else if(needsTr(o))TR.q.add(o)}
 function meTexts(){const th=S.threads&&S.threads[curT];const set=new Set();if(th)(th.msgs||[]).forEach(m=>{if(m.who==="me"&&m.txt)set.add(String(m.txt).trim())});return set}
 function trScan(root){trLoad();TR.me=meTexts();const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>trSkip(n.parentElement)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -110,3 +121,4 @@ const _toast67=toast;toast=function(msg){try{trLoad();const s=String(msg||"");if
 /* language switches: restore originals, then localize again */
 let LANG67=S.lang;setInterval(()=>{if(S.lang!==LANG67){LANG67=S.lang;trRestore();TR.lang=null;setTimeout(()=>trScan(),200)}},700);
 if(document.body)trStart();else document.addEventListener("DOMContentLoaded",trStart);
+(function(){try{if(typeof fetch!=="function")return;fetch("/tr_ui.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!=="object")return;window.TR_UI=j;TR.lang=null;if(S.lang!=="zh")setTimeout(()=>{try{trScan()}catch(_){}},0)}).catch(()=>{})}catch(_){}})();

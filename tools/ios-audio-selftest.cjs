@@ -12,18 +12,30 @@ const VOICE = /\/voice\/|\/voice-zh\//;
 const ROOTS = ['art', 'audio', 'scripts'];
 
 function shippedAudio() {
-  const found = [];
+  // 工作区可能是不含媒体的 sparse 检出（iOS 打包工作树就是这样），所以取「磁盘 + git 索引」的并集：
+  // 索引里跟踪的音轨同样会进候选包，不能因为没物化就漏记。
+  const found = new Set();
   const walk = rel => {
     let entries;
     try { entries = fs.readdirSync(path.join(root, rel), { withFileTypes: true }); } catch (e) { if (e.code === 'ENOENT') return; throw e; }
     for (const entry of entries) {
       const next = rel + '/' + entry.name;
       if (entry.isDirectory()) { if (entry.name !== 'node_modules') walk(next); }
-      else if (AUDIO.test(entry.name) && !VOICE.test('/' + next)) found.push(next);
+      else if (AUDIO.test(entry.name) && !VOICE.test('/' + next)) found.add(next);
     }
   };
   ROOTS.forEach(walk);
-  return found.sort();
+  let index = '';
+  try { index = execFileSync('git', ['ls-files', '-z', '--', ...ROOTS], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); } catch (_) {}
+  for (const rel of index.split('\0')) if (rel && AUDIO.test(rel) && !VOICE.test('/' + rel)) found.add(rel);
+  return [...found].sort();
+}
+
+function readAsset(rel) {
+  const file = path.join(root, rel);
+  if (fs.existsSync(file)) return fs.readFileSync(file);
+  // sparse 检出：从索引里取同一份内容，保证哈希仍然可比。
+  return execFileSync('git', ['cat-file', 'blob', ':' + rel], { cwd: root, maxBuffer: 64 * 1024 * 1024 });
 }
 
 let pass = 0, fail = 0;
@@ -52,7 +64,7 @@ check('ledger hashes and sizes match the files that will be packaged', () => {
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   for (const asset of ledger.assets) {
     assert(!asset.path.includes('..') && !path.isAbsolute(asset.path), asset.path);
-    const data = fs.readFileSync(path.join(root, asset.path));
+    const data = readAsset(asset.path);
     assert.equal(crypto.createHash('sha256').update(data).digest('hex'), asset.sha256, asset.path);
     assert.equal(data.length, asset.bytes, asset.path);
     assert(['bgm', 'fx'].includes(asset.kind), asset.path);

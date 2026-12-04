@@ -22,6 +22,8 @@ const suites = [
   ['legacy-photo-selftest.mjs', ['tools/legacy-photo-selftest.mjs'], true],
   ['experience-selftest.cjs', ['tools/experience-selftest.cjs'], true],
   ['swipe-selftest.mjs', ['tools/swipe-selftest.mjs'], true],
+  /* 阅读节奏：按阅读时长放行 / 点按优先 / 朗读尾音 / 翻记录不抢 / 长文分页 / 并块封顶 */
+  ['reading-pace-selftest.cjs', ['tools/reading-pace-selftest.cjs'], true],
   ['ledger-selftest.mjs', ['tools/ledger-selftest.mjs'], true],
   ['iap-selftest.mjs', ['tools/iap-selftest.mjs', 'api/_iap.js', 'api/wallet.js'], true],
   ['events-selftest.mjs', ['tools/events-selftest.mjs', 'index.html'], true],
@@ -37,6 +39,8 @@ const suites = [
   ['regression-25.mjs', ['tools/regression-25.mjs'], true],
   ['rev-selftest.mjs', ['tools/rev-selftest.mjs'], true],
   ['plan-valid-selftest.mjs', ['tools/plan-valid-selftest.mjs'], true],
+  /* 剧本文件包：槽位提取 / 素材表 / 人物卡 / 规范 v2 的结构硬规则 */
+  ['package-qa-selftest.mjs', ['tools/package-qa-selftest.mjs'], true],
   ['replyguard-selftest.mjs', ['tools/replyguard-selftest.mjs'], true],
   /* 剧本解析只剩一张表：层表 / 顺序 / 无猴子补丁 / 兼容门（--selftest 五臂，含四枚变异） */
   ['parse-registry-check.mjs', ['tools/parse-registry-check.mjs'], true],

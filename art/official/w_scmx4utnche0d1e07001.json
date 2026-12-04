@@ -1,0 +1,285 @@
+{
+  "cover_road": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+  "char_ivy": "/art/official/dont-pick-my-next-stop-v1/char_ivy.png",
+  "char_noah": "/art/official/dont-pick-my-next-stop-v1/char_noah.png",
+  "char_mateo": "/art/official/dont-pick-my-next-stop-v1/char_mateo.png",
+  "char_jasper": "/art/official/dont-pick-my-next-stop-v1/char_jasper.png",
+  "char_silas": "/art/official/dont-pick-my-next-stop-v1/char_silas.png",
+  "char_julien": "/art/official/dont-pick-my-next-stop-v1/char_julien.png",
+  "char_ada": "/art/official/dont-pick-my-next-stop-v1/char_ada.png",
+  "bg_road_c01s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s01.jpg",
+  "bg_road_c01s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s02.jpg",
+  "bg_road_c01s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c01s03.jpg",
+  "bg_road_c02s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s01.jpg",
+  "bg_road_c02s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s02.jpg",
+  "bg_road_c02s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c02s03.jpg",
+  "hl_road_02": "/art/official/dont-pick-my-next-stop-v1/hl_road_02.jpg",
+  "bg_road_c03s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s01.jpg",
+  "bg_road_c03s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s02.jpg",
+  "bg_road_c03s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c03s03.jpg",
+  "bg_road_c04s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s01.jpg",
+  "bg_road_c04s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s02.jpg",
+  "bg_road_c04s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c04s03.jpg",
+  "hl_road_04": "/art/official/dont-pick-my-next-stop-v1/hl_road_04.jpg",
+  "bg_road_c05s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s01.jpg",
+  "bg_road_c05s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s02.jpg",
+  "bg_road_c05s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c05s03.jpg",
+  "bg_road_c06s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s01.jpg",
+  "bg_road_c06s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s02.jpg",
+  "bg_road_c06s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c06s03.jpg",
+  "bg_road_c07s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s01.jpg",
+  "bg_road_c07s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s02.jpg",
+  "bg_road_c07s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c07s03.jpg",
+  "bg_road_c08s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s01.jpg",
+  "bg_road_c08s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s02.jpg",
+  "bg_road_c08s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c08s03.jpg",
+  "hl_road_08": "/art/official/dont-pick-my-next-stop-v1/hl_road_08.jpg",
+  "bg_road_c09s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s01.jpg",
+  "bg_road_c09s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s02.jpg",
+  "bg_road_c09s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c09s03.jpg",
+  "bg_road_c10s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s01.jpg",
+  "bg_road_c10s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s02.jpg",
+  "bg_road_c10s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c10s03.jpg",
+  "hl_road_10": "/art/official/dont-pick-my-next-stop-v1/hl_road_10.jpg",
+  "bg_road_c11s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s01.jpg",
+  "bg_road_c11s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s02.jpg",
+  "bg_road_c11s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c11s03.jpg",
+  "bg_road_c12s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s01.jpg",
+  "bg_road_c12s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s02.jpg",
+  "bg_road_c12s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c12s03.jpg",
+  "hl_road_12": "/art/official/dont-pick-my-next-stop-v1/hl_road_12.jpg",
+  "bg_road_c13s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s01.jpg",
+  "bg_road_c13s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s02.jpg",
+  "bg_road_c13s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c13s03.jpg",
+  "bg_road_c14s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s01.jpg",
+  "bg_road_c14s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s02.jpg",
+  "bg_road_c14s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c14s03.jpg",
+  "hl_road_14": "/art/official/dont-pick-my-next-stop-v1/hl_road_14.jpg",
+  "bg_road_c15s01": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s01.jpg",
+  "bg_road_c15s02": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s02.jpg",
+  "bg_road_c15s03": "/art/official/dont-pick-my-next-stop-v1/bg_road_c15s03.jpg",
+  "hl_road_15": "/art/official/dont-pick-my-next-stop-v1/hl_road_15.jpg",
+  "ending_road_noah": "/art/official/dont-pick-my-next-stop-v1/ending_road_noah.jpg",
+  "ending_road_mateo": "/art/official/dont-pick-my-next-stop-v1/ending_road_mateo.jpg",
+  "ending_road_jasper": "/art/official/dont-pick-my-next-stop-v1/ending_road_jasper.jpg",
+  "ending_road_silas": "/art/official/dont-pick-my-next-stop-v1/ending_road_silas.jpg",
+  "ending_road_julien": "/art/official/dont-pick-my-next-stop-v1/ending_road_julien.jpg",
+  "ending_road_open": "/art/official/dont-pick-my-next-stop-v1/ending_road_open.jpg",
+  "ending_road_solo": "/art/official/dont-pick-my-next-stop-v1/ending_road_solo.jpg",
+  "prop_road_01": "/art/official/dont-pick-my-next-stop-v1/prop_road_01.png",
+  "prop_road_02": "/art/official/dont-pick-my-next-stop-v1/prop_road_02.png",
+  "prop_road_03": "/art/official/dont-pick-my-next-stop-v1/prop_road_03.png",
+  "prop_road_04": "/art/official/dont-pick-my-next-stop-v1/prop_road_04.png",
+  "prop_road_05": "/art/official/dont-pick-my-next-stop-v1/prop_road_05.png",
+  "prop_road_06": "/art/official/dont-pick-my-next-stop-v1/prop_road_06.png",
+  "cover": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+  "poster": "/art/official/dont-pick-my-next-stop-v1/cover_road.png",
+  "native_v2": true,
+  "leads": [
+    "诺亚",
+    "马特奥",
+    "贾斯珀",
+    "西拉斯",
+    "朱利安"
+  ],
+  "scene_present": {
+    "bg_road_c01s03": [
+      "诺亚"
+    ],
+    "bg_road_c01s02": [
+      "诺亚"
+    ],
+    "bg_road_c01s01": [
+      "诺亚"
+    ],
+    "bg_road_c02s03": [
+      "艾达"
+    ],
+    "bg_road_c02s02": [
+      "诺亚"
+    ],
+    "bg_road_c02s01": [
+      "诺亚"
+    ],
+    "bg_road_c03s03": [
+      "马特奥"
+    ],
+    "bg_road_c03s02": [
+      "马特奥"
+    ],
+    "bg_road_c03s01": [
+      "马特奥"
+    ],
+    "bg_road_c04s03": [
+      "马特奥"
+    ],
+    "bg_road_c04s02": [
+      "马特奥"
+    ],
+    "bg_road_c04s01": [
+      "马特奥"
+    ],
+    "bg_road_c05s03": [
+      "贾斯珀"
+    ],
+    "bg_road_c05s02": [
+      "贾斯珀"
+    ],
+    "bg_road_c05s01": [
+      "贾斯珀"
+    ],
+    "bg_road_c06s03": [
+      "贾斯珀"
+    ],
+    "bg_road_c06s02": [
+      "贾斯珀"
+    ],
+    "bg_road_c06s01": [
+      "马特奥",
+      "贾斯珀"
+    ],
+    "bg_road_c07s03": [
+      "西拉斯"
+    ],
+    "bg_road_c07s02": [
+      "西拉斯"
+    ],
+    "bg_road_c07s01": [
+      "西拉斯"
+    ],
+    "bg_road_c08s03": [
+      "诺亚"
+    ],
+    "bg_road_c08s02": [
+      "西拉斯"
+    ],
+    "bg_road_c08s01": [
+      "诺亚",
+      "西拉斯"
+    ],
+    "bg_road_c09s03": [
+      "朱利安"
+    ],
+    "bg_road_c09s02": [
+      "朱利安"
+    ],
+    "bg_road_c09s01": [
+      "朱利安"
+    ],
+    "bg_road_c10s03": [
+      "朱利安"
+    ],
+    "bg_road_c10s02": [
+      "马特奥"
+    ],
+    "bg_road_c10s01": [
+      "马特奥",
+      "朱利安"
+    ],
+    "bg_road_c11s03": [
+      "诺亚",
+      "马特奥",
+      "贾斯珀",
+      "西拉斯",
+      "朱利安"
+    ],
+    "bg_road_c11s02": [
+      "西拉斯",
+      "朱利安"
+    ],
+    "bg_road_c11s01": [
+      "诺亚",
+      "马特奥",
+      "贾斯珀"
+    ],
+    "bg_road_c12s03": [
+      "朱利安"
+    ],
+    "bg_road_c12s02": [
+      "马特奥",
+      "贾斯珀"
+    ],
+    "bg_road_c12s01": [
+      "诺亚",
+      "西拉斯"
+    ],
+    "bg_road_c13s03": [
+      "西拉斯",
+      "朱利安"
+    ],
+    "bg_road_c13s02": [
+      "马特奥",
+      "贾斯珀"
+    ],
+    "bg_road_c13s01": [
+      "诺亚",
+      "艾达"
+    ],
+    "bg_road_c14s03": [
+      "诺亚",
+      "马特奥",
+      "贾斯珀",
+      "西拉斯",
+      "朱利安"
+    ],
+    "bg_road_c14s02": [
+      "贾斯珀",
+      "艾达"
+    ],
+    "bg_road_c14s01": [
+      "艾达"
+    ],
+    "bg_road_c15s03": [
+      "艾达"
+    ],
+    "bg_road_c15s02": [
+      "诺亚",
+      "马特奥",
+      "贾斯珀",
+      "西拉斯",
+      "朱利安"
+    ],
+    "bg_road_c15s01": [
+      "艾达"
+    ]
+  },
+  "endings": {
+    "A": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "B": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "C": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "D": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    },
+    "E": {
+      "t": {
+        "zh": "这一程完成，未来由你继续",
+        "en": "A Chapter Ends, Your Life Continues"
+      }
+    }
+  },
+  "char_诺亚": "/art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg",
+  "char_马特奥": "/art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg",
+  "char_贾斯珀": "/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
+  "char_西拉斯": "/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
+  "char_朱利安": "/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
+  "char_艾达": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg",
+  "vid_open": "/video/dont-pick-my-next-stop-v1/trailer-9b2cdd647522.mp4"
+}

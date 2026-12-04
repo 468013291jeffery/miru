@@ -54,3 +54,34 @@ assert(build.includes('app151_onlyme.js'),'Missing ONLY ME runtime');
 execFileSync(process.execPath,['tools/only-me-selftest.cjs'],{cwd:root,stdio:'inherit'});
 
 execFileSync(process.execPath,['tools/hockey-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/fantasy-v6-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/dream-v2-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/moonlit-v2-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/dangerous-v2-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/three-story-copy-selftest.cjs'],{cwd:root,stdio:'inherit'});
+
+for (const name of ['song-selftest.cjs','song-parse-selftest.cjs','song-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+for(const name of ['bride-state-selftest.cjs','bride-parse-selftest.cjs','bride-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+for(const name of ['ashes-parse-selftest.cjs','ashes-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,['tools/three-stories-v22-selftest.cjs'],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['content/official/miru-three-stories-v2-2/acceptance/multilingual-runtime.cjs'],{cwd:root,stdio:'inherit'});
+
+for(const name of ['night-parse-selftest.cjs','night-flow-selftest.cjs']) execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+
+execFileSync(process.execPath,["tools/rescue-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
+
+execFileSync(process.execPath,["tools/journey-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
+
+execFileSync(process.execPath,["tools/crowns-parse-selftest.cjs"],{cwd:root,stdio:"inherit"});
+// Urban Secrets: real parser/locale merges, frozen-clock identities and scoped controls.
+for(const name of ['urban-bindings-selftest.cjs','urban-games-selftest.cjs','urban-multilingual-runtime.cjs'])execFileSync(process.execPath,['tools/'+name],{cwd:root,stdio:'inherit'});
+execFileSync(process.execPath,['tools/urban-multilingual-runtime.cjs'],{cwd:root,stdio:'inherit',env:{...process.env,MIRU_TEST_FROZEN_CLOCK:'1'}});
+execFileSync('python3',['tools/urban-delivery-selftest.py'],{cwd:root,stdio:'inherit'});

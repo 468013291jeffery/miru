@@ -1,13 +1,17 @@
 # 构建 Google Play 上传用的 .aab（2026-11-05）
 # 触发：手动（Actions → Android App → Run workflow），或 android/ 目录有改动时自动跑。
 # 需要的 secret：ANDROID_KEYSTORE_BASE64 / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD（ANDROID_KEYSTORE_PASSWORD 可选，不填就用 KEY_PASSWORD）
+# 广告（可选）：APPLOVIN_SDK_KEY / APPLOVIN_REWARDED_ID / APPLOVIN_APPOPEN_ID —— 不填就构建一个没有广告的版本
 # 跑完在这次运行的页面底部下载 miru-release-aab，里面的 app-release.aab 就是传到 Play Console 的文件。
+# builds 分支里还有 miru.apk：可以直接安装的安卓包（Play 上线前给用户侧载）。
 name: Android App
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths: ['android/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -36,8 +40,26 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || secrets.ANDROID_KEY_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: gradle :app:bundleRelease --stacktrace
+          APPLOVIN_SDK_KEY: ${{ secrets.APPLOVIN_SDK_KEY }}
+          APPLOVIN_REWARDED_ID: ${{ secrets.APPLOVIN_REWARDED_ID }}
+          APPLOVIN_APPOPEN_ID: ${{ secrets.APPLOVIN_APPOPEN_ID }}
+          APTOIDE_PUBLIC_KEY: ${{ secrets.APTOIDE_PUBLIC_KEY }}
+        # 2026-11-28 两个渠道包：play（.aab + miru.apk，上传 Google Play）和 aptoide（miru-aptoide.apk，上传 Aptoide / APKPure 等）
+        run: gradle :app:bundlePlayRelease :app:assemblePlayRelease :app:assembleAptoideRelease :app:assembleUptodownRelease --stacktrace
       - uses: actions/upload-artifact@v5
         with:
           name: miru-release-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
+          path: android/app/build/outputs/bundle/playRelease/app-play-release.aab
+      # 同一个 .aab 再推到 builds 分支（只放这一个文件，强制覆盖），这样能用固定地址直接取到文件上传 Play Console，不用解压 artifact
+      - name: Publish AAB to builds branch
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab "$RUNNER_TEMP/out/app-release.aab"
+          # 2026-11-26 同时出一个直接安装用的 APK（Play 上线前给用户侧载；和 .aab 同一个签名）
+          APK=$(ls android/app/build/outputs/apk/play/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK" ] && cp "$APK" "$RUNNER_TEMP/out/miru.apk" || echo "::warning::没有找到签名的 APK"
+          # Aptoide 渠道包（用 Aptoide 结算，上传 Aptoide；同一个签名）
+          APK2=$(ls android/app/build/outputs/apk/aptoide/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK2" ] && cp "$APK2" "$RUNNER_TEMP/out/miru-aptoide.apk" || echo "::warning::没有找到 Aptoide 渠道包"
+          APK3=$(ls android/app/build/outputs/apk/uptodown/release/*.apk 2>/dev/null | grep -v unsigned | head -1); [ -n "$APK3" ] && cp "$APK3" "$RUNNER_TEMP/out/miru-uptodown.apk" || echo "::warning::没有找到 Uptodown 渠道包"
+          echo "versionCode ${{ github.run_number }}" > "$RUNNER_TEMP/out/VERSION.txt"
+          cd "$RUNNER_TEMP/out" && git init -q && git checkout -q -b builds && git add . \
+            && git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' commit -qm "aab build ${{ github.run_number }}" \
+            && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" builds

@@ -1,0 +1,478 @@
+{
+  "work.title": {
+    "en": "The Crown’s Last Oath",
+    "ja": "王冠の最後の誓い",
+    "ko": "왕관의 마지막 맹세",
+    "zh-Hant": "王冠的最後誓言",
+    "es": "El último juramento de la corona"
+  },
+  "work.tagline": {
+    "en": "Every oath has a cost. Who should bear it?",
+    "ja": "誓いには代償がある。誰が背負うべきなのか。",
+    "ko": "모든 맹세에는 대가가 따른다. 누가 짊어져야 할까?",
+    "zh-Hant": "每一份誓言都有代價。誰該承擔？",
+    "es": "Todo juramento tiene un precio. ¿Quién debe pagarlo?"
+  },
+  "work.intro": {
+    "en": "You are a royal oath recorder in a kingdom bound by magic. When Crown Prince Caelan refuses to kneel at his coronation, your expertise draws you into a struggle over who bears the Crown’s price.",
+    "ja": "あなたは誓約魔法に結ばれた王国の王室誓約記録官。戴冠式で王太子ケイランがひざまずくことを拒み、王冠の代償をめぐる争いに巻き込まれる。",
+    "ko": "당신은 맹세 마법으로 유지되는 왕국의 왕실 맹세 기록관이다. 왕세자 케일런이 대관식에서 무릎 꿇기를 거부하면서 왕관의 대가를 둘러싼 싸움에 휘말린다.",
+    "zh-Hant": "你是誓約魔法維繫的王國中一名皇家誓約記錄員。王儲凱蘭拒絕在加冕典禮下跪，你的專業讓你捲入王冠代價由誰承擔的權力鬥爭。",
+    "es": "Eres la escribana real de juramentos de un reino unido por la magia. Cuando el príncipe heredero Caelan se niega a arrodillarse en su coronación, tu pericia te arrastra a una lucha por quién soportará el precio de la corona."
+  },
+  "ui.start": {
+    "en": "Start",
+    "ja": "はじめる",
+    "ko": "시작",
+    "zh-Hant": "開始",
+    "es": "Empezar"
+  },
+  "ui.continue": {
+    "en": "Continue",
+    "ja": "続ける",
+    "ko": "계속하기",
+    "zh-Hant": "繼續",
+    "es": "Continuar"
+  },
+  "ui.language": {
+    "en": "Language",
+    "ja": "言語",
+    "ko": "언어",
+    "zh-Hant": "語言",
+    "es": "Idioma"
+  },
+  "ui.input": {
+    "en": "Say or do something…",
+    "ja": "話す・行動する…",
+    "ko": "말하거나 행동해 보세요…",
+    "zh-Hant": "輸入想說的話或行動…",
+    "es": "Di o haz algo…"
+  },
+  "ui.send": {
+    "en": "Send",
+    "ja": "送信",
+    "ko": "보내기",
+    "zh-Hant": "送出",
+    "es": "Enviar"
+  },
+  "ui.goal": {
+    "en": "Chapter objective",
+    "ja": "章の目標",
+    "ko": "챕터 목표",
+    "zh-Hant": "章節目標",
+    "es": "Objetivo del capítulo"
+  },
+  "ui.next": {
+    "en": "Next chapter",
+    "ja": "次の章",
+    "ko": "다음 챕터",
+    "zh-Hant": "下一章",
+    "es": "Capítulo siguiente"
+  },
+  "ui.skip": {
+    "en": "Skip",
+    "ja": "スキップ",
+    "ko": "건너뛰기",
+    "zh-Hant": "略過",
+    "es": "Omitir"
+  },
+  "ui.decline": {
+    "en": "Decline",
+    "ja": "断る",
+    "ko": "거절하기",
+    "zh-Hant": "拒絕",
+    "es": "Rechazar"
+  },
+  "ui.retry": {
+    "en": "Try again",
+    "ja": "もう一度試す",
+    "ko": "다시 시도",
+    "zh-Hant": "再試一次",
+    "es": "Reintentar"
+  },
+  "ui.save": {
+    "en": "Save",
+    "ja": "セーブ",
+    "ko": "저장",
+    "zh-Hant": "儲存",
+    "es": "Guardar"
+  },
+  "ui.load": {
+    "en": "Load",
+    "ja": "ロード",
+    "ko": "불러오기",
+    "zh-Hant": "讀取",
+    "es": "Cargar"
+  },
+  "ui.gallery": {
+    "en": "Gallery",
+    "ja": "ギャラリー",
+    "ko": "갤러리",
+    "zh-Hant": "圖庫",
+    "es": "Galería"
+  },
+  "ui.game": {
+    "en": "Minigame",
+    "ja": "ミニゲーム",
+    "ko": "미니게임",
+    "zh-Hant": "小遊戲",
+    "es": "Minijuego"
+  },
+  "ui.win": {
+    "en": "Success",
+    "ja": "成功",
+    "ko": "성공",
+    "zh-Hant": "成功",
+    "es": "Éxito"
+  },
+  "ui.loss": {
+    "en": "Try another approach",
+    "ja": "別の方法を試す",
+    "ko": "다른 방법을 시도하세요",
+    "zh-Hant": "試試其他方法",
+    "es": "Prueba otra estrategia"
+  },
+  "ui.ending": {
+    "en": "Ending",
+    "ja": "エンディング",
+    "ko": "엔딩",
+    "zh-Hant": "結局",
+    "es": "Final"
+  },
+  "ui.back": {
+    "en": "Back",
+    "ja": "戻る",
+    "ko": "뒤로",
+    "zh-Hant": "返回",
+    "es": "Volver"
+  },
+  "ui.error": {
+    "en": "Text unavailable. Try again.",
+    "ja": "テキストを表示できません。再試行してください。",
+    "ko": "텍스트를 표시할 수 없습니다. 다시 시도하세요.",
+    "zh-Hant": "暫時無法顯示文字，請再試一次。",
+    "es": "No se puede mostrar el texto. Inténtalo de nuevo."
+  },
+  "CH_01": {
+    "en": "Before the Crown (1/2)",
+    "ja": "王冠の前で (1/2)",
+    "ko": "왕관 앞에서 (1/2)",
+    "zh-Hant": "王冠之前 (1/2)",
+    "es": "Ante la corona (1/2)"
+  },
+  "CH_02": {
+    "en": "Before the Crown (2/2)",
+    "ja": "王冠の前で (2/2)",
+    "ko": "왕관 앞에서 (2/2)",
+    "zh-Hant": "王冠之前 (2/2)",
+    "es": "Ante la corona (2/2)"
+  },
+  "CH_03": {
+    "en": "The Erased Name (1/2)",
+    "ja": "消された名前 (1/2)",
+    "ko": "지워진 이름 (1/2)",
+    "zh-Hant": "被刪掉的名字 (1/2)",
+    "es": "El nombre borrado (1/2)"
+  },
+  "CH_04": {
+    "en": "The Erased Name (2/2)",
+    "ja": "消された名前 (2/2)",
+    "ko": "지워진 이름 (2/2)",
+    "zh-Hant": "被刪掉的名字 (2/2)",
+    "es": "El nombre borrado (2/2)"
+  },
+  "CH_05": {
+    "en": "The Clock Tower’s Secret (1/2)",
+    "ja": "時計塔の秘密 (1/2)",
+    "ko": "시계탑의 비밀 (1/2)",
+    "zh-Hant": "鐘樓的秘密 (1/2)",
+    "es": "El secreto de la torre del reloj (1/2)"
+  },
+  "CH_06": {
+    "en": "The Clock Tower’s Secret (2/2)",
+    "ja": "時計塔の秘密 (2/2)",
+    "ko": "시계탑의 비밀 (2/2)",
+    "zh-Hant": "鐘樓的秘密 (2/2)",
+    "es": "El secreto de la torre del reloj (2/2)"
+  },
+  "CH_07": {
+    "en": "The First Oath (1/2)",
+    "ja": "最初の誓い (1/2)",
+    "ko": "첫 번째 맹세 (1/2)",
+    "zh-Hant": "第一份誓言 (1/2)",
+    "es": "El primer juramento (1/2)"
+  },
+  "CH_08": {
+    "en": "The First Oath (2/2)",
+    "ja": "最初の誓い (2/2)",
+    "ko": "첫 번째 맹세 (2/2)",
+    "zh-Hant": "第一份誓言 (2/2)",
+    "es": "El primer juramento (2/2)"
+  },
+  "CH_09": {
+    "en": "Letters from the Territories (1/2)",
+    "ja": "諸領からの手紙 (1/2)",
+    "ko": "영지에서 온 편지 (1/2)",
+    "zh-Hant": "領地來信 (1/2)",
+    "es": "Cartas de los territorios (1/2)"
+  },
+  "CH_10": {
+    "en": "Letters from the Territories (2/2)",
+    "ja": "諸領からの手紙 (2/2)",
+    "ko": "영지에서 온 편지 (2/2)",
+    "zh-Hant": "領地來信 (2/2)",
+    "es": "Cartas de los territorios (2/2)"
+  },
+  "CH_11": {
+    "en": "The Western Oath (1/2)",
+    "ja": "西境の古い誓い (1/2)",
+    "ko": "서부의 옛 맹세 (1/2)",
+    "zh-Hant": "西境的古誓 (1/2)",
+    "es": "El antiguo juramento del oeste (1/2)"
+  },
+  "CH_12": {
+    "en": "The Western Oath (2/2)",
+    "ja": "西境の古い誓い (2/2)",
+    "ko": "서부의 옛 맹세 (2/2)",
+    "zh-Hant": "西境的古誓 (2/2)",
+    "es": "El antiguo juramento del oeste (2/2)"
+  },
+  "CH_13": {
+    "en": "Secrets of the Ritual Circle (1/2)",
+    "ja": "魔法陣の研究 (1/2)",
+    "ko": "마법진의 비밀 연구 (1/2)",
+    "zh-Hant": "法陣秘研 (1/2)",
+    "es": "Los secretos del círculo ritual (1/2)"
+  },
+  "CH_14": {
+    "en": "Secrets of the Ritual Circle (2/2)",
+    "ja": "魔法陣の研究 (2/2)",
+    "ko": "마법진의 비밀 연구 (2/2)",
+    "zh-Hant": "法陣秘研 (2/2)",
+    "es": "Los secretos del círculo ritual (2/2)"
+  },
+  "CH_15": {
+    "en": "Revisions in the Cellar",
+    "ja": "地下室の改訂記録",
+    "ko": "지하실의 개정 기록",
+    "zh-Hant": "地窖裡的修訂紀錄",
+    "es": "Las reformas en el sótano"
+  },
+  "CH_16": {
+    "en": "The Crown’s Scales",
+    "ja": "王冠の天秤",
+    "ko": "왕관의 저울",
+    "zh-Hant": "王冠天秤",
+    "es": "La balanza de la corona"
+  },
+  "CH_17": {
+    "en": "The New Oath",
+    "ja": "新たな誓いの儀式",
+    "ko": "새 맹세의 의식",
+    "zh-Hant": "新誓之儀",
+    "es": "El rito del nuevo juramento"
+  },
+  "CH_18": {
+    "en": "Epilogue: Crown and Four Lands",
+    "ja": "終章：王冠と四つの領地",
+    "ko": "에필로그: 왕관과 네 영지",
+    "zh-Hant": "尾聲：王冠與四方",
+    "es": "Epílogo: La corona y los cuatro territorios"
+  },
+  "CHAR_001": {
+    "en": "Caelan Vier",
+    "ja": "ケイラン・ヴィア",
+    "ko": "케일런 비어",
+    "zh-Hant": "凱蘭・維爾",
+    "es": "Caelan Vier"
+  },
+  "CHAR_002": {
+    "en": "Rowan",
+    "ja": "ローワン",
+    "ko": "로언",
+    "zh-Hant": "羅溫",
+    "es": "Rowan"
+  },
+  "CHAR_003": {
+    "en": "Elira",
+    "ja": "エリラ",
+    "ko": "엘리라",
+    "zh-Hant": "埃莉拉",
+    "es": "Elira"
+  },
+  "CHAR_004": {
+    "en": "Marek",
+    "ja": "マレク",
+    "ko": "마레크",
+    "zh-Hant": "馬雷克",
+    "es": "Marek"
+  },
+  "CHAR_005": {
+    "en": "Master of Ceremonies",
+    "ja": "典礼官",
+    "ko": "의전관",
+    "zh-Hant": "禮官",
+    "es": "Maestro de ceremonias"
+  },
+  "CHAR_006": {
+    "en": "Archivist",
+    "ja": "文書管理官",
+    "ko": "기록 보관관",
+    "zh-Hant": "檔案管理員",
+    "es": "Archivero"
+  },
+  "CHAR_007": {
+    "en": "Western Elder",
+    "ja": "西境の長老",
+    "ko": "서부의 원로",
+    "zh-Hant": "西境長老",
+    "es": "Anciano del oeste"
+  },
+  "CHAR_008": {
+    "en": "Prince Leon",
+    "ja": "レオン王子",
+    "ko": "레온 왕자",
+    "zh-Hant": "萊昂王子",
+    "es": "Príncipe Leon"
+  },
+  "player": {
+    "en": "Royal oath recorder",
+    "ja": "王室誓約記録官",
+    "ko": "왕실 맹세 기록관",
+    "zh-Hant": "皇家誓約記錄員",
+    "es": "Escribana real de juramentos"
+  },
+  "term.kingdom": {
+    "en": "Aelindor",
+    "ja": "エイリンドル",
+    "ko": "에일린도르",
+    "zh-Hant": "艾林多",
+    "es": "Aelindor"
+  },
+  "term.recorder": {
+    "en": "Royal oath recorder",
+    "ja": "王室誓約記録官",
+    "ko": "왕실 맹세 기록관",
+    "zh-Hant": "皇家誓約記錄員",
+    "es": "Escribana real de juramentos"
+  },
+  "term.bearer": {
+    "en": "Oathbearer",
+    "ja": "誓約の担い手",
+    "ko": "맹세 부담자",
+    "zh-Hant": "承誓者",
+    "es": "Portador del juramento"
+  },
+  "term.cost": {
+    "en": "Magical cost",
+    "ja": "魔法の代償",
+    "ko": "마법의 대가",
+    "zh-Hant": "魔法代價",
+    "es": "Precio de la magia"
+  },
+  "term.circle": {
+    "en": "Ritual circle",
+    "ja": "魔法陣",
+    "ko": "마법진",
+    "zh-Hant": "法陣",
+    "es": "Círculo ritual"
+  },
+  "term.regent": {
+    "en": "Regency adviser",
+    "ja": "摂政顧問",
+    "ko": "섭정 고문",
+    "zh-Hant": "攝政顧問",
+    "es": "Consejero de la regencia"
+  },
+  "term.council": {
+    "en": "People’s council",
+    "ja": "民衆議会",
+    "ko": "민중 의회",
+    "zh-Hant": "平民議會",
+    "es": "Consejo popular"
+  },
+  "term.scales": {
+    "en": "Scales of the Crown",
+    "ja": "王冠の天秤",
+    "ko": "왕관의 저울",
+    "zh-Hant": "王冠天秤",
+    "es": "Balanza de la corona"
+  },
+  "reform": {
+    "en": "A New Oath, Shared Rule",
+    "ja": "新たな誓いと共治",
+    "ko": "새 맹세와 공동 통치",
+    "zh-Hant": "新誓共治",
+    "es": "Nuevo juramento, gobierno compartido"
+  },
+  "stalemate": {
+    "en": "Unresolved",
+    "ja": "未決着",
+    "ko": "미해결",
+    "zh-Hant": "懸而未決",
+    "es": "Sin resolver"
+  },
+  "silent": {
+    "en": "Rule of Silence",
+    "ja": "沈黙の統治",
+    "ko": "침묵의 통치",
+    "zh-Hant": "沉寂之治",
+    "es": "El gobierno del silencio"
+  },
+  "iron": {
+    "en": "Iron Regency",
+    "ja": "鉄腕の摂政",
+    "ko": "철권 섭정",
+    "zh-Hant": "鐵腕攝政",
+    "es": "Regencia de hierro"
+  },
+  "bond_friend": {
+    "en": "Alliance",
+    "ja": "同盟",
+    "ko": "동맹",
+    "zh-Hant": "友誼同盟",
+    "es": "Alianza"
+  },
+  "bond_romance": {
+    "en": "Together",
+    "ja": "共に歩む誓い",
+    "ko": "함께하는 맹세",
+    "zh-Hant": "浪漫相守",
+    "es": "Juntos"
+  },
+  "角色": {
+    "en": "en-US",
+    "ja": "ja-JP",
+    "ko": "ko-KR",
+    "zh-Hant": "zh-TW",
+    "es": "es-ES"
+  },
+  "凯兰": {
+    "en": "Formal in court; restrained in private",
+    "ja": "公では敬語、私では穏やか",
+    "ko": "공적 존댓말, 사적 절제",
+    "zh-Hant": "公開嚴謹，私下克制",
+    "es": "Formal en público, contenido en privado"
+  },
+  "罗温": {
+    "en": "Procedural, concise",
+    "ja": "規則を重んじる短い言葉",
+    "ko": "절차 중심의 간결한 말투",
+    "zh-Hant": "重程序、簡潔",
+    "es": "Conciso, centrado en el procedimiento"
+  },
+  "埃莉拉": {
+    "en": "Direct, concrete policy demands",
+    "ja": "率直、具体的な要求",
+    "ko": "직설적, 구체적 요구",
+    "zh-Hant": "直接、重政策落地",
+    "es": "Directa, exige medidas concretas"
+  },
+  "马雷克": {
+    "en": "Courteous, political euphemisms",
+    "ja": "丁寧な政治的婉曲表現",
+    "ko": "정중한 정치적 완곡어법",
+    "zh-Hant": "客套、政治委婉語",
+    "es": "Cortés, eufemismos políticos"
+  }
+}

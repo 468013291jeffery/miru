@@ -667,17 +667,17 @@ _check\make-scriptdir.py                       ← 从线上已发布作品重�
 > 这一节回答的是**另一个问题**：不是「能力放在哪」，而是「**同一个东西有几条路能改它**」。
 > 起点是 Ann 的一句话：**「UI 出问题，纯粹也是因为我们没有做整合、没有做工程优化、没有做入口导致的。」**
 >
-> 每一条都配**读数命令**与**闸**；闸都在 `tools/check-all.mjs`（**55 套**），且每道都做过变异测试。
+> 每一条都配**读数命令**与**闸**；闸都在 `tools/check-all.mjs`（**56 套**），且每道都做过变异测试。
 > 截至本日收盘的全部读数：
 
 ```
-猴补丁      150 个函数 / 340 处   （当天起点 382 ⇒ −54；2026-10-27 语音那 5 层 `const _speakNN=speak` 已换成 VOICE 注册表，减 3；2026-10-29 剧本解析那 4 层也换成 PARSE 注册表，再减 2 函数 / 8 处）；2026-11-03 入口三条（我自己/主角/导演）在 app114 加了 packAsName/packStart/newThread 三层
+猴补丁      208 个函数 / 587 处   （当天起点 382 ⇒ −54；2026-10-27 语音那 5 层 `const _speakNN=speak` 已换成 VOICE 注册表，减 3；2026-10-29 剧本解析那 4 层也换成 PARSE 注册表，再减 2 函数 / 8 处）；2026-11-03 入口三条（我自己/主角/导演）在 app114 加了 packAsName/packStart/newThread 三层
 ；2026-11-05 官方剧男主角色卡在 app126 给 allWorlds 加一层（把只为角色卡服务的壳作品从列表里滤掉）
-空 catch    562 处 / 99 个文件    （当天起点 616 ⇒ −51）
-on* 绑定    硬类 0 处 · 软类 93 处 · addEventListener 399 处
+空 catch    761 处 / 109 个文件    （当天起点 616 ⇒ −51）
+on* 绑定    硬类 0 处 · 软类 129 处 · addEventListener 514 处
 剧本指令    26 层注册 · 21 个类型 · 1 处已声明死代码
-消息渲染    23 层 = kind 11 / post 10 / wrap 2（`say` 收口后从 20 层减 2；2026-11-03 第十八批加 app119 的「⑂ 从这一步重来」post 层；同日加 app122 的表情回应、app123 的剧本台词换说法 post 层）· 17 个类型
-            **1 个类型**被两层认领（xmoney，顺序接力不是抢）· **0 层已知死**（28 条探针，18/18 层被证活着）
+消息渲染    27 层 = kind 13 / post 12 / wrap 2（`say` 收口后从 20 层减 2；2026-11-03 第十八批加 app119 的「⑂ 从这一步重来」post 层；同日加 app122 的表情回应、app123 的剧本台词换说法 post 层）· 17 个类型
+            **1 个类型**被两层认领（xmoney，顺序接力不是抢）· **2 层已知死**（37 条探针，25/27 层被证活着）
             逐字节快照 **21 种**消息（`box+say` 那条真实路径原先不在表里，2026-10-27 补上）
 渲染钩子    22 个（每个 0 失败）
 样式        65 个 <style> 生效 / **2691** 条规则 · 重复定义 **17 个选择器**（同 sheet 叠层 8 · 跨 sheet 抢 9）
@@ -922,17 +922,17 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 
 <!-- BEGIN module-index（由 tools/module-index.mjs 生成，别手改） -->
 
-共 **175 个模块**；「是什么」那一列**取自各文件自己的头注释**，不是手写的。
+共 **196 个模块**；「是什么」那一列**取自各文件自己的头注释**，不是手写的。
 加一个文件、改一句头注释，这张表就该跟着变 —— `tools/module-index.mjs --check` 会红。
 
 | 模块 | 是什么 | 行数 |
 |---|---|---|
 | `app1_core.js` | repair data saved by older versions so one bad record can never blank a p… | 252 |
 | `app2_pages.js` | ONBOARDING（原文只有段落横幅） | 302 |
-| `app3_chat.js` | The request deadline and finally own release; a watchdog must not unlock … | 1262 |
+| `app3_chat.js` | The request deadline and finally own release; a watchdog must not unlock … | 1263 |
 | `app4_more.js` | CHATS (WhatsApp-style list) | 629 |
 | `app5_money.js` | MONEY, MEMORY, DAILY POSTS What people pay for is the story, not "AI": th… | 190 |
-| `app6_games.js` | GAME CENTER (BL first) — story games, each one moves the relationship BET… | 133 |
+| `app6_games.js` | GAME CENTER (BL first) — story games, each one moves the relationship BET… | 134 |
 | `app7_rank.js` | WEEKLY CHARACTER BOARD (打榜) — 起走服务器 以前：热度是本机公式算的（排名衰减 + hash + 本周小时数），对手是… | 98 |
 | `app8_i18n.js` | strings for Game Center · calls · fan board · weekly vote board · home ta… | 38 |
 | `app9_ads.js` | REWARDED ADS — the third path between paying and waiting Economics (US re… | 37 |
@@ -941,7 +941,7 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app12_beats.js` | STORY BEATS — the reply-rhythm pay schedule (see doc: BL 剧情进展线 × 付费节奏) Re… | 58 |
 | `app13_rel.js` | RELATIONSHIP ENGINE v1 — multi-dimension state · Watch mode · point-and-c… | 97 |
 | `app14_pack.js` | STORY PACKS — chapters, choices, endings, Story Pack purchase, AI turns W… | 627 |
-| `app15_home.js` | HOME (vertical short-drama feed) · DISCOVER · STORY PAGE · ONBOARDING PIC… | 203 |
+| `app15_home.js` | HOME (vertical short-drama feed) · DISCOVER · STORY PAGE · ONBOARDING PIC… | 227 |
 | `app16_story2.js` | STORY v2 — clear intro, merged narration boxes, choices inside the chat, … | 339 |
 | `app17_custom.js` | the detail rides along with whichever path the original director uses (no… | 149 |
 | `app18_promo.js` | NEW-USER WELCOME · 24h FIRST-PURCHASE 20% OFF · OPENING-LINE VOICE · STIC… | 200 |
@@ -977,7 +977,7 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app48_clean.js` | 沉浸模式: a clean chat screen · Only the latest beats stay on screen; everyth… | 92 |
 | `app49_creator.js` | 一句话写一部剧 (Creator) Quick path: one line → story card → 3 quick picks → fre… | 216 |
 | `app50_creator2.js` | 创作中心: the full Creator v2.1 (AI guide · templates · story workbench · int… | 162 |
-| `app51_import.js` | 上传剧本文件 → 可玩的剧 Upload .md / .txt / .docx (or paste text, or a Creator expo… | 224 |
+| `app51_import.js` | 上传剧本文件 → 可玩的剧 Upload .md / .txt / .docx (or paste text, or a Creator expo… | 376 |
 | `app52_alt.js` | intercept the old handler (window capture runs before document capture) | 40 |
 | `app53_import2.js` | 上传剧本：也能读 .pdf 和老的 .doc .pdf → bundled pdf.js (no network; text layer, pag… | 53 |
 | `app54_longcat.js` | AI 引擎可切换：Claude（默认）/ LongCat LongCat uses its OpenAI-compatible endpoint:… | 79 |
@@ -996,13 +996,13 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app67_i18n.js` | ONE LANGUAGE AT A TIME 1) Taste tags: every name exists in all five app l… | 112 |
 | `app68_cloud.js` | CLOUD — the front end talks to the MIRU backend (/api on Vercel) Everythi… | 134 |
 | `app69_acct.js` | ACCOUNT ENTRY POINTS · Welcome screen: 「已有账号？登录」 under the start button (… | 21 |
-| `app70_login.js` | SIGN-IN FIRST New install: language → welcome (18+) → 【登录页】 → taste → hoo… | 352 |
+| `app70_login.js` | SIGN-IN FIRST New install: language → welcome (18+) → 【登录页】 → taste → hoo… | 355 |
 | `app71_narrative.js` | MIRU 互动剧本规则 v1.0 — runtime side The creator side carries the full rule se… | 165 |
 | `app72_zhpure.js` | 中文版只显示中文 Audit (every onboarding step, tabs, store, taste sheet, a story)… | 36 |
-| `app73_features.js` | 亲密度 · 心声 · 重新生成/编辑 · 指定对象说话 1) Affinity: a 💗 chip in every chat header (… | 385 |
+| `app73_features.js` | 亲密度 · 心声 · 重新生成/编辑 · 指定对象说话 1) Affinity: a 💗 chip in every chat header (… | 386 |
 | `app74_experience.js` | 试玩 = 正式版体验 Every story a user creates (AI 一步步引导, 一句话写剧, 故事编辑) is packaged… | 134 |
 | `app75_mydock.js` | 只留「渲染之后要做的事」——不能带上 _renderChat75.apply（那是包装层的事） | 50 |
-| `app76_official.js` | 后台「剧本生产」上线的 MIRU 官方剧：作品包里是 MIRU 标准剧本（pack.script），在 App 里用导入器转成可玩的剧 同一版本只… | 93 |
+| `app76_official.js` | 后台「剧本生产」上线的 MIRU 官方剧：作品包里是 MIRU 标准剧本（pack.script），在 App 里用导入器转成可玩的剧 同一版本只… | 130 |
 | `app77_memory2.js` | 记忆系统 第一阶段 ② 滚动摘要：旧对话滑出窗口前先压缩进「到目前为止」，不再整段丢失 | 220 |
 | `app78_memsync.js` | 记忆系统 第二阶段：记忆存进云端数据库 + 按意思召回 登录用户：记忆增删改 3 秒内同步到服务器（/api/state?r=mem）。每次回复前… | 44 |
 | `app79_ledger.js` | 记忆系统 第三阶段：剧情账本（程序裁决，模型只读） 一个故事的「正史」统一放在 th.led，由程序维护： · 约定 P#：来自「约定」类记忆（你… | 151 |
@@ -1022,21 +1022,21 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app92_mustlogin.js` | SIGN-IN REQUIRED The live app can no longer be used as a guest: the "先逛逛 … | 14 |
 | `app93_agegate.js` | 年龄门（T08）· 首启一次确认 开关：MIRU_TUNE.tools.ageGate（默认 true） | 44 |
 | `app93_doubao.js` | DOUBAO END-TO-END REALTIME VOICE CALLS When the relay is configured (Verc… | 97 |
-| `app94_official2.js` | OFFICIAL SCRIPTS, FULLY DRESSED Official scripts can carry ⟦…⟧ directives… | 609 |
+| `app94_official2.js` | OFFICIAL SCRIPTS, FULLY DRESSED Official scripts can carry ⟦…⟧ directives… | 629 |
 | `app94_replyguard.js` | 台词守门（他们 v8.2.3 的「角色台词检查」） 玩家最痛的一条是「角色全知」：角色说出了本章他还不该知道的事 | 153 |
 | `app95_safety.js` | App Store 1.2 (user-generated content): report · block · terms · contact … | 120 |
 | `app95_status.js` | 状态写入层 v1（唯一写入口） 规格 v7.11 §04.6「状态投影的唯一写入点」： 模型和剧情都只能"提议"，真正的写入只在这里发生 | 134 |
 | `app96_social.js` | 世界围着你转 — lessons from Status & Heyyyy, all paid with 💎 (no membership) ①… | 508 |
-| `app96_tune.js` | 可调参数（外置滑钮） 为什么要它：这些数字原来散在 6 个文件里当字面量（价格、单位、章节数、窗口长度、 关系阶段门槛、每日好感上限、单次好感步长… | 133 |
+| `app96_tune.js` | 可调参数（外置滑钮） 为什么要它：这些数字原来散在 6 个文件里当字面量（价格、单位、章节数、窗口长度、 关系阶段门槛、每日好感上限、单次好感步长… | 152 |
 | `app97_agents.js` | 自由模式（角色智能体）+ 电话开关 自由模式（先在《王不见王》试点）： · 每个角色是一个独立的智能体：自己的角色卡（性格、说话方式、想要什么、秘… | 229 |
 | `app97_card.js` | 角色卡 · 每章一份快照（v2） 设计见 CHARACTER-CARD.md。v2 改了一处关键结构：**补丁按角色分开存** | 201 |
 | `app98_emotion.js` | 情绪合同（文档 §14.1 T01–T04） 「heat」与「情绪标签」在代码里原本各说各的：heat 是包上的一个字符串（fluff/slow/… | 93 |
-| `app98_story.js` | 故事圣经驱动的自由模式（剧情智能体 + 角色智能体） 作品资料 = 故事圣经（art/official/<作品ID>.bible.json）：世界… | 1145 |
+| `app98_story.js` | 故事圣经驱动的自由模式（剧情智能体 + 角色智能体） 作品资料 = 故事圣经（art/official/<作品ID>.bible.json）：世界… | 1360 |
 | `app99_boot.js` | BOOT (keep last) | 20 |
 | `app99_plan.js` | 场景计划层（文档 §05 Plot98 的最小可用部分） 文档 01.2 的两条路径里，Slow Path 是「新场景无计划 / 重大变化 / 真… | 112 |
 | `app100_dialogue.js` | Dialogue runtime: v7.11 Reply Charter + v7.12 §06.2 soft guidance | 188 |
-| `app100_fixes.js` | 体验修复（ 用户反馈 8 条中的 1/3/4/7/8） 1 首页：官方新剧列表本地缓存，进入 App 立刻显示，不再先闪 2–3 秒旧剧单；首次没… | 109 |
-| `app101_you.js` | 用户反馈第二轮 1 所有指向玩家的称呼一律显示为「你」：你扮演的角色的名字（全名、名、中文名）在剧情、气泡标签、旁白、地点、介绍里都替换成「你」 | 250 |
+| `app100_fixes.js` | 体验修复（ 用户反馈 8 条中的 1/3/4/7/8） 1 首页：官方新剧列表本地缓存，进入 App 立刻显示，不再先闪 2–3 秒旧剧单；首次没… | 110 |
+| `app101_you.js` | 用户反馈第二轮 1 所有指向玩家的称呼一律显示为「你」：你扮演的角色的名字（全名、名、中文名）在剧情、气泡标签、旁白、地点、介绍里都替换成「你」 | 254 |
 | `app102_pipeline.js` | 对话流：一道缝（ · 设计见 DIALOGUE-PIPELINE.md） Ann：「应该把这些统一起来，做成接口，现在到处乱改乱错，就是这个原因吧… | 132 |
 | `app103_turn.js` | 回合状态机 v0.1（ · Ann 定的第二件事） Ann：「这是解耦之后应该做的第二件事，统一接口之类的，没有这个谈不上代码质量。」 ## 病 … | 92 |
 | `app104_pkstate.js` | 章节状态机 v0.1（ · 第三件） Ann：「继续做吧，副作用都能修，但增强稳健性、做软件工程上的升级是最重要的事。」 ## 病 `th.pk.… | 71 |
@@ -1062,9 +1062,9 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app123_alt.js` | 剧本台词「换个说法」（） 玩家：希望剧本台词也能滑出别的说法 —— 剧本原句永远是第 1 版，往左滑让 AI 用同样的意思换一种说法，剧情走向不变 | 110 |
 | `app124_experience.js` | Scene-aware interaction and a continuous, readable conversation | 98 |
 | `app125_fresh.js` | 自动用上新版本（） 玩家：上新了，手机上还是旧样子（iPhone Safari 会把页面一直留在内存里，不刷新就一直是旧版） | 25 |
-| `app126_leads.js` | 官方剧男主角色卡（） 玩家：每个剧本的主角人物，都生成角色卡，让用户可以单独去玩 | 71 |
+| `app126_leads.js` | 官方剧男主角色卡（） 玩家：每个剧本的主角人物，都生成角色卡，让用户可以单独去玩 | 75 |
 | `app127_play.js` | 安卓 App（Google Play）专用：Play 内购 + 隐藏成人作品（） 安卓 App 是一个「可信网页壳」（TWA）：打开的就是线上的 … | 118 |
-| `app128_adsense.js` | 真广告：Google AdSense 激励广告（H5 Ad Placement API · adBreak）（） 以前 watchAd 是 15 … | 54 |
+| `app128_adsense.js` | 真广告：Google AdSense 激励广告（H5 Ad Placement API · adBreak）（） 以前 watchAd 是 15 … | 57 |
 | `app128_fxlib.js` | 特效基础层：特效库 · 统一入口 · 开关（） 玩家：特效要跟着剧情走，不是看到字就放。原来有 4 套特效各自触发，主要靠关键词匹配 ⇒ 「今晚不… | 249 |
 | `app129_catalog.js` | Catalog availability, : retain source and local history | 23 |
 | `app130_princes.js` | Eight Princes authored mainline | 25 |
@@ -1079,11 +1079,31 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `app137_m108.js` | 《第八誓约》M108 运行时（） 终章（第 32 章）的选择只是「后日谈怎么过」，三个选项都应该开放， 所以标了 ⟦SET\|m108⟧（《第八誓约》）或 ⟦SET\|m109⟧（《我死过一次，他们都记得》）的存档不走通用的「最后一章 A 要攒够 A 选项」规则（原文只有段落横幅） | 10 |
 | `app138_catalog.js` | 官方剧：分类标签 + 挑战任务（） 数据：art/official/catalog.json → works[作品 id] = { tags:[…… | 122 |
 | `app139_voice.js` | 聊天框语音输入（） 输入框旁边加一个 🎙：点一下开始听，说的话实时写进输入框（灰字是还没确定的部分），再点一下或停顿一会儿就结束 | 58 |
-| `app140_meetchars.js` | 旧的全屏浮层不要了 | 73 |
+| `app140_meetchars.js` | 旧的全屏浮层不要了 | 74 |
 | `app141_creator3.js` | 用户创作 v3：让普通用户也能做出「有推进、有反转、有选择」的剧（） 修四件事（都在「一句话写一部剧」和创作中心发布后的工作台里生效）： 1 · … | 137 |
-| `app142_authored.js` | Authored content contract: refresh exposition without replaying events; k… | 58 |
+| `app142_authored.js` | Authored content contract: refresh exposition without replaying events; k… | 63 |
 | `app142_m109.js` | 数值 | 111 |
-| `app145_narration.js` | 剧情旁白 v2：按桥段释放作者线索，叙述与角色表演衔接，事实和氛围分别记忆 | 141 |
+| `app143_m110.js` | 数值 + 2 · 结局判定 | 92 |
+| `app144_discfix.js` | 发现页整理（） 用户反馈：「点击角色后页面真的混乱」 | 3627 |
+| `app145_narration.js` | 剧情旁白 v2：按桥段释放作者线索，叙述与角色表演衔接，事实和氛围分别记忆 | 148 |
+| `app147_empress.js` | Isolated from the unrelated island drama also named M110 | 142 |
+| `app148_authored_contract.js` | Shared authored-option contract | 50 |
+| `app148_svf.js` | The source's final choice precedes three conditional epilogues | 44 |
+| `app149_native_v2.js` | Native v2 metadata/media compatibility | 140 |
+| `app150_catalogrefresh.js` | Keep an already-open homepage current when official stories or their trai… | 84 |
+| `app151_hockey_v2.js` | M110 hockey work data and bindings | 38 |
+| `app151_onlyme.js` | The source's final choice precedes four conditional epilogues | 42 |
+| `app152_readability.js` | Subtle contrast for chapter objectives and character dialogue only | 19 |
+| `app153_fantasy_v6.js` | No raw source metadata is rendered; preserve full character art while fra… | 24 |
+| `app153_m119.js` | Generated by tools/assemble-m119.cjs; edit the scoped source files | 99 |
+| `app154_dream_v2.js` | （文件头没有说明 —— 该补一句） | 14 |
+| `app155_moonlit_v2.js` | （文件头没有说明 —— 该补一句） | 14 |
+| `app156_dangerous_v2.js` | （文件头没有说明 —— 该补一句） | 15 |
+| `app157_perf.js` | off94Feed：同一时间只跑一趟 | 87 |
+| `app157_reply_pace.js` | app157 · 阅读节奏（） 玩家：「剧本的文字回复太快，而且太乱，来不及阅读。」 先把「快多少」量出来（本仓库 536 条台词 / 209 段… | 317 |
+| `app158_story_copy.js` | （文件头没有说明 —— 该补一句） | 16 |
+| `app159_song_data.js` | Generated from reviewed author inputs; hidden notes never become beats | 3 |
+| `app159_song.js` | WHEN THE SONG RETURNS: scoped authored queues, free-input intent and media | 178 |
 | `content_36.js` | STORY PACKS (generated by gen_content.py — do not edit by hand) Each stor… | 31 |
 | `content_chars.js` | CHARACTERS Every lead is 21+ | 320 |
 | `content_extra.js` | SHORTS (60-second vertical episodes) | 153 |
@@ -1102,6 +1122,7 @@ xmoney   app23_heir   · app24_gl         ← 顺序接力：未解锁由外层 
 | `tr_ja.js` | （文件头没有说明 —— 该补一句） | 81 |
 | `tr_ko.js` | （文件头没有说明 —— 该补一句） | 81 |
 | `tr_merge.js` | CONTENT TRANSLATIONS (ja · ko · es) Each language pack mirrors the Englis… | 23 |
+| `wtsr_state.js` | Pure, save-local authored state | 109 |
 
 <!-- END module-index -->
 
@@ -1168,3 +1189,24 @@ App：`app76_official.js` 收到 451 给出对应提示；成人作品解析时�
 《零点王冠》单作品开启 experience.narration / experience.context（schema=1）。app135_narration 在角色实际输出后生成有来源的可选画面，app135_context 维护见证范围、有限近期窗口、固定回执和历史摘录。旁白在 turn98 前入轮；状态均存 b98，跟随存档和候选回滚。可选调用安静失败；试点 director/actor 使用 isolatedContext 避免旧的全局行动声明重复注入。其余作品沿用原路径。
 
 完整规则、限额、验收及扩展条件见 [docs/narration-context-pilot.md](docs/narration-context-pilot.md)。检查入口：tools/narration135-selftest.cjs、tools/context135-selftest.cjs；真实页面核验 tools/narration135-browser.cjs。
+
+
+### 2026-11-23 闸修复与存量核验
+
+- `video/` 在开发 worktree 的稀疏规则中恢复；macOS 浏览器探针使用 Chrome，仍允许 MIRU_EDGE 覆盖。
+- IAP 自检使用异步官方验签、三层测试证书及账户令牌；负对照覆盖篡改、换根、过期、撤销。
+- M102 与女帝好感投影通过 loveWrite 的 absolute 写入；M102 重试通过 pkGo 迁移。
+- T22 对实际 `_wallet.js` 存储过程使用 PGlite，验证同回执第二次不再入账。结构账引用同步到共享钱包。
+- 渲染新增旁白 135/145 与 SEVENFOLD、ONLY ME 章节目标四条探针。下线剧目只通过测试别名作固定夹具，目录保护不变。
+- `css-dead-rules` 继续检查新增死样式；弹层快照、消息快照及样式生效值继续对拍。
+- 原 9.5 MB 体积上限建立于旧功能集。当前单文件约 11.86 MB，预算明确调整为 12 MB；PDF.js 不得内联的独立断言仍保留。这是预算重设，不是体积优化。
+- 轮询按用途登记于 timers-baseline；元素 on* 赋值、空 catch 和函数包装基线同步当前存量。这些是未消除的技术债，不表示已重构。定时器仍可能在后台空转；空 catch 仍可能隐藏故障。
+- 历史文档遗漏：610a64ba/32bc3041/81bbf5a4/59ba8219 增加 Secret Rules、M117、M115、M114 小游戏；9899da02/3ce90366 更新玩法用语；4abb0ecb 披露胶囊概率并均匀抽样；ff62ba95/a11c4d99/0f96d339 接入危险距离、月光誓约、梦中重逢的章节、游戏及媒体；8469b6b2 接入目录和预告加载。对应运行时均列于构建清单，专项 selftest 由发布契约执行。doc-freshness 基线登记这些历史遗漏，后续提交仍要求同步架构文档。
+
+合并当前主线时保留 app158_story_copy、Song 数据/状态/调度器、app157_perf、app153_m119；阅读节奏模块最后加载。保留主线上线的剧目与媒体资源。
+
+生产 api/works.js 旧 override 与 e346284 仓库文件 SHA256 完全一致（6275d220…）。部署前将这份冗余 override 备份移出 overrides，使文件包发布改动使用仓库版本；当前 release 与可回滚副本不改。
+
+Song 的 wtsrEnd 通过 pkGo 写入结局状态；song-flow-selftest 加载实际 PKST 并断言结局迁移被计数，避免直接赋值回潮。
+
+部署磁盘：2026-11-23 全量归档解压遇到 ENOSPC，未切换生产。相对当前版本素材树不变时，可提交完整代码归档，素材由守卫保留流程补齐。保留素材改为 cp -aln：仅缺失路径硬链接复用，目标已有新素材不覆盖，旧发布内容不写。素材按不可变文件处理，修改应以新文件替换；禁止原位写入共享 inode。Linux 部署自测执行实际素材保留循环，检查不覆盖、新旧隔离及共享 inode；旧发布目录全部保留。

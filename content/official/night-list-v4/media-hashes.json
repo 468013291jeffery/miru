@@ -1,0 +1,527 @@
+[
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B01_宴会厅.jpg",
+    "sha256": "1981d1b254f7f8278167ce93f7bead3438ecbdd37a4cd11dd221e628a7a3b67a",
+    "bytes": 561228
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B02_侧厅会客厅.jpg",
+    "sha256": "a0d1266a4c678a60c3f95972b95c2aa4ea6675783c5ffb770a0a9d5361b83d7f",
+    "bytes": 477184
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B03_轿车内.jpg",
+    "sha256": "c179abcf1f0c5bac3db779adbaf65519a0e8a56938fca6ad918a1ae422eaf720",
+    "bytes": 316909
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B04_客房.jpg",
+    "sha256": "35125debc8349bed9917e5729fef6085f06c98b9c35bd124d0c0b936b75ff750",
+    "bytes": 450824
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B05_书房走廊.jpg",
+    "sha256": "06aea49ba51c8397a780c5bcc8c39a1ae8dc70c28fb82e7bd8db6d7257c96c1f",
+    "bytes": 477254
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B06_花园后院.jpg",
+    "sha256": "d0082bab041d598aced05a791ce440f6b0bca429960dabda9a23f7d43f10b14d",
+    "bytes": 640000
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B07_车库钥匙墙.jpg",
+    "sha256": "cd81967925951d75bddf663b99954669e9dccff0448566d2505e2abd3e65be4c",
+    "bytes": 479221
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B08_医疗室.jpg",
+    "sha256": "3d5db0f837defb366037542c545c987ab3225d33f8a2294433c36e4cba4f8b24",
+    "bytes": 361946
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B09_厨房早餐.jpg",
+    "sha256": "844804dee67f48b70ac2195b82bd7b99098f72ea35ee21b42f02d1c2c9eef02b",
+    "bytes": 481919
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B10_书房.jpg",
+    "sha256": "c0bab209ccc4ae06f7468a02010c690e29398458b66f968d336c09b24371a227",
+    "bytes": 386569
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B11_餐厅.jpg",
+    "sha256": "b6307d0162cbf83a394ddf1b5ce3496d186c3544c494dc08eac78bfdd46242bd",
+    "bytes": 355381
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B12_海景阳台.jpg",
+    "sha256": "4cf8b2db807ab490617f970dfd166e0cbf254a722e05695e68684063920ebdb7",
+    "bytes": 487254
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B13_衣柜更衣室.jpg",
+    "sha256": "142b77a8488318682894d8566cf2d15e64f143327761d0d212a086ffd0bbcd53",
+    "bytes": 248425
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B14_雨夜庭院拱门.jpg",
+    "sha256": "61203d281d61649fbc249befb713bd53fd44acadfc0ad28c50c5bee60d723d33",
+    "bytes": 540458
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B15_酒窖.jpg",
+    "sha256": "0a44baab885b00b977f07867a2964813caa1eab88157d0004115785697080f4d",
+    "bytes": 501090
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B16_别墅门厅.jpg",
+    "sha256": "ad05e7fa4051ff937b04ecd20d9e18b554237db132fe4161e4c498ff7718abb6",
+    "bytes": 486247
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B17_佛罗伦萨街道.jpg",
+    "sha256": "5d2144c035aa5779a1ef9db5f803d8cd58f663e784b06cc970f797a71bcb68ee",
+    "bytes": 505808
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B18_佛罗伦萨工作室.jpg",
+    "sha256": "dab7dbdc799a7c9cb461936a4588363789406c8ad55f2c9813f0edd1f6d8d3fc",
+    "bytes": 494816
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B19_西翼走廊警报.jpg",
+    "sha256": "f2a400af5305692560c9d43078653c43f36fc2034fd00c70f7227306108f51e8",
+    "bytes": 294798
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B20_西翼封存车库.jpg",
+    "sha256": "44dcb54b6cc169db1cc214806f6c05d444460a03e09380e4a0a0a9226b6db6eb",
+    "bytes": 324249
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B21_复审判厅.jpg",
+    "sha256": "209a51864b2a0aadf6ed5cebd9510dc20bab98a5363c0f190288944432dacea2",
+    "bytes": 432457
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B22_别墅大门记者.jpg",
+    "sha256": "c30ce150dcaaf63386aef35ecb3638beba49703998ade4fac67e0e043b7d1b64",
+    "bytes": 611810
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B23_别墅客厅.jpg",
+    "sha256": "663eb57c1d61a126936043506b87eefbfba1d459bc522e520c338524f060bf4b",
+    "bytes": 483256
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B24_栀子花温室.jpg",
+    "sha256": "276bf880fae097afbbffe1593d47fca114f87a98ebb2ab98ef71c662fa940cca",
+    "bytes": 569464
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B25_港口仓库外.jpg",
+    "sha256": "bc8c4220fc0f9515218301a6085900f495556766aec331c6262ae3fd06cf8761",
+    "bytes": 489474
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B26_港口仓库内.jpg",
+    "sha256": "c1b765118497433978bc36b44ea821a9fb5d3cd300f2136c7f08f98961a27ce1",
+    "bytes": 474716
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B27_医院走廊.jpg",
+    "sha256": "38446c8b944f6a54170ae4e2f369f9fdc3ba0cd6ab1d6f81a008e0b9188c7e54",
+    "bytes": 276319
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B28_医院病房.jpg",
+    "sha256": "9355c708e255459203dc766d59e6fc0a92237fd35dad6e35d01cb62d82e34672",
+    "bytes": 247174
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B29_教堂墓地.jpg",
+    "sha256": "bdbcd2e6b0ebf372141e247157d76ea2cca3ee4edf82e54d9290c4bed5233b64",
+    "bytes": 560054
+  },
+  {
+    "path": "art/official/night-list-v4/core/backgrounds/B30_海崖石桌.jpg",
+    "sha256": "d59bb97d9847b68fb8ff5ccd0e40739a6eeb6acdd325dc8545e45c8671145369",
+    "bytes": 478118
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_aurelio__avoid_cardigan.png",
+    "sha256": "de8485b1d17e7ab28f107327765dafea87cdd0c442eb7b6148b2e24b5987dee9",
+    "bytes": 301494
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_aurelio__guilt_suit.png",
+    "sha256": "4e8a0d8eca24e917b7ad57a1f211adca114933350abb916f7d0808720118a362",
+    "bytes": 264051
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_bianca__stern_black.png",
+    "sha256": "72e772e8add1de54bd2a2fecf60579df35b4e4ed9dab4e398c7619d0fb9820c7",
+    "bytes": 203722
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_bianca__warm_apron.png",
+    "sha256": "89197187bcb3101a2f4be3faa9861414ce0f962a9e1fe9e5614920c0ad4bbc1b",
+    "bytes": 255766
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_bianca__worried_apron.png",
+    "sha256": "cb17c20ee888e54762058cd88bc5d92133d4706b5e3f38c2f4e3fe064d54a6a8",
+    "bytes": 284240
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_capuano__laugh_shirt.png",
+    "sha256": "820de1bd203df22a3a5facf57a17d6e954c17f7e8fb08744d243c0245dd8500e",
+    "bytes": 322875
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_capuano__threat_jacket.png",
+    "sha256": "f6de1531df73a5f59142910a90ec2092bd6790ad05958c052859930140212fa2",
+    "bytes": 266700
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_dante__low_suit.png",
+    "sha256": "b0210ba28a045a7e8531f21f3d24fea53b9d5da304a3dd997b817cf9c2b7d43c",
+    "bytes": 224247
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_dante__neutral_home.png",
+    "sha256": "e3948bdf8bdd0b2540a863237187021e5b3d97f02b5c2204930b5c30d1966b2f",
+    "bytes": 274393
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_dante__neutral_suit.png",
+    "sha256": "baebec4be6837bd7b3c34c5dee9aa88737961e357cd3f515c467bc21d5187755",
+    "bytes": 205577
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_dante__soft_suit.png",
+    "sha256": "66670333404e4e81bfa5b034f564f1847b047cde878d9bbc5ab50da5bc8bc593",
+    "bytes": 209911
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_lucia__cold_suit.png",
+    "sha256": "017b16eef4f8cc74595469d880e2cd2e2b1fee11ef050255c1a1b46a0eccde53",
+    "bytes": 199099
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_lucia__soften_suit.png",
+    "sha256": "4b0ed6a4661b98a9b690e521b679d42a3909ec5bd93251e2328f79e731734711",
+    "bytes": 210992
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_lucia__tired_coat.png",
+    "sha256": "a3ac652daf29deb690a8ff8d2244a7cf65bb4601c96a1f3acda135a23290f390",
+    "bytes": 278659
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_maggiore__default.png",
+    "sha256": "8ce47227c28aedd170fef1961ed7985aa19d2c8a19647c73d386855bedb2e81d",
+    "bytes": 269788
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_me__calm_apron.png",
+    "sha256": "3787d70a57470f11b12e04951a8edcea6cbe139f968822426e1bcd4e27778609",
+    "bytes": 282704
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_me__calm_dress.png",
+    "sha256": "d1916f44409055d39f56b27c6c89dc9a641c8b5ecf8dfb6c43143bf18771a491",
+    "bytes": 217358
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_me__sharp_dress.png",
+    "sha256": "c73ed05483b6a7ea01caaecf5994c30e23beb0a0159fca6eaa31b843c4f91a78",
+    "bytes": 207181
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_me__tear_dress.png",
+    "sha256": "581383320c1af475aa5b5c768c4d07d6f63847d7e90fb5437dae1b3e0462ce5e",
+    "bytes": 203008
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_nico__grin_jacket.png",
+    "sha256": "dceaaa57893503659aff85ec09a96a689c65b73fe436666dd65942b691a0fb9d",
+    "bytes": 271208
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_nico__hurt_shirt.png",
+    "sha256": "8fa09730a5122b45c81d29258e14c49aebcd5b10e4ae5ac35c36357a3a95403a",
+    "bytes": 304840
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_nico__serious_jacket.png",
+    "sha256": "480d07ed1c20e21c5d10ad8d84899f693319b13b08214900e6f419a136bb4117",
+    "bytes": 311124
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_sergio__cold_coat.png",
+    "sha256": "5f2f68138a98c64c1e5b93962647a946f3accdd86b2b4abd569d406e7dfabeca",
+    "bytes": 296677
+  },
+  {
+    "path": "art/official/night-list-v4/core/characters/char_sergio__smile_white.png",
+    "sha256": "9c0c6c496149899bbc76878c9fbceb50c62e8df9fd9a018300a20a8ece2fc4a0",
+    "bytes": 286779
+  },
+  {
+    "path": "art/official/night-list-v4/core/covers/cover.jpg",
+    "sha256": "ad1f6a884156fc6ad0ec102f4b6701827d46060b403fe4c39af7102d067934eb",
+    "bytes": 283597
+  },
+  {
+    "path": "art/official/night-list-v4/core/covers/icon.png",
+    "sha256": "f031f5fa9a757ba60f2f0e65e7619952f97ac835dc6d33f8633c932a7e11f823",
+    "bytes": 184726
+  },
+  {
+    "path": "art/official/night-list-v4/core/covers/poster.jpg",
+    "sha256": "862cf8192ddc060f014c3809d3923b8ca5824f9783c3d1cbab5fac5f9f386bea",
+    "bytes": 293775
+  },
+  {
+    "path": "art/official/night-list-v4/core/covers/share.jpg",
+    "sha256": "b2bb95b161c7f94a7221fec0a3037a2d7e6ba623966a5ed495de3793dcb3c821",
+    "bytes": 322125
+  },
+  {
+    "path": "art/official/night-list-v4/core/covers/trailer_thumb.jpg",
+    "sha256": "d29d29c862e576b2b447f8146dcffc5da662861390a46f124126a442ee6cfa03",
+    "bytes": 315049
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_01.jpg",
+    "sha256": "44693c8ca3d8b39af614909dd146d2a4fdfc604fb3c0566efbc97ac0f25530cb",
+    "bytes": 322210
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_02.jpg",
+    "sha256": "cf16b2da1c32f47d45057c46fbba34d2ae0c0539afe0c5ab66c418718e197de1",
+    "bytes": 390071
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_03.jpg",
+    "sha256": "33586f635fd430ea0e461c486c7e73b21993b0ed2b52ba67f47438ecd4aa8f75",
+    "bytes": 303865
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_04.jpg",
+    "sha256": "574f8a1fc87cd4ab857d8a37225ce389deb70e8e6389f821d537cb15930e5605",
+    "bytes": 310372
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_05.jpg",
+    "sha256": "22ebacb0e70eb3c390532e53c14004d6410e35aaa97b3e59788a3fb3187bfbd4",
+    "bytes": 442305
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_06.jpg",
+    "sha256": "e28d8fecfc3cf528493c1d28580d4a24d81729d4a3805ad5bd2e00a76b055fd3",
+    "bytes": 302562
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_07.jpg",
+    "sha256": "ae9da94d555c5426d542635de5bf6b31307f2cee60c52fb75636410a9754ca5e",
+    "bytes": 306287
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_08.jpg",
+    "sha256": "a88a0dfd356cf47245ba2ec4bf6413d63e5d495cb8f3671a4e96fdd293c44b34",
+    "bytes": 242737
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_09.jpg",
+    "sha256": "5247a3aa481ce8b49eed04fb2a2468f4bc060c94a7dd7af4174256d36c2f4579",
+    "bytes": 372757
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_10.jpg",
+    "sha256": "1835e53fe4a4f18bae853f1bbc24c786d85840eb2b0870d9f934c25723a79d9d",
+    "bytes": 464274
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_11.jpg",
+    "sha256": "c81c1d5245cf2cb4209ad307c9dcf26168abfee8a421370d0814ab7e794fa364",
+    "bytes": 430895
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_12.jpg",
+    "sha256": "7bea10b9adf142d74fa87a4f35044ef112aa45df636eff78da3b2c7b7a0ca3ea",
+    "bytes": 251078
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_13.jpg",
+    "sha256": "903e577acfbcbcc646e8b62bfcc3c1c347105e880273a564d7458080d4341b1d",
+    "bytes": 331364
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_14.jpg",
+    "sha256": "d5ddd33f9ce99bdfb404f5a3be9adca7e558c7a414112a28f16d73caaaf60739",
+    "bytes": 370134
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_15.jpg",
+    "sha256": "5d9f4d6095223b5eccba8144e8c39a2646e2190e4cdc16eb5c2a98d600112442",
+    "bytes": 384528
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_16.jpg",
+    "sha256": "040442b55a576296f0b5d5ab15336be202d802205e4a10a398c68c172fa0252e",
+    "bytes": 303672
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_17.jpg",
+    "sha256": "994536541f753007cf87674fdf4cf48727e67b92e56d2d23f685258260781548",
+    "bytes": 350723
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_18.jpg",
+    "sha256": "52b0d15e87ca38cded9ac6bba69b0c87178372a1aa96ef08a34cc74e07128cd0",
+    "bytes": 311657
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_19.jpg",
+    "sha256": "59e06aacc345c3bc28617241e925910da718a8cb5b520f74bd18280c0e35b23c",
+    "bytes": 338855
+  },
+  {
+    "path": "art/official/night-list-v4/core/highlights/hl_20.jpg",
+    "sha256": "fdb404a1bdee4f3e48f06ea0e90ab2d5f9cafb5439e5369f96937408147f4a45",
+    "bytes": 343639
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_01.png",
+    "sha256": "0b53869175947c6b1534f235a2d00e27f85416a924be566f433e5b40b325ca51",
+    "bytes": 24084
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_02.png",
+    "sha256": "db06437f05bfb9285ae278933fa764eefde744a757ef3357db14a26a7daba6ad",
+    "bytes": 532104
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_03.png",
+    "sha256": "d43caa218cac0eac9793dd7796da3ab2b118e1e96d1153aec1703ebd7d091dcb",
+    "bytes": 105749
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_04.png",
+    "sha256": "76ca11ab463bcb9fc97b64ed8ec077d50a75cc62aaf650def96cec67fc7e2476",
+    "bytes": 484906
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_05.png",
+    "sha256": "c24bfdd755bb1841ae8200f9bfd07c0861bb289e04e1539121e1dd80cacbeb00",
+    "bytes": 116598
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_06.png",
+    "sha256": "c7b333c32aff136b6653f98c0086a457b6847181ed91b1e336539bc9727ad7ec",
+    "bytes": 107469
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_08.png",
+    "sha256": "f5c7fb4aeef6e470ecc6290a0f3033e1c48b4cc7dbad056d097f0f8426a7c761",
+    "bytes": 119658
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_12.png",
+    "sha256": "618371908a28221526d89ef2a1e9b250e6cb8b876a3e048d9941ea2ee037d3a9",
+    "bytes": 419498
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_14.png",
+    "sha256": "f059b632d1b49c9cd8dffca206c155a9c2baffe8c4b2085c46d9724a025e3eab",
+    "bytes": 494299
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_15.png",
+    "sha256": "c7d5f8d3d0ea69383831016df74bdfb8d70424ea36b8ec83d0d04be7f9a62396",
+    "bytes": 49295
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_16.png",
+    "sha256": "8bad3c71f5be64acf843ce131b549a7ae48fdab89d5d2c8410da971af6fa9b43",
+    "bytes": 29551
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_17.png",
+    "sha256": "667a23b5a92ece4e09615e77091481d198c621121886f27549ea77a9d4811e0e",
+    "bytes": 71562
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_18.png",
+    "sha256": "4ee7518bdca85a1ce32aec7c6583472935729e79f49c339ae8307d2e677ccb8e",
+    "bytes": 50193
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_19.png",
+    "sha256": "f2de755dd529fc6d4affac19bde50213f77b84ade4047c1cec03779598ef7bf5",
+    "bytes": 252410
+  },
+  {
+    "path": "art/official/night-list-v4/core/props/prop_24.png",
+    "sha256": "7b3a000c33e823fce02bbd9a7a05e54178835ffdfcdf6b4ca82fe67ea483c0d6",
+    "bytes": 156437
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/backgrounds/bg_c01s06.jpg",
+    "sha256": "c179abcf1f0c5bac3db779adbaf65519a0e8a56938fca6ad918a1ae422eaf720",
+    "bytes": 316909
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_07.png",
+    "sha256": "dc8edbd37d4b52b344f5ca2bc720264f0cc6f43626b92c2dd44d856b88e2bfa1",
+    "bytes": 471008
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_09.png",
+    "sha256": "286d60c92e911bf522aaeb58bd69e22c2fd7ccb4ffda9ba8c316b79ce4682cd1",
+    "bytes": 98266
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_10.png",
+    "sha256": "fc35f66be9b84d8adbbfea7dc8107657eeb63ec649055665c0449dd775f75cf0",
+    "bytes": 175849
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_11.png",
+    "sha256": "7479bb365adb46370f15ab70b313f6e567c23a6ffecc096ece981309a2969b42",
+    "bytes": 77239
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_13.png",
+    "sha256": "8ca26332d3258ae5acf385725a979b21cd16e40822ad4f577c4fae13ebffabc6",
+    "bytes": 91727
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_20.png",
+    "sha256": "0df2deea1fcd759dca48f5ad5dd11018f6a1035cd24a650d057c9677b2d6d9c8",
+    "bytes": 73354
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_21.png",
+    "sha256": "734c136003707d6def3e6a5aed5d6f94344db506c6810b3eeb4801427a776ec3",
+    "bytes": 134629
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_22.png",
+    "sha256": "37f7d170a2df8f2f9dd84a520bd57e4435178bd2a70bc542fd042381f38ddf9b",
+    "bytes": 70809
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_23.png",
+    "sha256": "0afc351614f7a80ef4a5c373dbf5174dcf915acb5ad165a8ba56784f6d216b96",
+    "bytes": 329941
+  },
+  {
+    "path": "art/official/night-list-v4/legacy/props/prop_25.png",
+    "sha256": "2557ea916d72f463dce4db4ed8e5fbab5b5e2d72de132a6a510b62c6fee9fede",
+    "bytes": 164779
+  }
+]

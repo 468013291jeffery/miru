@@ -1,5 +1,5 @@
 {
-  "ver": 1,
+  "ver": 2,
   "note": "官方剧的分类标签（发现页筛选用，值来自 content_worlds.js 的 TAGS / GS_TAGS）和挑战任务。每上线一部新剧，在这里加一条。",
   "works": {
     "w_scmw9m1jz8453861ec49": {
@@ -585,6 +585,84 @@
         "Protective",
         "Slow Burn",
         "Revenge"
+      ]
+    },
+    "w_scmwksf8jr059205f3a7": {
+      "tags": [
+        "Romance",
+        "Workplace",
+        "CEO",
+        "Slow Burn",
+        "Protective"
+      ]
+    },
+    "w_scmvp5wtdd09148a2abe": {
+      "tags": [
+        "Campus",
+        "Romance",
+        "Slow Burn"
+      ]
+    },
+    "w_scmvp5xrb77e61d38b80": {
+      "tags": [
+        "Romantasy",
+        "Paranormal",
+        "Werewolves",
+        "Second Chance",
+        "Slow Burn"
+      ]
+    },
+    "w_scmvp5vqt24677ac84dd": {
+      "tags": [
+        "Romantic Suspense",
+        "Forced Proximity",
+        "Slow Burn",
+        "Hurt/Comfort"
+      ]
+    },
+    "w_scmwpr8uzu0de91e05b5": {
+      "tags": [
+        "Romance",
+        "Small Town",
+        "Second Chance",
+        "Slow Burn",
+        "Workplace"
+      ]
+    },
+    "w_scmwq8aixjcc74eadc64": {
+      "tags": [
+        "Romance",
+        "Mystery",
+        "Second Chance",
+        "Why Choose",
+        "Hidden Identity"
+      ]
+    },
+    "w_scmwq8albg6f65d470ec": {
+      "tags": [
+        "Romance",
+        "Second Chance",
+        "CEO",
+        "Workplace",
+        "Love Triangle"
+      ]
+    },
+    "w_scmwq8anqeea17e55836": {
+      "tags": [
+        "Romantasy",
+        "Werewolves",
+        "Why Choose",
+        "Protective",
+        "Hidden Identity"
+      ]
+    },
+    "w_scmws43jxc757c857838": {
+      "tags": [
+        "Modern Romance",
+        "Mystery",
+        "Second Chance",
+        "Workplace",
+        "Slow Burn"
       ]
     }
   }

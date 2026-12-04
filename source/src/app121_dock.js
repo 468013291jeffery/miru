@@ -57,7 +57,9 @@
     const btn = document.querySelector("#pkwrap.dock [data-ai97]"), box = document.getElementById("ai97o"); if (!btn || btn.disabled) return;
     const zh = (typeof CL === "function" ? CL() === "zh" : true), has = !!(box && box.querySelector("button"));
     const want = has ? (zh ? "↻ 换一批" : "↻ New ideas") : (zh ? "✨ AI 帮我想" : "✨ Help me say it");
-    if (btn.textContent !== want) btn.textContent = want;
+    /* 2026-11-30：中文界面会把按钮字转成繁体（app163），这里以前看到「幫」不等于「帮」就又改回简体，两边来回改 ⇒ 剧情页直接卡死。现在繁体也算对。 */
+    const hw = (zh && typeof window.toHant === "function") ? window.toHant(want) : want;
+    if (btn.textContent !== want && btn.textContent !== hw) btn.textContent = hw;
   }
   try { new MutationObserver(relabel).observe(document.body, { childList: true, subtree: true }); } catch (e) { console.warn("[dock121] observer", e); }
   /* 2026-11-04（玩家：新弹出来的那句下面被挡住了，要往上调）

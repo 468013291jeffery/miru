@@ -127,6 +127,74 @@ async function saveCfg(sql, v, who) {
   return cfg(sql);
 }
 
+/* 2026-12-01 彩蛋 / 买断角色卡：收入创作者和平台五五分（产品定）。
+   玩家解锁彩蛋走服务器 {op:'egg'}：价格按作品包里创作者填的来（不信客户端）、从钱包扣钻、记一条 egg_buy 事件；
+   创作者应得 = 自己作品被买的钻石总数的一半（向下取整，零头留着凑下次），已发的看 ledger 里 key 以 eggshare: 开头的记录，不会重复发。
+   官方作品（作者 miru）和作者自己买自己的不分成。 */
+/* 2026-12-04 二创拆分（老板：需要拆分）：二创作品产生的创作者分成，二创作者 70%、原作者 30%（创作者协议第 9 条）。
+   二创作品 = 作品包里 world.remixOrigin 指向另一部社区作品（发布时客户端填），且原作者不是同一个人、不是官方。 */
+const RX_ORIGIN = 0.3;
+async function remixLinks(sql) {
+  try {
+    return await sql(`SELECT r.id AS rid, r.author AS ra, o.author AS oa FROM works r JOIN works o ON o.id = r.pack->'world'->>'remixOrigin'
+      WHERE r.pack->'world'->>'remixOrigin' IS NOT NULL AND o.author IS NOT NULL AND o.author <> 'miru' AND o.author <> r.author`);
+  } catch (_) { return []; }
+}
+async function settleEggs(sql, author) {
+  if (!author) return;
+  const s = (await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1", [author]))[0];
+  const links = await remixLinks(sql); const mineRx = links.filter(x => x.ra === author).map(x => x.rid), fromRx = links.filter(x => x.oa === author).map(x => x.rid);
+  const sumW = async ids => ids.length ? Number(((await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'wid' = ANY($1)", [ids]))[0] || {}).n) || 0 : 0;
+  const rxN = await sumW(mineRx), orN = await sumW(fromRx);
+  const due = Math.floor((Number(s && s.n) - rxN) / 2 + rxN / 2 * (1 - RX_ORIGIN) + orN / 2 * RX_ORIGIN);
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  const add = due - paid;
+  if (add > 0) await W.apply(sql, author, add, 'egg_share', 'eggshare:' + author + ':' + due);
+}
+async function eggStats(sql, author) {
+  const rows = await sql("SELECT props->>'wid' AS wid, count(*)::int AS sold, COALESCE(sum((props->>'n')::int),0)::int AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1 GROUP BY 1 ORDER BY 3 DESC LIMIT 50", [author]);
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  return { works: rows, sold: rows.reduce((a, r) => a + r.sold, 0), gross: rows.reduce((a, r) => a + r.n, 0), paid };
+}
+
+/* 2026-12-02 AI 对话分成（老板：创作者分成按你说的比例做 —— 参考 Postype 角色对话合作计划 5% / 7% / 10%）：
+   玩家在某位创作者的作品里（剧情或模拟器）花钻石和 AI 对话，创作者按等级拿一部分：Lv1–3 5%、Lv4–5 7%、Lv6 起 10%。
+   彩蛋 / 买断角色卡仍是五五分（settleEggs），不变。官方作品和作者自己在自己作品里花的不算。
+   客户端每次扣钻时记一条 ugc_spend 事件（作品 id + 钻石数）；结算时每个玩家每天最多只算他当天在账本里真实扣掉的钻石数，假事件拿不到钱。
+   按「新增的流水 × 当前比例」结算进创作者钱包，账本 key 以 chatshare: 开头，记着结算到的累计流水，不会重复发。 */
+/* 2026-12-04 老板：分成按行业惯例定 —— Lv7 王牌 / 签约作者 15%（和创作者协议第 9 条一致） */
+const CHAT_RATE = lv => lv >= 7 ? 0.15 : lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
+async function chatGross(sql, author) {
+  const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
+      FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.author=$1 AND w.author<>'miru' AND e.user_id IS NOT NULL AND e.user_id<>$1 GROUP BY 1,2),
+    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross, count(DISTINCT e.user_id)::int AS players FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [author]);
+  return r[0] || { gross: 0, players: 0 };
+}
+/* 二创作品的对话流水：二创作者算 70%，原作者算 30%（各自按自己的等级比例） */
+async function chatGrossWorks(sql, ids) {
+  if (!ids.length) return 0;
+  const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
+      FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.id = ANY($1) AND e.user_id IS NOT NULL AND e.user_id<>w.author GROUP BY 1,2),
+    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [ids]);
+  return Number((r[0] || {}).gross) || 0;
+}
+async function settleChat(sql, author) {
+  if (!author || author === 'miru') return null;
+  const g0 = await chatGross(sql, author);
+  const links = await remixLinks(sql);
+  const rxG = await chatGrossWorks(sql, links.filter(x => x.ra === author).map(x => x.rid)), orG = await chatGrossWorks(sql, links.filter(x => x.oa === author).map(x => x.rid));
+  const g = { gross: Math.floor(g0.gross - rxG * RX_ORIGIN + orG * RX_ORIGIN), players: g0.players };
+  const last = await sql("SELECT key FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%' ORDER BY id DESC LIMIT 1", [author]);
+  const done = last[0] ? Number(String(last[0].key).split(':')[2]) || 0 : 0;
+  const lv = (await require('./_level').of(sql, author)).lv, rate = CHAT_RATE(lv);
+  const add = Math.floor((g.gross - done) * rate);
+  if (add > 0) await W.apply(sql, author, add, 'chat_share', 'chatshare:' + author + ':' + g.gross);
+  else if (g.gross > done && Math.floor((g.gross - done) * rate) === 0) { /* 零头不够 1 钻，留着下次凑 */ }
+  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [author]))[0] || {}).g) || 0;
+  return { gross: g.gross, players: g.players, rate, lv, paid };
+}
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db();
@@ -166,6 +234,45 @@ module.exports = L.wrap(async (req, res) => {
     await ev(sql, u.uid, 'promo_bind', { promoter, wid: okWid(b.wid), days: c.days });
     return L.send(res, 200, { ok: true });
   }
+  if (b.op === 'egg') {
+    const wid = okWid(b.wid), name = String(b.c || '').slice(0, 40), k = String(b.k == null ? '' : b.k).slice(0, 2);
+    if (!wid || !name || !/^(\d|\*)$/.test(k)) return L.bad(res, 'bad egg');
+    const w = (await sql('SELECT author, pack FROM works WHERE id=$1', [wid]))[0];
+    let n = Math.trunc(Number(b.n)), author = null;
+    if (w) {
+      let pk = w.pack; if (typeof pk === 'string') { try { pk = JSON.parse(pk); } catch (_) { pk = {}; } }
+      let pc = ((pk && Array.isArray(pk.characters)) ? pk.characters : []).find(x => x && String(x.name || '') === name);
+      if (!(pc && Array.isArray(pc.eggs) && pc.eggs.length) && pk && pk.chars && typeof pk.chars === 'object') {
+        /* 「角色工作室」发布的角色卡：彩蛋存在角色的 studio 里 */
+        const sc = Object.values(pk.chars).find(x => x && String(x.n || '') === name);
+        if (sc && sc.studio && Array.isArray(sc.studio.eggs)) pc = { eggs: sc.studio.eggs, buyout: sc.studio.buyout };
+      }
+      const eggs = pc && Array.isArray(pc.eggs) ? pc.eggs.filter(e => e && e.title) : [];
+      const pr = e => Math.max(1, Math.min(50, Math.round(Number(e && e.price) || 5)));
+      if (eggs.length) {
+        if (k === '*') n = Number(pc.buyout) > 0 ? Math.min(500, Math.round(Number(pc.buyout))) : Math.max(10, Math.round(eggs.reduce((a, e) => a + pr(e), 0) * 0.6));
+        else { const e = eggs[+k]; if (!e) return L.bad(res, 'no such egg'); n = pr(e); }
+        if (w.author && w.author !== 'miru' && w.author !== u.uid) author = w.author;
+      }
+    }
+    if (!(n > 0 && n <= 500)) return L.bad(res, 'bad price');
+    const r = await W.apply(sql, u.uid, -n, ('egg:' + wid).slice(0, 40), ('egg:' + u.uid + ':' + wid + ':' + name + ':' + k).slice(0, 180));
+    if (!r) { const g = await sql('SELECT gems FROM wallet WHERE user_id=$1', [u.uid]); return L.send(res, 402, { ok: false, error: 'not enough diamonds', gems: g[0] ? g[0].gems : 0 }); }
+    if (r.code) return L.send(res, r.code, Object.assign({ ok: false }, r));
+    if (!r.dup) {
+      await ev(sql, u.uid, 'egg_buy', { wid, c: name, k, n, author });
+      await ev(sql, u.uid, 'promo_use', { wid, n, why: k === '*' ? 'egg196_buy' : 'egg196' });
+      if (author) await settleEggs(sql, author);
+    }
+    return L.send(res, 200, { ok: true, gems: r.gems, dup: !!r.dup, n });
+  }
+  if (req.method === 'GET' && q.r === 'chatshare') {
+    return L.send(res, 200, Object.assign({ ok: true, tiers: [{ lv: '1–3', rate: 0.05 }, { lv: '4–5', rate: 0.07 }, { lv: '6', rate: 0.10 }, { lv: '7+', rate: 0.15 }] }, await settleChat(sql, u.uid)));
+  }
+  if (req.method === 'GET' && q.r === 'egg') {
+    await settleEggs(sql, u.uid);
+    return L.send(res, 200, Object.assign({ ok: true, share: 0.5 }, await eggStats(sql, u.uid)));
+  }
   if (b.op === 'use') {
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 40);
     for (const it of items) {
@@ -186,3 +293,4 @@ module.exports = L.wrap(async (req, res) => {
 module.exports.adminOverview = adminOverview;
 module.exports.saveCfg = saveCfg;
 module.exports.settle = settle;
+module.exports.settleChat = settleChat; module.exports.chatGross = chatGross;

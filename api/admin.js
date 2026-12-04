@@ -3,13 +3,14 @@
 //       X-Admin-Key: <ADMIN_KEY> also works (owner, for scripts).
 // Roles: owner · admin · reviewer · support · analyst (see L.ROLES). Every write is recorded in audit_log.
 const L = require('./_lib');
+const GEO = require('./_geo');
 const LED = require('./_ledger');
 const TR = require('./_transcript');
 
 const PAGE = q => { const size = Math.min(Math.max(Number(q.size) || 20, 1), 200), page = Math.max(Number(q.page) || 1, 1); return { size, page, off: (page - 1) * size }; };
 const like = s => '%' + String(s || '').replace(/[%_\\]/g, m => '\\' + m) + '%';
 const deny = (res) => L.bad(res, '没有权限 / forbidden', 403);
-const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub });
+const userOut = u => ({ id: u.id, email: u.email, name: u.name, provider: u.provider || (u.email ? 'email' : 'guest'), status: u.status || 'active', ban_reason: u.ban_reason, ban_until: u.ban_until, lang: u.lang, platform: u.platform, avatar: u.avatar, note: u.note, created_at: u.created_at, last_seen: u.last_seen, gems: u.gems == null ? undefined : u.gems, works: u.works == null ? undefined : u.works, google: !!u.google_sub, apple: !!u.apple_sub, ip: (u.seen_last || {}).ip || '', cc: (u.seen_last || {}).cc || GEO.geo((u.seen_last || {}).ip) || '', dev: (u.seen_last || {}).dev || '', ua: (u.seen_last || {}).ua || '', first_ip: (u.seen_first || {}).ip || '' });
 
 async function grant(sql, uid, n, reason) {
   await sql('INSERT INTO wallet (user_id, gems) VALUES ($1, 0) ON CONFLICT DO NOTHING', [uid]);
@@ -21,6 +22,9 @@ async function grant(sql, uid, n, reason) {
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res, 'GET, POST, OPTIONS')) return;
   const sql = await L.db(); const q = req.query || {}; const r = String(q.r || ''); const b = req.method === 'POST' ? L.jsonBody(req) : {};
+  /* 2026-11-24 · 初始密码：管理员批量设的密码只能用来第一次登录，登录后必须先改密码才能用后台（名单存 config.admin_must_change） */
+  const mustList = async () => { try { const v = (await sql("SELECT value FROM config WHERE key='admin_must_change'"))[0]; return Array.isArray(v && v.value) ? v.value : []; } catch (_) { return []; } };
+  const setMust = async (ids, on) => { const cur = new Set(await mustList()); ids.forEach(i => on ? cur.add(i) : cur.delete(i)); await sql("INSERT INTO config (key, value, updated_by, updated_at) VALUES ('admin_must_change', $1::jsonb, 'system', now()) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()", [JSON.stringify([...cur])]); };
 
   /* ---------- sign in ---------- */
   if (r === 'login') {
@@ -36,23 +40,39 @@ module.exports = L.wrap(async (req, res) => {
     if (a.status !== 'active') return L.bad(res, '该管理员账号已停用', 403);
     await sql('UPDATE admins SET last_login=now() WHERE id=$1', [a.id]);
     await L.audit(sql, a, 'login', 'admin', a.id, {}, req);
-    return L.send(res, 200, { token: L.adminToken(a), admin: { id: a.id, username: a.username, name: a.name, role: a.role }, perms: L.ROLES[a.role] });
+    return L.send(res, 200, { token: L.adminToken(a), admin: { id: a.id, username: a.username, name: a.name, role: a.role }, perms: L.ROLES[a.role], must_change: (await mustList()).includes(a.id) });
   }
 
   const A = await L.whoAdmin(req);
   if (!A) return L.bad(res, '请先登录后台', 401);
   const need = p => { if (!L.can(A.role, p)) { deny(res); return false; } return true; };
   const log = (action, kind, id, detail) => L.audit(sql, A, action, kind, id, detail, req);
+  const MUST = (await mustList()).includes(A.id);
+  if (MUST && r !== 'me' && r !== 'password') return L.bad(res, '请先修改初始密码 / change your initial password first', 403);
 
-  if (r === 'me') return L.send(res, 200, { admin: { id: A.id, username: A.username, name: A.name, role: A.role }, perms: L.ROLES[A.role] });
+  if (r === 'me') return L.send(res, 200, { admin: { id: A.id, username: A.username, name: A.name, role: A.role }, perms: L.ROLES[A.role], must_change: MUST });
   if (r === 'password') {
     if (A.id === 'key') return L.bad(res, 'ADMIN_KEY 不能在这里改');
     const a = (await sql('SELECT * FROM admins WHERE id=$1', [A.id]))[0];
     if (!L.checkPass(String(b.old || ''), a.pass)) return L.bad(res, '原密码不正确', 401);
     if (String(b.password || '').length < 8) return L.bad(res, '新密码至少 8 位');
+    if (String(b.password) === String(b.old || '')) return L.bad(res, '新密码不能和原密码一样');
     const up = await sql('UPDATE admins SET pass=$2, tv=COALESCE(tv,0)+1 WHERE id=$1 RETURNING *', [A.id, L.hashPass(String(b.password))]);
+    await setMust([A.id], false);
     await log('change_password', 'admin', A.id);
     return L.send(res, 200, { token: L.adminToken(up[0]) });
+  }
+  /* 2026-11-24 编剧（及所有后台账号）自己改用户名 / 笔名。用户名唯一，改完发新 token。 */
+  if (r === 'profile') {
+    if (A.id === 'key') return L.bad(res, 'ADMIN_KEY 账号不能改');
+    const a = (await sql('SELECT * FROM admins WHERE id=$1', [A.id]))[0]; if (!a) return L.bad(res, '账号不存在', 404);
+    const username = b.username == null ? a.username : String(b.username).trim().toLowerCase(), name = b.name == null ? a.name : String(b.name).trim().slice(0, 30);
+    if (!/^[a-z0-9_.-]{3,30}$/.test(username)) return L.bad(res, '用户名 3–30 位：小写字母、数字、下划线、点、横线');
+    if (!name) return L.bad(res, '笔名不能为空');
+    if (username !== a.username && (await sql('SELECT 1 FROM admins WHERE username=$1 AND id<>$2', [username, a.id]))[0]) return L.bad(res, '这个用户名已经有人用了');
+    const up = await sql('UPDATE admins SET username=$2, name=$3 WHERE id=$1 RETURNING *', [a.id, username, name]);
+    await log('admin_profile', 'admin', a.id, { from: a.username, to: username, name });
+    return L.send(res, 200, { token: L.adminToken(up[0]), admin: { id: up[0].id, username: up[0].username, name: up[0].name, role: up[0].role } });
   }
 
   /* ---------- dashboard ---------- */
@@ -104,7 +124,16 @@ module.exports = L.wrap(async (req, res) => {
     const topWorks = await sql("SELECT id, title, author_name, plays, likes FROM works WHERE status='live' ORDER BY plays DESC LIMIT 5");
     const providers = await sql("SELECT coalesce(provider,'guest') AS provider, count(*)::int AS n FROM users WHERE status IS DISTINCT FROM 'deleted' GROUP BY 1");
     const langs = await sql("SELECT coalesce(lang,'?') AS lang, count(*)::int AS n FROM users GROUP BY 1 ORDER BY 2 DESC LIMIT 8");
-    return L.send(res, 200, { kpi: k, series, retention, funnel, topWorks, providers, langs, payTest: process.env.PAY_TEST === '1' });
+    /* 2026-12-02 · 用户地区分布（geo230）：每个用户第一次登录记下的 IP → 国家（老记录没有国家码的用本地 IP 库补），算占比；近 30 天新注册的单独算一份。 */
+    let geo = null;
+    try {
+      const rows = await sql("SELECT DISTINCT ON (e.user_id) e.user_id, e.props->>'ip' AS ip, e.props->>'cc' AS cc, u.created_at FROM events e JOIN users u ON u.id=e.user_id WHERE e.name='seen' AND u.status IS DISTINCT FROM 'deleted' ORDER BY e.user_id, e.at ASC");
+      const all = {}, d30 = {}; let known = 0, t30 = 0; const since = Date.now() - 30 * 864e5;
+      rows.forEach(r => { let c = String(r.cc || '').slice(0, 2).toUpperCase() || GEO.geo(r.ip); if (!c || c === 'ZZ') c = '?'; else known++; all[c] = (all[c] || 0) + 1; if (new Date(r.created_at).getTime() >= since) { d30[c] = (d30[c] || 0) + 1; t30++; } });
+      const list = o => Object.entries(o).map(([cc, n]) => ({ cc, n })).sort((a, b) => b.n - a.n);
+      geo = { total: rows.length, known, all: list(all), d30: list(d30), t30, db: GEO.geoReady() };
+    } catch (_) {}
+    return L.send(res, 200, { kpi: k, series, retention, funnel, topWorks, providers, langs, geo, payTest: process.env.PAY_TEST === '1' });
   }
 
   /* ---------- users ---------- */
@@ -115,7 +144,7 @@ module.exports = L.wrap(async (req, res) => {
     if (q.provider) { args.push(String(q.provider)); w += ` AND coalesce(u.provider,'guest') = $${args.length}`; }
     const order = { last_seen: 'u.last_seen DESC NULLS LAST', gems: 'gems DESC NULLS LAST', created: 'u.created_at DESC' }[q.sort] || 'u.created_at DESC';
     const total = (await sql(`SELECT count(*)::int AS n FROM users u WHERE ${w}`, args))[0].n;
-    const rows = await sql(`SELECT u.*, w.gems, (SELECT count(*) FROM works x WHERE x.author=u.id)::int AS works FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE ${w} ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const rows = await sql(`SELECT u.*, w.gems, (SELECT count(*) FROM works x WHERE x.author=u.id)::int AS works, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name='seen' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE ${w} ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
     return L.send(res, 200, { total, rows: rows.map(userOut) });
   }
   /* ---------- one player: gameplay ledger + dialogue export ---------- */
@@ -149,7 +178,7 @@ module.exports = L.wrap(async (req, res) => {
   if (r === 'user') {
     if (req.method === 'GET') {
       if (!need('users')) return; const id = String(q.id || '');
-      const u = (await sql('SELECT u.*, w.gems, w.plus_until FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
+      const u = (await sql('SELECT u.*, w.gems, w.plus_until, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name=\'seen\' ORDER BY e.at DESC LIMIT 1) AS seen_last, (SELECT props FROM events e WHERE e.user_id=u.id AND e.name=\'seen\' ORDER BY e.at ASC LIMIT 1) AS seen_first FROM users u LEFT JOIN wallet w ON w.user_id=u.id WHERE u.id=$1', [id]))[0];
       if (!u) return L.bad(res, '用户不存在', 404);
       const [ledger, works, assets, orders, reportsBy, st, days] = await Promise.all([
         sql('SELECT id, delta, reason, balance, at FROM ledger WHERE user_id=$1 ORDER BY id DESC LIMIT 100', [id]),
@@ -210,8 +239,42 @@ module.exports = L.wrap(async (req, res) => {
     if (q.status) { args.push(String(q.status)); w += ` AND status=$${args.length}`; }
     if (q.q) { args.push(like(q.q)); w += ` AND (title ILIKE $${args.length} OR author_name ILIKE $${args.length} OR id ILIKE $${args.length} OR author ILIKE $${args.length})`; }
     if (q.reported) w += ' AND reports>0';
+    if (q.kind === 'sim') w += " AND pack->'sim'->>'kind'='sim'";
     const total = (await sql(`SELECT count(*)::int AS n FROM works WHERE ${w}`, args))[0].n;
-    const rows = await sql(`SELECT id, author, author_name, title, hook, lang, orient, tags, cover, status, qa, plays, likes, reports, featured, reject_reason, reviewed_by, reviewed_at, created_at, updated_at, length(pack::text)::int AS bytes FROM works WHERE ${w} ORDER BY ${q.status === 'pending' ? 'updated_at ASC' : 'updated_at DESC'} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const rows = await sql(`SELECT id, author, author_name, title, hook, lang, orient, tags, cover, status, qa, plays, likes, reports, featured, reject_reason, reviewed_by, reviewed_at, created_at, updated_at, length(pack::text)::int AS bytes, pack->'sim'->>'kind' AS simkind FROM works WHERE ${w} ORDER BY ${q.status === 'pending' ? 'updated_at ASC' : 'updated_at DESC'} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    try { const LV = (await require('./_level').all(sql)).levels; rows.forEach(x => { const l = LV[x.author]; x.author_lv = l ? l.lv : 1; }); if (q.status === 'pending') rows.sort((a, c) => ((c.author_lv >= 4) - (a.author_lv >= 4)) || 0); } catch (_) {}
+    return L.send(res, 200, { total, rows });
+  }
+  /* ---------- creators（2026-12-02，author240）：前台有创作者主页 / 关注 / 模拟器工坊，后台对应一页「创作者」 ---------- */
+  /* ---------- growth（2026-12-02，growth241）：留存 / LTV / 渠道 / ROI 分析，花费录入 ---------- */
+  if (r === 'growth') { if (!need('orders')) return; return require('./_growth').handle(L, sql, req, res, q, b, A, log); }
+  if (r === 'creators' || r === 'creator') {
+    if (!need('works')) return;
+    const FOL = await require('./_follow').src(sql);
+    if (r === 'creator' && req.method === 'POST') {
+      /* 手动调整等级（签约作者 / 违规降级 / 年度殿堂）：lv 为空 = 恢复自动 */
+      const id = String(b.id || ''); if (!id) return L.bad(res, 'id required');
+      const lv = b.lv ? Math.max(1, Math.min(8, Number(b.lv) || 1)) : null;
+      await require('./_level').setOverride(sql, id, lv, b.note, A.name || A.username);
+      await log('creator_level_set', 'user', id, { lv, note: b.note || '' });
+      return L.send(res, 200, { ok: true, level: await require('./_level').of(sql, id) });
+    }
+    if (r === 'creator') {
+      const id = String(q.id || '');
+      const works = await sql("SELECT id, title, status, plays, likes, reports, featured, created_at, updated_at, pack->'sim'->>'kind' AS simkind FROM works WHERE author=$1 ORDER BY updated_at DESC LIMIT 200", [id]);
+      let user = null; try { user = (await sql('SELECT id, email, name, avatar, status, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; } catch (_) { user = (await sql('SELECT id, email, name, created_at, last_seen FROM users WHERE id=$1', [id]))[0] || null; }
+      const fol = await sql(`SELECT f.user_id, f.at, u.name FROM ${FOL} f LEFT JOIN users u ON u.id=f.user_id WHERE f.author_id=$1 ORDER BY f.user_id LIMIT 100`, [id]);
+      const cnt = await sql(`SELECT (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${FOL} f WHERE f.user_id=$1) AS following`, [id]);
+      const LVL = require('./_level'); const level = await LVL.of(sql, id); const profile = (await LVL.profiles(sql))[id] || null;
+      let chat = null; try { const P = require('./promo'); const g = await P.chatGross(sql, id); const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [id]))[0] || {}).g) || 0; const eggPaid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [id]))[0] || {}).g) || 0; chat = { gross: g.gross, players: g.players, paid, eggPaid, rate: level.lv >= 6 ? 0.10 : level.lv >= 4 ? 0.07 : 0.05 }; } catch (_) {}
+      return L.send(res, 200, { user, works, followers: fol, counts: cnt[0] || {}, level, levels: LVL.LEVELS, profile, chat });
+    }
+    const p = PAGE(q); const args = []; let w = "author IS NOT NULL AND author<>'miru'";
+    if (q.q) { args.push(like(q.q)); w += ` AND (author_name ILIKE $${args.length} OR author ILIKE $${args.length})`; }
+    const total = (await sql(`SELECT count(DISTINCT author)::int AS n FROM works WHERE ${w}`, args))[0].n;
+    const order = { plays: 'plays DESC', followers: 'followers DESC', works: 'works DESC' }[String(q.sort || '')] || 'last DESC';
+    const rows = await sql(`SELECT author AS id, max(author_name) AS name, count(*)::int AS works, (count(*) FILTER (WHERE status='live'))::int AS live, (count(*) FILTER (WHERE status='pending'))::int AS pending, (count(*) FILTER (WHERE pack->'sim'->>'kind'='sim'))::int AS sims, COALESCE(sum(plays),0)::int AS plays, COALESCE(sum(likes),0)::int AS likes, COALESCE(sum(reports),0)::int AS reports, (count(*) FILTER (WHERE featured))::int AS featured, max(updated_at) AS last, (SELECT count(*)::int FROM ${FOL} f WHERE f.author_id=works.author) AS followers FROM works WHERE ${w} GROUP BY author ORDER BY ${order} LIMIT ${p.size} OFFSET ${p.off}`, args);
+    const LVL = require('./_level'); const LV = (await LVL.all(sql, true)).levels; rows.forEach(x => { x.level = LV[x.id] || LVL.creatorLevel({}); });
     return L.send(res, 200, { total, rows });
   }
   if (r === 'work') {
@@ -231,6 +294,8 @@ module.exports = L.wrap(async (req, res) => {
       await log('work_' + op, 'work', id, { reason }); return L.send(res, 200, { ok: true, status: map[op] });
     }
     if (op === 'feature' || op === 'unfeature') { await sql('UPDATE works SET featured=$2 WHERE id=$1', [id, op === 'feature']); await log('work_' + op, 'work', id); return L.send(res, 200, { ok: true }); }
+    /* 2026-11-30 · 补登记上线语言（pack.meta.langs）：剧本资源里已经有这种语言、只是登记漏了时用（例：《未读的选择》的中文） */
+    if (op === 'langs') { if (!L.can(A.role, 'config')) return deny(res); const add = (Array.isArray(b.add) ? b.add : []).map(String).filter(x => /^(zh|en|ja|ko|es)$/.test(x)); if (!add.length) return L.bad(res, 'add 必填（zh/en/ja/ko/es）'); const row = (await sql('SELECT pack FROM works WHERE id=$1', [id]))[0]; if (!row) return L.bad(res, '作品不存在', 404); const p = row.pack || {}; p.meta = Object.assign({}, p.meta || {}); p.meta.langs = Array.from(new Set([].concat(Array.isArray(p.meta.langs) ? p.meta.langs : [], add))); await sql('UPDATE works SET pack=$2::jsonb, updated_at=now() WHERE id=$1', [id, JSON.stringify(p)]); await log('work_langs', 'work', id, { add, langs: p.meta.langs }); return L.send(res, 200, { ok: true, langs: p.meta.langs }); }
     if (op === 'delete') { if (!L.can(A.role, 'config')) return deny(res); await sql('DELETE FROM works WHERE id=$1', [id]); await log('work_delete', 'work', id, { reason }); return L.send(res, 200, { ok: true }); }
     return L.bad(res, 'unknown op');
   }
@@ -270,6 +335,38 @@ module.exports = L.wrap(async (req, res) => {
     if (!['resolve', 'dismiss'].includes(op)) return L.bad(res, 'unknown op');
     await sql('UPDATE reports SET status=$2, handled_by=$3, handled_at=now(), note=$4 WHERE id=$1', [id, op === 'resolve' ? 'resolved' : 'dismissed', A.name || A.username, String(b.note || '').slice(0, 300)]);
     await log('report_' + op, 'report', id, { note: b.note }); return L.send(res, 200, { ok: true });
+  }
+
+  /* ---------- 2026-11-24 编剧看自己剧的数据：编剧只拿到自己名下（config.owner_id）已上线的剧，管理员看全部；不返回推广人和分佣设置 ---------- */
+  if (r === 'mystats') {
+    if (!need('scripts')) return;
+    const mine = A.role === 'writer';
+    const own = await sql("SELECT id, title, work_id, status FROM scripts WHERE work_id IS NOT NULL" + (mine ? " AND config->>'owner_id'=$1" : "") + " ORDER BY published_at DESC NULLS LAST LIMIT 300", mine ? [A.id] : []);
+    const ids = own.map(s => s.work_id);
+    if (!ids.length) return L.send(res, 200, { days: Number(q.days) || 30, centsPerGem: 0, works: [] });
+    const P = require('./promo');
+    const ov = await P.adminOverview(sql, q);
+    const byW = Object.fromEntries((ov.works || []).map(w => [w.wid, w]));
+    const meta = Object.fromEntries((await sql('SELECT id, plays, likes, status FROM works WHERE id = ANY($1::text[])', [ids])).map(m => [m.id, m]));
+    const works = own.map(s => { const w = byW[s.work_id] || {}, m = meta[s.work_id] || {}; return { wid: s.work_id, sid: s.id, title: s.title, status: m.status || s.status, plays: Number(m.plays) || 0, likes: Number(m.likes) || 0, gems: Number(w.gems) || 0, spenders: Number(w.spenders) || 0, gem_cents: Number(w.gem_cents) || 0, orders: Number(w.orders) || 0, pay_cents: Number(w.pay_cents) || 0, promo_cents: Number(w.promo_cents) || 0, clicks: Number(w.clicks) || 0 }; });
+    /* 推广我的剧的人（只按自己的剧过滤；不返回推广人的邮箱） */
+    let promoters = [];
+    try {
+      const since = new Date(Date.now() - ov.days * 864e5).toISOString(), titleOf = Object.fromEntries(own.map(s => [s.work_id, s.title]));
+      promoters = (await sql(`WITH k AS (SELECT props->>'promoter' AS promoter, props->>'wid' AS wid, count(*)::int AS n FROM events WHERE name='promo_click' AND at > $1 AND props->>'wid' = ANY($2::text[]) GROUP BY 1, 2),
+        b AS (SELECT props->>'promoter' AS promoter, props->>'wid' AS wid, count(*)::int AS n FROM events WHERE name='promo_bind' AND at > $1 AND props->>'wid' = ANY($2::text[]) GROUP BY 1, 2),
+        m AS (SELECT props->>'promoter' AS promoter, props->>'wid' AS wid, count(DISTINCT user_id)::int AS payers, COALESCE(sum((props->>'cents')::int), 0)::int AS cents, COALESCE(sum((props->>'comm')::float8), 0)::float8 AS comm FROM events WHERE name='promo_comm' AND at > $1 AND props->>'wid' = ANY($2::text[]) GROUP BY 1, 2),
+        ids AS (SELECT promoter, wid FROM k UNION SELECT promoter, wid FROM b UNION SELECT promoter, wid FROM m)
+        SELECT ids.wid, u.name, (SELECT c.props->>'code' FROM events c WHERE c.name='promo_code' AND c.user_id::text = ids.promoter ORDER BY c.id LIMIT 1) AS code,
+          COALESCE(k.n, 0) AS clicks, COALESCE(b.n, 0) AS users, COALESCE(m.payers, 0) AS payers, COALESCE(m.cents, 0) AS sales, COALESCE(m.comm, 0) AS comm
+        FROM ids LEFT JOIN users u ON u.id::text = ids.promoter
+          LEFT JOIN k ON k.promoter IS NOT DISTINCT FROM ids.promoter AND k.wid IS NOT DISTINCT FROM ids.wid
+          LEFT JOIN b ON b.promoter IS NOT DISTINCT FROM ids.promoter AND b.wid IS NOT DISTINCT FROM ids.wid
+          LEFT JOIN m ON m.promoter IS NOT DISTINCT FROM ids.promoter AND m.wid IS NOT DISTINCT FROM ids.wid
+        WHERE ids.promoter IS NOT NULL ORDER BY sales DESC, users DESC, clicks DESC LIMIT 300`, [since, ids])).map(p => ({ wid: p.wid, title: titleOf[p.wid] || p.wid, name: p.name || '', code: p.code || '', clicks: Number(p.clicks) || 0, users: Number(p.users) || 0, payers: Number(p.payers) || 0, sales: Number(p.sales) || 0, comm: Number(p.comm) || 0 }));
+    } catch (e) { promoters = []; }
+    const c = ov.cfg || {};
+    return L.send(res, 200, { days: ov.days, centsPerGem: ov.centsPerGem, cfg: { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on }, works, promoters });
   }
 
   /* ---------- 2026-11-16 推广分佣 + 单剧收入（数据在 api/promo.js） ---------- */
@@ -332,9 +429,188 @@ module.exports = L.wrap(async (req, res) => {
   }
 
   /* ---------- operations config ---------- */
+  /* 2026-11-24 后台保存密钥（目前只有 Unity S2S 回调密钥）。存在 config 表的 secret_* 键里（配置接口读取时会剔除，不会被带出去）；
+     读取只返回「是否已设置」，不回传值；审计日志不记录值。 */
+  /* 2026-11-25 · 在线作品英文版补齐（pack.script_en）。在线作品必须有英文版：没有 script_en、或英文版里还夹着中文的，
+     用服务器上的模型按行翻译剧本——⟦指令⟧ 的结构和参数原样保留，只翻人能看到的文字；人名先统一译好，全剧一致。
+     后台任务在服务器进程里跑（POST op:start），GET 看进度。成功后写回 pack.script_en，并保证 pack.meta.langs 含 en。 */
+  if (r === 'en_backfill') {
+    if (!need('config')) return;
+    const ST = global.__enfill || (global.__enfill = { running: false, at: null, cur: null, done: [], fail: [], log: [] });
+    const HAN = /[一-鿿]/, hanN = s => (String(s || '').match(/[一-鿿]/g) || []).length;
+    if (req.method === 'GET') {
+      const rows = await sql("SELECT id, title, length(pack->>'script') AS zh, length(pack->>'script_en') AS en FROM works WHERE status='live' ORDER BY created_at");
+      return L.send(res, 200, { state: ST, works: rows });
+    }
+    /* 人物卡改名：英文版 ⟦CHAR|名字|…⟧ 和台词里的名字对不上时用（只改 CHAR 行的名字字段，保持原来的编码方式） */
+    if (b.op === 'char_rename') {
+      const id = String(b.id || ''), from = String(b.from || ''), to = String(b.to || '').replace(/[|⟦⟧]/g, ''), key = 'script_' + (/^(en|ja|ko|es)$/.test(b.lang) ? b.lang : 'en');
+      if (!id || !from || !to) return L.bad(res, 'id/from/to 必填');
+      const row = (await sql('SELECT pack FROM works WHERE id=$1', [id]))[0]; if (!row) return L.bad(res, '作品不存在', 404);
+      const p = row.pack || {}; let n = 0;
+      p[key] = String(p[key] || '').split('\n').map(l => /^\s*⟦CHAR\|/.test(l) ? l.replace(/^(\s*⟦CHAR\|)([^|⟧]*)/, (m, a, x) => { let d; try { d = decodeURIComponent(x); } catch (_) { d = x; } if (d !== from) return m; n++; return a + (/%[0-9A-Fa-f]{2}/.test(x) ? encodeURIComponent(to) : to); }) : l).join('\n');
+      if (n) await sql('UPDATE works SET pack=$2::jsonb, updated_at=now() WHERE id=$1', [id, JSON.stringify(p)]);
+      await log('char_rename', 'work', id, { from, to, n, key });
+      return L.send(res, 200, { ok: true, n });
+    }
+    if (b.op !== 'start') return L.bad(res, 'unknown op');
+    if (ST.running) return L.send(res, 200, { ok: true, already: true, state: ST });
+    const say = m => { ST.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); if (ST.log.length > 200) ST.log.splice(0, ST.log.length - 200); };
+    const SYS = (gloss) => 'You translate an interactive romance-drama script from Simplified Chinese into natural, vivid American English for an English-language app. ' +
+      'You receive a JSON array of script lines and must return ONLY a JSON array of the same length, one translated line per input line, same order. Rules: ' +
+      '(1) Keep every markup token exactly: lines may start with "#", "####", or contain ⟦...⟧ commands. Inside ⟦CMD|a|b|...⟧ keep the command word and the number and order of "|" fields; translate only fields that are human-readable Chinese text (names, descriptions, scene labels); never translate ids, codes, numbers, flags or variable names. ' +
+      '(2) Heading keywords stay as they are (CHAPTER, SCENE, CHOICE, ENDING, option letters like "A｜"); keep the full-width "｜" separator. ' +
+      '(3) Dialogue lines look like "名字：“台词”" → write "Name: “line”" (English colon + space, keep curly quotes). The speaker keys "旁白" (narrator) and "你" (the player) are system keys: keep them exactly as written, e.g. "旁白：“…”" stays "旁白：" + translated text, "你：" stays "你：" + translated text; in ⟦CHAR|你|…⟧ keep the name field "你". Translate every other speaker name. ' +
+      '(4) Keep tone (flirty, tense, dramatic), keep second person ("you") for the player, no added notes, no explanations, no quotes around the whole line. ' +
+      (gloss ? '(5) Use these character names consistently: ' + gloss + '.' : '');
+    const llmArr = async (lines, gloss, depth) => {
+      let arr = null;
+      try {
+        const txt = await L.llm([{ role: 'system', content: SYS(gloss) }, { role: 'user', content: JSON.stringify(lines) }], Math.min(7000, 400 + lines.join('').length * 4), 120000);
+        arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1));
+      } catch (_) { arr = null; }
+      if (Array.isArray(arr) && arr.length === lines.length) return arr.map(x => String(x == null ? '' : x));
+      if (lines.length > 1 && (depth || 0) < 4) { const m = Math.ceil(lines.length / 2); const a1 = await llmArr(lines.slice(0, m), gloss, (depth || 0) + 1), a2 = await llmArr(lines.slice(m), gloss, (depth || 0) + 1); return (a1 || new Array(m).fill(null)).concat(a2 || new Array(lines.length - m).fill(null)); }
+      if (lines.length === 1) await new Promise(z => setTimeout(z, 1500));
+      return null;
+    };
+    const shape = l => { const t = String(l).trim(); const head = (t.match(/^#+/) || [''])[0]; const cmds = (t.match(/⟦[A-Z/]+/g) || []).join(','); const bars = (t.match(/⟦[^⟧]*⟧/g) || []).map(c => c.split('|').length).join(','); return head + '§' + cmds + '§' + bars; };
+    /* 2026-11-26 剧本里 ⟦CHAR|…⟧ 的字段是 URL 编码的（%E4…），检测和翻译前先解码，否则编码过的中文人名/身份会被当成"已翻好"漏掉 */
+    const decC = s => String(s || '').split('\n').map(l => (/^\s*⟦CHAR\|/.test(l) && /%[0-9A-Fa-f]{2}/.test(l)) ? l.replace(/⟦CHAR\|([^⟧]*)⟧/, (m, x) => '⟦CHAR|' + x.split('|').map(f => { try { return decodeURIComponent(f); } catch (_) { return f; } }).join('|') + '⟧') : l).join('\n');
+    const encC = s => String(s || '').split('\n').map(l => /^\s*⟦CHAR\|/.test(l) ? l.replace(/⟦CHAR\|([^⟧]*)⟧/, (m, x) => '⟦CHAR|' + x.split('|').map(f => encodeURIComponent(f)).join('|') + '⟧') : l).join('\n');
+    const keyless = s => String(s).replace(/^(\s*)(?:(?:旁白|你)\s*[：:]\s*)+/, '$1').replace(/⟦CHAR\|你\|/g, '⟦CHAR||').replace(/\|(旁白|你)\s*[：:]/g, '|');
+    const fixNames = s => { let o = String(s); Object.entries(ST.nameMap || {}).sort((x, y) => y[0].length - x[0].length).forEach(([a, e]) => { if (o.includes(a)) o = o.split(a).join(e); }); return o; };
+    const okLine = (src, dst) => !!dst.trim() && shape(src) === shape(dst) && hanN(keyless(dst)) <= 1;
+    const translateLines = async (lines, gloss) => {   /* lines: 只含要翻的行；返回同长数组（失败的行为 null） */
+      const out = new Array(lines.length).fill(null), CH = 36, jobs = [];
+      for (let i = 0; i < lines.length; i += CH) jobs.push(i);
+      let k = 0;
+      const worker = async () => { while (k < jobs.length) { if (Date.now() > (ST.deadline || Infinity)) throw new Error('超时（单部 15 分钟上限），稍后单独处理'); const i = jobs[k++]; const part = lines.slice(i, i + CH); const res = await llmArr(part, gloss, 0); if (res) res.forEach((d, j) => { if (d == null) return; d = fixNames(d); if (okLine(part[j], d)) out[i + j] = d; }); await new Promise(z => setTimeout(z, 1200)); /* 限速：给线上 AI 聊天让路 */ } };
+      await Promise.all([worker(), worker()]);
+      /* 没过校验的行单独再试一次 */
+      for (let pass = 0; pass < 3; pass++) for (let i = 0; i < lines.length; i++) if (out[i] == null) { if (Date.now() > (ST.deadline || Infinity)) throw new Error('超时（单部 15 分钟上限），稍后单独处理'); const res = await llmArr([lines[i]], gloss, 9); if (res && res[0] != null) res[0] = fixNames(res[0]); if (res && res[0] != null && okLine(lines[i], res[0])) out[i] = res[0]; else if (res && res[0] != null && pass === 2) { (ST.badSample || (ST.badSample = [])).length < 40 && ST.badSample.push([lines[i].slice(0, 160), String(res[0]).slice(0, 160)]); } }
+      return out;
+    };
+    const run = async () => {
+      const rows = await sql("SELECT id, title, pack FROM works WHERE status='live' ORDER BY created_at");
+      const todo = rows.filter(w => { const p = w.pack || {}; if (Array.isArray(b.ids) && b.ids.length && !b.ids.includes(w.id)) return false; const zh = typeof p.script === 'string' ? p.script : ''; const en = typeof p.script_en === 'string' ? p.script_en : '';
+        if (!zh.trim()) return false; return b.force === true || !en.trim() || /^\s*(旁白|你)\s*[：:]\s*(旁白|你)\s*[：:]/m.test(en) || hanN(decC(en).split('\n').map(keyless).join('\n')) > 0; });
+      todo.sort((x, y) => ((x.pack && x.pack.meta && x.pack.meta.adult) ? 1 : 0) - ((y.pack && y.pack.meta && y.pack.meta.adult) ? 1 : 0) || String((x.pack || {}).script || '').length - String((y.pack || {}).script || '').length);
+      say('待处理 ' + todo.length + ' 部');
+      for (const w of todo) {
+        ST.cur = w.title; ST.deadline = Date.now() + 15 * 60e3;
+        try {
+          const fresh = (await sql('SELECT pack FROM works WHERE id=$1', [w.id]))[0]; const p = (fresh && fresh.pack) || w.pack;
+          const wasEnc = /⟦CHAR\|[^⟧]*%[0-9A-Fa-f]{2}/.test(String(p.script || ''));
+          const zh = decC(p.script), oldEn = decC(typeof p.script_en === 'string' && p.script_en.trim() && b.force !== true ? p.script_en : '');
+          /* 修补模式：英文版已存在，只重翻里面还带中文的行；否则从中文稿整篇翻 */
+          const base = (oldEn ? oldEn.split('\n') : zh.split('\n')).map(s => String(s).replace(/^(\s*)(旁白|你)\s*([：:])\s*(?:(?:旁白|你)\s*[：:]\s*)+/, '$1$2$3'));
+          let gloss = '';
+          /* 说话人单独处理：「名字：台词」只把台词交给模型，名字查人名表换成英文（旁白 / 你 是系统键，原样保留） */
+          const SPK = /^(\s*)([^\s：:“”"⟦#【】\[\]（）()]{1,16})(\s*[：:]\s*)(.*)$/;
+          const names = new Set();
+          (zh + '\n' + base.join('\n')).split('\n').forEach(l => { const t = l.trim(); if (/^⟦CHAR\|/.test(t)) { const a = t.split('|')[1]; if (a) names.add(a); } else if (!/^[⟦#]/.test(t)) { const m = t.match(SPK); if (m && HAN.test(m[2])) names.add(m[2]); } });
+          names.delete('旁白'); names.delete('你');
+          const nameMap = {};
+          if (oldEn) { const enChars = oldEn.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); }
+          /* 修补模式下中英文逐行对齐：用台词行的说话人对照（玛丽安：… ↔ Marianne: …），保证人物卡名字和台词一致 */
+          if (oldEn) { const zl = zh.split('\n'), el = base; if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
+          const nl = [...names].filter(n => !nameMap[n]);
+          if (nl.length) {
+            const sysN = 'Give each Chinese character name an English rendering for an American romance-drama app. If it is a transliteration of a Western name (e.g. 卢西恩 → Lucien, 阿德里安 → Adrian), return that Western name; if it is a Chinese name, return it in pinyin with capital letters (e.g. 沈砚 → Shen Yan); titles/roles like 摄政王 → The Regent. Return ONLY a JSON array of strings, same order and length.';
+            for (let tries = 0; tries < 3 && nl.some(n => !nameMap[n]); tries++) {
+              const left = nl.filter(n => !nameMap[n]);
+              try { const txt = await L.llm([{ role: 'system', content: sysN }, { role: 'user', content: JSON.stringify(left) }], 2000, 90000); const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(arr) && arr.length === left.length) left.forEach((n, i) => { const e = String(arr[i] || '').trim(); if (e && !HAN.test(e) && e.length < 40) nameMap[n] = e; }); } catch (_) {}
+            }
+          }
+          gloss = Object.entries(nameMap).map(([a, e]) => a + ' → ' + e).join('; '); ST.nameMap = nameMap;
+          const idx = []; base.forEach((l, i) => { if (HAN.test(keyless(l))) idx.push(i); });
+          /* 每一行拆成三类：整行指令 ⟦CMD|…⟧（只翻含中文的字段，CHAR 的名字查人名表）/ 说话人台词 / 其余文字（标题、旁白段落） */
+          const parts = idx.map(i => { const l = base[i], t = l.trim();
+            const cm = t.match(/^⟦([A-Z/]+)\|([\s\S]*)⟧$/);
+            if (cm && t.indexOf('⟦', 1) < 0) return { cmd: cm[1], pre: l.slice(0, l.indexOf('⟦')), f: cm[2].split('|') };
+            if (!/^[⟦#]/.test(t)) { const m = l.match(SPK); if (m) return { pre: m[1], spk: m[2], sep: m[3], text: m[4] }; }
+            return { text: l }; });
+          const need = [];
+          parts.forEach(p => {
+            if (p.cmd) { p.slots = []; p.f.forEach((x, k) => { if (!HAN.test(x) || (p.cmd === 'CHAR' && k === 0)) return; p.slots.push([k, need.length]); need.push(x); }); }
+            else if (HAN.test(p.text)) { p.ni = need.length; need.push(p.text); }
+          });
+          const trd = need.length ? await translateLines(need, gloss) : [];
+          const outL = base.slice(); let bad = 0;
+          idx.forEach((i, j) => {
+            const p = parts[j];
+            if (p.cmd) {
+              const f2 = p.f.slice(); let ok = true;
+              if (p.cmd === 'CHAR' && HAN.test(f2[0]) && f2[0] !== '你') { if (nameMap[f2[0]]) f2[0] = nameMap[f2[0]]; else ok = false; }
+              p.slots.forEach(([k, ni]) => { const d = trd[ni]; if (d == null) ok = false; else f2[k] = String(d).replace(/[|⟦⟧]/g, '/'); });
+              if (!ok) { bad++; return; }
+              outL[i] = p.pre + '⟦' + p.cmd + '|' + f2.join('|') + '⟧'; return;
+            }
+            let text = p.text;
+            if (p.ni != null) { const d = trd[p.ni]; if (d == null) { bad++; return; } text = d; }
+            if (!p.spk) { outL[i] = text; return; }
+            const sys = p.spk === '旁白' || p.spk === '你'; if (sys) text = String(text).replace(/^\s*(?:(?:旁白|你|Narrator|You)\s*[：:]\s*)+/i, '');
+            const spk = sys ? p.spk : (nameMap[p.spk] || (HAN.test(p.spk) ? null : p.spk));
+            if (!spk) { bad++; return; }
+            outL[i] = p.pre + spk + (sys ? p.sep : ': ') + text;
+          });
+          /* 台词里残留的中文人名 → 英文名（长名先换） */
+          const nm = Object.entries(nameMap).sort((x, y) => y[0].length - x[0].length);
+          idx.forEach(i => { let s = outL[i]; nm.forEach(([a, e]) => { if (s.includes(a) && !(s.trim().startsWith(a + '：'))) s = s.split(a).join(e); }); outL[i] = s; });
+          /* 兜底：拆分翻译后仍带中文的行，整行再交给模型修一遍（行首系统键原样保留，行内的「你」按普通文字翻） */
+          { const rest = []; outL.forEach((l, i) => { if (HAN.test(keyless(l))) rest.push(i); });
+            const FIXSYS = 'You fix partially translated lines of an English interactive-story script. Input: a JSON array of lines. Return ONLY a JSON array of the same length, same order. In each line translate every remaining Chinese character into natural English (place names, labels, notes; the pronoun 你 = you/You). Keep everything else exactly: ⟦CMD|…⟧ markup with the same command word and the same number of "|" fields, "#" headings, backtick code, ids, flags, numbers, curly quotes. Only exception: a line that STARTS with the speaker key "旁白：" or "你：" keeps that key exactly, and "旁白：" right after a "|" inside ⟦…⟧ stays as is; anywhere else "旁白：" becomes "Narrator: ".' + (gloss ? ' Character names: ' + gloss : '');
+            for (let k = 0; k < rest.length; k += 20) { if (Date.now() > (ST.deadline || Infinity)) break; const part = rest.slice(k, k + 20).map(i => outL[i]); let arr = null;
+              try { const txt = await L.llm([{ role: 'system', content: FIXSYS }, { role: 'user', content: JSON.stringify(part) }], Math.min(7000, 400 + part.join('').length * 3), 120000); arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); } catch (_) { arr = null; }
+              if (Array.isArray(arr) && arr.length === part.length) arr.forEach((d, j) => { d = fixNames(String(d == null ? '' : d)); if (d.trim() && shape(part[j]) === shape(d) && hanN(keyless(d)) < hanN(keyless(part[j]))) outL[rest[k + j]] = d; });
+              await new Promise(z => setTimeout(z, 1200)); } }
+          const badLeft = idx.filter(i => HAN.test(keyless(outL[i] == null ? '' : outL[i]))).length;
+          const en = wasEnc ? encC(outL.join('\n')) : outL.join('\n'), left = hanN(outL.map(keyless).join('\n'));
+          if (badLeft > Math.max(3, idx.length * 0.05)) throw new Error('未通过校验的行太多：' + badLeft + '/' + idx.length);
+          const np = Object.assign({}, p, { script_en: en });
+          np.meta = Object.assign({}, p.meta || {}); const langs = new Set([].concat(np.meta.langs || [], ['en'])); np.meta.langs = Array.from(langs);
+          await sql('UPDATE works SET pack=$2::jsonb, updated_at=now() WHERE id=$1', [w.id, JSON.stringify(np)]);
+          ST.done.push({ id: w.id, title: w.title, lines: idx.length, bad, han_left: left });
+          say('✓ ' + w.title + '（' + idx.length + ' 行，残留中文 ' + left + ' 字，未过校验 ' + bad + ' 行）');
+        } catch (e) { ST.fail.push({ id: w.id, title: w.title, error: String(e.message || e).slice(0, 200) }); say('✗ ' + w.title + '：' + String(e.message || e).slice(0, 160)); }
+      }
+      ST.cur = null; say('全部结束');
+    };
+    ST.running = true; ST.at = new Date().toISOString(); ST.done = []; ST.fail = []; ST.log = [];
+    run().catch(e => say('fatal ' + String(e.message || e))).finally(() => { ST.running = false; });
+    await log('en_backfill', 'works', '', { force: b.force === true, ids: b.ids || null });
+    return L.send(res, 200, { ok: true, state: ST });
+  }
+  if (r === 'secret') {
+    if (!need('config')) return;
+    const NAMES = { unity_s2s: 'secret_unity_s2s', google_sa: 'secret_google_sa', paypal: 'secret_paypal', xsolla_api: 'secret_xsolla_api', xsolla_wh: 'secret_xsolla_wh', xsolla_mode: 'secret_xsolla_mode', nowpay_api: 'secret_nowpay_api', nowpay_ipn: 'secret_nowpay_ipn', runware: 'secret_runware', openrouter: 'secret_openrouter', openrouter_model: 'secret_openrouter_model', stripe_sk: 'secret_stripe_sk', opcpay_key: 'secret_opcpay_key' };
+    if (req.method === 'GET') { const rows = await sql("SELECT key, updated_at, CASE WHEN key IN ('secret_xsolla_mode','secret_openrouter_model') THEN value END AS value FROM config WHERE key LIKE 'secret_%'"); const out = { stripe_wh: { set: !!rows.find(r => r.key === 'secret_stripe_wh') }, opcpay_wh: { set: !!rows.find(r => r.key === 'secret_opcpay_wh') } }; for (const [n, k] of Object.entries(NAMES)) { const x = rows.find(r => r.key === k); out[n] = { set: !!x, at: x ? x.updated_at : null }; if ((n === 'xsolla_mode' || n === 'openrouter_model') && x) out[n].value = x.value; } return L.send(res, 200, out); }
+    const key = NAMES[String(b.name || '')]; if (!key) return L.bad(res, '未知的密钥名');
+    const val = String(b.value || '').trim();
+    if (key === 'secret_unity_s2s' && !/^[0-9a-fA-F]{16,128}$/.test(val)) return L.bad(res, '密钥格式不对');
+    if (key === 'secret_paypal' && !/^[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'PayPal Secret 格式不对');
+    if (key === 'secret_xsolla_api' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Xsolla API Key 格式不对');
+    if (key === 'secret_xsolla_wh' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'Webhook 密钥格式不对');
+    if (key === 'secret_nowpay_api' && !/^[A-Za-z0-9-]{16,200}$/.test(val)) return L.bad(res, 'NOWPayments API Key 格式不对');
+    if (key === 'secret_nowpay_ipn' && !/^[\x21-\x7e]{6,200}$/.test(val)) return L.bad(res, 'IPN 密钥格式不对');
+    if (key === 'secret_runware' && !/^[A-Za-z0-9_-]{16,200}$/.test(val)) return L.bad(res, 'Runware API Key 格式不对');
+    if (key === 'secret_openrouter' && !/^sk-or-[A-Za-z0-9_-]{20,200}$/.test(val)) return L.bad(res, 'OpenRouter Key 格式不对（应以 sk-or- 开头）');
+    if (key === 'secret_openrouter_model' && !/^[A-Za-z0-9._-]+\/[A-Za-z0-9._:-]+$/.test(val)) return L.bad(res, '模型名格式不对，例如 google/gemma-4-31b-it');
+    if (key === 'secret_xsolla_mode' && !/^(sandbox|live)$/.test(val)) return L.bad(res, '模式只能是 sandbox 或 live');
+    if (key === 'secret_opcpay_key' && !/^yrp_(live|test)_[A-Za-z0-9_-]{8,250}$/.test(val)) return L.bad(res, '一人付 API Key 格式不对（应以 yrp_live_ 开头）');
+    if (key === 'secret_stripe_sk' && !/^(sk|rk)_(live|test)_[A-Za-z0-9]{16,250}$/.test(val)) return L.bad(res, 'Stripe 私钥格式不对（应以 sk_live_ 或 sk_test_ 开头）');
+    if (key === 'secret_google_sa') { let o = null; try { o = JSON.parse(val); } catch (_) {} if (!o || !o.client_email || !o.private_key || val.length > 20000) return L.bad(res, '请粘贴完整的服务账号 JSON（里面要有 client_email 和 private_key）'); }
+    await sql('INSERT INTO config (key, value, updated_by, updated_at) VALUES ($1,$2::jsonb,$3,now()) ON CONFLICT (key) DO UPDATE SET value=$2::jsonb, updated_by=$3, updated_at=now()', [key, JSON.stringify(val), A.name || A.username]); L.configReset(); if (/^secret_openrouter/.test(key) && L.loadOpenRouter) await L.loadOpenRouter(true);
+    await log('secret_update', 'secret', key, { set: true });
+    /* 2026-12-04 Stripe：保存私钥后自动在 Stripe 建 Webhook（指向 /api/stripe?r=webhook）并保存签名密钥 */
+    if (key === 'secret_opcpay_key') { let wh = null; try { wh = await require('./alipay').ensureWebhook(sql, val, A.name || A.username); } catch (e) { wh = { ok: false, error: String(e && e.message || e).slice(0, 200) }; } return L.send(res, 200, { ok: true, webhook: wh }); }
+    if (key === 'secret_stripe_sk') { let wh = null; try { wh = await require('./stripe').ensureWebhook(sql, val, A.name || A.username); } catch (e) { wh = { ok: false, error: String(e && e.message || e).slice(0, 200) }; } return L.send(res, 200, { ok: true, webhook: wh }); }
+    return L.send(res, 200, { ok: true });
+  }
   if (r === 'config') {
     if (!need('config')) return;
-    if (req.method === 'GET') { const c = await L.config(); const rows = await sql('SELECT key, updated_by, updated_at FROM config'); return L.send(res, 200, { values: c, defaults: L.CONFIG_DEFAULTS, meta: rows }); }
+    if (req.method === 'GET') { const c = Object.assign({}, await L.config()); Object.keys(c).forEach(k => { if (/^secret_/.test(k)) delete c[k]; }); const rows = await sql("SELECT key, updated_by, updated_at FROM config WHERE key NOT LIKE 'secret_%'"); return L.send(res, 200, { values: c, defaults: L.CONFIG_DEFAULTS, meta: rows }); }
     const vals = b.values || {}; const changed = {};
     for (const [k, v] of Object.entries(vals)) {
       if (!(k in L.CONFIG_DEFAULTS)) continue;
@@ -412,7 +688,7 @@ module.exports = L.wrap(async (req, res) => {
   /* ---------- console accounts ---------- */
   if (r === 'admins') {
     if (!need('admins')) return;
-    if (req.method === 'GET') return L.send(res, 200, { rows: await sql('SELECT id, username, name, role, status, created_by, created_at, last_login FROM admins ORDER BY created_at'), roles: Object.keys(L.ROLES) });
+    if (req.method === 'GET') { const ml = await mustList(); return L.send(res, 200, { rows: (await sql('SELECT id, username, name, role, status, created_by, created_at, last_login FROM admins ORDER BY created_at')).map(x => Object.assign(x, { must_change: ml.includes(x.id) })), roles: Object.keys(L.ROLES) }); }
     const op = b.op;
     if (op === 'create') {
       const username = String(b.username || '').trim().toLowerCase(), pw = String(b.password || ''), role = String(b.role || '');
@@ -421,11 +697,19 @@ module.exports = L.wrap(async (req, res) => {
       const id = L.newId('ad_'); await sql('INSERT INTO admins (id, username, pass, name, role, created_by) VALUES ($1,$2,$3,$4,$5,$6)', [id, username, L.hashPass(pw), String(b.name || username).slice(0, 30), role, A.name || A.username]);
       await log('admin_create', 'admin', id, { username, role }); return L.send(res, 200, { ok: true, id });
     }
+    if (op === 'bulkpw') {
+      const pw = String(b.password || ''); if (pw.length < 6) return L.bad(res, '初始密码至少 6 位');
+      const ids = (Array.isArray(b.ids) ? b.ids : []).map(String).filter(x => x && x !== A.id).slice(0, 200); if (!ids.length) return L.bad(res, '请先勾选账号');
+      const rows = await sql('UPDATE admins SET pass=$2, tv=COALESCE(tv,0)+1 WHERE id = ANY($1::text[]) AND role <> $3 RETURNING id, username', [ids, L.hashPass(pw), 'owner']);
+      await setMust(rows.map(x => x.id), true);
+      await log('admin_bulk_password', 'admin', '', { n: rows.length, users: rows.map(x => x.username) });
+      return L.send(res, 200, { ok: true, n: rows.length });
+    }
     const t = (await sql('SELECT * FROM admins WHERE id=$1', [String(b.id || '')]))[0]; if (!t) return L.bad(res, '账号不存在', 404);
     if (t.id === A.id && op !== 'update') return L.bad(res, '不能对自己执行这个操作');
     if (op === 'update') { const role = L.ROLES[b.role] ? b.role : t.role; if (t.id === A.id && role !== t.role) return L.bad(res, '不能修改自己的角色'); await sql('UPDATE admins SET name=$2, role=$3 WHERE id=$1', [t.id, String(b.name || t.name).slice(0, 30), role]); await log('admin_update', 'admin', t.id, { name: b.name, role }); return L.send(res, 200, { ok: true }); }
     if (op === 'disable' || op === 'enable') { await sql('UPDATE admins SET status=$2, tv=COALESCE(tv,0)+1 WHERE id=$1', [t.id, op === 'disable' ? 'disabled' : 'active']); await log('admin_' + op, 'admin', t.id); return L.send(res, 200, { ok: true }); }
-    if (op === 'resetpw') { const pw = 'Miru-' + L.crypto.randomBytes(5).toString('hex'); await sql('UPDATE admins SET pass=$2, tv=COALESCE(tv,0)+1 WHERE id=$1', [t.id, L.hashPass(pw)]); await log('admin_reset_password', 'admin', t.id); return L.send(res, 200, { password: pw }); }
+    if (op === 'resetpw') { const pw = 'Miru-' + L.crypto.randomBytes(5).toString('hex'); await sql('UPDATE admins SET pass=$2, tv=COALESCE(tv,0)+1 WHERE id=$1', [t.id, L.hashPass(pw)]); await setMust([t.id], true); await log('admin_reset_password', 'admin', t.id); return L.send(res, 200, { password: pw }); }
     if (op === 'delete') { await sql('DELETE FROM admins WHERE id=$1', [t.id]); await log('admin_delete', 'admin', t.id, { username: t.username }); return L.send(res, 200, { ok: true }); }
     return L.bad(res, 'unknown op');
   }
@@ -441,20 +725,58 @@ module.exports = L.wrap(async (req, res) => {
   }
   if (r === 'events') {
     if (!need('events')) return; const days = Math.min(Number(q.days) || 14, 90);
+    /* 2026-11-27 安卓闪退诊断：?name=android_crash / android_boot 直接列出原始记录（含堆栈、版本、机型） */
+    if (q.name && /^(android_[a-z]+|prodiag|pro205_fail|boot_blank|boot_err|play_fail|play_start|opcpay_event)$/.test(String(q.name))) { const raw = await sql("SELECT name, props, at FROM events WHERE name=$1 AND at > now() - ($2 || ' days')::interval ORDER BY at DESC LIMIT 100", [String(q.name), String(days)]); return L.send(res, 200, { days, name: q.name, rows: raw }); }
     const rows = await sql(`SELECT name, at::date AS day, count(*)::int AS n, count(DISTINCT user_id)::int AS users FROM events WHERE at > now() - ($1 || ' days')::interval GROUP BY 1, 2 ORDER BY 2, 1`, [String(days)]);
     const totals = await sql(`SELECT name, count(*)::int AS n, count(DISTINCT user_id)::int AS users FROM events WHERE at > now() - ($1 || ' days')::interval GROUP BY 1 ORDER BY 2 DESC`, [String(days)]);
     return L.send(res, 200, { days, rows, totals });
   }
 
   /* ---------- 剧本生产 · 5-step workbench (选题素材 → 生成 → 自动检查 → 编剧审改 → 上线) ---------- */
+  /* ---------- 2026-11-24 · 作者账号（role=writer）：只看、只改自己的剧本；上传素材进文件存储；上线由 owner / admin / reviewer 点 ----------
+     归属记在 config.owner_id（创建它的后台账号 id；老剧本没有 = 只有非作者账号能看）。不改表结构，数据库账号没有 ALTER 权限也能用。 */
+  const WR = A.role === 'writer';
+  const ownerOf = s => (s && s.config && s.config.owner_id) || '';
   if (r === 'scripts') {
     if (!need('scripts')) return;
-    return L.send(res, 200, { rows: await sql("SELECT id, title, orient, lang, stage, status, work_id, created_by, updated_by, created_at, updated_at, published_at, jsonb_array_length(COALESCE(chapters,'[]'::jsonb))::int AS chapters FROM scripts ORDER BY updated_at DESC LIMIT 200") });
+    return L.send(res, 200, { rows: await sql("SELECT id, title, orient, lang, stage, status, work_id, config->>'owner_id' AS owner_id, created_by, updated_by, created_at, updated_at, published_at, jsonb_array_length(COALESCE(chapters,'[]'::jsonb))::int AS chapters FROM scripts" + (WR ? " WHERE config->>'owner_id'=$1" : "") + " ORDER BY updated_at DESC LIMIT 200", WR ? [A.id] : []) });
+  }
+  /* 素材上传：PUT /api/admin?r=script_upload&id=<剧本>&slot=<槽位>&name=<文件名>，body = 文件本身 → 文件存储 → 写进 config.assets[槽位] */
+  if (r === 'script_upload') {
+    if (!need('scripts')) return;
+    if (req.method !== 'PUT') return L.bad(res, '请用 PUT 上传');
+    if (!L.hasBlob()) return L.bad(res, '文件存储没有配置', 503);
+    const s = (await sql('SELECT id, config FROM scripts WHERE id=$1', [String(q.id || '')]))[0]; if (!s) return L.bad(res, '剧本不存在', 404);
+    if (WR && ownerOf(s) !== A.id) return deny(res);
+    const mime = String(req.headers['content-type'] || '').split(';')[0].toLowerCase();
+    const cls = /^image\//.test(mime) ? 'image' : /^video\//.test(mime) ? 'video' : /^audio\//.test(mime) ? 'audio' : null;
+    if (!cls) return L.bad(res, '只能上传图片、视频或音频');
+    const slot = String(q.slot || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 80); if (!slot) return L.bad(res, '缺少槽位名');
+    let buf = await L.readBody(req);
+    /* 大文件分块：服务器前面的 nginx 单次请求上限约 5MB，后台把大于 4MB 的文件切块传（&up=<批次>&part=<序号>&parts=<总数>），收齐再合并 */
+    const parts = Math.max(1, Math.min(40, Number(q.parts) || 1)), part = Math.max(0, Number(q.part) || 0);
+    if (parts > 1) {
+      const up = String(q.up || '').replace(/[^a-z0-9]/gi, '').slice(0, 40); if (!up) return L.bad(res, '缺少分块批次');
+      const fs = require('fs'), path = require('path'), dir = path.join(require('os').tmpdir(), 'miru_up_' + up);
+      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, String(part)), buf);
+      if (fs.readdirSync(dir).length < parts) return L.send(res, 200, { ok: true, part, parts, pending: true });
+      buf = Buffer.concat([...Array(parts).keys()].map(i => fs.readFileSync(path.join(dir, String(i)))));
+      try { fs.rmSync(dir, { recursive: true, force: true }); } catch (_) {}
+    }
+    if (!buf.length) return L.bad(res, '空文件');
+    const LIM = { image: 12, video: 60, audio: 15 }; if (buf.length > LIM[cls] * 1048576) return L.bad(res, '文件太大（最大 ' + LIM[cls] + 'MB）', 413);
+    const ext = ((String(q.name || '').match(/\.([a-z0-9]{2,5})$/i) || [])[1] || mime.split('/')[1] || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5);
+    const url = await L.blobPut('works/' + s.id + '/' + slot + '.' + ext, buf, mime);
+    const add = { [slot]: url }; if (slot === 'home_video') Object.assign(add, { vid_open: url, opening_video: url });
+    await sql("UPDATE scripts SET config = jsonb_set(COALESCE(config,'{}'::jsonb), '{assets}', COALESCE(config->'assets','{}'::jsonb) || $2::jsonb), updated_by=$3, updated_at=now() WHERE id=$1", [s.id, JSON.stringify(add), A.name || A.username]);
+    await log('script_upload', 'script', s.id, { slot, size: buf.length, mime });
+    return L.send(res, 200, { ok: true, slot, url });
   }
   if (r === 'script') {
     if (!need('scripts')) return;
     if (req.method === 'GET') {
       const s = (await sql('SELECT * FROM scripts WHERE id=$1', [String(q.id || '')]))[0]; if (!s) return L.bad(res, '剧本不存在', 404);
+      if (WR && ownerOf(s) !== A.id) return deny(res);
       if (q.versions) return L.send(res, 200, { rows: await sql('SELECT id, stage, note, by_name, at FROM script_versions WHERE script_id=$1 ORDER BY id DESC LIMIT 100', [s.id]) });
       if (q.version) { const v = (await sql('SELECT * FROM script_versions WHERE script_id=$1 AND id=$2', [s.id, Number(q.version)]))[0]; return L.send(res, 200, { version: v || null }); }
       return L.send(res, 200, { script: s });
@@ -470,10 +792,11 @@ module.exports = L.wrap(async (req, res) => {
     if (op === 'create') {
       const title = String(b.title || '').trim().slice(0, 80); if (!title) return L.bad(res, '标题必填');
       const id = L.newId('sc_');
-      await sql('INSERT INTO scripts (id, title, orient, lang, config, research, brief, created_by, updated_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$8)', [id, title, String(b.orient || 'bl').slice(0, 4), String(b.lang || 'zh').slice(0, 5), JSON.stringify(b.config || {}), b.research ? JSON.stringify(b.research) : null, b.brief ? String(b.brief).slice(0, 60000) : null, who]);
+      await sql('INSERT INTO scripts (id, title, orient, lang, config, research, brief, created_by, updated_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$8)', [id, title, String(b.orient || 'bl').slice(0, 4), String(b.lang || 'zh').slice(0, 5), JSON.stringify(Object.assign({}, b.config || {}, { owner_id: A.id })), b.research ? JSON.stringify(b.research) : null, b.brief ? String(b.brief).slice(0, 60000) : null, who]);
       await log('script_create', 'script', id, { title }); return L.send(res, 200, { id });
     }
     const s = (await sql('SELECT * FROM scripts WHERE id=$1', [String(b.id || '')]))[0]; if (!s) return L.bad(res, '剧本不存在', 404);
+    if (WR && ownerOf(s) !== A.id) return deny(res);
     /* ---------- 自动审查（D先生）----------
        2026-10-28：官方剧的 publish 原来只查「有章节」+「有人点了审改通过」，
        而「这份文本能不能播」没有任何东西看。这一步就是那个看的人：
@@ -487,6 +810,20 @@ module.exports = L.wrap(async (req, res) => {
       const Style = require('./_stylecheck');
       const st = Style.checkDsl(md);
       const err = q.err.concat(sf.length ? ['受限词：' + sf.join('; ')] : [], st.err.map(x => '样式：' + x));
+      /* 2026-11-27 产品决定：每章 2 个小游戏，少了算硬错（dslQA 本身只给提醒） */
+      (q.perCh || []).forEach(c => { if ((c.mg || 0) < 2) err.push('第 ' + c.n + ' 章只有 ' + (c.mg || 0) + ' 个小游戏 ⟦MG|…⟧：规范要求每章 2 个'); });
+      q.warn = (q.warn || []).filter(x => !/个小游戏 ⟦MG\|…⟧：规范要求每章 2 个/.test(x));
+      /* 2026-11-27 日 / 韩 / 西 / 英 独立剧本一起查：结构硬错算进来；和中文版章节数、行数对不上、或者有大量重复套话，都要拦（规则「日韩西版本」） */
+      { const cf = s.config || {}; const LBL = { en: '英文版', ja: '日文版', ko: '韩文版', es: '西语版' };
+        const zl = md.split('\n').filter(x => x.trim()).length;
+        for (const LG of ['en', 'ja', 'ko', 'es']) { const sid = cf[LG + '_sid']; if (!sid) continue;
+          const e = (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (!e) { err.push(LBL[LG] + '：关联的剧本不存在'); continue; }
+          const ch2 = (e.chapters || []).slice().sort((x, y) => x.n - y.n); const md2 = '# ' + e.title + '\n\n' + ch2.map(c => c.md).join('\n\n');
+          const q2 = QA.dslQA(md2); q2.err.forEach(x => err.push(LBL[LG] + '：' + x));
+          if (ch2.length !== (s.chapters || []).length) err.push(LBL[LG] + '：章节数 ' + ch2.length + ' 和中文版 ' + (s.chapters || []).length + ' 不一样');
+          const l2 = md2.split('\n').filter(x => x.trim()).length; if (Math.abs(l2 - zl) > 2) err.push(LBL[LG] + '：正文 ' + l2 + ' 行，中文版 ' + zl + ' 行——译文要和中文行行对齐');
+          if ((q2.stats.repeats || 0) > (q.stats.repeats || 0) + 2) err.push(LBL[LG] + '：重复套话 ' + q2.stats.repeats + ' 句，明显多于中文版（' + (q.stats.repeats || 0) + '）——像没翻的占位，按原稿重译');
+          (q2.warn || []).filter(x => /重复了 4 次/.test(x)).forEach(x => q.warn.push(LBL[LG] + '：' + x)); } }
       q.warn = (q.warn || []).concat(st.warn.map(x => '样式：' + x));
       const review = { approved: !err.length, auto: true, by: 'D先生', at: Date.now(), notes: '自动审查：结构' + (q.ok ? '通过' : '不通过') + ' · 受限词 ' + sf.length + ' · 样式硬错 ' + st.err.length, checks: { list: [], stats: q.stats, perCh: q.perCh } };
       /* 回执（2026-10-29 · Ann）：「bl 还是 bg 应该第一时间就能回复」——所以回执是**固定形状的一段话**，
@@ -517,7 +854,7 @@ module.exports = L.wrap(async (req, res) => {
       if ('title' in f) put('title', String(f.title || s.title).slice(0, 80));
       if ('orient' in f) put('orient', String(f.orient || 'bl').slice(0, 4));
       if ('lang' in f) put('lang', String(f.lang || 'zh').slice(0, 5));
-      if ('config' in f) put('config', f.config || {}, true);
+      if ('config' in f) { const c = Object.assign({}, f.config || {}); if (!c.assets && s.config && s.config.assets) c.assets = s.config.assets; /* 素材表只由上传接口写，别被旧的页面数据盖掉 */ if (ownerOf(s)) c.owner_id = ownerOf(s); else delete c.owner_id; /* 归属不能从页面改 */ put('config', c, true); }
       if ('research' in f) put('research', f.research || null, true);
       if ('brief' in f) put('brief', String(f.brief || '').slice(0, 60000));
       if ('outline' in f) put('outline', String(f.outline || '').slice(0, 120000));
@@ -537,7 +874,13 @@ module.exports = L.wrap(async (req, res) => {
       const up = (await sql('UPDATE scripts SET outline=$2, chapters=$3::jsonb, updated_by=$4, updated_at=now() WHERE id=$1 RETURNING *', [s.id, d.outline || null, JSON.stringify(d.chapters || []), who]))[0];
       await log('script_restore', 'script', s.id, { version: v.id }); return L.send(res, 200, { script: up });
     }
+    if (op === 'submit') {
+      if (!(s.chapters || []).length) return L.bad(res, '还没有章节');
+      await sql("UPDATE scripts SET status=CASE WHEN status='live' THEN 'live' ELSE 'review' END, updated_by=$2, updated_at=now() WHERE id=$1", [s.id, who]);
+      await log('script_submit', 'script', s.id, { title: s.title }); return L.send(res, 200, { ok: true });
+    }
     if (op === 'publish') {
+      if (WR) return L.bad(res, '作者账号不能直接上线：请点「提交审核」，由管理员检查后上线');
       const ch = s.chapters || []; if (!ch.length) return L.bad(res, '还没有章节');
       if (!(s.review && s.review.approved)) return L.bad(res, '第 4 步「编剧审改」还没有标记通过，不能上线');
       if (s.qa && Array.isArray(s.qa.err) && s.qa.err.length && !b.force) return L.bad(res, '自动检查还有 ' + s.qa.err.length + ' 个错误，请先修改（或由超级管理员强制上线）');
@@ -550,12 +893,26 @@ module.exports = L.wrap(async (req, res) => {
          实测代价：5 部上线时 hook 全空，公开列表里只有标题、一行介绍都没有。 */
       if (!String(cfg.hook || '').trim() && !b.force) return L.bad(res, '还没有一句话简介（hook）—— 发现页上会是一张空卡。先填「一句话卖点」再上线（或由超级管理员强制上线）');
       /* 2026-11-15 · 人物卡（发现 → 角色）跟作品一起上线；第一次上线必须有（后台第⑤步会自动生成，编剧确认） */
-      const leads = Array.isArray(cfg.leads) ? cfg.leads.filter(x => x && x.key && x.n).slice(0, 24) : [];
+      const AS = (cfg.assets && typeof cfg.assets === 'object') ? cfg.assets : {};
+      const leads = (Array.isArray(cfg.leads) ? cfg.leads.filter(x => x && x.key && x.n).slice(0, 24) : []).map(x => x.art || !AS['char_' + x.key] ? x : Object.assign({}, x, { art: AS['char_' + x.key] }));
+      if (!cfg.cover && (AS.cover || AS.poster)) cfg.cover = AS.cover || AS.poster;
+      /* 2026-11-24 所有在线作品至少要有英文：非英文写的剧，上线前必须有英文标题和一句话简介（config.en）。 */
+      { const EN = cfg.en || {}; if ((s.lang || 'zh') !== 'en' && !(EN.title && EN.hook)) return L.bad(res, '上线前必须有英文版：请先生成或填写英文标题和一句话简介——所有在线作品至少要有英文'); }
       if (!s.work_id && !leads.length && !b.force) return L.bad(res, '还没有人物卡——每个能和玩家互动的主要角色都要有一张（会出现在 App「发现 → 角色」）。在第⑤步点「自动生成人物卡」，检查保存后再上线');
       const id = s.work_id || ('w_' + s.id.replace(/[^a-z0-9]/gi, '').toLowerCase());
       let mdEn = null;
       if (cfg.en_sid) { const e = (await sql('SELECT chapters FROM scripts WHERE id=$1', [String(cfg.en_sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdEn = '# ' + ((cfg.en && cfg.en.title) || s.title) + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
-      const pack = { script: md, script_en: mdEn, ver: Date.now(), meta: { title: s.title, hook: cfg.hook || '', premise: cfg.premise || '', you: cfg.you || '', tags: cfg.tags || [], heat: cfg.heat || '', taste: cfg.taste || null, as: cfg.as || '', en: cfg.en || null, adult: cfg.adult === true, leads }, official: true, rules: b.rulesVersion || null };
+      /* 2026-11-25 没有单独的英文剧本时，保留线上已翻好的英文版（中文正文没变才保留；变了就清空，让 en_backfill 整篇重翻） */
+      if (!mdEn) { const old = (await sql("SELECT pack->>'script_en' AS e, pack->>'script' AS z FROM works WHERE id=$1", [id]))[0]; if (old && old.e && old.z === md) mdEn = old.e; }
+      const pack = { script: md, script_en: mdEn, ver: Date.now(), meta: { title: s.title, hook: cfg.hook || '', premise: cfg.premise || '', you: cfg.you || '', tags: cfg.tags || [], heat: cfg.heat || '', taste: cfg.taste || null, as: cfg.as || '', en: cfg.en || null, adult: cfg.adult === true, leads, langs: Array.from(new Set([s.lang || 'zh', 'en'].concat(Array.isArray(cfg.langs) ? cfg.langs : ['zh', 'en', 'ja', 'ko', 'es']))).filter(x => /^(zh|en|ja|ko|es)$/.test(x)), disc: cfg.disc || null }, assets: Object.keys(AS).length ? AS : null, games: Array.isArray(cfg.games) ? cfg.games.slice(0, 80) : null, official: true, rules: b.rulesVersion || null };
+      /* 2026-11-26 日 / 韩 / 西语：剧本 config.ja_sid / ko_sid / es_sid 指向各语言的独立剧本（同样的章节结构），上线时进 pack.script_ja 等；
+         App（mod196）按当前界面语言把它合进作品，读者看到的是预先翻好的全文，不再边看边翻。没有对应剧本时保留线上已有的那份（中文正文没变才保留）。 */
+      { const oldP = (await sql("SELECT pack FROM works WHERE id=$1", [id]))[0]; const op = (oldP && oldP.pack) || {};
+        for (const LG of ['ja', 'ko', 'es']) { let mdL = null; const sid = cfg[LG + '_sid'];
+          if (sid) { const e = (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdL = '# ' + e.title + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
+          if (!mdL && op['script_' + LG] && op.script === md) mdL = op['script_' + LG];
+          if (mdL) pack['script_' + LG] = mdL; }
+        ['ja', 'ko', 'es'].forEach(LG => { if (cfg[LG] && typeof cfg[LG] === 'object') pack.meta[LG] = cfg[LG]; }); }
       await sql(`INSERT INTO works (id, author, author_name, title, hook, lang, orient, tags, cover, pack, status, qa, featured, reviewed_by, reviewed_at, updated_at)
         VALUES ($1,'miru','MIRU 官方',$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb,'live',$9::jsonb,true,$10,now(),now())
         ON CONFLICT (id) DO UPDATE SET title=$2, hook=$3, lang=$4, orient=$5, tags=$6::jsonb, cover=$7, pack=$8::jsonb, status='live', qa=$9::jsonb, featured=true, reviewed_by=$10, reviewed_at=now(), updated_at=now()`,
@@ -565,12 +922,14 @@ module.exports = L.wrap(async (req, res) => {
       await log('script_publish', 'script', s.id, { work: id, chapters: ch.length }); return L.send(res, 200, { ok: true, work_id: id });
     }
     if (op === 'unpublish') {
+      if (WR) return deny(res);
       if (s.work_id) await sql("UPDATE works SET status='takedown', reject_reason='官方剧本下线' WHERE id=$1", [s.work_id]);
       await sql("UPDATE scripts SET status='offline', updated_by=$2, updated_at=now() WHERE id=$1", [s.id, who]);
       await log('script_unpublish', 'script', s.id, { work: s.work_id }); return L.send(res, 200, { ok: true });
     }
     if (op === 'delete') {
       if (s.status === 'live') return L.bad(res, '请先下线再删除');
+      if (WR && s.work_id) return L.bad(res, '上过线的剧本不能由作者删除，请联系管理员');
       await sql('DELETE FROM script_versions WHERE script_id=$1', [s.id]); await sql('DELETE FROM scripts WHERE id=$1', [s.id]);
       await log('script_delete', 'script', s.id, { title: s.title }); return L.send(res, 200, { ok: true });
     }

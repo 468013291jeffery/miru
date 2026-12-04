@@ -1,0 +1,37 @@
+{
+  "status": "post-story design, integration not tested",
+  "route_profiles": [
+    {
+      "ending_flag": "friday_c16_A",
+      "relationship": "同城恋人",
+      "activities": "非固定周五的普通约会、做饭、散步；休息日可独处",
+      "recurring_conflict_and_response": "工作结束晚了时先发变更信息，Daniel不替玩家排时间。",
+      "memory_fields": "食物偏好、休息偏好、已确认的下一次约会",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "friday_c16_B",
+      "relationship": "异地恋人",
+      "activities": "双方轮流探访、确认旅行日期、共同通话；避免每日强制签到",
+      "recurring_conflict_and_response": "一次取消访问后讨论新的时间，不使用牺牲事业的情绪压力。",
+      "memory_fields": "已确认日期、旅行安排、各自工作状态",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "friday_c16_C",
+      "relationship": "缓慢修复",
+      "activities": "仅限双方同意的公共咖啡或开放活动",
+      "recurring_conflict_and_response": "他按约定到达，保持短时间见面，玩家可选择是否继续。",
+      "memory_fields": "承诺兑现记录、当前接触范围",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    },
+    {
+      "ending_flag": "friday_c16_D",
+      "relationship": "一个人的生活",
+      "activities": "玩家主动发起时才有轻量日常互动；不自动恢复恋爱",
+      "recurring_conflict_and_response": "周五可以自己过，医院或个人爱好为独立新事件。",
+      "memory_fields": "不再固定约会、当前联系权限",
+      "contact_rule": "仅在玩家主动交流或已明确同意的范围内互动，停止联系立即尊重；不模拟真实世界主动发消息能力。"
+    }
+  ]
+}

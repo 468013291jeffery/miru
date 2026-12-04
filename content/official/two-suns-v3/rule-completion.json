@@ -1,0 +1,66 @@
+{
+  "authorization": "Complete missing rules using the original story, reuse existing game templates, test before publication.",
+  "source_priority": "Standalone structural revision for chapter/SCN order; five-language master for character profiles and existing translated display strings.",
+  "CROWN": {
+    "routes": [
+      "shared_oath",
+      "unresolved",
+      "silent_rule",
+      "iron_regency"
+    ],
+    "vote_principles": [
+      "A player statement is a proposal, not all delegates' consent",
+      "Shared oath requires verified evidence, a specified cost-sharing plan, informed volunteers and external oversight",
+      "Missing agreement keeps the negotiation route open",
+      "Abort/withdrawal never automatically sacrifices the player or another actor"
+    ],
+    "relationship": "Independent of public policy and evidence access; intimacy requires current explicit consent.",
+    "completed_vote_rule": {
+      "archive_support": "one per earlier actual evidence/procedure choice; at least three supports for full group access, one for a limited window",
+      "shared_oath": "granted archive access + verified document comparison + explicit shared-cost/oversight proposal + separately confirmed volunteers + no ceremony abort",
+      "fallback": "incomplete public agreement remains unresolved; silent/iron choices remain separately reachable",
+      "relationship": "proposal, actor answer and separate player confirmation; friendship, delay and professional distance remain valid"
+    }
+  },
+  "TWO_SUNS": {
+    "primary_endings": [
+      "A",
+      "B",
+      "C"
+    ],
+    "hidden_two_suns": {
+      "primary_completed": true,
+      "Ember_minimum": 450,
+      "F11_1_door_closed": true,
+      "F11_3_public": false,
+      "eggs_required": 12
+    },
+    "hidden_two_suns_revised": {
+      "Sparks_minimum": 900,
+      "Ember_minimum": 430,
+      "flirty_B_ratio_minimum": 0.6,
+      "F11_2_ring_found": true
+    },
+    "stat_policy": "Apply original per-event deltas once; never prefill cumulative example totals or clamp story counters to the platform's generic 0-100 range.",
+    "privacy": "Posting, intimacy, housing and career consent are separate; a refusal preserves the non-intimate main story.",
+    "completed_free_interaction_scoring": {
+      "kind": "local literal explicit statements only; no added model call",
+      "scope": "at most one warmth and one flirtation receipt per original 12-chapter grouping; Lucian must be present",
+      "warm": {
+        "Ember": 12
+      },
+      "flirt": {
+        "Ember": 6,
+        "Sparks": 40
+      },
+      "consent_effect": "none; privacy, touch, housing and career remain separate",
+      "reason": "source declared free interactions and total growth without executable scoring; preserve original ending thresholds rather than lower them"
+    }
+  },
+  "integration_constraints": [
+    "No director notes, formulas, spoilers or player sample lines in narration",
+    "Preserve scene IDs and media slots",
+    "Do not play mutually exclusive ending scenes in sequence",
+    "No existing deployed work is changed"
+  ]
+}

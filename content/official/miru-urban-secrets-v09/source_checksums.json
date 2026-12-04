@@ -1,0 +1,294 @@
+[
+  {
+    "path": "QA_SUMMARY.md",
+    "sha256": "5dd20960cbeb0a438ec38a5b51623c691c57a86e1d565ca7dcb536d1ccb407e7"
+  },
+  {
+    "path": "README.md",
+    "sha256": "3ad506ea848909e61d44bc038f3450f9e9688ddcc36cd094b1819f0e112d06e6"
+  },
+  {
+    "path": "ex/agent_config.json",
+    "sha256": "c339bcf255b37d5aad2d356c4501cf57865ad81196ccb3529a5162a394b91578"
+  },
+  {
+    "path": "ex/audio_and_games.json",
+    "sha256": "8dd9fae11ac9d0dbc47696fad1c0e71881e4ef071014397fbedf8db58047a1fb"
+  },
+  {
+    "path": "ex/bible.md",
+    "sha256": "4e290e1b4cc58768f3cb425867f8ff3f28f5d6d7d9a4fdfeee27673ce0d705bb"
+  },
+  {
+    "path": "ex/branches.json",
+    "sha256": "483c465a5bb18e8e69bb9e591e447327bc0082ecc0b3770900681b190474d8a2"
+  },
+  {
+    "path": "ex/chapters.json",
+    "sha256": "78bb3811169cb4dc4d3943c23f4cce73e1d4f230b6144fcbc6b1d7c200454df6"
+  },
+  {
+    "path": "ex/characters.json",
+    "sha256": "4deb73a7f15bb21c2127144b1eacbf1092ca3e24abba5323f2bf2926c9f4e72f"
+  },
+  {
+    "path": "ex/companionship.json",
+    "sha256": "ecc83fa1982acbeeb8730f051d13eac4ec7e57acfc8eebb178462cc5673ae2a3"
+  },
+  {
+    "path": "ex/contact_routes.json",
+    "sha256": "621832bd2364bf4f129d9f655a37c54d4aa91cdc0805bf3bf43cc666b2666284"
+  },
+  {
+    "path": "ex/cover_and_video.json",
+    "sha256": "cf02149688b4f2dbc56d82520b5f41f010f955117b758c2c5a6393986a333aa8"
+  },
+  {
+    "path": "ex/ending_routes.json",
+    "sha256": "6806d51ef00567afc7f67f682f735ae803601ce1512da437a830bd4367c0bfb7"
+  },
+  {
+    "path": "ex/endings.md",
+    "sha256": "eaeb0d90f70e1d3fef0fca1188dbfcd7e3f978b2bff1833ce9858e578c7ba037"
+  },
+  {
+    "path": "ex/home_localized.json",
+    "sha256": "fe4ac022917c8d40c8d3f25fedef86b410e338f78ebeaa0bf280bf7a825efc48"
+  },
+  {
+    "path": "ex/qa.md",
+    "sha256": "4f5e6ced8b6cefc62685f12e7e4c36e86248c88702a0624c10235df570821e04"
+  },
+  {
+    "path": "ex/scene_assets.json",
+    "sha256": "14afb0a30ae1015d0ae2768f409c382001b0a749eb71796876448dfac24eb1aa"
+  },
+  {
+    "path": "ex/script.en-US.md",
+    "sha256": "6d6e25aa2ee5456972c5d338a93317d428fe9bc4e1283a5965677be810399f02"
+  },
+  {
+    "path": "ex/script.es.md",
+    "sha256": "6d0caacb3c07a0a23ffa2d5d9eb7293c0fee0b84d94dcd3ee32fa35376e62456"
+  },
+  {
+    "path": "ex/script.ja.md",
+    "sha256": "9247101417d650422fae4393da0700c589443e763a0ef025ac4c3d98179472e5"
+  },
+  {
+    "path": "ex/script.ko.md",
+    "sha256": "5fd3ecbdeb779b14bfd55801efa59ff91d5f08e174bb9cf8cc94033db4118615"
+  },
+  {
+    "path": "ex/script.zh-CN.md",
+    "sha256": "2b1ddd9076a33ccc3df8b4c71d2afd4c912000110b5a17238890def652cb4142"
+  },
+  {
+    "path": "ex/script.zh-TW.md",
+    "sha256": "c7d291865aaa668ea7b8741562ec128c149cc04725d2f92b1a434e9655e62bf1"
+  },
+  {
+    "path": "ex/story_card.json",
+    "sha256": "96f3ff20d30e4f80f3c132da665fdee26d7e1ef689757a183ddfbd013e5e8e2e"
+  },
+  {
+    "path": "ex/video_10s.md",
+    "sha256": "d405738d2a24a0258282ca5fead7b348e738f2adccbc86dd398ccbab5946b885"
+  },
+  {
+    "path": "friday/agent_config.json",
+    "sha256": "0a83588781698573adc8dc00335aca778cb2f7dc93ab229ef834b0e8f0a0b749"
+  },
+  {
+    "path": "friday/audio_and_games.json",
+    "sha256": "5a4edc27f9260bfb9fed073911aa72c8c91978393b4bca6a46a3536747606c58"
+  },
+  {
+    "path": "friday/bible.md",
+    "sha256": "2c7b0e0b004f13b011c342b99559e67da5284c9930181238f6bac1876216558a"
+  },
+  {
+    "path": "friday/branches.json",
+    "sha256": "06ab356769990e052aadeef42f4244f28b569f5ce10ff6d25c87c43fe8c37d59"
+  },
+  {
+    "path": "friday/chapters.json",
+    "sha256": "3458e7b74d42a6f9a24d32f8a197d1f02ad98df03cc49eb83859eb3c173cb921"
+  },
+  {
+    "path": "friday/characters.json",
+    "sha256": "68485ba74a6cb0e0b6e5a60721c93b4d05c3a3663763e4b2c14d57bf99489731"
+  },
+  {
+    "path": "friday/companionship.json",
+    "sha256": "09cdb9eab3dbd6aeeaaa1e09048905eafa19aac4441b93fbf60102f608e573a0"
+  },
+  {
+    "path": "friday/contact_routes.json",
+    "sha256": "73ffa5e554c32457a78e00e8fd14716ace5b035ed9d81f97c10d7a67c6ed89be"
+  },
+  {
+    "path": "friday/cover_and_video.json",
+    "sha256": "bf700687e7db0c980edeb0d92573bc0a9519823059af31f33b4a9e9a560dfea9"
+  },
+  {
+    "path": "friday/ending_routes.json",
+    "sha256": "38a56c7ffaa3333d8e6244a5c4c14820d62364372ad328d3499323f09a37f205"
+  },
+  {
+    "path": "friday/endings.md",
+    "sha256": "1d92d86cc42fe585d56d401e716c8d87de8f9e0c3d62b28b64e9d7a3dcf921cd"
+  },
+  {
+    "path": "friday/home_localized.json",
+    "sha256": "f5b360ec3ad0be8a3f146a0afeeb8a4e3b78c7d86f2a41429db589c822cf9ee7"
+  },
+  {
+    "path": "friday/qa.md",
+    "sha256": "aea6e21856de85a531f186eab4cfb77ed44ff48e07c7bf652b022f2dc9948312"
+  },
+  {
+    "path": "friday/scene_assets.json",
+    "sha256": "a2eb1e5d8cc7a285565e2fda9c0b448e4f9cdef3e948eeeb14083af6363dd310"
+  },
+  {
+    "path": "friday/script.en-US.md",
+    "sha256": "f94ad37d664008d38f659bf41ad9d8a43ba4ab122b686f1bda816b88109f66ce"
+  },
+  {
+    "path": "friday/script.es.md",
+    "sha256": "40e10e8befaf83fa68fed7401230b08a7c99802e8977aaa8f56d2367b9ff5d4f"
+  },
+  {
+    "path": "friday/script.ja.md",
+    "sha256": "0eca6af08c68a5ff94e4462a9910be343a5bff86189de0bf83d4e7d018ce4f60"
+  },
+  {
+    "path": "friday/script.ko.md",
+    "sha256": "e7675cfc700f95c4eca574c23d9fa287795a02ab726046053db04274c3845ee0"
+  },
+  {
+    "path": "friday/script.zh-CN.md",
+    "sha256": "88bb7a1f3918db12c33b3063c63e7662d598efec8ebd13f43ac39f01fcb3e86e"
+  },
+  {
+    "path": "friday/script.zh-TW.md",
+    "sha256": "450cff0689d560d1f92e18c33aa3c19ea0f7b87435800fbbab828ac2e40ebcc2"
+  },
+  {
+    "path": "friday/story_card.json",
+    "sha256": "aa87d7aa489a449640e335850b02d0c78dce370baaa96ca473c22345951d906c"
+  },
+  {
+    "path": "friday/video_10s.md",
+    "sha256": "0b68523b11bf3cfe9e86bbb107e954b9f4534aa7949d884456bddb42f153fb49"
+  },
+  {
+    "path": "history/validation.json",
+    "sha256": "9d4f95a7b6e341ebefb4f87dbfa106ea8b4e19bbae690782d5651968eb3e5553"
+  },
+  {
+    "path": "history/validation_es.json",
+    "sha256": "53db12c392f163c4434b0c4defa825451d8259e4536027251866845db416882e"
+  },
+  {
+    "path": "history/validation_ja.json",
+    "sha256": "af2e47f2dd105744375fd1f246869a1c2e74e0510af436e20e81dc266a74b363"
+  },
+  {
+    "path": "history/validation_localization.json",
+    "sha256": "69f9c33dcfc2bf6b2b35bebfcf576c61c4faccd205a93df3ba018765cfa30235"
+  },
+  {
+    "path": "office/agent_config.json",
+    "sha256": "890e1ae0c67408c3f98453b6f4a49ed2c0281a737e62b88d9abca6ba7a0e2cd2"
+  },
+  {
+    "path": "office/audio_and_games.json",
+    "sha256": "8da8b85d24461a57cab943cf4f5096225ab1b7b64a837fc14c26dab250975208"
+  },
+  {
+    "path": "office/bible.md",
+    "sha256": "518f3716da211949052b9b1a1949abc25bfe393f345a1d5769ac3609702d95ef"
+  },
+  {
+    "path": "office/branches.json",
+    "sha256": "1586d9dc1d8900c89853cb993b2e71201ad9b15e9a7e05bc5c22a382d0967a0d"
+  },
+  {
+    "path": "office/chapters.json",
+    "sha256": "3036e043f3ef4b9914b2b07c8b0572b26cfdee36acdb2699d9b02ed83643eedd"
+  },
+  {
+    "path": "office/characters.json",
+    "sha256": "87d8cc308412b7c9db56d72b9f227ed9c6296ad5f14f40ede6ef91b7209b3b93"
+  },
+  {
+    "path": "office/companionship.json",
+    "sha256": "5c1ddd9eed4ba292d53270955ec60664557b344f84f66331ee6a5ccd1636c26a"
+  },
+  {
+    "path": "office/contact_routes.json",
+    "sha256": "e91f8d20f5cd00f61d95ae66b94623547729062b8a8b15c188dbee217b0d7d54"
+  },
+  {
+    "path": "office/cover_and_video.json",
+    "sha256": "45a84f1a347ec96c38c822dc92f2c4b9f1476b5ea6595ea52937abcfa178eb18"
+  },
+  {
+    "path": "office/ending_routes.json",
+    "sha256": "85b775b25d0bd141e295d4087503866f17f200dec81ee9f683d40eb0c9501f2d"
+  },
+  {
+    "path": "office/endings.md",
+    "sha256": "d184fa128536f5c003eb553d7e2600091e1bac900541f536f0d4bfcdb4637226"
+  },
+  {
+    "path": "office/home_localized.json",
+    "sha256": "0810f77ff8c4a3554dbe5828ce57c4c741be38673bcd128d6268289b3381aca5"
+  },
+  {
+    "path": "office/qa.md",
+    "sha256": "995858797481fa3a4e4d3eabe1240df81823764abe589acec2dafc05a7d88880"
+  },
+  {
+    "path": "office/scene_assets.json",
+    "sha256": "7619b566e6cb0e6d0cd94ffd2176ec6b255fbe1fe4930585c1afdffd47801ef8"
+  },
+  {
+    "path": "office/script.en-US.md",
+    "sha256": "25bc750957884acf8ff91d63bdd8199d6c6c06aafd57fa43fbdac240222c6350"
+  },
+  {
+    "path": "office/script.es.md",
+    "sha256": "9a9968b486ad6128f7bbe55d4d3105173c4dc40b1aa583e2653453c04d1ea745"
+  },
+  {
+    "path": "office/script.ja.md",
+    "sha256": "030c2a342dea9a2889952967e18b27ef6853bc40fe45a1df63199852f1fadc4d"
+  },
+  {
+    "path": "office/script.ko.md",
+    "sha256": "8b0c5311de35eff2a8b6aadfd5d1c0c8a411ca6add4350565b4454e4a93d48de"
+  },
+  {
+    "path": "office/script.zh-CN.md",
+    "sha256": "6389d9620e26a3d7ba50ab6bfb27ffdbdbe5827d1e8a24c41a174d40ad8c58b8"
+  },
+  {
+    "path": "office/script.zh-TW.md",
+    "sha256": "34f7fb8e319bb0f831e5462fabcd578da54e4a5772505e199f0487f6b9a792c7"
+  },
+  {
+    "path": "office/story_card.json",
+    "sha256": "a34ac05e84ff0421a383035db0f8c1c5988244b6d10829a23a4e9b826a0a5bf4"
+  },
+  {
+    "path": "office/video_10s.md",
+    "sha256": "ead3247cd4ad5d94c34d917e5a3e172ed06c49c54651c21baaf01c3e4b3fedf5"
+  },
+  {
+    "path": "validation_v09.json",
+    "sha256": "c2e4455c85a7622bb830bf574b1825153d0401cd9305804338b586417db59e1d"
+  }
+]

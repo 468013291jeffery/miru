@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 2026-12-01 每日剧情提醒（原生通知）：Android 13+ 要通知权限；重启后重新排闹钟 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <application
+        android:name=".MiruApp"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
@@ -9,26 +14,115 @@
 
         <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
 
+        <!-- 2026-11-28 桌面入口改成 MiruLauncher（继承 LauncherActivity，非 Chrome 手机改用 WebView，去掉顶部进度条）。
+             2026-11-27 不再用 EntryActivity 当桌面入口（开屏广告已关）。它是个透明的跳板页，打开网页壳后立刻关掉自己；
+             荣耀等手机上，网页壳还在后台时再点图标，新开的壳会以为「已经在运行」直接退出，表现就是点了没反应 / 一闪就回桌面。
+             现在桌面图标直接打开下面的 LauncherActivity（标准的可信网页壳入口），已经开着时系统直接切回原来的窗口。 -->
         <activity
-            android:name="com.google.androidbrowserhelper.trusted.LauncherActivity"
-            android:label="@string/app_name"
+            android:name=".EntryActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:exported="false" />
+
+        <!-- 激励视频：网页跳 miru-ad://rewarded?u=…&n=… 打开 -->
+        <activity
+            android:name=".AdActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
             android:exported="true">
-            <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="@string/launch_url" />
-            <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/bg" />
-            <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/bg" />
-            <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR" android:resource="@color/bg" />
-            <meta-data android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION" android:value="portrait" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="miru-ad" android:host="rewarded" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MiruLauncher"
+            android:label="@string/app_name"
+            android:theme="@style/MiruLaunch"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="@string/launch_url" />
+            <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/bg" />
+            <meta-data android:name="android.support.customtabs.trusted.NAVIGATION_BAR_COLOR" android:resource="@color/bg" />
+            <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_BACKGROUND_COLOR" android:resource="@color/splash_bg" />
+            <!-- 2026-11-27 开屏图：第一次打开要下载网页，之前这段时间是纯黑屏；现在显示 MIRU 开屏海报（drawable-xxhdpi/splash.webp，四周羽化成 #200217），
+                 网页里也是同一张海报（icons/splash.webp），两段衔接看起来是同一个画面，网页画好后淡出 -->
+            <meta-data android:name="android.support.customtabs.trusted.SPLASH_IMAGE_DRAWABLE" android:resource="@drawable/splash" />
+            <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION" android:value="300" />
+            <meta-data android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY" android:value="com.miru.plus.app.fileprovider" />
+            <meta-data android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION" android:value="portrait" />
+            <meta-data android:name="android.support.customtabs.trusted.ADDITIONAL_TRUSTED_ORIGINS" android:resource="@array/additional_trusted_origins" />
+            <!-- 没有支持 TWA 的浏览器时用 WebView 兜底（白屏问题就出在这条路径上） -->
+            <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="webview" />
+            <!-- 2026-12-01 长按桌面图标的快捷入口（继续故事 / App 设置） -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="miru.plus" />
                 <data android:scheme="https" android:host="www.miru.plus" />
             </intent-filter>
         </activity>
+
+        <!-- 2026-12-01 原生「App 设置」页：每日剧情提醒、固定到桌面、系统分享、网络状态、版本。网页里点 miru-app://settings 打开 -->
+        <activity
+            android:name=".NativeHub"
+            android:label="@string/sc_settings_long"
+            android:theme="@style/MiruLaunch"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="miru-app" android:host="settings" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 2026-11-26 没有支持 TWA 的浏览器时，FALLBACK_STRATEGY=webview 会打开这个页面；之前没在这里声明，走到兜底路径就直接闪退 -->
+        <!-- 2026-11-28 非 Chrome 手机直接用 App 自带 WebView 打开（MiruLauncher 决定），没有浏览器工具栏 / 顶部进度条 -->
+        <activity
+            android:name=".MiruWebActivity"
+            android:theme="@style/MiruLaunch"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />
+
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false" />
+
+        <!-- 开屏图交给 Chrome 显示用 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.miru.plus.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/filepaths" />
+        </provider>
+
+        <!-- 2026-11-27 不让 Unity 广告 SDK 在 App 启动时自动初始化（它挂在 androidx.startup 上，比 Application 还早，
+             联网拉配置出问题时整个 App 一打开就退出，而且崩溃记录还没装上、什么都记不到）。
+             激励视频照常：用户点「看广告」时 AdActivity 里再初始化（Ads.init）。 -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data android:name="com.unity3d.services.core.configuration.AdsSdkInitializer" tools:node="remove" />
+        </provider>
 
         <!-- 网页里的 Digital Goods API（查价格、查未完成的单）走这里 -->
         <service android:name=".DelegationService" android:enabled="true" android:exported="true">

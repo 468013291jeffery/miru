@@ -1,0 +1,2007 @@
+{
+  "mode": "local final admin-payload fixtures",
+  "viewport": {
+    "width": 430,
+    "height": 920
+  },
+  "scope": "Real compiled boot/import/asset mapping, authored first-scene playback using the shipped reader API and real game DOM control events. Physical pointer/scroll gestures and manual history-scroll gestures are outside this check. Urban media is served from the local verified artifact directory; this is not external media availability acceptance. No LLM behavior or personal account tested. Live works GET removes play to avoid altering public play counts.",
+  "stories": [
+    {
+      "story": "office",
+      "lang": "zh",
+      "title": "下班以后，请不要叫我老板",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209311746",
+          "n": "Adrian",
+          "canonical": "Adrian"
+        },
+        {
+          "id": "u1796209311747",
+          "n": "Martin",
+          "canonical": "Martin"
+        },
+        {
+          "id": "u1796209311748",
+          "n": "Rachel",
+          "canonical": "Rachel"
+        },
+        {
+          "id": "u1796209311749",
+          "n": "人事经理",
+          "canonical": "人事经理"
+        },
+        {
+          "id": "u1796209311750",
+          "n": "供应商",
+          "canonical": "供应商"
+        },
+        {
+          "id": "u1796209311751",
+          "n": "客户",
+          "canonical": "客户"
+        },
+        {
+          "id": "u1796209311752",
+          "n": "客户代表",
+          "canonical": "客户代表"
+        },
+        {
+          "id": "u1796209311753",
+          "n": "律师",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209311754",
+          "n": "摄影师",
+          "canonical": "摄影师"
+        },
+        {
+          "id": "u1796209311755",
+          "n": "管理员",
+          "canonical": "管理员"
+        },
+        {
+          "id": "u1796209311756",
+          "n": "老客户",
+          "canonical": "老客户"
+        },
+        {
+          "id": "u1796209311757",
+          "n": "证人",
+          "canonical": "证人"
+        },
+        {
+          "id": "u1796209311758",
+          "n": "调查助理",
+          "canonical": "调查助理"
+        },
+        {
+          "id": "u1796209311759",
+          "n": "调查员",
+          "canonical": "调查员"
+        },
+        {
+          "id": "u1796209311760",
+          "n": "你",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmabw1fb13ad4b4",
+      "thread": "w:cw1796209311746:1796209311911",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "决定是否让公司知道那个吻",
+        "星期一上午九点，你的咖啡还没喝一口，Rachel便把一份新人简历放在你面前。",
+        "Adrian Cole，三十四岁。以后他负责我们最难搞的那个客户。"
+      ],
+      "nativeScene": {
+        "place": "会议室",
+        "time": "09:00",
+        "present": [
+          "u1796209311746",
+          "u1796209311748"
+        ]
+      },
+      "present": [
+        "u1796209311746",
+        "u1796209311748"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Simplified Chinese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "office",
+      "lang": "en",
+      "title": "After Office Hours",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209311746",
+          "n": "Adrian",
+          "canonical": "Adrian"
+        },
+        {
+          "id": "u1796209311747",
+          "n": "Martin",
+          "canonical": "Martin"
+        },
+        {
+          "id": "u1796209311748",
+          "n": "Rachel",
+          "canonical": "Rachel"
+        },
+        {
+          "id": "u1796209311749",
+          "n": "HR Manager",
+          "canonical": "人事经理"
+        },
+        {
+          "id": "u1796209311750",
+          "n": "Vendor",
+          "canonical": "供应商"
+        },
+        {
+          "id": "u1796209311751",
+          "n": "Client",
+          "canonical": "客户"
+        },
+        {
+          "id": "u1796209311752",
+          "n": "Client Representative",
+          "canonical": "客户代表"
+        },
+        {
+          "id": "u1796209311753",
+          "n": "Lawyer",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209311754",
+          "n": "Photographer",
+          "canonical": "摄影师"
+        },
+        {
+          "id": "u1796209311755",
+          "n": "Archivist",
+          "canonical": "管理员"
+        },
+        {
+          "id": "u1796209311756",
+          "n": "Former Client",
+          "canonical": "老客户"
+        },
+        {
+          "id": "u1796209311757",
+          "n": "Witness",
+          "canonical": "证人"
+        },
+        {
+          "id": "u1796209311758",
+          "n": "Investigation Assistant",
+          "canonical": "调查助理"
+        },
+        {
+          "id": "u1796209311759",
+          "n": "Investigator",
+          "canonical": "调查员"
+        },
+        {
+          "id": "u1796209311760",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmabw1fb13ad4b4",
+      "thread": "w:cw1796209311746:1796209312302",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "Decide whether the company should know about the kiss",
+        "It's nine on Monday morning. You haven't taken a sip of coffee when Rachel sets a new hire's résumé in front of you.",
+        "Adrian Cole, thirty-four. He'll be handling our most demanding client."
+      ],
+      "nativeScene": {
+        "place": "Conference Room",
+        "time": "09:00",
+        "present": [
+          "u1796209311746",
+          "u1796209311748"
+        ]
+      },
+      "present": [
+        "u1796209311746",
+        "u1796209311748"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural English only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "office",
+      "lang": "ja",
+      "title": "After Office Hours",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209311746",
+          "n": "Adrian",
+          "canonical": "Adrian"
+        },
+        {
+          "id": "u1796209311747",
+          "n": "Martin",
+          "canonical": "Martin"
+        },
+        {
+          "id": "u1796209311748",
+          "n": "Rachel",
+          "canonical": "Rachel"
+        },
+        {
+          "id": "u1796209311749",
+          "n": "人事部責任者",
+          "canonical": "人事经理"
+        },
+        {
+          "id": "u1796209311750",
+          "n": "外注先",
+          "canonical": "供应商"
+        },
+        {
+          "id": "u1796209311751",
+          "n": "クライアント",
+          "canonical": "客户"
+        },
+        {
+          "id": "u1796209311752",
+          "n": "クライアント担当者",
+          "canonical": "客户代表"
+        },
+        {
+          "id": "u1796209311753",
+          "n": "弁護士",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209311754",
+          "n": "カメラマン",
+          "canonical": "摄影师"
+        },
+        {
+          "id": "u1796209311755",
+          "n": "資料担当者",
+          "canonical": "管理员"
+        },
+        {
+          "id": "u1796209311756",
+          "n": "以前のクライアント",
+          "canonical": "老客户"
+        },
+        {
+          "id": "u1796209311757",
+          "n": "証人",
+          "canonical": "证人"
+        },
+        {
+          "id": "u1796209311758",
+          "n": "調査補助担当者",
+          "canonical": "调查助理"
+        },
+        {
+          "id": "u1796209311759",
+          "n": "調査担当者",
+          "canonical": "调查员"
+        },
+        {
+          "id": "u1796209311760",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmabw1fb13ad4b4",
+      "thread": "w:cw1796209311746:1796209312634",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "あのキスを会社に知らせるか決める",
+        "月曜の朝９時。コーヒーに口もつけていないうちに、レイチェルが新人の履歴書をあなたの前に置いた。",
+        "エイドリアン・コール、34歳。うちで一番手ごわいクライアントを担当してもらうわ"
+      ],
+      "nativeScene": {
+        "place": "会議室",
+        "time": "09:00",
+        "present": [
+          "u1796209311746",
+          "u1796209311748"
+        ]
+      },
+      "present": [
+        "u1796209311746",
+        "u1796209311748"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Japanese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "office",
+      "lang": "ko",
+      "title": "After Office Hours",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209311746",
+          "n": "Adrian",
+          "canonical": "Adrian"
+        },
+        {
+          "id": "u1796209311747",
+          "n": "Martin",
+          "canonical": "Martin"
+        },
+        {
+          "id": "u1796209311748",
+          "n": "Rachel",
+          "canonical": "Rachel"
+        },
+        {
+          "id": "u1796209311749",
+          "n": "HR Manager",
+          "canonical": "人事经理"
+        },
+        {
+          "id": "u1796209311750",
+          "n": "Vendor",
+          "canonical": "供应商"
+        },
+        {
+          "id": "u1796209311751",
+          "n": "Client",
+          "canonical": "客户"
+        },
+        {
+          "id": "u1796209311752",
+          "n": "Client Representative",
+          "canonical": "客户代表"
+        },
+        {
+          "id": "u1796209311753",
+          "n": "Lawyer",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209311754",
+          "n": "Photographer",
+          "canonical": "摄影师"
+        },
+        {
+          "id": "u1796209311755",
+          "n": "Archivist",
+          "canonical": "管理员"
+        },
+        {
+          "id": "u1796209311756",
+          "n": "Former Client",
+          "canonical": "老客户"
+        },
+        {
+          "id": "u1796209311757",
+          "n": "Witness",
+          "canonical": "证人"
+        },
+        {
+          "id": "u1796209311758",
+          "n": "Investigation Assistant",
+          "canonical": "调查助理"
+        },
+        {
+          "id": "u1796209311759",
+          "n": "Investigator",
+          "canonical": "调查员"
+        },
+        {
+          "id": "u1796209311760",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmabw1fb13ad4b4",
+      "thread": "w:cw1796209311746:1796209312971",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "상황을 확인하고 다음 행동을 정한다: 월요일, 그는 내 부하가 되었다",
+        "월요일 오전 아홉 시, 당신이 커피를 한 모금도 마시기 전에 Rachel이 신입 직원의 이력서를 앞에 내려놓는다.",
+        "Adrian Cole, 서른네 살이에요. 앞으로 우리 고객 중 가장 까다로운 곳을 맡을 거예요."
+      ],
+      "nativeScene": {
+        "place": "회의실",
+        "time": "09:00",
+        "present": [
+          "u1796209311746",
+          "u1796209311748"
+        ]
+      },
+      "present": [
+        "u1796209311746",
+        "u1796209311748"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Korean only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "office",
+      "lang": "es",
+      "title": "After Office Hours",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209311746",
+          "n": "Adrian",
+          "canonical": "Adrian"
+        },
+        {
+          "id": "u1796209311747",
+          "n": "Martin",
+          "canonical": "Martin"
+        },
+        {
+          "id": "u1796209311748",
+          "n": "Rachel",
+          "canonical": "Rachel"
+        },
+        {
+          "id": "u1796209311749",
+          "n": "Responsable de RR. HH.",
+          "canonical": "人事经理"
+        },
+        {
+          "id": "u1796209311750",
+          "n": "Proveedor",
+          "canonical": "供应商"
+        },
+        {
+          "id": "u1796209311751",
+          "n": "Cliente",
+          "canonical": "客户"
+        },
+        {
+          "id": "u1796209311752",
+          "n": "Representante del cliente",
+          "canonical": "客户代表"
+        },
+        {
+          "id": "u1796209311753",
+          "n": "Abogada",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209311754",
+          "n": "Fotógrafo",
+          "canonical": "摄影师"
+        },
+        {
+          "id": "u1796209311755",
+          "n": "Archivero",
+          "canonical": "管理员"
+        },
+        {
+          "id": "u1796209311756",
+          "n": "Antiguo cliente",
+          "canonical": "老客户"
+        },
+        {
+          "id": "u1796209311757",
+          "n": "Testigo",
+          "canonical": "证人"
+        },
+        {
+          "id": "u1796209311758",
+          "n": "Asistente de investigación",
+          "canonical": "调查助理"
+        },
+        {
+          "id": "u1796209311759",
+          "n": "Investigadora",
+          "canonical": "调查员"
+        },
+        {
+          "id": "u1796209311760",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmabw1fb13ad4b4",
+      "thread": "w:cw1796209311746:1796209313308",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "Decide si la empresa debe saber lo del beso",
+        "Son las nueve del lunes. No has probado el café cuando Rachel deja ante ti el currículum del nuevo empleado.",
+        "Adrian Cole, treinta y cuatro años. Se encargará de nuestro cliente más exigente."
+      ],
+      "nativeScene": {
+        "place": "Sala de reuniones",
+        "time": "09:00",
+        "present": [
+          "u1796209311746",
+          "u1796209311748"
+        ]
+      },
+      "present": [
+        "u1796209311746",
+        "u1796209311748"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Spanish only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "friday",
+      "lang": "zh",
+      "title": "她只在星期五属于自己",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209313654",
+          "n": "Daniel",
+          "canonical": "Daniel"
+        },
+        {
+          "id": "u1796209313655",
+          "n": "Elise",
+          "canonical": "Elise"
+        },
+        {
+          "id": "u1796209313656",
+          "n": "主任",
+          "canonical": "主任"
+        },
+        {
+          "id": "u1796209313657",
+          "n": "前夫",
+          "canonical": "前夫"
+        },
+        {
+          "id": "u1796209313658",
+          "n": "工作人员",
+          "canonical": "工作人员"
+        },
+        {
+          "id": "u1796209313659",
+          "n": "项目经理",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209313660",
+          "n": "你",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmaiqe3859430fc",
+      "thread": "w:cw1796209313654:1796209313803",
+      "ch": 1,
+      "messageCount": 9,
+      "prose": [
+        "决定是否接受下一个星期五",
+        "手术结束后，你已经完成交班，却还穿着那双站了一整天的鞋。",
+        "手机弹出一份电子请柬，封面是前夫和他新伴侣的合照。",
+        "请柬附了一行私人留言：希望你也能找到自己的幸福。",
+        "储物柜里那份中午买的三明治还没有拆封。",
+        "窗外餐馆的招牌陆续亮起，而你今天终于不用再接下一班。",
+        "请柬里的前夫戴着你曾陪他挑过的那款手表，照片的背景却是一间你从未去过的婚房。"
+      ],
+      "nativeScene": {
+        "place": "医院更衣室",
+        "time": "19:10",
+        "present": []
+      },
+      "present": [],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Simplified Chinese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "friday",
+      "lang": "en",
+      "title": "Friday Night Rules",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209313654",
+          "n": "Daniel",
+          "canonical": "Daniel"
+        },
+        {
+          "id": "u1796209313655",
+          "n": "Elise",
+          "canonical": "Elise"
+        },
+        {
+          "id": "u1796209313656",
+          "n": "Department Head",
+          "canonical": "主任"
+        },
+        {
+          "id": "u1796209313657",
+          "n": "Ex-husband",
+          "canonical": "前夫"
+        },
+        {
+          "id": "u1796209313658",
+          "n": "Staff Member",
+          "canonical": "工作人员"
+        },
+        {
+          "id": "u1796209313659",
+          "n": "Project Manager",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209313660",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmaiqe3859430fc",
+      "thread": "w:cw1796209313654:1796209314203",
+      "ch": 1,
+      "messageCount": 9,
+      "prose": [
+        "Decide whether to accept another Friday",
+        "Your shift is over and you've handed off your patients, but you're still wearing the shoes you've been standing in all day.",
+        "A digital wedding invitation appears on your phone. On the cover are your ex-husband and his new partner.",
+        "His personal message reads: I hope you find your own happiness, too.",
+        "The sandwich you bought at noon remains unopened in your locker.",
+        "Restaurant signs light up outside. For once, you don't have another shift to cover.",
+        "Your ex is wearing the watch you helped him choose. The photograph was taken in a home you've never visited."
+      ],
+      "nativeScene": {
+        "place": "Hospital Locker Room",
+        "time": "19:10",
+        "present": []
+      },
+      "present": [],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural English only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "friday",
+      "lang": "ja",
+      "title": "Friday Night Rules",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209313654",
+          "n": "Daniel",
+          "canonical": "Daniel"
+        },
+        {
+          "id": "u1796209313655",
+          "n": "Elise",
+          "canonical": "Elise"
+        },
+        {
+          "id": "u1796209313656",
+          "n": "診療科長",
+          "canonical": "主任"
+        },
+        {
+          "id": "u1796209313657",
+          "n": "元夫",
+          "canonical": "前夫"
+        },
+        {
+          "id": "u1796209313658",
+          "n": "担当者",
+          "canonical": "工作人员"
+        },
+        {
+          "id": "u1796209313659",
+          "n": "プロジェクト責任者",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209313660",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmaiqe3859430fc",
+      "thread": "w:cw1796209313654:1796209314720",
+      "ch": 1,
+      "messageCount": 9,
+      "prose": [
+        "次の金曜日の誘いを受けるか決める",
+        "手術を終え、引き継ぎも済ませたのに、まだ一日中立ちっぱなしだった靴を履いている。",
+        "スマホに電子招待状が届く。表紙には元夫と新しいパートナーのツーショット。",
+        "招待状には個人的なメッセージが一行添えられていた。君も幸せを見つけられるといいね。",
+        "ロッカーには昼に買ったサンドイッチが、封も切られずに残っている。",
+        "窓の外では飲食店の看板が次々に灯る。今日はようやく次の勤務に入らなくていい。",
+        "招待状の写真で元夫が着けているのは、かつて一緒に選んだ腕時計。背景に写っているのは、あなたが一度も足を踏み入れたことのない新居だ。"
+      ],
+      "nativeScene": {
+        "place": "病院の更衣室",
+        "time": "19:10",
+        "present": []
+      },
+      "present": [],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Japanese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "friday",
+      "lang": "ko",
+      "title": "Friday Night Rules",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209313654",
+          "n": "Daniel",
+          "canonical": "Daniel"
+        },
+        {
+          "id": "u1796209313655",
+          "n": "Elise",
+          "canonical": "Elise"
+        },
+        {
+          "id": "u1796209313656",
+          "n": "Department Head",
+          "canonical": "主任"
+        },
+        {
+          "id": "u1796209313657",
+          "n": "Ex-husband",
+          "canonical": "前夫"
+        },
+        {
+          "id": "u1796209313658",
+          "n": "Staff Member",
+          "canonical": "工作人员"
+        },
+        {
+          "id": "u1796209313659",
+          "n": "Project Manager",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209313660",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmaiqe3859430fc",
+      "thread": "w:cw1796209313654:1796209315126",
+      "ch": 1,
+      "messageCount": 9,
+      "prose": [
+        "상황을 확인하고 다음 행동을 정한다: 청첩장과 낯선 남자",
+        "수술이 끝나고 인계도 마쳤지만, 당신은 여전히 하루 종일 서 있던 그 신발을 신고 있다.",
+        "휴대폰에 전자 청첩장이 뜬다. 표지에는 전남편과 그의 새 연인이 함께 찍은 사진이 있다.",
+        "청첩장에 짧은 개인 메시지가 붙어 있다. 당신도 자신의 행복을 찾길 바라.",
+        "사물함 속에는 점심때 산 샌드위치가 아직 포장도 뜯지 않은 채 있다.",
+        "창밖 식당들의 간판에 하나둘 불이 들어온다. 오늘은 마침내 다음 근무에 들어가지 않아도 된다.",
+        "청첩장 속 전남편은 당신이 함께 골랐던 그 손목시계를 차고 있다. 하지만 사진 배경은 당신이 한 번도 가 보지 않은 신혼집이다."
+      ],
+      "nativeScene": {
+        "place": "병원 탈의실",
+        "time": "19:10",
+        "present": []
+      },
+      "present": [],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Korean only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "friday",
+      "lang": "es",
+      "title": "Friday Night Rules",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209313654",
+          "n": "Daniel",
+          "canonical": "Daniel"
+        },
+        {
+          "id": "u1796209313655",
+          "n": "Elise",
+          "canonical": "Elise"
+        },
+        {
+          "id": "u1796209313656",
+          "n": "Jefe de departamento",
+          "canonical": "主任"
+        },
+        {
+          "id": "u1796209313657",
+          "n": "Exmarido",
+          "canonical": "前夫"
+        },
+        {
+          "id": "u1796209313658",
+          "n": "Personal",
+          "canonical": "工作人员"
+        },
+        {
+          "id": "u1796209313659",
+          "n": "Responsable de proyecto",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209313660",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmaiqe3859430fc",
+      "thread": "w:cw1796209313654:1796209315533",
+      "ch": 1,
+      "messageCount": 9,
+      "prose": [
+        "Decide si aceptas otro viernes",
+        "Tu turno ha terminado y has hecho el relevo de pacientes, pero sigues con los zapatos que llevas puestos todo el día.",
+        "Aparece una invitación de boda digital en tu teléfono. En la portada están tu exmarido y su nueva pareja.",
+        "Su mensaje personal dice: Espero que tú también encuentres tu felicidad.",
+        "El bocadillo que compraste al mediodía sigue intacto en la taquilla.",
+        "Fuera se encienden los letreros de los restaurantes. Por una vez, no tienes que cubrir otro turno.",
+        "Tu ex lleva el reloj que le ayudaste a elegir. La fotografía se hizo en una casa que nunca has visitado."
+      ],
+      "nativeScene": {
+        "place": "Vestuario del hospital",
+        "time": "19:10",
+        "present": []
+      },
+      "present": [],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Spanish only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "ex",
+      "lang": "zh",
+      "title": "我爱上了闺蜜的前夫",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209315963",
+          "n": "Ryan",
+          "canonical": "Ryan"
+        },
+        {
+          "id": "u1796209315964",
+          "n": "Chloe",
+          "canonical": "Chloe"
+        },
+        {
+          "id": "u1796209315965",
+          "n": "律师",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209315966",
+          "n": "项目经理",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209315967",
+          "n": "你",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmapa7c27c47f59",
+      "thread": "w:cw1796209315963:1796209316138",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "决定是否卷入闺蜜的复合计划",
+        "Chloe选了她离婚前最喜欢的餐厅，甚至点了当年婚礼上那瓶酒。",
+        "六个月了。我以为我会过得很开心，可是我好像还是想他。"
+      ],
+      "nativeScene": {
+        "place": "餐厅私人包间",
+        "time": "19:00",
+        "present": [
+          "u1796209315964"
+        ]
+      },
+      "present": [
+        "u1796209315964"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Simplified Chinese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "ex",
+      "lang": "en",
+      "title": "Her Ex, My Secret",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209315963",
+          "n": "Ryan",
+          "canonical": "Ryan"
+        },
+        {
+          "id": "u1796209315964",
+          "n": "Chloe",
+          "canonical": "Chloe"
+        },
+        {
+          "id": "u1796209315965",
+          "n": "Lawyer",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209315966",
+          "n": "Project Manager",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209315967",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmapa7c27c47f59",
+      "thread": "w:cw1796209315963:1796209316509",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "Decide whether to get involved in your friend's reunion plan",
+        "Chloe has chosen her favorite restaurant from before the divorce, even ordering the wine served at her wedding.",
+        "Six months. I thought I'd be happy by now, but I think I still miss him."
+      ],
+      "nativeScene": {
+        "place": "Private Dining Room",
+        "time": "19:00",
+        "present": [
+          "u1796209315964"
+        ]
+      },
+      "present": [
+        "u1796209315964"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural English only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "ex",
+      "lang": "ja",
+      "title": "Her Ex, My Secret",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209315963",
+          "n": "Ryan",
+          "canonical": "Ryan"
+        },
+        {
+          "id": "u1796209315964",
+          "n": "Chloe",
+          "canonical": "Chloe"
+        },
+        {
+          "id": "u1796209315965",
+          "n": "弁護士",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209315966",
+          "n": "プロジェクト責任者",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209315967",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmapa7c27c47f59",
+      "thread": "w:cw1796209315963:1796209316881",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "状況を確かめ、今後どう関わるか決める：今夜、彼女は元夫を取り戻したい",
+        "Chloeが選んだのは、離婚前にいちばん好きだったレストランだった。結婚式で出したのと同じワインまで注文している。",
+        "六か月よ。楽しく暮らせると思ってたのに、まだ彼に会いたいみたい"
+      ],
+      "nativeScene": {
+        "place": "個室",
+        "time": "19:00",
+        "present": [
+          "u1796209315964"
+        ]
+      },
+      "present": [
+        "u1796209315964"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Japanese only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "ex",
+      "lang": "ko",
+      "title": "Her Ex, My Secret",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209315963",
+          "n": "Ryan",
+          "canonical": "Ryan"
+        },
+        {
+          "id": "u1796209315964",
+          "n": "Chloe",
+          "canonical": "Chloe"
+        },
+        {
+          "id": "u1796209315965",
+          "n": "Lawyer",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209315966",
+          "n": "Project Manager",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209315967",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmapa7c27c47f59",
+      "thread": "w:cw1796209315963:1796209317314",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "상황을 확인하고 다음 행동을 정한다: 오늘 밤, 친구는 전남편을 되찾으려 한다",
+        "Chloe는 이혼하기 전 가장 좋아하던 레스토랑을 골랐다. 결혼식 때 마셨던 것과 같은 와인까지 주문했다.",
+        "벌써 6개월이야. 아주 즐겁게 살 줄 알았는데, 아직도 그 사람이 보고 싶은가 봐."
+      ],
+      "nativeScene": {
+        "place": "레스토랑 룸",
+        "time": "19:00",
+        "present": [
+          "u1796209315964"
+        ]
+      },
+      "present": [
+        "u1796209315964"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Korean only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    },
+    {
+      "story": "ex",
+      "lang": "es",
+      "title": "Her Ex, My Secret",
+      "chapters": 16,
+      "sceneCounts": {
+        "zh": 3,
+        "en": 3,
+        "ja": 3,
+        "ko": 3,
+        "es": 3
+      },
+      "doneLocales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "native": true,
+      "cast": [
+        {
+          "id": "u1796209315963",
+          "n": "Ryan",
+          "canonical": "Ryan"
+        },
+        {
+          "id": "u1796209315964",
+          "n": "Chloe",
+          "canonical": "Chloe"
+        },
+        {
+          "id": "u1796209315965",
+          "n": "Abogada",
+          "canonical": "律师"
+        },
+        {
+          "id": "u1796209315966",
+          "n": "Responsable de proyecto",
+          "canonical": "项目经理"
+        },
+        {
+          "id": "u1796209315967",
+          "n": "You",
+          "canonical": "你"
+        }
+      ],
+      "assetWork": "w_scmx5pmapa7c27c47f59",
+      "thread": "w:cw1796209315963:1796209317693",
+      "ch": 1,
+      "messageCount": 5,
+      "prose": [
+        "Decide si participas en el plan de reconciliación de tu amiga",
+        "Chloe ha elegido su restaurante favorito de antes del divorcio y hasta ha pedido el vino que sirvieron en su boda.",
+        "Seis meses. Creía que a estas alturas sería feliz, pero creo que todavía lo echo de menos."
+      ],
+      "nativeScene": {
+        "place": "Comedor privado",
+        "time": "19:00",
+        "present": [
+          "u1796209315964"
+        ]
+      },
+      "present": [
+        "u1796209315964"
+      ],
+      "promptLanguage": "OUTPUT LANGUAGE OVERRIDE: Use natural Spanish only, including narration and suggestions. Use each character’s localized name. Prior generic English-only instructions do not apply to this multilingual work.",
+      "horizontalOverflow": false
+    }
+  ],
+  "games": [
+    {
+      "id": "office_g01",
+      "mechanic": "sort",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 285.75,
+        "viewportHeight": 920,
+        "title": "🎮 照片时间线",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g02",
+      "mechanic": "match",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 333.75,
+        "viewportHeight": 920,
+        "title": "🎮 署名校对",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g03",
+      "mechanic": "fill_gap",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 251.75,
+        "viewportHeight": 920,
+        "title": "🎮 缺失的附件",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g04",
+      "mechanic": "categorize",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 385.75,
+        "viewportHeight": 920,
+        "title": "🎮 两份调查记录",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g06",
+      "mechanic": "select",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 285.75,
+        "viewportHeight": 920,
+        "title": "🎮 原图比对",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "ex_g06",
+      "mechanic": "plan",
+      "lang": "zh",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 250.5,
+        "viewportHeight": 920,
+        "title": "🎮 今晚的两张邀请",
+        "skip": "跳过 ›",
+        "submit": "提交"
+      },
+      "winText": "🎉\n完成\n回到剧情",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_office_g01",
+      "mechanic": "sort",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 325.75,
+        "viewportHeight": 920,
+        "title": "🎮 Photo timeline",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_office_g02",
+      "mechanic": "match",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 325.75,
+        "viewportHeight": 920,
+        "title": "🎮 Credit check",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_office_g03",
+      "mechanic": "fill_gap",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 237.75,
+        "viewportHeight": 920,
+        "title": "🎮 Missing attachment",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_office_g04",
+      "mechanic": "categorize",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 377.75,
+        "viewportHeight": 920,
+        "title": "🎮 Two investigation records",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_office_g06",
+      "mechanic": "select",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 377.75,
+        "viewportHeight": 920,
+        "title": "🎮 Compare the original photo",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "g_ex_g06",
+      "mechanic": "plan",
+      "lang": "en",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 240.5,
+        "viewportHeight": 920,
+        "title": "🎮 Tonight's two invitations",
+        "skip": "Skip ›",
+        "submit": "Submit"
+      },
+      "winText": "🎉\nComplete\nBack to the story",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g01",
+      "mechanic": "sort",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 346.75,
+        "viewportHeight": 920,
+        "title": "🎮 写真の時系列",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g02",
+      "mechanic": "match",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 336.75,
+        "viewportHeight": 920,
+        "title": "🎮 クレジット確認",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g03",
+      "mechanic": "fill_gap",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 256.75,
+        "viewportHeight": 920,
+        "title": "🎮 欠けた添付資料",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g04",
+      "mechanic": "categorize",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 388.75,
+        "viewportHeight": 920,
+        "title": "🎮 二つの調査記録",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g06",
+      "mechanic": "select",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 400.75,
+        "viewportHeight": 920,
+        "title": "🎮 元の写真を比較",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "ex_g06",
+      "mechanic": "plan",
+      "lang": "ja",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 254.5,
+        "viewportHeight": 920,
+        "title": "🎮 今夜の二つの招待",
+        "skip": "スキップ ›",
+        "submit": "送信"
+      },
+      "winText": "🎉\n完了\n物語に戻る",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g01",
+      "mechanic": "sort",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 275.75,
+        "viewportHeight": 920,
+        "title": "🎮 사진 시간선",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g02",
+      "mechanic": "match",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 327.75,
+        "viewportHeight": 920,
+        "title": "🎮 기여자 확인",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g03",
+      "mechanic": "fill_gap",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 240.75,
+        "viewportHeight": 920,
+        "title": "🎮 빠진 첨부 자료",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g04",
+      "mechanic": "categorize",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 379.75,
+        "viewportHeight": 920,
+        "title": "🎮 두 조사 기록",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g06",
+      "mechanic": "select",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 379.75,
+        "viewportHeight": 920,
+        "title": "🎮 원본 사진 비교",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "ex_g06",
+      "mechanic": "plan",
+      "lang": "ko",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 242.5,
+        "viewportHeight": 920,
+        "title": "🎮 오늘 밤 두 장의 초대",
+        "skip": "건너뛰기 ›",
+        "submit": "제출"
+      },
+      "winText": "🎉\n완료\n이야기로 돌아가기",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g01",
+      "mechanic": "sort",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 344.5,
+        "viewportHeight": 920,
+        "title": "🎮 Cronología de la foto",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g02",
+      "mechanic": "match",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 325.75,
+        "viewportHeight": 920,
+        "title": "🎮 Revisar la autoría",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g03",
+      "mechanic": "fill_gap",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 237.75,
+        "viewportHeight": 920,
+        "title": "🎮 El anexo que falta",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g04",
+      "mechanic": "categorize",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 377.75,
+        "viewportHeight": 920,
+        "title": "🎮 Dos registros de investigación",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "office_g06",
+      "mechanic": "select",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 396.5,
+        "viewportHeight": 920,
+        "title": "🎮 Comparar la foto original",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    },
+    {
+      "id": "ex_g06",
+      "mechanic": "plan",
+      "lang": "es",
+      "layout": {
+        "width": 398,
+        "clientWidth": 396,
+        "scrollWidth": 396,
+        "height": 292.5,
+        "viewportHeight": 920,
+        "title": "🎮 Dos invitaciones esta noche",
+        "skip": "Saltar ›",
+        "submit": "Enviar"
+      },
+      "winText": "🎉\nCompletado\nVolver a la historia",
+      "success": true,
+      "skip": true,
+      "loseAttempts": 3
+    }
+  ],
+  "assets": {
+    "loaded": [
+      "/art/official/urban-secrets-v09/office/images/office_char_a.jpg",
+      "/art/official/urban-secrets-v09/office/images/office_cover.jpg",
+      "/art/official/urban-secrets-v09/office/images/office_char_m.jpg",
+      "/art/official/urban-secrets-v09/office/images/office_char_r.jpg",
+      "/art/official/urban-secrets-v09/office/images/office_char_p.jpg",
+      "/art/official/urban-secrets-v09/office/images/office_c01s01.jpg",
+      "/art/official/urban-secrets-v09/friday/images/friday_cover.jpg",
+      "/art/official/urban-secrets-v09/friday/images/friday_char_d.jpg",
+      "/art/official/urban-secrets-v09/friday/images/friday_char_e.jpg",
+      "/art/official/urban-secrets-v09/friday/images/friday_char_p.jpg",
+      "/art/official/urban-secrets-v09/friday/images/friday_c01s01.jpg",
+      "/art/official/urban-secrets-v09/ex/images/ex_cover.jpg",
+      "/art/official/urban-secrets-v09/ex/images/ex_char_r.jpg",
+      "/art/official/urban-secrets-v09/ex/images/ex_char_c.jpg",
+      "/art/official/urban-secrets-v09/ex/images/ex_char_p.jpg",
+      "/art/official/urban-secrets-v09/ex/images/ex_c01s01.jpg"
+    ],
+    "missing": []
+  },
+  "pageErrors": [],
+  "blockedRequests": [
+    {
+      "path": "/auth",
+      "method": "GET"
+    },
+    {
+      "path": "/auth",
+      "method": "GET"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/health",
+      "method": "GET"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    },
+    {
+      "path": "/translate",
+      "method": "POST"
+    }
+  ],
+  "screenshots": [
+    "screenshots/office-cover.png",
+    "screenshots/office-chat-zh.png",
+    "screenshots/friday-chat-en.png",
+    "screenshots/ex-chat-ja.png",
+    "screenshots/game-match-zh.png",
+    "screenshots/game-plan-ko.png"
+  ],
+  "origin": "http://127.0.0.1:51657",
+  "bundle": "/app.85adb3be09df.js",
+  "ok": true,
+  "screenshots_generated": 36
+}

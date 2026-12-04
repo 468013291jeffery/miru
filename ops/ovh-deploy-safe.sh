@@ -85,16 +85,20 @@ PY
 if [ -d "$APP/shared/overrides" ]; then cp -a "$APP/shared/overrides/." "$NEW/"; fi
 mkdir -p "$NEW/deploy"
 for f in "$CUR"/deploy/*; do [ ! -f "$f" ] || [ -e "$NEW/deploy/$(basename "$f")" ] || cp -a "$f" "$NEW/deploy/"; done
-# Media added outside Git is retained. Conflicting edits to an existing release are rejected above.
+# Retained media is immutable across releases: link missing files without duplicating bytes.
+# Conflicting repository media stays independent; production drift is rejected above.
 for d in art audio video scripts; do
-  if [ -d "$CUR/$d" ]; then mkdir -p "$NEW/$d"; cp -an "$CUR/$d/." "$NEW/$d/"; fi
+  if [ -d "$CUR/$d" ]; then mkdir -p "$NEW/$d"; cp -aln "$CUR/$d/." "$NEW/$d/"; fi
 done
 if [ -d "$CUR/node_modules" ] && cmp -s "$CUR/package.json" "$NEW/package.json"; then cp -a "$CUR/node_modules" "$NEW/";
 else (cd "$NEW" && npm install --omit=dev --no-audit --no-fund); fi
 (cd "$NEW" && python3 source/build.py && node --check source/all.js && node tools/release-contract.mjs && node tools/catalog-selftest.cjs && node tools/role-list-selftest.cjs && python3 tools/deploy-guard-selftest.py)
 P="$NEW/public"; mkdir -p "$P"
-for f in index.html about.html contact.html robots.txt sitemap.xml google4cef64ea7206ce77.html admin.html export.html privacy.html terms.html delete-account.html ads.txt config.js tune.js miru_rules.js miru_dialogue_runtime.js pdfjs_embed.js manifest.webmanifest sw.js; do
+for f in index.html content36_packs.js about.html contact.html robots.txt sitemap.xml google4cef64ea7206ce77.html admin.html export.html privacy.html terms.html delete-account.html ads.txt config.js tune.js miru_rules.js miru_dialogue_runtime.js pdfjs_embed.js manifest.webmanifest sw.js; do
   [ ! -f "$NEW/$f" ] || cp -a "$NEW/$f" "$P/"
+done
+for f in "$NEW"/app.*.js "$NEW"/opencc-cn2t.js; do
+  [ ! -f "$f" ] || cp -a "$f" "$P/"
 done
 for d in art audio video scripts icons stories; do [ ! -d "$NEW/$d" ] || ln -s "$NEW/$d" "$P/$d"; done
 [ ! -d "$NEW/.well-known" ] || cp -a "$NEW/.well-known" "$P/"

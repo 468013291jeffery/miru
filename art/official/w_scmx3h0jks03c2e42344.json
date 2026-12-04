@@ -1,0 +1,419 @@
+{
+  "bg_c01s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s01.jpg",
+  "bg_c01s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s02.jpg",
+  "bg_c01s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s03.jpg",
+  "bg_c01s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c01s04.jpg",
+  "bg_c02s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s01.jpg",
+  "bg_c02s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s02.jpg",
+  "bg_c02s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s03.jpg",
+  "bg_c02s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c02s04.jpg",
+  "bg_c03s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s01.jpg",
+  "bg_c03s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s02.jpg",
+  "bg_c03s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s03.jpg",
+  "bg_c03s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c03s04.jpg",
+  "bg_c04s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s01.jpg",
+  "bg_c04s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s02.jpg",
+  "bg_c04s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s03.jpg",
+  "bg_c04s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c04s04.jpg",
+  "bg_c05s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01.jpg",
+  "bg_c05s01_alt": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s01_alt.jpg",
+  "bg_c05s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s02.jpg",
+  "bg_c05s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s03.jpg",
+  "bg_c05s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c05s04.jpg",
+  "bg_c06s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s01.jpg",
+  "bg_c06s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s02.jpg",
+  "bg_c06s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s03.jpg",
+  "bg_c06s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c06s04.jpg",
+  "bg_c07s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s01.jpg",
+  "bg_c07s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s02.jpg",
+  "bg_c07s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s03.jpg",
+  "bg_c07s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c07s04.jpg",
+  "bg_c08s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s01.jpg",
+  "bg_c08s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s02.jpg",
+  "bg_c08s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s03.jpg",
+  "bg_c08s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c08s04.jpg",
+  "bg_c09s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s01.jpg",
+  "bg_c09s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02.jpg",
+  "bg_c09s02_alt": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s02_alt.jpg",
+  "bg_c09s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s03.jpg",
+  "bg_c09s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c09s04.jpg",
+  "bg_c10s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s01.jpg",
+  "bg_c10s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s02.jpg",
+  "bg_c10s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s03.jpg",
+  "bg_c10s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c10s04.jpg",
+  "bg_c11s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s01.jpg",
+  "bg_c11s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s02.jpg",
+  "bg_c11s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s03.jpg",
+  "bg_c11s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c11s04.jpg",
+  "bg_c12s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s01.jpg",
+  "bg_c12s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s02.jpg",
+  "bg_c12s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s03.jpg",
+  "bg_c12s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c12s04.jpg",
+  "bg_c13s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01.jpg",
+  "bg_c13s01_alt": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s01_alt.jpg",
+  "bg_c13s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s02.jpg",
+  "bg_c13s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s03.jpg",
+  "bg_c13s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c13s04.jpg",
+  "bg_c14s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s01.jpg",
+  "bg_c14s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s02.jpg",
+  "bg_c14s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s03.jpg",
+  "bg_c14s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c14s04.jpg",
+  "bg_c15s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s01.jpg",
+  "bg_c15s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s02.jpg",
+  "bg_c15s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s03.jpg",
+  "bg_c15s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c15s04.jpg",
+  "bg_c16s01": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s01.jpg",
+  "bg_c16s02": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s02.jpg",
+  "bg_c16s03": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s03.jpg",
+  "bg_c16s04": "/art/official/save-world-then-dinner-v1/backgrounds/bg_c16s04.jpg",
+  "char_tony": "/art/official/save-world-then-dinner-v1/characters/char_tony.png",
+  "char_pepper": "/art/official/save-world-then-dinner-v1/characters/char_pepper.png",
+  "char_natasha": "/art/official/save-world-then-dinner-v1/characters/char_natasha.png",
+  "char_steve": "/art/official/save-world-then-dinner-v1/characters/char_steve.png",
+  "char_thor": "/art/official/save-world-then-dinner-v1/characters/char_thor.png",
+  "char_bruce": "/art/official/save-world-then-dinner-v1/characters/char_bruce.png",
+  "char_rhodey": "/art/official/save-world-then-dinner-v1/characters/char_rhodey.png",
+  "char_strange": "/art/official/save-world-then-dinner-v1/characters/char_strange.png",
+  "char_loki": "/art/official/save-world-then-dinner-v1/characters/char_loki.png",
+  "char_fury": "/art/official/save-world-then-dinner-v1/characters/char_fury.png",
+  "char_friday": "/art/official/save-world-then-dinner-v1/characters/char_friday.png",
+  "char_vale": "/art/official/save-world-then-dinner-v1/characters/char_vale.png",
+  "cover": "/art/official/save-world-then-dinner-v1/cover/cover.jpg",
+  "hl_01": "/art/official/save-world-then-dinner-v1/highlights/hl_01.jpg",
+  "hl_02": "/art/official/save-world-then-dinner-v1/highlights/hl_02.jpg",
+  "hl_03": "/art/official/save-world-then-dinner-v1/highlights/hl_03.jpg",
+  "hl_04": "/art/official/save-world-then-dinner-v1/highlights/hl_04.jpg",
+  "hl_05": "/art/official/save-world-then-dinner-v1/highlights/hl_05.jpg",
+  "hl_06": "/art/official/save-world-then-dinner-v1/highlights/hl_06.jpg",
+  "hl_07": "/art/official/save-world-then-dinner-v1/highlights/hl_07.jpg",
+  "hl_08": "/art/official/save-world-then-dinner-v1/highlights/hl_08.jpg",
+  "prop_phase_sample": "/art/official/save-world-then-dinner-v1/props/prop_phase_sample.png",
+  "prop_audit_core": "/art/official/save-world-then-dinner-v1/props/prop_audit_core.png",
+  "prop_three_keys": "/art/official/save-world-then-dinner-v1/props/prop_three_keys.png",
+  "prop_admin_key": "/art/official/save-world-then-dinner-v1/props/prop_admin_key.png",
+  "prop_blank_reservation": "/art/official/save-world-then-dinner-v1/props/prop_blank_reservation.png",
+  "prop_movie_tickets": "/art/official/save-world-then-dinner-v1/props/prop_movie_tickets.png",
+  "char_nora": "/art/official/save-world-then-dinner-v1/characters/char_nora.png",
+  "poster": "/art/official/save-world-then-dinner-v1/cover/cover.jpg",
+  "leads": [
+    "托尼"
+  ],
+  "native_v2": true,
+  "char_托尼·斯塔克": "/art/official/save-world-then-dinner-v1/avatars/char_tony.jpg",
+  "char_佩珀·波茨": "/art/official/save-world-then-dinner-v1/avatars/char_pepper.jpg",
+  "char_娜塔莎·罗曼诺夫": "/art/official/save-world-then-dinner-v1/avatars/char_natasha.jpg",
+  "char_史蒂夫·罗杰斯": "/art/official/save-world-then-dinner-v1/avatars/char_steve.jpg",
+  "char_索尔": "/art/official/save-world-then-dinner-v1/avatars/char_thor.jpg",
+  "char_布鲁斯·班纳": "/art/official/save-world-then-dinner-v1/avatars/char_bruce.jpg",
+  "char_詹姆斯·罗德": "/art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg",
+  "char_史蒂芬·斯特兰奇": "/art/official/save-world-then-dinner-v1/avatars/char_strange.jpg",
+  "char_洛基": "/art/official/save-world-then-dinner-v1/avatars/char_loki.jpg",
+  "char_尼克·弗瑞": "/art/official/save-world-then-dinner-v1/avatars/char_fury.jpg",
+  "char_瑟莉娅·维尔": "/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg",
+  "char_星期五": "/art/official/save-world-then-dinner-v1/avatars/char_friday.jpg",
+  "scene_present": {
+    "bg_c01s01": [
+      "托尼"
+    ],
+    "bg_c01s02": [
+      "托尼",
+      "星期五"
+    ],
+    "bg_c01s03": [
+      "托尼"
+    ],
+    "bg_c01s04": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c02s01": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c02s02": [
+      "托尼"
+    ],
+    "bg_c02s03": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c02s04": [
+      "托尼"
+    ],
+    "bg_c03s01": [
+      "托尼",
+      "娜塔莎",
+      "史蒂夫"
+    ],
+    "bg_c03s02": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c03s03": [
+      "托尼",
+      "史蒂夫"
+    ],
+    "bg_c03s04": [
+      "托尼",
+      "娜塔莎",
+      "史蒂夫"
+    ],
+    "bg_c04s01": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c04s02": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c04s03": [
+      "托尼"
+    ],
+    "bg_c04s04": [
+      "托尼",
+      "佩珀",
+      "娜塔莎"
+    ],
+    "bg_c05s01": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c05s01_alt": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c05s02": [
+      "托尼",
+      "娜塔莎",
+      "索尔"
+    ],
+    "bg_c05s03": [
+      "托尼",
+      "娜塔莎",
+      "洛基"
+    ],
+    "bg_c05s04": [
+      "托尼",
+      "洛基"
+    ],
+    "bg_c06s01": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c06s02": [
+      "托尼"
+    ],
+    "bg_c06s03": [
+      "托尼",
+      "星期五"
+    ],
+    "bg_c06s04": [
+      "托尼"
+    ],
+    "bg_c07s01": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c07s02": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c07s03": [
+      "托尼"
+    ],
+    "bg_c07s04": [
+      "托尼"
+    ],
+    "bg_c08s01": [
+      "托尼"
+    ],
+    "bg_c08s02": [
+      "娜塔莎",
+      "洛基"
+    ],
+    "bg_c08s03": [
+      "托尼",
+      "洛基"
+    ],
+    "bg_c08s04": [
+      "托尼",
+      "娜塔莎",
+      "洛基"
+    ],
+    "bg_c09s01": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c09s02": [
+      "托尼",
+      "洛基"
+    ],
+    "bg_c09s02_alt": [
+      "托尼"
+    ],
+    "bg_c09s03": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c09s04": [
+      "托尼"
+    ],
+    "bg_c10s01": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c10s02": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c10s03": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c10s04": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c11s01": [
+      "托尼"
+    ],
+    "bg_c11s02": [
+      "托尼"
+    ],
+    "bg_c11s03": [
+      "托尼",
+      "星期五"
+    ],
+    "bg_c11s04": [
+      "托尼"
+    ],
+    "bg_c12s01": [
+      "托尼",
+      "佩珀",
+      "史蒂夫"
+    ],
+    "bg_c12s02": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c12s03": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c12s04": [
+      "托尼",
+      "史蒂夫"
+    ],
+    "bg_c13s01": [
+      "托尼",
+      "史蒂夫"
+    ],
+    "bg_c13s01_alt": [
+      "托尼"
+    ],
+    "bg_c13s02": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c13s03": [
+      "托尼",
+      "娜塔莎",
+      "布鲁斯"
+    ],
+    "bg_c13s04": [
+      "托尼",
+      "娜塔莎"
+    ],
+    "bg_c14s01": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c14s02": [
+      "托尼"
+    ],
+    "bg_c14s03": [
+      "托尼",
+      "娜塔莎",
+      "布鲁斯"
+    ],
+    "bg_c14s04": [
+      "托尼"
+    ],
+    "bg_c15s01": [
+      "托尼",
+      "佩珀",
+      "史蒂夫"
+    ],
+    "bg_c15s02": [
+      "佩珀",
+      "娜塔莎"
+    ],
+    "bg_c15s03": [
+      "托尼",
+      "布鲁斯"
+    ],
+    "bg_c15s04": [
+      "托尼",
+      "佩珀",
+      "史蒂夫",
+      "索尔"
+    ],
+    "bg_c16s01": [
+      "托尼",
+      "佩珀",
+      "娜塔莎"
+    ],
+    "bg_c16s02": [
+      "托尼"
+    ],
+    "bg_c16s03": [
+      "托尼",
+      "佩珀"
+    ],
+    "bg_c16s04": [
+      "托尼"
+    ]
+  },
+  "endings": {
+    "A": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "B": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "C": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "D": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    },
+    "E": {
+      "t": {
+        "zh": "故事告一段落，生活继续",
+        "en": "The Story Continues in Life"
+      }
+    }
+  },
+  "char_托尼": "/art/official/save-world-then-dinner-v1/avatars/char_tony.jpg",
+  "char_佩珀": "/art/official/save-world-then-dinner-v1/avatars/char_pepper.jpg",
+  "char_娜塔莎": "/art/official/save-world-then-dinner-v1/avatars/char_natasha.jpg",
+  "char_史蒂夫": "/art/official/save-world-then-dinner-v1/avatars/char_steve.jpg",
+  "char_布鲁斯": "/art/official/save-world-then-dinner-v1/avatars/char_bruce.jpg",
+  "char_罗德": "/art/official/save-world-then-dinner-v1/avatars/char_rhodey.jpg",
+  "char_斯特兰奇": "/art/official/save-world-then-dinner-v1/avatars/char_strange.jpg",
+  "char_弗瑞": "/art/official/save-world-then-dinner-v1/avatars/char_fury.jpg",
+  "char_维尔": "/art/official/save-world-then-dinner-v1/avatars/char_vale.jpg",
+  "vid_open": "/video/save-world-then-dinner-v1/trailer-3a66a5be8347.mp4"
+}

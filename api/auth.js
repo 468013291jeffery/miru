@@ -190,7 +190,7 @@ module.exports = L.wrap(async (req, res) => {
     return signedIn(res, sql, u[0]);
   }
 
-  if (op === 'password' || op === 'logout_all' || op === 'profile') {
+  if (op === 'password' || op === 'logout_all' || op === 'profile' || op === 'avatar') {
     const cur = await L.needActive(req, res); if (!cur) return;
     const r = await sql('SELECT * FROM users WHERE id=$1', [cur.uid]); const u = r[0];
     if (op === 'password') {
@@ -200,6 +200,8 @@ module.exports = L.wrap(async (req, res) => {
       return signedIn(res, sql, up[0]);
     }
     if (op === 'logout_all') { const up = await sql('UPDATE users SET tv=COALESCE(tv,0)+1 WHERE id=$1 RETURNING *', [u.id]); return signedIn(res, sql, up[0]); }
+    /* 2026-12-04 自定义头像：上传的小图（data:image，≤60KB）或模板编号 tpl:N；空 = 恢复默认 */
+    if (op === 'avatar') { const v = b.avatar == null ? '' : String(b.avatar); if (v && !(/^tpl:\d{1,2}$/.test(v) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length <= 60000))) return L.bad(res, 'bad avatar'); const up = await sql('UPDATE users SET avatar=$2 WHERE id=$1 RETURNING *', [u.id, v || null]); return L.send(res, 200, { user: pubUser(up[0]) }); }
     if (op === 'profile') { const up = await sql('UPDATE users SET name=$2 WHERE id=$1 RETURNING *', [u.id, String(b.name || '').slice(0, 40) || null]); return L.send(res, 200, { user: pubUser(up[0]) }); }
   }
 

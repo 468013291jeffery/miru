@@ -1,0 +1,432 @@
+[
+  {
+    "slot": "BG_043",
+    "path": "art/official/crown-last-oath-v1/BG_043.jpg",
+    "sha256": "c3fc402556977e90b0cb71c9fa3f3e4b950410d0c466bc149d3d35e0a71b1b8c"
+  },
+  {
+    "slot": "BG_057",
+    "path": "art/official/crown-last-oath-v1/BG_057.jpg",
+    "sha256": "88024b5dbbbd88203b37d846f89511637f9bd27166591cac0f8d3916b4b33483"
+  },
+  {
+    "slot": "BG_056",
+    "path": "art/official/crown-last-oath-v1/BG_056.jpg",
+    "sha256": "43d9e356a28c551b670efbb7e43bef0e8db9b82834bf3301107ea0664a3ffb64"
+  },
+  {
+    "slot": "BG_042",
+    "path": "art/official/crown-last-oath-v1/BG_042.jpg",
+    "sha256": "32cb23ccb5f14b72b296fd5532a05e53cfd4da701ad5416cdcfff4eb4b7cb901"
+  },
+  {
+    "slot": "BG_054",
+    "path": "art/official/crown-last-oath-v1/BG_054.jpg",
+    "sha256": "6698d2c17529244e436cb8d70a899a5737a0770fef993fefb163e8a065a71433"
+  },
+  {
+    "slot": "BG_040",
+    "path": "art/official/crown-last-oath-v1/BG_040.jpg",
+    "sha256": "9093d7bd504dee02db605b56acc54c1f78d597136f23fc2c74c5fe5d115f1910"
+  },
+  {
+    "slot": "BG_041",
+    "path": "art/official/crown-last-oath-v1/BG_041.jpg",
+    "sha256": "c59dd4b3bd209af4b7d5788ba7c4c1ca0304059f7a4e31a1083dbd38048d4592"
+  },
+  {
+    "slot": "BG_055",
+    "path": "art/official/crown-last-oath-v1/BG_055.jpg",
+    "sha256": "f9dca8941773dfec00db2fe452cf125c71a2b3469c4d9c0155f3045231f1e455"
+  },
+  {
+    "slot": "BG_051",
+    "path": "art/official/crown-last-oath-v1/BG_051.jpg",
+    "sha256": "965c9ae6fe4ca0d3c1163ec88ab84ca4e0642850354b250d91577d916a74c56d"
+  },
+  {
+    "slot": "BG_045",
+    "path": "art/official/crown-last-oath-v1/BG_045.jpg",
+    "sha256": "e7d355d541b0cbaa9c3b83b320d5069ca874dba6fbd416cd4dbeefb005b984d3"
+  },
+  {
+    "slot": "BG_044",
+    "path": "art/official/crown-last-oath-v1/BG_044.jpg",
+    "sha256": "e4cb4ace15332dfc12f83a35ed1b09abc2c5deb2032afd6440b495c3136546a1"
+  },
+  {
+    "slot": "BG_050",
+    "path": "art/official/crown-last-oath-v1/BG_050.jpg",
+    "sha256": "011c058962f3833ec6ca3567894c313d99ed30a7d39855a0b86271781e915408"
+  },
+  {
+    "slot": "BG_046",
+    "path": "art/official/crown-last-oath-v1/BG_046.jpg",
+    "sha256": "12c73f8eef83c6a3c4d8362b602daf67921acb20980829b88d6446dec6a89e80"
+  },
+  {
+    "slot": "BG_052",
+    "path": "art/official/crown-last-oath-v1/BG_052.jpg",
+    "sha256": "3b741f57272a5b1c2b7e8879553bad43943e5fa1c0306a32da048afd30ff06e4"
+  },
+  {
+    "slot": "BG_053",
+    "path": "art/official/crown-last-oath-v1/BG_053.jpg",
+    "sha256": "60994f6b2e1a718752e8ff64683a3fbfeec89d15d382f58a3753451e6fa36bcf"
+  },
+  {
+    "slot": "BG_047",
+    "path": "art/official/crown-last-oath-v1/BG_047.jpg",
+    "sha256": "9c3fc92218a09a62a5db171f16f09ceced324685d9e68b22cd1f5ed3c78c350a"
+  },
+  {
+    "slot": "BG_008",
+    "path": "art/official/crown-last-oath-v1/BG_008.jpg",
+    "sha256": "42bdfc6666655a601e9b8979543b407d59341e81d28606b12fcc5e035f835344"
+  },
+  {
+    "slot": "BG_020",
+    "path": "art/official/crown-last-oath-v1/BG_020.jpg",
+    "sha256": "2112d7fcf2757c7cb5efc0dd5da2d06a872cb1f91ed46a06bd42eaa9b27586ac"
+  },
+  {
+    "slot": "BG_034",
+    "path": "art/official/crown-last-oath-v1/BG_034.jpg",
+    "sha256": "08553e7d96551e10393843548692a1c3828a3cfbdcf38796bbe221e53f667cdf"
+  },
+  {
+    "slot": "CHAR_003",
+    "path": "art/official/crown-last-oath-v1/CHAR_003.jpg",
+    "sha256": "dd36feecf7df28727ed7a2977c6119c9aa97358e0c8b33577a9c6d6acee71d36"
+  },
+  {
+    "slot": "CHAR_003_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_003_avatar.jpg",
+    "sha256": "e5c05a4304d35139ecf2b50aea303eff35b59953e24a67053881ce6be9c9cbb8"
+  },
+  {
+    "slot": "CHAR_002",
+    "path": "art/official/crown-last-oath-v1/CHAR_002.jpg",
+    "sha256": "59b28b5eadcf449181b68b84be1c985e2f2b09670c1cf1b75d8710ea269f8224"
+  },
+  {
+    "slot": "CHAR_002_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_002_avatar.jpg",
+    "sha256": "f5c38f3ccfeeec4512caaee55a381a8ac61d4160acdda0bfeee708e16ec49307"
+  },
+  {
+    "slot": "BG_035",
+    "path": "art/official/crown-last-oath-v1/BG_035.jpg",
+    "sha256": "fec3994fc5d70e04667d093566e840e4705008f35d85e5a0080be633d620bd43"
+  },
+  {
+    "slot": "BG_021",
+    "path": "art/official/crown-last-oath-v1/BG_021.jpg",
+    "sha256": "b83608991300d4359a9fc4547488415eab297e7746d8f506d19b828b5a142c3e"
+  },
+  {
+    "slot": "BG_009",
+    "path": "art/official/crown-last-oath-v1/BG_009.jpg",
+    "sha256": "418da83db31b5404e0f2b3a6aac3fee072c2f267d460e79c6cb058a6d47d8ed7"
+  },
+  {
+    "slot": "BG_037",
+    "path": "art/official/crown-last-oath-v1/BG_037.jpg",
+    "sha256": "1fc75603945f0a10aae8d8e9a5e3f15452fef399960ecd313deccb2ed5115f07"
+  },
+  {
+    "slot": "BG_023",
+    "path": "art/official/crown-last-oath-v1/BG_023.jpg",
+    "sha256": "7fc4f33be93f32f6dbd90531f4c76d27106e245caf35de4a7d9348344e35c9a3"
+  },
+  {
+    "slot": "CHAR_001",
+    "path": "art/official/crown-last-oath-v1/CHAR_001.jpg",
+    "sha256": "210c41a878b590f337dec5d6549f12dd984e749600a222f719411c78b3f03f95"
+  },
+  {
+    "slot": "CHAR_001_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_001_avatar.jpg",
+    "sha256": "a4940416c8e4fe9e6936a91fbdf6b65cefb89ae2eeb565f2f367dcc3c483415d"
+  },
+  {
+    "slot": "BG_022",
+    "path": "art/official/crown-last-oath-v1/BG_022.jpg",
+    "sha256": "fae9e3331e8199f7b1247e9989f233baaeb941a4987faee64396936b00bb65e6"
+  },
+  {
+    "slot": "BG_036",
+    "path": "art/official/crown-last-oath-v1/BG_036.jpg",
+    "sha256": "214ca8e6ccee08410a4f8e05a6b0046248a98e4bd29c174cabf0678870606b72"
+  },
+  {
+    "slot": "BG_032",
+    "path": "art/official/crown-last-oath-v1/BG_032.jpg",
+    "sha256": "a2165db97e9d12f215395221c2f408d72a61c59c2f3ad6c3f982ad11dfaa69cb"
+  },
+  {
+    "slot": "BG_026",
+    "path": "art/official/crown-last-oath-v1/BG_026.jpg",
+    "sha256": "2c9eb64e28625761a8f4fc5623e1e655b49bdf211c9639285e2e1f973a4a8267"
+  },
+  {
+    "slot": "CHAR_005",
+    "path": "art/official/crown-last-oath-v1/CHAR_005.jpg",
+    "sha256": "bb71628064e6e59ae47037c9e393d532a1965f34888cdbef14117ea2027cb273"
+  },
+  {
+    "slot": "CHAR_005_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_005_avatar.jpg",
+    "sha256": "3d14e77127c48a792ae891e1e9c06d93bd7a804b446504e55e21d060a1c665da"
+  },
+  {
+    "slot": "CHAR_004",
+    "path": "art/official/crown-last-oath-v1/CHAR_004.jpg",
+    "sha256": "9f992c03ef4fd4a91dc9bb728fbafe4c17c2bbd8ecec6b63be6d4f175a364a38"
+  },
+  {
+    "slot": "CHAR_004_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_004_avatar.jpg",
+    "sha256": "ea9074d005f9ed1bf999eef46f046f6425b65821ee9d3f329be81d3ced5c2bf7"
+  },
+  {
+    "slot": "BG_027",
+    "path": "art/official/crown-last-oath-v1/BG_027.jpg",
+    "sha256": "f9f91b450fb726061674e94f9f5d0e692218f482e918462d11a3d4e0c9c079da"
+  },
+  {
+    "slot": "BG_033",
+    "path": "art/official/crown-last-oath-v1/BG_033.jpg",
+    "sha256": "8e94f33bb2ad6365745133e50d8aed502293e9ee4e8667af71623d2a7073e720"
+  },
+  {
+    "slot": "BG_025",
+    "path": "art/official/crown-last-oath-v1/BG_025.jpg",
+    "sha256": "e9a10ec3182907b9f26005d8c116403e40ace737c89fbd6a7a30034c5b07e3ba"
+  },
+  {
+    "slot": "BG_031",
+    "path": "art/official/crown-last-oath-v1/BG_031.jpg",
+    "sha256": "7f98283b4f53e66ffa107a4fa37d7ce8ba3ed08014ac4792f6122bc8ae34cdf2"
+  },
+  {
+    "slot": "BG_019",
+    "path": "art/official/crown-last-oath-v1/BG_019.jpg",
+    "sha256": "316fde8550083a8b96e50a66c1f3414baaf71565145f27d8d813c5f96518ba65"
+  },
+  {
+    "slot": "CHAR_006",
+    "path": "art/official/crown-last-oath-v1/CHAR_006.jpg",
+    "sha256": "2673e0f924763f7c6088f4b1b7b82b81a6c67c432190cb86b1fce14ad55c0809"
+  },
+  {
+    "slot": "CHAR_006_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_006_avatar.jpg",
+    "sha256": "d601b0f6ddd8d1e36c297b90fdababc27931b566bc3405a06119ef8a0457dfe7"
+  },
+  {
+    "slot": "CHAR_007",
+    "path": "art/official/crown-last-oath-v1/CHAR_007.jpg",
+    "sha256": "4d2bcb203a139d4e073f36a4aeda90c5f68560b36784df11f89bef30f9dbf204"
+  },
+  {
+    "slot": "CHAR_007_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_007_avatar.jpg",
+    "sha256": "2052f90b631e8d016b94168901387e6fd68547d6920c8df7109a0825b2706ba7"
+  },
+  {
+    "slot": "BG_018",
+    "path": "art/official/crown-last-oath-v1/BG_018.jpg",
+    "sha256": "6c5148761141bf9dd0328a49df588be1bfee7fc9ebd7252936765b04a844a5ce"
+  },
+  {
+    "slot": "BG_030",
+    "path": "art/official/crown-last-oath-v1/BG_030.jpg",
+    "sha256": "da5fc802aca2882b54b9208284d3c0164d858dd0a77ae13f7e5254a33f49b7de"
+  },
+  {
+    "slot": "BG_024",
+    "path": "art/official/crown-last-oath-v1/BG_024.jpg",
+    "sha256": "8cc5a0b853f10ceb651ed4f764a5fb527c353384cde9a654f348f652de21eba6"
+  },
+  {
+    "slot": "BG_029",
+    "path": "art/official/crown-last-oath-v1/BG_029.jpg",
+    "sha256": "13cf30d1f9b9fe574ffb7955e91a802afe9cb10d7d3d325e72feab4a730fd734"
+  },
+  {
+    "slot": "BG_001",
+    "path": "art/official/crown-last-oath-v1/BG_001.jpg",
+    "sha256": "58dd8657ff4b58b01945e11c128d43f60bb510999f8f0a3712db5eb420bef69b"
+  },
+  {
+    "slot": "BG_015",
+    "path": "art/official/crown-last-oath-v1/BG_015.jpg",
+    "sha256": "4dc032d0bb0441bc174ec678e4b7ca4b2f266f29b683c0b4416bd386008a12d3"
+  },
+  {
+    "slot": "CG_001",
+    "path": "art/official/crown-last-oath-v1/CG_001.jpg",
+    "sha256": "8a645b11bf7389f2be214acc5b25ed1ebd7201d91f779b672d7c5e22d37011fe"
+  },
+  {
+    "slot": "BG_014",
+    "path": "art/official/crown-last-oath-v1/BG_014.jpg",
+    "sha256": "948cc117e1d20ae06deb61bdfc0c24dc436915ef27c77c53aa4906176af72d48"
+  },
+  {
+    "slot": "BG_028",
+    "path": "art/official/crown-last-oath-v1/BG_028.jpg",
+    "sha256": "a1cec15a550d35692050e695639d55c65d5f8404972fd76c3761d2fd646284a2"
+  },
+  {
+    "slot": "COVER_001",
+    "path": "art/official/crown-last-oath-v1/COVER_001.jpg",
+    "sha256": "a4f863860c37b5158434a7ca5f4550fe3ba81423633540f0abc2563e91d27245"
+  },
+  {
+    "slot": "CG_002",
+    "path": "art/official/crown-last-oath-v1/CG_002.jpg",
+    "sha256": "35fdb1f422464c2a3813fa82653481036e97ee2c16ed818122a39772a7b0f22f"
+  },
+  {
+    "slot": "BG_016",
+    "path": "art/official/crown-last-oath-v1/BG_016.jpg",
+    "sha256": "30783270f78ba6b8026df07b1947366130841e3d0a15da1f377833679f20670a"
+  },
+  {
+    "slot": "BG_002",
+    "path": "art/official/crown-last-oath-v1/BG_002.jpg",
+    "sha256": "44292989d6e3336ceae6a212a80f4a705bb3d9daabe3ef8697c9e0ebfe12d9bc"
+  },
+  {
+    "slot": "CHAR_008",
+    "path": "art/official/crown-last-oath-v1/CHAR_008.jpg",
+    "sha256": "22117a2db34621fc76831eb90bedfef388572282429cfca7f3ecade0848f5772"
+  },
+  {
+    "slot": "CHAR_008_avatar",
+    "path": "art/official/crown-last-oath-v1/CHAR_008_avatar.jpg",
+    "sha256": "c5ecd1545a8c082545bc1574ebc71d69c39004462a6f92ff5ba1df423381dda2"
+  },
+  {
+    "slot": "BG_003",
+    "path": "art/official/crown-last-oath-v1/BG_003.jpg",
+    "sha256": "61920af0e81fd7d2ed759bb7a93e88f8796a67f6d700d050aaf315267f3b7caa"
+  },
+  {
+    "slot": "CG_003",
+    "path": "art/official/crown-last-oath-v1/CG_003.jpg",
+    "sha256": "a05c693ccfc64e5f7d4a7185cce7a1ee54c4239f4afed51665e10586a189394f"
+  },
+  {
+    "slot": "BG_017",
+    "path": "art/official/crown-last-oath-v1/BG_017.jpg",
+    "sha256": "199834865cd19fec8cc58fdcc845751d1acc496e2d97acd11e40354bc7a57167"
+  },
+  {
+    "slot": "BG_013",
+    "path": "art/official/crown-last-oath-v1/BG_013.jpg",
+    "sha256": "de8f00678d04f3b36b3f8e65de8bb9cecc480e9d0eaa38d778ed1f07c21c2a6a"
+  },
+  {
+    "slot": "BG_007",
+    "path": "art/official/crown-last-oath-v1/BG_007.jpg",
+    "sha256": "9fbb9ba1c234bf4f90693a0c6530bfad9726418a57b290f1daf54fe0bfb6ee79"
+  },
+  {
+    "slot": "BG_006",
+    "path": "art/official/crown-last-oath-v1/BG_006.jpg",
+    "sha256": "2d24c2ecda3910be37b67b48e90838a76ded197c8ce82afb8d50b1758a8c836c"
+  },
+  {
+    "slot": "BG_012",
+    "path": "art/official/crown-last-oath-v1/BG_012.jpg",
+    "sha256": "0bb1093ba900ca205750407b7d20ab3adc8e7d2f9c02b9ab48aa5fc7c0967a7f"
+  },
+  {
+    "slot": "BG_004",
+    "path": "art/official/crown-last-oath-v1/BG_004.jpg",
+    "sha256": "311878ca466e3d0455c13142948bfebc796984f29e7e2d5afd5c5c367b1b9663"
+  },
+  {
+    "slot": "CG_004",
+    "path": "art/official/crown-last-oath-v1/CG_004.jpg",
+    "sha256": "c66078683ca042dcee8b5630f12aaa2c60dec5447a04b37374f749c2896d8616"
+  },
+  {
+    "slot": "BG_010",
+    "path": "art/official/crown-last-oath-v1/BG_010.jpg",
+    "sha256": "2f7fd64e1c9f0f1e23a38f11552027f9608759687ac178318766385f8dffc919"
+  },
+  {
+    "slot": "BG_038",
+    "path": "art/official/crown-last-oath-v1/BG_038.jpg",
+    "sha256": "55cf30d8256cec0e996df2e32c8e787073ecc52a10ebedab39be580febc940a3"
+  },
+  {
+    "slot": "BG_039",
+    "path": "art/official/crown-last-oath-v1/BG_039.jpg",
+    "sha256": "dce71945b00df1a045c08bb1fdb82122e6b792fa36405a30f70fc0050e1714fe"
+  },
+  {
+    "slot": "CG_005",
+    "path": "art/official/crown-last-oath-v1/CG_005.jpg",
+    "sha256": "5684202565d3b52f38811701b57d5bd3da718f43835d36080d5b45997af8d062"
+  },
+  {
+    "slot": "BG_011",
+    "path": "art/official/crown-last-oath-v1/BG_011.jpg",
+    "sha256": "540a64a9a68ae5e902f5226bc7f318971efb9a5d4f60275900ade896cef17bec"
+  },
+  {
+    "slot": "BG_005",
+    "path": "art/official/crown-last-oath-v1/BG_005.jpg",
+    "sha256": "345cb3b886355f6b705dbf89043578db47effb59ceabe5be3b56f6be59a1430e"
+  },
+  {
+    "slot": "BG_062",
+    "path": "art/official/crown-last-oath-v1/BG_062.jpg",
+    "sha256": "caa0891ad44e726df981338df0a0780e1fe81a9e8afaa628e1e03e100bec59e5"
+  },
+  {
+    "slot": "BG_063",
+    "path": "art/official/crown-last-oath-v1/BG_063.jpg",
+    "sha256": "3c82ea60fb1b6c725f64ab072f355dca5153929acea8ac42fc413e0ae578132d"
+  },
+  {
+    "slot": "BG_049",
+    "path": "art/official/crown-last-oath-v1/BG_049.jpg",
+    "sha256": "e66bb2c90798b63a88bb8baab70c85d0d6f987a7d72d5371b632cbff00d18ca4"
+  },
+  {
+    "slot": "BG_061",
+    "path": "art/official/crown-last-oath-v1/BG_061.jpg",
+    "sha256": "547636a975195dc903d307a6ca8354e684a565b6e3cb792433cdcc862072fb9d"
+  },
+  {
+    "slot": "BG_060",
+    "path": "art/official/crown-last-oath-v1/BG_060.jpg",
+    "sha256": "1fdf41b980084697ee94882260b51d3756849fa88a128168662fe7b7afa02b3e"
+  },
+  {
+    "slot": "BG_048",
+    "path": "art/official/crown-last-oath-v1/BG_048.jpg",
+    "sha256": "de8409f38553a951adae44e686d8079a1b13e04a4854bb56827cbdf29ff43036"
+  },
+  {
+    "slot": "BG_064",
+    "path": "art/official/crown-last-oath-v1/BG_064.jpg",
+    "sha256": "0688261625c852463cb36c959361a8d5aab9da9be47d258e02389cecaf2e45ce"
+  },
+  {
+    "slot": "BG_058",
+    "path": "art/official/crown-last-oath-v1/BG_058.jpg",
+    "sha256": "b62d786cb7713b4ec64a81ddecf249706a1ed8eaf6cce5ec7c0a4e3e27adf702"
+  },
+  {
+    "slot": "BG_059",
+    "path": "art/official/crown-last-oath-v1/BG_059.jpg",
+    "sha256": "96d682378f51c80765caa9ce044baa3d92b1f88dbdff0487a57e38a84190636c"
+  }
+]

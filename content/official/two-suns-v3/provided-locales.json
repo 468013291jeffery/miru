@@ -1,0 +1,576 @@
+{
+  "work.title": {
+    "en": "TWO SUNS",
+    "ja": "王不見王 ―二つの太陽―",
+    "ko": "왕불견왕: 두 개의 태양",
+    "zh-Hant": "王不見王",
+    "es": "Dos soles"
+  },
+  "work.tagline": {
+    "en": "Two rivals. One film. A love that can’t be cut.",
+    "ja": "二人のライバル、一つの映画。カットできない恋。",
+    "ko": "두 라이벌, 한 편의 영화. 컷 할 수 없는 사랑.",
+    "zh-Hant": "兩個對手，一部電影，一段無法喊卡的愛情。",
+    "es": "Dos rivales. Una película. Un amor que no admite cortes."
+  },
+  "work.intro": {
+    "en": "You are Julian Voss, an acclaimed actor fighting for equal billing opposite Oscar winner Lucian Sterling. Five months on set will test your craft, your independence and your feelings.",
+    "ja": "あなたは実力派俳優ジュリアン・ヴォス。オスカー俳優ルシアン・スターリングと主演の序列を争うことになる。五か月の撮影が、演技も自立も心も試す。",
+    "ko": "당신은 실력파 배우 줄리언 보스. 오스카 수상 배우 루시언 스털링과 주연 크레디트 순서를 두고 맞선다. 다섯 달의 촬영이 연기와 독립성, 마음을 시험한다.",
+    "zh-Hant": "你是實力派演員朱利安・沃斯，與奧斯卡影帝盧西安・史特林爭取平等番位。五個月的拍攝將考驗你的專業、獨立與感情。",
+    "es": "Eres Julian Voss, un actor de prestigio que disputa el orden de los créditos con Lucian Sterling, ganador de un Óscar. Cinco meses de rodaje pondrán a prueba tu oficio, tu independencia y tus sentimientos."
+  },
+  "ui.start": {
+    "en": "Start",
+    "ja": "はじめる",
+    "ko": "시작",
+    "zh-Hant": "開始",
+    "es": "Empezar"
+  },
+  "ui.continue": {
+    "en": "Continue",
+    "ja": "続ける",
+    "ko": "계속하기",
+    "zh-Hant": "繼續",
+    "es": "Continuar"
+  },
+  "ui.language": {
+    "en": "Language",
+    "ja": "言語",
+    "ko": "언어",
+    "zh-Hant": "語言",
+    "es": "Idioma"
+  },
+  "ui.input": {
+    "en": "Say or do something…",
+    "ja": "話す・行動する…",
+    "ko": "말하거나 행동해 보세요…",
+    "zh-Hant": "輸入想說的話或行動…",
+    "es": "Di o haz algo…"
+  },
+  "ui.send": {
+    "en": "Send",
+    "ja": "送信",
+    "ko": "보내기",
+    "zh-Hant": "送出",
+    "es": "Enviar"
+  },
+  "ui.goal": {
+    "en": "Chapter objective",
+    "ja": "章の目標",
+    "ko": "챕터 목표",
+    "zh-Hant": "章節目標",
+    "es": "Objetivo del capítulo"
+  },
+  "ui.next": {
+    "en": "Next chapter",
+    "ja": "次の章",
+    "ko": "다음 챕터",
+    "zh-Hant": "下一章",
+    "es": "Capítulo siguiente"
+  },
+  "ui.skip": {
+    "en": "Skip",
+    "ja": "スキップ",
+    "ko": "건너뛰기",
+    "zh-Hant": "略過",
+    "es": "Omitir"
+  },
+  "ui.decline": {
+    "en": "Decline",
+    "ja": "断る",
+    "ko": "거절하기",
+    "zh-Hant": "拒絕",
+    "es": "Rechazar"
+  },
+  "ui.retry": {
+    "en": "Try again",
+    "ja": "もう一度試す",
+    "ko": "다시 시도",
+    "zh-Hant": "再試一次",
+    "es": "Reintentar"
+  },
+  "ui.save": {
+    "en": "Save",
+    "ja": "セーブ",
+    "ko": "저장",
+    "zh-Hant": "儲存",
+    "es": "Guardar"
+  },
+  "ui.load": {
+    "en": "Load",
+    "ja": "ロード",
+    "ko": "불러오기",
+    "zh-Hant": "讀取",
+    "es": "Cargar"
+  },
+  "ui.gallery": {
+    "en": "Gallery",
+    "ja": "ギャラリー",
+    "ko": "갤러리",
+    "zh-Hant": "圖庫",
+    "es": "Galería"
+  },
+  "ui.game": {
+    "en": "Minigame",
+    "ja": "ミニゲーム",
+    "ko": "미니게임",
+    "zh-Hant": "小遊戲",
+    "es": "Minijuego"
+  },
+  "ui.win": {
+    "en": "Success",
+    "ja": "成功",
+    "ko": "성공",
+    "zh-Hant": "成功",
+    "es": "Éxito"
+  },
+  "ui.loss": {
+    "en": "Try another approach",
+    "ja": "別の方法を試す",
+    "ko": "다른 방법을 시도하세요",
+    "zh-Hant": "試試其他方法",
+    "es": "Prueba otra estrategia"
+  },
+  "ui.ending": {
+    "en": "Ending",
+    "ja": "エンディング",
+    "ko": "엔딩",
+    "zh-Hant": "結局",
+    "es": "Final"
+  },
+  "ui.back": {
+    "en": "Back",
+    "ja": "戻る",
+    "ko": "뒤로",
+    "zh-Hant": "返回",
+    "es": "Volver"
+  },
+  "ui.error": {
+    "en": "Text unavailable. Try again.",
+    "ja": "テキストを表示できません。再試行してください。",
+    "ko": "텍스트를 표시할 수 없습니다. 다시 시도하세요.",
+    "zh-Hant": "暫時無法顯示文字，請再試一次。",
+    "es": "No se puede mostrar el texto. Inténtalo de nuevo."
+  },
+  "CH_01": {
+    "en": "Billing (1/2)",
+    "ja": "クレジットの順番 (1/2)",
+    "ko": "크레디트 순서 (1/2)",
+    "zh-Hant": "番位 (1/2)",
+    "es": "Orden de los créditos (1/2)"
+  },
+  "CH_02": {
+    "en": "Billing (2/2)",
+    "ja": "クレジットの順番 (2/2)",
+    "ko": "크레디트 순서 (2/2)",
+    "zh-Hant": "番位 (2/2)",
+    "es": "Orden de los créditos (2/2)"
+  },
+  "CH_03": {
+    "en": "Two Knots",
+    "ja": "二度のノック",
+    "ko": "두 번의 노크",
+    "zh-Hant": "暗號",
+    "es": "Dos golpecitos"
+  },
+  "CH_04": {
+    "en": "The Same Gray",
+    "ja": "同じグレー",
+    "ko": "같은 회색",
+    "zh-Hant": "同色系",
+    "es": "El mismo gris"
+  },
+  "CH_05": {
+    "en": "Take Six (1/2)",
+    "ja": "テイク6 (1/2)",
+    "ko": "여섯 번째 테이크 (1/2)",
+    "zh-Hant": "第六條 (1/2)",
+    "es": "Toma seis (1/2)"
+  },
+  "CH_06": {
+    "en": "Take Six (2/2)",
+    "ja": "テイク6 (2/2)",
+    "ko": "여섯 번째 테이크 (2/2)",
+    "zh-Hant": "第六條 (2/2)",
+    "es": "Toma seis (2/2)"
+  },
+  "CH_07": {
+    "en": "Wall Between",
+    "ja": "壁一枚隔てて",
+    "ko": "우리 사이의 벽",
+    "zh-Hant": "隔牆",
+    "es": "Una pared entre los dos"
+  },
+  "CH_08": {
+    "en": "Darts & Taps",
+    "ja": "ダーツと賭け",
+    "ko": "다트와 내기",
+    "zh-Hant": "飛鏢與賭注",
+    "es": "Dardos y apuestas"
+  },
+  "CH_09": {
+    "en": "New Year (1/2)",
+    "ja": "新年 (1/2)",
+    "ko": "새해 (1/2)",
+    "zh-Hant": "跨年 (1/2)",
+    "es": "Año Nuevo (1/2)"
+  },
+  "CH_10": {
+    "en": "New Year (2/2)",
+    "ja": "新年 (2/2)",
+    "ko": "새해 (2/2)",
+    "zh-Hant": "跨年 (2/2)",
+    "es": "Año Nuevo (2/2)"
+  },
+  "CH_11": {
+    "en": "Dark Room",
+    "ja": "暗い試写室",
+    "ko": "어두운 시사회실",
+    "zh-Hant": "放映廳",
+    "es": "Sala a oscuras"
+  },
+  "CH_12": {
+    "en": "His Name",
+    "ja": "彼の名前",
+    "ko": "그의 이름",
+    "zh-Hant": "他的名字",
+    "es": "Su nombre"
+  },
+  "CH_13": {
+    "en": "Premiere (1/2)",
+    "ja": "プレミア (1/2)",
+    "ko": "프리미어 (1/2)",
+    "zh-Hant": "首映禮 (1/2)",
+    "es": "Estreno (1/2)"
+  },
+  "CH_14": {
+    "en": "Premiere (2/2)",
+    "ja": "プレミア (2/2)",
+    "ko": "프리미어 (2/2)",
+    "zh-Hant": "首映禮 (2/2)",
+    "es": "Estreno (2/2)"
+  },
+  "CH_15": {
+    "en": "Who Steps Back (1/2)",
+    "ja": "どちらが一歩引くか (1/2)",
+    "ko": "누가 한발 물러설까 (1/2)",
+    "zh-Hant": "誰讓一步 (1/2)",
+    "es": "Quién da un paso atrás (1/2)"
+  },
+  "CH_16": {
+    "en": "Who Steps Back (2/2)",
+    "ja": "どちらが一歩引くか (2/2)",
+    "ko": "누가 한발 물러설까 (2/2)",
+    "zh-Hant": "誰讓一步 (2/2)",
+    "es": "Quién da un paso atrás (2/2)"
+  },
+  "CH_17": {
+    "en": "Two Suns (1/2)",
+    "ja": "二つの太陽 (1/2)",
+    "ko": "두 개의 태양 (1/2)",
+    "zh-Hant": "王不見王 (1/2)",
+    "es": "Dos soles (1/2)"
+  },
+  "CH_18": {
+    "en": "Two Suns (2/2)",
+    "ja": "二つの太陽 (2/2)",
+    "ko": "두 개의 태양 (2/2)",
+    "zh-Hant": "王不見王 (2/2)",
+    "es": "Dos soles (2/2)"
+  },
+  "CHAR_001": {
+    "en": "Julian Voss",
+    "ja": "ジュリアン・ヴォス",
+    "ko": "줄리언 보스",
+    "zh-Hant": "朱利安・沃斯",
+    "es": "Julian Voss"
+  },
+  "CHAR_002": {
+    "en": "Lucian Sterling",
+    "ja": "ルシアン・スターリング",
+    "ko": "루시언 스털링",
+    "zh-Hant": "盧西安・史特林",
+    "es": "Lucian Sterling"
+  },
+  "CHAR_003": {
+    "en": "Felix Carter",
+    "ja": "フェリックス・カーター",
+    "ko": "펠릭스 카터",
+    "zh-Hant": "菲利克斯・卡特",
+    "es": "Felix Carter"
+  },
+  "CHAR_004": {
+    "en": "Miles Reed",
+    "ja": "マイルズ・リード",
+    "ko": "마일스 리드",
+    "zh-Hant": "麥爾斯・里德",
+    "es": "Miles Reed"
+  },
+  "CHAR_005": {
+    "en": "Walter \"Walt\" Hayes",
+    "ja": "ウォルター・ヘイズ",
+    "ko": "월터 헤이스",
+    "zh-Hant": "華特・海斯",
+    "es": "Walter \"Walt\" Hayes"
+  },
+  "CHAR_006": {
+    "en": "Elisabeth Voss",
+    "ja": "エリザベート・ヴォス",
+    "ko": "엘리자베트 보스",
+    "zh-Hant": "伊莉莎白・沃斯",
+    "es": "Elisabeth Voss"
+  },
+  "CHAR_007": {
+    "en": "Sir Edward Sterling",
+    "ja": "エドワード・スターリング卿",
+    "ko": "에드워드 스털링 경",
+    "zh-Hant": "愛德華・史特林爵士",
+    "es": "Sir Edward Sterling"
+  },
+  "CHAR_008": {
+    "en": "Marcus Vale",
+    "ja": "マーカス・ヴェイル",
+    "ko": "마커스 베일",
+    "zh-Hant": "馬庫斯・維爾",
+    "es": "Marcus Vale"
+  },
+  "CHAR_009": {
+    "en": "Lila Reed",
+    "ja": "ライラ・リード",
+    "ko": "라일라 리드",
+    "zh-Hant": "萊拉・里德",
+    "es": "Lila Reed"
+  },
+  "CHAR_010": {
+    "en": "Ellis Vaughn",
+    "ja": "エリス・ヴォーン",
+    "ko": "엘리스 본",
+    "zh-Hant": "艾利斯・沃恩",
+    "es": "Ellis Vaughn"
+  },
+  "CHAR_011": {
+    "en": "Colette Laurent",
+    "ja": "コレット・ローラン",
+    "ko": "콜레트 로랑",
+    "zh-Hant": "柯蕾特・洛朗",
+    "es": "Colette Laurent"
+  },
+  "CHAR_012": {
+    "en": "Derek Sharpe",
+    "ja": "デレク・シャープ",
+    "ko": "데릭 샤프",
+    "zh-Hant": "德瑞克・夏普",
+    "es": "Derek Sharpe"
+  },
+  "CHAR_013": {
+    "en": "Bram Novak",
+    "ja": "ブラム・ノヴァク",
+    "ko": "브램 노박",
+    "zh-Hant": "布拉姆・諾瓦克",
+    "es": "Bram Novak"
+  },
+  "CHAR_014": {
+    "en": "Vera Lindqvist",
+    "ja": "ヴェラ・リンドクヴィスト",
+    "ko": "베라 린드크비스트",
+    "zh-Hant": "薇拉・林德奎斯特",
+    "es": "Vera Lindqvist"
+  },
+  "CHAR_015": {
+    "en": "Ruth Calloway",
+    "ja": "ルース・キャロウェイ",
+    "ko": "루스 캘러웨이",
+    "zh-Hant": "露絲・卡洛威",
+    "es": "Ruth Calloway"
+  },
+  "CHAR_016": {
+    "en": "Grant Meyers",
+    "ja": "グラント・マイヤーズ",
+    "ko": "그랜트 마이어스",
+    "zh-Hant": "葛蘭特・梅耶斯",
+    "es": "Grant Meyers"
+  },
+  "CHAR_017": {
+    "en": "Dennis Kohl",
+    "ja": "デニス・コール",
+    "ko": "데니스 콜",
+    "zh-Hant": "丹尼斯・科爾",
+    "es": "Dennis Kohl"
+  },
+  "CHAR_018": {
+    "en": "Dr. Whitfield",
+    "ja": "ホイットフィールド医師",
+    "ko": "휘트필드 의사",
+    "zh-Hant": "惠特菲爾德醫師",
+    "es": "Dr. Whitfield"
+  },
+  "CHAR_019": {
+    "en": "Rosa Delgado",
+    "ja": "ローザ・デルガド",
+    "ko": "로사 델가도",
+    "zh-Hant": "蘿莎・德爾加多",
+    "es": "Rosa Delgado"
+  },
+  "CHAR_020": {
+    "en": "Rico Barrett",
+    "ja": "リコ・バレット",
+    "ko": "리코 배럿",
+    "zh-Hant": "里科・巴雷特",
+    "es": "Rico Barrett"
+  },
+  "CHAR_021": {
+    "en": "Jean Hayes",
+    "ja": "ジーン・ヘイズ",
+    "ko": "진 헤이스",
+    "zh-Hant": "珍・海斯",
+    "es": "Jean Hayes"
+  },
+  "CHAR_022": {
+    "en": "Andre Bouchard",
+    "ja": "アンドレ・ブシャール",
+    "ko": "앙드레 부샤르",
+    "zh-Hant": "安德烈・布夏爾",
+    "es": "Andre Bouchard"
+  },
+  "CHAR_023": {
+    "en": "Chairman Doyle",
+    "ja": "ドイル会長",
+    "ko": "도일 회장",
+    "zh-Hant": "道爾主席",
+    "es": "Chairman Doyle"
+  },
+  "term.billing": {
+    "en": "Top billing",
+    "ja": "トップクレジット",
+    "ko": "최상단 크레디트",
+    "zh-Hant": "首位署名",
+    "es": "Primer nombre en los créditos"
+  },
+  "term.morals": {
+    "en": "Morals clause",
+    "ja": "品行条項",
+    "ko": "품위 유지 조항",
+    "zh-Hant": "道德條款",
+    "es": "Cláusula de moralidad"
+  },
+  "term.take": {
+    "en": "Take",
+    "ja": "テイク",
+    "ko": "테이크",
+    "zh-Hant": "拍攝條次",
+    "es": "Toma"
+  },
+  "term.redpen": {
+    "en": "Red pen",
+    "ja": "赤い万年筆",
+    "ko": "빨간 만년필",
+    "zh-Hant": "紅鋼筆",
+    "es": "Pluma roja"
+  },
+  "term.watch": {
+    "en": "Twelve minutes slow",
+    "ja": "12分遅れ",
+    "ko": "12분 느린 시계",
+    "zh-Hant": "慢十二分鐘",
+    "es": "Doce minutos de retraso"
+  },
+  "term.taps": {
+    "en": "Two taps",
+    "ja": "二度のノック",
+    "ko": "두 번 두드리기",
+    "zh-Hant": "輕敲兩下",
+    "es": "Dos golpecitos"
+  },
+  "term.cut": {
+    "en": "Cut",
+    "ja": "カット",
+    "ko": "컷",
+    "zh-Hant": "喊卡",
+    "es": "Corten"
+  },
+  "term.twin": {
+    "en": "Twin Suns",
+    "ja": "Twin Suns",
+    "ko": "Twin Suns",
+    "zh-Hant": "Twin Suns",
+    "es": "Twin Suns"
+  },
+  "A": {
+    "en": "Side by Side",
+    "ja": "並んで頂点へ",
+    "ko": "나란히 정상으로",
+    "zh-Hant": "同框登頂",
+    "es": "Codo con codo"
+  },
+  "B": {
+    "en": "Behind the Lens",
+    "ja": "レンズの向こう",
+    "ko": "렌즈 뒤에서",
+    "zh-Hant": "隱於幕後",
+    "es": "Tras el objetivo"
+  },
+  "C": {
+    "en": "Ten Years",
+    "ja": "十年後",
+    "ko": "십 년 후",
+    "zh-Hant": "各自封神",
+    "es": "Diez años después"
+  },
+  "hidden": {
+    "en": "Two Suns",
+    "ja": "二つの太陽",
+    "ko": "두 개의 태양",
+    "zh-Hant": "雙日",
+    "es": "Dos soles"
+  },
+  "hidden_revised": {
+    "en": "Two Suns Revised",
+    "ja": "二つの太陽・改",
+    "ko": "두 개의 태양: 개정",
+    "zh-Hant": "雙日・改",
+    "es": "Dos soles: revisión"
+  },
+  "角色": {
+    "en": "en-US",
+    "ja": "ja-JP",
+    "ko": "ko-KR",
+    "zh-Hant": "zh-TW",
+    "es": "es-ES"
+  },
+  "Julian（玩家）": {
+    "en": "US dry wit; optional German interjections",
+    "ja": "短い皮肉、ドイツ語の間投詞を残す",
+    "ko": "짧은 반문, 독일어 감탄사 유지",
+    "zh-Hant": "短句冷幽默，保留德語語助詞",
+    "es": "Ironía seca, interjecciones alemanas puntuales"
+  },
+  "Lucian": {
+    "en": "Terse British cadence; restrained",
+    "ja": "短く抑制、丁寧すぎない",
+    "ko": "짧고 절제된 말투",
+    "zh-Hant": "克制寡言，英式冷幽默",
+    "es": "Frases breves, ironía contenida"
+  },
+  "Felix": {
+    "en": "Deal-making jargon",
+    "ja": "契約・交渉用語",
+    "ko": "계약·협상 용어",
+    "zh-Hant": "交易、合約術語",
+    "es": "Jerga contractual y de negocios"
+  },
+  "Miles": {
+    "en": "Fast, loyal, informal",
+    "ja": "早口、親しみ",
+    "ko": "빠르고 친근한 말투",
+    "zh-Hant": "急促、熟稔",
+    "es": "Rápido, cercano"
+  },
+  "Walt": {
+    "en": "Plainspoken film mentor",
+    "ja": "現場の簡潔な助言",
+    "ko": "현장 중심의 짧은 조언",
+    "zh-Hant": "簡潔的片場導師語氣",
+    "es": "Consejos directos de rodaje"
+  }
+}
