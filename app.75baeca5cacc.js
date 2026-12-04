@@ -39460,7 +39460,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       "\nCONVERSATION (topic " + topic + "):\n" + hist.map(m => (m.role === "user" ? "PLAYER" : m.role === "system" ? "SYSTEM" : "AI") + ": " + m.content).join("\n") +
       (o.message != null ? "\nPLAYER: " + o.message : "") + (o.instruction ? "\nDIRECTOR NOTE FOR THIS REPLY: " + o.instruction : (o.message == null ? "\nContinue the scene (no new player input)." : "")) +
       "\nWrite the next reply (vivid, in character; the player's own actions are never written for them). Then update the state to reflect what happened." +
-      ((() => { let ln = "mid", pv = "2"; try { ln = localStorage.getItem("miru_len190") || "mid"; pv = localStorage.getItem("miru_pov263") || "2"; } catch (_) {} /* 2026-12-05 老板：模拟器也要像剧本一样有篇幅 / 视角，文游排版 */ return "\nREPLY FORMAT: novel style. Narration in its own short paragraphs (one paragraph per line). Every spoken line on its own line as Name：“line” (Chinese) / Name: \"line\"." + (ln === "long" ? " LENGTH: long and immersive, 5-9 short paragraphs (about 350-600 Chinese characters), weaving narration, small actions and lines." : ln === "short" ? " LENGTH: short, 2-4 brief lines." : " LENGTH: adapt, brief for small talk, 3-6 paragraphs when the plot moves.") + (pv === "1" ? " POV: narration in first person from the main character's own perspective." : pv === "3" ? " POV: narration in third person; call the player by name, never you in narration." : " POV: second person; narration calls the player 你 / you.") + " Include \"options\": 3 short things the player could say or do next, in the player's own voice."; })()) +
+      ((() => { let ln = "mid", pv = "2"; try { ln = localStorage.getItem("miru_len190") || "mid"; pv = localStorage.getItem("miru_pov263") || "2"; } catch (_) {} /* 2026-12-05 老板：模拟器也要像剧本一样有篇幅 / 视角，文游排版 */ return "\nREPLY FORMAT: novel style. Narration in its own short paragraphs (one paragraph per line). Every spoken line on its own line as Name：“line” (Chinese) / Name: \"line\"." + (ln === "long" ? " LENGTH: long and immersive, 5-9 short paragraphs (about 350-600 Chinese characters), weaving narration, small actions and lines." : ln === "short" ? " LENGTH: short, 2-4 brief lines." : " LENGTH: adapt, brief for small talk, 3-6 paragraphs when the plot moves.") + (pv === "1" ? " POV: narration in first person from the main character's own perspective." : pv === "3" ? " POV: narration in third person; call the player by name, never you in narration." : " POV: second person; narration calls the player 你 / you.") + " Include \"options\": 3 short things the player could say or do next, in the player's own voice."; })()) + tweakBlock() +
       "\nReturn ONLY JSON: {\"reply\":\"...\",\"state\":{\"world\":{},\"player\":{\"<group>\":{\"<field>\":<value>}},\"characters\":{\"<name>\":{\"<group>\":{\"<field>\":<value>}}},\"relationships\":[{\"a\":\"<name or player>\",\"b\":\"<name or player>\",\"label\":\"...\"}],\"inventory\":{\"add\":[{\"group\":\"\",\"name\":\"\",\"count\":1,\"description\":\"\"}],\"remove\":[{\"name\":\"\",\"count\":1}]},\"custom\":{},\"newCharacters\":[{\"name\":\"\",\"description\":\"persona, AI-only\",\"intro\":\"short public intro\"}]}} — include only what changed. For player and characters use ONLY the group and field names that already exist in CURRENT GAME STATE, and every value is a plain number or a short text (never an object). Also add a top-level key \"options\":[3 short, different next actions the player could take, written from the player's side, max 18 characters each]. Language: " + (Z() ? "Simplified Chinese" : "English") + ".";
     let r = null; try { r = await ask(prompt, { modelTier: "default", timeout: 60000, maxTokens: 2400 }); } catch (e) { throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again")); }
     const reply = String((r && (r.reply || r.text || r.content)) || "").trim(); if (!reply) throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again"));
@@ -39574,7 +39574,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
     let box = document.getElementById("g246");
     if (!box) { box = document.createElement("div"); box.id = "g246"; (document.querySelector("#dev") || document.body).appendChild(box); }
-    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
+    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + '</button><button data-g246more="1" title="' + T("更多", "More") + '">⋯</button></div><button class="g246immx" data-g246imm="1" title="' + T("退出沉浸", "Exit immersive") + '">⤢</button>';
     try { const m = (CTX.spec && CTX.spec.bgm) || ""; if (m && typeof bgmPlay === "function") { const on = localStorage.getItem("miru_g246bgm") !== "0"; const hb = document.createElement("button"); hb.setAttribute("data-g246bgm", "1"); hb.title = T("背景音乐", "Music"); hb.textContent = on ? "🎵" : "🔇"; const ref = box.querySelector("[data-sk263set]"); if (ref) ref.parentNode.insertBefore(hb, ref); if (on) bgmPlay(m); } } catch (_) {}   /* 作者选了背景音乐：进游戏自动播 */
     FRAME = document.createElement("iframe");
     /* 2026-12-04 老板：模拟器里没有文游模式 —— 游戏界面在独立的沙盒页面里，聊天页的设置传不进去 ⇒ 顶栏加 📜/💬，和聊天页共用同一个开关，加载后告诉游戏页 */
@@ -39599,6 +39599,55 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     }
     mount();
   }
+  /* ---------- 2026-12-05 老板：剧本「…」菜单里的功能接进模拟器：沉浸模式 · 角色档案 · 调整 TA 的性格 · 回退上一轮 · 背景音乐 ---------- */
+  function tweakBlock() { try { const tw = (ctxSession() && ctxSession().tweaks) || {}; const L = Object.keys(tw).filter(n => String(tw[n] || "").trim()); return L.length ? "\nPLAYER-REQUESTED PERSONALITY ADJUSTMENTS (follow them from now on, keep the character recognisable): " + L.map(n => n + ": " + String(tw[n]).slice(0, 300)).join(" | ") : ""; } catch (_) { return ""; } }
+  const flatSt = o => { const out = []; (function walk(x, pre) { Object.keys(x || {}).forEach(k => { const v = x[k]; if (v && typeof v === "object" && !("value" in v) && !("count" in v)) walk(v, k); else out.push((pre && pre !== k ? "" : "") + k + " " + (v && typeof v === "object" ? ("value" in v ? v.value : v.count) : v)); }); })(o, ""); return out; };
+  function moreSheet() {
+    if (!CTX) return; const s = ctxSession(), hasBgm = !!(CTX.spec && CTX.spec.bgm);
+    const row = (k, ic, t, sub) => '<button class="btn btn-g btn-block" style="text-align:left;display:flex;gap:10px;align-items:center" data-g246m="' + k + '"><span style="font-size:20px">' + ic + '</span><span style="flex:1"><b>' + t + '</b><br><small class="faint">' + sub + "</small></span></button>";
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">⋯ ' + T("更多", "More") + "</h3>"
+      + row("imm", "🧘", T("沉浸模式", "Immersive mode"), T("隐藏顶栏，只留故事；点右上角 ⤢ 退出", "Hide the top bar; tap ⤢ to exit"))
+      + row("prof", "👥", T("角色档案", "Character profiles"), T("看看每个人的设定和现在的状态", "Who they are and their current state"))
+      + row("tw", "🎭", T("调整 TA 的性格", "Adjust their personality"), T("告诉 AI 你希望某个角色变成什么样", "Tell the AI how a character should act"))
+      + row("rb", "↩", T("回退上一轮", "Undo last turn"), T("撤回你上一句话和 AI 的回复，数值一起还原", "Take back your last line and the reply"))
+      + (hasBgm ? row("bgm", localStorage.getItem("miru_g246bgm") === "0" ? "🔇" : "🎵", T("背景音乐", "Background music"), T("开 / 关", "On / off")) : "")
+      + "</div>"); } catch (_) {}
+  }
+  function profSheet() {
+    const s = ctxSession(); if (!s) return; const names = Object.keys(s.chars || {});
+    const pic = n => { const c = (CTX.chars || []).find(x => x && x.name === n); return c && (c.portrait || "") || ""; };
+    try { sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">👥 ' + T("角色档案", "Character profiles") + "</h3>" + (names.length ? names.map(n => { const c = s.chars[n] || {}, st = flatSt(c.state || {}).slice(0, 12), p = pic(n); return '<div class="card" style="display:flex;gap:10px">' + (p ? '<img src="' + E(p) + '" alt="" style="width:56px;height:74px;object-fit:cover;border-radius:10px;flex:0 0 56px">' : "") + '<div style="flex:1;min-width:0"><b>' + E(n) + "</b>" + (c.description ? '<p class="faint" style="margin:4px 0 0;font-size:12.5px;line-height:1.55">' + E(String(c.description).slice(0, 260)) + "</p>" : "") + (st.length ? '<p style="margin:6px 0 0;font-size:12px;opacity:.85">' + st.map(E).join(" · ") + "</p>" : "") + (s.tweaks && s.tweaks[n] ? '<p style="margin:6px 0 0;font-size:12px;color:var(--gold)">🎭 ' + E(s.tweaks[n]) + "</p>" : "") + "</div></div>"; }).join("") : '<p class="faint">' + T("还没有角色登场", "No characters yet") + "</p>") + "</div>"); } catch (_) {}
+  }
+  function twSheet() {
+    const s = ctxSession(); if (!s) return; const names = Object.keys(s.chars || {}); if (!names.length) return toastS(T("还没有角色登场", "No characters yet"));
+    s.tweaks = s.tweaks || {};
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">🎭 ' + T("调整 TA 的性格", "Adjust personality") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("比如「对我更温柔一点」「说话再毒舌些」「别那么快原谅我」。从下一轮开始生效，只影响这一局。", "e.g. “gentler with me”, “sharper tongue”. Applies from the next turn, this run only.") + '</p><select id="g246twn">' + names.map(n => '<option value="' + E(n) + '">' + E(n) + "</option>").join("") + '</select><textarea id="g246twt" rows="3" maxlength="300" placeholder="' + E(T("希望 TA 变成什么样…", "How should they act…")) + '">' + E(s.tweaks[names[0]] || "") + '</textarea><button class="btn btn-p btn-block" data-g246tws="1">' + T("保存", "Save") + "</button></div>"); } catch (_) {}
+    const sel = document.getElementById("g246twn"); if (sel) sel.onchange = () => { const ta = document.getElementById("g246twt"); if (ta) ta.value = s.tweaks[sel.value] || ""; };
+  }
+  async function rollbackLast() {
+    const s = ctxSession(); if (!s) return; let last = null;
+    Object.keys(s.msgs || {}).forEach(t => (s.msgs[t] || []).forEach(m => { if (m && m.role === "user" && (!last || (m.at || 0) >= (last.at || 0))) last = m; }));
+    if (!last) return toastS(T("还没有可以回退的对话", "Nothing to undo"));
+    try { await H["chat.rollback"]({ id: last.id }); toastS(T("已回退到你上一句话之前", "Undid the last turn")); mount(); } catch (e) { toastS(T("这一轮回退不了", "Couldn't undo this turn")); }
+  }
+  const imcss = document.createElement("style"); imcss.textContent = "#g246 .g246immx{display:none}#g246.imm .hd{display:none!important}#g246.imm .g246immx{display:block;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font-size:15px;opacity:.6}#g246.imm iframe{height:100%!important}body:has(#g246) .sheet{z-index:130!important}";   /* 存档 / 更多 等弹层原来被游戏界面（z-index 95）挡在下面 */
+  document.head.appendChild(imcss);
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return; let x;
+    if (t.closest("[data-g246more]")) { e.preventDefault(); e.stopPropagation(); moreSheet(); return; }
+    if (t.closest("[data-g246imm]")) { e.preventDefault(); const b = document.getElementById("g246"); if (b) b.classList.remove("imm"); return; }
+    if (t.closest("[data-g246tws]")) { e.preventDefault(); e.stopPropagation(); const s = ctxSession(), n = (document.getElementById("g246twn") || {}).value, v = String((document.getElementById("g246twt") || {}).value || "").trim(); if (s && n) { s.tweaks = s.tweaks || {}; if (v) s.tweaks[n] = v.slice(0, 300); else delete s.tweaks[n]; persist(); } try { closeSheet(); } catch (_) {} toastS(T("好的，下一轮开始按这个演", "Got it — applies from the next turn")); return; }
+    if ((x = t.closest("[data-g246m]"))) {
+      e.preventDefault(); e.stopPropagation(); const k = x.dataset.g246m; try { closeSheet(); } catch (_) {}
+      setTimeout(() => {
+        if (k === "imm") { const b = document.getElementById("g246"); if (b) b.classList.add("imm"); }
+        else if (k === "prof") profSheet();
+        else if (k === "tw") twSheet();
+        else if (k === "rb") rollbackLast();
+        else if (k === "bgm") { const mb = document.querySelector("[data-g246bgm]"); if (mb) mb.click(); }
+      }, 120);
+    }
+  }, true);
   function savesSheet() {
     if (!CTX) return;
     if (CTX.preview) { try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">' + T("预览", "Preview") + '</h3><p class="faint">' + T("预览不存档。", "Preview isn't saved.") + '</p><button class="btn btn-p btn-block" data-g246new="1">' + T("重新开始", "Restart") + "</button></div>"); } catch (_) {} return; }
