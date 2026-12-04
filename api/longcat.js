@@ -108,12 +108,36 @@ function cors(origin) {
 }
 const J = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { ...h, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
+/* 2026-12-05 成本面板：从回复流里读出模型返回的 usage（token 数、OpenRouter 给的实际费用），每分钟汇总写一条 llm_cost 事件，
+   后台「看板」按天算 AI 成本、每轮成本、收入/成本比。只记服务方真实返回的数，没有就不记。 */
+const COST = { buf: {}, n: 0, t: 0 };
+function costAdd(p, u) {
+  if (!u || !(u.prompt_tokens || u.completion_tokens)) return;
+  const model = String(u.model || p.model('') || '').slice(0, 80), k = p.id + '|' + model;
+  const b = COST.buf[k] || (COST.buf[k] = { provider: p.id, model, n: 0, pt: 0, ct: 0, cost: 0, costN: 0 });
+  b.n++; b.pt += Number(u.prompt_tokens) || 0; b.ct += Number(u.completion_tokens) || 0;
+  if (u.cost != null && isFinite(Number(u.cost))) { b.cost = Math.round((b.cost + Number(u.cost)) * 1e8) / 1e8; b.costN++; }
+  COST.n++; if (COST.n >= 50) costFlush(); else if (!COST.t) COST.t = setTimeout(costFlush, 60000);
+}
+async function costFlush() {
+  clearTimeout(COST.t); COST.t = 0; const list = Object.values(COST.buf); COST.buf = {}; COST.n = 0; if (!list.length) return;
+  try { await fetch('http://127.0.0.1:' + env('PORT', '3000') + '/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Origin': 'https://miru.plus' }, body: JSON.stringify({ events: list.map(x => ({ name: 'llm_cost', props: x })) }) }); } catch (_) {}
+}
+function sniffer(p) {
+  let buf = '', last = null; const dec = new TextDecoder();
+  return {
+    eat(chunk) { try { buf += dec.decode(chunk, { stream: true }); const lines = buf.split('\n'); buf = lines.pop(); if (buf.length > 20000) buf = ''; for (const ln of lines) { if (ln.indexOf('"usage"') < 0) continue; try { const j = JSON.parse(ln.trim().replace(/^data:\s*/, '')); if (j && j.usage) last = Object.assign({ model: j.model }, j.usage); } catch (_) {} } } catch (_) {} },
+    end() { try { if (buf.indexOf('"usage"') >= 0) { const j = JSON.parse(buf.trim().replace(/^data:\s*/, '')); if (j && j.usage) last = Object.assign({ model: j.model }, j.usage); } } catch (_) {} costAdd(p, last); last = null; }
+  };
+}
+
 /* open a streaming completion on one provider; resolves once the upstream answered with a 2xx and the first chunk arrived */
 async function open(p, clean, deadline = Date.now() + 30000, solo = false) {
   /* 2026-11-11：只配了一家模型时，没有下一家可以切 ⇒ 不按 10 秒首字超时砍掉，等到本次回复的截止时间（最多 60 秒）。 */
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(1, Math.min(solo ? 60000 : FIRST_TOKEN_MS, deadline - Date.now())));
   try {
     const body = { ...clean, ...p.extra, model: p.model(clean.model), max_tokens: Math.min(clean.max_tokens, p.maxOut), stream: true };
+    if (p.id === 'openrouter') body.usage = { include: true };   /* 成本面板：让 OpenRouter 在最后一帧带上 token 数和实际费用 */
     const up = await fetch(p.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + p.key }, body: JSON.stringify(body), signal: ctl.signal });
     if (!up.ok) { const e = await up.text().catch(() => ''); throw new Error(p.name + ' ' + up.status + ' ' + e.slice(0, 200)); }
     const rd = up.body.getReader(); const first = await rd.read(); // waits for the first bytes (still under the timer)
@@ -207,7 +231,8 @@ export default async function handler(req) {
       if (Date.now() >= deadline) { errs.push("reply deadline exceeded"); break; }
       try {
         const o = await open(p, clean, deadline, chain.length === 1);
-        const rs = new ReadableStream({ async start(ctrl) { ctrl.enqueue(o.first); for (;;) { const { done, value } = await o.read(); if (done) break; ctrl.enqueue(value); } ctrl.close(); }, cancel() { o.ctl.abort(); } });
+        const sn = sniffer(p);
+        const rs = new ReadableStream({ async start(ctrl) { ctrl.enqueue(o.first); sn.eat(o.first); for (;;) { const { done, value } = await o.read(); if (done) break; sn.eat(value); ctrl.enqueue(value); } sn.end(); ctrl.close(); }, cancel() { sn.end(); o.ctl.abort(); } });
         return new Response(rs, { status: 200, headers: { ...c.headers, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-MIRU-Provider': p.id } });
       } catch (e) { errs.push(String(e.message || e)); }
     }
@@ -228,8 +253,9 @@ export default async function handler(req) {
         for (const ln of lines) { const t = ln.trim(); if (!t.startsWith('data:')) continue; const d = t.slice(5).trim(); if (d === '[DONE]') continue; try { const j = JSON.parse(d), c0 = (j.choices || [])[0] || {}; if (c0.finish_reason) finish = c0.finish_reason; const dl = c0.delta && c0.delta.content; if (dl) content += dl; } catch (_) {} }
       };
       try {
-        const o = await open(p, clean, deadline, chain.length === 1); eat(o.first);
-        for (;;) { const { done, value } = await o.read(); if (done) break; eat(value); }
+        const o = await open(p, clean, deadline, chain.length === 1); const sn = sniffer(p); eat(o.first); sn.eat(o.first);
+        for (;;) { const { done, value } = await o.read(); if (done) break; eat(value); sn.eat(value); }
+        sn.end();
         if (!content.trim()) throw new Error(p.name + ' returned no text');
         out = { provider: p.id, model: p.model(clean.model), choices: [{ index: 0, finish_reason: finish || 'stop', message: { role: 'assistant', content } }] };
         break;
