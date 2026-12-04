@@ -15152,7 +15152,8 @@ setTimeout(()=>{try{Object.values(S.threads||{}).forEach(th=>(th.msgs||[]).forEa
    · Recharge from $0.99; bigger packs add more bonus diamonds (+0% → +40%). First purchase still doubles the base diamonds.
    · What used to be member-only quality is now everyone's baseline: 32K memory (60 lines of transcript, 40 key moments,
      cross-story memories). Deep memory (128K) for one story stays a 💎 purchase. */
-const PACKS84=[{usd:"0.99",gems:5,bonus:0},{usd:"2.99",gems:15,bonus:1},{usd:"4.99",gems:25,bonus:3},{usd:"9.99",gems:50,bonus:10,best:1},{usd:"19.99",gems:100,bonus:25},{usd:"49.99",gems:250,bonus:80},{usd:"99.99",gems:500,bonus:200}];
+/* 2026-12-05 老板：成本低，每档多送一点 —— plus 是加赠（服务器 config.skus 里的到账数同步加了），n=gems+bonus 仍对应商品 ID gems_n */
+const PACKS84=[{usd:"0.99",gems:5,bonus:0,plus:1},{usd:"2.99",gems:15,bonus:1,plus:2},{usd:"4.99",gems:25,bonus:3,plus:4},{usd:"9.99",gems:50,bonus:10,plus:10,best:1},{usd:"19.99",gems:100,bonus:25,plus:25},{usd:"49.99",gems:250,bonus:80,plus:70},{usd:"99.99",gems:500,bonus:200,plus:200}];
 function noSub84(){try{if(typeof S==="object"&&S){S.plus=false;S.plusMax=false}}catch(_){}}
 noSub84();
 const _save84=save;save=function(){noSub84();return _save84.apply(this,arguments)};
@@ -15164,9 +15165,9 @@ transcript=(function(orig){return function(th){const p=S.plus;S.plus=true;try{re
 paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh";const first=!S.firstBuy;
  sheet('<div class="row"><div class="grow"><div class="eyebrow" style="color:var(--gold)">💎 '+(zh?"充值":"TOP UP")+'</div><h2 style="margin-top:4px">'+head+'</h2></div><span class="chip num">💎 '+S.keys+'</span></div>'+
   (why&&typeof adBtn==="function"?adBtn("gem","",t("ad.gem")):"")+
-  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=p.bonus?Math.round(p.bonus/p.gems*100):0;
+  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=Math.round((p.bonus+(p.plus||0))/p.gems*100);
    return '<button class="pack'+(p.best?" best":"")+'" data-buy="'+n+'">'+(p.best?'<i>'+t("pay.best")+'</i>':pct?'<i>+'+pct+'%</i>':'')+
-    '<b>💎 '+n+'</b>'+(p.bonus?'<small>'+p.gems+' + '+p.bonus+(zh?' 赠送':' bonus')+'</small>':'<small>'+(zh?'最低充值':'smallest pack')+'</small>')+
+    '<b>💎 '+(n+(p.plus||0))+'</b>'+'<small>'+p.gems+' + '+(p.bonus+(p.plus||0))+(zh?' 赠送':' bonus')+'</small>'+
     (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
   (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：基础钻石翻倍":"First top-up: base diamonds doubled")+'</p>':'')+
   (typeof ciHTML==="function"?ciHTML():"")+
@@ -15176,7 +15177,7 @@ paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh
 document.addEventListener("click",e=>{const x=e.target.closest(".packs84 [data-buy]");if(!x)return;e.stopImmediatePropagation();
  const n=+x.dataset.buy,p=PACKS84.find(q=>q.gems+q.bonus===n);if(!p)return;const extra=S.firstBuy?0:p.gems;S.firstBuy=true;
  if(typeof CL0!=="undefined"&&CL0.on&&typeof PENDING_SKU!=="undefined")PENDING_SKU="gems_"+n;
- S.keys+=n+extra;save();closeSheet();toast("+"+(n+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
+ S.keys+=n+(p.plus||0)+extra;save();closeSheet();toast("+"+(n+(p.plus||0)+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
 /* words that still mentioned the membership */
 (function(){const Z={"call.gateS":"免费体验已用完。继续通话按分钟收费。","mem.t.plus":"标准","mem.t.free":"标准","mem.d.plus":"每个故事都有","mem.l3S":"他们之间的事也会记住",
   "pay.what":"没有会员，用多少花多少。钻石永远买不到角色的感情。","vp.unl":"按次使用","vp.plus":"语音按次使用","u.plus":"本月充值","lk.vip":"用钻石解锁","lk.vipP":"充值 $0.99 起",
@@ -34517,7 +34518,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.SIM184 = SIM;
 
   /* ---------- 每天免费轮数 ---------- */
-  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  function cnt() { if (!S.sim184 || S.sim184.d !== "once") S.sim184 = { d: "once", n: (S.sim184 && S.sim184.n) || 0, paid: 0 }; return S.sim184; }   /* 2026-12-05 老板：免费 30 轮是一次性的，不是每天 */
   const freeLeft = () => Math.max(0, FREE - cnt().n);
 
   /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
@@ -34647,7 +34648,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         if (c.n > FREE) {
           const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
           if (blk >= c.paid) {
-            if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费用完了，之后每 10 轮 1 💎", "Today's " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
+            if (c.n === FREE + 1) { try { toast(LZ(FREE + " 轮免费体验用完了，之后每 10 轮 1 💎", "Your " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
             let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
             if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
             c.paid = blk + 1;
@@ -34679,7 +34680,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
       '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
       (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
-      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费，之后每 10 轮 1 💎", "First " + FREE + " turns free daily, then 1 💎 per 10 turns") + '</small></div>';
+      '<small class="xs faint">' + LZ("前 " + FREE + " 轮免费体验，之后每 10 轮 1 💎", "First " + FREE + " turns free, then 1 💎 per 10 turns") + '</small></div>';
     const st = sh.querySelector(".sheet-card .stack");
     if (st) st.insertAdjacentHTML("afterend", html);
     else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
@@ -39467,6 +39468,19 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     return { reply, delta, options, changes };
   }
   const H = {
+    /* 2026-12-05 老板：模拟器也要有剧本里每条消息下面的 🔊 配音、🖼 生图 —— 游戏页在沙盒里，通过这两个接口请主页面代办 */
+    "ui.tts": async a => { const tx = String((a && a.text) || "").replace(/<[^>]+>/g, "").replace(/^[^：:\n]{1,10}[：:]/gm, "").slice(0, 600).trim(); if (!tx) return false; try { speak(tx, null); return true; } catch (_) { return false; } },
+    "ui.image": async a => {
+      if (typeof AIG === "undefined" || !AIG.mcp) throw new Error(T("这里暂时不能生图", "Image generation isn't available here"));
+      const price = (typeof PRICES === "object" && PRICES.img) || 2;
+      if (typeof spend === "function" && !spend(price, "img")) throw new Error(T("钻石不够", "Not enough diamonds"));
+      const sp = CTX.spec || {}; let prompt = "";
+      try { const r = await ask("Write ONE English prompt (max 70 words) for the FLUX text-to-image model: a photoreal cinematic vertical still of this exact moment of an interactive story. Adults only, fully clothed, no text or letters in the image. Output JSON {\"prompt\":\"...\"}.\nWORLD: " + String(sp.rules || "").slice(0, 600) + "\nMOMENT: " + String((a && a.text) || "").slice(0, 900), { modelTier: "quick", timeout: 20000 }); prompt = String((r && (r.prompt || r.text)) || ""); } catch (_) {}
+      if (!prompt) prompt = "cinematic vertical still, moody light, " + String((a && a.text) || "").slice(0, 200);
+      const res = await AIG.mcp.callTool(AIG.srv, AIG.tool, { prompt, width: 576, height: 1024, num_inference_steps: 24, randomize_seed: true }, { cache: false });
+      const src = typeof aiImgFrom === "function" ? aiImgFrom(res) : null; if (!src) throw new Error(T("这次没画出来，再试一次", "Couldn't draw it — try again"));
+      return { src };
+    },
     "chat.send": async a => { const s = ctxSession(), topic = a.topic || "main"; if (!a.message) throw new Error("message required"); const L = s.msgs[topic] = s.msgs[topic] || []; const um = { id: uid("u"), role: "user", content: String(a.message).slice(0, 4000), at: Date.now() }; s.snaps[um.id] = clone({ world: s.world, player: s.player, chars: s.chars, rels: s.rels, inv: s.inv, custom: s.custom, memory: s.memory }); const r = await aiTurn({ topic, sceneKey: a.sceneKey, message: um.content, histBefore: true }); L.push(um); const am = { id: uid("a"), role: "assistant", content: r.reply, at: Date.now() }; L.push(am); persist(); return { id: am.id, userId: um.id, content: r.reply, delta: r.delta, changes: r.changes, options: r.options, full: full(s), createdNames: r.delta.createdNames || [] }; },
     "chat.generate": async a => { const s = ctxSession(), topic = a.topic || "main"; const r = await aiTurn({ topic, sceneKey: a.sceneKey, instruction: a.instruction }); const am = { id: uid("a"), role: "assistant", content: r.reply, at: Date.now() }; if (a.save !== false) { (s.msgs[topic] = s.msgs[topic] || []).push(am); } persist(); return { id: am.id, content: r.reply, delta: r.delta, changes: r.changes, options: r.options, full: full(s), createdNames: r.delta.createdNames || [] }; },
     "chat.once": async a => { const sp = CTX.spec || {}; const q = "Game world (for context): " + String(sp.rules || "").slice(0, 2500) + "\nTASK: " + String(a.prompt || a.message || "").slice(0, 4000) + (a.json ? "\nReturn ONLY the JSON object the task asks for." : "\nReturn ONLY JSON {\"text\":\"...\"}."); const r = await ask(q, { modelTier: "default", timeout: 45000 }); return a.json ? { data: r } : { content: String((r && (r.text || r.content || r.reply)) || "") }; },
@@ -39518,6 +39532,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     function call(m, a) { return new Promise(function (res, rej) { var id = ++seq; wait[id] = [res, rej]; parent.postMessage({ g246: 1, id: id, m: m, a: a || {} }, "*"); }); }
     function streamWrap(m, a) { a = a || {}; var cb = { c: a.onChunk, d: a.onDone, s: a.onState, n: a.onCreatedCharacters }; var clean = {}; Object.keys(a).forEach(function (k) { if (typeof a[k] !== "function") clean[k] = a[k]; }); return call(m, clean).then(function (r) { try { (function lbl(o) { if (!o || typeof o !== "object") return; Object.keys(o).forEach(function (k) { lbl(o[k]); }); try { Object.defineProperty(o, "toString", { enumerable: false, configurable: true, value: function () { var self = this; return Object.keys(self).map(function (k) { var v = self[k]; return (/^\d+$/.test(k) ? "" : k + " ") + (v && typeof v === "object" ? String(v) : v); }).join("，"); } }); } catch (_) {} })(r && r.delta); } catch (_) {} try { if (cb.c) cb.c(r.content); if (cb.s && r.delta && Object.keys(r.delta).length) cb.s(r.delta, r.full); if (cb.n && r.createdNames && r.createdNames.length) cb.n(r.createdNames); if (cb.d) cb.d(r.id, { truncated: false }); } catch (_) {} return r; }); }
     var miru = {
+      ui: { tts: function (t) { return call("ui.tts", { text: t }); }, image: function (t) { return call("ui.image", { text: t }); } },
       chat: { send: function (a) { return streamWrap("chat.send", a); }, generate: function (a) { return streamWrap("chat.generate", a); }, once: function (a) { return call("chat.once", a); }, save: function (a) { return call("chat.save", a); }, messages: function (a) { return call("chat.messages", a); }, edit: function (a) { return call("chat.edit", a); }, "delete": function (a) { return call("chat.delete", a); }, retry: function (a) { return streamWrap("chat.retry", a); }, rollback: function (a) { return call("chat.rollback", a); } },
       world: { get: function () { return call("world.get"); }, update: function (a) { return call("world.update", a); } },
       player: { get: function () { return call("player.get"); }, update: function (a) { return call("player.update", a); }, state: { get: function (g) { return call("player.state.get", { group: g }); }, update: function (g, v) { return call("player.state.update", { group: g, values: v }); }, remove: function (g, k) { return call("player.state.remove", { group: g, keys: k }); }, removeGroup: function (g) { return call("player.state.removeGroup", { group: g }); } } },
@@ -39550,7 +39565,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* 2026-12-03 老板：打开模拟器，后台一直在放八王子的视频 → 游戏打开期间把页面上其它视频全部暂停、静音 */
   let vidT = null;
   function hushVideos() { try { document.querySelectorAll("video").forEach(v => { if (!v.closest("#g246") && !v.paused) { v.dataset.g246p = "1"; v.pause(); } }); } catch (_) {} }
-  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") === "1"; } catch (_) { return false; } };
+  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") !== "0"; } catch (_) { return true; } };   /* 2026-12-05 老板：模拟器默认就用剧本那样的排版（旁白铺底 + 台词卡片） */
   function mount() {
     if (!CTX) return;
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
@@ -39817,6 +39832,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       return esc(s).replace(/(“[^”]{0,400}”|「[^」]{0,400}」|&quot;[^&]{1,400}&quot;)/g, "<q>$1</q>").replace(/\*([^*]{1,200})\*/g, "<i>$1</i>").replace(/（([^）]{1,80})）/g, "<i>（$1）</i>").replace(/\(([^)]{1,80})\)/g, "<i>($1)</i>").replace(/【([^】]{1,40})】/g, '<span class="tag">$1</span>');
     }
     function fmt(text) {
+      text = String(text || "").replace(/\s*([^\s：:“”"「」（(，。！？、,.!?]{1,8})[：:]\s*(?=[“「"])/g, "\n$1：").replace(/([”」])[ \t]*(?=[^\s，。！？、,.!?”」])/g, "$1\n");   /* 模型常把台词和旁白挤成一大段 ⇒ 每句台词单独一行，才能排成剧本那样 */
       return String(text || "").split(/\n+/).map(function (l) {
         l = l.trim(); if (!l) return "";
         var m = l.match(/^([^\s：:“"「（(]{1,10})[：:]\s*(.+)$/);
@@ -39830,6 +39846,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     function hud(s) {
       var w = s.world || {}, chips = [];
       ["time", "date", "region", "weather"].forEach(function (k) { if (w[k]) chips.push("<span>" + WI[k] + " " + esc(w[k]) + "</span>"); });
+      try { var pres = (s.characters || []).filter(function (c) { return c && c.name && !c.hidden; }).map(function (c) { return c.name; }).slice(0, 5); if (pres.length) chips.push("<span>👥 " + esc(pres.join("、")) + "</span>"); } catch (e) {}   /* 「在场人物」和剧本一样 */
       var stats = [];
       var ps = (s.player && s.player.state) || {};
       Object.keys(ps).forEach(function (g) { Object.keys(ps[g] || {}).forEach(function (k) { var o = ps[g][k]; var v = val(o); if (v === "" || v == null) return;
@@ -39863,7 +39880,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     var log;
     function scroll() { log.scrollTop = log.scrollHeight; }
     function addMe(t) { var d = document.createElement("div"); d.className = "me"; d.textContent = t; log.appendChild(d); scroll(); return d; }
-    function addAi(t) { var d = document.createElement("div"); d.className = "ai"; var sp = speakerOf(t), a = sp && avatarOf(sp); d.innerHTML = (sp ? '<div class="spk">' + (a ? '<i style="background-image:url(\'' + esc(a) + '\')"></i>' : '<i style="background:hsl(' + hue(sp) + ',55%,52%)">' + esc(sp.charAt(0)) + "</i>") + "<b>" + esc(sp) + "</b></div>" : "") + fmt(t); if (a) { d.classList.add("hasp"); d.style.setProperty("--por", 'url("' + String(a).replace(/"/g, "") + '")'); } log.appendChild(d); scroll(); return d; }
+    function addAi(t) { var d = document.createElement("div"); d.className = "ai"; var sp = speakerOf(t), a = sp && avatarOf(sp); d.innerHTML = (sp ? '<div class="spk">' + (a ? '<i style="background-image:url(\'' + esc(a) + '\')"></i>' : '<i style="background:hsl(' + hue(sp) + ',55%,52%)">' + esc(sp.charAt(0)) + "</i>") + "<b>" + esc(sp) + "</b></div>" : "") + fmt(t); if (a) { d.classList.add("hasp"); d.style.setProperty("--por", 'url("' + String(a).replace(/"/g, "") + '")'); } tbar(d, t); log.appendChild(d); scroll(); return d; }
+    /* 每条 AI 回复下面：😊 表情 · 🔊 配音 · 🖼 生图（和剧本一样） */
+    function tbar(d, t) {
+      var bar = document.createElement("div"); bar.className = "mt"; bar.innerHTML = '<span class="re"></span><button data-mr="1">😊</button><button data-mv="1">🔊</button><button data-mi="1">🖼</button>'; d.appendChild(bar);
+      bar.querySelector("[data-mr]").onclick = function () { var pk = bar.querySelector(".pk"); if (pk) { pk.remove(); return; } pk = document.createElement("span"); pk.className = "pk"; ["❤️", "😊", "😳", "😢", "😡", "😂"].forEach(function (e) { var b = document.createElement("button"); b.textContent = e; b.onclick = function () { bar.querySelector(".re").textContent = e; pk.remove(); }; pk.appendChild(b); }); bar.insertBefore(pk, bar.firstChild); };
+      bar.querySelector("[data-mv]").onclick = function () { try { miru.ui.tts(t); } catch (e) {} };
+      bar.querySelector("[data-mi]").onclick = function () { var b = this; if (b.disabled) return; b.disabled = true; b.textContent = "…"; miru.ui.image(t).then(function (r) { if (r && r.src) { var im = document.createElement("img"); im.className = "gimg"; im.src = r.src; d.insertBefore(im, bar); scroll(); } }).catch(function (e) { var s = document.createElement("small"); s.className = "ger"; s.textContent = (e && e.message) || "error"; bar.appendChild(s); setTimeout(function () { s.remove(); }, 4000); }).then(function () { b.disabled = false; b.textContent = "🖼"; }); };
+    }
     function typing() { var d = document.createElement("div"); d.className = "ai typing"; d.innerHTML = "<span></span><span></span><span></span>"; log.appendChild(d); scroll(); return d; }
     function tools() { var old = log.querySelector(".tools"); if (old) old.remove(); var d = document.createElement("div"); d.className = "tools"; d.innerHTML = '<button data-retry="1">↻ ' + L("换个回复", "Regenerate") + "</button>" + (lastUserId ? '<button data-undo="1">↶ ' + L("撤回这一步", "Undo") + "</button>" : ""); log.appendChild(d); }
     function options(list) {
@@ -39982,6 +40006,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "body.wy #log{gap:6px}body.wy #log .ai,body.hasbg.wy #log .ai{max-width:100%;border:0;border-radius:16px;box-shadow:none;padding:6px 10px;font-size:15.5px;line-height:1.95;background:rgba(8,6,12,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}body.wy #log .ai.hasp{padding-right:10px}body.wy #log .ai.hasp:after{display:none}body.wy #log .ai>.spk{display:none}"
     + "body.wy #log .ai p{margin:.5em 0;color:#F4EFF6;text-shadow:0 0 2px #000,0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85)}body.wy #log .ai q{color:inherit;font-weight:700}"
     + "body.wy #log .ai p.say{margin:.7em 0;padding:10px 14px;border-radius:14px;background:rgba(16,12,22,.86);border:1px solid rgba(232,185,138,.18);color:#FFF7EE;font-weight:600;text-shadow:none}body.wy #log .ai p.say b.who{display:block;font-size:12px;letter-spacing:.05em;color:#E8B98A;margin:0 0 3px;font-weight:700}"
+    + "#log .ai .mt{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}#log .ai .mt button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;color:inherit;font-size:13px;line-height:1;padding:5px 9px;cursor:pointer}#log .ai .mt .re{margin-right:auto;font-size:18px}#log .ai .mt .pk{display:flex;gap:4px;margin-right:auto}#log .ai .mt .ger{opacity:.7;font-size:12px}#log .ai .gimg{display:block;width:100%;max-width:360px;border-radius:12px;margin:8px 0}"
     + "body.wy #log .chips{display:none}body.wy .me{margin:6px 0}"
     + "body.wy #opts{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none}body.wy #opts::-webkit-scrollbar{display:none}body.wy #opts button{flex:none;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:999px;padding:7px 14px;background:rgba(16,12,22,.82);border-color:rgba(232,185,138,.3);font-size:13.5px}body.wy #opts button em{font-style:normal;opacity:.6;margin-right:2px}"
     + "@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}";
@@ -42599,6 +42624,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     return String(html || "").replace(/\{\{\s*getvar::([^}]{1,120})\}\}/g, (_, p) => { const x = getPath(v || {}, p.trim()); return E(x == null ? "" : typeof x === "object" ? JSON.stringify(x) : x); })
       .replace(/\{\{\s*char\s*\}\}/gi, E(c && c.n || "")).replace(/\{\{\s*user\s*\}\}/gi, E((typeof me === "function" && me()) || T("你", "you")));
   }
+  /* 没有正则脚本时，<标签>内容</标签> 渲染成卡片（不再原样露出尖括号） */
+  function tagCards(raw) { const out = []; String(raw || "").replace(/<([A-Za-z_][\w-]{0,40})>([\s\S]*?)<\/\1>/g, (_, n, b) => { out.push('<div style="border:1px solid rgba(232,185,138,.3);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:rgba(255,255,255,.04)"><div style="font-size:11px;color:#E8B98A;letter-spacing:.06em;margin-bottom:4px">' + E(n) + "</div>" + E(b.trim()).replace(/\n/g, "<br>") + "</div>"); return ""; }); return out.length ? out.join("") : "<pre>" + E(raw) + "</pre>"; }
   function panelHTML(c, th, rawOverride) {
     const k = c && c.card270; if (!k) return "";
     const v = th ? vars(th, c) : norm(clone(k.mvu.init));
@@ -42606,7 +42633,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     let body = "";
     if (raw && k.regex.length) body = applyRegex(raw, k.regex);
     else if (k.html) body = k.html;
-    else if (raw) body = "<pre>" + E(raw) + "</pre>";
+    else if (raw) body = tagCards(raw);
     if (!body) return "";
     return macros(body, v, c);
   }
@@ -42614,7 +42641,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:">'
       + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
-    f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer"); f.setAttribute("loading", "lazy");
+    f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
     f.srcdoc = doc; return f;
   }
@@ -42698,7 +42725,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     newThread = function (kind, id) {
       let c = null, old;
       try { if (kind === "solo") { c = ch(id); const k = c && c.card270; if (k && k.openings.filter(Boolean).length > 1) { old = c.solo; const ops = k.openings.filter(Boolean); c.solo = ops[Math.floor(Math.random() * ops.length)]; } } } catch (_) {}
-      try { return N0.apply(this, arguments); } finally { if (c && old !== undefined) c.solo = old; }
+      let th; try { th = N0.apply(this, arguments); } finally { if (c && old !== undefined) c.solo = old; }
+      /* 开场白里的 <status> 等标签：挪进状态栏，不在气泡里露出来 */
+      try { const cc = kind === "solo" ? ch(id) : null; const T2 = th || (S.threads && S.threads["c:" + id]); if (T2 && cc && has(cc)) { const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g; let raw = ""; (T2.msgs || []).forEach(m => { if (typeof m.txt !== "string") return; const hit = m.txt.match(TG); if (hit) { raw += hit.join("\n") + "\n"; m.txt = m.txt.replace(TG, "").trim(); } }); T2.msgs = (T2.msgs || []).filter(m => typeof m.txt !== "string" || m.txt); if (raw.trim()) T2.panel270 = { raw: raw.trim(), at: Date.now() }; } } catch (_) {}
+      return th;
     };
   }
 
@@ -42745,12 +42775,12 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* ---------- 编辑器外壳 ---------- */
   function sheet(html) {
     let d = document.getElementById("c270"); if (!d) { d = document.createElement("div"); d.id = "c270"; document.body.appendChild(d); }
-    d.innerHTML = html; d.scrollTop = 0; return d;
+    d.innerHTML = html; return d;   /* 重新渲染时保持滚动位置，不跳回顶部（手机上看起来像一直闪） */
   }
   function closeSheet() { const d = document.getElementById("c270"); if (d) d.remove(); }
   (function css() {
     if (document.getElementById("c270css")) return; const st = document.createElement("style"); st.id = "c270css";
-    st.textContent = "#c270{position:fixed;inset:0;z-index:9999;background:var(--bg,#0e0b14);color:var(--ink,#eee);overflow:auto;-webkit-overflow-scrolling:touch}"
+    st.textContent = ".toast{z-index:10050!important}#c270{position:fixed;inset:0;z-index:9999;background:var(--bg,#0e0b14);color:var(--ink,#eee);overflow:auto;-webkit-overflow-scrolling:touch}"
       + "#c270 .top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:inherit;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .top b{flex:1;font-size:16px}#c270 .top button{background:none;border:0;color:inherit;font-size:15px;cursor:pointer}#c270 .top .new{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border-radius:999px;padding:6px 14px;font-weight:700}"
       + "#c270 .tabs270{display:none;gap:6px;padding:8px 14px}#c270 .tabs270 button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:none;color:inherit}#c270 .tabs270 button.on{background:rgba(232,185,138,.18);border-color:#e8b98a}"
       + "#c270 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:14px;max-width:1180px;margin:0 auto}#c270 .ed{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px}"
@@ -42765,7 +42795,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + "#c270 .pvh{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .pvh i{width:40px;height:40px;border-radius:50%;background:#2b2238 center/cover;flex:none}#c270 .pvh b{display:block}#c270 .pvh small{opacity:.7;font-size:12px}"
       + "#c270 .pvb{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}#c270 .bub{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.7;white-space:pre-wrap;font-size:14px}#c270 .bub em{opacity:.7}"
       + "#c270 .sec,#c270 .sec h4,#c270 .row,#c270 .ed,#c270 .ent{text-align:left!important;justify-content:flex-start!important}#c270 .sec,#c270 .ent{align-items:stretch!important}#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
-      + "@media (max-width:860px){#c270 .wrap{grid-template-columns:minmax(0,1fr);padding:0}#c270 .tabs270{display:flex}#c270 .wrap[data-tab=ed] .pv{display:none}#c270 .wrap[data-tab=pv] .ed{display:none}#c270 .pv{position:static;max-height:none;margin:12px;border-radius:20px}}";
+      + "@media (max-width:860px){#c270 .wrap{grid-template-columns:minmax(0,1fr);padding:0}#c270 .tabs270{display:flex}#c270 .wrap[data-tab=ed] .pv{display:none}#c270 .wrap[data-tab=pv] .ed{display:none}#c270 .pv{position:static;max-height:none;overflow:visible;margin:12px;border-radius:20px}}";
     document.head.appendChild(st);
   })();
 
@@ -42805,26 +42835,30 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div class="sec"><h4>① ' + T("基本信息", "Basics") + '</h4><div class="row"><button class="av" data-c270av="1" style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '">' + (D.av ? "" : "＋ " + T("头像", "Avatar")) + '</button><div class="grow" style="display:flex;flex-direction:column;gap:8px">'
       + '<input data-k="n" maxlength="40" placeholder="' + E(T("名字", "Name")) + '" value="' + E(D.n) + '"><div class="row"><div class="chips">' + [["m", T("男性", "Male")], ["f", T("女性", "Female")], ["x", T("非二元", "Non-binary")]].map(([k, l]) => '<button data-c270g="' + k + '" class="' + (D.g === k ? "on" : "") + '">' + l + "</button>").join("") + '</div><input data-k="age" type="number" min="18" max="999" style="width:90px" value="' + E(D.age) + '" placeholder="' + E(T("年龄", "Age")) + '"></div></div></div>'
       + '<div><input data-k="tagline" maxlength="' + LIM.tagline + '" placeholder="' + E(T("标语：一句话卖点，显示在卡片上", "Tagline: one-line pitch shown on the card")) + '" value="' + E(D.tagline) + '"></div>'
+      + '<button class="gbtn" data-c270ai="tag" style="align-self:flex-start">✨ ' + T("AI 帮我写标语和标签", "AI: tagline & tags") + "</button>"
       + '<div><div class="cnt" style="margin-bottom:6px">' + T("标签（最多 " + LIM.tags + " 个）", "Tags (max " + LIM.tags + ")") + '</div><div class="chips">' + Array.from(new Set(TAGS().concat(D.tags))).map(t => '<button data-c270tag="' + E(t) + '" class="' + (D.tags.includes(t) ? "on" : "") + '">' + E(t) + "</button>").join("") + '</div><input data-c270tagadd="1" placeholder="' + E(T("自定义标签，回车添加", "Custom tag, press Enter")) + '" style="margin-top:8px"></div></div>'
       /* ② 人设 */
       + '<div class="sec"><h4>② ' + T("背景 / 人设", "Background / persona") + " <small>" + T("可以直接粘贴 YAML 或自由文本", "Plain text or YAML") + '</small></h4><textarea data-k="persona" rows="14" placeholder="' + E("name: …\ngender: …\nrace: …\npersonality: …\nappearance: …\nbackground: …") + '">' + E(D.persona) + "</textarea>"
+      + '<div class="row"><button class="gbtn" data-c270ai="persona">✨ ' + T("AI 帮我写 / 扩写人设（根据名字、标语、标签和你写的几句话）", "AI: write / expand the persona") + "</button></div>"
       + '<div class="row"><span id="c270pc">' + cnt(D.persona.length, LIM.persona) + '</span><span class="cnt grow">' + T("每轮全量带前 " + LIM.head.toLocaleString() + " 字；超出部分按对话内容自动检索相关片段", "First " + LIM.head.toLocaleString() + " chars sent every turn; the rest is retrieved when relevant") + "</span></div></div>"
       /* ③ 开场白 + 示例 */
       + '<div class="sec"><h4>③ ' + T("开场白", "Opening messages") + " <small>" + T("写多条时，玩家进入会随机抽一条", "With several, one is picked at random") + "</small></h4>"
       + D.openings.map((o, i) => '<div class="ent"><div class="row"><b class="grow" style="font-size:12px">#' + (i + 1) + '</b><button class="gbtn" data-c270pv="' + i + '">👁 ' + T("预览这条", "Preview") + '</button>' + (D.openings.length > 1 ? '<button class="gbtn" data-c270odel="' + i + '">' + T("删除", "Delete") + "</button>" : "") + '</div><textarea data-o="' + i + '" rows="4" maxlength="' + LIM.opening + '" placeholder="' + E(T("*动作写在星号里* 台词直接写", "*Actions in asterisks* then dialogue")) + '">' + E(o) + "</textarea></div>").join("")
       + '<button class="gbtn" data-c270oadd="1">＋ ' + T("再加一条开场白", "Add another opening") + "</button>"
+      + '<div class="row"><button class="gbtn" data-c270ai="open">✨ ' + T("AI 帮我写 3 条开场白", "AI: write 3 openings") + '</button><button class="gbtn" data-c270ai="ex">✨ ' + T("AI 帮我写对话示例", "AI: example dialogue") + "</button></div>"
       + '<details' + (D.examples ? " open" : "") + '><summary>' + T("对话示例（教 AI 说话的语气，选填）", "Example dialogue (optional)") + '</summary><textarea data-k="examples" rows="6" style="margin-top:8px" placeholder="{{user}}: …\n{{char}}: …">' + E(D.examples) + '</textarea><div id="c270ec">' + cnt(D.examples.length, LIM.examples) + "</div></details></div>"
       /* ④ 世界书 */
       + '<div class="sec"><h4>④ ' + T("角色世界书", "World book") + " <small>" + T("命中关键词才进入对话，不命中不计费；「常驻」每轮都带", "Entries load when a keyword comes up; Always = every turn") + '</small></h4><div class="row"><button class="gbtn" data-c270lj="1">📥 ' + T("上传世界书 JSON", "Upload world book JSON") + '</button><button class="gbtn" data-c270ladd="1">＋ ' + T("加一条", "Add entry") + '</button><span class="cnt">' + D.lore.length + " / " + LIM.entries + "</span></div>"
+      + '<div class="row"><button class="gbtn" data-c270ai="lore">✨ ' + T("AI 帮我写世界书（5～8 条）", "AI: write 5-8 world book entries") + "</button></div>"
       + D.lore.map((e, i) => '<details class="ent"' + (i >= D.lore.length - 1 && !e.txt ? " open" : "") + '><summary>' + E((e.keys || []).join("，") || T("（无关键词）", "(no keywords)")) + (e.always ? " · " + T("常驻", "Always") : "") + " · " + e.txt.length + T(" 字", " chars") + '</summary><input data-lk="' + i + '" placeholder="' + E(T("关键词，用逗号隔开", "Keywords, comma separated")) + '" value="' + E((e.keys || []).join("，")) + '" style="margin-top:8px"><textarea data-lt="' + i + '" rows="4" maxlength="' + LIM.entry + '">' + E(e.txt) + '</textarea><div class="row"><label class="cnt"><input type="checkbox" data-la="' + i + '"' + (e.always ? " checked" : "") + ' style="width:auto"> ' + T("常驻", "Always on") + '</label><span class="grow"></span><button class="gbtn" data-c270ldel="' + i + '">' + T("删除", "Delete") + "</button></div></details>").join("")
       + "</div>"
       /* ⑤ MVU */
       + '<div class="sec"><h4>⑤ ' + T("变量（MVU）", "Variables (MVU)") + " <small>" + T("生命值、蓝条、金币、好感度…… AI 每轮按规则更新，数值由系统计算", "HP, MP, gold, affection… updated by the app each turn") + "</small></h4>"
       + '<textarea data-k="mvu" rows="7" style="font-family:monospace" placeholder=\'{"player":{"hp":{"value":100,"min":0,"max":100},"mp":50,"gold":10},"affection":0}\'>' + E(D.mvu) + "</textarea>" + (mvuOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>")
-      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea></div>"
+      + '<textarea data-k="rules" rows="3" placeholder="' + E(T("变量规则（选填）：例如 战斗每受一次伤扣 5~20 点 hp；hp 为 0 时角色倒下", "Variable rules (optional)")) + '">' + E(D.rules) + "</textarea>" + '<button class="gbtn" data-c270ai="mvu">✨ ' + T("AI 帮我写 / 修正变量（根据人设生成）", "AI: write / fix variables from the persona") + "</button></div>"
       /* ⑥ 前端 */
       + '<div class="sec"><h4>⑥ ' + T("状态栏 / 前端美化", "Status bar / HTML") + " <small>" + T("HTML + CSS，用 {{getvar::路径}} 显示变量；在沙盒里显示，不运行 JS", "HTML + CSS, {{getvar::path}} shows a variable; rendered in a sandbox without JS") + "</small></h4>"
-      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>"
+      + '<textarea data-k="html" rows="6" style="font-family:monospace" placeholder=\'<div style="display:flex;gap:8px">❤️ {{getvar::player.hp}} · 💧 {{getvar::player.mp}} · 🪙 {{getvar::player.gold}}</div>\'>' + E(D.html) + "</textarea>" + '<button class="gbtn" data-c270ai="html">✨ ' + T("AI 帮我写 / 修正状态栏（用上面的变量）", "AI: write / fix the status bar from your variables") + "</button>"
       + '<details' + (D.regex.trim() !== "[]" ? " open" : "") + '><summary>' + T("正则脚本（从酒馆卡导入，高级）", "Regex scripts (imported, advanced)") + '</summary><textarea data-k="regex" rows="5" style="font-family:monospace;margin-top:8px" placeholder=\'[{"find":"<status>([\\\\s\\\\S]*?)</status>","replace":"<div class=s>$1</div>"}]\'>' + E(D.regex) + "</textarea>" + (rxOk ? "" : '<span class="cnt bad">' + T("JSON 格式不对", "Invalid JSON") + "</span>") + "</details></div>"
       + '<div class="row" style="padding-bottom:40px"><button class="gbtn pri grow" data-c270save="1">' + T("保存", "Save") + '</button><button class="gbtn grow" data-c270pub="1">🌐 ' + T("保存并公开发布", "Save & publish") + '</button><button class="gbtn grow" data-c270priv="1">🔒 ' + T("保存并私密发布", "Save & publish privately") + "</button></div>"
       + '</div><div class="pv" id="c270pv"></div></div>');
@@ -42836,12 +42870,13 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function paintPreview() {
     const D = ED, pv = document.getElementById("c270pv"); if (!D || !pv) return;
     const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "";
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
     pv.innerHTML = '<div class="pvh"><i style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '"></i><div class="grow"><b>' + E(D.n || T("未命名", "Untitled")) + '</b><small>' + E(D.tagline || "") + '</small></div></div>'
       + '<div class="pvb"><div class="chips">' + D.tags.map(t => '<button class="on" style="pointer-events:none">' + E(t) + "</button>").join("") + "</div>"
-      + '<div id="c270pvp"></div>' + (op ? bubble(op) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
+      + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
-    const html = panelHTML(fake, null, null), host = pv.querySelector("#c270pvp");
+    const html = panelHTML(fake, null, opTags || null), host = pv.querySelector("#c270pvp");
     if (host && html) host.appendChild(frame(html, 150));
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
   }
@@ -42853,7 +42888,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let paintT = 0;
   function soft() { clearTimeout(paintT); paintT = setTimeout(() => { paintPreview(); paintCost(); const pc = document.getElementById("c270pc"); if (pc) pc.innerHTML = cnt(ED.persona.length, LIM.persona); const ec = document.getElementById("c270ec"); if (ec) ec.innerHTML = cnt(ED.examples.length, LIM.examples); }, 250); }
 
-  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); }
+  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
+  /* 草稿每 3 秒存一份到 sessionStorage：页面刷新（比如发新版本）后回来自动恢复，不丢 */
+  setInterval(() => { try { if (ED && document.getElementById("c270")) sessionStorage.setItem("c270draft", JSON.stringify({ at: Date.now(), D: ED, pv: pvIdx })); } catch (_) {} }, 3000);
+  try { const j = JSON.parse(sessionStorage.getItem("c270draft") || "null"); if (j && j.D && Date.now() - j.at < 30 * 60e3) setTimeout(() => { if (!document.getElementById("c270")) { ED = j.D; pvIdx = j.pv || 0; render(); toastX(T("已恢复刚才没保存完的角色卡", "Restored your unsaved card")); } }, 3000); } catch (_) {}
   function bindEditor() {
     document.addEventListener("input", e => {
       const t = e.target; if (!ED || !t || !t.closest || !t.closest("#c270")) return;
@@ -42869,7 +42907,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     }, true);
     document.addEventListener("click", e => {
       const t = e.target; if (!t || !t.closest || !t.closest("#c270")) return; let x;
-      if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; closeSheet(); } return; }
+      if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} closeSheet(); } return; }
       if ((x = t.closest("[data-c270tab]"))) { ED.tab = x.dataset.c270tab; render(); return; }
       if ((x = t.closest("[data-c270g]"))) { ED.g = x.dataset.c270g; render(); return; }
       if ((x = t.closest("[data-c270tag]"))) { const v = x.dataset.c270tag; const i = ED.tags.indexOf(v); if (i >= 0) ED.tags.splice(i, 1); else if (ED.tags.length < LIM.tags) ED.tags.push(v); else toastX(T("最多 " + LIM.tags + " 个标签", "Max " + LIM.tags + " tags")); render(); return; }
@@ -42881,13 +42919,48 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (t.closest("[data-c270lj]")) { pick(".json,application/json", async f => { const n = loreFromJSON(safeJ(await f.text(), null)); if (!n.length) return toastX(T("没在文件里找到世界书条目", "No entries found")); ED.lore = ED.lore.concat(n).slice(0, LIM.entries); toastX(T("导入了 " + n.length + " 条", "Imported " + n.length)); render(); }); return; }
       if (t.closest("[data-c270av]")) { pick("image/*", async f => { try { ED.av = await shrinkImg(f); render(); } catch (_) { toastX(T("图片读不了", "Couldn't read the image")); } }); return; }
       if (t.closest("[data-c270imp]")) { importInto(); return; }
+      if ((x = t.closest("[data-c270ai]"))) { aiFix(x.dataset.c270ai, x); return; }
       if (t.closest("[data-c270save]")) { commit(null); return; }
       if (t.closest("[data-c270pub]")) { commit(false); return; }
       if (t.closest("[data-c270priv]")) { commit(true); return; }
     }, true);
   }
   bindEditor();
-  function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.addEventListener("change", () => { const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
+  /* ✨ AI 帮我写 / 修正：变量（MVU）和状态栏 —— 写错了也能一键修好 */
+  async function aiFix(kind, btn) {
+    if (!ED || typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
+    const old = btn.textContent; btn.disabled = true; btn.textContent = T("✨ AI 正在写…", "✨ Writing…");
+    try {
+      const base = "CHARACTER: name=" + (ED.n || "") + "; gender=" + ED.g + "; age=" + ED.age + "; tagline=" + (ED.tagline || "") + "; tags=" + (ED.tags || []).join(",") + "\nPERSONA SO FAR:\n" + String(ED.persona || "").slice(0, 3500) + "\nWrite in " + (Z() ? "Simplified Chinese" : "English") + ". All characters are adults. No explicit sexual content.";
+      const opt = { modelTier: "default", timeout: 40000, maxTokens: 2400 };
+      if (kind === "persona") {
+        const r = await ask("Write a rich, specific roleplay character card persona (800-1800 characters) as YAML-style 'key: value' lines: name, gender, age, identity, appearance, personality (shown through concrete behaviour), speech style, likes, dislikes, background, relationship to the player ({{user}}), a secret, boundaries. Keep everything the creator already wrote and expand it; invent the rest so it fits.\n" + base + "\nReturn ONLY JSON {\"persona\":\"...\"}.", opt);
+        if (!r || !r.persona) throw new Error("x"); ED.persona = String(r.persona).slice(0, LIM.persona);
+      } else if (kind === "tag") {
+        const r = await ask("Give this character card a catchy one-line tagline (max 30 characters) and 3-6 short genre tags.\n" + base + "\nReturn ONLY JSON {\"tagline\":\"...\",\"tags\":[\"...\"]}.", opt);
+        if (!r || !r.tagline) throw new Error("x"); ED.tagline = String(r.tagline).slice(0, LIM.tagline); (r.tags || []).forEach(t => { t = String(t).trim().slice(0, 12); if (t && !ED.tags.includes(t) && ED.tags.length < LIM.tags) ED.tags.push(t); });
+      } else if (kind === "open") {
+        const r = await ask("Write 3 different opening messages for this character (each 80-260 characters): a vivid scene in second person addressing the player as 你/you, the character's actions in *asterisks*, then his/her first line. Each sets a different situation.\n" + base + "\nReturn ONLY JSON {\"openings\":[\"...\",\"...\",\"...\"]}.", opt);
+        const ops = (r && r.openings || []).map(String).filter(Boolean); if (!ops.length) throw new Error("x"); ED.openings = ED.openings.filter(o => String(o).trim()).concat(ops).slice(0, 10); pvIdx = Math.max(0, ED.openings.length - ops.length);
+      } else if (kind === "ex") {
+        const r = await ask("Write 3-4 short example exchanges that teach an AI this character's voice, format: '{{user}}: ...' then '{{char}}: ...' lines (actions in *asterisks*).\n" + base + "\nReturn ONLY JSON {\"examples\":\"...\"}.", opt);
+        if (!r || !r.examples) throw new Error("x"); ED.examples = String(r.examples).slice(0, LIM.examples);
+      } else if (kind === "lore") {
+        const r = await ask("Write 5-8 world book (lorebook) entries for this character's world: places, people, organisations, items, rules, past events. Each has 1-4 trigger keywords and 60-300 characters of facts for the AI. Mark at most one core rule as always=true.\n" + base + "\nExisting entries: " + (ED.lore || []).map(e => (e.keys || []).join("/")).join("; ").slice(0, 600) + "\nReturn ONLY JSON {\"entries\":[{\"keys\":[\"...\"],\"text\":\"...\",\"always\":false}]}.", opt);
+        const es = (r && r.entries || []).filter(e => e && e.text).map(e => ({ keys: [].concat(e.keys || []).map(String).filter(Boolean).slice(0, 6), txt: String(e.text).slice(0, LIM.entry), always: !!e.always })); if (!es.length) throw new Error("x"); ED.lore = ED.lore.concat(es).slice(0, LIM.entries);
+      } else if (kind === "mvu") {
+        const r = await ask("You design game-state variables (MVU) for an AI roleplay character card.\nCHARACTER CARD:\n" + String(ED.persona || "").slice(0, 3000) + "\nWHAT THE CREATOR WROTE IN THE VARIABLES BOX (may be broken or plain words):\n" + String(ED.mvu || "").slice(0, 1500) + "\nCREATOR RULES:\n" + String(ED.rules || "").slice(0, 1500) + "\nReturn ONLY JSON {\"init\":{...},\"rules\":\"...\"}. init: 3-8 variables that fit this character (e.g. affection, trust, location, mood, hp), numbers as {\"value\":N,\"min\":0,\"max\":100}, text as plain strings; keep any sensible variable the creator already meant. rules: short plain-language update rules in " + (Z() ? "Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
+        const init = r && r.init && typeof r.init === "object" ? r.init : null; if (!init) throw new Error("no json");
+        ED.mvu = JSON.stringify(init, null, 2); if (r.rules) ED.rules = String(r.rules).slice(0, 3000);
+      } else {
+        const r = await ask("Write a compact status bar for an AI chat, as HTML + inline CSS only (no <script>, no external images or fonts). Dark translucent card, rounded, small gold labels, works at 360px width. Show these variables with the placeholder {{getvar::PATH}} (PATH uses dots for nesting):\n" + String(ED.mvu || "{}").slice(0, 2000) + "\nCharacter: " + String(ED.n || "") + ". Existing attempt (may be broken): " + String(ED.html || "").slice(0, 1500) + "\nReturn ONLY JSON {\"html\":\"...\"}.", { modelTier: "default", timeout: 30000 });
+        const h = r && r.html ? String(r.html).replace(/<script[\s\S]*?<\/script>/gi, "") : ""; if (!h) throw new Error("no html");
+        ED.html = h.slice(0, LIM.html);
+      }
+      toastX(T("✨ 写好了，看看右边预览；不满意可以再点一次", "Done — check the preview")); render();
+    } catch (e) { toastX(T("AI 这次没写好，再点一次试试", "AI couldn't do it — try again")); btn.disabled = false; btn.textContent = old; }
+  }
+  function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(inp); setTimeout(() => { try { inp.remove(); } catch (_) {} }, 120000); /* iOS Safari：不在页面里的 input 点了没反应 */ inp.addEventListener("change", () => { try { inp.remove(); } catch (_) {} const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
   async function shrinkImg(f) {
     const url = URL.createObjectURL(f);
     try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); const k = Math.min(1, 640 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.85); }
@@ -42972,12 +43045,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   if (typeof openChar === "function") { const O0 = openChar; openChar = function (id) { try { const c = ch(id); if (c && c.__noOpen270) { delete c.__noOpen270; return; } } catch (_) {} return O0.apply(this, arguments); }; }
 
   /* 保存：写回角色和它的世界 */
-  function commit(publish) {
+  function commit(publish) { try { commit0(publish); } catch (e) { console.warn("[card270] save", e); toastX(T("保存失败：", "Save failed: ") + String((e && e.message) || e).slice(0, 80)); } }
+  function commit0(publish) {
     const D = ED; if (!D) return;
-    if (!D.n.trim()) return toastX(T("先写名字", "Name is required"));
+    const bad = k => { try { const el = document.querySelector('#c270 [data-k="' + k + '"]'); if (el) { el.style.borderColor = "#ff6b6b"; const dt = el.closest("details"); if (dt) dt.open = true; el.scrollIntoView({ block: "center", behavior: "smooth" }); } } catch (_) {} };   /* 2026-12-05 老板：点保存没反应 —— 其实是变量 JSON 不对，提示被编辑页挡住了 ⇒ 提示放到最上层，并把出错的那一栏标红滚过去 */
+    if (!D.n.trim()) { bad("n"); return toastX(T("先写名字", "Name is required")); }
     if (D.persona.length > LIM.persona) return toastX(T("人设超过 " + LIM.persona + " 字了", "Persona is over the limit"));
-    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { return toastX(T("变量 JSON 格式不对", "Variables JSON is invalid")); }
-    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { return toastX(T("正则脚本 JSON 格式不对", "Regex JSON is invalid")); }
+    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { const y = yamlish(D.mvu); if (y) mv = norm(y); else { mv = {}; if (String(D.mvu || "").replace(/[{}\s]/g, "")) { D.rules = (D.rules ? D.rules + "\n" : "") + String(D.mvu).replace(/^\s*\{\s*\}\s*/, "").trim(); D.mvu = "{}"; toastX(T("变量栏不是 JSON：这段文字已挪到「变量规则」，其余照常保存。点「✨ AI 帮我写」可以自动转成变量", "Variables weren't JSON: moved the text into rules and saved")); } } }   /* 2026-12-05 老板：变量写错就整张卡存不了 ⇒ 不再拦，自动兜底 */
+    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { rx = []; D.regex = "[]"; }
     const age = Math.max(18, Math.min(999, parseInt(D.age, 10) || 25));
     if (/未成年|小学|初中|\bminor\b|\bloli\b|\bshota\b|\bchild\b/i.test(D.persona.slice(0, 3000) + " " + D.tagline) && age < 21) return toastX(T("⛔ 角色必须是成年人", "⛔ Characters must be adults"));
     let id = D.id, c = id ? S.mine.chars[id] : null;
