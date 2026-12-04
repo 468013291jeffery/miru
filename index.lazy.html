@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="9a626a8c9ba0 2026-12-04T07:17Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="4b5e241b024c 2026-12-04T07:49Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -37730,7 +37730,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   document.head.appendChild(css);
 
   let st = { who: "", meet: "", g: "m", tone: "push", me: "" };
-  function sheetHTML() {
+  /* 2026-12-04 老板：「定制我的故事」和「定制我的角色」一样，不对。⇒ 角色分区进来是角色模式（CH=1）：做一张原创角色卡（存进我的角色），
+     不是「你是主角」的专属故事；不问你们怎么认识、不问你在故事里的名字，按钮是「生成角色」。互动剧分区进来还是定制故事。 */
+  let CH = 0;
+  function sheetHTML() { if (CH) return charHTML();
     let myName = ""; try { myName = (persona() || {}).name || ""; } catch (_) {}
     return '<div class="dr198"><h3>💭 ' + T("定制我的故事", "My custom story") + '</h3><p class="d8sub">' + T("你是主角。写一句他是什么样的人、你们怎么认识，生成一个只属于你的原创角色和开场，之后想怎么写就怎么写。", "You're the lead. Describe who he is and how you met — we create an original character and an opening just for you.") + '</p>'
       + '<div class="d8lab">' + T("TA 是", "They are") + '</div><div class="d8seg">' + [["m", T("他", "He")], ["f", T("她", "She")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
@@ -37743,6 +37746,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<button class="d8go" data-d8go>' + T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE) + '</button>'
       + '<p class="d8note">' + T("只生成原创角色：描述里如果是真实存在的人（明星、网红、身边认识的人），会换成原创的名字和身份。生成失败不扣钻。", "Original characters only: real people (celebrities, people you know) become original names and identities. No charge if it fails.") + '</p></div>';
   }
+  function charHTML() {
+    return '<div class="dr198"><h3>🧬 ' + T("定制我的角色", "Custom character") + '</h3><p class="d8sub">' + T("描述一个你想要的角色，AI 帮你补全外貌、性格、小习惯、秘密和开场白，做成一张原创角色卡，存进「我的角色」，可以自己聊，也可以发布给别人来聊。", "Describe a character — AI fills in looks, personality, habits, a secret and an opening line, and saves it as an original character card you can chat with or publish.") + '</p>'
+      + '<div class="d8lab">' + T("性别", "Gender") + '</div><div class="d8seg">' + [["m", T("男", "Male")], ["f", T("女", "Female")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("这个角色是什么样的人", "Who is this character") + '</div><textarea data-d8="who" maxlength="300" placeholder="' + E(T("例：表面冷淡、说话很少的外科医生，只对熟的人笑；手很好看，生气时声音会变低", "e.g. a quiet surgeon who only smiles at people he trusts")) + '">' + E(st.who) + '</textarea>'
+      + '<div class="d8chips">' + WHO().map(x => '<button data-d8chip="who" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("身份 / 背景（可选）", "Background (optional)") + '</div><textarea data-d8="meet" maxlength="300" placeholder="' + E(T("例：私立医院的心外科主任，家里是医学世家，和父亲关系很差", "e.g. head of cardiology at a private hospital, estranged from his father")) + '">' + E(st.meet) + '</textarea>'
+      + '<div class="d8lab">' + T("聊天风格", "Chat style") + '</div><div class="d8seg">' + TONE().map(([k, v]) => '<button data-d8tone="' + k + '" class="' + (st.tone === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<button class="d8go" data-d8go>' + T("生成角色 · 💎" + PRICE, "Create character · 💎" + PRICE) + '</button>'
+      + '<p class="d8note">' + T("只生成原创角色：真实存在的人会换成原创的名字和身份。生成失败不扣钻。", "Original characters only. No charge if it fails.") + '</p></div>';
+  }
   const TONE_EN = { sweet: "sweet and warm", push: "push-and-pull, charged flirting", slow: "slow burn", angst: "a little angst before the sweetness" };
   async function generate(d) {
     const who = st.who.trim(), meet = st.meet.trim();
@@ -37752,10 +37765,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const go = d.querySelector("[data-d8go]"); if (go) { go.disabled = true; go.textContent = T("正在为你写…（约 20 秒）", "Writing your story… (~20s)"); }
     let r = null;
     try {
-      r = await ask("Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
+      r = await ask((CH ? "Create ONE original character card for an AI character-chat app (anyone can chat with this character; the user is the creator, not necessarily the love interest)." +
+        "\nThe creator describes the character: \"" + who.slice(0, 300) + "\"" +
+        "\nBackground: \"" + (meet || "your choice, specific and believable").slice(0, 300) + "\"" +
+        "\n'rel' = how they usually treat a stranger who starts talking to them; 'opening' = their first message to whoever opens the chat." :
+        "Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
         "\nThe player describes the love interest: \"" + who.slice(0, 300) + "\"" +
-        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"" +
-        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName ? " The player's name in the story: " + myName + "." : "") +
+        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"") +
+        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName && !CH ? " The player's name in the story: " + myName + "." : "") +
         "\nIMPORTANT: if the description names or clearly points to a real, identifiable person (a celebrity, influencer, public figure, or someone the player knows in real life), do NOT use their name, likeness or identifying details — create an original character inspired only by the general personality type." +
         "\nGive them a real flaw and their own wants; not a perfect, endlessly accommodating partner." +
         "\nReturn JSON only: {\"name\":\"full name\",\"age\":30,\"role\":\"who they are, one line\",\"rel\":\"their relationship to the player, one line\",\"looks\":\"appearance, 1-2 sentences\",\"vibe\":\"personality and contradiction, 2 sentences\",\"tells\":\"3 small habits separated by ' / '\",\"style\":\"how they love, one line\",\"setting\":\"city · place where the story opens\",\"secret\":\"one secret they keep\",\"speech\":\"how they talk, one line\",\"opening\":\"the opening message: *a short action in asterisks* then what they say to the player, 2-4 sentences, ending on a hook\",\"callYou\":\"what they call the player\"}" +
@@ -37773,13 +37790,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       sdPublish();
       const id = Object.keys(S.mine.chars || {}).find(k => !before.has(k) && S.mine.chars[k].n === SD_nameOf(r));
       const cid = id || Object.keys(S.mine.chars || {}).filter(k => !before.has(k))[0];
-      if (cid && S.mine.chars[cid]) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
+      if (cid && S.mine.chars[cid] && !CH) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
       try { track && track("dream198", { tone: st.tone, g: st.g }); } catch (_) {}
       st = { who: "", meet: "", g: st.g, tone: st.tone, me: st.me };
     } catch (e) { try { console.warn("[dream198]", e); toast(T("出了点问题，请再试一次", "Something went wrong — try again")); } catch (_) {} }
   }
   const SD_nameOf = r => String(r.name || "").slice(0, 30);
-  function open() {
+  function open(o) {
+    CH = o && o.char ? 1 : 0;
     sheet(sheetHTML(), d => {
       d.querySelectorAll("[data-d8]").forEach(x => x.addEventListener("input", () => { st[x.dataset.d8] = x.value; }));
       d.querySelectorAll("[data-d8g]").forEach(b => b.onclick = () => { st.g = b.dataset.d8g; d.querySelectorAll("[data-d8g]").forEach(x => x.classList.toggle("on", x === b)); });
@@ -37791,7 +37809,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const go = d.querySelector("[data-d8go]"); if (go) go.onclick = () => generate(d);
     });
   }
-  window.DREAM198 = { open };
+  window.DREAM198 = { open, openChar: () => open({ char: 1 }) };
   function paint() {
     let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
     const sec = [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
@@ -41653,7 +41671,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try {
       sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 创作", "AI create") + '</h3><p class="faint" style="margin:0;line-height:1.6">' + T("说说你想做一个什么样的游戏：题材、玩家是谁、主要玩什么、有哪些人。越具体越好，一句话也行。", "Describe your game: genre, who the player is, what they do, who's in it.") + "</p>"
         + '<textarea id="g249idea" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(EXAMPLES()[0]) + '"></textarea>'
-        + '<div class="g249ex" id="g249exbox">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 14 ? x.slice(0, 14) + "…" : x) + "</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="idea" style="padding:6px">🎲 ' + T("换一批灵感（AI 想 · 💎1）", "More ideas (AI · 💎1)") + "</button>"
+        + '<div class="g249ex" id="g249exbox">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 30 ? x.slice(0, 30) + "…" : x) + "</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="idea" style="padding:6px">🎲 ' + T("换一批灵感（AI 想 · 💎1）", "More ideas (AI · 💎1)") + "</button>"
         + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249keep" checked> ' + T("在现有内容基础上修改（不勾就整份重做）", "Edit what's already there (untick to start over)") + "</label>" : "")
         + '<button class="btn btn-p btn-block" data-g249go="1">✨ ' + T("开始生成 · 💎" + PRICE_AI + "（约 30 秒）", "Generate · 💎" + PRICE_AI + " (~30s)") + "</button></div>");
     } catch (_) {}
@@ -41793,14 +41811,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const ctx = P ? ("Game title: " + (P.title || "(none yet)") + "\nWorld: " + String(P.core || P.intro || "").slice(0, 500)) : "";
       const prompt = (kind === "ui"
         ? "Suggest 6 fresh, very different GAME UI / FORMAT ideas for a mobile AI text game (how the screen looks and how the player plays: e.g. livestream room, phone messenger, card duel, detective clue board, social feed, dating-app swipe, radio call-in, survival map, shop management, diary...). Fit them to the game if one is given, but vary the formats widely."
-        : "Suggest 6 fresh, very different game concepts for a mobile AI text game (genre + who the player is + the core loop + the hook, romance-friendly, all characters adults, no real people).")
-        + "\n" + ctx + "\nAvoid these, already shown: " + old.join(" | ") + "\nEach idea is ONE line, 18-40 characters, concrete and vivid. Return ONLY JSON {\"ideas\":[\"...\"]}. Language: " + lang + ".";
+        : "Suggest 6 fresh, very different GAME concepts for a mobile AI text game. These must read like GAMES, not story synopses: each one names who the player is, the 1-3 stats or resources the player manages (money, reputation, sanity, affection…), and the goal or limit (survive 30 days, reach rank 1, pay off the debt, win her trust before the wedding). Format: '题材：玩家做什么 · 管理什么 · 目标', e.g. '赛博诊所：经营黑市诊所 · 钱/名声/警方关注 · 撑过30天'. Romance-friendly, all characters adults, no real people.")
+        + "\n" + ctx + "\nAvoid these, already shown: " + old.join(" | ") + "\nEach idea is ONE line, 20-46 characters, concrete. Return ONLY JSON {\"ideas\":[\"...\"]}. Language: " + lang + ".";
       let ideas = [];
       try { const r = await ask(prompt, { modelTier: "default", timeout: 40000, maxTokens: 900 }); ideas = ((r && r.ideas) || []).map(v => String(v || "").trim()).filter(Boolean).slice(0, 6); } catch (_) {}
       x.disabled = false; x.textContent = lbl;
       if (!ideas.length) { refund(1); return toastS(T("这次没想出来，再点一次", "No ideas this time — try again")); }
       const attr = kind === "ui" ? "data-g249uiex" : "data-g249ex";
-      box.innerHTML = ideas.map(v => "<button " + attr + '="' + E(v) + '">' + E(v.length > 14 ? v.slice(0, 14) + "…" : v) + "</button>").join("");
+      box.innerHTML = ideas.map(v => "<button " + attr + '="' + E(v) + '">' + E(v.length > 30 ? v.slice(0, 30) + "…" : v) + "</button>").join("");
       const ta = document.getElementById(kind === "ui" ? "g249ui" : "g249idea"); if (ta && !ta.value.trim()) ta.placeholder = ideas[0];
       try { track && track("game249_more", { kind }); } catch (_) {}
       return;
@@ -42720,7 +42738,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
         ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["🌐", T("一键翻译", "Translate"), () => window.TR264 && TR264.open()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
-      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["💭", T("定制恋人", "Custom lover"), () => clickSel(".cre172 .dr198card")],
+      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
         ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
