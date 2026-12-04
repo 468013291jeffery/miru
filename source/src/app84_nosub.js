@@ -3,7 +3,8 @@
    · Recharge from $0.99; bigger packs add more bonus diamonds (+0% → +40%). First purchase still doubles the base diamonds.
    · What used to be member-only quality is now everyone's baseline: 32K memory (60 lines of transcript, 40 key moments,
      cross-story memories). Deep memory (128K) for one story stays a 💎 purchase. */
-const PACKS84=[{usd:"0.99",gems:5,bonus:0},{usd:"2.99",gems:15,bonus:1},{usd:"4.99",gems:25,bonus:3},{usd:"9.99",gems:50,bonus:10,best:1},{usd:"19.99",gems:100,bonus:25},{usd:"49.99",gems:250,bonus:80},{usd:"99.99",gems:500,bonus:200}];
+/* 2026-12-05 老板：成本低，每档多送一点 —— plus 是加赠（服务器 config.skus 里的到账数同步加了），n=gems+bonus 仍对应商品 ID gems_n */
+const PACKS84=[{usd:"0.99",gems:5,bonus:0,plus:1},{usd:"2.99",gems:15,bonus:1,plus:2},{usd:"4.99",gems:25,bonus:3,plus:4},{usd:"9.99",gems:50,bonus:10,plus:10,best:1},{usd:"19.99",gems:100,bonus:25,plus:25},{usd:"49.99",gems:250,bonus:80,plus:70},{usd:"99.99",gems:500,bonus:200,plus:200}];
 function noSub84(){try{if(typeof S==="object"&&S){S.plus=false;S.plusMax=false}}catch(_){}}
 noSub84();
 const _save84=save;save=function(){noSub84();return _save84.apply(this,arguments)};
@@ -15,9 +16,9 @@ transcript=(function(orig){return function(th){const p=S.plus;S.plus=true;try{re
 paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh";const first=!S.firstBuy;
  sheet('<div class="row"><div class="grow"><div class="eyebrow" style="color:var(--gold)">💎 '+(zh?"充值":"TOP UP")+'</div><h2 style="margin-top:4px">'+head+'</h2></div><span class="chip num">💎 '+S.keys+'</span></div>'+
   (why&&typeof adBtn==="function"?adBtn("gem","",t("ad.gem")):"")+
-  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=p.bonus?Math.round(p.bonus/p.gems*100):0;
+  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=Math.round((p.bonus+(p.plus||0))/p.gems*100);
    return '<button class="pack'+(p.best?" best":"")+'" data-buy="'+n+'">'+(p.best?'<i>'+t("pay.best")+'</i>':pct?'<i>+'+pct+'%</i>':'')+
-    '<b>💎 '+n+'</b>'+(p.bonus?'<small>'+p.gems+' + '+p.bonus+(zh?' 赠送':' bonus')+'</small>':'<small>'+(zh?'最低充值':'smallest pack')+'</small>')+
+    '<b>💎 '+(n+(p.plus||0))+'</b>'+'<small>'+p.gems+' + '+(p.bonus+(p.plus||0))+(zh?' 赠送':' bonus')+'</small>'+
     (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
   (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：基础钻石翻倍":"First top-up: base diamonds doubled")+'</p>':'')+
   (typeof ciHTML==="function"?ciHTML():"")+
@@ -27,7 +28,7 @@ paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh
 document.addEventListener("click",e=>{const x=e.target.closest(".packs84 [data-buy]");if(!x)return;e.stopImmediatePropagation();
  const n=+x.dataset.buy,p=PACKS84.find(q=>q.gems+q.bonus===n);if(!p)return;const extra=S.firstBuy?0:p.gems;S.firstBuy=true;
  if(typeof CL0!=="undefined"&&CL0.on&&typeof PENDING_SKU!=="undefined")PENDING_SKU="gems_"+n;
- S.keys+=n+extra;save();closeSheet();toast("+"+(n+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
+ S.keys+=n+(p.plus||0)+extra;save();closeSheet();toast("+"+(n+(p.plus||0)+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
 /* words that still mentioned the membership */
 (function(){const Z={"call.gateS":"免费体验已用完。继续通话按分钟收费。","mem.t.plus":"标准","mem.t.free":"标准","mem.d.plus":"每个故事都有","mem.l3S":"他们之间的事也会记住",
   "pay.what":"没有会员，用多少花多少。钻石永远买不到角色的感情。","vp.unl":"按次使用","vp.plus":"语音按次使用","u.plus":"本月充值","lk.vip":"用钻石解锁","lk.vipP":"充值 $0.99 起",
