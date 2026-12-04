@@ -1384,6 +1384,44 @@ const LANGS=[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국�
   SV.reset = function () { SV.n = 0; SV.ms = 0; SV.max = 0; SV.byCaller = {}; SV.slow = []; SV.unchanged = 0; SV.checked = 0; SV.uniq = [] };
 
   window.SAVE = SV;
+
+  /* ===== 2026-12-04 合并写入（save268）=====
+     老板：网页版很多人反映卡，专业版打不开，充值点了半天才弹窗，有时整页「崩溃啦」。
+     查到：诊断记录里本地存档 miru_v2 有 1.37MB，而 save() 每次都把整个存档 JSON.stringify 再同步写进 localStorage，
+     全仓 397 个调用点，一次操作里能连写几十上百次（量到过 288 次 / 60ms）—— 存档越大的老用户越卡，严重时页面直接卡死。
+     ⇒ save() 只记「要存」，同一轮操作里的多次保存合并成一次真正的写入（下一个任务里写；距上次写不到 300ms 就等到 300ms）。
+       不丢数据：页面隐藏 / 关闭 / 刷新前立刻写；有人直接读 miru_v2 时先把没写的写掉；有人直接写 / 删 miru_v2（比如云端恢复）
+       时作废还没写的那次，不会用旧存档覆盖。内存里的 S 一直是最新的，读 S 不受影响。 */
+  (function () {
+    const KEY = "miru_v2", GAP = 300;
+    const measured = SV.go;
+    let pend = null, tm = 0, last = 0, busy = false;
+    function flush() {
+      if (tm) { clearTimeout(tm); tm = 0; }
+      if (!pend || busy) return;
+      const r = pend; pend = null; busy = true;
+      try { measured(r); } catch (_) {} finally { busy = false; last = Date.now(); }
+    }
+    SV.go = function (raw) {
+      pend = raw;
+      if (!tm) tm = setTimeout(flush, Math.max(0, GAP - (Date.now() - last)));
+    };
+    SV.flush = flush;
+    SV.pending = () => !!pend;
+    try {
+      const P = Storage.prototype, GI = P.getItem, SI = P.setItem, RI = P.removeItem, CL = P.clear;
+      P.getItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) flush(); return GI.apply(this, arguments); };
+      P.setItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return SI.apply(this, arguments); };
+      P.removeItem = function (k) { if (pend && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return RI.apply(this, arguments); };
+      P.clear = function () { if (this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return CL.apply(this, arguments); };
+    } catch (_) {}
+    try {
+      addEventListener("pagehide", flush, true);
+      addEventListener("beforeunload", flush, true);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }, true);
+      addEventListener("freeze", flush, true);
+    } catch (_) {}
+  })();
   window.__save = function (detail) {
     const top = Object.entries(SV.byCaller).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([k, v]) => ({ 调用点: k, 抽样次数: v }));
@@ -21705,7 +21743,10 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
     } catch (e) {
       const m = String((e && e.name) || "") + " " + String((e && e.message) || e);
       try { if (typeof track === "function") track("play_fail", { sku: sku, m: m.slice(0, 180), dgs: "getDigitalGoodsService" in window }); } catch (e0) { console.debug("[play]", e0); }
-      if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
+      /* 2026-12-04 用户视频：点了礼包，Google 付款页一闪就没了（RESULT_CANCELED），弹窗还挡着回不去。
+         ⇒ 收起充值弹窗回到原来的页面；Google 自己关掉付款页时说清楚可能的原因（不是玩家点的取消）。 */
+      if (/RESULT_CANCELED/.test(m)) { try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "Google Play 没有完成这笔付款，没有扣费。请确认手机上的 Play 商店已登录、付款方式可用，稍后再试" : "Google Play didn't complete the payment — you weren't charged. Check that the Play Store is signed in with a working payment method, then try again", 6000); }
+      else if (/AbortError|cancel/i.test(m)) { /* 玩家自己取消，或 Google 的付款窗口被关掉 */ try { if (typeof closeSheet === "function") closeSheet(); } catch (_) {} toast(zh() ? "付款已取消，没有扣费" : "Payment cancelled — you weren't charged"); }
       else if (/show-timeout/.test(m)) toast(zh() ? "Google Play 付款窗口没有打开。请确认 App 是从 Google Play 商店安装的、Play 商店已登录，然后重新打开 App 再试" : "Google Play checkout didn't open. Make sure the app was installed from Google Play and you're signed in to the Play Store, then reopen the app and try again", 6000);
       else if (/no-dgs/.test(m)) toast(zh() ? "请从 Google Play 安装的 MIRU App 里充值" : "Please top up in the MIRU app installed from Google Play");
       else { console.warn("[play] buy", e); toast(zh() ? "这次没有付款成功，没有扣费。请确认手机上的 Google Play 商店已登录、可以正常付款后再试" : "The purchase didn't go through — you weren't charged. Check that Google Play is signed in and can take payments, then try again"); }
@@ -29702,11 +29743,13 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
 (function () {
   "use strict";
   window.openStudioPro = function () {
-    if (document.getElementById("prox")) return;
+    if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
+    /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
+    try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
     d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0e0b14";
     d.innerHTML = '<iframe title="MIRU Studio Pro" src="/web/dist/index.html?v=' + Date.now() + '#pro" style="border:0;width:100%;height:100%"></iframe>';
-    document.body.appendChild(d);
+    (window.__bc||function(){})("orig:append"); document.body.appendChild(d); (window.__bc||function(){})("orig:appended");
   };
   /* Studio Pro 在同源 iframe 里通过 parent 读钻石和游戏库：S / MG100 是脚本级常量，不在 window 上，这里挂个只读入口 */
   try { if (!("S" in window)) Object.defineProperty(window, "S", { get: () => S, configurable: true }); if (!("MG100" in window)) Object.defineProperty(window, "MG100", { get: () => MG100, configurable: true }); } catch (_) {}
@@ -36244,7 +36287,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const O = window.openStudioPro;
   const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
   window.openStudioPro = function () {
-    const r = O.apply(this, arguments);
+    (window.__bc||function(){})("p205:start"); const r = O.apply(this, arguments); (window.__bc||function(){})("p205:orig-done");
     try {
       const d = document.getElementById("prox"); if (!d || d.querySelector(".pro205")) return r;
       const f = d.querySelector("iframe"); if (f) { f.style.position = "relative"; f.style.zIndex = "1"; }
@@ -37325,17 +37368,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const wrapped = async function () {
       const args = arguments, self = this;
       try {
-        const db = proDB(); let ch = fillAll(db);
+        (window.__bc||function(){})("imp:start"); const db = proDB(); (window.__bc||function(){})("imp:db", { n: (db.projects || []).length, len: (lsG("miru_pro_v1") || "").length }); let ch = fillAll(db); (window.__bc||function(){})("imp:fill", { ch });
         const want = lsG("miru_pro_open"), p = want && (db.projects || []).find(x => x && x.id === want);
         if (p && p.cloudId && !named(p) && !p._pack221) {
-          p._pack221 = 1; ch++;
+          p._pack221 = 1; ch++; (window.__bc||function(){})("imp:cloud", { id: p.cloudId });
           const r = await Promise.race([capi("/works?id=" + encodeURIComponent(p.cloudId)), new Promise(res => setTimeout(() => res(null), 3500))]);
           const pk = r && r.ok && r.j && r.j.pack;
-          if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; }
+          (window.__bc||function(){})("imp:pack", { ok: !!pk, len: pk && pk.script ? pk.script.length : 0 }); if (pk && pk.script) { const cast = castFromText(pk.script, pk.characters || []); if (cast.length) p.cast = cast; } (window.__bc||function(){})("imp:cast");
         }
-        if (ch) saveDB(db);
+        if (ch) saveDB(db); (window.__bc||function(){})("imp:saved");
       } catch (_) {}
-      return O.apply(self, args);
+      (window.__bc||function(){})("imp:call"); const rr = O.apply(self, args); (window.__bc||function(){})("imp:done"); return rr;
     };
     window.openStudioPro = wrapped;
     try { openStudioPro = wrapped; } catch (_) {}
@@ -42205,6 +42248,100 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try { capi("/events", { json: { events: [{ name: "prodiag", props: rep }] } }); } catch (_) {}
     }, 25000);
   }, 8000);
+})();
+
+
+/* ===== 2026-12-04 返回键关闭弹窗（back268）=====
+   用户反馈（安卓 App）：充值弹窗打开后付款失败，按返回键退不出来 / 直接退出了 App。
+   ⇒ 打开任何底部弹窗时记一条浏览历史，按手机返回键（或浏览器后退）先关掉弹窗，而不是离开页面。 */
+(function () {
+  "use strict";
+  if (typeof sheet !== "function" || typeof closeSheet !== "function") return;
+  const S0 = sheet, C0 = closeSheet;
+  let pushed = false, inner = false, skip = 0;
+  try {
+    sheet = function () {
+      inner = true; let r; try { r = S0.apply(this, arguments); } finally { inner = false; }
+      if (!pushed && document.querySelector(".sheet")) { try { history.pushState(Object.assign({}, history.state || {}, { sh268: 1 }), ""); pushed = true; } catch (_) {} }
+      return r;
+    };
+    closeSheet = function () {
+      const r = C0.apply(this, arguments);
+      if (!inner && pushed && !document.querySelector(".sheet")) { pushed = false; try { if (history.state && history.state.sh268) { skip++; history.back(); } } catch (_) {} }
+      return r;
+    };
+    window.sheet = sheet; window.closeSheet = closeSheet;
+  } catch (_) { return; }
+  window.addEventListener("popstate", () => {
+    if (skip) { skip--; return; }
+    if (pushed) { pushed = false; if (document.querySelector(".sheet")) { try { C0(); } catch (_) {} } }
+  });
+})();
+
+
+/* ===== 2026-12-04 专业版卡死定位（prodiag=3）：URL 带 ?prodiag=3 时，点专业版的每一步都用 sendBeacon 报给服务器
+   （主线程卡死前已经交给浏览器网络进程，卡死后也能送到），再加每 0.5 秒一次心跳，看最后停在哪一步。 */
+(function () {
+  "use strict";
+  let on = false; try { if (/[?&]prodiag=3/.test(location.search)) sessionStorage.setItem("pd3", "1"); on = sessionStorage.getItem("pd3") === "1"; } catch (_) {}
+  if (!on) return;
+  const sid = Math.random().toString(36).slice(2, 8); let n = 0; const t0 = Date.now();
+  window.__bc = function (step, extra) { try { const b = JSON.stringify({ events: [{ name: "prodiag", props: Object.assign({ pd3: 1, sid, n: ++n, step, ms: Date.now() - t0 }, extra || {}) }] }); navigator.sendBeacon("/api/events", new Blob([b], { type: "application/json" })); } catch (_) {} };
+  window.__bc("boot");
+  let hb = 0; window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-cz261t]")) { window.__bc("click", { txt: (t.closest("[data-cz261t]").textContent || "").slice(0, 20) }); if (!hb) hb = setInterval(() => window.__bc("hb"), 500); setTimeout(() => { clearInterval(hb); }, 30000); } }, true);
+})();
+
+/* ===== 2026-12-04 电脑上专业版在新标签页打开（pro268）=====
+   在老板电脑（Tabbit 浏览器）上复现：在 MIRU 里点「专业版」，编辑器嵌在主站页面里时整页卡死（内存涨到 1.2GB，最后崩溃）；
+   同一个编辑器单独打开（/web/dist/index.html）完全正常。⇒ 电脑网页版（不是安卓 App、屏幕够宽）点专业版时，
+   在点击的那一刻先开一个新标签页，后面的准备工作做完再把编辑器装进去；编辑器通过 window.opener 继续用主站的钻石、AI、曲库。
+   浏览器拦了新标签页就照旧嵌在页面里打开。 */
+(function () {
+  "use strict";
+  const desk = () => { try { return !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad/i.test(navigator.userAgent); } catch (_) { return false; } };
+  const wrapNow = () => {
+    const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
+    const W = function () {
+      (window.__bc||function(){})("w:start", { desk: desk() });
+      if (desk() && !document.getElementById("prox")) { try { const w = window.open("", "miru_pro"); if (w) { try { w.document.title = "MIRU Studio Pro"; w.document.body.style.cssText = "background:#0e0b14;color:#fff;font:15px system-ui;display:grid;place-items:center;height:100vh;margin:0"; w.document.body.textContent = (typeof CL === "function" && CL() === "zh") ? "正在打开专业版…" : "Opening Studio Pro…"; } catch (_) {} window.__proWin = w; } } catch (_) {} }
+      (window.__bc||function(){})("w:opened", { win: !!window.__proWin }); return O.apply(this, arguments);
+    };
+    W.__pro268 = 1; window.openStudioPro = W; try { openStudioPro = W; } catch (_) {}
+  };
+  wrapNow(); setTimeout(wrapNow, 0);
+})();
+
+
+/* ===== 2026-12-04 支付宝充值（ap268 · 一人付）=====
+   网页版充值选付款方式时多一个「支付宝」：服务器向一人付要支付宝购买入口，新标签页打开，用户在支付宝里选钻石套餐付款；
+   付完回来（或在原页面等着）每 6 秒问一次服务器，服务器查支付宝积分余额、核销、加钻，到账就提示。1 积分 = 1 钻石。
+   只在网页版显示（Google Play 渠道包不能用其它付款方式）；服务器没配好一人付凭证时不显示。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
+  let on = null, poll = null;
+  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { on = false; } return on; }
+  const allowed = () => { try { return !(window.MIRU_TWA && window.MIRU_STORE !== "web"); } catch (_) { return true; } };
+  async function wallet() { try { const r = await capi("/wallet"); if (r && r.ok && typeof r.j.gems === "number") { S.keys = r.j.gems; try { const c = cloudInfo(); c.known = r.j.gems; } catch (_) {} save(); if (typeof keysChip === "function") keysChip(); return r.j.gems; } } catch (_) {} return null; }
+  async function syncOnce() { try { const r = await capi("/alipay", { json: { op: "sync" } }); if (r && r.ok && r.j.added > 0) { const g = await wallet(); toast(T("支付宝充值到账 +" + r.j.added + " 💎", "Alipay top-up: +" + r.j.added + " 💎") + (g != null ? T("，现在有 ", " · now ") + g : "")); return true; } } catch (_) {} return false; }
+  function watch() { if (poll) clearInterval(poll); let n = 0; poll = setInterval(async () => { n++; if ((await syncOnce()) || n > 100) { clearInterval(poll); poll = null; } }, 6000); }
+  async function pay() {
+    const c = typeof cloudInfo === "function" ? cloudInfo() : {};
+    if (!c.token) { toast(T("请先登录账号再充值", "Please sign in to top up")); return; }
+    let w = null; try { w = window.open("", "_blank"); } catch (_) {}
+    toast(T("正在打开支付宝…", "Opening Alipay…"));
+    const r = await capi("/alipay", { json: { op: "create" } });
+    if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
+    try { track && track("ap_open", {}); } catch (_) {}
+    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+  }
+  /* 付款方式弹窗里插入「支付宝」 */
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
+  try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
+  window.AP268 = { pay, syncOnce };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */

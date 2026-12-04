@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="3f7cee693998 2026-12-04T06:37Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="5f4dd29f861d 2026-12-04T06:56Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -3029,6 +3029,44 @@ const LANGS=[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국�
   SV.reset = function () { SV.n = 0; SV.ms = 0; SV.max = 0; SV.byCaller = {}; SV.slow = []; SV.unchanged = 0; SV.checked = 0; SV.uniq = [] };
 
   window.SAVE = SV;
+
+  /* ===== 2026-12-04 合并写入（save268）=====
+     老板：网页版很多人反映卡，专业版打不开，充值点了半天才弹窗，有时整页「崩溃啦」。
+     查到：诊断记录里本地存档 miru_v2 有 1.37MB，而 save() 每次都把整个存档 JSON.stringify 再同步写进 localStorage，
+     全仓 397 个调用点，一次操作里能连写几十上百次（量到过 288 次 / 60ms）—— 存档越大的老用户越卡，严重时页面直接卡死。
+     ⇒ save() 只记「要存」，同一轮操作里的多次保存合并成一次真正的写入（下一个任务里写；距上次写不到 300ms 就等到 300ms）。
+       不丢数据：页面隐藏 / 关闭 / 刷新前立刻写；有人直接读 miru_v2 时先把没写的写掉；有人直接写 / 删 miru_v2（比如云端恢复）
+       时作废还没写的那次，不会用旧存档覆盖。内存里的 S 一直是最新的，读 S 不受影响。 */
+  (function () {
+    const KEY = "miru_v2", GAP = 300;
+    const measured = SV.go;
+    let pend = null, tm = 0, last = 0, busy = false;
+    function flush() {
+      if (tm) { clearTimeout(tm); tm = 0; }
+      if (!pend || busy) return;
+      const r = pend; pend = null; busy = true;
+      try { measured(r); } catch (_) {} finally { busy = false; last = Date.now(); }
+    }
+    SV.go = function (raw) {
+      pend = raw;
+      if (!tm) tm = setTimeout(flush, Math.max(0, GAP - (Date.now() - last)));
+    };
+    SV.flush = flush;
+    SV.pending = () => !!pend;
+    try {
+      const P = Storage.prototype, GI = P.getItem, SI = P.setItem, RI = P.removeItem, CL = P.clear;
+      P.getItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) flush(); return GI.apply(this, arguments); };
+      P.setItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return SI.apply(this, arguments); };
+      P.removeItem = function (k) { if (pend && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return RI.apply(this, arguments); };
+      P.clear = function () { if (this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return CL.apply(this, arguments); };
+    } catch (_) {}
+    try {
+      addEventListener("pagehide", flush, true);
+      addEventListener("beforeunload", flush, true);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }, true);
+      addEventListener("freeze", flush, true);
+    } catch (_) {}
+  })();
   window.__save = function (detail) {
     const top = Object.entries(SV.byCaller).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([k, v]) => ({ 调用点: k, 抽样次数: v }));
