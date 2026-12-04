@@ -1,6 +1,6 @@
 const crypto=require('node:crypto');
-/* 2026-12-05 老板定：首充翻倍只给最小的两档（$0.99 / $2.99），大包不再翻倍 */
-const BASE={gems_5:5,gems_16:15};
+/* 2026-12-05 老板：首充还是每一档都翻倍（撤回「只给最小两档」） */
+const BASE={gems_5:5,gems_16:15,gems_28:25,gems_60:50,gems_125:100,gems_330:250,gems_700:500};
 const INSTALL=`CREATE OR REPLACE FUNCTION miru_wallet_write(p_uid text,b jsonb)
 RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE
