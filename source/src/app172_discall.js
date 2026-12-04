@@ -5806,7 +5806,7 @@
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
     let box = document.getElementById("g246");
     if (!box) { box = document.createElement("div"); box.id = "g246"; (document.querySelector("#dev") || document.body).appendChild(box); }
-    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title=" + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
+    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
     FRAME = document.createElement("iframe");
     /* 2026-12-04 老板：模拟器里没有文游模式 —— 游戏界面在独立的沙盒页面里，聊天页的设置传不进去 ⇒ 顶栏加 📜/💬，和聊天页共用同一个开关，加载后告诉游戏页 */
     FRAME.addEventListener("load", () => { try { FRAME.contentWindow.postMessage({ g246wy: wyOn() }, "*"); } catch (_) {} });
