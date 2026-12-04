@@ -5412,12 +5412,12 @@ function epLockSheet(w,n){const left=wufLeft(w,n),e=eps(w)[n-1];
   (left===null?'<button class="btn btn-g btn-block" style="margin-top:10px" data-epwait="'+w+'|'+n+'">⏳ '+t("pay.wait",{h:WUF_H})+'</button>':'<div class="wufbox">⏳ '+t("pay.waiting",{t:fmtLeft(left)})+'</div>')+
   '<button class="plusc mini" data-paysheet="1"><b>MIRU+</b><span>'+t("pay.plusLine")+'</span><em>'+t("pay.trial")+'</em></button>')}
 /* daily check-in — 7-day streak, resets if you miss a day */
-const CI=[1,1,2,2,3,3,5];
+const CI=[1,1,1,1,1,1,4];   /* 2026-12-05 老板：每天 1 💎，连签第 7 天额外 +3 💎（第 7 天共 4 💎），断签从第 1 天重来 */
 function ciState(){S.ci=S.ci||{d:"",n:0};const d=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);return {done:S.ci.d===d,next:S.ci.d===d?S.ci.n:(S.ci.d===y?S.ci.n%7:0)}}
 function checkIn(){const st=ciState();if(st.done)return;const r=CI[st.next]+(S.plus?2:0);S.ci={d:today(),n:st.next+1};S.keys+=r;save();toast("+"+r+" 💎 · "+t("pay.ciDone"));
  const b=$(".cibar");if(b)b.outerHTML=ciHTML();const k=$(".topbar .chip.num");if(k)k.textContent="💎 "+S.keys+(S.plus?" · MIRU+":"")}
 function ciHTML(){const st=ciState();return '<div class="cibar"><div class="row"><b class="grow">'+t("pay.ciH")+'</b><span class="xs faint">'+t("pay.ciS")+'</span></div><div class="cidays">'+CI.map((r,i)=>{const got=st.done?i<st.next:i<st.next,cur=!st.done&&i===st.next;
-  return '<div class="cid'+(got?" got":"")+(cur?" cur":"")+'"><small>D'+(i+1)+'</small><b>'+(got?"✓":"💎"+(r+(S.plus?2:0)))+'</b></div>'}).join("")+'</div>'+(st.done?'<p class="xs faint" style="text-align:center;margin-top:8px">'+t("pay.ciTomorrow")+'</p>':'<button class="btn btn-p btn-block btn-sm" style="margin-top:10px" data-ci="1">'+t("pay.ciBtn")+'</button>')+'</div>'}
+  return '<div class="cid'+(got?" got":"")+(cur?" cur":"")+'"><small>D'+(i+1)+'</small><b>'+(got?"✓":"💎"+(r+(S.plus?2:0)))+'</b>'+(i===6&&!got?'<small style="color:var(--gold)">🎁+3</small>':'')+'</div>'}).join("")+'</div>'+(st.done?'<p class="xs faint" style="text-align:center;margin-top:8px">'+t("pay.ciTomorrow")+'</p>':'<button class="btn btn-p btn-block btn-sm" style="margin-top:10px" data-ci="1">'+t("pay.ciBtn")+'</button>')+'</div>'}
 function maybeCheckInPrompt(){try{if(!S.ob)return;const st=ciState();if(st.done||S.ciPrompt===today())return;S.ciPrompt=today();save();setTimeout(()=>{if(!$(".sheet"))sheet('<h2>'+t("pay.ciWelcome")+'</h2>'+ciHTML())},900)}catch(_){}}
 function paySheet(why){const head=why?t("pay.why."+why):t("pay.h"),sel=S.planSel||"year";
  sheet('<div class="row"><div class="grow"><div class="eyebrow" style="color:var(--gold)">MIRU+</div><h2 style="margin-top:4px">'+head+'</h2></div><span class="chip num">💎 '+S.keys+'</span></div>'+(why?adBtn("gem","",t("ad.gem")):"")+
@@ -15152,7 +15152,8 @@ setTimeout(()=>{try{Object.values(S.threads||{}).forEach(th=>(th.msgs||[]).forEa
    · Recharge from $0.99; bigger packs add more bonus diamonds (+0% → +40%). First purchase still doubles the base diamonds.
    · What used to be member-only quality is now everyone's baseline: 32K memory (60 lines of transcript, 40 key moments,
      cross-story memories). Deep memory (128K) for one story stays a 💎 purchase. */
-const PACKS84=[{usd:"0.99",gems:5,bonus:0},{usd:"2.99",gems:15,bonus:1},{usd:"4.99",gems:25,bonus:3},{usd:"9.99",gems:50,bonus:10,best:1},{usd:"19.99",gems:100,bonus:25},{usd:"49.99",gems:250,bonus:80},{usd:"99.99",gems:500,bonus:200}];
+/* 2026-12-05 老板：成本低，每档多送一点 —— plus 是加赠（服务器 config.skus 里的到账数同步加了），n=gems+bonus 仍对应商品 ID gems_n */
+const PACKS84=[{usd:"0.99",gems:5,bonus:0,plus:1},{usd:"2.99",gems:15,bonus:1,plus:2},{usd:"4.99",gems:25,bonus:3,plus:4},{usd:"9.99",gems:50,bonus:10,plus:10,best:1},{usd:"19.99",gems:100,bonus:25,plus:25},{usd:"49.99",gems:250,bonus:80,plus:70},{usd:"99.99",gems:500,bonus:200,plus:200}];
 function noSub84(){try{if(typeof S==="object"&&S){S.plus=false;S.plusMax=false}}catch(_){}}
 noSub84();
 const _save84=save;save=function(){noSub84();return _save84.apply(this,arguments)};
@@ -15164,10 +15165,10 @@ transcript=(function(orig){return function(th){const p=S.plus;S.plus=true;try{re
 paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh";const first=!S.firstBuy;
  sheet('<div class="row"><div class="grow"><div class="eyebrow" style="color:var(--gold)">💎 '+(zh?"充值":"TOP UP")+'</div><h2 style="margin-top:4px">'+head+'</h2></div><span class="chip num">💎 '+S.keys+'</span></div>'+
   (why&&typeof adBtn==="function"?adBtn("gem","",t("ad.gem")):"")+
-  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=p.bonus?Math.round(p.bonus/p.gems*100):0;
+  '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=Math.round((p.bonus+(p.plus||0))/p.gems*100);
    return '<button class="pack'+(p.best?" best":"")+'" data-buy="'+n+'">'+(p.best?'<i>'+t("pay.best")+'</i>':pct?'<i>+'+pct+'%</i>':'')+
-    '<b>💎 '+n+'</b>'+(p.bonus?'<small>'+p.gems+' + '+p.bonus+(zh?' 赠送':' bonus')+'</small>':'<small>'+(zh?'最低充值':'smallest pack')+'</small>')+
-    (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
+    '<b>💎 '+(n+(p.plus||0))+'</b>'+'<small>'+p.gems*(window.GX273||1)+' + '+(window.GX273||1)*(p.bonus+(p.plus||0))+(zh?' 赠送':' bonus')+'</small>'+
+    (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems*(window.GX273||1)+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
   (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：基础钻石翻倍":"First top-up: base diamonds doubled")+'</p>':'')+
   (typeof ciHTML==="function"?ciHTML():"")+
   '<p class="xs faint" style="margin-top:10px;line-height:1.55">'+(zh?"没有会员，用多少花多少：AI 图片 💎"+PRICES.img+" · 通话 💎"+PRICES.callMin+"/分钟 · 视频 💎"+PRICES.video+" · 前 3 集免费，之后每集 💎"+PRICES.ep+"（或等 23 小时免费解锁一集）。钻石永远买不到角色的感情。":
@@ -15176,7 +15177,7 @@ paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh
 document.addEventListener("click",e=>{const x=e.target.closest(".packs84 [data-buy]");if(!x)return;e.stopImmediatePropagation();
  const n=+x.dataset.buy,p=PACKS84.find(q=>q.gems+q.bonus===n);if(!p)return;const extra=S.firstBuy?0:p.gems;S.firstBuy=true;
  if(typeof CL0!=="undefined"&&CL0.on&&typeof PENDING_SKU!=="undefined")PENDING_SKU="gems_"+n;
- S.keys+=n+extra;save();closeSheet();toast("+"+(n+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
+ S.keys+=n+(p.plus||0)+extra;save();closeSheet();toast("+"+(n+(p.plus||0)+extra)+" 💎"+(extra?" · "+t("pay.doubled"):""));if(typeof refreshAfterPay==="function")refreshAfterPay()},true);
 /* words that still mentioned the membership */
 (function(){const Z={"call.gateS":"免费体验已用完。继续通话按分钟收费。","mem.t.plus":"标准","mem.t.free":"标准","mem.d.plus":"每个故事都有","mem.l3S":"他们之间的事也会记住",
   "pay.what":"没有会员，用多少花多少。钻石永远买不到角色的感情。","vp.unl":"按次使用","vp.plus":"语音按次使用","u.plus":"本月充值","lk.vip":"用钻石解锁","lk.vipP":"充值 $0.99 起",
@@ -34517,7 +34518,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.SIM184 = SIM;
 
   /* ---------- 每天免费轮数 ---------- */
-  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  function cnt() { if (!S.sim184 || S.sim184.d !== "once") S.sim184 = { d: "once", n: (S.sim184 && S.sim184.n) || 0, paid: 0 }; return S.sim184; }   /* 2026-12-05 老板：免费 30 轮是一次性的，不是每天 */
   const freeLeft = () => Math.max(0, FREE - cnt().n);
 
   /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
@@ -34647,7 +34648,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         if (c.n > FREE) {
           const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
           if (blk >= c.paid) {
-            if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费用完了，之后每 10 轮 1 💎", "Today's " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
+            if (c.n === FREE + 1) { try { toast(LZ(FREE + " 轮免费体验用完了，之后每 10 轮 1 💎", "Your " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
             let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
             if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
             c.paid = blk + 1;
@@ -34679,7 +34680,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
       '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
       (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
-      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费，之后每 10 轮 1 💎", "First " + FREE + " turns free daily, then 1 💎 per 10 turns") + '</small></div>';
+      '<small class="xs faint">' + LZ("前 " + FREE + " 轮免费体验，之后每 10 轮 1 💎", "First " + FREE + " turns free, then 1 💎 per 10 turns") + '</small></div>';
     const st = sh.querySelector(".sheet-card .stack");
     if (st) st.insertAdjacentHTML("afterend", html);
     else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
@@ -38057,6 +38058,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* 2026-12-02 老板：这些标签很不美国 → 换成美区发现页同一套英文标签（值存英文，和发现页分类、搜索一致；中文界面显示中文名） */
   const TAGS = [["Simulator", "模拟器"], ["Romance", "恋爱"], ["Romantasy", "奇幻恋爱"], ["Dark Romance", "暗黑恋爱"], ["Mafia", "黑帮"], ["Billionaire", "亿万富豪"], ["Vampires", "吸血鬼"], ["Werewolves", "狼人"], ["Fae", "精灵"], ["Dragons", "巨龙"], ["Royal Court", "王室"], ["Campus", "校园"], ["Hockey", "冰球"], ["Celebrity", "明星"], ["Workplace", "职场"], ["Enemies to Lovers", "宿敌变恋人"], ["Second Chance", "破镜重圆"], ["Fake Dating", "假戏真做"], ["Arranged Marriage", "联姻"], ["Slow Burn", "慢热"], ["Forbidden", "禁忌之恋"], ["Love Triangle", "三角恋"], ["Reverse Harem", "逆后宫"], ["Bodyguard", "保镖"], ["Possessive", "占有欲"], ["Revenge", "复仇"], ["Hidden Identity", "隐藏身份"], ["Romantic Suspense", "悬疑恋爱"], ["Survival", "生存"], ["Apocalypse", "末日"], ["Sci-Fi", "科幻"], ["Life Sim", "人生模拟"], ["MM Romance", "男男"], ["WLW", "女女"]];
   const TABS = () => { const P0 = getP(CUR); if (P0 && P0.kind === "game") return [["intro", T("介绍", "Intro")], ["set", T("设定", "Setup")], ["open", T("开场", "Opening")], ["look", T("美化", "Style")], ["pub", T("发布", "Publish")]]; return TABS0(); };
+  /* 2026-12-05 老板：模拟器也要能像剧本创作那样加背景音乐 —— 和剧本用同一个曲库（BGM100），玩家进入游戏后自动循环播放，右上角 🎵 可以关 */
+  const bgmHTML = P => { let L = []; try { L = typeof BGM100 !== "undefined" ? BGM100 : []; } catch (_) {} return '<h3>🎵 ' + T("背景音乐", "Background music") + '</h3><p class="tip">' + T("玩家进入后自动循环播放，右上角 🎵 可以关掉。和剧本创作用的是同一个曲库。", "Loops while playing; players can mute it with 🎵. Same library as the script studio.") + '</p><div class="row" style="gap:8px;align-items:center;margin-bottom:14px"><select data-k="bgm" style="flex:1;min-width:0"><option value="">' + T("不放音乐", "No music") + "</option>" + L.map(m => '<option value="' + E(m.id) + '"' + (P.bgm === m.id ? " selected" : "") + ">" + E(T(m.zh, m.en)) + "</option>").join("") + '</select><button class="b sm" data-ssbgmt="1">▶ ' + T("试听", "Preview") + "</button></div>"; };
   const TABS0 = () => [["intro", T("① 介绍", "① Intro")], ["world", T("② 世界", "② World")], ["player", T("③ 玩家", "③ Player")], ["chars", T("④ 角色", "④ Characters")], ["events", T("⑤ 事件", "⑤ Events")], ["open", T("⑥ 开场", "⑥ Opening")], ["game", T("⑦ 🖼 美化", "⑦ 🖼 Style")], ["pub", T("⑧ 发布", "⑧ Publish")]];
   const inp = (k, v, ph, type) => '<input type="' + (type || "text") + '" data-k="' + k + '" value="' + E(v == null ? "" : v) + '" placeholder="' + E(ph || "") + '">';
   const ta = (k, v, ph, rows) => '<textarea data-k="' + k + '" rows="' + (rows || 3) + '" placeholder="' + E(ph || "") + '">' + E(v || "") + "</textarea>";
@@ -38125,7 +38128,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + (P.opts || []).map((o, i) => '<div class="row">' + inp("opts." + i + ".cmd", o.cmd, T("风格，例如：冒险", "Style")) + inp("opts." + i + ".ex", o.ex, T("示例，例如：(拔剑) 让开", "Example")) + del("opts." + i) + "</div>").join("") + ((P.opts || []).length < 5 ? add("opts", T("加一项", "Add")) : "")
       + '<h3>' + T("快捷指令（选填，最多 5 个）", "Shortcuts (optional)") + '</h3><p class="tip">' + T("输入框上方的固定按钮。不填用默认的「剧情加速 / 制造暧昧 / 触发修罗场 / 到新地点 / 推进到结局」。", "Fixed buttons; defaults if empty.") + "</p>"
       + (P.cmds || []).map((c, i) => '<div class="row">' + inp("cmds." + i, c, T("例如：闭关修炼", "e.g. Meditate")) + del("cmds." + i) + "</div>").join("") + ((P.cmds || []).length < 5 ? add("cmds", T("加一个", "Add")) : "");
-    if (t === "game") return (window.GAME249 ? '<p class="tip">' + T("这里上传的场景图会用作聊天背景：对话里的地点出现关键词就自动换图；没写关键词的那张当默认背景。下面的「游戏界面」是可选的进阶玩法。", "Scene images become the chat background (matched by place keyword; one without a keyword is the default).") + "</p>" + GAME249.scenesHTML(P) + (P.game && P.game.on && P.game.std && !P.game.html ? GAME249.themeHTML(P) : "") : "") + (window.ENGINE246 ? window.ENGINE246.editorHTML(P) : "");
+    if (t === "game") return bgmHTML(P) + (window.GAME249 ? '<p class="tip">' + T("这里上传的场景图会用作聊天背景：对话里的地点出现关键词就自动换图；没写关键词的那张当默认背景。下面的「游戏界面」是可选的进阶玩法。", "Scene images become the chat background (matched by place keyword; one without a keyword is the default).") + "</p>" + GAME249.scenesHTML(P) + (P.game && P.game.on && P.game.std && !P.game.html ? GAME249.themeHTML(P) : "") : "") + (window.ENGINE246 ? window.ENGINE246.editorHTML(P) : "");
     if (t === "pub") { const q = qa(P); return '<h3>' + T("发布前检查", "Checklist") + '</h3><ul class="qa">' + q.map((x, i) => { const soft = !x[0] && (i === 5 || (P.priv && (i === 1 || i === 2))); return '<li class="' + (x[0] ? "ok" : soft ? "warn" : "bad") + '">' + (x[0] ? "✓ " : soft ? "⚠ " : "⛔ ") + E(x[1]) + (soft && i !== 5 ? T("（私密发布可以先不写，公开时需要）", " (needed only for public)") : "") + "</li>"; }).join("") + "</ul>"
       + '<h3>' + T("可见性", "Visibility") + "</h3>" + chk("priv", P.priv, T("🔒 仅自己可见（先自己测试；取消勾选再发布一次就公开，公开前会做内容审核）", "🔒 Only me (test first)"))
       + '<div class="row" style="margin-top:14px"><button class="b" data-sstest="1">' + T("▶ 真机试玩", "▶ Test play") + '</button><button class="b p" data-sspub="1">' + (P.cloudId ? T("🌐 更新已发布的模拟器", "🌐 Update") : T("🌐 发布模拟器", "🌐 Publish")) + "</button></div>"
@@ -38219,6 +38222,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (t.closest("[data-ssnew]")) { window.SS240_NEW(KIND); return; }
     if ((x = t.closest("[data-ssopen]"))) { CUR = x.dataset.ssopen; TAB = "intro"; render(); const b0 = document.getElementById("ss240"); if (b0) b0.dataset.pid = CUR; return; }
     if (t.closest("[data-ssback]")) { CUR = null; render(); return; }
+    if (t.closest("[data-ssbgmt]")) { const P0 = getP(CUR); if (!P0 || !P0.bgm) { toastS(T("先在下拉框里选一首", "Pick a track first")); return; } try { if (window.__ssbgm) { bgmStop(); window.__ssbgm = 0; } else { bgmPlay(P0.bgm); window.__ssbgm = 1; setTimeout(() => { if (window.__ssbgm) { try { bgmStop(); } catch (_) {} window.__ssbgm = 0; } }, 20000); } } catch (_) {} return; }
     if ((x = t.closest("[data-sstab]"))) { TAB = x.dataset.sstab; render(); const b = document.querySelector("#ss240 .bd"); if (b) b.scrollTop = 0; return; }
     if (t.closest("[data-ssnext]")) { const ks = TABS().map(a => a[0]); TAB = ks[Math.min(ks.length - 1, ks.indexOf(TAB) + 1)]; render(); const b = document.querySelector("#ss240 .bd"); if (b) b.scrollTop = 0; return; }
     if (t.closest("[data-ssguide]")) { try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">🎲 ' + T("怎么做一个好模拟器", "How to build a simulator") + '</h3><p class="faint" style="line-height:1.7">' + T("1）世界：核心设定写清楚「玩家是谁、能做什么、世界怎么运转」；名词和人物背景放进世界书，按关键词触发。<br>2）玩家：定 3～8 个会变的数值（修为、灵石、心情……），再给几件开局物品。<br>3）角色：每个人写人设（只给 AI 看），共用一套角色属性（好感、戒备、黑化值……）。<br>4）事件：把你最想让玩家遇到的名场面写成「条件 → 剧情」，到了就一定发生。<br>5）开场：开场白 + 建档表单（种族、身份、外貌……），推进选项和快捷指令按你的玩法改。<br>6）先「仅自己可见」发布，真机试玩几轮，满意了再公开。", "...") + '</p></div>'); } catch (_) {} return; }
@@ -38260,7 +38264,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     lines.push("# CHOICE｜" + clean(T("准备好了吗？", "Ready?")), "#### A｜" + clean(T("进入世界", "Enter the world")), "旁白：" + clean(T("世界在你面前展开。", "The world opens before you.")), "#### B｜" + clean(T("先四处看看", "Look around first")), "旁白：" + clean(T("你深吸一口气，打量四周。", "You take a breath and look around.")), "# ·");
     const numAttrs = [].concat(...(P.pgroups || []).map(g => (g.attrs || []).filter(a => a.name && a.type !== "text").map(a => ({ k: String(a.name).slice(0, 8), max: Number(a.max) || 0, v: Number(a.init) || 0, min: Number(a.min) || 0, g: g.name }))));
     const sim = {
-      kind: "sim", v: 240, rules: String(P.core || "").slice(0, 6000),
+      kind: "sim", v: 240, bgm: String(P.bgm || "").slice(0, 60), rules: String(P.core || "").slice(0, 6000),
       lore: (P.lore || []).filter(x => x && x.text && !x.off).slice(0, 80).map(x => ({ keys: x.keys || [], text: String(x.text).slice(0, 600), always: !!x.always })),
       identities: [], events: (P.daily || []).slice(0, 40),
       stats: numAttrs, ptext: [].concat(...(P.pgroups || []).map(g => (g.attrs || []).filter(a => a.name && a.type === "text").map(a => ({ k: a.name, v: a.init || "", g: g.name })))),
@@ -39456,7 +39460,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       "\nCONVERSATION (topic " + topic + "):\n" + hist.map(m => (m.role === "user" ? "PLAYER" : m.role === "system" ? "SYSTEM" : "AI") + ": " + m.content).join("\n") +
       (o.message != null ? "\nPLAYER: " + o.message : "") + (o.instruction ? "\nDIRECTOR NOTE FOR THIS REPLY: " + o.instruction : (o.message == null ? "\nContinue the scene (no new player input)." : "")) +
       "\nWrite the next reply (vivid, in character; the player's own actions are never written for them). Then update the state to reflect what happened." +
-      ((() => { let ln = "mid", pv = "2"; try { ln = localStorage.getItem("miru_len190") || "mid"; pv = localStorage.getItem("miru_pov263") || "2"; } catch (_) {} /* 2026-12-05 老板：模拟器也要像剧本一样有篇幅 / 视角，文游排版 */ return "\nREPLY FORMAT: novel style. Narration in its own short paragraphs (one paragraph per line). Every spoken line on its own line as Name：“line” (Chinese) / Name: \"line\"." + (ln === "long" ? " LENGTH: long and immersive, 5-9 short paragraphs (about 350-600 Chinese characters), weaving narration, small actions and lines." : ln === "short" ? " LENGTH: short, 2-4 brief lines." : " LENGTH: adapt, brief for small talk, 3-6 paragraphs when the plot moves.") + (pv === "1" ? " POV: narration in first person from the main character's own perspective." : pv === "3" ? " POV: narration in third person; call the player by name, never you in narration." : " POV: second person; narration calls the player 你 / you.") + " Include \"options\": 3 short things the player could say or do next, in the player's own voice."; })()) +
+      ((() => { let ln = "mid", pv = "2"; try { ln = localStorage.getItem("miru_len190") || "mid"; pv = localStorage.getItem("miru_pov263") || "2"; } catch (_) {} /* 2026-12-05 老板：模拟器也要像剧本一样有篇幅 / 视角，文游排版 */ return "\nREPLY FORMAT: novel style. Narration in its own short paragraphs (one paragraph per line). Every spoken line on its own line as Name：“line” (Chinese) / Name: \"line\"." + (ln === "long" ? " LENGTH: long and immersive, 5-9 short paragraphs (about 350-600 Chinese characters), weaving narration, small actions and lines." : ln === "short" ? " LENGTH: short, 2-4 brief lines." : " LENGTH: adapt, brief for small talk, 3-6 paragraphs when the plot moves.") + (pv === "1" ? " POV: narration in first person from the main character's own perspective." : pv === "3" ? " POV: narration in third person; call the player by name, never you in narration." : " POV: second person; narration calls the player 你 / you.") + " Include \"options\": 3 short things the player could say or do next, in the player's own voice."; })()) + tweakBlock() +
       "\nReturn ONLY JSON: {\"reply\":\"...\",\"state\":{\"world\":{},\"player\":{\"<group>\":{\"<field>\":<value>}},\"characters\":{\"<name>\":{\"<group>\":{\"<field>\":<value>}}},\"relationships\":[{\"a\":\"<name or player>\",\"b\":\"<name or player>\",\"label\":\"...\"}],\"inventory\":{\"add\":[{\"group\":\"\",\"name\":\"\",\"count\":1,\"description\":\"\"}],\"remove\":[{\"name\":\"\",\"count\":1}]},\"custom\":{},\"newCharacters\":[{\"name\":\"\",\"description\":\"persona, AI-only\",\"intro\":\"short public intro\"}]}} — include only what changed. For player and characters use ONLY the group and field names that already exist in CURRENT GAME STATE, and every value is a plain number or a short text (never an object). Also add a top-level key \"options\":[3 short, different next actions the player could take, written from the player's side, max 18 characters each]. Language: " + (Z() ? "Simplified Chinese" : "English") + ".";
     let r = null; try { r = await ask(prompt, { modelTier: "default", timeout: 60000, maxTokens: 2400 }); } catch (e) { throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again")); }
     const reply = String((r && (r.reply || r.text || r.content)) || "").trim(); if (!reply) throw new Error(T("AI 暂时没有回应，请再试一次", "AI didn't respond — try again"));
@@ -39564,13 +39568,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* 2026-12-03 老板：打开模拟器，后台一直在放八王子的视频 → 游戏打开期间把页面上其它视频全部暂停、静音 */
   let vidT = null;
   function hushVideos() { try { document.querySelectorAll("video").forEach(v => { if (!v.closest("#g246") && !v.paused) { v.dataset.g246p = "1"; v.pause(); } }); } catch (_) {} }
-  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") === "1"; } catch (_) { return false; } };
+  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") !== "0"; } catch (_) { return true; } };   /* 2026-12-05 老板：模拟器默认就用剧本那样的排版（旁白铺底 + 台词卡片） */
   function mount() {
     if (!CTX) return;
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
     let box = document.getElementById("g246");
     if (!box) { box = document.createElement("div"); box.id = "g246"; (document.querySelector("#dev") || document.body).appendChild(box); }
-    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + "</button></div>";
+    box.innerHTML = '<div class="hd"><button data-g246x="1">‹</button><b>' + E(CTX.title || "") + (CTX.preview ? ' <span class="pv">' + T("预览 · 不存档", "Preview · not saved") + "</span>" : "") + '</b><button data-sk263set="1" title="' + T("篇幅与视角", "Length & POV") + '">Aa</button><button data-g246wy="1" title="' + T("文游模式 / 气泡模式", "Novel / bubble mode") + '">' + (wyOn() ? "📜" : "💬") + '</button><button data-g246s="1">' + T("存档", "Saves") + '</button><button data-g246more="1" title="' + T("更多", "More") + '">⋯</button></div><button class="g246immx" data-g246imm="1" title="' + T("退出沉浸", "Exit immersive") + '">⤢</button>';
+    try { const m = (CTX.spec && CTX.spec.bgm) || ""; if (m && typeof bgmPlay === "function") { const on = localStorage.getItem("miru_g246bgm") !== "0"; const hb = document.createElement("button"); hb.setAttribute("data-g246bgm", "1"); hb.title = T("背景音乐", "Music"); hb.textContent = on ? "🎵" : "🔇"; const ref = box.querySelector("[data-sk263set]"); if (ref) ref.parentNode.insertBefore(hb, ref); if (on) bgmPlay(m); } } catch (_) {}   /* 作者选了背景音乐：进游戏自动播 */
     FRAME = document.createElement("iframe");
     /* 2026-12-04 老板：模拟器里没有文游模式 —— 游戏界面在独立的沙盒页面里，聊天页的设置传不进去 ⇒ 顶栏加 📜/💬，和聊天页共用同一个开关，加载后告诉游戏页 */
     FRAME.addEventListener("load", () => { try { FRAME.contentWindow.postMessage({ g246wy: wyOn() }, "*"); } catch (_) {} });
@@ -39594,6 +39599,55 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     }
     mount();
   }
+  /* ---------- 2026-12-05 老板：剧本「…」菜单里的功能接进模拟器：沉浸模式 · 角色档案 · 调整 TA 的性格 · 回退上一轮 · 背景音乐 ---------- */
+  function tweakBlock() { try { const tw = (ctxSession() && ctxSession().tweaks) || {}; const L = Object.keys(tw).filter(n => String(tw[n] || "").trim()); return L.length ? "\nPLAYER-REQUESTED PERSONALITY ADJUSTMENTS (follow them from now on, keep the character recognisable): " + L.map(n => n + ": " + String(tw[n]).slice(0, 300)).join(" | ") : ""; } catch (_) { return ""; } }
+  const flatSt = o => { const out = []; (function walk(x, pre) { Object.keys(x || {}).forEach(k => { const v = x[k]; if (v && typeof v === "object" && !("value" in v) && !("count" in v)) walk(v, k); else out.push((pre && pre !== k ? "" : "") + k + " " + (v && typeof v === "object" ? ("value" in v ? v.value : v.count) : v)); }); })(o, ""); return out; };
+  function moreSheet() {
+    if (!CTX) return; const s = ctxSession(), hasBgm = !!(CTX.spec && CTX.spec.bgm);
+    const row = (k, ic, t, sub) => '<button class="btn btn-g btn-block" style="text-align:left;display:flex;gap:10px;align-items:center" data-g246m="' + k + '"><span style="font-size:20px">' + ic + '</span><span style="flex:1"><b>' + t + '</b><br><small class="faint">' + sub + "</small></span></button>";
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">⋯ ' + T("更多", "More") + "</h3>"
+      + row("imm", "🧘", T("沉浸模式", "Immersive mode"), T("隐藏顶栏，只留故事；点右上角 ⤢ 退出", "Hide the top bar; tap ⤢ to exit"))
+      + row("prof", "👥", T("角色档案", "Character profiles"), T("看看每个人的设定和现在的状态", "Who they are and their current state"))
+      + row("tw", "🎭", T("调整 TA 的性格", "Adjust their personality"), T("告诉 AI 你希望某个角色变成什么样", "Tell the AI how a character should act"))
+      + row("rb", "↩", T("回退上一轮", "Undo last turn"), T("撤回你上一句话和 AI 的回复，数值一起还原", "Take back your last line and the reply"))
+      + (hasBgm ? row("bgm", localStorage.getItem("miru_g246bgm") === "0" ? "🔇" : "🎵", T("背景音乐", "Background music"), T("开 / 关", "On / off")) : "")
+      + "</div>"); } catch (_) {}
+  }
+  function profSheet() {
+    const s = ctxSession(); if (!s) return; const names = Object.keys(s.chars || {});
+    const pic = n => { const c = (CTX.chars || []).find(x => x && x.name === n); return c && (c.portrait || "") || ""; };
+    try { sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">👥 ' + T("角色档案", "Character profiles") + "</h3>" + (names.length ? names.map(n => { const c = s.chars[n] || {}, st = flatSt(c.state || {}).slice(0, 12), p = pic(n); return '<div class="card" style="display:flex;gap:10px">' + (p ? '<img src="' + E(p) + '" alt="" style="width:56px;height:74px;object-fit:cover;border-radius:10px;flex:0 0 56px">' : "") + '<div style="flex:1;min-width:0"><b>' + E(n) + "</b>" + (c.description ? '<p class="faint" style="margin:4px 0 0;font-size:12.5px;line-height:1.55">' + E(String(c.description).slice(0, 260)) + "</p>" : "") + (st.length ? '<p style="margin:6px 0 0;font-size:12px;opacity:.85">' + st.map(E).join(" · ") + "</p>" : "") + (s.tweaks && s.tweaks[n] ? '<p style="margin:6px 0 0;font-size:12px;color:var(--gold)">🎭 ' + E(s.tweaks[n]) + "</p>" : "") + "</div></div>"; }).join("") : '<p class="faint">' + T("还没有角色登场", "No characters yet") + "</p>") + "</div>"); } catch (_) {}
+  }
+  function twSheet() {
+    const s = ctxSession(); if (!s) return; const names = Object.keys(s.chars || {}); if (!names.length) return toastS(T("还没有角色登场", "No characters yet"));
+    s.tweaks = s.tweaks || {};
+    try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">🎭 ' + T("调整 TA 的性格", "Adjust personality") + '</h3><p class="faint" style="margin:0;font-size:12.5px">' + T("比如「对我更温柔一点」「说话再毒舌些」「别那么快原谅我」。从下一轮开始生效，只影响这一局。", "e.g. “gentler with me”, “sharper tongue”. Applies from the next turn, this run only.") + '</p><select id="g246twn">' + names.map(n => '<option value="' + E(n) + '">' + E(n) + "</option>").join("") + '</select><textarea id="g246twt" rows="3" maxlength="300" placeholder="' + E(T("希望 TA 变成什么样…", "How should they act…")) + '">' + E(s.tweaks[names[0]] || "") + '</textarea><button class="btn btn-p btn-block" data-g246tws="1">' + T("保存", "Save") + "</button></div>"); } catch (_) {}
+    const sel = document.getElementById("g246twn"); if (sel) sel.onchange = () => { const ta = document.getElementById("g246twt"); if (ta) ta.value = s.tweaks[sel.value] || ""; };
+  }
+  async function rollbackLast() {
+    const s = ctxSession(); if (!s) return; let last = null;
+    Object.keys(s.msgs || {}).forEach(t => (s.msgs[t] || []).forEach(m => { if (m && m.role === "user" && (!last || (m.at || 0) >= (last.at || 0))) last = m; }));
+    if (!last) return toastS(T("还没有可以回退的对话", "Nothing to undo"));
+    try { await H["chat.rollback"]({ id: last.id }); toastS(T("已回退到你上一句话之前", "Undid the last turn")); mount(); } catch (e) { toastS(T("这一轮回退不了", "Couldn't undo this turn")); }
+  }
+  const imcss = document.createElement("style"); imcss.textContent = "#g246 .g246immx{display:none}#g246.imm .hd{display:none!important}#g246.imm .g246immx{display:block;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font-size:15px;opacity:.6}#g246.imm iframe{height:100%!important}body:has(#g246) .sheet{z-index:130!important}";   /* 存档 / 更多 等弹层原来被游戏界面（z-index 95）挡在下面 */
+  document.head.appendChild(imcss);
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return; let x;
+    if (t.closest("[data-g246more]")) { e.preventDefault(); e.stopPropagation(); moreSheet(); return; }
+    if (t.closest("[data-g246imm]")) { e.preventDefault(); const b = document.getElementById("g246"); if (b) b.classList.remove("imm"); return; }
+    if (t.closest("[data-g246tws]")) { e.preventDefault(); e.stopPropagation(); const s = ctxSession(), n = (document.getElementById("g246twn") || {}).value, v = String((document.getElementById("g246twt") || {}).value || "").trim(); if (s && n) { s.tweaks = s.tweaks || {}; if (v) s.tweaks[n] = v.slice(0, 300); else delete s.tweaks[n]; persist(); } try { closeSheet(); } catch (_) {} toastS(T("好的，下一轮开始按这个演", "Got it — applies from the next turn")); return; }
+    if ((x = t.closest("[data-g246m]"))) {
+      e.preventDefault(); e.stopPropagation(); const k = x.dataset.g246m; try { closeSheet(); } catch (_) {}
+      setTimeout(() => {
+        if (k === "imm") { const b = document.getElementById("g246"); if (b) b.classList.add("imm"); }
+        else if (k === "prof") profSheet();
+        else if (k === "tw") twSheet();
+        else if (k === "rb") rollbackLast();
+        else if (k === "bgm") { const mb = document.querySelector("[data-g246bgm]"); if (mb) mb.click(); }
+      }, 120);
+    }
+  }, true);
   function savesSheet() {
     if (!CTX) return;
     if (CTX.preview) { try { sheet('<div class="stack" style="gap:8px"><h3 style="margin:0">' + T("预览", "Preview") + '</h3><p class="faint">' + T("预览不存档。", "Preview isn't saved.") + '</p><button class="btn btn-p btn-block" data-g246new="1">' + T("重新开始", "Restart") + "</button></div>"); } catch (_) {} return; }
@@ -39603,7 +39657,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest) return; let x;
-    if (t.closest("[data-g246x]")) { e.preventDefault(); const b = document.getElementById("g246"); if (b) b.remove(); FRAME = null; CTX = null; return; }
+    if (t.closest("[data-g246x]")) { e.preventDefault(); const b = document.getElementById("g246"); if (b) b.remove(); if (CTX && CTX.spec && CTX.spec.bgm) { try { bgmStop(); } catch (_) {} } FRAME = null; CTX = null; return; }
+    { const mb = t.closest("[data-g246bgm]"); if (mb) { e.preventDefault(); const on = localStorage.getItem("miru_g246bgm") === "0"; try { localStorage.setItem("miru_g246bgm", on ? "1" : "0"); } catch (_) {} mb.textContent = on ? "🎵" : "🔇"; try { if (on && CTX && CTX.spec && CTX.spec.bgm) bgmPlay(CTX.spec.bgm); else bgmStop(); } catch (_) {} return; } }
     if (t.closest("[data-g246s]")) { e.preventDefault(); savesSheet(); return; }
     { const wb = t.closest("[data-g246wy]"); if (wb) { e.preventDefault(); const on = !wyOn(); try { localStorage.setItem("miru_wy262b", on ? "1" : "0"); } catch (_) {} wb.textContent = on ? "📜" : "💬"; try { document.body.classList.toggle("wy262", on); } catch (_) {} try { FRAME && FRAME.contentWindow.postMessage({ g246wy: on }, "*"); } catch (_) {} toastS(on ? T("📜 文游模式：一轮连成一整段", "Novel mode") : T("💬 气泡模式", "Bubble mode")); return; } }
     if (t.closest("[data-g246new]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} CTX.sess = newSession(CTX); persist(); mount(); return; }
@@ -39831,6 +39886,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       return esc(s).replace(/(“[^”]{0,400}”|「[^」]{0,400}」|&quot;[^&]{1,400}&quot;)/g, "<q>$1</q>").replace(/\*([^*]{1,200})\*/g, "<i>$1</i>").replace(/（([^）]{1,80})）/g, "<i>（$1）</i>").replace(/\(([^)]{1,80})\)/g, "<i>($1)</i>").replace(/【([^】]{1,40})】/g, '<span class="tag">$1</span>');
     }
     function fmt(text) {
+      text = String(text || "").replace(/\s*([^\s：:“”"「」（(，。！？、,.!?]{1,8})[：:]\s*(?=[“「"])/g, "\n$1：").replace(/([”」])[ \t]*(?=[^\s，。！？、,.!?”」])/g, "$1\n");   /* 模型常把台词和旁白挤成一大段 ⇒ 每句台词单独一行，才能排成剧本那样 */
       return String(text || "").split(/\n+/).map(function (l) {
         l = l.trim(); if (!l) return "";
         var m = l.match(/^([^\s：:“"「（(]{1,10})[：:]\s*(.+)$/);
@@ -42353,6 +42409,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       toastS(r.j.status === "private" ? T("🔒 已私密发布：只有你自己能看到", "🔒 Published privately") : r.j.status === "live" ? T("🌐 已上线发现页「角色 · 社区角色」", "🌐 Live in Discover") : T("🌐 已提交审核，通过后出现在发现页", "🌐 Submitted for review"));
       CARDS = null; mine();
       tr("card_publish", { priv: priv ? 1 : 0 });
+      return true;
     } catch (e) { toastS(String((e && e.message) || e).slice(0, 120)); }
   }
   function mine() {
@@ -42370,8 +42427,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest) return; let x;
-    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); publishChar(x.dataset.c251pub, false); return; }
-    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); publishChar(x.dataset.c251priv, true); }
+    /* 2026-12-05 老板：点「公开发布 / 先自己看」后应该直接跳去试玩 ⇒ 发布成功就打开和这张卡的聊天 */
+    const go251 = id => ok => { if (!ok) return; setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 300); };
+    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251pub; Promise.resolve(publishChar(id, false)).then(go251(id)); return; }
+    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251priv; Promise.resolve(publishChar(id, true)).then(go251(id)); }
   }, true);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
@@ -42457,7 +42516,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
    浏览器拦了新标签页就照旧嵌在页面里打开。 */
 (function () {
   "use strict";
-  const desk = () => { try { return !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad/i.test(navigator.userAgent); } catch (_) { return false; } };
+  /* 2026-12-05 在老板电脑上实测：Tabbit 里只要一调 window.open 开新标签页，整个浏览器就卡住 1 分钟以上（网络和画面都停，跟插件无关）。
+     ⇒ 电脑上也和手机一样，直接在当前页面里嵌着打开，不再开新标签页；想要新标签页可以在控制台设 localStorage.miru_pro_newtab="1"。 */
+  const desk = () => { try { return localStorage.getItem("miru_pro_newtab") === "1" && !window.MIRU_TWA && window.innerWidth >= 900; } catch (_) { return false; } };
   const wrapNow = () => {
     const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
     const W = function () {
@@ -42506,7 +42567,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try {
         sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
           + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
-          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 1 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 1 diamond). Diamonds arrive automatically.") + '</p>'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 10 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 10 diamonds). Diamonds arrive automatically.") + '</p>'
           + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
       } catch (_) { location.href = qr; }
       return;
@@ -42789,7 +42850,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + "#c270 .av{width:84px;height:84px;border-radius:18px;background:rgba(255,255,255,.06) center/cover;border:1px dashed rgba(255,255,255,.2);color:inherit;font-size:12px;cursor:pointer;flex:none}"
       + "#c270 .gbtn{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:none;color:inherit;cursor:pointer;font-size:13px}#c270 .pri{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border:0;font-weight:700}"
       + "#c270 .ent{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}#c270 details summary{cursor:pointer;font-size:13px;opacity:.85}"
-      + "#c270 .pv{position:sticky;top:64px;align-self:start;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:#120e19;overflow:hidden;max-height:calc(100vh - 90px);display:flex;flex-direction:column}"
+      + "#c270 .pv{position:sticky;top:64px;align-self:start;border-radius:28px;border:1px solid rgba(255,255,255,.1);background:#120e19;overflow-x:hidden;overflow-y:auto;max-height:calc(100vh - 90px);display:flex;flex-direction:column}#c270 .tc{margin:10px 12px 14px;border:1px solid rgba(232,185,138,.25);border-radius:16px;background:rgba(255,255,255,.03);display:flex;flex-direction:column}#c270 .tc .tch{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}#c270 .tc .tch small{opacity:.6;font-size:11px;flex:1}#c270 .tc .tcl{display:flex;flex-direction:column;gap:6px;padding:8px 10px;max-height:340px;overflow-y:auto}#c270 .tc .tcl .u{align-self:flex-end;background:rgba(158,123,255,.25);border-radius:14px 14px 4px 14px;padding:6px 10px;max-width:85%;font-size:13px;white-space:pre-wrap}#c270 .tc .tcl .bub{max-width:92%}#c270 .tc .ch{display:flex;flex-wrap:wrap;gap:4px;font-size:11px}#c270 .tc .ch span{padding:1px 7px;border-radius:999px;background:rgba(232,185,138,.15);color:#E8B98A}#c270 .tc .tcin{display:flex;gap:6px;padding:8px 10px;border-top:1px solid rgba(255,255,255,.08)}#c270 .tc .tcin input{flex:1;min-width:0;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);border-radius:999px;color:inherit;padding:8px 12px;font:inherit;font-size:13px}#c270 .pvf{resize:vertical;min-height:120px}"
       + "#c270 .pvh{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .pvh i{width:40px;height:40px;border-radius:50%;background:#2b2238 center/cover;flex:none}#c270 .pvh b{display:block}#c270 .pvh small{opacity:.7;font-size:12px}"
       + "#c270 .pvb{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}#c270 .bub{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.7;white-space:pre-wrap;font-size:14px}#c270 .bub em{opacity:.7}"
       + "#c270 .sec,#c270 .sec h4,#c270 .row,#c270 .ed,#c270 .ent{text-align:left!important;justify-content:flex-start!important}#c270 .sec,#c270 .ent{align-items:stretch!important}#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
@@ -42833,17 +42894,21 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div class="sec"><h4>① ' + T("基本信息", "Basics") + '</h4><div class="row"><button class="av" data-c270av="1" style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '">' + (D.av ? "" : "＋ " + T("头像", "Avatar")) + '</button><div class="grow" style="display:flex;flex-direction:column;gap:8px">'
       + '<input data-k="n" maxlength="40" placeholder="' + E(T("名字", "Name")) + '" value="' + E(D.n) + '"><div class="row"><div class="chips">' + [["m", T("男性", "Male")], ["f", T("女性", "Female")], ["x", T("非二元", "Non-binary")]].map(([k, l]) => '<button data-c270g="' + k + '" class="' + (D.g === k ? "on" : "") + '">' + l + "</button>").join("") + '</div><input data-k="age" type="number" min="18" max="999" style="width:90px" value="' + E(D.age) + '" placeholder="' + E(T("年龄", "Age")) + '"></div></div></div>'
       + '<div><input data-k="tagline" maxlength="' + LIM.tagline + '" placeholder="' + E(T("标语：一句话卖点，显示在卡片上", "Tagline: one-line pitch shown on the card")) + '" value="' + E(D.tagline) + '"></div>'
+      + '<button class="gbtn" data-c270ai="tag" style="align-self:flex-start">✨ ' + T("AI 帮我写标语和标签", "AI: tagline & tags") + "</button>"
       + '<div><div class="cnt" style="margin-bottom:6px">' + T("标签（最多 " + LIM.tags + " 个）", "Tags (max " + LIM.tags + ")") + '</div><div class="chips">' + Array.from(new Set(TAGS().concat(D.tags))).map(t => '<button data-c270tag="' + E(t) + '" class="' + (D.tags.includes(t) ? "on" : "") + '">' + E(t) + "</button>").join("") + '</div><input data-c270tagadd="1" placeholder="' + E(T("自定义标签，回车添加", "Custom tag, press Enter")) + '" style="margin-top:8px"></div></div>'
       /* ② 人设 */
       + '<div class="sec"><h4>② ' + T("背景 / 人设", "Background / persona") + " <small>" + T("可以直接粘贴 YAML 或自由文本", "Plain text or YAML") + '</small></h4><textarea data-k="persona" rows="14" placeholder="' + E("name: …\ngender: …\nrace: …\npersonality: …\nappearance: …\nbackground: …") + '">' + E(D.persona) + "</textarea>"
+      + '<div class="row"><button class="gbtn" data-c270ai="persona">✨ ' + T("AI 帮我写 / 扩写人设（根据名字、标语、标签和你写的几句话）", "AI: write / expand the persona") + "</button></div>"
       + '<div class="row"><span id="c270pc">' + cnt(D.persona.length, LIM.persona) + '</span><span class="cnt grow">' + T("每轮全量带前 " + LIM.head.toLocaleString() + " 字；超出部分按对话内容自动检索相关片段", "First " + LIM.head.toLocaleString() + " chars sent every turn; the rest is retrieved when relevant") + "</span></div></div>"
       /* ③ 开场白 + 示例 */
       + '<div class="sec"><h4>③ ' + T("开场白", "Opening messages") + " <small>" + T("写多条时，玩家进入会随机抽一条", "With several, one is picked at random") + "</small></h4>"
       + D.openings.map((o, i) => '<div class="ent"><div class="row"><b class="grow" style="font-size:12px">#' + (i + 1) + '</b><button class="gbtn" data-c270pv="' + i + '">👁 ' + T("预览这条", "Preview") + '</button>' + (D.openings.length > 1 ? '<button class="gbtn" data-c270odel="' + i + '">' + T("删除", "Delete") + "</button>" : "") + '</div><textarea data-o="' + i + '" rows="4" maxlength="' + LIM.opening + '" placeholder="' + E(T("*动作写在星号里* 台词直接写", "*Actions in asterisks* then dialogue")) + '">' + E(o) + "</textarea></div>").join("")
       + '<button class="gbtn" data-c270oadd="1">＋ ' + T("再加一条开场白", "Add another opening") + "</button>"
+      + '<div class="row"><button class="gbtn" data-c270ai="open">✨ ' + T("AI 帮我写 3 条开场白", "AI: write 3 openings") + '</button><button class="gbtn" data-c270ai="ex">✨ ' + T("AI 帮我写对话示例", "AI: example dialogue") + "</button></div>"
       + '<details' + (D.examples ? " open" : "") + '><summary>' + T("对话示例（教 AI 说话的语气，选填）", "Example dialogue (optional)") + '</summary><textarea data-k="examples" rows="6" style="margin-top:8px" placeholder="{{user}}: …\n{{char}}: …">' + E(D.examples) + '</textarea><div id="c270ec">' + cnt(D.examples.length, LIM.examples) + "</div></details></div>"
       /* ④ 世界书 */
       + '<div class="sec"><h4>④ ' + T("角色世界书", "World book") + " <small>" + T("命中关键词才进入对话，不命中不计费；「常驻」每轮都带", "Entries load when a keyword comes up; Always = every turn") + '</small></h4><div class="row"><button class="gbtn" data-c270lj="1">📥 ' + T("上传世界书 JSON", "Upload world book JSON") + '</button><button class="gbtn" data-c270ladd="1">＋ ' + T("加一条", "Add entry") + '</button><span class="cnt">' + D.lore.length + " / " + LIM.entries + "</span></div>"
+      + '<div class="row"><button class="gbtn" data-c270ai="lore">✨ ' + T("AI 帮我写世界书（5～8 条）", "AI: write 5-8 world book entries") + "</button></div>"
       + D.lore.map((e, i) => '<details class="ent"' + (i >= D.lore.length - 1 && !e.txt ? " open" : "") + '><summary>' + E((e.keys || []).join("，") || T("（无关键词）", "(no keywords)")) + (e.always ? " · " + T("常驻", "Always") : "") + " · " + e.txt.length + T(" 字", " chars") + '</summary><input data-lk="' + i + '" placeholder="' + E(T("关键词，用逗号隔开", "Keywords, comma separated")) + '" value="' + E((e.keys || []).join("，")) + '" style="margin-top:8px"><textarea data-lt="' + i + '" rows="4" maxlength="' + LIM.entry + '">' + E(e.txt) + '</textarea><div class="row"><label class="cnt"><input type="checkbox" data-la="' + i + '"' + (e.always ? " checked" : "") + ' style="width:auto"> ' + T("常驻", "Always on") + '</label><span class="grow"></span><button class="gbtn" data-c270ldel="' + i + '">' + T("删除", "Delete") + "</button></div></details>").join("")
       + "</div>"
       /* ⑤ MVU */
@@ -42870,10 +42935,53 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
-    const html = panelHTML(fake, null, opTags || null), host = pv.querySelector("#c270pvp");
-    if (host && html) host.appendChild(frame(html, 150));
+    if (TC && TC.msgs.length) fake.card270.mvu.init = TC.v;   /* 测试聊天时，状态栏显示聊出来的变量 */
+    const html = panelHTML(fake, null, (TC && TC.raw) || opTags || null), host = pv.querySelector("#c270pvp");
+    if (host && html) { const fr = frame(html, 300); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
+    pv.insertAdjacentHTML("beforeend", tcHTML());
   }
+  /* ---------- 2026-12-05 李逵：预览区「测试聊天」—— 在编辑页直接和角色聊几轮，看变量怎么变、状态栏长什么样（不扣钻、不保存，每次打开最多 20 轮） ---------- */
+  let TC = null;
+  const TCMAX = 20;
+  function tcHTML() {
+    const L = TC ? TC.msgs : [];
+    return '<div class="tc"><div class="tch"><b>💬 ' + T("测试聊天", "Test chat") + "</b><small>" + T("不扣钻 · 不保存 · 最多 " + TCMAX + " 轮", "Free · not saved · up to " + TCMAX + " turns") + "</small>" + (L.length ? '<button class="gbtn" data-c270tcr="1">↺ ' + T("重来", "Reset") + "</button>" : "") + "</div>"
+      + '<div class="tcl" id="c270tcl">' + (L.length ? L.map(m => m.u ? '<div class="u">' + E(m.t) + "</div>" : bubble(m.t) + (m.ch && m.ch.length ? '<div class="ch">' + m.ch.map(x => "<span>" + E(x) + "</span>").join("") + "</div>" : "")).join("") : '<p class="cnt">' + T("写好人设、变量和状态栏后，在这里说一句话，看看角色怎么回、变量怎么变、上面的状态栏怎么刷新。", "Say something to see how the character replies and how variables and the status bar update.") + "</p>") + (TC && TC.busy ? '<p class="cnt">' + T("对方正在输入…", "Typing…") + "</p>" : "") + "</div>"
+      + '<div class="tcin"><input data-c270tci="1" maxlength="400" placeholder="' + E(T("说点什么试试…（回车发送）", "Say something… (Enter)")) + '"' + (TC && TC.busy ? " disabled" : "") + '><button class="gbtn" data-c270tcs="1">' + T("发送", "Send") + "</button></div></div>";
+  }
+  function tcScroll() { const l = document.getElementById("c270tcl"); if (l) l.scrollTop = l.scrollHeight; }
+  async function tcSend() {
+    const D = ED, inp = document.querySelector("#c270 [data-c270tci]"); if (!D || !inp) return;
+    const tx = String(inp.value || "").trim(); if (!tx || (TC && TC.busy)) return;
+    if (typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
+    if (!TC) TC = { msgs: [], v: norm(safeJ(D.mvu, {})), raw: "", n: 0 };
+    if (TC.n >= TCMAX) return toastX(T("测试聊天最多 " + TCMAX + " 轮，点「重来」再试", "Test chat limit reached — tap Reset"));
+    TC.n++; TC.busy = 1; TC.msgs.push({ u: 1, t: tx }); paintPreview(); tcScroll();
+    const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "", hasV = Object.keys(TC.v || {}).length;
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g;
+    try {
+      const r = await ask("You are playing this character card in a short TEST chat inside the card editor. Stay fully in character. Reply in " + (Z() ? "Simplified Chinese" : "English") + ", 60-260 characters, actions in *asterisks*, address the player as 你/you. All characters are adults; no explicit sexual content.\nCHARACTER NAME: " + (D.n || "") + "\nCARD:\n" + String(D.persona || "").slice(0, 6000) + "\nEXAMPLE DIALOGUE:\n" + String(D.examples || "").slice(0, 1500) + "\nOPENING MESSAGE (already shown to the player):\n" + String(op).replace(TG, "").slice(0, 800)
+        + (hasV ? "\nGAME VARIABLES NOW (JSON):\n" + JSON.stringify(TC.v).slice(0, 2500) + "\nVARIABLE RULES:\n" + String(D.rules || "").slice(0, 1500) + "\nAfter your reply, decide which variables change because of this turn (use dot paths like 好感度 or 角色.心情; numbers stay numbers)." : "")
+        + "\nCHAT SO FAR:\n" + TC.msgs.slice(-12).map(m => (m.u ? "Player: " : (D.n || "Character") + ": ") + m.t).join("\n")
+        + "\nReturn ONLY JSON {\"reply\":\"...\"" + (hasV ? ",\"set\":{\"path\":newValue}" : "") + "}.", { modelTier: "default", timeout: 45000, maxTokens: 1200 });
+      let reply = String((r && (r.reply || r.text)) || "").trim(); if (!reply) throw new Error("empty");
+      const ch = [];
+      reply = stripSets(reply, (p, v) => { if (setPath(TC.v, p, v)) ch.push(p + " → " + v); });
+      const tags = reply.match(TG); if (tags) { TC.raw = tags.join("\n"); reply = reply.replace(TG, "").trim(); }
+      Object.entries((r && r.set && typeof r.set === "object") ? r.set : {}).slice(0, 12).forEach(([p, v]) => { if (v && typeof v === "object") return; const old = getPath(TC.v, p); if (old === v) return; if (setPath(TC.v, p, v)) ch.push(p + " " + (old === undefined ? "" : old + " ") + "→ " + getPath(TC.v, p)); });
+      TC.msgs.push({ t: reply, ch });
+      try { if (typeof track === "function") track("card270_testchat", { n: TC.n }); } catch (_) {}
+    } catch (e) { TC.msgs.push({ t: T("（AI 这次没回上来，再发一次试试）", "(No reply this time — try again)"), ch: [] }); }
+    TC.busy = 0; paintPreview(); tcScroll();
+    const i2 = document.querySelector("#c270 [data-c270tci]"); if (i2) i2.focus();
+  }
+  document.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest || !t.closest("#c270")) return;
+    if (t.closest("[data-c270tcs]")) { e.preventDefault(); tcSend(); }
+    else if (t.closest("[data-c270tcr]")) { e.preventDefault(); TC = null; paintPreview(); }
+  });
+  document.addEventListener("keydown", e => { const t = e.target; if (t && t.dataset && t.dataset.c270tci && e.key === "Enter" && !e.isComposing) { e.preventDefault(); tcSend(); } });
   function paintCost() {
     const el = document.getElementById("c270cost"); if (!el || !ED) return; const est = estimate(ED);
     el.innerHTML = "💎 " + T("这张卡每轮约 <b>" + est.gems + " 💎</b>（" + est.u + " 个 AI 单位）· 每轮固定发送约 " + est.chars.toLocaleString() + " 字", "About <b>" + est.gems + " 💎</b> per turn (" + est.u + " AI units) · ~" + est.chars.toLocaleString() + " chars sent each turn")
@@ -42882,7 +42990,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let paintT = 0;
   function soft() { clearTimeout(paintT); paintT = setTimeout(() => { paintPreview(); paintCost(); const pc = document.getElementById("c270pc"); if (pc) pc.innerHTML = cnt(ED.persona.length, LIM.persona); const ec = document.getElementById("c270ec"); if (ec) ec.innerHTML = cnt(ED.examples.length, LIM.examples); }, 250); }
 
-  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
+  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; TC = null; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
   /* 草稿每 3 秒存一份到 sessionStorage：页面刷新（比如发新版本）后回来自动恢复，不丢 */
   setInterval(() => { try { if (ED && document.getElementById("c270")) sessionStorage.setItem("c270draft", JSON.stringify({ at: Date.now(), D: ED, pv: pvIdx })); } catch (_) {} }, 3000);
   try { const j = JSON.parse(sessionStorage.getItem("c270draft") || "null"); if (j && j.D && Date.now() - j.at < 30 * 60e3) setTimeout(() => { if (!document.getElementById("c270")) { ED = j.D; pvIdx = j.pv || 0; render(); toastX(T("已恢复刚才没保存完的角色卡", "Restored your unsaved card")); } }, 3000); } catch (_) {}
@@ -42925,7 +43033,24 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (!ED || typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
     const old = btn.textContent; btn.disabled = true; btn.textContent = T("✨ AI 正在写…", "✨ Writing…");
     try {
-      if (kind === "mvu") {
+      const base = "CHARACTER: name=" + (ED.n || "") + "; gender=" + ED.g + "; age=" + ED.age + "; tagline=" + (ED.tagline || "") + "; tags=" + (ED.tags || []).join(",") + "\nPERSONA SO FAR:\n" + String(ED.persona || "").slice(0, 3500) + "\nWrite in " + (Z() ? "Simplified Chinese" : "English") + ". All characters are adults. No explicit sexual content.";
+      const opt = { modelTier: "default", timeout: 40000, maxTokens: 2400 };
+      if (kind === "persona") {
+        const r = await ask("Write a rich, specific roleplay character card persona (800-1800 characters) as YAML-style 'key: value' lines: name, gender, age, identity, appearance, personality (shown through concrete behaviour), speech style, likes, dislikes, background, relationship to the player ({{user}}), a secret, boundaries. Keep everything the creator already wrote and expand it; invent the rest so it fits.\n" + base + "\nReturn ONLY JSON {\"persona\":\"...\"}.", opt);
+        if (!r || !r.persona) throw new Error("x"); ED.persona = String(r.persona).slice(0, LIM.persona);
+      } else if (kind === "tag") {
+        const r = await ask("Give this character card a catchy one-line tagline (max 30 characters) and 3-6 short genre tags.\n" + base + "\nReturn ONLY JSON {\"tagline\":\"...\",\"tags\":[\"...\"]}.", opt);
+        if (!r || !r.tagline) throw new Error("x"); ED.tagline = String(r.tagline).slice(0, LIM.tagline); (r.tags || []).forEach(t => { t = String(t).trim().slice(0, 12); if (t && !ED.tags.includes(t) && ED.tags.length < LIM.tags) ED.tags.push(t); });
+      } else if (kind === "open") {
+        const r = await ask("Write 3 different opening messages for this character (each 80-260 characters): a vivid scene in second person addressing the player as 你/you, the character's actions in *asterisks*, then his/her first line. Each sets a different situation.\n" + base + "\nReturn ONLY JSON {\"openings\":[\"...\",\"...\",\"...\"]}.", opt);
+        const ops = (r && r.openings || []).map(String).filter(Boolean); if (!ops.length) throw new Error("x"); ED.openings = ED.openings.filter(o => String(o).trim()).concat(ops).slice(0, 10); pvIdx = Math.max(0, ED.openings.length - ops.length);
+      } else if (kind === "ex") {
+        const r = await ask("Write 3-4 short example exchanges that teach an AI this character's voice, format: '{{user}}: ...' then '{{char}}: ...' lines (actions in *asterisks*).\n" + base + "\nReturn ONLY JSON {\"examples\":\"...\"}.", opt);
+        if (!r || !r.examples) throw new Error("x"); ED.examples = String(r.examples).slice(0, LIM.examples);
+      } else if (kind === "lore") {
+        const r = await ask("Write 5-8 world book (lorebook) entries for this character's world: places, people, organisations, items, rules, past events. Each has 1-4 trigger keywords and 60-300 characters of facts for the AI. Mark at most one core rule as always=true.\n" + base + "\nExisting entries: " + (ED.lore || []).map(e => (e.keys || []).join("/")).join("; ").slice(0, 600) + "\nReturn ONLY JSON {\"entries\":[{\"keys\":[\"...\"],\"text\":\"...\",\"always\":false}]}.", opt);
+        const es = (r && r.entries || []).filter(e => e && e.text).map(e => ({ keys: [].concat(e.keys || []).map(String).filter(Boolean).slice(0, 6), txt: String(e.text).slice(0, LIM.entry), always: !!e.always })); if (!es.length) throw new Error("x"); ED.lore = ED.lore.concat(es).slice(0, LIM.entries);
+      } else if (kind === "mvu") {
         const r = await ask("You design game-state variables (MVU) for an AI roleplay character card.\nCHARACTER CARD:\n" + String(ED.persona || "").slice(0, 3000) + "\nWHAT THE CREATOR WROTE IN THE VARIABLES BOX (may be broken or plain words):\n" + String(ED.mvu || "").slice(0, 1500) + "\nCREATOR RULES:\n" + String(ED.rules || "").slice(0, 1500) + "\nReturn ONLY JSON {\"init\":{...},\"rules\":\"...\"}. init: 3-8 variables that fit this character (e.g. affection, trust, location, mood, hp), numbers as {\"value\":N,\"min\":0,\"max\":100}, text as plain strings; keep any sensible variable the creator already meant. rules: short plain-language update rules in " + (Z() ? "Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
         const init = r && r.init && typeof r.init === "object" ? r.init : null; if (!init) throw new Error("no json");
         ED.mvu = JSON.stringify(init, null, 2); if (r.rules) ED.rules = String(r.rules).slice(0, 3000);
@@ -43051,7 +43176,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try { Object.values(S.threads || {}).forEach(th => { if (th && th.kind === "solo" && th.cast && th.cast[0] === id && th.mvu270) { const fresh = norm(clone(mv)); Object.keys(fresh).forEach(key => { if (!(key in th.mvu270)) th.mvu270[key] = fresh[key]; }); } }); } catch (_) {}
     save(); ED.id = id; toastX(T("已保存", "Saved"));
     try { if (typeof track === "function") track("card270_save", { len: k.persona.length, lore: (w && w.lore || []).length, mvu: Object.keys(mv).length ? 1 : 0, fe: (k.html || k.regex.length) ? 1 : 0 }); } catch (_) {}
-    if (publish !== null && window.CARD251 && CARD251.publishChar) CARD251.publishChar(id, !!publish);
+    if (publish !== null && window.CARD251 && CARD251.publishChar) {
+      /* 2026-12-05 老板：发布完应该直接去试玩 ⇒ 发布成功后关掉编辑页，打开和这张卡的聊天 */
+      Promise.resolve(CARD251.publishChar(id, !!publish)).then(ok => { if (!ok) return; ED = null; TC = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} try { closeSheet(); } catch (_) {} setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 200); });
+    }
     render();
   }
 
@@ -43070,6 +43198,132 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let eq = 0; try { new MutationObserver(() => { if (eq) return; eq = 1; setTimeout(() => { eq = 0; entries(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 
   window.CARD270 = { open: openEditor, fromST, stExtras, loreFromJSON, applyRegex, panelHTML, setPath, getPath, stripSets, norm, yamlish, weight, gemsPerTurn, LIM };
+})();
+
+
+/* ===== 2026-12-05 李逵：角色卡发布后「打开」成了剧本、「编辑」跳去剧本制作台（card272）=====
+   原因：「我的作品 / 我的故事」列表把所有发布的作品都当剧本处理（installWork → openStory，编辑走专业版工程）。
+   ⇒ 角色卡（pack.meta.format = card，或本机角色卡里记着 c251cloud 的）：
+     「打开」= 直接进和这个角色的聊天（状态栏、变量、开场白都在）；「编辑」= 打开角色卡编辑页。
+     这台设备上没有这张卡的（别的设备做的）：先从发布的版本还原成本地角色卡，再打开编辑页。 */
+(function () {
+  "use strict";
+  const T = (zh, en) => { try { return CL() === "zh" ? zh : en; } catch (_) { return zh; } };
+  const toastY = m => { try { toast(m); } catch (_) {} };
+  const FMT = {};   /* 作品 id → 是不是角色卡 */
+  const mineChars = () => (typeof S !== "undefined" && S.mine && S.mine.chars) || {};
+  const localOf = wid => { const m = mineChars(); return Object.keys(m).find(k => m[k] && m[k].c251cloud === wid) || null; };
+  async function fetchWork(wid) { try { const r = await capi("/works?id=" + encodeURIComponent(wid)); return r && r.ok ? (r.j.work || r.j) : null; } catch (_) { return null; } }
+  async function isCard(wid) {
+    if (localOf(wid)) return true;
+    if (wid in FMT) return FMT[wid];
+    const w = await fetchWork(wid); const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+  }
+  const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
+  async function ensureLocal(wid) {
+    let id = localOf(wid); if (id) return id;
+    const w = await fetchWork(wid); const L = w && w.pack && w.pack.meta && (w.pack.meta.leads || [])[0]; if (!L) return null;
+    const nm = (L.n && typeof L.n === "object" ? (L.n.zh || L.n.en) : L.n) || w.title || "";
+    id = "u" + Date.now(); const cw = "uw" + Date.now(), by = "@" + String((typeof me === "function" && me()) || "you").toLowerCase().replace(/\s+/g, "").slice(0, 24);
+    const c = S.mine.chars[id] = { n: nm, age: Number(L.age) || 25, g: L.g === "f" ? "f" : "m", h: "", w: cw, pal: ["#2B2238", "#0E0B14"], a: "charm", v: { pitch: 1, rate: 1 }, by,
+      role: bi(L.role), looks: bi(L.looks), vibe: bi(L.vibe), tells: { en: [], zh: [] }, twist: bi(""), likes: bi(L.likes), secret: bi(L.secret), pitch: bi(L.pitch), solo: bi(L.solo), boundary: bi(L.boundary), c251cloud: wid, c251st: w.status };
+    if (L.card270 && typeof L.card270 === "object") { try { c.card270 = JSON.parse(JSON.stringify(L.card270)); if (c.card270.examples) c.examples = c.card270.examples; } catch (_) {} }
+    S.mine.worlds[cw] = { id: cw, or: c.g === "f" ? "gl" : "bl", cover: null, pal: c.pal, author: by, official: false, stats: [0, 0, 0], heat: S.heat, cast: [id], tags: [], title: bi(nm), hook: bi(w.hook || ""), premise: bi(""), you: bi(""), warn: bi(""), rel: [], status: { time: bi(""), place: bi("") }, openings: [], lore: Array.isArray(L.lore) ? L.lore : [] };
+    const pic = L.art || w.cover; if (pic) { S.art = S.art || {}; S.art[id] = pic; }
+    S.works = S.works || []; S.works.unshift({ id, kind: "char", title: nm, at: Date.now(), seed: 0 });
+    try { save(); } catch (_) {}
+    return id;
+  }
+  function chat(id) { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const a = t.closest("[data-wedit210],[data-wopen210]"); if (!a || a.dataset.c272pass) return;
+    const edit = a.hasAttribute("data-wedit210"), id = a.getAttribute(edit ? "data-wedit210" : "data-wopen210");
+    const charId = mineChars()[id] ? id : null;
+    if (!charId && typeof wd === "function" && wd(id)) return;   /* 本机的剧本：照旧 */
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    (async () => {
+      const card = charId ? true : await isCard(id);
+      if (!card) { a.dataset.c272pass = "1"; try { a.click(); } finally { delete a.dataset.c272pass; } return; }   /* 不是角色卡：交回原来的逻辑 */
+      try { closeSheet(); } catch (_) {}
+      if (edit) {
+        const lid = charId || await ensureLocal(id);
+        if (lid && window.CARD270 && CARD270.open) return CARD270.open(lid);
+        return toastY(T("这张角色卡暂时打不开", "Can't open this card"));
+      }
+      const lid = charId || localOf(id);
+      if (lid) return chat(lid);
+      if (window.CARD251 && CARD251.openCard) CARD251.openCard(id);
+    })();
+  }, true);
+  /* 「🎭 我的角色卡」每张卡加「💬 试玩」：直接进聊天 */
+  window.addEventListener("click", e => { const x = e.target && e.target.closest && e.target.closest("[data-c272play]"); if (!x) return; e.preventDefault(); e.stopPropagation(); chat(x.dataset.c272play); }, true);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { document.querySelectorAll(".c251mine .card").forEach(card => { if (card.querySelector("[data-c272play]")) return; const b = card.querySelector("[data-c270open]"); const id = b && b.dataset.c270open; const row = card.querySelector(".row2"); if (!id || !row) return; row.insertAdjacentHTML("afterbegin", '<button class="btn btn-sm" data-c272play="' + String(id).replace(/[^\w-]/g, "") + '">💬 ' + T("试玩", "Try") + "</button>"); }); } catch (_) {} }, 700); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+})();
+
+
+/* ===== 2026-12-05 钻石数字 ×10（x10）=====
+   老板：钻石数字整体放大 10 倍（价值不变）——充值到账、价格、消耗、免费奖励全部 ×10，看起来更大方。
+   做法：服务器钱包里的数 ×10（老板在数据库执行 UPDATE … ×10，服务器写钱包时也统一 ×10）；
+   App 里的价格、奖励等常量保持原来的「基础单位」不动，余额从服务器读回来时 ÷10，所以所有计算照旧；
+   只在「显示」的时候把页面上所有「💎 数字」×10。这样几百处价格文案不用逐个改，也不会有漏改的地方对不上。
+   ⚠ 换算过的数字后面带一个看不见的 U+2060，避免同一段文字被重复 ×10。聊天正文里的 💎 不动。 */
+(function () {
+  "use strict";
+  const GX = 10; window.GX273 = GX;
+  /* ① 服务器余额 ÷10（NOWPayments 的回执里 gems 是本次到账数，本来就是基础单位，不动） */
+  if (typeof capi === "function" && !capi.__x10) {
+    const C0 = capi;
+    const W = async function (path) {
+      const r = await C0.apply(this, arguments);
+      try { if (r && r.j && typeof r.j === "object" && typeof r.j.gems === "number" && !/^\/nowpay/.test(String(path || ""))) r.j.gems = Math.round(r.j.gems / GX * 1000) / 1000; } catch (_) {}
+      return r;
+    };
+    W.__x10 = 1; capi = W; try { window.capi = W; } catch (_) {}
+  }
+  /* ② 钱包同步：零头（比如聊天每轮 0.24）攒着，够 0.1 再报给服务器（服务器 ×10 后是整数），不再被取整吃掉 */
+  if (typeof walletDiff === "function") {
+    walletDiff = function () {
+      const c = cloudInfo(); if (c.known == null) { c.known = S.keys; return; }
+      const raw = (S.keys || 0) - c.known, sku = PENDING_SKU;
+      const d = sku ? raw : (raw < 0 ? -Math.floor(-raw * GX + 1e-6) / GX : Math.floor(raw * GX + 1e-6) / GX);
+      if (!d && !sku) return;
+      c.known = sku ? S.keys : Math.round((c.known + d) * 1000) / 1000;
+      const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 7); PENDING_SKU = null;
+      WQ = WQ.then(async () => {
+        let r;
+        if (sku) { r = await capi("/wallet", { json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
+        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 10) / 10, reason: "app", key } });
+        else r = await capi("/wallet", { json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
+        const g = r && r.j && r.j.gems;
+        if (r && r.status === 501) toast(CL() === "zh" ? "支付通道还在接入中，这次购买没有生效" : "Payments aren't connected yet — this purchase didn't go through");
+        else if (r && r.status === 402) toast(CL() === "zh" ? "钻石不足（以服务器余额为准）" : "Not enough diamonds (server balance)");
+        else if (r && r.status === 429 && d > 0) toast(CL() === "zh" ? "今天的免费钻石已经领满了" : "You've collected today's free diamonds");
+        if (typeof g === "number") { const pend = Math.round(((S.keys || 0) - cloudInfo().known) * 1000) / 1000; S.keys = Math.round((g + pend) * 1000) / 1000; cloudInfo().known = g; save0(); keysChip(); }
+      }).catch(() => {});
+    };
+  }
+  /* ③ 显示：页面上所有「💎 N」「N 💎」×10 */
+  const MK = "\u2060";
+  const RE = /(💎\s?)(\d+(?:\.\d+)?)(?![\d.\u2060])|(\d+(?:\.\d+)?)(?![\d.\u2060])(\s?💎)/g;
+  const fmt = v => { const x = Math.round(v * GX * 10) / 10; return (Number.isInteger(x) ? String(x) : x.toFixed(1)) + MK; };
+  const conv = s => s.replace(RE, (m, a, b, c, d, off, all) => { if (a !== undefined) return a + fmt(+b); if (off > 0 && /[\d.]/.test(all[off - 1])) return m; return fmt(+c) + d; });
+  window.X10conv = conv;
+  const done = new WeakMap(), SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|CODE|PRE|NOSCRIPT)$/, SKC = /(^|\s)(msg|bub|bubble|m-narr|narrative135|say|ln|x10no)(\s|$)/;
+  function skipEl(el) { for (let e = el, i = 0; e && e !== document.body && i < 12; e = e.parentElement, i++) { if (SKIP.test(e.tagName) || e.isContentEditable) return true; const c = e.className; if (typeof c === "string" && SKC.test(c)) return true; } return false; }
+  function doText(n) { const v = n.data; if (!v || v.indexOf("💎") < 0 || done.get(n) === v) return; if (skipEl(n.parentElement)) { done.set(n, v); return; } const nv = conv(v); done.set(n, nv); if (nv !== v) n.data = nv; }
+  function walk(root) {
+    if (!root) return; if (root.nodeType === 3) return doText(root); if (root.nodeType !== 1 || SKIP.test(root.tagName)) return;
+    if ((root.textContent || "").indexOf("💎") >= 0) { const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const L = []; let t; while ((t = tw.nextNode())) if (t.data.indexOf("💎") >= 0) L.push(t); L.forEach(doText); }
+    ["title", "placeholder", "aria-label", "data-tip"].forEach(a => { try { (root.matches && root.matches("[" + a + "*='💎']") ? [root] : []).concat([...root.querySelectorAll("[" + a + "*='💎']")]).forEach(el => { const v = el.getAttribute(a), nv = conv(v); if (nv !== v) el.setAttribute(a, nv); }); } catch (_) {} });
+  }
+  function start() {
+    walk(document.body);
+    new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") doText(m.target); else if (m.type === "attributes") walk(m.target); else m.addedNodes.forEach(walk); } })
+      .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
