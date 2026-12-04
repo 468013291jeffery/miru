@@ -647,6 +647,9 @@
     if (el.matches(".callbtn,[data-callgo]")) return "📞 " + LZ("通话", "Call");
     if (el.matches("[data-bgm],.bgmtog")) return "🎵 " + LZ("背景音乐", "Music") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
     if (el.matches("[data-vtog],.vtog")) return "🔊 " + LZ("角色配音", "Voices") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    /* 2026-12-04 老板：用户说模拟器 / 剧本里找不到文游模式 —— 按钮在顶部被统一隐藏、收进「…」，但标签是一句说明，看不出是什么 ⇒ 写清楚 */
+    if (el.matches(".wy262b,[data-wy262]")) return document.body.classList.contains("wy262") ? "📜 " + LZ("文游模式（已开 · 点一下换回气泡）", "Novel mode (on · tap for bubbles)") : "📜 " + LZ("文游模式：一轮连成一整段（点一下打开）", "Novel mode: one passage per turn (tap to turn on)");
+    if (el.matches(".sk263b,[data-sk263set]")) return "Aa " + LZ("回复篇幅与视角", "Reply length & POV");
     return t || LZ("更多功能", "More");
   }
   try {
