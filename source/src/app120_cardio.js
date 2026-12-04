@@ -116,6 +116,7 @@
     S.mine.worlds[wid] = { id: wid, or: g === "f" ? "gl" : "bl", cover: null, pal: pal, author: by, official: false, stats: [0, 0, 0], heat: S.heat, cast: [id],
       tags: (d.tags || []).map(String).slice(0, 6), title: x0(name), hook: x0(sub(ext.hook || d.creator_notes || d.scenario).slice(0, 80)), premise: x0(sub(d.scenario).slice(0, 600)),
       you: x0(""), warn: x0(""), rel: [], status: { time: x0(""), place: x0("") }, openings: [], lore: lore };
+    try { if (window.CARD270 && CARD270.fromST) CARD270.fromST(id, wid, d, sub); } catch (e) { console.warn("[card] card270", e); }   /* 2026-12-05：完整人设 / 多开场白 / 常驻世界书 / MVU / 正则一起导入，不再截断 */
     if (avatarUrl) S.art[id] = avatarUrl;
     S.works.unshift({ id: id, kind: "char", title: name, at: Date.now(), seed: 0 });
     save();
