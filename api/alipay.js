@@ -103,7 +103,7 @@ module.exports = L.wrap(async (req, res) => {
     const body = { user_id: uid, idempotency_key: idem, callback_url: 'https://miru.plus/?ap=done' };
     if (b.sku && /^[\w.-]{1,128}$/.test(String(b.sku))) body.sku_id = String(b.sku);
     const r = await op(key, 'POST', '/purchase', body);
-    if (!r.ok || r.j.status !== 'READY' || !r.j.purchase_url) return L.send(res, 502, { error: 'alipay create failed', detail: String(r.j.message || r.j.reason_code || r.status).slice(0, 200) });
+    if (!r.ok || r.j.status !== 'READY' || !r.j.purchase_url) { let detail = String(r.j.reason_message || r.j.message || r.j.error || r.j.reason_code || r.status).slice(0, 200); if (!r.ok || r.j.status !== 'READY') { try { const pr = await op(key, 'GET', '/product'); if (pr.ok && pr.j.capability_status && pr.j.capability_status !== 'ENABLED') detail = '支付宝收款还没开通（' + (pr.j.reason_message || pr.j.capability_status) + '）'; } catch (_) {} } return L.send(res, 409, { error: 'alipay create failed', detail }); } /* 409 不是 502：Cloudflare 会把 502 换成它自己的错误页，用户只看到「502」 */
     return L.send(res, 200, { url: r.j.purchase_url, qr: r.j.purchase_qr_code || '', expire: r.j.expire_time || '' });
   }
   if (b.op === 'sync') {
