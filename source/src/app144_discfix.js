@@ -5824,13 +5824,13 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
 (function () {
   "use strict";
   window.openStudioPro = function () {
-    if (document.getElementById("prox")) return;
+    if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
     /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
     try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
     d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#0e0b14";
     d.innerHTML = '<iframe title="MIRU Studio Pro" src="/web/dist/index.html?v=' + Date.now() + '#pro" style="border:0;width:100%;height:100%"></iframe>';
-    document.body.appendChild(d);
+    (window.__bc||function(){})("orig:append"); document.body.appendChild(d); (window.__bc||function(){})("orig:appended");
   };
   /* Studio Pro 在同源 iframe 里通过 parent 读钻石和游戏库：S / MG100 是脚本级常量，不在 window 上，这里挂个只读入口 */
   try { if (!("S" in window)) Object.defineProperty(window, "S", { get: () => S, configurable: true }); if (!("MG100" in window)) Object.defineProperty(window, "MG100", { get: () => MG100, configurable: true }); } catch (_) {}
