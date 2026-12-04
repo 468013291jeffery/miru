@@ -18,8 +18,8 @@ paySheet=function(why){const head=why?t("pay.why."+why):t("pay.h"),zh=CL()==="zh
   (why&&typeof adBtn==="function"?adBtn("gem","",t("ad.gem")):"")+
   '<div class="packs packs84">'+PACKS84.map(p=>{const n=p.gems+p.bonus,pct=Math.round((p.bonus+(p.plus||0))/p.gems*100);
    return '<button class="pack'+(p.best?" best":"")+'" data-buy="'+n+'">'+(p.best?'<i>'+t("pay.best")+'</i>':pct?'<i>+'+pct+'%</i>':'')+
-    '<b>💎 '+(n+(p.plus||0))+'</b>'+'<small>'+p.gems+' + '+(p.bonus+(p.plus||0))+(zh?' 赠送':' bonus')+'</small>'+
-    (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
+    '<b>💎 '+(n+(p.plus||0))+'</b>'+'<small>'+p.gems*(window.GX273||1)+' + '+(window.GX273||1)*(p.bonus+(p.plus||0))+(zh?' 赠送':' bonus')+'</small>'+
+    (first?'<u>'+(zh?'首充再送 ':'1st top-up +')+p.gems*(window.GX273||1)+'</u>':'')+'<span>$'+p.usd+'</span></button>'}).join("")+'</div>'+
   (first?'<p class="xs" style="color:var(--gold);margin-top:6px;text-align:center">'+(zh?"首次充值：基础钻石翻倍":"First top-up: base diamonds doubled")+'</p>':'')+
   (typeof ciHTML==="function"?ciHTML():"")+
   '<p class="xs faint" style="margin-top:10px;line-height:1.55">'+(zh?"没有会员，用多少花多少：AI 图片 💎"+PRICES.img+" · 通话 💎"+PRICES.callMin+"/分钟 · 视频 💎"+PRICES.video+" · 前 3 集免费，之后每集 💎"+PRICES.ep+"（或等 23 小时免费解锁一集）。钻石永远买不到角色的感情。":
