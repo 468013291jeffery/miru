@@ -6935,6 +6935,8 @@
     shell('<div class="top"><button data-lb256edx="1">‹</button><b>' + (b.id ? T("编辑世界书", "Edit book") : T("写一本世界书", "New world book")) + '</b><button class="new" data-lb256save="1">' + T("保存", "Save") + "</button></div>"
       + '<div class="ed"><div class="row"><button class="cvb" data-lb256cv="1"' + (b.cover ? ' style="background-image:url(\'' + E(b.cover) + '\')"' : "") + ">" + (b.cover ? "" : "＋<small>" + T("封面", "Cover") + "</small>") + '</button><div class="col"><input data-lbk="title" maxlength="60" placeholder="' + E(T("书名，例如：纽约吸血鬼世界", "Title")) + '" value="' + E(b.title) + '"><select data-lbk="cat">' + CATS().slice(1).map(([k, l]) => '<option value="' + k + '"' + (b.cat === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select><input data-lbk="tags" placeholder="' + E(T("标签，用逗号隔开：吸血鬼，都市，恋爱", "Tags, comma separated")) + '" value="' + E((b.tags || []).join("，")) + '"></div></div>'
       + '<button class="aib" data-lb256ai="1">✨ ' + T("AI 帮我写 · 说一句想法，AI 写出整本世界书 · 💎", "AI writes it for me · 💎") + PRICE_BOOK + "</button>"
+      + '<div class="row" style="gap:8px"><button class="add" style="flex:1" data-lb256json="1">📥 ' + T("导入 JSON", "Import JSON") + '</button><button class="add" style="flex:1" data-lb256jout="1">📤 ' + T("导出 JSON", "Export JSON") + "</button></div>"
+      + '<p class="tip" style="margin-top:-4px">' + T("支持 SillyTavern / 酒馆世界书（World Info）、带世界书的角色卡（.json / .png）、MIRU 导出的 JSON。导入的条目加在下面，导入后照样能逐条编辑。", "Supports SillyTavern World Info, character cards with a lorebook (.json/.png) and MIRU exports. Imported entries stay editable.") + "</p>"
       + '<textarea data-lbk="intro" rows="3" maxlength="800" placeholder="' + E(T("简介：这本世界书讲什么、适合导入什么样的故事", "What is this book about?")) + '">' + E(b.intro) + "</textarea>"
       + '<p class="tip">' + T("每个条目是一条设定。「关键词」出现在对话里时 AI 才会读到这条；勾「常驻」就每轮都带上（总规则、世界基调用常驻，其他尽量用关键词，省成本也更准）。人物条目会出现在「进入这个世界」的角色列表里。", "Entries are read by AI when a keyword appears; ‘Always’ entries are read every turn.") + "</p>"
       + (b.entries || []).map((e, i) => '<div class="ent"><div class="row"><input data-lbe="' + i + '.t" maxlength="40" placeholder="' + E(T("条目名，例如：血族议会", "Entry title")) + '" value="' + E(e.t) + '"><select data-lbe="' + i + '.kind">' + KINDS().map(([k, l]) => '<option value="' + k + '"' + (e.kind === k ? " selected" : "") + ">" + l + "</option>").join("") + '</select></div><input data-lbe="' + i + '.keys" placeholder="' + E(T("关键词，用逗号隔开：议会，长老", "Keywords")) + '" value="' + E((e.keys || []).join("，")) + '"><textarea data-lbe="' + i + '.text" rows="3" maxlength="1500" placeholder="' + E(T("内容：写给 AI 看的设定，越具体越好", "Content for the AI")) + '">' + E(e.text) + '</textarea><div class="row sm"><label><input type="checkbox" data-lbe="' + i + '.always"' + (e.always ? " checked" : "") + "> " + T("常驻", "Always") + '</label><label><input type="checkbox" data-lbe="' + i + '.off"' + (e.off ? " checked" : "") + "> " + T("先关闭", "Off") + '</label><button class="aie" data-lb256aie="' + i + '">✨ ' + T("AI 补全这条 · 💎", "AI fill · 💎") + PRICE_ENTRY + '</button><button data-lb256edel="' + i + '">' + T("删除这条", "Delete") + "</button></div></div>").join("")
@@ -7133,6 +7135,44 @@
     if (t.closest("[data-lb256cv]")) { cover(); return; }
     if (t.closest("[data-lb256ai]")) { aiSheet(); return; }
     if ((x = t.closest("[data-lb256aie]"))) { aiEntry(+x.dataset.lb256aie, x); return; }
+    /* 2026-12-04 创作者：在自己的工具里写好了世界书，只能一条条复制过来 ⇒ 一键导入 / 导出 JSON（酒馆世界书、角色卡里的世界书、MIRU 格式），导入后照样逐条可改 */
+    if (t.closest("[data-lb256json]")) {
+      readEd();
+      const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,.png,application/json,image/png";
+      inp.onchange = async () => {
+        const f = inp.files && inp.files[0]; if (!f) return;
+        try {
+          let j = null;
+          if (/\.png$/i.test(f.name) || f.type === "image/png") {
+            const u8 = new Uint8Array(await f.arrayBuffer()); let p = 8; const dv = new DataView(u8.buffer);
+            while (p + 8 <= u8.length && !j) { const len = dv.getUint32(p), ty = String.fromCharCode(u8[p + 4], u8[p + 5], u8[p + 6], u8[p + 7]); if (ty === "tEXt") { const txt = new TextDecoder("latin1").decode(u8.subarray(p + 8, p + 8 + len)); const z = txt.indexOf("\0"); const kw = txt.slice(0, z); if (/^(chara|ccv3)$/.test(kw)) { const bin = atob(txt.slice(z + 1)); j = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); } } p += 12 + len; }
+          } else j = JSON.parse(await f.text());
+          if (!j) throw new Error("no data");
+          const d = j.data || j, book = d.character_book || (j.entries ? j : null) || (d.entries ? d : null);
+          let raw = book && book.entries; if (raw && !Array.isArray(raw)) raw = Object.values(raw);
+          const S0 = v => String(v == null ? "" : v);
+          const list = (raw || []).filter(e => e && !e.disable && e.enabled !== false && S0(e.content || e.text).trim()).slice(0, 200).map(e => {
+            const keys = (Array.isArray(e.keys) ? e.keys : Array.isArray(e.key) ? e.key : S0(e.keys || e.key).split(/[,，]/)).map(x => S0(x).trim()).filter(Boolean).slice(0, 10);
+            const kind = KINDS().some(k => k[0] === e.kind) ? e.kind : "lore";
+            return { t: S0(e.t || e.comment || e.name || keys[0] || "").slice(0, 40), kind, keys, text: S0(e.text || e.content).slice(0, 2000), always: !!(e.always || e.constant) };
+          });
+          if (!list.length) return toastX(T("这个文件里没有找到世界书条目", "No lorebook entries found in this file"));
+          ED.entries = (ED.entries || []).filter(e => S0(e.text).trim() || S0(e.t).trim()).concat(list);
+          if (!S0(ED.title).trim()) ED.title = S0(j.title || (book && book.name) || d.name || f.name.replace(/\.(json|png)$/i, "")).slice(0, 60);
+          if (!S0(ED.intro).trim() && (j.intro || (book && book.description))) ED.intro = S0(j.intro || book.description).slice(0, 800);
+          paintEd(); toastX(T("已导入 " + list.length + " 个条目，可以逐条修改后保存", "Imported " + list.length + " entries — edit and save"));
+        } catch (_) { toastX(T("读不了这个文件：请选 SillyTavern 世界书 / 角色卡 JSON 或 PNG", "Couldn't read this file")); }
+      };
+      inp.click(); return;
+    }
+    if (t.closest("[data-lb256jout]")) {
+      readEd();
+      try {
+        const out = { miru_lorebook: 1, title: ED.title || "", intro: ED.intro || "", tags: ED.tags || [], entries: (ED.entries || []).map((e, i) => ({ t: e.t || "", kind: e.kind || "lore", keys: e.keys || [], text: e.text || "", always: !!e.always, comment: e.t || "", key: e.keys || [], content: e.text || "", constant: !!e.always, uid: i })) };
+        const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: "application/json" })); a.download = (ED.title || "worldbook").replace(/[\\/:*?"<>|]/g, "_") + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      } catch (_) {}
+      return;
+    }
     if (t.closest("[data-lb256eadd]")) { readEd(); ED.entries.push({ t: "", kind: "lore", keys: [], text: "", always: false }); paintEd(); const ents = document.querySelectorAll("#lb256 .ent"); if (ents.length) ents[ents.length - 1].scrollIntoView({ block: "center" }); return; }
     if ((x = t.closest("[data-lb256edel]"))) { readEd(); ED.entries.splice(+x.dataset.lb256edel, 1); paintEd(); return; }
     if ((x = t.closest("[data-lb256save]"))) { saveEd(x.dataset.lb256save === "pub"); return; }
