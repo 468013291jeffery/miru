@@ -45,7 +45,7 @@ check('ledger exists, is version 1 and carries a rights statement for the produc
   assert(fs.existsSync(ledgerPath), 'audio rights ledger is required: docs/ios-remediation/audio-assets.json');
   const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
   assert.equal(ledger.version, 1);
-  assert.equal(ledger.baseline, '0d03bf4b251f99c4d4c6b56a6261b61456a37327');
+  assert(/origin\/main 954ac9e1/.test(ledger.baseline), 'ledger must describe the latest code baseline it was built from');
   assert.equal(ledger.rightsStatement.holder, 'tiger');
   assert.equal(ledger.rightsStatement.verified, false, 'rights must stay unverified until per-track evidence is attached');
 });
