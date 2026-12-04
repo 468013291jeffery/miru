@@ -8284,7 +8284,10 @@
     const X = window.__webpay; if (typeof X !== "function" || X.__np) return;
     ORIG = X;
     const wrapped = async function (sku, n) {
-      if (!(await probe())) return X.apply(this, arguments);
+      /* 2026-12-04 不再先等服务器回话再弹窗（网络慢时要等 20 多秒，用户以为点了没反应）：已知没开加密货币就直接走原来的；
+         否则马上弹出选择窗口，后台再确认，确认没开就把「加密货币」按钮去掉。 */
+      if (npOn === false) return X.apply(this, arguments);
+      if (npOn === null) probe().then(v => { if (!v) { const el = document.querySelector('.sheet [data-np250="crypto"]'); if (el) { const t = document.querySelector("[data-np250tip]"); el.remove(); if (t) t.remove(); } } });
       try {
         sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
           + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
@@ -8297,6 +8300,7 @@
     wrapped.__np = 1; window.__webpay = wrapped;
   };
   install(); setTimeout(install, 1500); setTimeout(install, 5000);
+  setTimeout(() => { try { if (cloudInfo().token) probe(); } catch (_) {} }, 6000);
   window.addEventListener("click", e => {
     const x = e.target && e.target.closest && e.target.closest("[data-np250]"); if (!x) return;
     e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {}
@@ -8574,7 +8578,7 @@
   if (typeof capi !== "function") return;
   const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
   let on = null, poll = null;
-  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { on = false; } return on; }
+  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { return false; /* 网络失败不记住，下次再问 */ } return on; }
   const allowed = () => { try { return !(window.MIRU_TWA && window.MIRU_STORE !== "web"); } catch (_) { return true; } };
   async function wallet() { try { const r = await capi("/wallet"); if (r && r.ok && typeof r.j.gems === "number") { S.keys = r.j.gems; try { const c = cloudInfo(); c.known = r.j.gems; } catch (_) {} save(); if (typeof keysChip === "function") keysChip(); return r.j.gems; } } catch (_) {} return null; }
   async function syncOnce() { try { const r = await capi("/alipay", { json: { op: "sync" } }); if (r && r.ok && r.j.added > 0) { const g = await wallet(); toast(T("支付宝充值到账 +" + r.j.added + " 💎", "Alipay top-up: +" + r.j.added + " 💎") + (g != null ? T("，现在有 ", " · now ") + g : "")); return true; } } catch (_) {} return false; }
