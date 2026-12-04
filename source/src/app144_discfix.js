@@ -437,7 +437,7 @@
   const refresh = () => { const l = document.getElementById("voiceList146"), q = document.getElementById("voiceQ146"); if (l) l.innerHTML = listHTML(q && q.value); };
 
   /* ---------- 我的声音（录音） ---------- */
-  const REC = { on: false, rec: null, chunks: [], t0: 0, tick: null, stream: null };
+  const REC = { on: false, pending: false, cancelled: false, rec: null, chunks: [], t0: 0, tick: null, stream: null };
   /* iPhone Safari 只认 audio/mp4；把它排在前面。都不行就用 WebAudio 自己录 WAV（不依赖 MediaRecorder） */
   const SAFARI = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Android/.test(navigator.userAgent);
   function mimes() {
@@ -471,9 +471,9 @@
     const clip = S.myVoice && /^data:audio|^blob:/.test(S.myVoice) ? S.myVoice : null, on = cloneOn(), busy = CL_BUSY;
     return '<div class="eyebrow">' + T("我的声音", "My voice") + '</div><p class="xs dim" style="margin-top:6px;line-height:1.55">' + T("录一段 8–15 秒你自己说话的声音（正常语速、安静的地方），可以用它给你的角色配音。", "Record 8–15 seconds of yourself talking (normal pace, quiet room) — it can voice your character.") + '</p>' +
       '<div class="row" style="margin-top:10px;gap:8px;align-items:center">' +
-      (clip ? '<audio controls style="height:36px;flex:1;min-width:0" src="' + clip + '"></audio><button class="btn btn-q btn-sm" data-v146del="1">' + T("删除", "Delete") + '</button><button class="btn btn-g btn-sm" data-v146rec="1">' + T("重录", "Redo") + '</button>'
-        : '<button class="btn ' + (REC.on ? "btn-p" : "btn-g") + ' btn-sm" data-v146rec="1">' + (REC.on ? "■ " + T("停止", "Stop") : "🎙️ " + T("开始录音", "Record")) + '</button><span class="xs faint" id="v146hint">' + (REC.on ? T("正在录音 ", "Recording ") + '<b id="v146sec">0</b>s' : T("点一下开始，再点一下停止", "Tap to start, tap again to stop")) + '</span>') + '</div>' +
-      (clip ? '<div class="v146cl' + (on ? " on" : "") + '"><div class="row" style="gap:10px;align-items:center"><span style="font-size:20px">🎭</span><div class="grow" style="min-width:0"><b>' + T("用我的声音给我的角色配音", "Voice my character with my voice") + '</b><small>' +
+      (clip && !REC.on && !REC.pending ? '<audio controls style="height:36px;flex:1;min-width:0" src="' + clip + '"></audio><button class="btn btn-q btn-sm" data-v146del="1">' + T("删除", "Delete") + '</button><button class="btn btn-g btn-sm" data-v146rec="1">' + T("重录", "Redo") + '</button>'
+        : '<button class="btn ' + (REC.on ? "btn-p" : "btn-g") + ' btn-sm" data-v146rec="1"' + (REC.pending ? ' disabled' : '') + '>' + (REC.on ? "■ " + T("停止", "Stop") : REC.pending ? T("正在开始…", "Starting…") : "🎙️ " + T("开始录音", "Record")) + '</button><span class="xs faint" id="v146hint">' + (REC.on ? T("正在录音 ", "Recording ") + '<b id="v146sec">0</b>s' : REC.pending ? T("请允许 MIRU 使用麦克风", "Allow MIRU to use the microphone") : T("点一下开始，再点一下停止", "Tap to start, tap again to stop")) + '</span>') + '</div>' +
+      (clip && !REC.on && !REC.pending ? '<div class="v146cl' + (on ? " on" : "") + '"><div class="row" style="gap:10px;align-items:center"><span style="font-size:20px">🎭</span><div class="grow" style="min-width:0"><b>' + T("用我的声音给我的角色配音", "Voice my character with my voice") + '</b><small>' +
           (busy ? T("正在上传……", "Uploading…") : on ? T("已开启：剧里你说的话会用你的声音读出来", "On: your lines in stories are read in your voice") : T("关闭中：你的台词用上面「我（主角）」选的声音", "Off: your lines use the voice picked for “Me” above")) + '</small></div>' +
           '<button class="btn ' + (on ? "btn-g" : "btn-p") + ' btn-sm" data-v146clone="1"' + (busy ? " disabled" : "") + '>' + (on ? T("关闭", "Turn off") : T("开启", "Turn on")) + '</button></div>' +
           (on ? '<button class="v146b" style="margin-top:8px" data-v146play="me">▶ ' + T("听听效果", "Preview") + '</button>' : '') +
@@ -512,44 +512,78 @@
   }
   const paintMy = () => { const c = document.querySelector(".me-myv"); if (c) c.innerHTML = myvHTML(); };
   function micErr(e) {
+    if (window.MIRU_MICROPHONE) return window.MIRU_MICROPHONE.errorMessage(e, T(true, false));
     const n = e && e.name;
     if (n === "NotAllowedError" || n === "SecurityError") return T("麦克风没有被允许：请在浏览器地址栏左侧（或手机 设置 → 隐私 → 麦克风）允许 miru.plus 使用麦克风，然后再试。", "Microphone access was blocked — allow it for miru.plus in your browser or phone settings, then try again.");
     if (n === "NotFoundError" || n === "OverconstrainedError") return T("这台设备上没找到麦克风。", "No microphone found on this device.");
     if (n === "NotReadableError") return T("麦克风正被别的应用占用，关掉它再试。", "Another app is using the microphone — close it and retry.");
-    return T("录音没能开始（" + (n || "unknown") + "）。请在 设置 → Safari → 麦克风 里选「允许」，再刷新页面重试。", "Recording couldn't start (" + (n || "unknown") + "). Allow the microphone for this site in your browser settings, then reload.");
+    return T("录音没能开始（" + (n || "unknown") + "）。请检查浏览器的麦克风权限，再刷新页面重试。", "Recording couldn't start (" + (n || "unknown") + "). Check microphone access in your browser settings, then reload.");
   }
+  function releaseRecording() {
+    REC.on = false; clearInterval(REC.tick); REC.tick = null;
+    try { REC.stream && REC.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+    REC.stream = null; REC.rec = null;
+  }
+  function cancelRecording() {
+    if (!REC.on && !REC.pending) return;
+    REC.cancelled = true;
+    const rec = REC.rec;
+    try { if (rec) Promise.resolve(rec.cancel ? rec.cancel() : rec.stop()).catch(() => {}); } catch (_) {}
+    releaseRecording(); paintMy();
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) cancelRecording(); });
+  window.addEventListener("pagehide", cancelRecording);
   async function recToggle() {
-    if (REC.on) { try { REC.rec.stop(); } catch (_) {} return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(window.isSecureContext ? micErr({ name: "x" }) : T("需要用 https://miru.plus 打开才能录音", "Open https://miru.plus to record")); return; }
-    /* 2026-11-13：iPhone 上的各家浏览器（WebKit 内核）MediaRecorder 常报 InvalidStateError ⇒ iPhone/iPad 先用 WebAudio 录 WAV；
-       AudioContext 必须在点按的那一刻建好并 resume，否则等完麦克风授权再建会被静音。MediaRecorder 失败一次就换新的麦克风流再试。 */
-    const ACx = window.AudioContext || window.webkitAudioContext; let pre = null;
-    try { if (ACx) { pre = new ACx(); pre.resume && pre.resume().catch(() => {}); } } catch (_) { pre = null; }
-    const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    let stream;
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch (e) { console.warn("[146] mic", e); try { pre && pre.close(); } catch (_) {} toast(micErr(e)); return; }
-    const fresh = async () => { try { if (stream.getAudioTracks().every(t => t.readyState === "live")) return; stream.getTracks().forEach(t => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (_) {} };
-    let rec = null, kind = "", lastErr = null;
-    const tryWav = () => { try { const r = wavRecorder(stream, pre); r.start(); rec = r; kind = "audio/wav"; pre = null; } catch (e) { lastErr = e; console.warn("[146] wav", e); } };
-    if (ios && pre) tryWav();
-    if (!rec) for (const m of mimes()) {
-      await fresh();
-      try { const r = new MediaRecorder(stream, m ? { mimeType: m } : undefined); r.start(250); rec = r; kind = r.mimeType || m; break; } catch (e) { lastErr = e; console.warn("[146] MediaRecorder", m, e); }
-    }
-    if (!rec && !ios) { await fresh(); if (!pre) { try { pre = new ACx(); } catch (_) {} } tryWav(); }
-    if (!rec) { try { stream.getTracks().forEach(t => t.stop()); pre && pre.close(); } catch (_) {} toast(micErr(lastErr)); return; }
-    try { if (pre) pre.close(); } catch (_) {}
-    Object.assign(REC, { on: true, rec, chunks: [], t0: Date.now(), stream });
-    rec.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
-    rec.onstop = () => {
-      REC.on = false; clearInterval(REC.tick); try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
-      const blob = new Blob(REC.chunks, { type: (kind || "audio/mp4").split(";")[0] });
-      if (blob.size < 1200) { toast(T("没录到声音，再试一次", "Nothing was recorded — try again")); paintMy(); return; }
-      const fr = new FileReader(); fr.onload = async () => { const was = cloneOn(); if (was && !await cloneToggle()) return; S.myVoice = fr.result; try { save(); } catch (_) {} toast(T("录好了", "Recorded")); paintMy(); if (was) cloneToggle(); }; fr.readAsDataURL(blob);
-    };
-    paintMy();
-    REC.tick = setInterval(() => { const s = Math.floor((Date.now() - REC.t0) / 1000), el = document.getElementById("v146sec"); if (el) el.textContent = s; if (s >= 15) try { rec.stop(); } catch (_) {} }, 250);
+    if (REC.pending) return;
+    if (REC.on) { try { await REC.rec.stop(); } catch (_) {} return; }
+    REC.pending = true; REC.cancelled = false; paintMy();
+    let stream = null, rec = null, kind = "", pre = null;
+    try {
+      if (window.MIRU_MICROPHONE && window.MIRU_MICROPHONE.isAvailable()) {
+        rec = await window.MIRU_MICROPHONE.startRecording(); kind = rec.mimeType;
+      } else {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { toast(window.MIRU_MICROPHONE || window.isSecureContext ? micErr({ name: "NotSupportedError" }) : T("需要用 https://miru.plus 打开才能录音", "Open https://miru.plus to record")); return; }
+        /* 2026-11-13：iPhone 上的各家浏览器（WebKit 内核）MediaRecorder 常报 InvalidStateError ⇒ iPhone/iPad 先用 WebAudio 录 WAV；
+           AudioContext 必须在点按的那一刻建好并 resume，否则等完麦克风授权再建会被静音。MediaRecorder 失败一次就换新的麦克风流再试。 */
+        const ACx = window.AudioContext || window.webkitAudioContext;
+        try { if (ACx) { pre = new ACx(); pre.resume && pre.resume().catch(() => {}); } } catch (_) { pre = null; }
+        const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+        catch (e) { console.warn("[146] mic", e); try { pre && pre.close(); } catch (_) {} toast(micErr(e)); return; }
+        const fresh = async () => { try { if (stream.getAudioTracks().every(t => t.readyState === "live")) return; stream.getTracks().forEach(t => t.stop()); stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (_) {} };
+        let lastErr = null;
+        const tryWav = () => { try { const r = wavRecorder(stream, pre); r.start(); rec = r; kind = "audio/wav"; pre = null; } catch (e) { lastErr = e; console.warn("[146] wav", e); } };
+        if (ios && pre) tryWav();
+        if (!rec) for (const m of mimes()) {
+          await fresh();
+          try { const r = new MediaRecorder(stream, m ? { mimeType: m } : undefined); r.start(250); rec = r; kind = r.mimeType || m; break; } catch (e) { lastErr = e; console.warn("[146] MediaRecorder", m, e); }
+        }
+        if (!rec && !ios) { await fresh(); if (!pre) { try { pre = new ACx(); } catch (_) {} } tryWav(); }
+        if (!rec) { try { stream.getTracks().forEach(t => t.stop()); pre && pre.close(); } catch (_) {} toast(micErr(lastErr)); return; }
+        try { if (pre) pre.close(); } catch (_) {}
+      }
+      if (REC.cancelled || document.hidden) {
+        try { await (rec.cancel ? rec.cancel() : rec.stop()); } catch (_) {}
+        try { stream && stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        return;
+      }
+      Object.assign(REC, { on: true, rec, chunks: [], t0: Date.now(), stream });
+      rec.oncancel = () => { REC.cancelled = true; releaseRecording(); paintMy(); };
+      rec.onerror = e => { releaseRecording(); toast(micErr(e && (e.error || e))); paintMy(); };
+      rec.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+      rec.onstop = () => {
+        releaseRecording();
+        if (REC.cancelled) { paintMy(); return; }
+        const blob = new Blob(REC.chunks, { type: (kind || "audio/mp4").split(";")[0] });
+        if (blob.size < 1200) { toast(T("没录到声音，再试一次", "Nothing was recorded — try again")); paintMy(); return; }
+        const fr = new FileReader(); fr.onload = async () => { const was = cloneOn(); if (was && !await cloneToggle()) return; S.myVoice = fr.result; try { save(); } catch (_) {} toast(T("录好了", "Recorded")); paintMy(); if (was) cloneToggle(); }; fr.readAsDataURL(blob);
+      };
+      paintMy();
+      REC.tick = setInterval(() => { const s = Math.floor((Date.now() - REC.t0) / 1000), el = document.getElementById("v146sec"); if (el) el.textContent = s; if (s >= 15) try { Promise.resolve(rec.stop()).catch(() => {}); } catch (_) {} }, 250);
+    } catch (e) {
+      try { stream && stream.getTracks().forEach(t => t.stop()); pre && pre.close(); } catch (_) {}
+      releaseRecording(); if (!REC.cancelled) toast(micErr(e));
+    } finally { REC.pending = false; paintMy(); }
   }
 
   /* ---------- 装到「我的」页 ---------- */

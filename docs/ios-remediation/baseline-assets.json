@@ -1,0 +1,12 @@
+{
+  "baseline": "0d03bf4b251f99c4d4c6b56a6261b61456a37327",
+  "archive": "MIRU-Build8.xcarchive",
+  "publicManifests": {
+    "ios-remote.json": "1ce78fc2c085c5855ffae02709108e4bf3f2f67c9a292ecf9fa19f27ad8846e9",
+    "ios-resources.json": "76e44f2036e9e76479b225adbaa76d5964ce513bbfca193f67ab31c8cd9e9324"
+  },
+  "materialized": 4086,
+  "remoteVerified": 3330,
+  "mismatches": [],
+  "note": "Bundled media copied from immutable Build8 archive; matching remote media hardlinked read-only for packaging. No original asset was modified."
+}

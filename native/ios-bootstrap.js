@@ -7,7 +7,7 @@
  if(localStorage.getItem('miru.deleteLocalPending'))window.MIRU_ACCOUNT_DELETED=true;
  const plugin=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.MIRUNative;
  if(!plugin)throw new Error('MIRU native bridge unavailable');
- const methods=['configuration','products','purchase','pendingTransactions','finish','signInWithApple','signInWithGoogle','showRewardedAd','privacyOptions'];
+ const methods=['configuration','products','purchase','pendingTransactions','finish','signInWithApple','signInWithGoogle','showRewardedAd','privacyOptions','requestMicrophonePermission','startVoiceRecording','stopVoiceRecording','cancelVoiceRecording'];
  const native={platform:'ios'};
  methods.forEach(function(name){native[name]=function(args){return plugin[name](args||{});};});
  native.addListener=function(name,fn){return plugin.addListener(name,fn);};
@@ -40,6 +40,7 @@
   if(url.pathname.startsWith('/api/')&&((url.protocol==='capacitor:'&&url.hostname==='localhost')||url.origin==='https://www.miru.plus'))url.href='https://miru.plus'+url.pathname+url.search;
   if(url.origin==='https://miru.plus'&&url.pathname.startsWith('/api/')){
    const headers=new Headers(init&&init.headers||(input instanceof Request?input.headers:undefined));
+   if(!headers.has('Authorization')&&/^\/api\/(?:longcat|tts)$/.test(url.pathname)&&typeof window.cloudAuth==='function'){const auth=window.cloudAuth();if(auth.Authorization)headers.set('Authorization',auth.Authorization);}
    headers.set('X-Miru-Client','ios');
    return originalFetch(input instanceof Request?new Request(url.href,input):url.href,Object.assign({},init,{headers:headers}));
   }

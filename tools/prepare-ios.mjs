@@ -23,7 +23,7 @@ const FILES=['index.html','config.js','tune.js','pdfjs_embed.js','miru_rules.js'
 const DIRS=['art','audio','video','content','scripts','icons'];
 const REF=/(?:^|["'`(\s/])((?:art|video|scripts|audio)\/[^"'`()\s<>?#]+?\.(?:png|jpe?g|webp|gif|mp3|m4a|wav|ogg|mp4|webm|html))(?=["'`)\s?#]|$)/gi;
 export function nativeHTML(html) {
- return html.replace(/<script\b[^>]*src=["'][^"']*(?:googlesyndication\.com|adsbygoogle)[^"']*["'][^>]*>\s*<\/script>/gi,'').replace('<script src="config.js"></script>','<script src="ios-bootstrap.js"></script>\n<script src="config.js"></script>');
+ return html.replace(/<script\b[^>]*src=["'][^"']*(?:googlesyndication\.com|adsbygoogle)[^"']*["'][^>]*>\s*<\/script>/gi,'').replace('<script src="config.js"></script>','<script src="ios-bootstrap.js"></script>\n<script src="ios-microphone.js"></script>\n<script src="config.js"></script>');
 }
 const norm=s=>{try{s=decodeURI(s)}catch{}return s.replace(/^\.?\//,'')};
 // 首页/外壳直接写死的资源 + 剧目 JSON 里的封面字段：这些留在包里
@@ -80,10 +80,13 @@ export async function prepare(root=ROOT,dest=path.join(root,'native/www'),opts={
  for(const f of FILES)await copy(f);
  for(const dir of DIRS){try{await walk(dir)}catch(e){if(e.code==='ENOENT'&&dir==='icons')continue;throw e}}
  await copy('native/ios-bootstrap.js');
+ await copy('native/ios-microphone.js');
  await copyFile(path.join(root,'native/ios-bootstrap.js'),path.join(dest,'ios-bootstrap.js'));
+ await copyFile(path.join(root,'native/ios-microphone.js'),path.join(dest,'ios-microphone.js'));
  // Remove the source-location copy; only the bootstrap at the web root is needed.
  await rm(path.join(dest,'native'),{recursive:true});
- manifest.splice(manifest.indexOf('native/ios-bootstrap.js'),1);manifest.push('ios-bootstrap.js');
+ manifest.splice(manifest.indexOf('native/ios-bootstrap.js'),1);manifest.splice(manifest.indexOf('native/ios-microphone.js'),1);
+ manifest.push('ios-bootstrap.js','ios-microphone.js');
  manifest.sort();await writeFile(path.join(dest,'ios-resources.json'),JSON.stringify(manifest,null,2)+'\n');
  const files=Object.fromEntries(Object.keys(remote).sort().map(k=>[k,remote[k]]));
  await writeFile(path.join(dest,'ios-remote.json'),JSON.stringify({version:REMOTE_VERSION,base:REMOTE_BASE,files})+'\n');

@@ -96,6 +96,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS script_versions (id BIGSERIAL PRIMARY KEY, script_id TEXT, stage INT, note TEXT, data JSONB, by_name TEXT, at TIMESTAMPTZ DEFAULT now())`,
   `CREATE INDEX IF NOT EXISTS script_versions_idx ON script_versions (script_id, id DESC)`,
   ...require('./_apple').SCHEMA,
+  ...require('./_moderation').SCHEMA,
 ];
 async function db() {
   if (!hasDb()) { const e = new Error('database not configured'); e.code = 503; throw e; }
@@ -106,7 +107,8 @@ async function db() {
 }
 
 /* ---------- auth ---------- */
-function secret() { return process.env.AUTH_SECRET || process.env.LONGCAT_API_KEY || 'miru-dev-secret-change-me'; }
+function hasAuthSecret() { return typeof process.env.AUTH_SECRET === 'string' && !!process.env.AUTH_SECRET.trim(); }
+function secret() { if (!hasAuthSecret()) { const e = new Error('authentication not configured'); e.code = 503; throw e; } return process.env.AUTH_SECRET; }
 const b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
 function sign(payload) {
   const body = b64u(JSON.stringify(payload));
@@ -114,6 +116,7 @@ function sign(payload) {
   return body + '.' + mac;
 }
 function verify(tok) {
+  if (!hasAuthSecret()) return null;
   if (!tok || tok.indexOf('.') < 0) return null;
   const [body, mac] = tok.split('.');
   const exp = b64u(crypto.createHmac('sha256', secret()).update(body).digest());
@@ -122,7 +125,7 @@ function verify(tok) {
 }
 function tokenFor(uid, role, tv) { return sign({ uid, role: role || 'user', tv: tv || 0, iat: Date.now(), exp: Date.now() + 365 * 864e5 }); }
 function who(req) { const h = req.headers.authorization || ''; return verify(h.replace(/^Bearer\s+/i, '')); }
-function needUser(req, res) { const u = who(req); if (!u) { bad(res, 'not signed in', 401); return null; } return u; }
+function needUser(req, res) { if (!hasAuthSecret()) { bad(res, 'authentication not configured', 503); return null; } const u = who(req); if (!u) { bad(res, 'not signed in', 401); return null; } return u; }
 function hashPass(pw, salt) { salt = salt || crypto.randomBytes(16).toString('hex'); const h = crypto.scryptSync(String(pw), salt, 32).toString('hex'); return salt + ':' + h; }
 function checkPass(pw, stored) { if (!stored) return false; const [salt] = stored.split(':'); const a = Buffer.from(hashPass(pw, salt)), b = Buffer.from(stored); return a.length === b.length && crypto.timingSafeEqual(a, b); }
 const newId = p => (p || '') + Date.now().toString(36) + crypto.randomBytes(5).toString('hex');
@@ -256,6 +259,14 @@ async function needActive(req, res) {
   const day = new Date().toISOString().slice(0, 10), k = u.uid + day;
   if (!_seen.has(k)) { _seen.add(k); if (_seen.size > 50000) _seen.clear(); await sql('INSERT INTO user_days (user_id, day) VALUES ($1, CURRENT_DATE) ON CONFLICT DO NOTHING', [u.uid]); await sql('UPDATE users SET last_seen=now() WHERE id=$1', [u.uid]); }
   return u;
+}
+async function needAI(req, res) {
+  const u = needUser(req, res); if (!u) return null;
+  if (!u.adm) return needActive(req, res);
+  const a = await whoAdmin(req);
+  if (!a) { bad(res, 'admin session expired', 401); return null; }
+  if (!can(a.role, 'config') && !can(a.role, 'scripts')) { bad(res, 'AI permission required', 403); return null; }
+  return a;
 }
 
 /* ---------- v2.7: operations config (editable in the console; defaults below) ---------- */
@@ -456,4 +467,4 @@ async function adultAccess(req, cfg) {
   return { ok: true };
 }
 const isAdultWork = w => !!(w && w.pack && w.pack.meta && (w.pack.meta.adult === true || w.pack.meta.adult === 'true'));
-module.exports = { SCHEMA, region, adultAccess, adultRegionOk, isAdultWork, needActive, addUsage, config, configReset, CONFIG_DEFAULTS, ROLES, can, adminToken, whoAdmin, audit, ip, hasMail, hasSES, hasBrevoMail, hasBrevoSMS, sendMail, mailLast, hasSMS, sendSMS, smsLast, firebaseConfig, verifyFirebase, oauthConfig, verifyGoogle, verifyApple, verify, cors, send, bad, db, hasDb, who, needUser, tokenFor, hashPass, checkPass, newId, isAdmin, bump, safety, structureQA, llm, embed, cosine, embedPreferred, embedLast: () => _embLast, hasBlob, blobPut, blobDel, readBody, jsonBody, wrap, crypto, planValid: require('./_plan').planValid };
+module.exports = { SCHEMA, region, adultAccess, adultRegionOk, isAdultWork, needActive, needAI, hasAuthSecret, secret, addUsage, config, configReset, CONFIG_DEFAULTS, ROLES, can, adminToken, whoAdmin, audit, ip, hasMail, hasSES, hasBrevoMail, hasBrevoSMS, sendMail, mailLast, hasSMS, sendSMS, smsLast, firebaseConfig, verifyFirebase, oauthConfig, verifyGoogle, verifyApple, verify, cors, send, bad, db, hasDb, who, needUser, tokenFor, hashPass, checkPass, newId, isAdmin, bump, safety, structureQA, llm, embed, cosine, embedPreferred, embedLast: () => _embLast, hasBlob, blobPut, blobDel, readBody, jsonBody, wrap, crypto, planValid: require('./_plan').planValid };

@@ -11,13 +11,11 @@ function frontend(result){
  return {c,S,notices,remove:()=>handlers.click({target:{closest:()=>({dataset:{v146del:'1'}})},preventDefault(){},stopImmediatePropagation(){}})};
 }
 async function response(status,body){return {ok:status===200,status,json:async()=>body};}
-async function audio(voice){
- const headers={},res={setHeader(k,v){headers[k]=v},status(){return this},send(){}};
- const tail=tts.slice(tts.indexOf('  const text = String(q.t'),tts.lastIndexOf('\n};'));
- const out={buf:Buffer.from('RIFFfixture'),type:'audio/wav'};
- const c={Buffer,process:{env:{}},isUV:x=>/^u[0-9a-f]{20}$/.test(x),QLANG:{en:true},L:{config:async()=>({})},qwenSites:()=>[],viaClone:async()=>out,viaSpace:async()=>out};
- vm.runInNewContext('run=async function(req,res){const q=req.query;\n'+tail+'\n}',c);
- await c.run({query:{t:'Hello',v:voice,l:'en'}},res);return headers['Cache-Control'];
+async function audio(voice,reference=false){
+ const headers={},res={code:200,setHeader(k,v){headers[k]=v},status(code){this.code=code;return this},json(body){this.body=body},send(body){this.body=body}};
+ const L={...require('../api/_lib'),needAI:async()=>({uid:'fixture'}),config:async()=>({})},Voice={...require('../api/_voice'),file:()=>({f:'fixture.wav',type:'audio/wav'})};
+ const c={module:{exports:{}},Buffer,AbortController,setTimeout,clearTimeout,process:{env:{TTS_SPACE_URL:'https://space.fixture'}},require:n=>n==='./_lib'?L:n==='./_voice'?Voice:n==='fs'?{readFileSync:()=>Buffer.from('RIFFfixture')}:require(n),fetch:async url=>String(url).endsWith('/gen_single')?new Response(JSON.stringify({event_id:'fixture'})):String(url).endsWith('/gen_single/fixture')?new Response('event: complete\ndata: [{"url":"https://space.fixture/audio.wav"}]\n\n'):new Response(Buffer.from('RIFFfixture'),{headers:{'Content-Type':'audio/wav'}})};
+ vm.runInNewContext(tts,c);await c.module.exports({method:'GET',headers:{authorization:'Bearer fixture',host:'miru.plus'},query:reference?{vref:voice}:{t:'Hello',v:voice,l:'en'}},res);assert.equal(res.code,200);return headers['Cache-Control'];
 }
 let pass=0,fail=0;
 async function check(name,f){try{await f();pass++;console.log('PASS '+name)}catch(e){fail++;console.error('FAIL '+name+': '+e.message)}}
@@ -41,12 +39,7 @@ async function check(name,f){try{await f();pass++;console.log('PASS '+name)}catc
   vm.runInNewContext('redo='+handler,x.c);const old=x.S.myVoice;await x.c.redo();assert.equal(x.S.myVoice,old);assert.equal(x.S.myClone?.id,id);
  });
  await check('custom voice synthesis is never public cached',async()=>assert.match(await audio(id),/no-store/));
- await check('preset voice caching remains unchanged',async()=>assert.match(await audio('m1'),/^public,.*immutable/));
- await check('reference clips are not retained in client or shared caches',async()=>{
-  const part=tts.slice(tts.indexOf('  if (q.vref)'),tts.indexOf('  if (q.doubao)'));const headers={};
-  const c={require:()=>({readFileSync:()=>Buffer.from('fixture')}),vfile:()=>({f:'fixture',type:'audio/wav'})};
-  vm.runInNewContext('run=function(q,res){'+part+'}',c);
-  c.run({vref:id},{setHeader:(k,v)=>headers[k]=v,status(){return this},send(){}});assert.match(headers['Cache-Control'],/no-store/);
- });
+ await check('preset synthesis cannot bypass authentication through a shared cache',async()=>assert.match(await audio('m1'),/^private,.*no-store/));
+ await check('reference clips are not retained in client or shared caches',async()=>assert.match(await audio(id,true),/no-store/));
  console.log(pass+' passed, '+fail+' failed');process.exitCode=fail?1:0;
 })().catch(e=>{console.error(e);process.exitCode=1});

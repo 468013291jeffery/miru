@@ -1,0 +1,86 @@
+/* Build 8 首发音频权利台账：每条实际打包的音轨都必须被记录，且台账与文件内容一致。
+   本测试不判断音乐是否好听，也不代替授权凭证；它保证“来源未知且仍在使用”的音轨无法悄悄进入候选包。 */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { execFileSync } = require('node:child_process');
+const root = path.resolve(__dirname, '..');
+const ledgerPath = path.join(root, 'docs/ios-remediation/audio-assets.json');
+const AUDIO = /\.(mp3|wav|ogg|m4a)$/i;
+const VOICE = /\/voice\/|\/voice-zh\//;
+const ROOTS = ['art', 'audio', 'scripts'];
+
+function shippedAudio() {
+  const found = [];
+  const walk = rel => {
+    let entries;
+    try { entries = fs.readdirSync(path.join(root, rel), { withFileTypes: true }); } catch (e) { if (e.code === 'ENOENT') return; throw e; }
+    for (const entry of entries) {
+      const next = rel + '/' + entry.name;
+      if (entry.isDirectory()) { if (entry.name !== 'node_modules') walk(next); }
+      else if (AUDIO.test(entry.name) && !VOICE.test('/' + next)) found.push(next);
+    }
+  };
+  ROOTS.forEach(walk);
+  return found.sort();
+}
+
+let pass = 0, fail = 0;
+function check(name, fn) { try { fn(); pass++; console.log('PASS ' + name); } catch (e) { fail++; console.error('FAIL ' + name + ': ' + e.message); } }
+
+check('ledger exists, is version 1 and carries a rights statement for the product owner', () => {
+  assert(fs.existsSync(ledgerPath), 'audio rights ledger is required: docs/ios-remediation/audio-assets.json');
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  assert.equal(ledger.version, 1);
+  assert.equal(ledger.baseline, '0d03bf4b251f99c4d4c6b56a6261b61456a37327');
+  assert.equal(ledger.rightsStatement.holder, 'tiger');
+  assert.equal(ledger.rightsStatement.verified, false, 'rights must stay unverified until per-track evidence is attached');
+});
+
+check('every shipped audio asset is recorded, and nothing recorded has disappeared', () => {
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const listed = ledger.assets.map(a => a.path).sort();
+  assert.deepEqual(listed, shippedAudio(), 'ledger and shipped audio differ');
+  assert.equal(new Set(listed).size, listed.length, 'duplicate ledger paths');
+  assert.equal(ledger.counts.total, listed.length);
+  assert.equal(ledger.counts.bgm, ledger.assets.filter(a => a.kind === 'bgm').length);
+  assert.equal(ledger.counts.fx, ledger.assets.filter(a => a.kind === 'fx').length);
+});
+
+check('ledger hashes and sizes match the files that will be packaged', () => {
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  for (const asset of ledger.assets) {
+    assert(!asset.path.includes('..') && !path.isAbsolute(asset.path), asset.path);
+    const data = fs.readFileSync(path.join(root, asset.path));
+    assert.equal(crypto.createHash('sha256').update(data).digest('hex'), asset.sha256, asset.path);
+    assert.equal(data.length, asset.bytes, asset.path);
+    assert(['bgm', 'fx'].includes(asset.kind), asset.path);
+    assert.equal(asset.rightsClaim, 'owner-declared', asset.path);
+  }
+});
+
+check('no audio asset is left with no rights record at all', () => {
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const silent = ledger.assets.filter(a => !a.rightsClaim && !a.license && !a.evidence).map(a => a.path);
+  assert.deepEqual(silent, [], 'assets without any rights record: ' + silent.join(', '));
+});
+
+check('voice narration and non-audio assets are out of scope', () => {
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  for (const asset of ledger.assets) {
+    assert(!VOICE.test('/' + asset.path), asset.path);
+    assert(AUDIO.test(asset.path), asset.path);
+  }
+});
+
+if (process.argv.includes('--package')) check('prepare-ios packages exactly the recorded audio', () => {
+  const ledger = JSON.parse(fs.readFileSync(ledgerPath, 'utf8'));
+  const out = execFileSync(process.execPath, ['tools/ios-package-selftest.mjs'], { cwd: root, encoding: 'utf8' });
+  assert(/PASS/.test(out));
+  const listed = new Set(ledger.assets.map(a => a.path));
+  for (const rel of shippedAudio()) assert(listed.has(rel), 'unrecorded audio would be packaged: ' + rel);
+});
+
+console.log(pass + ' passed, ' + fail + ' failed');
+process.exitCode = fail ? 1 : 0;

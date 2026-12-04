@@ -4,6 +4,7 @@ import Capacitor
 import StoreKit
 import AuthenticationServices
 import CryptoKit
+import AVFoundation
 #if MIRU_ADS
 import UserMessagingPlatform
 #endif
@@ -61,18 +62,81 @@ final class MIRUBridgeViewController: CAPBridgeViewController {
         #endif
     }
 }
+struct MIRUMicrophoneState {
+    enum Phase { case idle, starting, recording, completed }
+    enum PermissionResult { case ready, denied, cancelled }
+    private(set) var phase: Phase = .idle
+    private var generation: UInt = 0
+    var canStop: Bool { phase == .recording || phase == .completed }
+    mutating func begin() -> UInt? {
+        guard phase == .idle else { return nil }
+        generation &+= 1
+        phase = .starting
+        return generation
+    }
+    mutating func permissionResult(_ token: UInt, granted: Bool, active: Bool) -> PermissionResult {
+        guard phase == .starting, token == generation else { return .cancelled }
+        guard granted else { reset(); return .denied }
+        guard active else { reset(); return .cancelled }
+        phase = .recording
+        return .ready
+    }
+    mutating func complete() -> Bool {
+        guard phase == .recording else { return false }
+        phase = .completed
+        return true
+    }
+    mutating func reset() { generation &+= 1; phase = .idle }
+}
+
+private func miruPurgeVoiceTemporaryFiles(in directory: URL) {
+    for url in (try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [] {
+        if url.lastPathComponent.hasPrefix("miru-voice-"), url.pathExtension == "wav" { try? FileManager.default.removeItem(at: url) }
+    }
+}
+
+// MARK: - Native microphone
+@MainActor
+private final class MIRUVoiceRecordingDelegate: NSObject, AVAudioRecorderDelegate {
+    private weak var owner: MIRUNative?
+    init(owner: MIRUNative) { self.owner = owner; super.init() }
+    nonisolated func audioRecorderDidFinishRecording(_ recorder: AVAudioRecorder, successfully flag: Bool) {
+        DispatchQueue.main.async { [weak self] in self?.owner?.finishVoiceCapture(recorder, successfully: flag, notify: true) }
+    }
+    nonisolated func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
+        DispatchQueue.main.async { [weak self] in self?.owner?.finishVoiceCapture(recorder, successfully: false, notify: true) }
+    }
+}
+
 @objc(MIRUNative)
 public final class MIRUNative: CAPPlugin, CAPBridgedPlugin, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     public let identifier = "MIRUNative"
     public let jsName = "MIRUNative"
-    public let pluginMethods: [CAPPluginMethod] = ["configuration", "products", "purchase", "pendingTransactions", "finish", "signInWithApple", "signInWithGoogle", "showRewardedAd", "privacyOptions"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
+    public let pluginMethods: [CAPPluginMethod] = ["configuration", "products", "purchase", "pendingTransactions", "finish", "signInWithApple", "signInWithGoogle", "showRewardedAd", "privacyOptions", "requestMicrophonePermission", "startVoiceRecording", "stopVoiceRecording", "cancelVoiceRecording"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
     var appleCall: CAPPluginCall?
     var appleController: ASAuthorizationController?
     var updatesTask: Task<Void, Never>?
+    private var voiceState = MIRUMicrophoneState()
+    private var voiceRecorder: AVAudioRecorder?
+    private var voiceDelegate: MIRUVoiceRecordingDelegate?
+    private var voiceFile: URL?
+    private var voiceResult: [String: Any]?
+    private var voiceStartCall: CAPPluginCall?
+    private var voiceStartedAt: TimeInterval = 0
+    private var voiceObservers: [NSObjectProtocol] = []
+    private var previousAudioCategory: AVAudioSession.Category?
+    private var previousAudioMode: AVAudioSession.Mode?
+    private var previousAudioOptions: AVAudioSession.CategoryOptions = []
     #if MIRU_ADS
     var adCoordinator: MIRUAdCoordinator?
     #endif
     override public func load() {
+        miruPurgeVoiceTemporaryFiles(in: FileManager.default.temporaryDirectory)
+        let center = NotificationCenter.default
+        voiceObservers.append(center.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in self?.cancelVoiceCapture(reason: "background") })
+        voiceObservers.append(center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            if (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.began.rawValue { self?.cancelVoiceCapture(reason: "interruption") }
+        })
         #if MIRU_ADS
         DispatchQueue.main.async { MIRUAdCoordinator.updateConsent() }
         #endif
@@ -83,7 +147,145 @@ public final class MIRUNative: CAPPlugin, CAPBridgedPlugin, ASAuthorizationContr
             }
         }
     }
-    deinit { updatesTask?.cancel() }
+    deinit {
+        updatesTask?.cancel()
+        voiceObservers.forEach { NotificationCenter.default.removeObserver($0) }
+        voiceRecorder?.delegate = nil
+        voiceRecorder?.stop()
+        if let url = voiceFile { try? FileManager.default.removeItem(at: url) }
+        restoreVoiceAudioSession()
+    }
+    private func microphoneOriginAllowed(_ call: CAPPluginCall) -> Bool {
+        guard let url = bridge?.webView?.url, url.scheme == "capacitor", url.host == "localhost" else {
+            call.reject("Microphone access is only available in the bundled MIRU app", "MIC_ORIGIN_DENIED"); return false
+        }
+        return true
+    }
+    private func microphonePermission(_ done: @escaping (Bool) -> Void) {
+        if AVCaptureDevice.authorizationStatus(for: .audio) == .notDetermined {
+            AVCaptureDevice.requestAccess(for: .audio) { granted in DispatchQueue.main.async { done(granted) } }
+        } else { done(AVCaptureDevice.authorizationStatus(for: .audio) == .authorized) }
+    }
+    @objc func requestMicrophonePermission(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.microphoneOriginAllowed(call) else { return }
+            self.microphonePermission { granted in
+                let status: String
+                switch AVCaptureDevice.authorizationStatus(for: .audio) {
+                case .authorized: status = "granted"
+                case .denied: status = "denied"
+                case .restricted: status = "restricted"
+                default: status = "notDetermined"
+                }
+                call.resolve(["granted": granted, "status": status])
+            }
+        }
+    }
+    @objc func startVoiceRecording(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [self] in
+            guard self.microphoneOriginAllowed(call) else { return }
+            guard let token = self.voiceState.begin() else { call.reject("A voice recording is already active", "RECORDING_IN_PROGRESS"); return }
+            self.voiceStartCall = call
+            self.microphonePermission { [weak self] granted in
+                guard let self = self else { call.reject("Recording was cancelled", "RECORDING_CANCELLED"); return }
+                let result = self.voiceState.permissionResult(token, granted: granted, active: UIApplication.shared.applicationState != .background)
+                switch result {
+                case .denied:
+                    self.voiceStartCall = nil
+                    call.reject("Allow MIRU microphone access in Settings", "MIC_PERMISSION_DENIED"); return
+                case .cancelled:
+                    // A newer start may be waiting on the same OS permission prompt.
+                    if self.voiceStartCall === call { self.voiceStartCall = nil; call.reject("Recording was cancelled", "RECORDING_CANCELLED") }
+                    return
+                case .ready: break
+                }
+                self.voiceStartCall = nil
+                do {
+                    let session = AVAudioSession.sharedInstance()
+                    self.previousAudioCategory = session.category
+                    self.previousAudioMode = session.mode
+                    self.previousAudioOptions = session.categoryOptions
+                    try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+                    try session.setActive(true)
+                    guard session.isInputAvailable else { throw NSError(domain: "MIRUMicrophone", code: 1) }
+                    let url = FileManager.default.temporaryDirectory.appendingPathComponent("miru-voice-\(UUID().uuidString).wav")
+                    self.voiceFile = url
+                    let recorder = try AVAudioRecorder(url: url, settings: [AVFormatIDKey: kAudioFormatLinearPCM, AVSampleRateKey: 16000.0, AVNumberOfChannelsKey: 1, AVLinearPCMBitDepthKey: 16, AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false])
+                    self.voiceRecorder = recorder
+                    let delegate = MIRUVoiceRecordingDelegate(owner: self)
+                    self.voiceDelegate = delegate
+                    recorder.delegate = delegate
+                    self.voiceStartedAt = ProcessInfo.processInfo.systemUptime
+                    guard recorder.prepareToRecord(), recorder.record(forDuration: 15) else { throw NSError(domain: "MIRUMicrophone", code: 2) }
+                    call.resolve(["recording": true])
+                } catch {
+                    self.cancelVoiceCapture(reason: "start-failed", notify: false)
+                    call.reject("Could not start the MIRU microphone", "MIC_UNAVAILABLE", error)
+                }
+            }
+        }
+    }
+    @objc func stopVoiceRecording(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.microphoneOriginAllowed(call) else { return }
+            guard self.voiceState.canStop else { call.reject("No voice recording is active", "RECORDING_NOT_ACTIVE"); return }
+            if let recorder = self.voiceRecorder { self.finishVoiceCapture(recorder, successfully: true, notify: false) }
+            guard let result = self.voiceResult else { call.reject("The voice recording could not be read", "MIC_UNAVAILABLE"); return }
+            self.voiceResult = nil
+            self.voiceState.reset()
+            call.resolve(result)
+        }
+    }
+    @objc func cancelVoiceRecording(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            guard self.microphoneOriginAllowed(call) else { return }
+            self.cancelVoiceCapture(reason: "cancelled", notify: false)
+            call.resolve(["cancelled": true])
+        }
+    }
+    private func restoreVoiceAudioSession() {
+        guard let category = previousAudioCategory, let mode = previousAudioMode else { return }
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: [.notifyOthersOnDeactivation])
+        try? session.setCategory(category, mode: mode, options: previousAudioOptions)
+        previousAudioCategory = nil
+        previousAudioMode = nil
+    }
+    private func removeVoiceFile() {
+        if let url = voiceFile { try? FileManager.default.removeItem(at: url) }
+        voiceFile = nil
+    }
+    private func cancelVoiceCapture(reason: String, notify: Bool = true) {
+        let wasActive = voiceState.phase != .idle
+        voiceState.reset()
+        voiceStartCall?.reject("Recording was cancelled", "RECORDING_CANCELLED")
+        voiceStartCall = nil
+        voiceRecorder?.delegate = nil
+        voiceRecorder?.stop()
+        voiceRecorder = nil
+        voiceDelegate = nil
+        voiceResult = nil
+        removeVoiceFile()
+        restoreVoiceAudioSession()
+        if wasActive && notify { notifyListeners("voiceRecordingState", data: ["state": "cancelled", "reason": reason]) }
+    }
+    fileprivate func finishVoiceCapture(_ recorder: AVAudioRecorder, successfully: Bool, notify: Bool) {
+        guard recorder === voiceRecorder else { return }
+        let duration = min(15, max(recorder.currentTime, ProcessInfo.processInfo.systemUptime - voiceStartedAt))
+        recorder.delegate = nil
+        recorder.stop()
+        voiceRecorder = nil
+        voiceDelegate = nil
+        defer { removeVoiceFile(); restoreVoiceAudioSession() }
+        guard successfully, duration > 0, let url = voiceFile, let data = try? Data(contentsOf: url), data.count > 44, data.count <= 520000, voiceState.complete() else {
+            voiceState.reset()
+            voiceResult = nil
+            if notify { notifyListeners("voiceRecordingState", data: ["state": "error", "code": "MIC_UNAVAILABLE"]) }
+            return
+        }
+        voiceResult = ["base64": data.base64EncodedString(), "mime": "audio/wav", "duration": duration]
+        if notify { notifyListeners("voiceRecordingState", data: ["state": "stopped"]) }
+    }
     @objc func configuration(_ call: CAPPluginCall) {
         let id = Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String ?? ""
         #if MIRU_ADS

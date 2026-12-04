@@ -1,5 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+process.env.AUTH_SECRET='fixture-wallet-auth-key';
+process.env.IAP_SANDBOX_USER_IDS='review';
 (async()=>{
  let sql,close;
  if(process.env.WALLET_TEST_DATABASE_URL){const {Pool}=require('pg');const p=new Pool({connectionString:process.env.WALLET_TEST_DATABASE_URL,max:12});sql=async(q,a=[])=>(await p.query(q,a)).rows;close=()=>p.end();}

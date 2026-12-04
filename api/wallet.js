@@ -38,6 +38,7 @@ module.exports=L.wrap(async(req,res)=>{
   catch(e){if(e.code===503)throw e;return L.bad(res,'invalid transaction: '+String(e.message||e).slice(0,120));}
   const token=await W.accountToken(sql,u.uid);
   try{W.validateIdentity(t,token);}catch(e){return L.bad(res,'invalid transaction: '+String(e.message||e).slice(0,120));}
+  const denied=W.sandboxDenial(u.uid,t.environment);if(denied)return L.send(res,denied.code,denied);
   const reply=r=>L.send(res,r&&r.code?r.code:200,Object.assign({iap:true,transactionId:t.transactionId,productId:t.productId,environment:t.environment,test:t.environment==='Sandbox'},r||{}));
   const committed=await W.replay(sql,u.uid,t.transactionId);if(committed)return reply(committed);
   try{mapped=W.appleProducts(cfg).get(t.productId);if(!mapped)throw new Error('unknown Apple product');}

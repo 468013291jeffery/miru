@@ -6,6 +6,7 @@ const path = require('node:path');
 const { Readable } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const root = path.resolve(__dirname, '..');
+const L = require('../api/_lib');
 const routes = new Map();
 for (const name of fs.readdirSync(path.join(root, 'api'))) {
   if (/^[a-z][a-z0-9_-]*\.js$/.test(name) && name !== 'longcat.js') {
@@ -28,7 +29,7 @@ const server = http.createServer(async (req, res) => {
   res.send = value => { res.end(value); return res; };
   try {
     const url = new URL(req.url, 'http://localhost');
-    if (url.pathname === '/healthz') return res.json({ ok: true, runtime: 'vps', version: process.env.MIRU_RELEASE || 'unknown' });
+    if (url.pathname === '/healthz') return res.json({ ok: true, runtime: 'vps', authConfigured: L.hasAuthSecret(), version: process.env.MIRU_RELEASE || 'unknown' });
     const match = /^\/api\/([a-z][a-z0-9_-]*)(?:\.js)?$/.exec(url.pathname);
     if (!match || (match[1] !== 'longcat' && !routes.has(match[1]))) return res.status(404).json({ error: 'not found' });
     if (match[1] === 'longcat') {
@@ -58,5 +59,15 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.requestTimeout = 180000;
-server.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => console.log('MIRU API ready on loopback'));
+let moderationRunning = false;
+async function deliverModeration() {
+  if (moderationRunning) return;
+  moderationRunning = true;
+  try { const result = await require('../api/_moderation').deliverPending(await L.db()); if (result.failed) console.warn('Moderation notification delivery pending'); }
+  catch (_) { console.error('Moderation notification delivery unavailable'); }
+  finally { moderationRunning = false; }
+}
+server.listen(Number(process.env.PORT || 3000), '127.0.0.1', () => { console.log('MIRU API ready on loopback'); deliverModeration(); });
+const moderationTimer = setInterval(deliverModeration, 60000);
+moderationTimer.unref();
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { server.close(() => process.exit(0)); setTimeout(() => process.exit(1), 10000).unref(); });

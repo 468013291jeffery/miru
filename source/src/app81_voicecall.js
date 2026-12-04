@@ -35,7 +35,7 @@ async function vcTurn(turn){if(!call||!VC.ep)return false;const c=ch(call.cid),l
  const hist=call.vh.slice(-10).map((m,i,a)=>m.audio&&a.length-i>3?{role:"user",text:vcT("earlier")}:m);
  const ctl=new AbortController();call.vAbort=ctl;call.busy=true;const my=(call.vSeq=(call.vSeq||0)+1);
  if(rep)rep.innerHTML="";if(line)line.textContent="…";let said="",gotAudio=false;
- try{const r=await fetch(VC.ep,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,body:JSON.stringify({omni:{voice:ttsVoice(call.cid),sys:vcSys(c,call.th),msgs:hist,max:260}})});
+ try{const r=await fetch(VC.ep,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},aiAuthHeaders(VC.ep)),signal:ctl.signal,body:JSON.stringify({omni:{voice:ttsVoice(call.cid),sys:vcSys(c,call.th),msgs:hist,max:260}})});
   if(!r.ok||!r.body)throw new Error("omni "+r.status);
   const rd=r.body.getReader(),dec=new TextDecoder();let buf="";
   for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let k;
@@ -57,8 +57,8 @@ function vcWav(f32,rate){const out=16000,ratio=rate/out,n=Math.floor(f32.length/
  v.setUint32(24,out,true);v.setUint32(28,out*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
  for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.floor(i*ratio);j<Math.floor((i+1)*ratio)&&j<f32.length;j++){s+=f32[j];c++}s=c?s/c:0;s=Math.max(-1,Math.min(1,s));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}
  let bin="";const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(bin)}
-async function vcMic(){if(!call||call.mic||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
- try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!call){st.getTracks().forEach(t=>t.stop());return}
+async function vcMic(){if(!call||call.mic)return;
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){if(!window.MIRU_MICROPHONE)return;await window.MIRU_MICROPHONE.requestPermission();throw Object.assign(new Error('Live microphone capture unavailable'),{code:'MIC_UNAVAILABLE'})}const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!call){st.getTracks().forEach(t=>t.stop());return}
   const ctx=vcCtx();if(!ctx){st.getTracks().forEach(t=>t.stop());return}const src=ctx.createMediaStreamSource(st),pr=ctx.createScriptProcessor(4096,1,1),mute=ctx.createGain();mute.gain.value=0;
   const fr=4096/ctx.sampleRate,V={floor:.01,on:false,loud:0,quiet:0,chunks:[],pre:[]};
   pr.onaudioprocess=e=>{if(!call)return;const x=e.inputBuffer.getChannelData(0);let s=0;for(let i=0;i<x.length;i+=4)s+=x[i]*x[i];const rms=Math.sqrt(s/(x.length/4));
@@ -72,7 +72,7 @@ async function vcMic(){if(!call||call.mic||!navigator.mediaDevices||!navigator.m
      if(VC.ok===false)return;const wav=vcWav(all,ctx.sampleRate);vcTurn({role:"user",audio:wav}).then(ok=>{if(!ok)vcFallbackNote()})}}};
   src.connect(pr);pr.connect(mute);mute.connect(ctx.destination);call.mic={st,src,pr,mute};call.micOn=true;
   vcHint();
- }catch(e){call&&(call.micOn=false);toast(vcT("nomic"))}}
+ }catch(e){call&&(call.micOn=false);toast(window.MIRU_MICROPHONE?window.MIRU_MICROPHONE.errorMessage(e,vcLang()==="zh"):vcT("nomic"))}}
 /* like a real call: no reply options — just a status line (and a mic button if the mic is off) */
 function vcHint(){const rep=$("#cvR");if(!rep||!call)return;
  /* 2026-10-31：语音模型连不上（实测：阿里云账号欠费 Arrearage）时，以前只弹一次提示，之后你说什么他都听不到。

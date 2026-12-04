@@ -20,7 +20,7 @@ function ttsKey(text,id){return ttsVoice(id)+"|"+String(text).replace(/[*()（�
 function ttsUrl(text,id){if(window.MIRU_AI&&!window.MIRU_AI.allowed(true))throw Object.assign(new Error('AI sharing is off'),{code:'ai_consent'});const t0=String(text).replace(/[*()（）]/g,"").replace(/^📞\s*/,"").trim().slice(0,200);
  return TTS_EP+"?v="+ttsVoice(id)+"&e="+ttsEmo(t0,id)+"&l="+(typeof CL==="function"?CL():(S.lang==="zh"?"zh":"en"))+"&k=q2"+"&t="+encodeURIComponent(t0)}
 function ttsFetch(text,id){if(window.MIRU_AI&&!window.MIRU_AI.allowed(true))return Promise.reject(Object.assign(new Error('AI sharing is off'),{code:'ai_consent'}));const k=ttsKey(text,id);if(TTS.mem.has(k))return Promise.resolve(TTS.mem.get(k));if(TTS.inflight.has(k))return TTS.inflight.get(k);
- const p=fetch(ttsUrl(text,id)).then(r=>{if(!r.ok)throw new Error("tts "+r.status);return r.blob()}).then(b=>{if(!b||b.size<2000)throw new Error("empty");const u=URL.createObjectURL(b);TTS.mem.set(k,u);TTS.fails=0;TTS.ok=true;return u})
+ const p=fetch(ttsUrl(text,id),{headers:aiAuthHeaders(TTS_EP)}).then(r=>{if(!r.ok)throw new Error("tts "+r.status);return r.blob()}).then(b=>{if(!b||b.size<2000)throw new Error("empty");const u=URL.createObjectURL(b);TTS.mem.set(k,u);TTS.fails=0;TTS.ok=true;return u})
   .catch(e=>{TTS.fails++;if(TTS.fails>=4){TTS.off=true;setTimeout(()=>{TTS.off=false;TTS.fails=0},5*60e3)}throw e}).finally(()=>TTS.inflight.delete(k));
  TTS.inflight.set(k,p);return p}
 function ttsSpeakable(text){const s=String(text||"").replace(/[*()（）\s]/g,"");return s.length>=2&&s.length<=200}
