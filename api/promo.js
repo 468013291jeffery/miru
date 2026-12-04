@@ -52,7 +52,7 @@ async function settle(sql, promoter) {
     FROM (SELECT promoter, sum(comm_cents) AS cents FROM (${COMM}) x ${promoter ? 'WHERE promoter=$1' : ''} GROUP BY promoter) m`, promoter ? [promoter] : []);
   for (const r of rows) {
     const due = Math.floor(Number(r.cents) * c.gemsPerUsd / 100);
-    const add = due - Number(r.gems);
+    const add = due - Number(r.gems) / W.GX;   /* 账本里是 ×10 后的数 */
     if (add > 0) await W.apply(sql, r.promoter, add, 'promo', 'promo:' + r.promoter + ':' + due);
   }
 }
@@ -73,7 +73,7 @@ async function stats(sql, promoter) {
       LEFT JOIN works t ON t.id = ids.wid ORDER BY 2 DESC LIMIT 50`, [promoter]),
     sql(`SELECT wid, price_cents, comm_cents, at FROM (${COMM}) m WHERE promoter=$1 ORDER BY at DESC LIMIT 20`, [promoter]),
   ]);
-  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems, byWork, recent };
+  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems / W.GX, byWork, recent };
 }
 
 /* ---------- 后台：推广人排行 + 单剧收入 ---------- */
@@ -147,13 +147,13 @@ async function settleEggs(sql, author) {
   const sumW = async ids => ids.length ? Number(((await sql("SELECT COALESCE(sum((props->>'n')::int),0) AS n FROM events WHERE name='egg_buy' AND props->>'wid' = ANY($1)", [ids]))[0] || {}).n) || 0 : 0;
   const rxN = await sumW(mineRx), orN = await sumW(fromRx);
   const due = Math.floor((Number(s && s.n) - rxN) / 2 + rxN / 2 * (1 - RX_ORIGIN) + orN / 2 * RX_ORIGIN);
-  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  const paid = (Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0) / W.GX;
   const add = due - paid;
   if (add > 0) await W.apply(sql, author, add, 'egg_share', 'eggshare:' + author + ':' + due);
 }
 async function eggStats(sql, author) {
   const rows = await sql("SELECT props->>'wid' AS wid, count(*)::int AS sold, COALESCE(sum((props->>'n')::int),0)::int AS n FROM events WHERE name='egg_buy' AND props->>'author'=$1 GROUP BY 1 ORDER BY 3 DESC LIMIT 50", [author]);
-  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0;
+  const paid = (Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'eggshare:%'", [author]))[0] || {}).g) || 0) / W.GX;
   return { works: rows, sold: rows.reduce((a, r) => a + r.sold, 0), gross: rows.reduce((a, r) => a + r.n, 0), paid };
 }
 
@@ -167,7 +167,7 @@ const CHAT_RATE = lv => lv >= 7 ? 0.15 : lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
 async function chatGross(sql, author) {
   const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
       FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.author=$1 AND w.author<>'miru' AND e.user_id IS NOT NULL AND e.user_id<>$1 GROUP BY 1,2),
-    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 10)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
     SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross, count(DISTINCT e.user_id)::int AS players FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [author]);
   return r[0] || { gross: 0, players: 0 };
 }
@@ -176,7 +176,7 @@ async function chatGrossWorks(sql, ids) {
   if (!ids.length) return 0;
   const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
       FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.id = ANY($1) AND e.user_id IS NOT NULL AND e.user_id<>w.author GROUP BY 1,2),
-    c AS (SELECT user_id, at::date AS d, sum(-delta)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 10)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
     SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [ids]);
   return Number((r[0] || {}).gross) || 0;
 }
@@ -192,7 +192,7 @@ async function settleChat(sql, author) {
   const add = Math.floor((g.gross - done) * rate);
   if (add > 0) await W.apply(sql, author, add, 'chat_share', 'chatshare:' + author + ':' + g.gross);
   else if (g.gross > done && Math.floor((g.gross - done) * rate) === 0) { /* 零头不够 1 钻，留着下次凑 */ }
-  const paid = Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [author]))[0] || {}).g) || 0;
+  const paid = (Number(((await sql("SELECT COALESCE(sum(delta),0) AS g FROM ledger WHERE user_id=$1 AND key LIKE 'chatshare:%'", [author]))[0] || {}).g) || 0) / W.GX;
   return { gross: g.gross, players: g.players, rate, lv, paid };
 }
 module.exports = L.wrap(async (req, res) => {
