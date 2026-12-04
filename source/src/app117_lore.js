@@ -17,7 +17,7 @@
    读数：控制台 __lore() 看当前线程这一轮会带哪几条。 */
 (function () {
   "use strict";
-  const MAX_N = 5, MAX_CH = 600, STICK = 3, SCAN = 6;
+  const MAX_N = 8, MAX_CH = 4000, STICK = 3, SCAN = 6;   /* 2026-12-05 card270：酒馆卡世界书每条可到 3000 字，每轮命中预算放到 4000 字 / 8 条 */
   const LORE_RE = /^⟦LORE\|([^|⟧]*)\|([^|⟧]*)(?:\|([^|⟧]*))?⟧$/;
   const dec = s => { try { return decodeURIComponent(s) } catch (e) { return s } };
 
