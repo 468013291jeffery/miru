@@ -24,6 +24,7 @@ const WRITES = require('./_boardwrite');
 
 const VOTE_HEAT = 520, TALK_HEAT = 20, CHAPTER_HEAT = 10, TALK_CAP = 50;
 const PACKS = { s: { gems: 1, votes: 5 }, m: { gems: 5, votes: 30 } };
+const GX = 10;   /* 2026-12-05 钻石 ×10：这里的价格 / 奖励是基础单位，写钱包时 ×10 */
 
 /* ---------- tables (created on first use; nothing touches api/_lib.js) ---------- */
 let _ready = null;
@@ -145,7 +146,7 @@ async function rank(req, res, ctx) {
     change = await WRITES.write(sql, u.uid, { op, day, week, cid: c.cid, key: vkey, n, cap: Number(cfg.vote_free_daily) || 3 });
   } else if (op === 'buy') {
     const p = PACKS[b.pack]; if (!p) return L.bad(res, 'bad pack');
-    change = await WRITES.write(sql, u.uid, { op, day, week, cid: c.cid, key: vkey, n: p.votes, price: p.gems, cap: Number(cfg.vote_paid_daily_cap) || 100 });
+    change = await WRITES.write(sql, u.uid, { op, day, week, cid: c.cid, key: vkey, n: p.votes, price: p.gems * GX, cap: Number(cfg.vote_paid_daily_cap) || 100 });
   } else return L.bad(res, 'bad op');
   if (change.code) return L.send(res, change.code, Object.assign({}, change, { me: await myDay(sql, u.uid, cfg) }));
   _board.delete(week);
@@ -210,7 +211,8 @@ async function tasks(req, res, ctx) {
   const per = periodKey(t.period, P.d, P.w);
   const n = Math.floor(Number(t.reward) || 0);
   if (!(n > 0)) return L.bad(res, 'invalid task reward');
-  const change = await WRITES.write(sql, u.uid, { op: 'claim', task: t.id, period: per, day: P.d, week: P.w, n, cap: Number(cfg.earn_cap) || 80 });
+  const change = await WRITES.write(sql, u.uid, { op: 'claim', task: t.id, period: per, day: P.d, week: P.w, n: n * GX, cap: (Number(cfg.earn_cap) || 80) * GX });
+  if (change && typeof change.got === 'number') change.got = change.got / GX;
   return send(change.code || 200, change);
 }
 
