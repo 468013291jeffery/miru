@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const REMOTE_VERSION='b7';
+export const REMOTE_VERSION='b9';
 export const REMOTE_BASE='https://miru.plus/ios-assets/'+REMOTE_VERSION+'/';
 const EXT=new Set(['.js','.css','.json','.png','.jpg','.jpeg','.webp','.svg','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm','.woff','.woff2']);
 const MEDIA=new Set(['.png','.jpg','.jpeg','.webp','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm']);
@@ -23,7 +23,7 @@ const FILES=['index.html','config.js','tune.js','pdfjs_embed.js','miru_rules.js'
 const DIRS=['art','audio','video','content','scripts','icons'];
 const REF=/(?:^|["'`(\s/])((?:art|video|scripts|audio)\/[^"'`()\s<>?#]+?\.(?:png|jpe?g|webp|gif|mp3|m4a|wav|ogg|mp4|webm|html))(?=["'`)\s?#]|$)/gi;
 export function nativeHTML(html) {
- return html.replace(/<script\b[^>]*src=["'][^"']*(?:googlesyndication\.com|adsbygoogle)[^"']*["'][^>]*>\s*<\/script>/gi,'').replace('<script src="config.js"></script>','<script src="ios-bootstrap.js"></script>\n<script src="ios-microphone.js"></script>\n<script src="config.js"></script>');
+ return html.replace(/<script\b[^>]*src=["'][^"']*(?:googlesyndication\.com|adsbygoogle)[^"']*["'][^>]*>\s*<\/script>/gi,'').replace(/<script>\s*window\.__adsDefer=1;(?:(?!<\/script>)[\s\S])*<\/script>/gi,'').replace('<script src="config.js"></script>','<script src="ios-bootstrap.js"></script>\n<script src="ios-microphone.js"></script>\n<script src="config.js"></script>');
 }
 const norm=s=>{try{s=decodeURI(s)}catch{}return s.replace(/^\.?\//,'')};
 // 首页/外壳直接写死的资源 + 剧目 JSON 里的封面字段：这些留在包里
@@ -78,6 +78,13 @@ export async function prepare(root=ROOT,dest=path.join(root,'native/www'),opts={
   }
  }
  for(const f of FILES)await copy(f);
+ // The current web builder externalizes the executable and lazy legacy story data.
+ // Both must ship locally; an absent hashed script must fail before an archive is made.
+ const html=await readFile(path.join(root,'index.html'),'utf8');
+ const scripts=new Set([...html.matchAll(/\bapp\.[a-f0-9]{12,64}\.js\b/g)].map(m=>m[0]));
+ let needsPacks=false;
+ for(const file of scripts){await copy(file);if((await readFile(path.join(root,file),'utf8')).includes('content36_packs.js'))needsPacks=true;}
+ if(needsPacks||html.includes('content36_packs.js'))await copy('content36_packs.js');
  for(const dir of DIRS){try{await walk(dir)}catch(e){if(e.code==='ENOENT'&&dir==='icons')continue;throw e}}
  await copy('native/ios-bootstrap.js');
  await copy('native/ios-microphone.js');

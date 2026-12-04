@@ -13,6 +13,8 @@ try{
  const a=await prepare(root),b=await prepare(root);assert.deepEqual(a,b);assert(a.includes('art/cover.webp'));assert(!a.includes('content/notes.md'));assert(!a.some(x=>x.startsWith('api/')));
  const html=nativeHTML('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=test"></script><script src="config.js"></script>');
  assert(!html.includes('googlesyndication'));assert(html.indexOf('ios-bootstrap.js')<html.indexOf('config.js'));
+ assert(!nativeHTML('<script>window.__adsDefer=1;setTimeout(function(){s.src="https://pagead2.googlesyndication.com/adsbygoogle.js"},2000)</script>').includes('googlesyndication'),'native package excludes deferred web advertisements');
+ assert(nativeHTML('<script>function app(){return "adsbygoogle"}</script>').includes('function app'),'product code is not removed just for mentioning ads');
  assert(html.indexOf('ios-microphone.js')>html.indexOf('ios-bootstrap.js')&&html.indexOf('ios-microphone.js')<html.indexOf('config.js'),'microphone adapter loads after native bridge and before product code');
  await assert.rejects(prepare(root,path.join(root,'elsewhere')),/Destination/);
  // Two tiers: chapter media and large video go to the server; covers, referenced pages and data stay bundled.
@@ -24,11 +26,18 @@ try{
  await writeFile(path.join(root,'scripts/game/games.html'),'<p>game</p>');await writeFile(path.join(root,'scripts/game/draft.html'),'draft');
  await writeFile(path.join(root,'video/big.mp4'),Buffer.alloc(1600000));await writeFile(path.join(root,'video/loop.mp4'),'tiny');
  const c=await prepare(root),remote=JSON.parse(await readFile(path.join(root,'native/www/ios-remote.json'),'utf8'));
- assert.equal(remote.base,'https://miru.plus/ios-assets/b7/');
+ assert.equal(remote.base,'https://miru.plus/ios-assets/b9/');
  assert.deepEqual(Object.keys(remote.files).sort(),['art/official/w1/voice.mp3','video/big.mp4']);
  for(const x of ['art/official/w1/cover.png','art/official/w1/hero.png','art/official/w1/scene01.png','art/official/w1/data.json','scripts/game/games.html','video/loop.mp4'])assert(c.includes(x),x);
  assert(!c.includes('scripts/game/draft.html'));assert(!Object.keys(remote.files).some(x=>/\.(js|json|html|css)$/.test(x)));
  assert.deepEqual(remote.files['art/official/w1/voice.mp3'],[5,createHash('sha256').update('voice').digest('hex')]);
+ await writeFile(path.join(root,'index.html'),'<script src="config.js"></script><script>const primary="app.123456789abc.js"</script>');
+ await writeFile(path.join(root,'app.123456789abc.js'),'fetch("content36_packs.js?v=fixture")');
+ await writeFile(path.join(root,'content36_packs.js'),'window.PACK36_FULL={fixture:true}');
+ const external=await prepare(root);
+ assert(external.includes('app.123456789abc.js')&&external.includes('content36_packs.js'),'native package includes main script and local lazy story data');
+ await rm(path.join(root,'app.123456789abc.js'));
+ await assert.rejects(prepare(root),/ENOENT/,'missing referenced executable fails packaging');
  assert(c.includes('ios-microphone.js'));
  console.log('PASS deterministic public resource packaging, bundle/remote media tiers with SHA-256 manifest, exclusions, native bootstrap and AdSense removal');
 }finally{await rm(root,{recursive:true,force:true})}

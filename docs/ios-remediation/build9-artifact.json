@@ -1,0 +1,61 @@
+{
+  "build": "9",
+  "version": "1.0",
+  "bundleId": "com.miru.plus.app",
+  "minimumOS": "15.0",
+  "deviceCapabilities": [
+    "arm64"
+  ],
+  "archivePath": "native/Archives/MIRU-Build9-Remediation-r2.xcarchive",
+  "archiveSucceeded": true,
+  "codeSignatureVerified": true,
+  "privacyManifestCount": 11,
+  "privacyManifestSHA256": "446d71452c6bfb2801c799fbab3b28fce1f4cec596d4e56d74a2624980c5c02d",
+  "remoteVersion": "b9",
+  "remoteFiles": 6506,
+  "remoteBytes": 4026848817,
+  "uploadedToApple": false,
+  "physicalDeviceTested": false,
+  "sandboxTransactionTested": false,
+  "backendDeployedThisTurn": false,
+  "productionReadOnlyPreflight": {
+    "authSecretConfigured": true,
+    "payTestDisabled": true,
+    "sandboxAllowlistCount": 0,
+    "adultEnabled": false,
+    "moderationTable": false,
+    "adultEnabledBeforeUserInstruction": true,
+    "schemaOwnerMigrationAvailable": false
+  },
+  "mediaSnapshotPublished": {
+    "version": "b9",
+    "files": 6506,
+    "bytes": 4026848817,
+    "serverSHA256Verified": true,
+    "oldB7Changed": false
+  },
+  "adultShutdown": {
+    "authorizedBy": "product owner in this conversation",
+    "scope": "all channels",
+    "updatedAtUTC": "2026-12-04T14:26:17.075Z",
+    "directLinkStatus": 451,
+    "why": "disabled",
+    "contentDeleted": false
+  },
+  "originMediaVerification": {
+    "tlsCertificateVerified": true,
+    "headPassed": 6506,
+    "failures": 0
+  },
+  "verificationGroupsPassed": 20,
+  "publicMediaSHA256SamplesPassed": 8,
+  "sourceFileSHA256": {
+    "native/ios/App/App/PrivacyInfo.xcprivacy": "446d71452c6bfb2801c799fbab3b28fce1f4cec596d4e56d74a2624980c5c02d",
+    "native/ios/App/App/Info.plist": "8fda74c95d8f1c15bbfd0b1b3eae971ec60ec6e8f6f263c7d985658c353e5be2",
+    "native/ios/App/App.xcodeproj/project.pbxproj": "70ea9f9ad15bd8860e2b2180a13e5c9bc3fcd1b005209cd66d39afba7853db14",
+    "source/src/app78_memsync.js": "a82db60d0f2bdde93916e752953f35b33c7fbaf5e68d2d323eba765ae7b2df1e",
+    "tools/prepare-ios.mjs": "903b4e1279fb8b5966727e43c00178164d26b69f330f27cb961c4312d562207a",
+    "index.html": "89d2fe7382fb88a97a7584c5374e25685685c7cddab24dd936da130bc696c80c",
+    "app.d918e46041ca.js": "a0cec0d23529cbca25c652993658ae8b40d7cff70b01d665a82f26b7b12dff3c"
+  }
+}

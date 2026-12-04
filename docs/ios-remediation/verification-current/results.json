@@ -1,0 +1,185 @@
+{
+  "sourceHead": "5c7d61788ecf7026cb7c44b244972d62bc8e9ae2",
+  "recordedAtUTC": "2026-12-04T14:18:53Z",
+  "results": [
+    {
+      "command": [
+        "python3",
+        "tools/ios-privacy-check.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.04,
+      "log": "ios-privacy-check.py.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-package-selftest.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.17,
+      "log": "ios-package-selftest.mjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-release-selftest.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.08,
+      "log": "ios-release-selftest.mjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/native-microphone-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.19,
+      "log": "native-microphone-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-bridge-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.07,
+      "log": "ios-bridge-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-ai-consent-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.08,
+      "log": "ios-ai-consent-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-login-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.05,
+      "log": "ios-login-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/account-isolation-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.08,
+      "log": "account-isolation-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/state-cas-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.95,
+      "log": "state-cas-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/moderation-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.11,
+      "log": "moderation-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/moderation-client-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.06,
+      "log": "moderation-client-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ai-auth-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.1,
+      "log": "ai-auth-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ai-auth-client-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.08,
+      "log": "ai-auth-client-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/iap-sandbox-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.37,
+      "log": "iap-sandbox-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/wallet-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.92,
+      "log": "wallet-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/iap-selftest.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.26,
+      "log": "iap-selftest.mjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ios-audio-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.19,
+      "log": "ios-audio-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/memory-account-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "log": "memory-account-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/native-policy-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "log": "native-policy-selftest.cjs.log"
+    },
+    {
+      "command": [
+        "node",
+        "tools/ai-auth-vps-selftest.cjs"
+      ],
+      "exitCode": 0,
+      "log": "ai-auth-vps-selftest.cjs.log"
+    }
+  ],
+  "workingChangesIncluded": true,
+  "finalArchive": "native/Archives/MIRU-Build9-Remediation-r2.xcarchive"
+}

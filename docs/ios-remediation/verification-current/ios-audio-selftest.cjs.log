@@ -1,0 +1,6 @@
+PASS ledger exists, is version 1 and carries a rights statement for the product owner
+PASS every shipped audio asset is recorded, and nothing recorded has disappeared
+PASS ledger hashes and sizes match the files that will be packaged
+PASS no audio asset is left with no rights record at all
+PASS voice narration and non-audio assets are out of scope
+5 passed, 0 failed

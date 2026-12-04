@@ -1,0 +1,18 @@
+PASS native recording works when WebKit has no getUserMedia
+PASS denied OS microphone permission prevents WebKit capture and points to MIRU Settings
+PASS native audio getUserMedia asks OS permission before WebKit capture
+PASS web audio capture keeps the browser permission path
+PASS video-only capture does not request native microphone access
+PASS duplicate starts are blocked while native permission/start is pending
+PASS stopping returns one local WAV blob and releases the recording slot
+PASS background cancels native recording without publishing its audio
+PASS background during permission/start prevents a late recording result
+PASS WebKit microphone tracks are released when the app goes into background
+PASS a late WebKit stream is stopped after a background transition
+PASS native completion delivers audio through the same stop path
+PASS native encoding errors release capture and remain visible to the user
+PASS failed native stop reports an error and permits a retry
+PASS invalid or oversized native audio is rejected before local storage
+PASS My Voice uses native capture without WebKit or AI sharing and preserves local playback
+PASS native state rejects unsafe transitions and startup removes only abandoned MIRU voice files
+17 passed, 0 failed

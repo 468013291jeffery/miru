@@ -1,0 +1,53 @@
+{
+  "version": "b9",
+  "checks": [
+    {
+      "path": "art/official/ashes-of-us-v1/bg_01_01.jpg",
+      "status": 200,
+      "bytes": 570311,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/m110-empress/voice-zh/0041bee0b86b945b66b4.mp3",
+      "status": 200,
+      "bytes": 25748,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/zero-crown/v3.0.0/ch01_fx01_法阵.wav",
+      "status": 200,
+      "bytes": 61782,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/m110-empress/audio/BGM-01.ogg",
+      "status": 200,
+      "bytes": 424351,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/midnight-invitation/人物01_朱利安_克制精英.jpg",
+      "status": 200,
+      "bytes": 116802,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/m108/bg015.jpg",
+      "status": 200,
+      "bytes": 128722,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/m110-husband-v3-1/voice/en-496871fb73f95084.mp3",
+      "status": 200,
+      "bytes": 135596,
+      "sha256Verified": true
+    },
+    {
+      "path": "art/official/m114/bg_c01s02.jpg",
+      "status": 200,
+      "bytes": 350022,
+      "sha256Verified": true
+    }
+  ]
+}
