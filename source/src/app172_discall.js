@@ -8324,7 +8324,8 @@
     /* 2026-12-04 老板：模拟器那边也要接进文游长卷 —— 模拟器 / 自由模式里 AI 的纯旁白是 .m-box.ctx（里面一段段 .bn），
        开了「作品旁白」的剧还会把每段做成带「旁白」小标题的深色卡片（narrative135）。文游模式下这些都并进同一张长卷：去掉卡片底色、左边线和「旁白」标签，旁白就是正文。 */
     + P + ".m-box.ctx{display:block!important}"
-    + P + ".m-box.ctx :is(.bn,.bth,.bac,.bn.narrative135)," + P + ".m-narr.narrative135{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 .55em!important;box-shadow:none!important;max-width:100%!important;color:#E9E2EC!important;font-style:normal!important;font-size:15.5px!important;line-height:1.9!important}"
+    + P + ".m-narr.narrative135{font-family:inherit!important;font-style:normal!important;color:#E9E2EC!important;font-size:15.5px!important;line-height:1.9!important}"   /* 2026-12-05 老板：文游模式下旁白是衬线字、直接压在图上，很乱 ⇒ 旁白留在深色长卷里，字体和台词统一 */
+    + P + ".m-box.ctx :is(.bn,.bth,.bac,.bn.narrative135){background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 .55em!important;box-shadow:none!important;max-width:100%!important;color:#E9E2EC!important;font-style:normal!important;font-size:15.5px!important;line-height:1.9!important}"
     + P + ".m-box.ctx :is(.bn,.bth,.bac):last-child{margin-bottom:0!important}"
     + P + ".m-box.ctx .bac{color:#FFF7EE!important;font-weight:600}"
     + P + ".m-box.ctx .bth{font-style:italic!important;color:#D9CCE0!important}"
