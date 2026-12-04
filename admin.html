@@ -1116,11 +1116,18 @@ const Events = {
   setup() {
     const days = ref(14), d = ref(null), el = ref();
     async function load() { d.value = await api('events', { query: { days: days.value } }); await nextTick(); const names = [...new Set(d.value.rows.map(x => x.name))], ds = [...new Set(d.value.rows.map(x => fmtD(x.day)))]; chart(el.value, { tooltip: { trigger: 'axis' }, legend: { type: 'scroll', data: names.map(n => L.event[n] || n) }, grid: { left: 40, right: 20, top: 50, bottom: 30 }, xAxis: { type: 'category', data: ds }, yAxis: { type: 'value' }, series: names.map(n => ({ name: L.event[n] || n, type: 'line', smooth: true, data: ds.map(dd => (d.value.rows.find(x => x.name === n && fmtD(x.day) === dd) || {}).users || 0) })) }); }
-    onMounted(load); return { days, d, el, load, L };
+    /* 2026-12-04 原始诊断记录：卡死 / 白屏 / 付款失败排查用，按会话（sid）归组，看每次最后停在哪一步 */
+    const rn = ref('prodiag'), raw = ref([]), rawBusy = ref(false);
+    async function loadRaw() { rawBusy.value = true; try { const j = await api('events', { query: { days: days.value, name: rn.value } }); raw.value = (j.rows || []).map(x => ({ at: x.at, p: x.props || {} })); } finally { rawBusy.value = false; } }
+    const rawGroups = computed(() => { const g = {}; for (const x of raw.value) { const k = x.p.sid || x.at; (g[k] = g[k] || []).push(x); } return Object.entries(g).map(([sid, a]) => { a.sort((u, v) => (u.p.n || 0) - (v.p.n || 0)); const last = a[a.length - 1]; return { sid, at: a[0].at, n: a.length, last: last.p.step || '', ms: last.p.ms || '', ua: String(last.p.ua || '').slice(0, 60), steps: a.map(x => (x.p.step || '?') + (x.p.ms != null ? '@' + x.p.ms : '')).join(' → '), json: JSON.stringify(last.p).slice(0, 600) }; }).sort((u, v) => String(v.at).localeCompare(String(u.at))); });
+    onMounted(load); return { days, d, el, load, L, rn, raw, rawBusy, loadRaw, rawGroups };
   },
   template: `<div class="panel"><div class="toolbar"><el-radio-group v-model="days" @change="load"><el-radio-button :value="7">7 天</el-radio-button><el-radio-button :value="14">14 天</el-radio-button><el-radio-button :value="30">30 天</el-radio-button><el-radio-button :value="90">90 天</el-radio-button></el-radio-group></div>
     <h3>每日人数（按事件）</h3><div ref="el" class="chart" style="height:340px"></div></div>
-    <div class="panel" v-if="d"><h3>事件汇总</h3><el-table :data="d.totals" size="small"><el-table-column label="事件" :formatter="r=>L.event[r.name]||r.name" /><el-table-column prop="name" label="标识" /><el-table-column prop="users" label="人数" width="100" /><el-table-column prop="n" label="次数" width="100" /></el-table></div>`,
+    <div class="panel" v-if="d"><h3>事件汇总</h3><el-table :data="d.totals" size="small"><el-table-column label="事件" :formatter="r=>L.event[r.name]||r.name" /><el-table-column prop="name" label="标识" /><el-table-column prop="users" label="人数" width="100" /><el-table-column prop="n" label="次数" width="100" /></el-table></div>
+    <div class="panel"><h3>原始诊断记录</h3><p class="muted" style="margin:0 0 10px">卡死、白屏、付款失败时客户端上报的原始记录，按一次会话归组；「最后一步」就是卡住 / 出错的位置。</p>
+      <div class="toolbar"><el-select v-model="rn" style="width:200px"><el-option v-for="n in ['prodiag','pro205_fail','boot_blank','boot_err','play_fail','play_start','opcpay_event']" :key="n" :label="n" :value="n" /></el-select><el-button type="primary" :loading="rawBusy" @click="loadRaw()">查询</el-button><span class="muted">{{ raw.length }} 条</span></div>
+      <el-table :data="rawGroups" size="small" style="margin-top:10px"><el-table-column label="时间" width="160" :formatter="r=>String(r.at).replace('T',' ').slice(0,19)" /><el-table-column prop="n" label="条数" width="60" /><el-table-column prop="last" label="最后一步" width="140" /><el-table-column prop="ms" label="ms" width="80" /><el-table-column prop="steps" label="步骤" /><el-table-column prop="json" label="最后一条详情" /></el-table></div>`,
 };
 
 /* ================= 剧本生产 · 5 步工作台 =================
