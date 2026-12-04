@@ -120,9 +120,11 @@ module.exports = L.wrap(async (req, res) => {
       locale: lang === 'zh' ? 'zh' : lang,
       line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: PRICE[sku], product_data: { name: 'MIRU ' + (((await L.config()).skus || {})[sku] && Number((await L.config()).skus[sku].gems) || GEMS[sku]) + ' Diamonds', description: 'MIRU in-app diamonds (' + sku + ')', tax_code: TAX } } } },
       metadata: { uid: String(u.uid), sku },
-      payment_intent_data: { metadata: { uid: String(u.uid), sku } }
+      payment_intent_data: { metadata: { uid: String(u.uid), sku } },
+      payment_method_options: { wechat_pay: { client: 'web' } }   /* 2026-12-05：微信支付在 Checkout 里要声明 client=web 才会出现 */
     };
-    const r = await stripe(key, 'POST', '/checkout/sessions', body);
+    let r = await stripe(key, 'POST', '/checkout/sessions', body);
+    if (!r.ok && /wechat/i.test(String((r.j && r.j.error && r.j.error.message) || ''))) { delete body.payment_method_options; r = await stripe(key, 'POST', '/checkout/sessions', body); }   /* 账户不支持微信时去掉这项再建一次，不影响别的付款方式 */
     if (!r.ok || !r.j.url) return L.send(res, 502, { error: 'stripe create failed', detail: String((r.j.error && r.j.error.message) || r.status).slice(0, 240) });
     return L.send(res, 200, { url: r.j.url, id: r.j.id, test: r.j.livemode === false });
   }
