@@ -5412,12 +5412,12 @@ function epLockSheet(w,n){const left=wufLeft(w,n),e=eps(w)[n-1];
   (left===null?'<button class="btn btn-g btn-block" style="margin-top:10px" data-epwait="'+w+'|'+n+'">⏳ '+t("pay.wait",{h:WUF_H})+'</button>':'<div class="wufbox">⏳ '+t("pay.waiting",{t:fmtLeft(left)})+'</div>')+
   '<button class="plusc mini" data-paysheet="1"><b>MIRU+</b><span>'+t("pay.plusLine")+'</span><em>'+t("pay.trial")+'</em></button>')}
 /* daily check-in — 7-day streak, resets if you miss a day */
-const CI=[1,1,2,2,3,3,5];
+const CI=[1,1,1,1,1,1,4];   /* 2026-12-05 老板：每天 1 💎，连签第 7 天额外 +3 💎（第 7 天共 4 💎），断签从第 1 天重来 */
 function ciState(){S.ci=S.ci||{d:"",n:0};const d=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);return {done:S.ci.d===d,next:S.ci.d===d?S.ci.n:(S.ci.d===y?S.ci.n%7:0)}}
 function checkIn(){const st=ciState();if(st.done)return;const r=CI[st.next]+(S.plus?2:0);S.ci={d:today(),n:st.next+1};S.keys+=r;save();toast("+"+r+" 💎 · "+t("pay.ciDone"));
  const b=$(".cibar");if(b)b.outerHTML=ciHTML();const k=$(".topbar .chip.num");if(k)k.textContent="💎 "+S.keys+(S.plus?" · MIRU+":"")}
 function ciHTML(){const st=ciState();return '<div class="cibar"><div class="row"><b class="grow">'+t("pay.ciH")+'</b><span class="xs faint">'+t("pay.ciS")+'</span></div><div class="cidays">'+CI.map((r,i)=>{const got=st.done?i<st.next:i<st.next,cur=!st.done&&i===st.next;
-  return '<div class="cid'+(got?" got":"")+(cur?" cur":"")+'"><small>D'+(i+1)+'</small><b>'+(got?"✓":"💎"+(r+(S.plus?2:0)))+'</b></div>'}).join("")+'</div>'+(st.done?'<p class="xs faint" style="text-align:center;margin-top:8px">'+t("pay.ciTomorrow")+'</p>':'<button class="btn btn-p btn-block btn-sm" style="margin-top:10px" data-ci="1">'+t("pay.ciBtn")+'</button>')+'</div>'}
+  return '<div class="cid'+(got?" got":"")+(cur?" cur":"")+'"><small>D'+(i+1)+'</small><b>'+(got?"✓":"💎"+(r+(S.plus?2:0)))+'</b>'+(i===6&&!got?'<small style="color:var(--gold)">🎁+3</small>':'')+'</div>'}).join("")+'</div>'+(st.done?'<p class="xs faint" style="text-align:center;margin-top:8px">'+t("pay.ciTomorrow")+'</p>':'<button class="btn btn-p btn-block btn-sm" style="margin-top:10px" data-ci="1">'+t("pay.ciBtn")+'</button>')+'</div>'}
 function maybeCheckInPrompt(){try{if(!S.ob)return;const st=ciState();if(st.done||S.ciPrompt===today())return;S.ciPrompt=today();save();setTimeout(()=>{if(!$(".sheet"))sheet('<h2>'+t("pay.ciWelcome")+'</h2>'+ciHTML())},900)}catch(_){}}
 function paySheet(why){const head=why?t("pay.why."+why):t("pay.h"),sel=S.planSel||"year";
  sheet('<div class="row"><div class="grow"><div class="eyebrow" style="color:var(--gold)">MIRU+</div><h2 style="margin-top:4px">'+head+'</h2></div><span class="chip num">💎 '+S.keys+'</span></div>'+(why?adBtn("gem","",t("ad.gem")):"")+
