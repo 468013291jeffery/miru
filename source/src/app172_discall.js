@@ -8849,6 +8849,8 @@
     return String(html || "").replace(/\{\{\s*getvar::([^}]{1,120})\}\}/g, (_, p) => { const x = getPath(v || {}, p.trim()); return E(x == null ? "" : typeof x === "object" ? JSON.stringify(x) : x); })
       .replace(/\{\{\s*char\s*\}\}/gi, E(c && c.n || "")).replace(/\{\{\s*user\s*\}\}/gi, E((typeof me === "function" && me()) || T("你", "you")));
   }
+  /* 没有正则脚本时，<标签>内容</标签> 渲染成卡片（不再原样露出尖括号） */
+  function tagCards(raw) { const out = []; String(raw || "").replace(/<([A-Za-z_][\w-]{0,40})>([\s\S]*?)<\/\1>/g, (_, n, b) => { out.push('<div style="border:1px solid rgba(232,185,138,.3);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:rgba(255,255,255,.04)"><div style="font-size:11px;color:#E8B98A;letter-spacing:.06em;margin-bottom:4px">' + E(n) + "</div>" + E(b.trim()).replace(/\n/g, "<br>") + "</div>"); return ""; }); return out.length ? out.join("") : "<pre>" + E(raw) + "</pre>"; }
   function panelHTML(c, th, rawOverride) {
     const k = c && c.card270; if (!k) return "";
     const v = th ? vars(th, c) : norm(clone(k.mvu.init));
@@ -8856,7 +8858,7 @@
     let body = "";
     if (raw && k.regex.length) body = applyRegex(raw, k.regex);
     else if (k.html) body = k.html;
-    else if (raw) body = "<pre>" + E(raw) + "</pre>";
+    else if (raw) body = tagCards(raw);
     if (!body) return "";
     return macros(body, v, c);
   }
@@ -8864,7 +8866,7 @@
     const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:">'
       + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
-    f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer"); f.setAttribute("loading", "lazy");
+    f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
     f.srcdoc = doc; return f;
   }
@@ -8948,7 +8950,10 @@
     newThread = function (kind, id) {
       let c = null, old;
       try { if (kind === "solo") { c = ch(id); const k = c && c.card270; if (k && k.openings.filter(Boolean).length > 1) { old = c.solo; const ops = k.openings.filter(Boolean); c.solo = ops[Math.floor(Math.random() * ops.length)]; } } } catch (_) {}
-      try { return N0.apply(this, arguments); } finally { if (c && old !== undefined) c.solo = old; }
+      let th; try { th = N0.apply(this, arguments); } finally { if (c && old !== undefined) c.solo = old; }
+      /* 开场白里的 <status> 等标签：挪进状态栏，不在气泡里露出来 */
+      try { const cc = kind === "solo" ? ch(id) : null; const T2 = th || (S.threads && S.threads["c:" + id]); if (T2 && cc && has(cc)) { const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g; let raw = ""; (T2.msgs || []).forEach(m => { if (typeof m.txt !== "string") return; const hit = m.txt.match(TG); if (hit) { raw += hit.join("\n") + "\n"; m.txt = m.txt.replace(TG, "").trim(); } }); T2.msgs = (T2.msgs || []).filter(m => typeof m.txt !== "string" || m.txt); if (raw.trim()) T2.panel270 = { raw: raw.trim(), at: Date.now() }; } } catch (_) {}
+      return th;
     };
   }
 
@@ -8995,7 +9000,7 @@
   /* ---------- 编辑器外壳 ---------- */
   function sheet(html) {
     let d = document.getElementById("c270"); if (!d) { d = document.createElement("div"); d.id = "c270"; document.body.appendChild(d); }
-    d.innerHTML = html; d.scrollTop = 0; return d;
+    d.innerHTML = html; return d;   /* 重新渲染时保持滚动位置，不跳回顶部（手机上看起来像一直闪） */
   }
   function closeSheet() { const d = document.getElementById("c270"); if (d) d.remove(); }
   (function css() {
@@ -9015,7 +9020,7 @@
       + "#c270 .pvh{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .pvh i{width:40px;height:40px;border-radius:50%;background:#2b2238 center/cover;flex:none}#c270 .pvh b{display:block}#c270 .pvh small{opacity:.7;font-size:12px}"
       + "#c270 .pvb{padding:12px;overflow:auto;display:flex;flex-direction:column;gap:10px}#c270 .bub{background:rgba(255,255,255,.06);border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.7;white-space:pre-wrap;font-size:14px}#c270 .bub em{opacity:.7}"
       + "#c270 .sec,#c270 .sec h4,#c270 .row,#c270 .ed,#c270 .ent{text-align:left!important;justify-content:flex-start!important}#c270 .sec,#c270 .ent{align-items:stretch!important}#c270 .cost{font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(232,185,138,.1);border:1px solid rgba(232,185,138,.25)}"
-      + "@media (max-width:860px){#c270 .wrap{grid-template-columns:minmax(0,1fr);padding:0}#c270 .tabs270{display:flex}#c270 .wrap[data-tab=ed] .pv{display:none}#c270 .wrap[data-tab=pv] .ed{display:none}#c270 .pv{position:static;max-height:none;margin:12px;border-radius:20px}}";
+      + "@media (max-width:860px){#c270 .wrap{grid-template-columns:minmax(0,1fr);padding:0}#c270 .tabs270{display:flex}#c270 .wrap[data-tab=ed] .pv{display:none}#c270 .wrap[data-tab=pv] .ed{display:none}#c270 .pv{position:static;max-height:none;overflow:visible;margin:12px;border-radius:20px}}";
     document.head.appendChild(st);
   })();
 
@@ -9086,12 +9091,13 @@
   function paintPreview() {
     const D = ED, pv = document.getElementById("c270pv"); if (!D || !pv) return;
     const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "";
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
     pv.innerHTML = '<div class="pvh"><i style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '"></i><div class="grow"><b>' + E(D.n || T("未命名", "Untitled")) + '</b><small>' + E(D.tagline || "") + '</small></div></div>'
       + '<div class="pvb"><div class="chips">' + D.tags.map(t => '<button class="on" style="pointer-events:none">' + E(t) + "</button>").join("") + "</div>"
-      + '<div id="c270pvp"></div>' + (op ? bubble(op) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
+      + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
-    const html = panelHTML(fake, null, null), host = pv.querySelector("#c270pvp");
+    const html = panelHTML(fake, null, opTags || null), host = pv.querySelector("#c270pvp");
     if (host && html) host.appendChild(frame(html, 150));
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
   }
@@ -9103,7 +9109,10 @@
   let paintT = 0;
   function soft() { clearTimeout(paintT); paintT = setTimeout(() => { paintPreview(); paintCost(); const pc = document.getElementById("c270pc"); if (pc) pc.innerHTML = cnt(ED.persona.length, LIM.persona); const ec = document.getElementById("c270ec"); if (ec) ec.innerHTML = cnt(ED.examples.length, LIM.examples); }, 250); }
 
-  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); }
+  function openEditor(id) { ED = draftOf(id || null); pvIdx = 0; render(); const dd = document.getElementById("c270"); if (dd) dd.scrollTop = 0; }
+  /* 草稿每 3 秒存一份到 sessionStorage：页面刷新（比如发新版本）后回来自动恢复，不丢 */
+  setInterval(() => { try { if (ED && document.getElementById("c270")) sessionStorage.setItem("c270draft", JSON.stringify({ at: Date.now(), D: ED, pv: pvIdx })); } catch (_) {} }, 3000);
+  try { const j = JSON.parse(sessionStorage.getItem("c270draft") || "null"); if (j && j.D && Date.now() - j.at < 30 * 60e3) setTimeout(() => { if (!document.getElementById("c270")) { ED = j.D; pvIdx = j.pv || 0; render(); toastX(T("已恢复刚才没保存完的角色卡", "Restored your unsaved card")); } }, 3000); } catch (_) {}
   function bindEditor() {
     document.addEventListener("input", e => {
       const t = e.target; if (!ED || !t || !t.closest || !t.closest("#c270")) return;
@@ -9119,7 +9128,7 @@
     }, true);
     document.addEventListener("click", e => {
       const t = e.target; if (!t || !t.closest || !t.closest("#c270")) return; let x;
-      if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; closeSheet(); } return; }
+      if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} closeSheet(); } return; }
       if ((x = t.closest("[data-c270tab]"))) { ED.tab = x.dataset.c270tab; render(); return; }
       if ((x = t.closest("[data-c270g]"))) { ED.g = x.dataset.c270g; render(); return; }
       if ((x = t.closest("[data-c270tag]"))) { const v = x.dataset.c270tag; const i = ED.tags.indexOf(v); if (i >= 0) ED.tags.splice(i, 1); else if (ED.tags.length < LIM.tags) ED.tags.push(v); else toastX(T("最多 " + LIM.tags + " 个标签", "Max " + LIM.tags + " tags")); render(); return; }
@@ -9137,7 +9146,7 @@
     }, true);
   }
   bindEditor();
-  function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.addEventListener("change", () => { const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
+  function pick(accept, cb) { const inp = document.createElement("input"); inp.type = "file"; inp.accept = accept; inp.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0"; document.body.appendChild(inp); setTimeout(() => { try { inp.remove(); } catch (_) {} }, 120000); /* iOS Safari：不在页面里的 input 点了没反应 */ inp.addEventListener("change", () => { try { inp.remove(); } catch (_) {} const f = inp.files && inp.files[0]; if (f) Promise.resolve(cb(f)).catch(e => { console.warn("[card270] file", e); toastX(T("读取失败", "Read failed")); }); }); inp.click(); }
   async function shrinkImg(f) {
     const url = URL.createObjectURL(f);
     try { const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); const k = Math.min(1, 640 / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.85); }
@@ -9222,7 +9231,8 @@
   if (typeof openChar === "function") { const O0 = openChar; openChar = function (id) { try { const c = ch(id); if (c && c.__noOpen270) { delete c.__noOpen270; return; } } catch (_) {} return O0.apply(this, arguments); }; }
 
   /* 保存：写回角色和它的世界 */
-  function commit(publish) {
+  function commit(publish) { try { commit0(publish); } catch (e) { console.warn("[card270] save", e); toastX(T("保存失败：", "Save failed: ") + String((e && e.message) || e).slice(0, 80)); } }
+  function commit0(publish) {
     const D = ED; if (!D) return;
     if (!D.n.trim()) return toastX(T("先写名字", "Name is required"));
     if (D.persona.length > LIM.persona) return toastX(T("人设超过 " + LIM.persona + " 字了", "Persona is over the limit"));
