@@ -48,7 +48,7 @@ module.exports=L.wrap(async(req,res)=>{
   const cfg=await L.config();
   const ok=(await sql('SELECT 1 FROM users WHERE id=$1',[uid]))[0];if(!ok)return txt(400,'unknown user');
   if((await sql('SELECT 1 FROM ledger WHERE key=$1',['unity:'+oid]))[0])return txt(200,'1');
-  const cap=Number(cfg.ad_daily_cap)>0?Number(cfg.ad_daily_cap):5,val=Number(cfg.ad_reward_gems)>0?Math.floor(Number(cfg.ad_reward_gems)):1;
+  const cap=Number(cfg.ad_daily_cap)>0?Number(cfg.ad_daily_cap):3,val=Number(cfg.ad_reward_gems)>0?Math.floor(Number(cfg.ad_reward_gems)):1;
   const used=Number((await sql("SELECT count(*)::int AS n FROM ledger WHERE user_id=$1 AND reason LIKE 'ad_unity%' AND at>=CURRENT_DATE",[uid]))[0].n)||0;
   if(used>=cap){try{await sql("INSERT INTO events(name,user_id,props) VALUES('ad_cap',$1,$2::jsonb)",[uid,JSON.stringify({oid,n})]);}catch(_){}return txt(200,'1');}
   try{await W.write(sql,uid,{delta:val,reason:('ad_unity:'+n).slice(0,40),key:'unity:'+oid});}catch(e){if(!/duplicate|unique/i.test(String(e&&e.message)))return txt(500,'wallet error');}
