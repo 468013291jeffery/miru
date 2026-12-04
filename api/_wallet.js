@@ -106,7 +106,10 @@ async function replay(sql,uid,transactionId){
  if(rows[0].user_id!==uid)return {code:409,error:'receipt belongs to another account'};
  return {gems:rows[0].gems||0,dup:true,sku:rows[0].sku||undefined};
 }
+/* 2026-12-05 钻石数字 ×10：业务里的价格、奖励、套餐数都还是原来的「基础单位」，写进钱包的那一刻统一 ×10（余额、流水、订单都是 ×10 后的数） */
+const GX=10;
 async function write(sql,uid,body){
+ body=Object.assign({},body);body.delta=Math.round(Number(body.delta)*GX);if(body.bonus)body.bonus=Math.round(Number(body.bonus)*GX);if(body.earnCap!=null)body.earnCap=Math.round(Number(body.earnCap)*GX);
  if(!Number.isSafeInteger(body.delta)||Math.abs(body.delta)>2147483647)throw new Error('invalid wallet delta');
  return (await sql('SELECT miru_wallet_write($1,$2::jsonb) AS result',[uid,JSON.stringify(body)]))[0].result;
 }
@@ -116,4 +119,4 @@ async function purchase(sql,uid,mapped,cfg,details){
  return write(sql,uid,{delta:mapped.gems,bonus:cfg.first_purchase_double===false?0:(BASE[mapped.sku]||0),reason:mapped.sku+'('+details.reason+')',key:details.key,
  order:{id:'o_'+crypto.randomUUID(),sku:mapped.sku,platform:details.platform,price,test:!!details.test,environment:details.environment||'Production'}});
 }
-module.exports={INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay};
+module.exports={GX,INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay};
