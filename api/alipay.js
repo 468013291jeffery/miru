@@ -17,12 +17,12 @@
 const L = require('./_lib');
 const W = require('./_wallet');
 const crypto = require('crypto');
-const BASE = 'https://pay.ai6666.com/api/pay/v1';
+const BASE = process.env.YIRENFU_API_BASE || 'https://ai6666.com/opcpay/api/pay/v1'; /* 官方 npm 包 opcpay 的默认地址 */
 
 async function sec(sql, k) { try { const r = (await sql('SELECT value FROM config WHERE key=$1', [k]))[0]; return r && typeof r.value === 'string' ? r.value : ''; } catch (_) { return ''; } }
 async function akey(sql) { return process.env.YIRENFU_API_KEY || await sec(sql, 'secret_opcpay_key'); }
 async function op(key, method, path, body) {
-  const r = await fetch(BASE + path, { method, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(BASE + path, { method, redirect: 'error', signal: AbortSignal.timeout(20000), headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   const j = await r.json().catch(() => ({}));
   return { ok: r.ok, status: r.status, j };
 }
