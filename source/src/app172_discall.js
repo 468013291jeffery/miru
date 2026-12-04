@@ -8228,7 +8228,7 @@
     try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
   }, true);
   const P = "body.wy262 #s-chat #msgs > ";
-  const AI = ":is(.m-row:not(.me),.m-narr,.m-act,.m-react)";
+  const AI = ":is(.m-row:not(.me),.m-narr,.m-act,.m-react,.m-box.ctx)";
   const st = document.createElement("style");
   st.textContent = ".wy262b{background:none;border:1px solid rgba(255,255,255,.22);color:inherit;border-radius:999px;padding:2px 9px;font-size:14px;margin-left:6px;flex:none}"
     + P + AI + "{margin:0!important;padding:7px 20px!important;background:rgba(28,22,30,.62)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:0!important;border:0!important;box-shadow:none!important;max-width:100%!important;width:auto!important;font-size:15.5px;line-height:1.85;color:rgba(246,240,244,.86)!important;font-style:normal!important;opacity:1!important}"
@@ -8253,9 +8253,17 @@
     + P + ".m-row:not(.me) .bub{color:#FFF7EE!important;font-weight:600;font-size:15.5px!important;line-height:1.85!important}"
     + P + ".m-act{font-style:italic!important;color:#D9CCE0!important}"
     + P + ".m-narr," + P + ".m-react{color:#E9E2EC!important;font-weight:400}"
-    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + "," + P + AI + ":first-child{margin-top:14px!important;padding-top:16px!important;border-radius:18px 18px 0 0!important;border-top:1px solid rgba(232,185,138,.25)!important}"
-    + P + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":last-child{margin-bottom:14px!important;padding-bottom:16px!important;border-radius:0 0 18px 18px!important}"
-    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react) + " + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react))," + P + AI + ":first-child:last-child{border-radius:18px!important}";
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react,.m-box.ctx) + " + AI + "," + P + AI + ":first-child{margin-top:14px!important;padding-top:16px!important;border-radius:18px 18px 0 0!important;border-top:1px solid rgba(232,185,138,.25)!important}"
+    + P + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react,.m-box.ctx))," + P + AI + ":last-child{margin-bottom:14px!important;padding-bottom:16px!important;border-radius:0 0 18px 18px!important}"
+    + P + ":not(.m-row:not(.me),.m-narr,.m-act,.m-react,.m-box.ctx) + " + AI + ":has(+ :not(.m-row:not(.me),.m-narr,.m-act,.m-react,.m-box.ctx))," + P + AI + ":first-child:last-child{border-radius:18px!important}"
+    /* 2026-12-04 老板：模拟器那边也要接进文游长卷 —— 模拟器 / 自由模式里 AI 的纯旁白是 .m-box.ctx（里面一段段 .bn），
+       开了「作品旁白」的剧还会把每段做成带「旁白」小标题的深色卡片（narrative135）。文游模式下这些都并进同一张长卷：去掉卡片底色、左边线和「旁白」标签，旁白就是正文。 */
+    + P + ".m-box.ctx{display:block!important}"
+    + P + ".m-box.ctx :is(.bn,.bth,.bac,.bn.narrative135)," + P + ".m-narr.narrative135{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 .55em!important;box-shadow:none!important;max-width:100%!important;color:#E9E2EC!important;font-style:normal!important;font-size:15.5px!important;line-height:1.9!important}"
+    + P + ".m-box.ctx :is(.bn,.bth,.bac):last-child{margin-bottom:0!important}"
+    + P + ".m-box.ctx .bac{color:#FFF7EE!important;font-weight:600}"
+    + P + ".m-box.ctx .bth{font-style:italic!important;color:#D9CCE0!important}"
+    + "body.wy262 #s-chat #msgs .narrative135-label{display:none!important}";
   document.head.appendChild(st);
   apply();
   let q = 0;
