@@ -767,7 +767,7 @@
   window.SIM184 = SIM;
 
   /* ---------- 每天免费轮数 ---------- */
-  function cnt() { const d = today(); if (!S.sim184 || S.sim184.d !== d) S.sim184 = { d, n: 0 }; return S.sim184; }
+  function cnt() { if (!S.sim184 || S.sim184.d !== "once") S.sim184 = { d: "once", n: (S.sim184 && S.sim184.n) || 0, paid: 0 }; return S.sim184; }   /* 2026-12-05 老板：免费 30 轮是一次性的，不是每天 */
   const freeLeft = () => Math.max(0, FREE - cnt().n);
 
   /* ---------- 这部剧的资料 → 自由模式设定 ---------- */
@@ -897,7 +897,7 @@
         if (c.n > FREE) {
           const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
           if (blk >= c.paid) {
-            if (c.n === FREE + 1) { try { toast(LZ("今天 " + FREE + " 轮免费用完了，之后每 10 轮 1 💎", "Today's " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
+            if (c.n === FREE + 1) { try { toast(LZ(FREE + " 轮免费体验用完了，之后每 10 轮 1 💎", "Your " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
             let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
             if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
             c.paid = blk + 1;
@@ -929,7 +929,7 @@
     const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
       '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
       (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
-      '<small class="xs faint">' + LZ("每天前 " + FREE + " 轮免费，之后每 10 轮 1 💎", "First " + FREE + " turns free daily, then 1 💎 per 10 turns") + '</small></div>';
+      '<small class="xs faint">' + LZ("前 " + FREE + " 轮免费体验，之后每 10 轮 1 💎", "First " + FREE + " turns free, then 1 💎 per 10 turns") + '</small></div>';
     const st = sh.querySelector(".sheet-card .stack");
     if (st) st.insertAdjacentHTML("afterend", html);
     else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
@@ -5814,7 +5814,7 @@
   /* 2026-12-03 老板：打开模拟器，后台一直在放八王子的视频 → 游戏打开期间把页面上其它视频全部暂停、静音 */
   let vidT = null;
   function hushVideos() { try { document.querySelectorAll("video").forEach(v => { if (!v.closest("#g246") && !v.paused) { v.dataset.g246p = "1"; v.pause(); } }); } catch (_) {} }
-  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") === "1"; } catch (_) { return false; } };
+  const wyOn = () => { try { return localStorage.getItem("miru_wy262b") !== "0"; } catch (_) { return true; } };   /* 2026-12-05 老板：模拟器默认就用剧本那样的排版（旁白铺底 + 台词卡片） */
   function mount() {
     if (!CTX) return;
     hushVideos(); clearInterval(vidT); vidT = setInterval(() => { if (!document.getElementById("g246")) { clearInterval(vidT); vidT = null; return; } hushVideos(); }, 800);
@@ -6081,6 +6081,7 @@
       return esc(s).replace(/(“[^”]{0,400}”|「[^」]{0,400}」|&quot;[^&]{1,400}&quot;)/g, "<q>$1</q>").replace(/\*([^*]{1,200})\*/g, "<i>$1</i>").replace(/（([^）]{1,80})）/g, "<i>（$1）</i>").replace(/\(([^)]{1,80})\)/g, "<i>($1)</i>").replace(/【([^】]{1,40})】/g, '<span class="tag">$1</span>');
     }
     function fmt(text) {
+      text = String(text || "").replace(/\s*([^\s：:“”"「」（(，。！？、,.!?]{1,8})[：:]\s*(?=[“「"])/g, "\n$1：").replace(/([”」])[ \t]*(?=[^\s，。！？、,.!?”」])/g, "$1\n");   /* 模型常把台词和旁白挤成一大段 ⇒ 每句台词单独一行，才能排成剧本那样 */
       return String(text || "").split(/\n+/).map(function (l) {
         l = l.trim(); if (!l) return "";
         var m = l.match(/^([^\s：:“"「（(]{1,10})[：:]\s*(.+)$/);
@@ -9083,17 +9084,21 @@
       + '<div class="sec"><h4>① ' + T("基本信息", "Basics") + '</h4><div class="row"><button class="av" data-c270av="1" style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '">' + (D.av ? "" : "＋ " + T("头像", "Avatar")) + '</button><div class="grow" style="display:flex;flex-direction:column;gap:8px">'
       + '<input data-k="n" maxlength="40" placeholder="' + E(T("名字", "Name")) + '" value="' + E(D.n) + '"><div class="row"><div class="chips">' + [["m", T("男性", "Male")], ["f", T("女性", "Female")], ["x", T("非二元", "Non-binary")]].map(([k, l]) => '<button data-c270g="' + k + '" class="' + (D.g === k ? "on" : "") + '">' + l + "</button>").join("") + '</div><input data-k="age" type="number" min="18" max="999" style="width:90px" value="' + E(D.age) + '" placeholder="' + E(T("年龄", "Age")) + '"></div></div></div>'
       + '<div><input data-k="tagline" maxlength="' + LIM.tagline + '" placeholder="' + E(T("标语：一句话卖点，显示在卡片上", "Tagline: one-line pitch shown on the card")) + '" value="' + E(D.tagline) + '"></div>'
+      + '<button class="gbtn" data-c270ai="tag" style="align-self:flex-start">✨ ' + T("AI 帮我写标语和标签", "AI: tagline & tags") + "</button>"
       + '<div><div class="cnt" style="margin-bottom:6px">' + T("标签（最多 " + LIM.tags + " 个）", "Tags (max " + LIM.tags + ")") + '</div><div class="chips">' + Array.from(new Set(TAGS().concat(D.tags))).map(t => '<button data-c270tag="' + E(t) + '" class="' + (D.tags.includes(t) ? "on" : "") + '">' + E(t) + "</button>").join("") + '</div><input data-c270tagadd="1" placeholder="' + E(T("自定义标签，回车添加", "Custom tag, press Enter")) + '" style="margin-top:8px"></div></div>'
       /* ② 人设 */
       + '<div class="sec"><h4>② ' + T("背景 / 人设", "Background / persona") + " <small>" + T("可以直接粘贴 YAML 或自由文本", "Plain text or YAML") + '</small></h4><textarea data-k="persona" rows="14" placeholder="' + E("name: …\ngender: …\nrace: …\npersonality: …\nappearance: …\nbackground: …") + '">' + E(D.persona) + "</textarea>"
+      + '<div class="row"><button class="gbtn" data-c270ai="persona">✨ ' + T("AI 帮我写 / 扩写人设（根据名字、标语、标签和你写的几句话）", "AI: write / expand the persona") + "</button></div>"
       + '<div class="row"><span id="c270pc">' + cnt(D.persona.length, LIM.persona) + '</span><span class="cnt grow">' + T("每轮全量带前 " + LIM.head.toLocaleString() + " 字；超出部分按对话内容自动检索相关片段", "First " + LIM.head.toLocaleString() + " chars sent every turn; the rest is retrieved when relevant") + "</span></div></div>"
       /* ③ 开场白 + 示例 */
       + '<div class="sec"><h4>③ ' + T("开场白", "Opening messages") + " <small>" + T("写多条时，玩家进入会随机抽一条", "With several, one is picked at random") + "</small></h4>"
       + D.openings.map((o, i) => '<div class="ent"><div class="row"><b class="grow" style="font-size:12px">#' + (i + 1) + '</b><button class="gbtn" data-c270pv="' + i + '">👁 ' + T("预览这条", "Preview") + '</button>' + (D.openings.length > 1 ? '<button class="gbtn" data-c270odel="' + i + '">' + T("删除", "Delete") + "</button>" : "") + '</div><textarea data-o="' + i + '" rows="4" maxlength="' + LIM.opening + '" placeholder="' + E(T("*动作写在星号里* 台词直接写", "*Actions in asterisks* then dialogue")) + '">' + E(o) + "</textarea></div>").join("")
       + '<button class="gbtn" data-c270oadd="1">＋ ' + T("再加一条开场白", "Add another opening") + "</button>"
+      + '<div class="row"><button class="gbtn" data-c270ai="open">✨ ' + T("AI 帮我写 3 条开场白", "AI: write 3 openings") + '</button><button class="gbtn" data-c270ai="ex">✨ ' + T("AI 帮我写对话示例", "AI: example dialogue") + "</button></div>"
       + '<details' + (D.examples ? " open" : "") + '><summary>' + T("对话示例（教 AI 说话的语气，选填）", "Example dialogue (optional)") + '</summary><textarea data-k="examples" rows="6" style="margin-top:8px" placeholder="{{user}}: …\n{{char}}: …">' + E(D.examples) + '</textarea><div id="c270ec">' + cnt(D.examples.length, LIM.examples) + "</div></details></div>"
       /* ④ 世界书 */
       + '<div class="sec"><h4>④ ' + T("角色世界书", "World book") + " <small>" + T("命中关键词才进入对话，不命中不计费；「常驻」每轮都带", "Entries load when a keyword comes up; Always = every turn") + '</small></h4><div class="row"><button class="gbtn" data-c270lj="1">📥 ' + T("上传世界书 JSON", "Upload world book JSON") + '</button><button class="gbtn" data-c270ladd="1">＋ ' + T("加一条", "Add entry") + '</button><span class="cnt">' + D.lore.length + " / " + LIM.entries + "</span></div>"
+      + '<div class="row"><button class="gbtn" data-c270ai="lore">✨ ' + T("AI 帮我写世界书（5～8 条）", "AI: write 5-8 world book entries") + "</button></div>"
       + D.lore.map((e, i) => '<details class="ent"' + (i >= D.lore.length - 1 && !e.txt ? " open" : "") + '><summary>' + E((e.keys || []).join("，") || T("（无关键词）", "(no keywords)")) + (e.always ? " · " + T("常驻", "Always") : "") + " · " + e.txt.length + T(" 字", " chars") + '</summary><input data-lk="' + i + '" placeholder="' + E(T("关键词，用逗号隔开", "Keywords, comma separated")) + '" value="' + E((e.keys || []).join("，")) + '" style="margin-top:8px"><textarea data-lt="' + i + '" rows="4" maxlength="' + LIM.entry + '">' + E(e.txt) + '</textarea><div class="row"><label class="cnt"><input type="checkbox" data-la="' + i + '"' + (e.always ? " checked" : "") + ' style="width:auto"> ' + T("常驻", "Always on") + '</label><span class="grow"></span><button class="gbtn" data-c270ldel="' + i + '">' + T("删除", "Delete") + "</button></div></details>").join("")
       + "</div>"
       /* ⑤ MVU */
@@ -9175,7 +9180,24 @@
     if (!ED || typeof ask !== "function") return toastX(T("AI 暂时不可用", "AI unavailable"));
     const old = btn.textContent; btn.disabled = true; btn.textContent = T("✨ AI 正在写…", "✨ Writing…");
     try {
-      if (kind === "mvu") {
+      const base = "CHARACTER: name=" + (ED.n || "") + "; gender=" + ED.g + "; age=" + ED.age + "; tagline=" + (ED.tagline || "") + "; tags=" + (ED.tags || []).join(",") + "\nPERSONA SO FAR:\n" + String(ED.persona || "").slice(0, 3500) + "\nWrite in " + (Z() ? "Simplified Chinese" : "English") + ". All characters are adults. No explicit sexual content.";
+      const opt = { modelTier: "default", timeout: 40000, maxTokens: 2400 };
+      if (kind === "persona") {
+        const r = await ask("Write a rich, specific roleplay character card persona (800-1800 characters) as YAML-style 'key: value' lines: name, gender, age, identity, appearance, personality (shown through concrete behaviour), speech style, likes, dislikes, background, relationship to the player ({{user}}), a secret, boundaries. Keep everything the creator already wrote and expand it; invent the rest so it fits.\n" + base + "\nReturn ONLY JSON {\"persona\":\"...\"}.", opt);
+        if (!r || !r.persona) throw new Error("x"); ED.persona = String(r.persona).slice(0, LIM.persona);
+      } else if (kind === "tag") {
+        const r = await ask("Give this character card a catchy one-line tagline (max 30 characters) and 3-6 short genre tags.\n" + base + "\nReturn ONLY JSON {\"tagline\":\"...\",\"tags\":[\"...\"]}.", opt);
+        if (!r || !r.tagline) throw new Error("x"); ED.tagline = String(r.tagline).slice(0, LIM.tagline); (r.tags || []).forEach(t => { t = String(t).trim().slice(0, 12); if (t && !ED.tags.includes(t) && ED.tags.length < LIM.tags) ED.tags.push(t); });
+      } else if (kind === "open") {
+        const r = await ask("Write 3 different opening messages for this character (each 80-260 characters): a vivid scene in second person addressing the player as 你/you, the character's actions in *asterisks*, then his/her first line. Each sets a different situation.\n" + base + "\nReturn ONLY JSON {\"openings\":[\"...\",\"...\",\"...\"]}.", opt);
+        const ops = (r && r.openings || []).map(String).filter(Boolean); if (!ops.length) throw new Error("x"); ED.openings = ED.openings.filter(o => String(o).trim()).concat(ops).slice(0, 10); pvIdx = Math.max(0, ED.openings.length - ops.length);
+      } else if (kind === "ex") {
+        const r = await ask("Write 3-4 short example exchanges that teach an AI this character's voice, format: '{{user}}: ...' then '{{char}}: ...' lines (actions in *asterisks*).\n" + base + "\nReturn ONLY JSON {\"examples\":\"...\"}.", opt);
+        if (!r || !r.examples) throw new Error("x"); ED.examples = String(r.examples).slice(0, LIM.examples);
+      } else if (kind === "lore") {
+        const r = await ask("Write 5-8 world book (lorebook) entries for this character's world: places, people, organisations, items, rules, past events. Each has 1-4 trigger keywords and 60-300 characters of facts for the AI. Mark at most one core rule as always=true.\n" + base + "\nExisting entries: " + (ED.lore || []).map(e => (e.keys || []).join("/")).join("; ").slice(0, 600) + "\nReturn ONLY JSON {\"entries\":[{\"keys\":[\"...\"],\"text\":\"...\",\"always\":false}]}.", opt);
+        const es = (r && r.entries || []).filter(e => e && e.text).map(e => ({ keys: [].concat(e.keys || []).map(String).filter(Boolean).slice(0, 6), txt: String(e.text).slice(0, LIM.entry), always: !!e.always })); if (!es.length) throw new Error("x"); ED.lore = ED.lore.concat(es).slice(0, LIM.entries);
+      } else if (kind === "mvu") {
         const r = await ask("You design game-state variables (MVU) for an AI roleplay character card.\nCHARACTER CARD:\n" + String(ED.persona || "").slice(0, 3000) + "\nWHAT THE CREATOR WROTE IN THE VARIABLES BOX (may be broken or plain words):\n" + String(ED.mvu || "").slice(0, 1500) + "\nCREATOR RULES:\n" + String(ED.rules || "").slice(0, 1500) + "\nReturn ONLY JSON {\"init\":{...},\"rules\":\"...\"}. init: 3-8 variables that fit this character (e.g. affection, trust, location, mood, hp), numbers as {\"value\":N,\"min\":0,\"max\":100}, text as plain strings; keep any sensible variable the creator already meant. rules: short plain-language update rules in " + (Z() ? "Chinese" : "English") + ".", { modelTier: "default", timeout: 30000 });
         const init = r && r.init && typeof r.init === "object" ? r.init : null; if (!init) throw new Error("no json");
         ED.mvu = JSON.stringify(init, null, 2); if (r.rules) ED.rules = String(r.rules).slice(0, 3000);
