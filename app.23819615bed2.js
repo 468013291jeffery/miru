@@ -1384,6 +1384,44 @@ const LANGS=[["en","English"],["zh","中文"],["ja","日本語"],["ko","한국�
   SV.reset = function () { SV.n = 0; SV.ms = 0; SV.max = 0; SV.byCaller = {}; SV.slow = []; SV.unchanged = 0; SV.checked = 0; SV.uniq = [] };
 
   window.SAVE = SV;
+
+  /* ===== 2026-12-04 合并写入（save268）=====
+     老板：网页版很多人反映卡，专业版打不开，充值点了半天才弹窗，有时整页「崩溃啦」。
+     查到：诊断记录里本地存档 miru_v2 有 1.37MB，而 save() 每次都把整个存档 JSON.stringify 再同步写进 localStorage，
+     全仓 397 个调用点，一次操作里能连写几十上百次（量到过 288 次 / 60ms）—— 存档越大的老用户越卡，严重时页面直接卡死。
+     ⇒ save() 只记「要存」，同一轮操作里的多次保存合并成一次真正的写入（下一个任务里写；距上次写不到 300ms 就等到 300ms）。
+       不丢数据：页面隐藏 / 关闭 / 刷新前立刻写；有人直接读 miru_v2 时先把没写的写掉；有人直接写 / 删 miru_v2（比如云端恢复）
+       时作废还没写的那次，不会用旧存档覆盖。内存里的 S 一直是最新的，读 S 不受影响。 */
+  (function () {
+    const KEY = "miru_v2", GAP = 300;
+    const measured = SV.go;
+    let pend = null, tm = 0, last = 0, busy = false;
+    function flush() {
+      if (tm) { clearTimeout(tm); tm = 0; }
+      if (!pend || busy) return;
+      const r = pend; pend = null; busy = true;
+      try { measured(r); } catch (_) {} finally { busy = false; last = Date.now(); }
+    }
+    SV.go = function (raw) {
+      pend = raw;
+      if (!tm) tm = setTimeout(flush, Math.max(0, GAP - (Date.now() - last)));
+    };
+    SV.flush = flush;
+    SV.pending = () => !!pend;
+    try {
+      const P = Storage.prototype, GI = P.getItem, SI = P.setItem, RI = P.removeItem, CL = P.clear;
+      P.getItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) flush(); return GI.apply(this, arguments); };
+      P.setItem = function (k) { if (pend && !busy && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return SI.apply(this, arguments); };
+      P.removeItem = function (k) { if (pend && k === KEY && this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return RI.apply(this, arguments); };
+      P.clear = function () { if (this === window.localStorage) { pend = null; if (tm) { clearTimeout(tm); tm = 0; } } return CL.apply(this, arguments); };
+    } catch (_) {}
+    try {
+      addEventListener("pagehide", flush, true);
+      addEventListener("beforeunload", flush, true);
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flush(); }, true);
+      addEventListener("freeze", flush, true);
+    } catch (_) {}
+  })();
   window.__save = function (detail) {
     const top = Object.entries(SV.byCaller).sort((a, b) => b[1] - a[1]).slice(0, 10)
       .map(([k, v]) => ({ 调用点: k, 抽样次数: v }));
@@ -34356,6 +34394,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (el.matches(".callbtn,[data-callgo]")) return "📞 " + LZ("通话", "Call");
     if (el.matches("[data-bgm],.bgmtog")) return "🎵 " + LZ("背景音乐", "Music") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
     if (el.matches("[data-vtog],.vtog")) return "🔊 " + LZ("角色配音", "Voices") + (el.classList.contains("on") ? LZ("（开）", " (on)") : LZ("（关）", " (off)"));
+    /* 2026-12-04 老板：用户说模拟器 / 剧本里找不到文游模式 —— 按钮在顶部被统一隐藏、收进「…」，但标签是一句说明，看不出是什么 ⇒ 写清楚 */
+    if (el.matches(".wy262b,[data-wy262]")) return document.body.classList.contains("wy262") ? "📜 " + LZ("文游模式（已开 · 点一下换回气泡）", "Novel mode (on · tap for bubbles)") : "📜 " + LZ("文游模式：一轮连成一整段（点一下打开）", "Novel mode: one passage per turn (tap to turn on)");
+    if (el.matches(".sk263b,[data-sk263set]")) return "Aa " + LZ("回复篇幅与视角", "Reply length & POV");
     return t || LZ("更多功能", "More");
   }
   try {
@@ -36047,7 +36088,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   document.head.appendChild(css);
 
   let st = { who: "", meet: "", g: "m", tone: "push", me: "" };
-  function sheetHTML() {
+  /* 2026-12-04 老板：「定制我的故事」和「定制我的角色」一样，不对。⇒ 角色分区进来是角色模式（CH=1）：做一张原创角色卡（存进我的角色），
+     不是「你是主角」的专属故事；不问你们怎么认识、不问你在故事里的名字，按钮是「生成角色」。互动剧分区进来还是定制故事。 */
+  let CH = 0;
+  function sheetHTML() { if (CH) return charHTML();
     let myName = ""; try { myName = (persona() || {}).name || ""; } catch (_) {}
     return '<div class="dr198"><h3>💭 ' + T("定制我的故事", "My custom story") + '</h3><p class="d8sub">' + T("你是主角。写一句他是什么样的人、你们怎么认识，生成一个只属于你的原创角色和开场，之后想怎么写就怎么写。", "You're the lead. Describe who he is and how you met — we create an original character and an opening just for you.") + '</p>'
       + '<div class="d8lab">' + T("TA 是", "They are") + '</div><div class="d8seg">' + [["m", T("他", "He")], ["f", T("她", "She")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
@@ -36060,6 +36104,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<button class="d8go" data-d8go>' + T("生成我的故事 · 💎" + PRICE, "Create my story · 💎" + PRICE) + '</button>'
       + '<p class="d8note">' + T("只生成原创角色：描述里如果是真实存在的人（明星、网红、身边认识的人），会换成原创的名字和身份。生成失败不扣钻。", "Original characters only: real people (celebrities, people you know) become original names and identities. No charge if it fails.") + '</p></div>';
   }
+  function charHTML() {
+    return '<div class="dr198"><h3>🧬 ' + T("定制我的角色", "Custom character") + '</h3><p class="d8sub">' + T("描述一个你想要的角色，AI 帮你补全外貌、性格、小习惯、秘密和开场白，做成一张原创角色卡，存进「我的角色」，可以自己聊，也可以发布给别人来聊。", "Describe a character — AI fills in looks, personality, habits, a secret and an opening line, and saves it as an original character card you can chat with or publish.") + '</p>'
+      + '<div class="d8lab">' + T("性别", "Gender") + '</div><div class="d8seg">' + [["m", T("男", "Male")], ["f", T("女", "Female")]].map(([k, v]) => '<button data-d8g="' + k + '" class="' + (st.g === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("这个角色是什么样的人", "Who is this character") + '</div><textarea data-d8="who" maxlength="300" placeholder="' + E(T("例：表面冷淡、说话很少的外科医生，只对熟的人笑；手很好看，生气时声音会变低", "e.g. a quiet surgeon who only smiles at people he trusts")) + '">' + E(st.who) + '</textarea>'
+      + '<div class="d8chips">' + WHO().map(x => '<button data-d8chip="who" data-v="' + E(x) + '">' + E(x) + '</button>').join("") + '</div>'
+      + '<div class="d8lab">' + T("身份 / 背景（可选）", "Background (optional)") + '</div><textarea data-d8="meet" maxlength="300" placeholder="' + E(T("例：私立医院的心外科主任，家里是医学世家，和父亲关系很差", "e.g. head of cardiology at a private hospital, estranged from his father")) + '">' + E(st.meet) + '</textarea>'
+      + '<div class="d8lab">' + T("聊天风格", "Chat style") + '</div><div class="d8seg">' + TONE().map(([k, v]) => '<button data-d8tone="' + k + '" class="' + (st.tone === k ? "on" : "") + '">' + v + '</button>').join("") + '</div>'
+      + '<button class="d8go" data-d8go>' + T("生成角色 · 💎" + PRICE, "Create character · 💎" + PRICE) + '</button>'
+      + '<p class="d8note">' + T("只生成原创角色：真实存在的人会换成原创的名字和身份。生成失败不扣钻。", "Original characters only. No charge if it fails.") + '</p></div>';
+  }
   const TONE_EN = { sweet: "sweet and warm", push: "push-and-pull, charged flirting", slow: "slow burn", angst: "a little angst before the sweetness" };
   async function generate(d) {
     const who = st.who.trim(), meet = st.meet.trim();
@@ -36069,10 +36123,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const go = d.querySelector("[data-d8go]"); if (go) { go.disabled = true; go.textContent = T("正在为你写…（约 20 秒）", "Writing your story… (~20s)"); }
     let r = null;
     try {
-      r = await ask("Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
+      r = await ask((CH ? "Create ONE original character card for an AI character-chat app (anyone can chat with this character; the user is the creator, not necessarily the love interest)." +
+        "\nThe creator describes the character: \"" + who.slice(0, 300) + "\"" +
+        "\nBackground: \"" + (meet || "your choice, specific and believable").slice(0, 300) + "\"" +
+        "\n'rel' = how they usually treat a stranger who starts talking to them; 'opening' = their first message to whoever opens the chat." :
+        "Create ONE original romance character and an opening scene for an interactive story where the PLAYER is the lead." +
         "\nThe player describes the love interest: \"" + who.slice(0, 300) + "\"" +
-        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"" +
-        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName ? " The player's name in the story: " + myName + "." : "") +
+        "\nHow they met / where things stand: \"" + (meet || "your choice, make it intimate and specific").slice(0, 300) + "\"") +
+        "\nThe love interest is " + (st.g === "f" ? "a woman" : "a man") + ", an adult (24-38). Tone: " + TONE_EN[st.tone] + "." + (myName && !CH ? " The player's name in the story: " + myName + "." : "") +
         "\nIMPORTANT: if the description names or clearly points to a real, identifiable person (a celebrity, influencer, public figure, or someone the player knows in real life), do NOT use their name, likeness or identifying details — create an original character inspired only by the general personality type." +
         "\nGive them a real flaw and their own wants; not a perfect, endlessly accommodating partner." +
         "\nReturn JSON only: {\"name\":\"full name\",\"age\":30,\"role\":\"who they are, one line\",\"rel\":\"their relationship to the player, one line\",\"looks\":\"appearance, 1-2 sentences\",\"vibe\":\"personality and contradiction, 2 sentences\",\"tells\":\"3 small habits separated by ' / '\",\"style\":\"how they love, one line\",\"setting\":\"city · place where the story opens\",\"secret\":\"one secret they keep\",\"speech\":\"how they talk, one line\",\"opening\":\"the opening message: *a short action in asterisks* then what they say to the player, 2-4 sentences, ending on a hook\",\"callYou\":\"what they call the player\"}" +
@@ -36090,13 +36148,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       sdPublish();
       const id = Object.keys(S.mine.chars || {}).find(k => !before.has(k) && S.mine.chars[k].n === SD_nameOf(r));
       const cid = id || Object.keys(S.mine.chars || {}).filter(k => !before.has(k))[0];
-      if (cid && S.mine.chars[cid]) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
+      if (cid && S.mine.chars[cid] && !CH) { S.mine.chars[cid].dream198 = { tone: TONE_EN[st.tone], who: who.slice(0, 300), meet: meet.slice(0, 300), at: Date.now() }; if (r.speech) S.mine.chars[cid].speech94 = S2(r.speech); try { save(); } catch (_) {} }
       try { track && track("dream198", { tone: st.tone, g: st.g }); } catch (_) {}
       st = { who: "", meet: "", g: st.g, tone: st.tone, me: st.me };
     } catch (e) { try { console.warn("[dream198]", e); toast(T("出了点问题，请再试一次", "Something went wrong — try again")); } catch (_) {} }
   }
   const SD_nameOf = r => String(r.name || "").slice(0, 30);
-  function open() {
+  function open(o) {
+    CH = o && o.char ? 1 : 0;
     sheet(sheetHTML(), d => {
       d.querySelectorAll("[data-d8]").forEach(x => x.addEventListener("input", () => { st[x.dataset.d8] = x.value; }));
       d.querySelectorAll("[data-d8g]").forEach(b => b.onclick = () => { st.g = b.dataset.d8g; d.querySelectorAll("[data-d8g]").forEach(x => x.classList.toggle("on", x === b)); });
@@ -36108,7 +36167,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const go = d.querySelector("[data-d8go]"); if (go) go.onclick = () => generate(d);
     });
   }
-  window.DREAM198 = { open };
+  window.DREAM198 = { open, openChar: () => open({ char: 1 }) };
   function paint() {
     let w = "我的作品"; try { w = t("cre.works"); } catch (_) {}
     const sec = [...document.querySelectorAll(".eyebrow")].find(e => (e.textContent || "").trim() === w || /^(我的作品|My works|My Works)$/.test((e.textContent || "").trim()));
@@ -39970,7 +40029,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try {
       sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">✨ ' + T("AI 创作", "AI create") + '</h3><p class="faint" style="margin:0;line-height:1.6">' + T("说说你想做一个什么样的游戏：题材、玩家是谁、主要玩什么、有哪些人。越具体越好，一句话也行。", "Describe your game: genre, who the player is, what they do, who's in it.") + "</p>"
         + '<textarea id="g249idea" rows="4" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px" placeholder="' + E(EXAMPLES()[0]) + '"></textarea>'
-        + '<div class="g249ex" id="g249exbox">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 14 ? x.slice(0, 14) + "…" : x) + "</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="idea" style="padding:6px">🎲 ' + T("换一批灵感（AI 想 · 💎1）", "More ideas (AI · 💎1)") + "</button>"
+        + '<div class="g249ex" id="g249exbox">' + EXAMPLES().map(x => '<button data-g249ex="' + E(x) + '">' + E(x.length > 30 ? x.slice(0, 30) + "…" : x) + "</button>").join("") + '</div><button class="btn btn-g btn-block" data-g249more="idea" style="padding:6px">🎲 ' + T("换一批灵感（AI 想 · 💎1）", "More ideas (AI · 💎1)") + "</button>"
         + (has ? '<label style="display:flex;gap:8px;align-items:center;font-size:13.5px"><input type="checkbox" id="g249keep" checked> ' + T("在现有内容基础上修改（不勾就整份重做）", "Edit what's already there (untick to start over)") + "</label>" : "")
         + '<button class="btn btn-p btn-block" data-g249go="1">✨ ' + T("开始生成 · 💎" + PRICE_AI + "（约 30 秒）", "Generate · 💎" + PRICE_AI + " (~30s)") + "</button></div>");
     } catch (_) {}
@@ -40110,14 +40169,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const ctx = P ? ("Game title: " + (P.title || "(none yet)") + "\nWorld: " + String(P.core || P.intro || "").slice(0, 500)) : "";
       const prompt = (kind === "ui"
         ? "Suggest 6 fresh, very different GAME UI / FORMAT ideas for a mobile AI text game (how the screen looks and how the player plays: e.g. livestream room, phone messenger, card duel, detective clue board, social feed, dating-app swipe, radio call-in, survival map, shop management, diary...). Fit them to the game if one is given, but vary the formats widely."
-        : "Suggest 6 fresh, very different game concepts for a mobile AI text game (genre + who the player is + the core loop + the hook, romance-friendly, all characters adults, no real people).")
-        + "\n" + ctx + "\nAvoid these, already shown: " + old.join(" | ") + "\nEach idea is ONE line, 18-40 characters, concrete and vivid. Return ONLY JSON {\"ideas\":[\"...\"]}. Language: " + lang + ".";
+        : "Suggest 6 fresh, very different GAME concepts for a mobile AI text game. These must read like GAMES, not story synopses: each one names who the player is, the 1-3 stats or resources the player manages (money, reputation, sanity, affection…), and the goal or limit (survive 30 days, reach rank 1, pay off the debt, win her trust before the wedding). Format: '题材：玩家做什么 · 管理什么 · 目标', e.g. '赛博诊所：经营黑市诊所 · 钱/名声/警方关注 · 撑过30天'. Romance-friendly, all characters adults, no real people.")
+        + "\n" + ctx + "\nAvoid these, already shown: " + old.join(" | ") + "\nEach idea is ONE line, 20-46 characters, concrete. Return ONLY JSON {\"ideas\":[\"...\"]}. Language: " + lang + ".";
       let ideas = [];
       try { const r = await ask(prompt, { modelTier: "default", timeout: 40000, maxTokens: 900 }); ideas = ((r && r.ideas) || []).map(v => String(v || "").trim()).filter(Boolean).slice(0, 6); } catch (_) {}
       x.disabled = false; x.textContent = lbl;
       if (!ideas.length) { refund(1); return toastS(T("这次没想出来，再点一次", "No ideas this time — try again")); }
       const attr = kind === "ui" ? "data-g249uiex" : "data-g249ex";
-      box.innerHTML = ideas.map(v => "<button " + attr + '="' + E(v) + '">' + E(v.length > 14 ? v.slice(0, 14) + "…" : v) + "</button>").join("");
+      box.innerHTML = ideas.map(v => "<button " + attr + '="' + E(v) + '">' + E(v.length > 30 ? v.slice(0, 30) + "…" : v) + "</button>").join("");
       const ta = document.getElementById(kind === "ui" ? "g249ui" : "g249idea"); if (ta && !ta.value.trim()) ta.placeholder = ideas[0];
       try { track && track("game249_more", { kind }); } catch (_) {}
       return;
@@ -41037,7 +41096,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["💭", T("定制故事", "My story"), () => clickSel(".cre172 .dr198card")], ["🏆", T("本周主题", "Weekly theme"), () => clickSel(".cre172 [data-cretopic]")],
         ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["🌐", T("一键翻译", "Translate"), () => window.TR264 && TR264.open()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
-      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["💭", T("定制恋人", "Custom lover"), () => clickSel(".cre172 .dr198card")],
+      tools: [["🧬", T("做角色卡", "New character"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
         ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
@@ -41993,7 +42052,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const X = window.__webpay; if (typeof X !== "function" || X.__np) return;
     ORIG = X;
     const wrapped = async function (sku, n) {
-      if (!(await probe())) return X.apply(this, arguments);
+      /* 2026-12-04 不再先等服务器回话再弹窗（网络慢时要等 20 多秒，用户以为点了没反应）：已知没开加密货币就直接走原来的；
+         否则马上弹出选择窗口，后台再确认，确认没开就把「加密货币」按钮去掉。 */
+      if (npOn === false) return X.apply(this, arguments);
+      if (npOn === null) probe().then(v => { if (!v) { const el = document.querySelector('.sheet [data-np250="crypto"]'); if (el) { const t = document.querySelector("[data-np250tip]"); el.remove(); if (t) t.remove(); } } });
       try {
         sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
           + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
@@ -42006,6 +42068,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     wrapped.__np = 1; window.__webpay = wrapped;
   };
   install(); setTimeout(install, 1500); setTimeout(install, 5000);
+  setTimeout(() => { try { if (cloudInfo().token) probe(); } catch (_) {} }, 6000);
   window.addEventListener("click", e => {
     const x = e.target && e.target.closest && e.target.closest("[data-np250]"); if (!x) return;
     e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {}
@@ -42283,7 +42346,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   if (typeof capi !== "function") return;
   const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
   let on = null, poll = null;
-  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { on = false; } return on; }
+  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { return false; /* 网络失败不记住，下次再问 */ } return on; }
   const allowed = () => { try { return !(window.MIRU_TWA && window.MIRU_STORE !== "web"); } catch (_) { return true; } };
   async function wallet() { try { const r = await capi("/wallet"); if (r && r.ok && typeof r.j.gems === "number") { S.keys = r.j.gems; try { const c = cloudInfo(); c.known = r.j.gems; } catch (_) {} save(); if (typeof keysChip === "function") keysChip(); return r.j.gems; } } catch (_) {} return null; }
   async function syncOnce() { try { const r = await capi("/alipay", { json: { op: "sync" } }); if (r && r.ok && r.j.added > 0) { const g = await wallet(); toast(T("支付宝充值到账 +" + r.j.added + " 💎", "Alipay top-up: +" + r.j.added + " 💎") + (g != null ? T("，现在有 ", " · now ") + g : "")); return true; } } catch (_) {} return false; }
@@ -42296,12 +42359,22 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const r = await capi("/alipay", { json: { op: "create" } });
     if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
     try { track && track("ap_open", {}); } catch (_) {}
-    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+    /* 2026-12-04 一人付返回的 url 是 alipays:// 唤起支付宝 App 的链接，电脑上打不开 ⇒ 电脑打开 qr（支付宝的扫码页，用手机支付宝扫）；
+       手机直接唤起支付宝，2.5 秒后页面还在前台（没装支付宝）就改开扫码页。记一个「付款中」，回到网站时继续查到账。 */
+    try { sessionStorage.setItem("ap268_pending", String(Date.now())); } catch (_) {}
+    const mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    const qr = r.j.qr || "", app = r.j.url;
+    watch();
+    if (!mob) { if (w && !w.closed) w.location.href = qr || app; else location.href = qr || app; return; }
+    try { if (w) w.close(); } catch (_) {}
+    location.href = app;
+    if (qr) setTimeout(() => { if (document.visibilityState === "visible") location.href = qr; }, 2500);
   }
   /* 付款方式弹窗里插入「支付宝」 */
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
+  try { const t = Number(sessionStorage.getItem("ap268_pending") || 0); if (t && Date.now() - t < 30 * 60e3 && !/[?&]ap=done/.test(location.search)) setTimeout(() => { syncOnce().then(ok => { if (ok) { try { sessionStorage.removeItem("ap268_pending"); } catch (_) {} } else watch(); }); }, 2500); } catch (_) {}
   try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
   window.AP268 = { pay, syncOnce };
 })();
