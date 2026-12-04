@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="5d2b9a551c5e 2026-12-04T19:07Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="20865333aaee 2026-12-04T19:17Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -44400,7 +44400,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function closeSheet() { const d = document.getElementById("c270"); if (d) d.remove(); }
   (function css() {
     if (document.getElementById("c270css")) return; const st = document.createElement("style"); st.id = "c270css";
-    st.textContent = "#c270{position:fixed;inset:0;z-index:9999;background:var(--bg,#0e0b14);color:var(--ink,#eee);overflow:auto;-webkit-overflow-scrolling:touch}"
+    st.textContent = ".toast{z-index:10050!important}#c270{position:fixed;inset:0;z-index:9999;background:var(--bg,#0e0b14);color:var(--ink,#eee);overflow:auto;-webkit-overflow-scrolling:touch}"
       + "#c270 .top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:inherit;border-bottom:1px solid rgba(255,255,255,.08)}#c270 .top b{flex:1;font-size:16px}#c270 .top button{background:none;border:0;color:inherit;font-size:15px;cursor:pointer}#c270 .top .new{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border-radius:999px;padding:6px 14px;font-weight:700}"
       + "#c270 .tabs270{display:none;gap:6px;padding:8px 14px}#c270 .tabs270 button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:none;color:inherit}#c270 .tabs270 button.on{background:rgba(232,185,138,.18);border-color:#e8b98a}"
       + "#c270 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;padding:14px;max-width:1180px;margin:0 auto}#c270 .ed{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px}"
@@ -44629,10 +44629,11 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function commit(publish) { try { commit0(publish); } catch (e) { console.warn("[card270] save", e); toastX(T("保存失败：", "Save failed: ") + String((e && e.message) || e).slice(0, 80)); } }
   function commit0(publish) {
     const D = ED; if (!D) return;
-    if (!D.n.trim()) return toastX(T("先写名字", "Name is required"));
+    const bad = k => { try { const el = document.querySelector('#c270 [data-k="' + k + '"]'); if (el) { el.style.borderColor = "#ff6b6b"; const dt = el.closest("details"); if (dt) dt.open = true; el.scrollIntoView({ block: "center", behavior: "smooth" }); } } catch (_) {} };   /* 2026-12-05 老板：点保存没反应 —— 其实是变量 JSON 不对，提示被编辑页挡住了 ⇒ 提示放到最上层，并把出错的那一栏标红滚过去 */
+    if (!D.n.trim()) { bad("n"); return toastX(T("先写名字", "Name is required")); }
     if (D.persona.length > LIM.persona) return toastX(T("人设超过 " + LIM.persona + " 字了", "Persona is over the limit"));
-    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { return toastX(T("变量 JSON 格式不对", "Variables JSON is invalid")); }
-    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { return toastX(T("正则脚本 JSON 格式不对", "Regex JSON is invalid")); }
+    let mv, rx; try { mv = norm(JSON.parse(D.mvu || "{}")); } catch (_) { bad("mvu"); return toastX(T("⑤ 变量这一栏要写成 JSON，例如 {\"好感\":0}；不用变量就清空，再保存", "Variables must be JSON like {\"trust\":0}, or leave it empty")); }
+    try { rx = JSON.parse(D.regex || "[]"); if (!Array.isArray(rx)) throw 0; } catch (_) { bad("regex"); return toastX(T("正则脚本这一栏 JSON 格式不对；不用就清空成 []", "Regex JSON is invalid; leave it as []")); }
     const age = Math.max(18, Math.min(999, parseInt(D.age, 10) || 25));
     if (/未成年|小学|初中|\bminor\b|\bloli\b|\bshota\b|\bchild\b/i.test(D.persona.slice(0, 3000) + " " + D.tagline) && age < 21) return toastX(T("⛔ 角色必须是成年人", "⛔ Characters must be adults"));
     let id = D.id, c = id ? S.mine.chars[id] : null;
