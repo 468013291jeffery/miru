@@ -8763,7 +8763,9 @@
    浏览器拦了新标签页就照旧嵌在页面里打开。 */
 (function () {
   "use strict";
-  const desk = () => { try { return !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad/i.test(navigator.userAgent); } catch (_) { return false; } };
+  /* 2026-12-05 在老板电脑上实测：Tabbit 里只要一调 window.open 开新标签页，整个浏览器就卡住 1 分钟以上（网络和画面都停，跟插件无关）。
+     ⇒ 电脑上也和手机一样，直接在当前页面里嵌着打开，不再开新标签页；想要新标签页可以在控制台设 localStorage.miru_pro_newtab="1"。 */
+  const desk = () => { try { return localStorage.getItem("miru_pro_newtab") === "1" && !window.MIRU_TWA && window.innerWidth >= 900; } catch (_) { return false; } };
   const wrapNow = () => {
     const O = window.openStudioPro; if (typeof O !== "function" || O.__pro268) return;
     const W = function () {
