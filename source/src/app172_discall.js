@@ -8563,3 +8563,36 @@
   };
   wrapNow(); setTimeout(wrapNow, 0);
 })();
+
+
+/* ===== 2026-12-04 支付宝充值（ap268 · 一人付）=====
+   网页版充值选付款方式时多一个「支付宝」：服务器向一人付要支付宝购买入口，新标签页打开，用户在支付宝里选钻石套餐付款；
+   付完回来（或在原页面等着）每 6 秒问一次服务器，服务器查支付宝积分余额、核销、加钻，到账就提示。1 积分 = 1 钻石。
+   只在网页版显示（Google Play 渠道包不能用其它付款方式）；服务器没配好一人付凭证时不显示。 */
+(function () {
+  "use strict";
+  if (typeof capi !== "function") return;
+  const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
+  let on = null, poll = null;
+  async function enabled() { if (on !== null) return on; try { const r = await fetch("/api/alipay?r=status").then(x => x.json()); on = !!(r && r.on); } catch (_) { on = false; } return on; }
+  const allowed = () => { try { return !(window.MIRU_TWA && window.MIRU_STORE !== "web"); } catch (_) { return true; } };
+  async function wallet() { try { const r = await capi("/wallet"); if (r && r.ok && typeof r.j.gems === "number") { S.keys = r.j.gems; try { const c = cloudInfo(); c.known = r.j.gems; } catch (_) {} save(); if (typeof keysChip === "function") keysChip(); return r.j.gems; } } catch (_) {} return null; }
+  async function syncOnce() { try { const r = await capi("/alipay", { json: { op: "sync" } }); if (r && r.ok && r.j.added > 0) { const g = await wallet(); toast(T("支付宝充值到账 +" + r.j.added + " 💎", "Alipay top-up: +" + r.j.added + " 💎") + (g != null ? T("，现在有 ", " · now ") + g : "")); return true; } } catch (_) {} return false; }
+  function watch() { if (poll) clearInterval(poll); let n = 0; poll = setInterval(async () => { n++; if ((await syncOnce()) || n > 100) { clearInterval(poll); poll = null; } }, 6000); }
+  async function pay() {
+    const c = typeof cloudInfo === "function" ? cloudInfo() : {};
+    if (!c.token) { toast(T("请先登录账号再充值", "Please sign in to top up")); return; }
+    let w = null; try { w = window.open("", "_blank"); } catch (_) {}
+    toast(T("正在打开支付宝…", "Opening Alipay…"));
+    const r = await capi("/alipay", { json: { op: "create" } });
+    if (!r || !r.ok || !r.j || !r.j.url) { try { w && w.close(); } catch (_) {} toast(T("支付宝下单失败：", "Alipay checkout failed: ") + ((r && r.j && (r.j.detail || r.j.error)) || (r && r.status))); return; }
+    try { track && track("ap_open", {}); } catch (_) {}
+    if (w && !w.closed) { w.location.href = r.j.url; watch(); } else location.href = r.j.url;
+  }
+  /* 付款方式弹窗里插入「支付宝」 */
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
+  try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
+  window.AP268 = { pay, syncOnce };
+})();
