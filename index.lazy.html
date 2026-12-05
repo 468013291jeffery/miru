@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="e0e2b955d56e 2026-12-05T05:40Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d76315bc637e 2026-12-05T05:57Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -17256,8 +17256,10 @@ async function off94Assets(id) {
   /* 2026-11-21 性能：同一部剧的素材表同时只取一次（以前首页、发现页、挑战页各取各的，同一个文件同时下两三遍）。
      取法本身不变：仍然带时间戳 + no-store，新发布的预告片照样立刻生效（tools/homepage-assets-selftest.cjs 守着这一条）。 */
   if (OFF94.assetBusy[id]) return OFF94.assetBusy[id];
+  /* 2026-12-05 用户自己发布的作品没有官方素材表（404）：记住 30 分钟不再反复请求（以前每 2 分钟每部都重新要一遍，电脑上一页几十个 404） */
+  OFF94.miss = OFF94.miss || {}; if (OFF94.miss[id] && at - OFF94.miss[id] < 1800000) return OFF94.assets[id] || {};
   const job = (async () => {
-    let map = {}; try { const r = await fetch("art/official/" + encodeURIComponent(id) + ".json?v=" + Date.now(), {cache:"no-store"}); if (r.ok) map = await r.json(); } catch (_) {}
+    let map = {}; try { const r = await fetch("art/official/" + encodeURIComponent(id) + ".json?v=" + Date.now(), {cache:"no-store"}); if (r.ok) map = await r.json(); else if (r.status === 404) OFF94.miss[id] = at; } catch (_) {}
     if (!Object.keys(map||{}).length && OFF94.assets[id]) return OFF94.assets[id];
     OFF94.assets[id] = map || {}; OFF94.assetAt[id]=at; return OFF94.assets[id];
   })();
