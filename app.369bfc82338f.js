@@ -38340,7 +38340,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try {
       const pack = packOf(P);
       const r = await capi("/works", { json: { op: "publish", private: test ? true : !!P.priv, work: { id: test ? (P.testId || undefined) : (P.cloudId || undefined), title: (test ? T("【试玩】", "[Test] ") : "") + (P.title || T("未命名模拟器", "Untitled")), hook: String(P.intro || "").slice(0, 200), lang: Z() ? "zh" : "en", orient: "all", tags: [P.kind === "game" ? "Game" : "Simulator"].concat((P.tags || []).filter(g => g !== "Simulator" && g !== "Game" && TAGS.some(t => t[0] === g))).slice(0, 10), cover: P.cover || null, pack } } });
-      if (!r || !r.ok) return toastS((r && r.j && (r.j.error || (r.j.reasons || []).join("，"))) || T("发布没成功", "Publish failed"));
+      if (!r || !r.ok) { /* 2026-12-06 老板：发布被挡只显示一句英文「blocked by safety review」，不知道为什么 ⇒ 说清楚原因和怎么办 */ const rs = (r && r.j && r.j.reasons) || []; if (r && r.status === 422 && rs.length) return toastS(T("没通过内容检查：", "Content check failed: ") + rs.map(x => /^explicit/.test(x) ? T("公开作品里有露骨词（" + x.replace(/^explicit:\s*/, "") + "），改掉这些词，或者先勾「仅自己可见」发布", "explicit words (" + x.replace(/^explicit:\s*/, "") + ") — remove them or publish as Only me") : /minor/.test(x) ? T("出现了未成年人和恋爱内容，角色必须是成年人", "minors in a romance — characters must be adults") : x).join("；")); return toastS((r && r.j && (r.j.error || rs.join("，"))) || T("发布没成功", "Publish failed")); }
       const id = r.j.id;
       if (test) { P.testId = id; persist(); if (window.MIRU_TESTPLAY225) { document.getElementById("ss240").remove(); await window.MIRU_TESTPLAY225(id); } return; }
       P.cloudId = id; persist(); render();
@@ -43698,6 +43698,24 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#mc291 .mce{text-align:center;padding:40px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}";
   document.head.appendChild(st);
   window.MC291 = { open, close };
+})();
+
+
+/* ===== perf292 · 2026-12-06 老板：电脑网页版创作中心卡顿 / 点了没反应，我这边的浏览器复现不出来 =====
+   ⇒ 电脑网页版常开一个很轻的卡顿探针：主线程一次卡住超过 1.5 秒，或者 1 秒一次的心跳断了 3 秒以上，就用 sendBeacon 报一条
+   （卡了多久、当时在哪个页面、是哪个脚本 / iframe、页面上有多少 iframe 和视频、内存、浏览器）。每次打开最多报 30 条。查清楚后可以删。 */
+(function () {
+  "use strict";
+  try {
+    if (window.MIRU_TWA || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || /[?&]bridge282=1/.test(location.search)) return;
+    const sid = Math.random().toString(36).slice(2, 8), t0 = Date.now(); let n = 0, lastClick = "";
+    const where = () => { try { const ov = ["prox", "cz261p", "au262p", "mc291", "c270", "lb256", "ss240", "g246"].filter(id => document.getElementById(id)); const sc = [...document.querySelectorAll(".screen")].filter(s => !s.hidden).map(s => s.id); return sc.concat(ov).concat(document.querySelector(".sheet") ? ["sheet"] : []).join(",") + "|" + ((typeof S !== "undefined" && S && S.lastTab) || ""); } catch (_) { return ""; } };
+    const send = (step, extra) => { if (n >= 30) return; try { const m = performance.memory; const b = JSON.stringify({ events: [{ name: "prodiag", props: Object.assign({ p292: 1, sid, n: ++n, step, ms: Date.now() - t0, at: where(), click: lastClick, ifr: document.querySelectorAll("iframe").length, vid: [...document.querySelectorAll("video")].filter(v => !v.paused).length, nodes: document.getElementsByTagName("*").length, heap: m ? Math.round(m.usedJSHeapSize / 1e6) : 0, w: innerWidth, ua: navigator.userAgent.slice(-90) }, extra || {}) }] }); navigator.sendBeacon("/api/events", new Blob([b], { type: "application/json" })); } catch (_) {} };
+    window.addEventListener("click", e => { try { const t = e.target && e.target.closest && e.target.closest("button,a,[data-cz261t],[data-cz261]"); lastClick = t ? (t.textContent || "").trim().slice(0, 16) + "@" + Math.round((Date.now() - t0) / 100) / 10 : ""; } catch (_) {} }, true);
+    try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.duration < 1500) return; const a = (e.attribution && e.attribution[0]) || {}; send("lt", { dur: Math.round(e.duration), who: [a.containerType, a.containerName, a.containerId, String(a.containerSrc || "").slice(0, 80)].filter(Boolean).join(" ") }); })).observe({ type: "longtask" }); } catch (_) {}
+    let last = Date.now(); setInterval(() => { const now = Date.now(), gap = now - last - 1000; last = now; if (gap > 3000 && document.visibilityState === "visible") send("stall", { dur: gap }); }, 1000);
+    window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
+  } catch (_) {}
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
