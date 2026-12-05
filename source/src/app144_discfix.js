@@ -5849,8 +5849,12 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
    现在打开作品时按完整定义登记。 */
 (function () {
   "use strict";
+  /* pro282：作为专业版后台连接页打开时（/?bridge282=1，看不见），不画界面、不放视频和音乐、不做预加载，只提供钻石 / AI / 发布接口 */
+  if (/[?&]bridge282=1/.test(location.search)) { try { const st = document.createElement("style"); st.textContent = "body>*{display:none!important}"; document.head.appendChild(st); const mk = () => { if (!document.getElementById("prox")) { const d = document.createElement("div"); d.id = "prox"; d.style.display = "none"; document.body.appendChild(d); } }; if (document.body) mk(); else addEventListener("DOMContentLoaded", mk); setInterval(() => { mk(); document.querySelectorAll("audio,video").forEach(m => { try { m.muted = true; m.pause(); } catch (_) {} }); }, 1000); } catch (_) {} }
   window.openStudioPro = function () {
     if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
+    /* pro282：电脑网页版直接在当前标签页打开专业版（嵌在主站里会卡死）；专业版自己在后台连主站。想恢复嵌入：localStorage.miru_pro_embed="1" */
+    try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) { try { save(); } catch (_) {} location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; return; } } catch (_) {}
     /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
     try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
