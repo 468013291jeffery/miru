@@ -1,0 +1,17 @@
+MIRU 内购审核核对稿（2026-12-05 UTC）
+实际线上商品如下；Apple 后台尚未读取，不能判断已提交资料是否一致。
+全部为消耗型钻石商品，无订阅。App 展示 StoreKit 本地化价格；USD 为服务端参考价。
+商品 ID | 常规到账钻石 | 美元参考价
+com.miru.plus.app.gems_5 | 60 | $0.99
+com.miru.plus.app.gems_16 | 180 | $2.99
+com.miru.plus.app.gems_28 | 320 | $4.99
+com.miru.plus.app.gems_60 | 700 | $9.99
+com.miru.plus.app.gems_125 | 1500 | $19.99
+com.miru.plus.app.gems_330 | 4000 | $49.99
+com.miru.plus.app.gems_700 | 9000 | $99.99
+
+核对 Apple 后台的 Product ID、消耗型类型、地区、实际价格、显示名称、描述、审核截图和关联版本。
+ID 后缀为历史标识，不应为匹配钻石数量而重建 ID。若名称或描述仍写旧数量，则更新为常规到账数量，明确额外首充奖励以实际服务端规则为准。
+仅对实际存在差异的项目修正并重新送审；不因暂时无法读取状态而撤回现有提交。
+首个消耗型内购需与新 App 版本一起提交：https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase
+未完成项：后台读取、差异判断、修改、重新送审，均不可记为完成。

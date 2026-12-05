@@ -106,7 +106,7 @@ async function replay(sql,uid,transactionId){
  if(rows[0].user_id!==uid)return {code:409,error:'receipt belongs to another account'};
  return {gems:rows[0].gems||0,dup:true,sku:rows[0].sku||undefined};
 }
-/* 2026-12-05 钻石数字 ×10：业务里的价格、奖励、套餐数都还是原来的「基础单位」，写进钱包的那一刻统一 ×10（余额、流水、订单都是 ×10 后的数） */
+/* Business prices and rewards use base units; convert once when writing wallet, ledger and orders. */
 const GX=100;   /* 2026-12-05 老板：钻石最终定为 ×100（数据库已经是 ×100） */
 async function write(sql,uid,body){
  body=Object.assign({},body);body.delta=Math.round(Number(body.delta)*GX);if(body.bonus)body.bonus=Math.round(Number(body.bonus)*GX);if(body.earnCap!=null)body.earnCap=Math.round(Number(body.earnCap)*GX);
@@ -114,9 +114,16 @@ async function write(sql,uid,body){
  return (await sql('SELECT miru_wallet_write($1,$2::jsonb) AS result',[uid,JSON.stringify(body)]))[0].result;
 }
 async function apply(sql,uid,delta,reason,key){return write(sql,uid,{delta,reason,key});}
+function sandboxDenial(uid,environment){
+ if(environment!=='Sandbox')return null;
+ const ids=String(process.env.IAP_SANDBOX_USER_IDS||'').split(/[\s,]+/).filter(Boolean);
+ if(typeof uid==='string'&&uid&&ids.includes(uid))return null;
+ return {code:403,error:'Test purchases require a dedicated MIRU test account',action:'use_dedicated_test_account'};
+}
 async function purchase(sql,uid,mapped,cfg,details){
+ if(details.platform==='ios'){const denied=sandboxDenial(uid,details.environment);if(denied)return denied;}
  const price=Number((((cfg||{}).skus||{})[mapped.sku]||{}).usd)||0;
  return write(sql,uid,{delta:mapped.gems,bonus:cfg.first_purchase_double===false?0:(BASE[mapped.sku]||0),reason:mapped.sku+'('+details.reason+')',key:details.key,
  order:{id:'o_'+crypto.randomUUID(),sku:mapped.sku,platform:details.platform,price,test:!!details.test,environment:details.environment||'Production'}});
 }
-module.exports={GX,INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay};
+module.exports={GX,INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay,sandboxDenial};

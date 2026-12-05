@@ -1,0 +1,56 @@
+{
+  "source": "live /api/health?config=1; USD is reference, App price comes from StoreKit",
+  "products": [
+    {
+      "sku": "gems_5",
+      "productId": "com.miru.plus.app.gems_5",
+      "usdReference": 0.99,
+      "normalDiamonds": 60,
+      "firstBonusIfEnabled": 50
+    },
+    {
+      "sku": "gems_16",
+      "productId": "com.miru.plus.app.gems_16",
+      "usdReference": 2.99,
+      "normalDiamonds": 180,
+      "firstBonusIfEnabled": 150
+    },
+    {
+      "sku": "gems_28",
+      "productId": "com.miru.plus.app.gems_28",
+      "usdReference": 4.99,
+      "normalDiamonds": 320,
+      "firstBonusIfEnabled": 250
+    },
+    {
+      "sku": "gems_60",
+      "productId": "com.miru.plus.app.gems_60",
+      "usdReference": 9.99,
+      "normalDiamonds": 700,
+      "firstBonusIfEnabled": 500
+    },
+    {
+      "sku": "gems_125",
+      "productId": "com.miru.plus.app.gems_125",
+      "usdReference": 19.99,
+      "normalDiamonds": 1500,
+      "firstBonusIfEnabled": 1000
+    },
+    {
+      "sku": "gems_330",
+      "productId": "com.miru.plus.app.gems_330",
+      "usdReference": 49.99,
+      "normalDiamonds": 4000,
+      "firstBonusIfEnabled": 2500
+    },
+    {
+      "sku": "gems_700",
+      "productId": "com.miru.plus.app.gems_700",
+      "usdReference": 99.99,
+      "normalDiamonds": 9000,
+      "firstBonusIfEnabled": 5000
+    }
+  ],
+  "appStoreConnectVerified": false,
+  "comparisonStatus": "Live server IDs, quantities and StoreKit client implementation checked; ASC metadata and submission not accessible in this chat."
+}

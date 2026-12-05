@@ -1,5 +1,7 @@
 // Isolated synthetic reader, real application routing and real production LLM transport.
 // Account/billing/ancillary calls are isolated; ask/director/actor/narration are never canned.
+const aiBearer=String(process.env.MIRU_AI_BEARER_TOKEN||'').trim();
+if(!aiBearer)throw new Error('MIRU_AI_BEARER_TOKEN is required for authenticated AI requests');
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const {chromium}=require(process.env.MIRU_PLAYWRIGHT_MODULE||'playwright'),repo=process.cwd(),report=process.env.MIRU_REPORT_DIR;
 (async()=>{
@@ -12,7 +14,7 @@ const {chromium}=require(process.env.MIRU_PLAYWRIGHT_MODULE||'playwright'),repo=
   await page.route('**/*',async route=>{const u=new URL(route.request().url());if(route.request().resourceType()==='media')return route.fulfill({status:204,body:''});
    if(u.pathname==='/api/longcat'){
     const body=route.request().postDataJSON(),prompt=body.messages.map(m=>m.content).join('\n'),kind=prompt.startsWith('[MIRU_NARRATION135]')?'narration':prompt.includes('"speakers"')?'director':'actor-or-writer',record={kind,status:0};requests.push(record);
-    let response;try{response=await route.fetch({url:'https://miru.plus/api/longcat',headers:{'content-type':'application/json',origin:'https://miru.plus'},timeout:60000});}catch(e){record.error=String(e.message).slice(0,120);return route.abort('timedout');}record.status=response.status();record.provider=response.headers()['x-miru-provider']||'';if(kind==='director'){try{const j=await response.json(),raw=j.choices?.[0]?.message?.content||'',v=JSON.parse(raw.replace(/^```json\s*|\s*```$/g,''));record.speakers=v.speakers;}catch(_){}}console.log('REAL_MODEL',JSON.stringify(record));return route.fulfill({response});
+    let response;try{response=await route.fetch({url:'https://miru.plus/api/longcat',headers:{'content-type':'application/json',origin:'https://miru.plus',Authorization:'Bearer '+aiBearer},maxRedirects:0,timeout:60000});}catch(e){record.error=String(e.message).slice(0,120);return route.abort('timedout');}record.status=response.status();record.provider=response.headers()['x-miru-provider']||'';if(kind==='director'){try{const j=await response.json(),raw=j.choices?.[0]?.message?.content||'',v=JSON.parse(raw.replace(/^```json\s*|\s*```$/g,''));record.speakers=v.speakers;}catch(_){}}console.log('REAL_MODEL',JSON.stringify(record));return route.fulfill({response});
    }
    if(u.pathname.startsWith('/api/'))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,db:false,rows:[],works:[]})});
    if(u.origin===origin)return route.continue();

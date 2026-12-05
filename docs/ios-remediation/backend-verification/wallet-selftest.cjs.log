@@ -1,0 +1,24 @@
+PASS stable server account token
+PASS parallel receipt delivers one bonus and order
+PASS ledger failure rolls back credit
+PASS order failure rolls back receipt and credit
+PASS duplicate returns current spent balance
+PASS receipt cannot credit a different account
+PASS invalid Apple purchase fields rejected
+PASS Sandbox review works and records its environment
+PASS different parallel purchases double only the first
+PASS spend reason cannot consume first purchase bonus
+PASS custom SKU consumes the first purchase exactly once
+PASS trusted legacy receipt without order still consumes bonus
+PASS committed receipt survives catalog removal and returns current balance
+PASS unconfigured default-looking product is rejected
+PASS ambiguous Apple product mappings fail closed
+PASS account-token database failure remains HTTP 500
+PASS asset retries debit one atomic ledger entry
+PASS asset ledger failure rolls back debit and permits retry
+PASS failed welcome grant rolls back email signup; same email retry receives bonus
+PASS failed welcome grant rolls back provider signup; same provider retry receives bonus
+PASS explicit Web test purchases retained, native iOS uses verified IAP
+PASS invalid Apple catalog preserves Web and Android wallet pull
+PASS wallet metadata database errors remain server failures
+Wallet: 23 passed / 0 failed

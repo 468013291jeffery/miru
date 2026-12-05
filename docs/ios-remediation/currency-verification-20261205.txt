@@ -1,0 +1,7 @@
+MIRU 内购币种核对（2026-12-05）
+真机已恢复商品查询，观察到7档，数量60/180/320/700/1500/4000/9000，显示¥8/22/38/68/148/328/698。
+代码使用 StoreKit Product.displayPrice，不硬编码人民币符号。Apple 官方文档说明显示币种和格式由 storefront 决定。不能把¥替换成$而让实际扣款仍是原币种。
+用户要求美元：后续核对美国基础定价和7档USD价格，并使用美国地区Sandbox Apple Account测试美元显示；其他已选地区仍按当地商店币种展示。未修改用户个人Apple账号地区。
+Chrome浏览器恢复可被发现，但本轮打开ASC及重新获取标签页连续超时，未读取或修改后台币种/基准地区、未重新提交内购审核，未实际购买。
+参考：https://developer.apple.com/documentation/storekit/product/displayprice
+参考：https://developer.apple.com/help/app-store-connect/test-in-app-purchases/manage-sandbox-apple-account-settings

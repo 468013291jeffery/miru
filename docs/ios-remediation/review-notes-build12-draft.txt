@@ -1,0 +1,25 @@
+MIRU — App Review Notes (DRAFT: use with Build 12 after final verification)
+
+MIRU is an interactive fiction app with character conversations, optional AI-assisted features, voice recording, community stories and seven consumable diamond purchases. The iOS version has no advertising SDK and no subscription offering.
+
+Review login
+Use the dedicated review credentials supplied in the private App Review Information fields. These credentials must not appear in screenshots or public metadata. Guest browsing is also available through the sign-in screen.
+
+Microphone recording
+Open Me, scroll to My voice and tap Expand. Tap Record, allow microphone access, speak for 8–15 seconds and tap Stop. Use the audio control to play the recording. If microphone access was denied, enable it in iOS Settings > MIRU > Microphone, then retry. Recording a local clip does not require enabling the optional voice-cloning upload switch.
+
+AI consent
+AI processing requires consent. The consent control is in Me. Users can withdraw consent and continue browsing. Restoring consent allows AI requests again.
+
+Community safety
+Community stories and AI messages provide Report actions; the chat menu uses the ellipsis button. Community author actions provide Block. Me > Safety & reporting > Blocked authors lists blocked authors and supports unblocking. Contact us and Terms & Community Guidelines are in the same section. The moderation contact is 468013291jeffery@gmail.com.
+
+In-App Purchases
+Open Me and tap Top up beside the diamond balance. Seven consumable products are available. Product identifiers retain their historical suffixes; the pack labels show the actual regular diamond amounts. Prices displayed in the app come directly from StoreKit and use the current App Store storefront currency. The United States storefront is the intended USD verification storefront. Account/server loading and App Store product lookup have separate timeout messages and a retry button.
+Consumables are credited to the signed-in MIRU account after server verification. Sync purchases and balance retries unfinished transactions. Please remain signed in to the same MIRU account when retrying a pending purchase.
+
+Account deletion
+Open Me > Account management and use Delete account. Apple-linked accounts may require Apple reauthentication to complete revocation and deletion.
+
+Media delivery
+Executable code and story data are bundled. Large story images, audio and videos download on demand from versioned HTTPS media paths, with size and SHA-256 verification and local caching. Story playback therefore requires connectivity until its media is cached.

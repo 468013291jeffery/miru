@@ -1,0 +1,10 @@
+PASS failed remote deletion preserves retryable clone and local recording
+PASS network failure preserves retry state
+PASS turn off waits for acknowledgement and retains local recording
+PASS Delete does not erase local recording when server deletion fails
+PASS Delete clears both local references after server success
+PASS Redo retains the old recording when its server deletion fails
+PASS custom voice synthesis is never public cached
+PASS preset synthesis cannot bypass authentication through a shared cache
+PASS reference clips are not retained in client or shared caches
+9 passed, 0 failed

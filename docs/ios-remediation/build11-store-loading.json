@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-05T09:30:29.674437+00:00",
+  "build": 11,
+  "installedAndLaunched": true,
+  "sourcePurpose": "Distinguish server catalog loading and Apple product lookup timeout; add retry",
+  "serverTimeoutFixture": "passed",
+  "appleTimeoutFixture": "passed",
+  "successFixture": "passed",
+  "microphoneTests": 17,
+  "privacyManifests": 11,
+  "signatureVerified": true,
+  "mediaVersion": "b11",
+  "originalConnectionRootCauseConfirmed": false,
+  "realSandboxTransactionVerified": false,
+  "appStoreUploaded": true,
+  "ipaBytes": 133025692,
+  "ipaSHA256": "f5603adcc2722d5bccefb9e2f9f3618b1a45975d9a712e8ad53458298241f3dd",
+  "distributionExported": true,
+  "latestUserResult": "User reported connection recovered; seven product cards observed on device; CNY prices from StoreKit",
+  "sandboxPurchaseVerified": false,
+  "appleUploadResult": "Upload succeeded; package processing (Xcode verified 2026-12-05)"
+}

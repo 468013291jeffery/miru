@@ -1,0 +1,7 @@
+PASS same-base concurrent updates have exactly one winner
+PASS concurrent first saves cannot overwrite the winning initial insert
+PASS stale force cannot bypass compare-and-set; confirmed latest base can save
+PASS future or missing nonzero base cannot fabricate a matching server copy
+PASS invalid base versions are rejected without changing stored data
+PASS GET, account isolation and payload size limit remain intact
+6 passed, 0 failed; database: isolated in-memory PGlite; production writes: 0

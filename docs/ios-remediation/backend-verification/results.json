@@ -1,0 +1,62 @@
+[
+  {
+    "test": "ai-auth-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "ai-auth-client-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "ai-auth-ops-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "ai-auth-vps-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "account-isolation-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "memory-account-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "state-cas-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "moderation-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "moderation-client-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "moderation-migration-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "wallet-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "iap-sandbox-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "iap-selftest.mjs",
+    "exitCode": 0
+  },
+  {
+    "test": "voice-delete-selftest.cjs",
+    "exitCode": 0
+  },
+  {
+    "test": "translation-privacy-selftest.cjs",
+    "exitCode": 0
+  }
+]

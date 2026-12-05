@@ -1,0 +1,15 @@
+{
+  "build": 10,
+  "ipaBytes": 133025527,
+  "ipaMB": 133.03,
+  "ipaMiB": 126.86,
+  "previousBytes": 345928049,
+  "reductionPercent": 61.55,
+  "sha256": "c71483e0799abd4e7b95da16c84f287f91fd10c5b58d64a94308ba87fb567af0",
+  "remoteVersion": "b11",
+  "remoteMediaCount": 6880,
+  "remoteMediaBytes": 4249631187,
+  "bundlePublicBytes": 171355141,
+  "appStoreUploaded": false,
+  "appStoreIAPVerified": false
+}
