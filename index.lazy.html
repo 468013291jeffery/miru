@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="9218892593de 2026-12-05T18:59Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="03e1369af36c 2026-12-05T19:20Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -36329,7 +36329,12 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (!th || !th.sim) return R0.apply(this, arguments);
       try { th.setting = String(th.setting || "").replace(/\n?LANGUAGE:[^\n]*$/, "") + "\n" + langRule(); } catch (_) {}
       const user = ctx && ctx.kind === "user";
-      if (user) {
+      /* 2026-12-06 老板定价：作者测试自己做的模拟器，每个存档前 100 轮免费，不占玩家那一次性 30 轮、不扣钻；玩家照旧 30 轮免费、之后每 10 轮 1 💎 */
+      const own290 = (() => { try { const w = typeof wd === "function" ? wd(th.sim.wid || th.wid) : null; return !!(w && !w.community && !w.official); } catch (_) { return false; } })();
+      if (user && own290 && ((th.sim.test290 || 0) < 100 || ctx._retry185)) {
+        if (!ctx._retry185) { th.sim.test290 = (th.sim.test290 || 0) + 1; if (th.sim.test290 === 1) { try { toast(LZ("作者测试：你自己做的模拟器，前 100 轮免费", "Creator test: your own simulator, first 100 turns free")); } catch (_) {} } }
+        SIM.free = true; save();
+      } else if (user) {
         const c = cnt(); if (!ctx._retry185) c.n++;
         /* 2026-12-01 老板：30 轮用完之后扣钻 ⇒ 每 10 轮 1 💎（这 10 轮里不再扣 AI 次数）；钻不够弹充值，这一轮不回复 */
         if (c.n > FREE) {
