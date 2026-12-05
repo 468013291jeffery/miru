@@ -2956,7 +2956,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       ["Reddit", "https://www.reddit.com/submit?url=" + enc(url) + "&title=" + enc(title)],
     ];
     sheet('<h2>📣 ' + esc(T2("推广《", "Promote “") + title + T2("》", "”")) + '</h2>' +
-      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + me.gemsPerUsd + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + me.gemsPerUsd + " gems).")) + '</p>' +
+      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " gems).")) + '</p>' +
       '<div class="pr167s"><span><b>' + (w0.clicks || 0) + '</b>' + esc(T2("点击", "Clicks")) + '</span><span><b>' + (w0.users || 0) + '</b>' + esc(T2("新用户", "New players")) + '</span><span><b>' + usd(w0.cents) + '</b>' + esc(T2("带来充值", "Sales")) + '</span></div>' +
       '<div class="pr167l"><code>' + esc(url) + '</code><button class="btn btn-g btn-sm" data-pr167copy="1">' + esc(T2("复制", "Copy")) + '</button></div>' +
       '<div class="pr167q"><canvas id="pr167cv"></canvas></div>' +
@@ -5110,6 +5110,10 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
   "use strict";
   const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   if (isMobileUA) return;
+  /* 2026-12-05 电脑上整站很卡（不只老板的电脑）：实测首页一秒只能画 3～24 帧。原因是首页每张作品卡的预告视频都在做 22 秒循环的缓慢放大动画（kb），
+     视频上面的文字卡又是毛玻璃（backdrop-filter 模糊），每一帧都要把视频重新放大再重新模糊一遍，电脑屏幕大、像素多就扛不住。
+     关掉这两样后同一页能到 56～61 帧。⇒ 电脑上：视频不做放大动画；文字卡改成不透明一点的深色底，不做实时模糊（文字和排版不变）。手机不受影响。 */
+  try { const pst = document.createElement("style"); pst.id = "perf195"; pst.textContent = ".fvid{animation:none!important;transform:none!important}.finfo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,18,30,.86)!important}"; document.head.appendChild(pst); } catch (_) {}
   const zh = () => (typeof CL === "function" ? CL() === "zh" : false);
   const T = (z, e) => (zh() ? z : e);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5121,7 +5125,7 @@ html.pc195 #dev{width:468px!important;max-width:468px!important;height:calc(100v
 #pc-side,#pc-lib{display:none}
 html.pc195 #pc-side{display:flex;position:fixed;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:6px;padding:26px 18px;border-right:1px solid #ffffff14;background:#0b0a10;z-index:50;font-family:inherit}
 #pc-side .logo{font:800 26px/1 Georgia,serif;letter-spacing:.14em;color:#F1ECF3;margin:4px 10px 4px}
-#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5}
+#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5;background:none;padding:0;border-radius:0;font-weight:400;white-space:normal;overflow-wrap:anywhere}
 #pc-side button,#pc-side a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#CFC6D6;font-size:15px;padding:11px 12px;border-radius:12px;cursor:pointer;text-decoration:none}
 #pc-side button:hover,#pc-side a:hover{background:#ffffff0d;color:#fff}
 #pc-side button.on{background:linear-gradient(135deg,#F0B77E33,#EE6F9733);color:#fff}
@@ -5138,6 +5142,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
 #pc-lib .card{background:#16141C;border:1px solid #2A2531;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 #pc-lib .card:hover{transform:translateY(-3px);border-color:#F0B77E88}
 #pc-lib .card video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
+#pc-lib .vb277{position:relative;display:block}#pc-lib .vb277 video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .2s;background:transparent}#pc-lib .vb277 video.on{opacity:1}
 #pc-lib .card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
 #pc-lib .card b{display:block;font-size:15px;padding:10px 12px 0;line-height:1.35}
 #pc-lib .card small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#AAA1B0;font-size:12.5px;line-height:1.5;padding:6px 12px 14px}
@@ -5163,7 +5168,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   function gridHTML() {
     const L2 = items();
     if (!L2.length) return '<div class="empty">' + esc(T("没有找到作品", "No stories found")) + '</div>';
-    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<video muted loop playsinline preload="none"' + (x.img ? ' poster="' + esc(x.img) + '"' : '') + ' data-src="' + esc(x.vid) + '"></video>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
+    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<span class="vb277">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 6 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<video muted loop playsinline preload="none" data-src="' + esc(x.vid) + '"></video></span>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
   }
   function libHTML() {
     return '<h2>' + esc(T("全部剧目", "All stories")) + '</h2><p class="sub">' + esc(T("选一部开始：你说的话和做的选择都会改变结局。", "Pick a story — what you say and choose changes the ending.")) + '</p>' +
@@ -5193,8 +5198,14 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   let io = null;
   function wire() {
     const g = document.getElementById("pc-grid"); if (!g) return;
-    if (!io && "IntersectionObserver" in window) io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { try { v.pause(); } catch (_) {} } }), { root: document.getElementById("pc-lib"), threshold: 0.45 });
-    g.querySelectorAll("video[data-src]").forEach(v => { if (io) io.observe(v); });
+    /* 2026-12-05 老板电脑（Tabbit）创作页卡死：右边剧目墙一屏同时自动播 6 个以上预告视频，加上中间 App 的视频，Tabbit 的视频解码扛不住，整个浏览器卡住。
+       ⇒ 剧目墙只显示封面，鼠标移到哪张卡就只播那一张，移开就停并释放解码器。 */
+    if (g.__hov205) return; g.__hov205 = 1;
+    io = io || 1;
+    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; v.onplaying = () => { if (v.__on) v.classList.add("on"); }; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; v.classList.remove("on"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
+    /* 2026-12-05 剧目墙以前给每张卡的视频都直接挂封面（poster），封面图每张 2～3 MB、poster 不能懒加载 ⇒ 一打开电脑版就同时下载 50 多张、上百 MB，
+       网络和浏览器磁盘缓存被占满，整个浏览器发卡、专业版的页面也下载不下来。现在封面改成普通图片懒加载（滚到附近才下载），视频只在鼠标移上去时才加载。 */
   }
   /* App 里的作品卡（发现页横排等）：PC 上鼠标移上去就播预告，移开停 */
   let hv = false;
@@ -5224,6 +5235,15 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     lib.addEventListener("input", e => { if (e.target.id === "pc-q") { q = e.target.value; const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); } } });
     lib.addEventListener("click", e => { const c = e.target.closest("[data-pcf]"); if (c) { filter = c.dataset.pcf; lib.innerHTML = libHTML(); wire(); } });
     document.addEventListener("click", () => setTimeout(syncNav, 60));
+    /* 2026-12-05 老板：无痕窗口（新用户）点左边「发现 / 创作」中间整块变空、没反应 —— 新手引导（起名字 + 满 18 岁确认）还没走完时切页，引导页被盖掉、页面空着。
+       ⇒ 引导没走完时，左边导航先不切页，提示先完成中间的设置。 */
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("#pc-side [data-pcnav]"); if (!b) return;
+      let done = true; try { done = !!S.ob; } catch (_) {}
+      if (done || !document.querySelector("#s-ob")) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      try { toast(T("先在中间完成设置（起个名字、确认满 18 岁），再去别的页面", "Finish the quick setup in the middle first (your name + 18+ check)")); } catch (_) {}
+    }, true);
     let lang = null; setInterval(() => { try { const l = typeof CL === "function" ? CL() : ""; if (l !== lang) { lang = l; side.innerHTML = sideHTML(); lib.innerHTML = libHTML(); wire(); syncNav(); } } catch (_) {} }, 1500);
   }
   function apply() {
@@ -5234,6 +5254,10 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   addEventListener("resize", () => { clearTimeout(apply._t); apply._t = setTimeout(apply, 200); });
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => setTimeout(apply, 300)); else setTimeout(apply, 300);
   window.__pc195 = () => ({ on: document.documentElement.classList.contains("pc195"), items: items().length });
+  /* 2026-12-05 电脑上同一时间最多播 2 个视频：新的开始播，就把最早开始的那个停掉（Tabbit 同时解码多路视频会整个卡死） */
+  const PLAYING = [];
+  document.addEventListener("play", e => { const v = e.target; if (!(v instanceof HTMLVideoElement)) return; const i = PLAYING.indexOf(v); if (i >= 0) PLAYING.splice(i, 1); PLAYING.push(v); while (PLAYING.length > 2) { const o = PLAYING.shift(); try { if (o !== v && !o.paused) o.pause(); } catch (_) {} } }, true);
+  document.addEventListener("pause", e => { const i = PLAYING.indexOf(e.target); if (i >= 0) PLAYING.splice(i, 1); }, true);
 })();
 
 /* ===== mod196 · 2026-11-26 日 / 韩 / 西语：读预先翻好的全文 =====

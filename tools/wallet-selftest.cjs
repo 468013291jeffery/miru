@@ -1,4 +1,4 @@
-// Expected amounts follow the deployed ×10 unit; historical seed balances stay unchanged.
+// Expected amounts follow the deployed ×100 unit; historical seed balances stay unchanged.
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 process.env.AUTH_SECRET='fixture-wallet-auth-key';
@@ -24,19 +24,19 @@ process.env.IAP_SANDBOX_USER_IDS='review';
  async function prepare(user,extra={}){const r=await call(user,null,'GET');receipt={bundleId:'com.miru.plus.app',productId:'com.miru.plus.app.gems_5',type:'Consumable',quantity:1,environment:'Production',appAccountToken:r.iap?.appAccountToken||'11111111-1111-4111-8111-111111111111',...extra};}
  let pass=0,fail=0;async function check(name,f){try{await f();console.log('PASS '+name);pass++}catch(e){console.error('FAIL '+name+': '+e.message);fail++}}
  await check('stable server account token',async()=>{const a=await call('metadata',null,'GET'),b=await call('metadata',null,'GET');assert.match(a.iap?.appAccountToken||'',/^[0-9a-f-]{36}$/i);assert.equal(a.iap.appAccountToken,b.iap.appAccountToken);assert(a.iap.productIds.includes('com.miru.plus.app.gems_5'));});
- await check('parallel receipt delivers one bonus and order',async()=>{await prepare('parallel');const rs=await Promise.all(Array.from({length:8},()=>call('parallel',{op:'iap',jws:'10001'})));assert(rs.every(r=>r.code===200));assert.equal(await balance('parallel'),100);assert.equal((await sql("SELECT * FROM ledger WHERE key='iap:10001'")).length,1);assert.equal((await sql("SELECT * FROM orders WHERE user_id='parallel'")).length,1);});
- await check('ledger failure rolls back credit',async()=>{await prepare('rollback');await sql("ALTER TABLE ledger ADD CONSTRAINT reject_ledger CHECK(user_id<>'rollback')");try{await assert.rejects(call('rollback',{op:'iap',jws:'10002'}));assert.equal(await balance('rollback'),0);}finally{await sql('ALTER TABLE ledger DROP CONSTRAINT reject_ledger')}await call('rollback',{op:'iap',jws:'10002'});assert.equal(await balance('rollback'),100);});
+ await check('parallel receipt delivers one bonus and order',async()=>{await prepare('parallel');const rs=await Promise.all(Array.from({length:8},()=>call('parallel',{op:'iap',jws:'10001'})));assert(rs.every(r=>r.code===200));assert.equal(await balance('parallel'),1000);assert.equal((await sql("SELECT * FROM ledger WHERE key='iap:10001'")).length,1);assert.equal((await sql("SELECT * FROM orders WHERE user_id='parallel'")).length,1);});
+ await check('ledger failure rolls back credit',async()=>{await prepare('rollback');await sql("ALTER TABLE ledger ADD CONSTRAINT reject_ledger CHECK(user_id<>'rollback')");try{await assert.rejects(call('rollback',{op:'iap',jws:'10002'}));assert.equal(await balance('rollback'),0);}finally{await sql('ALTER TABLE ledger DROP CONSTRAINT reject_ledger')}await call('rollback',{op:'iap',jws:'10002'});assert.equal(await balance('rollback'),1000);});
  await check('order failure rolls back receipt and credit',async()=>{await prepare('orderfail');await sql("ALTER TABLE orders ADD CONSTRAINT reject_order CHECK(user_id<>'orderfail')");try{await assert.rejects(call('orderfail',{op:'iap',jws:'10003'}));assert.equal(await balance('orderfail'),0);assert.equal((await sql("SELECT * FROM ledger WHERE key='iap:10003'")).length,0);}finally{await sql('ALTER TABLE orders DROP CONSTRAINT reject_order')}});
- await check('duplicate returns current spent balance',async()=>{await prepare('spent');await call('spent',{op:'iap',jws:'10004'});await call('spent',{op:'spend',amount:3,key:'spend1'});const r=await call('spent',{op:'iap',jws:'10004'});assert.equal(r.gems,70);assert.equal(r.dup,true);});
+ await check('duplicate returns current spent balance',async()=>{await prepare('spent');await call('spent',{op:'iap',jws:'10004'});await call('spent',{op:'spend',amount:3,key:'spend1'});const r=await call('spent',{op:'iap',jws:'10004'});assert.equal(r.gems,700);assert.equal(r.dup,true);});
  await check('receipt cannot credit a different account',async()=>{await prepare('owner');await call('owner',{op:'iap',jws:'10005'});const r=await call('thief',{op:'iap',jws:'10005'});assert(r.code>=400&&r.code<500);assert.equal(await balance('thief'),0);});
  await check('invalid Apple purchase fields rejected',async()=>{let n=20000;for(const extra of [{quantity:0},{quantity:2},{quantity:'1'},{type:'Non-Consumable'},{productId:'evil.gems_5'},{appAccountToken:null}]){const u='invalid'+(++n);await prepare(u,extra);const r=await call(u,{op:'iap',jws:String(n)});assert(r.code>=400&&r.code<500,JSON.stringify(extra));assert.equal(await balance(u),0);}});
  await check('Sandbox review works and records its environment',async()=>{await prepare('review',{environment:'Sandbox'});const r=await call('review',{op:'iap',jws:'10006'});assert.equal(r.code,200);assert.equal(r.test,true);assert.equal(r.environment,'Sandbox');const o=(await sql("SELECT test,environment FROM orders WHERE user_id='review'"))[0];assert.equal(o.test,true);assert.equal(o.environment,'Sandbox');await prepare('review');assert.equal((await call('review',{op:'iap',jws:'10007'})).code,200);});
- await check('different parallel purchases double only the first',async()=>{await prepare('two-orders');await Promise.all(['10008','10009'].map(jws=>call('two-orders',{op:'iap',jws})));assert.equal(await balance('two-orders'),150);});
+ await check('different parallel purchases double only the first',async()=>{await prepare('two-orders');await Promise.all(['10008','10009'].map(jws=>call('two-orders',{op:'iap',jws})));assert.equal(await balance('two-orders'),1500);});
  await check('spend reason cannot consume first purchase bonus',async()=>{
-  await sql("INSERT INTO wallet(user_id,gems) VALUES('reason-spoof',50)");
+  await sql("INSERT INTO wallet(user_id,gems) VALUES('reason-spoof',500)");
   await call('reason-spoof',{op:'spend',amount:1,reason:'gems_5(iap)',key:'spoof'});
   await prepare('reason-spoof');assert.equal((await call('reason-spoof',{op:'iap',jws:'30001'})).code,200);
-  assert.equal(await balance('reason-spoof'),140);
+  assert.equal(await balance('reason-spoof'),1400);
  });
  await check('custom SKU consumes the first purchase exactly once',async()=>{
   try{CFG={...DEFAULT_CFG,skus:{...DEFAULT_CFG.skus,special:{gems:7,usd:99,apple:'com.miru.plus.app.special'}}};
@@ -44,23 +44,23 @@ process.env.IAP_SANDBOX_USER_IDS='review';
    assert.equal((await call('custom-first',{op:'iap',jws:'30002'})).code,200);
    CFG=DEFAULT_CFG;await prepare('custom-first');
    assert.equal((await call('custom-first',{op:'iap',jws:'30003'})).code,200);
-   assert.equal(await balance('custom-first'),120);
+   assert.equal(await balance('custom-first'),1200);
   }finally{CFG=DEFAULT_CFG;}
  });
  await check('trusted legacy receipt without order still consumes bonus',async()=>{
   await sql("INSERT INTO wallet(user_id,gems) VALUES('legacy-first',7)");
   await sql("INSERT INTO ledger(user_id,delta,reason,key,balance) VALUES('legacy-first',7,'special(iap)','iap:legacy-fixture',7)");
   await prepare('legacy-first');await call('legacy-first',{op:'iap',jws:'30004'});
-  assert.equal(await balance('legacy-first'),57);
+  assert.equal(await balance('legacy-first'),507);
  });
  await check('committed receipt survives catalog removal and returns current balance',async()=>{
   await prepare('removed-product');await call('removed-product',{op:'iap',jws:'30005'});
   await call('removed-product',{op:'spend',amount:3,key:'removed-spend'});
   try{CFG={...DEFAULT_CFG,skus:{}};
    const r=await call('removed-product',{op:'iap',jws:'30005'});
-   assert.equal(r.code,200);assert.equal(r.dup,true);assert.equal(r.gems,70);
+   assert.equal(r.code,200);assert.equal(r.dup,true);assert.equal(r.gems,700);
    assert.equal((await call('removed-product',{op:'iap',jws:'30006'})).code,400);
-   assert.equal(await balance('removed-product'),70);
+   assert.equal(await balance('removed-product'),700);
   }finally{CFG=DEFAULT_CFG;}
  });
  await check('unconfigured default-looking product is rejected',async()=>{
@@ -86,23 +86,23 @@ process.env.IAP_SANDBOX_USER_IDS='review';
  await sql('CREATE TABLE users(id text PRIMARY KEY,email text UNIQUE,pass text,name text,lang text,provider text,google_sub text,apple_sub text,avatar text,platform text,created_at timestamptz DEFAULT now())');
  const assetsHandler=require('../api/assets'),authHandler=require('../api/auth');
  await check('asset retries debit one atomic ledger entry',async()=>{
-  await sql("INSERT INTO wallet(user_id,gems) VALUES('asset-parallel',200)");
+  await sql("INSERT INTO wallet(user_id,gems) VALUES('asset-parallel',2000)");
   const body={op:'game',key:'same-game',name:'Safe test game',tpl:'find',a:'A',b:'B'};
   const rs=await Promise.all(Array.from({length:6},()=>call('asset-parallel',body,'POST',assetsHandler)));
-  assert(rs.every(r=>r.code===200));assert.equal(await balance('asset-parallel'),180);
+  assert(rs.every(r=>r.code===200));assert.equal(await balance('asset-parallel'),1800);
   assert.equal((await sql("SELECT * FROM ledger WHERE key='game:asset-parallel:same-game'")).length,1);
-  assert.equal((await sql("SELECT delta FROM ledger WHERE key='game:asset-parallel:same-game'"))[0].delta,-20);
+  assert.equal((await sql("SELECT delta FROM ledger WHERE key='game:asset-parallel:same-game'"))[0].delta,-200);
  });
  await check('asset ledger failure rolls back debit and permits retry',async()=>{
-  await sql("INSERT INTO wallet(user_id,gems) VALUES('asset-rollback',100)");
+  await sql("INSERT INTO wallet(user_id,gems) VALUES('asset-rollback',1000)");
   await sql("ALTER TABLE ledger ADD CONSTRAINT reject_asset_ledger CHECK(user_id<>'asset-rollback')");
   const body={op:'game',key:'retry-game',name:'Safe retry game',tpl:'find',a:'A',b:'B'};
   try{await assert.rejects(call('asset-rollback',body,'POST',assetsHandler));
-   assert.equal(await balance('asset-rollback'),100);
+   assert.equal(await balance('asset-rollback'),1000);
    assert.equal((await sql("SELECT * FROM assets WHERE owner='asset-rollback'")).length,0);
   }finally{await sql('ALTER TABLE ledger DROP CONSTRAINT reject_asset_ledger');}
   assert.equal((await call('asset-rollback',body,'POST',assetsHandler)).code,200);
-  assert.equal(await balance('asset-rollback'),80);
+  assert.equal(await balance('asset-rollback'),800);
  });
  await sql('ALTER TABLE users ADD COLUMN last_seen timestamptz DEFAULT now()');
  await check('failed welcome grant rolls back email signup; same email retry receives bonus',async()=>{
@@ -114,8 +114,8 @@ process.env.IAP_SANDBOX_USER_IDS='review';
     assert.equal((await sql('SELECT * FROM users WHERE email=$1',[body.email])).length,0);
    }finally{await sql('ALTER TABLE ledger DROP CONSTRAINT reject_signup_email');}
    const r=await call('unused',body,'POST',authHandler);
-   assert.equal(r.code,200);assert.equal(r.gems,50);assert.equal(r.user.email,body.email);
-   assert.equal(await balance(r.user.id),50);
+   assert.equal(r.code,200);assert.equal(r.gems,500);assert.equal(r.user.email,body.email);
+   assert.equal(await balance(r.user.id),500);
    assert.equal((await sql("SELECT * FROM ledger WHERE user_id=$1 AND reason='welcome'",[r.user.id])).length,1);
    assert.equal((await sql('SELECT * FROM users WHERE email=$1',[body.email])).length,1);
   }finally{CFG=DEFAULT_CFG;Object.assign(L,saved);}
@@ -130,9 +130,9 @@ process.env.IAP_SANDBOX_USER_IDS='review';
     assert.equal((await sql('SELECT * FROM users WHERE google_sub=$1',[sub])).length,0);
    }finally{await sql('ALTER TABLE ledger DROP CONSTRAINT reject_signup_provider');}
    const r=await call('unused',body,'POST',authHandler);
-   assert.equal(r.code,200);assert.equal(r.gems,50);
+   assert.equal(r.code,200);assert.equal(r.gems,500);
    assert.equal((await sql('SELECT * FROM users WHERE google_sub=$1',[sub])).length,1);
-   assert.equal(await balance(r.user.id),50);
+   assert.equal(await balance(r.user.id),500);
    assert.equal((await sql("SELECT * FROM ledger WHERE user_id=$1 AND reason='welcome'",[r.user.id])).length,1);
   }finally{CFG=DEFAULT_CFG;Object.assign(L,saved);}
  });

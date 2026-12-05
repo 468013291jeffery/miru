@@ -1,0 +1,7 @@
+PASS admin probes and script generation send their existing admin session
+PASS tools/build-husband-voices.cjs refuses to start without a bearer token
+PASS tools/narration135-live.cjs refuses to start without a bearer token
+PASS voice asset builder authenticates synthesis without exposing the token in output
+PASS live narration harness protects credentials during a successful request
+PASS live narration harness protects credentials during transport failure
+6 passed, 0 failed

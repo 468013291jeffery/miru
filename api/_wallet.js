@@ -106,8 +106,8 @@ async function replay(sql,uid,transactionId){
  if(rows[0].user_id!==uid)return {code:409,error:'receipt belongs to another account'};
  return {gems:rows[0].gems||0,dup:true,sku:rows[0].sku||undefined};
 }
-/* 2026-12-05 钻石数字 ×10：业务里的价格、奖励、套餐数都还是原来的「基础单位」，写进钱包的那一刻统一 ×10（余额、流水、订单都是 ×10 后的数） */
-const GX=10;
+/* Business prices and rewards use base units; convert once when writing wallet, ledger and orders. */
+const GX=100;   /* 2026-12-05 老板：钻石最终定为 ×100（数据库已经是 ×100） */
 async function write(sql,uid,body){
  body=Object.assign({},body);body.delta=Math.round(Number(body.delta)*GX);if(body.bonus)body.bonus=Math.round(Number(body.bonus)*GX);if(body.earnCap!=null)body.earnCap=Math.round(Number(body.earnCap)*GX);
  if(!Number.isSafeInteger(body.delta)||Math.abs(body.delta)>2147483647)throw new Error('invalid wallet delta');

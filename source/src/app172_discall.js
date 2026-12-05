@@ -7585,7 +7585,7 @@
     let d = document.getElementById("au262p"); if (!d) { d = document.createElement("div"); d.id = "au262p"; document.body.appendChild(d); }
     const p = (typeof persona === "function" && persona()) || {}; const name = p.name || T("创作者", "Creator");
     const lvBtn = host.querySelector(".cre172>.sec button, .cre172>.sec .chip");
-    d.innerHTML = '<div class="hero"><div class="bar"><button data-au262x="1">‹</button><span class="wal" data-au262w="1">💎 <b>' + (S.keys || 0) + '</b><em>＋</em></span></div></div>'
+    d.innerHTML = '<div class="hero"><div class="bar"><button data-au262x="1">‹</button><span class="wal" data-au262w="1">💎 <b>' + (window.GX273 ? Math.round((S.keys || 0) * GX273 * 10) / 10 : (S.keys || 0)) + '</b><em>＋</em></span></div></div>'
       + '<div class="me"><div class="av">' + E(String(name).trim().charAt(0).toUpperCase() || "M") + '</div><div class="nm"><b>' + E(name) + '</b><span class="lv"></span></div><div class="sub">' + T("MIRU 创作者 · 作者中心", "MIRU creator · Creator Center") + "</div>"
       + '<div class="stats"><span>' + T("正在读取…", "Loading…") + "</span></div>"
       + '<div class="pills"><button data-au262w="1">💎 ' + T("钱包", "Wallet") + '</button><button data-au262go="me">👤 ' + T("我的主页", "My page") + '</button><button data-au262go="fl">⭐ ' + T("我关注的", "Following") + '</button><button data-fr265g="1">🖼 ' + T("头像框", "Frames") + '</button><button data-au262go="tr">🌐 ' + T("一键翻译", "Translate") + '</button><button data-au262go="new">✨ ' + T("新建", "Create") + "</button></div>"
@@ -8203,7 +8203,7 @@
     const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
     h.innerHTML = '<div class="bn"' + (window.BN268 ? BN268.style(b.bn) : "") + '></div><button class="bn268b" data-bn268="1">🖼 ' + T("换背景", "Cover") + '</button><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
       + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
-      + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
+      + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (window.GX273 ? Math.round((S.keys || 0) * GX273 * 10) / 10 : (S.keys || 0)) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
   }
   window.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-me267]"); if (!x) return;
@@ -8816,7 +8816,7 @@
       try {
         sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
           + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
-          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 10 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 10 diamonds). Diamonds arrive automatically.") + '</p>'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 100 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 100 diamonds). Diamonds arrive automatically.") + '</p>'
           + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
       } catch (_) { location.href = qr; }
       return;
@@ -9520,7 +9520,7 @@
    ⚠ 换算过的数字后面带一个看不见的 U+2060，避免同一段文字被重复 ×10。聊天正文里的 💎 不动。 */
 (function () {
   "use strict";
-  const GX = 10; window.GX273 = GX;
+  const GX = 100; window.GX273 = GX;   /* 2026-12-05 老板：最终定为 ×100 */
   /* ① 服务器余额 ÷10（NOWPayments 的回执里 gems 是本次到账数，本来就是基础单位，不动） */
   if (typeof capi === "function" && !capi.__x10) {
     const C0 = capi;
@@ -9543,7 +9543,7 @@
       WQ = WQ.then(async () => {
         let r;
         if (sku) { r = await capi("/wallet", { session, json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
-        else if (d < 0) r = await capi("/wallet", { session, json: { op: "spend", amount: Math.round(-d * 10) / 10, reason: "app", key } });
+        else if (d < 0) r = await capi("/wallet", { session, json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
         else r = await capi("/wallet", { session, json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
         if (!cloudCurrent(session)) return;
         const g = r && r.j && r.j.gems;
@@ -9574,4 +9574,30 @@
       .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+/* ===== 2026-12-05 专业版「打开得有点慢，网络可能不太好」（pro277）=====
+   在老板电脑（Edge / Tabbit）上实测：点专业版后主线程一直正常（心跳每 0.5 秒都在），但编辑器页面本身迟迟下载不下来（框里 0 个元素），
+   服务器收到的诊断记录也晚 13～40 秒才到 —— 是网络被占满了：背后的主站页面还在同时下载、播放几十个预告视频（首页一屏就加载 40 个左右），
+   走 VPN / 网速一般时，编辑器的页面排在视频后面等。
+   ⇒ 打开专业版的那一刻，把背后主站所有视频停下并断开下载（腾出网络给编辑器），关掉专业版后再恢复。 */
+(function () {
+  "use strict";
+  const parked = [];
+  function park() {
+    document.querySelectorAll("video").forEach(v => {
+      if (v.closest("#prox") || v.__p277) return;
+      try { const src = v.getAttribute("src"); v.__p277 = { src, play: !v.paused }; v.pause(); if (src) { v.removeAttribute("src"); v.load(); } parked.push(v); } catch (_) {}
+    });
+  }
+  function unpark() {
+    while (parked.length) { const v = parked.pop(); const p = v.__p277; v.__p277 = null; try { if (p && p.src && !v.getAttribute("src")) v.setAttribute("src", p.src); if (p && p.play) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } } catch (_) {} }
+  }
+  let open = false;
+  new MutationObserver(() => {
+    const on = !!document.getElementById("prox");
+    if (on && !open) { open = true; park(); setTimeout(park, 1500); }
+    else if (!on && open) { open = false; unpark(); }
+  }).observe(document.body, { childList: true });
+  window.__p277 = () => ({ open, parked: parked.length });
 })();

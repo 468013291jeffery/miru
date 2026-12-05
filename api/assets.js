@@ -9,7 +9,7 @@ const L = require('./_lib');
 const PRICE = { audio: 5, image: 3, video: 10, game: 2 };
 const LIM = { audio: 4, image: 3, video: 4 };
 async function charge(sql, uid, n, reason, key) {
-  // _wallet.write applies the deployed ×10 conversion exactly once.
+  // _wallet.write applies the deployed currency conversion exactly once.
   const r = await require('./_wallet').apply(sql, uid, -n, reason, key);
   return !!r && !r.code;
 }

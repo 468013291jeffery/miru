@@ -69,9 +69,9 @@ async function check(name, fn) { try { await fn(); passed++; console.log('PASS '
       process.env.IAP_SANDBOX_USER_IDS = ' review-user,\n test-user ';
       for (const uid of ['review-user', 'test-user']) {
         const jws = await transaction(uid), bought = await call(uid, { op: 'iap', jws });
-        assert.equal(bought.code, 200); assert.equal(bought.gems, 100); assert.equal(bought.test, true); assert.equal(bought.environment, 'Sandbox');
-        assert.equal((await call(uid, { op: 'spend', amount: 3, key: 'sandbox-spend' })).gems, 70);
-        const replay = await call(uid, { op: 'iap', jws }); assert.equal(replay.code, 200); assert.equal(replay.dup, true); assert.equal(replay.gems, 70);
+        assert.equal(bought.code, 200); assert.equal(bought.gems, 1000); assert.equal(bought.test, true); assert.equal(bought.environment, 'Sandbox');
+        assert.equal((await call(uid, { op: 'spend', amount: 3, key: 'sandbox-spend' })).gems, 700);
+        const replay = await call(uid, { op: 'iap', jws }); assert.equal(replay.code, 200); assert.equal(replay.dup, true); assert.equal(replay.gems, 700);
         const orders = await sql('SELECT test,environment FROM orders WHERE user_id=$1', [uid]);
         assert.equal(orders.length, 1); assert.equal(orders[0].test, true); assert.equal(orders[0].environment, 'Sandbox');
       }
@@ -86,7 +86,7 @@ async function check(name, fn) { try { await fn(); passed++; console.log('PASS '
       delete process.env.IAP_SANDBOX_USER_IDS;
       const uid = 'production-user', jws = await transaction(uid, 'Production');
       const r = await call(uid, { op: 'iap', jws, environment: 'Sandbox', test: true });
-      assert.equal(r.code, 200); assert.equal(r.gems, 100); assert.equal(r.environment, 'Production'); assert.equal(r.test, false);
+      assert.equal(r.code, 200); assert.equal(r.gems, 1000); assert.equal(r.environment, 'Production'); assert.equal(r.test, false);
       const order = (await sql('SELECT test,environment FROM orders WHERE user_id=$1', [uid]))[0];
       assert.equal(order.test, false); assert.equal(order.environment, 'Production');
     });
@@ -113,7 +113,7 @@ async function check(name, fn) { try { await fn(); passed++; console.log('PASS '
       assert.equal((await call(uid, { op: 'iap', jws })).code, 200);
       delete process.env.IAP_SANDBOX_USER_IDS;
       assert.equal((await call(uid, { op: 'iap', jws })).code, 403);
-      assert.equal(await balance(uid), 100);
+      assert.equal(await balance(uid), 1000);
       assert.equal((await sql('SELECT * FROM orders WHERE user_id=$1', [uid])).length, 1);
       assert.equal((await sql('SELECT * FROM ledger WHERE user_id=$1', [uid])).length, 1);
     });

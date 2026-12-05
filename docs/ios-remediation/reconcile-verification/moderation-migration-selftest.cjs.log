@@ -1,0 +1,1 @@
+PASS moderation migration: repeatable owner DDL, runtime table CRUD, existing reports retained, no runtime CREATE grant

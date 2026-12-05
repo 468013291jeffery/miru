@@ -15611,8 +15611,10 @@ async function off94Assets(id) {
   /* 2026-11-21 性能：同一部剧的素材表同时只取一次（以前首页、发现页、挑战页各取各的，同一个文件同时下两三遍）。
      取法本身不变：仍然带时间戳 + no-store，新发布的预告片照样立刻生效（tools/homepage-assets-selftest.cjs 守着这一条）。 */
   if (OFF94.assetBusy[id]) return OFF94.assetBusy[id];
+  /* 2026-12-05 用户自己发布的作品没有官方素材表（404）：记住 30 分钟不再反复请求（以前每 2 分钟每部都重新要一遍，电脑上一页几十个 404） */
+  OFF94.miss = OFF94.miss || {}; if (OFF94.miss[id] && at - OFF94.miss[id] < 1800000) return OFF94.assets[id] || {};
   const job = (async () => {
-    let map = {}; try { const r = await fetch("art/official/" + encodeURIComponent(id) + ".json?v=" + Date.now(), {cache:"no-store"}); if (r.ok) map = await r.json(); } catch (_) {}
+    let map = {}; try { const r = await fetch("art/official/" + encodeURIComponent(id) + ".json?v=" + Date.now(), {cache:"no-store"}); if (r.ok) map = await r.json(); else if (r.status === 404) OFF94.miss[id] = at; } catch (_) {}
     if (!Object.keys(map||{}).length && OFF94.assets[id]) return OFF94.assets[id];
     OFF94.assets[id] = map || {}; OFF94.assetAt[id]=at; return OFF94.assets[id];
   })();
@@ -21631,6 +21633,14 @@ window.M102_DATA={"version":7,"world":{"id":"m102","or":"bg","pal":["#C98A6B","#
   try {
     const q = new URLSearchParams(location.search);
     if (q.get("src") === "twa" || String(document.referrer || "").indexOf("android-app://") === 0) localStorage.setItem("miru_twa", "1");
+    /* 2026-12-05 老板手机网页版点钻石包却跳 Google Play：TWA 和手机 Chrome 共用同一份 localStorage，
+       在 App 里打开过一次，浏览器里的网页就一直被当成 App。⇒「在 App 里」只看这一次打开：
+       启动网址带 src=twa / av= / st=、来源是 android-app://、或者是 App 窗口（standalone / WebView）才算；
+       普通浏览器标签页把旧标记清掉，充值走网页版（Stripe 等）。 */
+    const launch = q.get("src") === "twa" || q.has("av") || q.has("st") || String(document.referrer || "").indexOf("android-app://") === 0;
+    if (launch) sessionStorage.setItem("miru_inapp", "1");
+    const appWin = (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches)) || /; wv\)/.test(navigator.userAgent || "");
+    if (!launch && !appWin && sessionStorage.getItem("miru_inapp") !== "1") { ["miru_twa", "miru_twa189", "miru_store"].forEach(k => localStorage.removeItem(k)); }
     twa = localStorage.getItem("miru_twa") === "1";
   } catch (e) { console.warn("[play] detect", e); }
   window.MIRU_TWA = twa;
@@ -26833,7 +26843,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       ["Reddit", "https://www.reddit.com/submit?url=" + enc(url) + "&title=" + enc(title)],
     ];
     sheet('<h2>📣 ' + esc(T2("推广《", "Promote “") + title + T2("》", "”")) + '</h2>' +
-      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + me.gemsPerUsd + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + me.gemsPerUsd + " gems).")) + '</p>' +
+      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " gems).")) + '</p>' +
       '<div class="pr167s"><span><b>' + (w0.clicks || 0) + '</b>' + esc(T2("点击", "Clicks")) + '</span><span><b>' + (w0.users || 0) + '</b>' + esc(T2("新用户", "New players")) + '</span><span><b>' + usd(w0.cents) + '</b>' + esc(T2("带来充值", "Sales")) + '</span></div>' +
       '<div class="pr167l"><code>' + esc(url) + '</code><button class="btn btn-g btn-sm" data-pr167copy="1">' + esc(T2("复制", "Copy")) + '</button></div>' +
       '<div class="pr167q"><canvas id="pr167cv"></canvas></div>' +
@@ -29070,8 +29080,12 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   let io = null;
   function wire() {
     const g = document.getElementById("pc-grid"); if (!g) return;
-    if (!io && "IntersectionObserver" in window) io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { try { v.pause(); } catch (_) {} } }), { root: document.getElementById("pc-lib"), threshold: 0.45 });
-    g.querySelectorAll("video[data-src]").forEach(v => { if (io) io.observe(v); });
+    /* 2026-12-05 老板电脑（Tabbit）创作页卡死：右边剧目墙一屏同时自动播 6 个以上预告视频，加上中间 App 的视频，Tabbit 的视频解码扛不住，整个浏览器卡住。
+       ⇒ 剧目墙只显示封面，鼠标移到哪张卡就只播那一张，移开就停并释放解码器。 */
+    if (g.__hov205) return; g.__hov205 = 1;
+    io = io || 1;
+    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
   }
   /* App 里的作品卡（发现页横排等）：PC 上鼠标移上去就播预告，移开停 */
   let hv = false;
@@ -29111,6 +29125,10 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   addEventListener("resize", () => { clearTimeout(apply._t); apply._t = setTimeout(apply, 200); });
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => setTimeout(apply, 300)); else setTimeout(apply, 300);
   window.__pc195 = () => ({ on: document.documentElement.classList.contains("pc195"), items: items().length });
+  /* 2026-12-05 电脑上同一时间最多播 2 个视频：新的开始播，就把最早开始的那个停掉（Tabbit 同时解码多路视频会整个卡死） */
+  const PLAYING = [];
+  document.addEventListener("play", e => { const v = e.target; if (!(v instanceof HTMLVideoElement)) return; const i = PLAYING.indexOf(v); if (i >= 0) PLAYING.splice(i, 1); PLAYING.push(v); while (PLAYING.length > 2) { const o = PLAYING.shift(); try { if (o !== v && !o.paused) o.pause(); } catch (_) {} } }, true);
+  document.addEventListener("pause", e => { const i = PLAYING.indexOf(e.target); if (i >= 0) PLAYING.splice(i, 1); }, true);
 })();
 
 /* ===== mod196 · 2026-11-26 日 / 韩 / 西语：读预先翻好的全文 =====
@@ -41336,7 +41354,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     let d = document.getElementById("au262p"); if (!d) { d = document.createElement("div"); d.id = "au262p"; document.body.appendChild(d); }
     const p = (typeof persona === "function" && persona()) || {}; const name = p.name || T("创作者", "Creator");
     const lvBtn = host.querySelector(".cre172>.sec button, .cre172>.sec .chip");
-    d.innerHTML = '<div class="hero"><div class="bar"><button data-au262x="1">‹</button><span class="wal" data-au262w="1">💎 <b>' + (S.keys || 0) + '</b><em>＋</em></span></div></div>'
+    d.innerHTML = '<div class="hero"><div class="bar"><button data-au262x="1">‹</button><span class="wal" data-au262w="1">💎 <b>' + (window.GX273 ? Math.round((S.keys || 0) * GX273 * 10) / 10 : (S.keys || 0)) + '</b><em>＋</em></span></div></div>'
       + '<div class="me"><div class="av">' + E(String(name).trim().charAt(0).toUpperCase() || "M") + '</div><div class="nm"><b>' + E(name) + '</b><span class="lv"></span></div><div class="sub">' + T("MIRU 创作者 · 作者中心", "MIRU creator · Creator Center") + "</div>"
       + '<div class="stats"><span>' + T("正在读取…", "Loading…") + "</span></div>"
       + '<div class="pills"><button data-au262w="1">💎 ' + T("钱包", "Wallet") + '</button><button data-au262go="me">👤 ' + T("我的主页", "My page") + '</button><button data-au262go="fl">⭐ ' + T("我关注的", "Following") + '</button><button data-fr265g="1">🖼 ' + T("头像框", "Frames") + '</button><button data-au262go="tr">🌐 ' + T("一键翻译", "Translate") + '</button><button data-au262go="new">✨ ' + T("新建", "Create") + "</button></div>"
@@ -41954,7 +41972,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const ct = b.c ? '<span class="tag c">' + E(b.ci || "") + " Lv" + b.c + "</span>" : "";
     h.innerHTML = '<div class="bn"' + (window.BN268 ? BN268.style(b.bn) : "") + '></div><button class="bn268b" data-bn268="1">🖼 ' + T("换背景", "Cover") + '</button><div class="hd"><div class="avw" data-me267="avatar">' + av + '</div><div class="nm"><b class="' + (b.v >= 6 ? "fr265nm" : "") + '">' + E(name) + "</b>" + vt + ct + '</div><div class="ln">' + E(line) + "</div>"
       + '<div class="sts"><span><b>' + mine() + "</b> " + T("作品", "Works") + "</span><span><b>" + (st ? st.pub : "–") + "</b> " + T("已发布", "Published") + "</span><span><b>" + (st ? st.plays : "–") + "</b> " + T("游玩", "Plays") + "</span><span><b>" + (st ? st.likes : "–") + "</b> " + T("获赞", "Likes") + "</span></div>"
-      + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (S.keys || 0) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
+      + '<div class="pl"><button class="w" data-me267="wallet">💎 <b>' + (window.GX273 ? Math.round((S.keys || 0) * GX273 * 10) / 10 : (S.keys || 0)) + '</b><i>' + T("储值", "Top up") + '</i></button><button data-me267="promo">📣 ' + T("我的推广", "Promote") + '</button><button data-me267="frame">🖼 ' + T("头像框", "Frames") + '</button><button data-me267="acct">⚙️ ' + T("账号管理", "Account") + "</button></div></div>";
   }
   window.addEventListener("click", e => {
     const x = e.target.closest && e.target.closest("[data-me267]"); if (!x) return;
@@ -42567,7 +42585,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try {
         sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
           + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
-          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 10 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 10 diamonds). Diamonds arrive automatically.") + '</p>'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 100 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 100 diamonds). Diamonds arrive automatically.") + '</p>'
           + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
       } catch (_) { location.href = qr; }
       return;
@@ -42800,17 +42818,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       let p = document.getElementById("p270");
       if (!box || !c || !(c.card270.html || c.card270.regex.length || th.panel270 || vars(th, c))) { if (p) p.remove(); pinKey = ""; return; }
       const v = vars(th, c), html = panelHTML(c, th);
-      const key = curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box ? 1 : 0);
+      const key = curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box && box.lastElementChild === p ? 1 : 0);
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
       const open = p.dataset.open !== "0";
-      p.style.cssText = "position:sticky;top:0;z-index:5;margin:0 0 8px;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)";
+      p.style.cssText = "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
         if (html) p.appendChild(frame(html, 200));
         else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); p.appendChild(d); }
       }
-      if (p.parentNode !== box) box.insertBefore(p, box.firstChild);
+      if (p.parentNode !== box || box.lastElementChild !== p) box.appendChild(p);
     } catch (e) { console.warn("[card270] pin", e); }
   }
   setInterval(pin, 1200);
@@ -42929,15 +42947,15 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function paintPreview() {
     const D = ED, pv = document.getElementById("c270pv"); if (!D || !pv) return;
     const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "";
-    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").replace(/<!--[\s\S]*?-->/g, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
     pv.innerHTML = '<div class="pvh"><i style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '"></i><div class="grow"><b>' + E(D.n || T("未命名", "Untitled")) + '</b><small>' + E(D.tagline || "") + '</small></div></div>'
       + '<div class="pvb"><div class="chips">' + D.tags.map(t => '<button class="on" style="pointer-events:none">' + E(t) + "</button>").join("") + "</div>"
-      + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
+      + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>") + '<div id="c270pvp"></div>'   /* 2026-12-05 老板：状态栏放在上面很怪 ⇒ 和酒馆一样放在回复下面 */
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
     if (TC && TC.msgs.length) fake.card270.mvu.init = TC.v;   /* 测试聊天时，状态栏显示聊出来的变量 */
     const html = panelHTML(fake, null, (TC && TC.raw) || opTags || null), host = pv.querySelector("#c270pvp");
-    if (host && html) { const fr = frame(html, 300); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
+    if (host && html) { const fr = frame(html, 200); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
     pv.insertAdjacentHTML("beforeend", tcHTML());
   }
@@ -43271,7 +43289,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
    ⚠ 换算过的数字后面带一个看不见的 U+2060，避免同一段文字被重复 ×10。聊天正文里的 💎 不动。 */
 (function () {
   "use strict";
-  const GX = 10; window.GX273 = GX;
+  const GX = 100; window.GX273 = GX;   /* 2026-12-05 老板：最终定为 ×100 */
   /* ① 服务器余额 ÷10（NOWPayments 的回执里 gems 是本次到账数，本来就是基础单位，不动） */
   if (typeof capi === "function" && !capi.__x10) {
     const C0 = capi;
@@ -43294,7 +43312,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       WQ = WQ.then(async () => {
         let r;
         if (sku) { r = await capi("/wallet", { json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
-        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 10) / 10, reason: "app", key } });
+        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
         else r = await capi("/wallet", { json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
         const g = r && r.j && r.j.gems;
         if (r && r.status === 501) toast(CL() === "zh" ? "支付通道还在接入中，这次购买没有生效" : "Payments aren't connected yet — this purchase didn't go through");

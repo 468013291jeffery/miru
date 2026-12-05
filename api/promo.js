@@ -73,7 +73,7 @@ async function stats(sql, promoter) {
       LEFT JOIN works t ON t.id = ids.wid ORDER BY 2 DESC LIMIT 50`, [promoter]),
     sql(`SELECT wid, price_cents, comm_cents, at FROM (${COMM}) m WHERE promoter=$1 ORDER BY at DESC LIMIT 20`, [promoter]),
   ]);
-  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems / W.GX, byWork, recent };
+  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems, byWork, recent };   /* 2026-12-05 原始钻石数：客户端 capi 会统一 ÷GX 再按 ×GX 显示，这里再除一次会显示少 100 倍 */
 }
 
 /* ---------- 后台：推广人排行 + 单剧收入 ---------- */
@@ -167,7 +167,7 @@ const CHAT_RATE = lv => lv >= 7 ? 0.15 : lv >= 6 ? 0.10 : lv >= 4 ? 0.07 : 0.05;
 async function chatGross(sql, author) {
   const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
       FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.author=$1 AND w.author<>'miru' AND e.user_id IS NOT NULL AND e.user_id<>$1 GROUP BY 1,2),
-    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 10)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 100)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
     SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross, count(DISTINCT e.user_id)::int AS players FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [author]);
   return r[0] || { gross: 0, players: 0 };
 }
@@ -176,7 +176,7 @@ async function chatGrossWorks(sql, ids) {
   if (!ids.length) return 0;
   const r = await sql(`WITH e AS (SELECT e.user_id, e.at::date AS d, sum(LEAST(GREATEST((e.props->>'n')::int, 0), 200))::int AS n
       FROM events e JOIN works w ON w.id = e.props->>'cid' WHERE e.name='ugc_spend' AND w.id = ANY($1) AND e.user_id IS NOT NULL AND e.user_id<>w.author GROUP BY 1,2),
-    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 10)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
+    c AS (SELECT user_id, at::date AS d, (sum(-delta) / 100)::int AS spent FROM ledger WHERE delta<0 AND reason='app' AND user_id IN (SELECT user_id FROM e) GROUP BY 1,2)
     SELECT COALESCE(sum(LEAST(e.n, COALESCE(c.spent, 0))),0)::int AS gross FROM e LEFT JOIN c ON c.user_id=e.user_id AND c.d=e.d`, [ids]);
   return Number((r[0] || {}).gross) || 0;
 }

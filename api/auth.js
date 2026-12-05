@@ -20,7 +20,7 @@ function blocked(u) { return u.status === 'banned' && (!u.ban_until || new Date(
 async function newUser(sql, fields) {
   const cfg = await L.config(), id = L.newId('u_'), gems = Number(cfg.welcome_gems) || 0;
   if (!Number.isSafeInteger(gems) || gems < 0) throw new Error('invalid welcome diamond configuration');
-  const reward = JSON.stringify({ delta: gems * 10, reason: 'welcome', key: 'welcome:' + id });   /* 2026-12-05 钻石 ×10 */
+  const reward = JSON.stringify({ delta: gems * 100, reason: 'welcome', key: 'welcome:' + id });   /* 2026-12-05 钻石 ×10 */
   const rows = await sql(`WITH new_user AS (
     INSERT INTO users (id, email, pass, name, lang, provider, google_sub, apple_sub, avatar, platform)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *

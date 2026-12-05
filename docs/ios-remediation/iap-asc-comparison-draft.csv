@@ -1,8 +1,8 @@
 ﻿Product ID,建议英文名称,常规钻石到账数,美国USD目标参考价,ASC当前状态
-com.miru.plus.app.gems_5,60 Diamonds,60,0.99,未能实时核对
-com.miru.plus.app.gems_16,180 Diamonds,180,2.99,未能实时核对
-com.miru.plus.app.gems_28,320 Diamonds,320,4.99,未能实时核对
-com.miru.plus.app.gems_60,700 Diamonds,700,9.99,未能实时核对
-com.miru.plus.app.gems_125,1500 Diamonds,1500,19.99,未能实时核对
-com.miru.plus.app.gems_330,4000 Diamonds,4000,49.99,未能实时核对
-com.miru.plus.app.gems_700,9000 Diamonds,9000,99.99,未能实时核对
+com.miru.plus.app.gems_5,600 Diamonds,600,0.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_16,1800 Diamonds,1800,2.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_28,3200 Diamonds,3200,4.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_60,7000 Diamonds,7000,9.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_125,15000 Diamonds,15000,19.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_330,40000 Diamonds,40000,49.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
+com.miru.plus.app.gems_700,90000 Diamonds,90000,99.99,生产配置已核对；ASC商品名称/价格/审核状态待核对
