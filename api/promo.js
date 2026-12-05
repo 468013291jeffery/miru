@@ -73,7 +73,7 @@ async function stats(sql, promoter) {
       LEFT JOIN works t ON t.id = ids.wid ORDER BY 2 DESC LIMIT 50`, [promoter]),
     sql(`SELECT wid, price_cents, comm_cents, at FROM (${COMM}) m WHERE promoter=$1 ORDER BY at DESC LIMIT 20`, [promoter]),
   ]);
-  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems / W.GX, byWork, recent };
+  return { rate: c.rate, days: c.days, gemsPerUsd: c.gemsPerUsd, on: c.on, clicks: clicks[0].n, users: binds[0].n, activeUsers: binds[0].active, payers: comm[0].payers, orders: comm[0].orders, salesCents: comm[0].cents, commCents: Math.round(comm[0].comm * 100) / 100, gems: award[0].gems, byWork, recent };   /* 2026-12-05 原始钻石数：客户端 capi 会统一 ÷GX 再按 ×GX 显示，这里再除一次会显示少 100 倍 */
 }
 
 /* ---------- 后台：推广人排行 + 单剧收入 ---------- */
