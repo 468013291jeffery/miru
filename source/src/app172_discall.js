@@ -7859,6 +7859,9 @@
       try { save(); } catch (_) {}
       try { toast(T("已保存。在这部作品的聊天里就能看到；发布或重新发布到社区后，别人玩也是这套样式", "Saved — applies in this story's chat and travels with it when published")); } catch (_) {}
       lastCss = null; applyChat();
+      /* card276 · 李逵：点保存没反应（提示被工坊挡住）⇒ 按钮上直接显示已保存并关掉工坊；私密发布过的角色卡顺手同步到发布版本 */
+      try { const b = d.querySelector("[data-sk263save]"); if (b) b.textContent = T("✓ 已保存", "✓ Saved"); setTimeout(() => { try { d.remove(); } catch (_) {} try { applyChat(); } catch (_) {} }, 700); } catch (_) {}
+      try { const M = (S.mine && S.mine.chars) || {}; const cid = Object.keys(M).find(k => M[k] && M[k].w === w._id && M[k].c251cloud && M[k].c251st === "private"); if (cid && window.CARD251 && CARD251.publishChar) CARD251.publishChar(cid, true); } catch (_) {}
     }
   }, true);
 
@@ -8616,6 +8619,8 @@
       const pic = L.art || w.cover; if (pic && S.art) S.art[id] = pic;
       if (!W.some(x => x.id === shell)) W.push({ id: shell, title: bi(w.title), or: w.orient || "all", tags: [], cast: [id], c251: wid, hook: bi(w.hook || ""), stats: [w.plays || 0, w.likes || 0], status: { time: { zh: "", en: "" }, place: { zh: "", en: "" } }, lore: Array.isArray(L.lore) ? L.lore : [] });
     }
+    /* card276 · 李逵：重新发布后从「我的作品」打开，聊天里还是旧的美化 / 状态栏 —— 原来只有第一次打开才写入，之后一直用缓存的旧卡 ⇒ 每次打开都用最新发布的版本 */
+    try { if (L.card270 && typeof L.card270 === "object") { C[id].card270 = L.card270; if (L.card270.examples) C[id].examples = L.card270.examples; } const sw = W.find(x => x.id === shell); if (sw) { if (Array.isArray(L.lore)) sw.lore = L.lore; sw.skin263 = L.skin263 || undefined; } } catch (_) {}
     CARDMAP[id] = wid;
     tr("card_open", { wid });
     try { openChar(id); } catch (_) { try { openThread(dmThread96(id).id); } catch (__) {} }
@@ -8644,7 +8649,7 @@
       "# CHOICE｜" + clean(T("你要怎么回应？", "How do you respond?")), "#### A｜" + clean(T("打个招呼", "Say hi")), "旁白：" + clean(T("你笑了笑。", "You smile.")), "#### B｜" + clean(T("先观察一下", "Watch first")), "旁白：" + clean(T("你没有急着开口。", "You hold back for a moment.")), "# ·"];
     const pic = (S.art && S.art[c._id]) || "";
     const lead = { key: "c1", n: { zh: c.n, en: c.n }, g, age: Number(c.age) || 25, role: c.role || "", looks: c.looks || "", vibe: c.vibe || "", pitch: c.pitch || "", solo: c.solo || "", likes: c.likes || "", secret: c.secret || "", boundary: c.boundary || "", art: /^https?:/.test(pic) ? pic : "" };
-    try { if (c.card270) lead.card270 = c.card270; const w0 = c.w && typeof wd === "function" ? wd(c.w) : null; if (w0 && Array.isArray(w0.lore) && w0.lore.length) lead.lore = w0.lore; } catch (_) {}
+    try { if (c.card270) lead.card270 = c.card270; const w0 = c.w && typeof wd === "function" ? wd(c.w) : null; if (w0 && Array.isArray(w0.lore) && w0.lore.length) lead.lore = w0.lore; if (w0 && w0.skin263 && w0.skin263.on !== false) lead.skin263 = w0.skin263;   /* card276：美化工坊的样式跟卡一起发布 */ } catch (_) {}
     return { script: lines.join("\n"), assets: lead.art ? { cover: lead.art, char_c1: lead.art } : {}, games: [], ver: Date.now(), characters: [{ key: "c1", name: c.n, gender: g, age: Number(c.age) || 25, identity: role.slice(0, 120), personality: (vibe + " " + txt(c.secret)).slice(0, 600), portrait: lead.art }], meta: { premise: role.slice(0, 400), format: "card", studio: "card", leads: [lead], original: { v: 1, at: new Date().toISOString() } } };
   }
   async function publishChar(id, priv) {
@@ -8662,16 +8667,21 @@
       return true;
     } catch (e) { toastS(String((e && e.message) || e).slice(0, 120)); }
   }
+  let SRV = null, srvAt = 0;
+  function srv() { if (Date.now() - srvAt < 60000) return; srvAt = Date.now(); let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return; Promise.resolve(capi("/works?mine=1")).then(r => { SRV = ((r && r.ok && r.j && r.j.works) || []).filter(w => w && w.format === "card"); try { mine(); } catch (_) {} }).catch(() => {}); }
   function mine() {
     try {
       const host = document.querySelector(".cre172"); if (!host) return;
       const ids = Object.keys((S.mine && S.mine.chars) || {}).filter(id => { const c = S.mine.chars[id]; const w = c && typeof wd === "function" ? wd(c.w) : null; return c && c.n && w && (w.cast || []).length === 1 && !w.pack && !w.community; });
       let box = host.querySelector(".c251mine"); const key = ids.map(id => id + (S.mine.chars[id].c251st || "")).join(",");
-      if (box && box.dataset.k === key) return; if (box) box.remove(); if (!ids.length) return;
-      box = document.createElement("div"); box.className = "c251mine"; box.dataset.k = key;
+      srv(); const have = new Set(ids.map(id => S.mine.chars[id].c251cloud).filter(Boolean)); const extra = (SRV || []).filter(w => w && w.id && !have.has(w.id)).slice(0, 20); const key2 = key + "|" + extra.map(w => w.id + w.status).join(",");
+      if (box && box.dataset.k === key2) return; if (box) box.remove(); if (!ids.length && !extra.length) return;
+      box = document.createElement("div"); box.className = "c251mine"; box.dataset.k = key2;
       const st = s => s === "live" ? T("🌐 已在发现页", "🌐 Live") : s === "private" ? T("🔒 仅自己可见", "🔒 Only me") : s ? T("审核中", "In review") : T("还没发布", "Not published");
       box.innerHTML = '<h4 style="margin:14px 0 6px">🎭 ' + T("我的角色卡", "My characters") + '</h4><p class="xs faint" style="margin:0 0 6px">' + T("发布后出现在发现页「角色 · 🔥 社区角色」，聊的人越多越靠前；新卡前 7 天有额外曝光。", "Published cards appear in Discover → Characters; more chats rank higher.") + "</p>"
-        + ids.slice(0, 20).map(id => { const c = S.mine.chars[id]; return '<div class="card"><div class="grow"><b>' + E(c.n) + '</b><p class="xs faint" style="margin:3px 0 0">' + st(c.c251st) + "</p></div><div class=\"row2\">" + (c.c251st === "live" ? "" : '<button class="btn btn-sm" data-c251pub="' + E(id) + '">🌐 ' + T("公开发布", "Publish") + '</button><button class="btn btn-g btn-sm" data-c251priv="' + E(id) + '">🔒 ' + T("先自己看", "Private") + "</button>") + "</div></div>"; }).join("");
+        + ids.slice(0, 20).map(id => { const c = S.mine.chars[id]; return '<div class="card"><div class="grow"><b>' + E(c.n) + '</b><p class="xs faint" style="margin:3px 0 0">' + st(c.c251st) + "</p></div><div class=\"row2\">" + (c.c251st === "live" ? "" : '<button class="btn btn-sm" data-c251pub="' + E(id) + '">🌐 ' + T("公开发布", "Publish") + '</button><button class="btn btn-g btn-sm" data-c251priv="' + E(id) + '">🔒 ' + T("先自己看", "Private") + "</button>") + "</div></div>"; }).join("")
+        /* card276 · 李逵：手机上私密发布的卡，电脑上（同一个账号）看不到 —— 这里原来只列这台设备上的卡 ⇒ 把账号里发布过、这台设备没有的角色卡也列出来 */
+        + extra.map(w => { return '<div class="card"><div class="grow"><b>' + E(w.title || "") + '</b><p class="xs faint" style="margin:3px 0 0">' + st(w.status) + T(" · 其他设备做的", " · from another device") + '</p></div><div class="row2"><button class="btn btn-sm" data-wopen210="' + E(w.id) + '">💬 ' + T("试玩", "Play") + '</button><button class="btn btn-g btn-sm" data-wedit210="' + E(w.id) + '">✏️ ' + T("编辑", "Edit") + "</button></div></div>"; }).join("");
       const anchor = host.querySelector(".pub210") || host.lastElementChild; if (anchor) anchor.insertAdjacentElement("afterend", box); else host.appendChild(box);
     } catch (_) {}
   }
@@ -8948,7 +8958,7 @@
   }
   function frame(html, h) {
     const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:; script-src \'unsafe-inline\'; connect-src \'none\'">'
-      + '<script>(function(){function snd(t){try{t=String(t==null?"":t).replace(/^\\s*\\/(send|sendas[^|]*\\|?|trigger|gen)\\s*/i,"").split("|")[0].trim();if(t)parent.postMessage({c274:"send",t:t.slice(0,500)},"*")}catch(e){}}window.triggerSlash=snd;window.sendMessage=snd;window.sendMessageAs=function(a,b){snd(b||a)};document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-send],[data-reply],[data-choice]");if(x)snd(x.getAttribute("data-send")||x.getAttribute("data-reply")||x.getAttribute("data-choice")||x.textContent)})})();<\/script>'
+      + '<script>(function(){function snd(t){try{t=String(t==null?"":t).replace(/^\\s*\\/(send|sendas[^|]*\\|?|trigger|gen)\\s*/i,"").split("|")[0].trim();if(t)parent.postMessage({c274:"send",t:t.slice(0,500)},"*")}catch(e){}}function hh(){try{parent.postMessage({c274:"h",h:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},"*")}catch(e){}}addEventListener("load",hh);setTimeout(hh,300);setTimeout(hh,1500);try{new ResizeObserver(hh).observe(document.documentElement)}catch(e){}window.triggerSlash=snd;window.sendMessage=snd;window.sendMessageAs=function(a,b){snd(b||a)};document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-send],[data-reply],[data-choice]");if(x)snd(x.getAttribute("data-send")||x.getAttribute("data-reply")||x.getAttribute("data-choice")||x.textContent)})})();<\/script>'
       + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
     f.setAttribute("sandbox", "allow-scripts");   /* card274：卡里的按钮（选项、翻页、展开）要能点 —— 只开脚本，不给同源 / 网络 / 跳转 / 表单 */ f.setAttribute("referrerpolicy", "no-referrer");
@@ -8984,6 +8994,7 @@
         const v = vars(th, c);
         if (v) out.push("CURRENT VARIABLES (game state tracked by the app — treat as true; numbers are exact):\n" + JSON.stringify(v).slice(0, 4000) + (k.mvu.rules ? "\nVARIABLE RULES (from the creator):\n" + String(k.mvu.rules).slice(0, 3000) : ""));
       });
+      if (out.length) out.push("OUT OF CHARACTER: if the player writes inside (( )) / （（ ）） or says OOC, 暂停剧情, 跳出角色, 作者 or similar, pause the roleplay and answer them plainly as the storyteller (short, helpful, in their language), then resume only when they continue the story.");   /* card276 · 李逵：叫 AI 暂停剧情它一直在扮演，完全不理 */
       return out.join("\n\n");
     } catch (e) { console.warn("[card270] block", e); return ""; }
   };
@@ -9055,7 +9066,7 @@
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
       const open = p.dataset.open !== "0";
-      p.style.cssText = "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
+      p.style.cssText = html ? "margin:6px 0;padding:0;background:none;border:0" : "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* card276 · 李逵：作者自己做的状态栏外面不要再套我们的框 */   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
         if (html) p.appendChild(frame(html, 200));
@@ -9453,7 +9464,8 @@
   let eq = 0; try { new MutationObserver(() => { if (eq) return; eq = 1; setTimeout(() => { eq = 0; entries(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 
   /* card274：状态栏 / 前端里的按钮（triggerSlash("/send …") 等）→ 填进聊天框发出去。只认我们自己画的沙盒 iframe */
-  window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 !== "send" || typeof d.t !== "string") return; const ok = [].some.call(document.querySelectorAll("iframe[sandbox]"), f => f.contentWindow === e.source); if (!ok) return; const ta = document.getElementById("cin"), b = document.querySelector("[data-send]"); if (!ta || !b) return toastX(T("先打开和角色的聊天", "Open the chat first")); ta.value = d.t.slice(0, 500); b.click(); } catch (_) {} });
+  window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 === "h" && typeof d.h === "number") { const f = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (f) f.style.height = Math.max(40, Math.min(1400, d.h + 6)) + "px"; return; }   /* card276：状态栏高度跟着内容走，不再固定 200px 再滚动 */
+      if (d.c274 !== "send" || typeof d.t !== "string") return; const ok = [].some.call(document.querySelectorAll("iframe[sandbox]"), f => f.contentWindow === e.source); if (!ok) return; const ta = document.getElementById("cin"), b = document.querySelector("[data-send]"); if (!ta || !b) return toastX(T("先打开和角色的聊天", "Open the chat first")); ta.value = d.t.slice(0, 500); b.click(); } catch (_) {} });
   window.CARD270 = { open: openEditor, fromST, stExtras, loreFromJSON, applyRegex, panelHTML, setPath, getPath, stripSets, norm, yamlish, weight, gemsPerTurn, LIM };
 })();
 
@@ -9474,7 +9486,9 @@
   async function isCard(wid) {
     if (localOf(wid)) return true;
     if (wid in FMT) return FMT[wid];
-    const w = await fetchWork(wid); const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+    let w = await fetchWork(wid); if (!w) { await new Promise(r => setTimeout(r, 900)); w = await fetchWork(wid); }
+    if (!w) return null;   /* card276 · 李逵「打开全凭运气」：网络慢时读不到作品，原来当成「不是角色卡」缓存起来，于是跳去剧本页 ⇒ 读不到就提示再点一次，不缓存 */
+    const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
   }
   const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
   async function ensureLocal(wid) {
@@ -9485,7 +9499,7 @@
     const c = S.mine.chars[id] = { n: nm, age: Number(L.age) || 25, g: L.g === "f" ? "f" : "m", h: "", w: cw, pal: ["#2B2238", "#0E0B14"], a: "charm", v: { pitch: 1, rate: 1 }, by,
       role: bi(L.role), looks: bi(L.looks), vibe: bi(L.vibe), tells: { en: [], zh: [] }, twist: bi(""), likes: bi(L.likes), secret: bi(L.secret), pitch: bi(L.pitch), solo: bi(L.solo), boundary: bi(L.boundary), c251cloud: wid, c251st: w.status };
     if (L.card270 && typeof L.card270 === "object") { try { c.card270 = JSON.parse(JSON.stringify(L.card270)); if (c.card270.examples) c.examples = c.card270.examples; } catch (_) {} }
-    S.mine.worlds[cw] = { id: cw, or: c.g === "f" ? "gl" : "bl", cover: null, pal: c.pal, author: by, official: false, stats: [0, 0, 0], heat: S.heat, cast: [id], tags: [], title: bi(nm), hook: bi(w.hook || ""), premise: bi(""), you: bi(""), warn: bi(""), rel: [], status: { time: bi(""), place: bi("") }, openings: [], lore: Array.isArray(L.lore) ? L.lore : [] };
+    S.mine.worlds[cw] = { id: cw, or: c.g === "f" ? "gl" : "bl", cover: null, pal: c.pal, author: by, official: false, stats: [0, 0, 0], heat: S.heat, cast: [id], tags: [], title: bi(nm), hook: bi(w.hook || ""), premise: bi(""), you: bi(""), warn: bi(""), rel: [], status: { time: bi(""), place: bi("") }, openings: [], lore: Array.isArray(L.lore) ? L.lore : [], skin263: L.skin263 || undefined };
     const pic = L.art || w.cover; if (pic) { S.art = S.art || {}; S.art[id] = pic; }
     S.works = S.works || []; S.works.unshift({ id, kind: "char", title: nm, at: Date.now(), seed: 0 });
     try { save(); } catch (_) {}
@@ -9501,6 +9515,7 @@
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     (async () => {
       const card = charId ? true : await isCard(id);
+      if (card === null) return toastY(T("网络有点慢，没读到这部作品，请再点一次", "Network is slow — please tap again"));
       if (!card) { a.dataset.c272pass = "1"; try { a.click(); } finally { delete a.dataset.c272pass; } return; }   /* 不是角色卡：交回原来的逻辑 */
       try { closeSheet(); } catch (_) {}
       if (edit) {
