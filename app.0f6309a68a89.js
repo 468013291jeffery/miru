@@ -40992,10 +40992,27 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; entry(); }, 400); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(entry, 1500); }
 
+  /* 2026-12-06 老板：发现页「游戏」下面还要保留世界书 ⇒ 精选最下面、游戏那一行里再接一行「📖 世界书」（广场热门 16 本 + 看全部 / 写一本），点开是世界书详情 */
+  let dl = null, dAt = 0, dBusy = false;
+  async function discRow() {
+    try {
+      const body = document.getElementById("htabBody");
+      if (!body || body.style.display === "none" || document.querySelector(".lb256gm")) return;
+      if (typeof discChip !== "undefined" && discChip !== "main") return;
+      if (!document.querySelector(".g249gm")) return;
+      if (!dl || Date.now() - dAt > 600000) { if (dBusy) return; dBusy = true; try { const r = await capi("/lore?r=list&sort=hot"); dl = (r && r.ok && r.j.books) || []; dAt = Date.now(); } catch (_) { dl = []; } dBusy = false; }
+      const g = document.querySelector(".g249gm"); if (!g || document.querySelector(".lb256gm")) return;
+      const ph = 'display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(160deg,#2a2140,#14111c)';
+      g.insertAdjacentHTML("beforeend", '<div class="lb256gm" style="margin-top:18px"><div class="cr8-h">📖 ' + T("世界书", "World books") + '</div><div class="row9">' + dl.slice(0, 16).map(b => '<button class="gc" data-lb256disc="' + E(b.id) + '"><div class="gi" style="' + (b.cover ? "background-image:url('" + E(b.cover) + "')" : ph) + '">' + (b.cover ? "" : "📖") + "</div><b>" + E(b.title) + "</b><small>" + E(catName(b.cat)) + " · " + (b.n || 0) + T(" 条", " entries") + "</small></button>").join("") + '<button class="gc" data-lb256home="1"><div class="gi" style="' + ph + '">＋</div><b>' + (dl.length ? T("看全部 / 写一本", "See all / write one") : T("还没有世界书 · 写第一本", "No world books yet · write one")) + "</b><small>" + T("AI 也能帮你写", "AI can help") + "</small></button></div></div>");
+    } catch (_) {}
+  }
+  let q8 = 0; try { new MutationObserver(() => { if (q8) return; q8 = 1; setTimeout(() => { q8 = 0; discRow(); }, 450); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+
   window.addEventListener("input", e => { const t = e.target; if (t && t.matches && t.matches("[data-lb256q]")) { clearTimeout(t._tm); t._tm = setTimeout(() => { V.q = t.value.trim(); home(); }, 500); } }, true);
   window.addEventListener("click", async e => {
     const t = e.target; if (!t.closest) return; let x;
     if (t.closest("[data-lb256home]")) { e.preventDefault(); e.stopPropagation(); open(null); return; }
+    if ((x = t.closest("[data-lb256disc]"))) { e.preventDefault(); e.stopPropagation(); detail(x.dataset.lb256disc); return; }
     if (t.closest("[data-lb256mg]")) { e.preventDefault(); e.stopPropagation(); const th = curThread(); if (th) manage(th); return; }
     if ((x = t.closest("[data-lb256addto]"))) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} open(x.dataset.lb256addto); return; }
     if ((x = t.closest("[data-lb256rm]"))) { e.preventDefault(); const th = curThread(); if (!th) return; th.lore.splice(+x.dataset.lb256rm, 1); try { save(); } catch (_) {} manage(th); return; }
@@ -43611,6 +43628,31 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { const s = document.querySelector(".m2s"); if (s && !s.querySelector("[data-m280x]")) s.insertAdjacentHTML("beforeend", '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" style="flex:1" data-m280x="1">📦 ' + T("导出记忆", "Export memory") + '</button><button class="btn btn-g" style="flex:1" data-m280i="1">📥 ' + T("导入记忆", "Import memory") + '</button></div><p class="xs faint" style="margin:6px 2px 0">' + T("聊崩了想重开？先导出，新开一局后再导入，他会记得你们之间发生过的事。", "Starting over? Export here, then import into the new save.") + "</p>"); } catch (_) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.MEM280 = { pack, importText };
+})();
+
+
+/* ===== bgm286 · 2026-12-06 老板：在角色卡聊天页，后台还在放刚才短剧的音乐 =====
+   原因：音乐只在离开聊天页（show 到别的页面）时才停；从一部剧的聊天直接换到另一段聊天，页面都是同一个聊天页，上一部剧的音乐就一直放。
+   另外角色卡 / 自建角色没有所属的剧，以前也会套一首默认配乐。
+   ⇒ 换到另一段对话时：新对话不属于任何剧 → 停掉音乐；属于另一部剧 → 先停掉，再按新剧的配乐放。没有所属剧的对话不再自动放配乐。 */
+(function () {
+  "use strict";
+  if (typeof openThread !== "function" || typeof bgmStop !== "function") return;
+  /* 角色卡（酒馆卡 / 自己做的卡）挂在一个自动生成的 uw… 世界下，不算「剧」，不放配乐 */
+  /* 2026-12-06 老板：角色卡要自动放音乐 ⇒ 角色卡照常按它自己的世界配乐；只保留「换到另一段对话就先停掉上一首」 */
+  const widOf = th => { try { if (!th) return null; if (th.wid) return th.wid; const c = typeof ch === "function" && th.cast ? ch(th.cast[0]) : null; return (c && c.w) || null; } catch (_) { return null; } };
+  const O = openThread;
+  openThread = function () {
+    const prev = typeof curT !== "undefined" ? curT : null;
+    const r = O.apply(this, arguments);
+    try {
+      if (curT !== prev) {
+        const wid = widOf(S.threads && S.threads[curT]), want = typeof BGM !== "undefined" && BGM ? BGM.want : null;
+        if (!wid || !want || want.wid !== wid) bgmStop();
+      }
+    } catch (_) {}
+    return r;
+  };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
