@@ -8930,7 +8930,7 @@
     return s;
   }
   function macros(html, v, c) {
-    return String(html || "").replace(/\{\{\s*getvar::([^}]{1,120})\}\}/g, (_, p) => { const x = getPath(v || {}, p.trim()); return E(x == null ? "" : typeof x === "object" ? JSON.stringify(x) : x); })
+    return String(html || "").replace(/\{\{\s*(?:getvar|get_message_variable|get_chat_variable|getglobalvar|get_global_variable)::([^}]{1,120})\}\}/g, (_, p) => { const x = getPath(v || {}, p.trim()); return E(x == null ? "" : typeof x === "object" ? JSON.stringify(x) : x); })
       .replace(/\{\{\s*char\s*\}\}/gi, E(c && c.n || "")).replace(/\{\{\s*user\s*\}\}/gi, E((typeof me === "function" && me()) || T("你", "you")));
   }
   /* 没有正则脚本时，<标签>内容</标签> 渲染成卡片（不再原样露出尖括号） */
@@ -8947,10 +8947,11 @@
     return macros(body, v, c);
   }
   function frame(html, h) {
-    const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:">'
+    const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:; script-src \'unsafe-inline\'; connect-src \'none\'">'
+      + '<script>(function(){function snd(t){try{t=String(t==null?"":t).replace(/^\\s*\\/(send|sendas[^|]*\\|?|trigger|gen)\\s*/i,"").split("|")[0].trim();if(t)parent.postMessage({c274:"send",t:t.slice(0,500)},"*")}catch(e){}}window.triggerSlash=snd;window.sendMessage=snd;window.sendMessageAs=function(a,b){snd(b||a)};document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-send],[data-reply],[data-choice]");if(x)snd(x.getAttribute("data-send")||x.getAttribute("data-reply")||x.getAttribute("data-choice")||x.textContent)})})();<\/script>'
       + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
-    f.setAttribute("sandbox", ""); f.setAttribute("referrerpolicy", "no-referrer");
+    f.setAttribute("sandbox", "allow-scripts");   /* card274：卡里的按钮（选项、翻页、展开）要能点 —— 只开脚本，不给同源 / 网络 / 跳转 / 表单 */ f.setAttribute("referrerpolicy", "no-referrer");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
     f.srcdoc = doc; return f;
   }
@@ -9331,12 +9332,14 @@
   function stExtras(d) {
     const out = { init: {}, rules: "", regex: [], lore: [] };
     try {
-      const ents = loreFromJSON({ data: d });
+      /* card274 · 2026-12-05：酒馆 MVU 卡的 [InitVar] / 变量更新规则条目通常是「禁用 + 没有关键词」，名字写在 comment 里——原来 loreFromJSON 先把它们过滤掉了，变量一个都没导进来，所以聊天里变量永远不变 */
+      const ents = (function () { const book = (d && d.character_book) || {}; const arr = Array.isArray(book.entries) ? book.entries : book.entries ? Object.values(book.entries) : [];
+        return arr.filter(Boolean).map(e => ({ keys: [].concat(e.keys || e.key || []).map(String).map(s => s.trim()).filter(Boolean).slice(0, 12), txt: String(e.content != null ? e.content : e.txt != null ? e.txt : e.text || "").slice(0, 60000), always: !!(e.constant || e.always), off: e.disable === true || e.enabled === false, nm: String(e.comment || e.name || "") })).filter(e => e.txt.trim()); })();
       ents.forEach(e => {
-        const tag = (e.keys.join(" ") + " " + e.txt.slice(0, 40)).toLowerCase();
-        if (/\[initvar\]|initvar/.test(tag)) { const m = e.txt.match(/\{[\s\S]*\}/); const j = m ? safeJ(m[0], null) || yamlish(e.txt) : yamlish(e.txt); if (j && typeof j === "object") Object.assign(out.init, j); return; }
-        if (/\[mvu_update\]|变量更新规则|update rule/.test(tag)) { out.rules += (out.rules ? "\n" : "") + e.txt.slice(0, 3000); return; }
-        out.lore.push(e);
+        const tag = (e.nm + " " + e.keys.join(" ") + " " + e.txt.slice(0, 40)).toLowerCase();
+        if (/\[initvar\]|initvar|init_var|初始变量|变量初始化/.test(tag)) { const m = e.txt.match(/\{[\s\S]*\}/); const j = m ? safeJ(m[0], null) || yamlish(e.txt) : yamlish(e.txt); if (j && typeof j === "object") Object.assign(out.init, j); return; }
+        if (/\[mvu_update\]|mvu.?update|变量更新|变量规则|update rule|\[mvu/.test(tag)) { out.rules += (out.rules ? "\n" : "") + e.txt.slice(0, 3000); return; }
+        if (!e.off && (e.keys.length || e.always) && out.lore.length < LIM.entries) out.lore.push({ keys: e.keys, txt: e.txt.slice(0, LIM.entry), always: e.always });
       });
       const ext = d.extensions || {};
       const rs = [].concat(ext.regex_scripts || [], (ext.SPreset && ext.SPreset.RegexBinding && ext.SPreset.RegexBinding.regexes) || []);
@@ -9431,6 +9434,8 @@
       Promise.resolve(CARD251.publishChar(id, !!publish)).then(ok => { if (!ok) return; ED = null; TC = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} try { closeSheet(); } catch (_) {} setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 200); });
     }
     render();
+    /* card274 · 2026-12-05 老板：保存完应该直接回到聊天页（看到新的状态栏 / 变量） */
+    if (publish === null) setTimeout(() => { ED = null; TC = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} try { closeSheet(); } catch (_) {} pinKey = ""; try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } setTimeout(() => { pinKey = ""; try { pin(); } catch (_) {} }, 400); }, 250);
   }
 
   /* ---------- 入口：创作页「我的角色卡」+ 新建按钮 ---------- */
@@ -9447,6 +9452,8 @@
   document.addEventListener("click", e => { const x = e.target && e.target.closest && e.target.closest("[data-c270open]"); if (!x) return; e.preventDefault(); e.stopPropagation(); openEditor(x.dataset.c270open || null); }, true);
   let eq = 0; try { new MutationObserver(() => { if (eq) return; eq = 1; setTimeout(() => { eq = 0; entries(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 
+  /* card274：状态栏 / 前端里的按钮（triggerSlash("/send …") 等）→ 填进聊天框发出去。只认我们自己画的沙盒 iframe */
+  window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 !== "send" || typeof d.t !== "string") return; const ok = [].some.call(document.querySelectorAll("iframe[sandbox]"), f => f.contentWindow === e.source); if (!ok) return; const ta = document.getElementById("cin"), b = document.querySelector("[data-send]"); if (!ta || !b) return toastX(T("先打开和角色的聊天", "Open the chat first")); ta.value = d.t.slice(0, 500); b.click(); } catch (_) {} });
   window.CARD270 = { open: openEditor, fromST, stExtras, loreFromJSON, applyRegex, panelHTML, setPath, getPath, stripSets, norm, yamlish, weight, gemsPerTurn, LIM };
 })();
 
