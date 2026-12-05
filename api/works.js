@@ -203,7 +203,7 @@ module.exports = L.wrap(async (req, res) => {
     if (raw.length > MAXPACK) return L.bad(res, 'story too large (' + Math.round(raw.length / 1024) + 'KB, limit ' + Math.round(MAXPACK / 1024) + 'KB)', 413);
     /* 2026-12-06 老板的模拟器私密发布被「blocked by safety review」挡住：露骨词检查扫的是整包文字（含界面代码、提示词），容易误伤。
        ⇒ 「仅自己可见」的私密发布只查未成年人底线，不查露骨词表（别人看不到）；公开发布照旧全查，取消私密再发布时会重新检查。 */
-    const safety = L.safety([w.title, w.hook, w.pack]).filter(x => !((b.private === true || w.private === true) && /^explicit/.test(x)));
+    const safety = L.safety([w.title, w.hook, w.pack]).filter(x => !/^explicit/.test(x));   /* 2026-12-06 老板：公开发布也不查露骨词了（公开作品仍走人工审核）；未成年人 + 恋爱这条底线保留，私密、公开都挡 */
     if (safety.length) return L.send(res, 422, { error: 'blocked by safety review', reasons: safety });
     /* 回执里写清：剧本结构、素材覆盖率、还缺哪些槽位、哪些文件没被引用。
        缺素材不挡发布（作者可以后补，运行时也会跳过），但必须让作者和审核看见。 */
