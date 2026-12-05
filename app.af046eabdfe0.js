@@ -42182,6 +42182,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + P + ".m-row:not(.me){display:block!important}"
     + P + ".m-row:not(.me) > .av{display:none!important}"
     + "body.wy262 #s-chat #msgs{gap:0!important}" + P + AI + "{text-align:left!important}"
+    /* card281 · 老板：文游模式下玩家的气泡、约定卡片、心声这些全挤在一起 —— gap 清零是给 AI 长卷用的，其它东西要留出间距 */
+    + P + ".m-row.me{margin:8px 0!important}" + P + ":not(.m-row,.m-narr,.m-act,.m-react,.m-box.ctx,#p270){margin-top:8px!important;margin-bottom:8px!important}"
     + P + ".m-row:not(.me) .bub.bubble[data-l190]," + P + ".m-row:not(.me) .bub{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:100%!important;backdrop-filter:none!important}"
     + P + ".m-row:not(.me) .bubn{display:inline!important;font-size:11.5px;opacity:.55;margin-right:6px;font-weight:600;letter-spacing:.02em}"
     + P + ".m-row:not(.me) .bac{display:inline;margin:0!important;color:#FFF8F2!important;font-weight:700}"
@@ -42767,7 +42769,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function shim274(C) {
     C = C || {}; var V = C.vars || {}, GV = C.gvars || {}, LS = C.ls || {}, MEM = {};
     function post(m) { try { parent.postMessage(m, "*"); } catch (e) {} }
-    function hh() { post({ c274: "h", h: Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)) }); }
+    var lastH = 0; function hh() { var b = document.body; if (!b) return; var r = 0; for (var i = 0; i < b.children.length; i++) { var el = b.children[i]; if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName)) continue; var q = el.getBoundingClientRect(); if (q.height) r = Math.max(r, q.bottom + (window.scrollY || 0)); } var h = Math.ceil(r + 8); if (Math.abs(h - lastH) < 3) return; lastH = h; post({ c274: "h", h: h }); }   /* card281：原来量的是整页高度——页面至少和框一样高，框一调高页面又跟着变高，状态栏一直往下长、来回跳 ⇒ 改成量内容本身的底边 */
     addEventListener("load", hh); setTimeout(hh, 300); setTimeout(hh, 1500); try { new ResizeObserver(hh).observe(document.documentElement); } catch (e) {}
     function clone(o) { try { return JSON.parse(JSON.stringify(o == null ? {} : o)); } catch (e) { return {}; } }
     function strip(o) { return o && typeof o === "object" && o.stat_data && typeof o.stat_data === "object" ? o.stat_data : o; }
