@@ -41,5 +41,6 @@
   "cleanInstallAcceptanceVerified": false,
   "appleUploadResult": "Upload succeeded; uploaded package is processing",
   "appleUploadLocalTime": "2026-12-05 03:18:27 America/Los_Angeles",
-  "appStoreProcessingCompleteVerified": false
+  "appStoreProcessingCompleteVerified": false,
+  "physicalSevenPackQuantitiesConfirmedByUser": true
 }

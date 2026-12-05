@@ -22,4 +22,6 @@ IPA：133,028,378 字节（133.03 MB，126.87 MiB），较原始 345.93 MB 减�
 
 邮件核对：最近检索到的 Apple 拒审通知对应 2026-11-20 的 8 项提交。通知只列 App 1.0 版本问题，未包含具体拒审正文；需要从 App Review 读取最新消息，不能据此认定 7 个内购已通过。
 
-本轮未提交正式 App Review。上传处理状态另见 build13-review-artifact.json。
+Build13 于 2026-12-05 03:18:27（America/Los_Angeles）上传成功，Apple 已开始处理；处理最终结果尚未在后台核验。用户随后确认 Build13 真机七档钻石数量一致。
+本轮未提交正式 App Review。详细状态见 build13-review-artifact.json。
+草稿 PR：https://github.com/468013291jeffery/miru/pull/11
