@@ -12,5 +12,10 @@
   "mediaVersion": "b11",
   "originalConnectionRootCauseConfirmed": false,
   "realSandboxTransactionVerified": false,
-  "appStoreUploaded": false
+  "appStoreUploaded": false,
+  "ipaBytes": 133025692,
+  "ipaSHA256": "f5603adcc2722d5bccefb9e2f9f3618b1a45975d9a712e8ad53458298241f3dd",
+  "distributionExported": true,
+  "latestUserResult": "MIRU server timeout before Apple product query",
+  "sandboxPurchaseVerified": false
 }
