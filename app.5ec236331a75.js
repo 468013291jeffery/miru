@@ -42969,12 +42969,27 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       let open = p.dataset.open ? p.dataset.open !== "0" : false; if (!p.dataset.open) { try { open = localStorage.getItem("miru_p270open") === "1"; } catch (_) {} p.dataset.open = open ? "1" : "0"; }
       p.style.cssText = "margin:4px 12px;padding:6px 10px;border-radius:14px;background:rgba(20,16,28,.88);border:1px solid rgba(255,255,255,.1);flex:none;position:relative;z-index:2";
       const sum = v ? Object.entries(flat(v)).filter(([a, b]) => b == null || typeof b !== "object").slice(0, 4).map(([a, b]) => '<span style="white-space:nowrap">' + E(a.split(".").pop()) + " <b>" + E(b) + "</b></span>").join('<i style="opacity:.35"> · </i>') : "";
-      p.innerHTML = '<div data-p270t="1" style="display:flex;gap:8px;align-items:center;cursor:pointer"><b style="font-size:12px;opacity:.85;flex:none">📊 ' + T("状态", "Status") + '</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.8">' + (open ? "" : sum) + '</span><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><span style="font-size:12px;opacity:.8">' + (open ? "▾" : "▸") + "</span></div>";
-      if (open) {
-        const wrap = document.createElement("div"); wrap.style.cssText = "max-height:46vh;overflow:auto;margin-top:6px;border-radius:12px"; p.appendChild(wrap);
-        if (html) wrap.appendChild(frame(html, Number(p.dataset.h) || 160, ctx274(th, c)));
-        else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); wrap.appendChild(d); }
-      }
+      const hd = '<div data-p270t="1" style="display:flex;gap:8px;align-items:center;cursor:pointer"><b style="font-size:12px;opacity:.85;flex:none">📊 ' + T("状态", "Status") + '</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.8">' + (open ? "" : sum) + '</span><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><span style="font-size:12px;opacity:.8">' + (open ? "▾" : "▸") + "</span></div>";
+      /* card285 · 老板：回复时状态栏会闪 ⇒ 以前每次数值一变就把整块 innerHTML 清掉、iframe 重新载入（中间有一下空白）。
+         现在标题行只在文字变了才换；状态卡先在后台载入新的一份（透明叠在旧的上面），载好再替换旧的，看起来就是数字直接变了。 */
+      let H = p.querySelector(":scope>[data-p270t]"), W = p.querySelector(":scope>.p270w");
+      if (!H || p.dataset.hd !== hd) { if (H) H.remove(); p.insertAdjacentHTML("afterbegin", hd); p.dataset.hd = hd; }
+      [].forEach.call(p.children, x => { if (!x.matches("[data-p270t],.p270w")) x.remove(); });
+      if (!open) { if (W) W.remove(); return; }
+      if (!W) { W = document.createElement("div"); W.className = "p270w"; W.style.cssText = "max-height:46vh;overflow:auto;margin-top:6px;border-radius:12px;position:relative"; p.appendChild(W); }
+      if (html) {
+        W.querySelectorAll("iframe[data-p285n]").forEach(x => x.remove());
+        [].forEach.call(W.children, x => { if (x.tagName !== "IFRAME") x.remove(); });
+        const old = W.querySelector("iframe");
+        const f = frame(html, Number(p.dataset.h) || 160, ctx274(th, c));
+        if (old) {
+          f.dataset.p285n = "1"; f.style.position = "absolute"; f.style.left = "0"; f.style.top = "0"; f.style.opacity = "0"; f.style.pointerEvents = "none";
+          let done = false;
+          const swap = () => { if (done || !f.isConnected) return; done = true; if (old.isConnected) old.remove(); delete f.dataset.p285n; f.style.position = ""; f.style.left = ""; f.style.top = ""; f.style.opacity = ""; f.style.pointerEvents = ""; };
+          f.addEventListener("load", () => setTimeout(swap, 150)); setTimeout(swap, 1500);
+        }
+        W.appendChild(f);
+      } else if (v) { W.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px;font-size:12px">' + Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join("") + "</div>"; }
     } catch (e) { console.warn("[card270] pin", e); }
   }
   setInterval(pin, 1200);
