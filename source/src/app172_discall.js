@@ -9828,7 +9828,8 @@
 (function () {
   "use strict";
   if (typeof openThread !== "function" || typeof bgmStop !== "function") return;
-  const widOf = th => { try { return th ? (th.wid || ((typeof ch === "function" && th.cast && ch(th.cast[0])) || {}).w || null) : null; } catch (_) { return null; } };
+  /* 角色卡（酒馆卡 / 自己做的卡）挂在一个自动生成的 uw… 世界下，不算「剧」，不放配乐 */
+  const widOf = th => { try { if (!th) return null; if (th.wid) return th.wid; const c = typeof ch === "function" && th.cast ? ch(th.cast[0]) : null; if (!c || c.card270 || /^uw/.test(String(c.w || ""))) return null; return c.w || null; } catch (_) { return null; } };
   if (typeof bgmForThread === "function") { const B0 = bgmForThread; bgmForThread = function (th) { return widOf(th) ? B0.apply(this, arguments) : null; }; }
   const O = openThread;
   openThread = function () {
