@@ -8816,7 +8816,7 @@
       try {
         sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
           + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
-          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 10 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 10 diamonds). Diamonds arrive automatically.") + '</p>'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 100 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 100 diamonds). Diamonds arrive automatically.") + '</p>'
           + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
       } catch (_) { location.href = qr; }
       return;
@@ -9520,7 +9520,7 @@
    ⚠ 换算过的数字后面带一个看不见的 U+2060，避免同一段文字被重复 ×10。聊天正文里的 💎 不动。 */
 (function () {
   "use strict";
-  const GX = 10; window.GX273 = GX;
+  const GX = 100; window.GX273 = GX;   /* 2026-12-05 老板：最终定为 ×100 */
   /* ① 服务器余额 ÷10（NOWPayments 的回执里 gems 是本次到账数，本来就是基础单位，不动） */
   if (typeof capi === "function" && !capi.__x10) {
     const C0 = capi;
@@ -9543,7 +9543,7 @@
       WQ = WQ.then(async () => {
         let r;
         if (sku) { r = await capi("/wallet", { json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
-        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 10) / 10, reason: "app", key } });
+        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
         else r = await capi("/wallet", { json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
         const g = r && r.j && r.j.gems;
         if (r && r.status === 501) toast(CL() === "zh" ? "支付通道还在接入中，这次购买没有生效" : "Payments aren't connected yet — this purchase didn't go through");
