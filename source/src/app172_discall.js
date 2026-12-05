@@ -9574,3 +9574,29 @@
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
+
+/* ===== 2026-12-05 专业版「打开得有点慢，网络可能不太好」（pro277）=====
+   在老板电脑（Edge / Tabbit）上实测：点专业版后主线程一直正常（心跳每 0.5 秒都在），但编辑器页面本身迟迟下载不下来（框里 0 个元素），
+   服务器收到的诊断记录也晚 13～40 秒才到 —— 是网络被占满了：背后的主站页面还在同时下载、播放几十个预告视频（首页一屏就加载 40 个左右），
+   走 VPN / 网速一般时，编辑器的页面排在视频后面等。
+   ⇒ 打开专业版的那一刻，把背后主站所有视频停下并断开下载（腾出网络给编辑器），关掉专业版后再恢复。 */
+(function () {
+  "use strict";
+  const parked = [];
+  function park() {
+    document.querySelectorAll("video").forEach(v => {
+      if (v.closest("#prox") || v.__p277) return;
+      try { const src = v.getAttribute("src"); v.__p277 = { src, play: !v.paused }; v.pause(); if (src) { v.removeAttribute("src"); v.load(); } parked.push(v); } catch (_) {}
+    });
+  }
+  function unpark() {
+    while (parked.length) { const v = parked.pop(); const p = v.__p277; v.__p277 = null; try { if (p && p.src && !v.getAttribute("src")) v.setAttribute("src", p.src); if (p && p.play) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } } catch (_) {} }
+  }
+  let open = false;
+  new MutationObserver(() => {
+    const on = !!document.getElementById("prox");
+    if (on && !open) { open = true; park(); setTimeout(park, 1500); }
+    else if (!on && open) { open = false; unpark(); }
+  }).observe(document.body, { childList: true });
+  window.__p277 = () => ({ open, parked: parked.length });
+})();
