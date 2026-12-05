@@ -5064,6 +5064,10 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
   "use strict";
   const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   if (isMobileUA) return;
+  /* 2026-12-05 电脑上整站很卡（不只老板的电脑）：实测首页一秒只能画 3～24 帧。原因是首页每张作品卡的预告视频都在做 22 秒循环的缓慢放大动画（kb），
+     视频上面的文字卡又是毛玻璃（backdrop-filter 模糊），每一帧都要把视频重新放大再重新模糊一遍，电脑屏幕大、像素多就扛不住。
+     关掉这两样后同一页能到 56～61 帧。⇒ 电脑上：视频不做放大动画；文字卡改成不透明一点的深色底，不做实时模糊（文字和排版不变）。手机不受影响。 */
+  try { const pst = document.createElement("style"); pst.id = "perf195"; pst.textContent = ".fvid{animation:none!important;transform:none!important}.finfo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,18,30,.86)!important}"; document.head.appendChild(pst); } catch (_) {}
   const zh = () => (typeof CL === "function" ? CL() === "zh" : false);
   const T = (z, e) => (zh() ? z : e);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -5075,7 +5079,7 @@ html.pc195 #dev{width:468px!important;max-width:468px!important;height:calc(100v
 #pc-side,#pc-lib{display:none}
 html.pc195 #pc-side{display:flex;position:fixed;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:6px;padding:26px 18px;border-right:1px solid #ffffff14;background:#0b0a10;z-index:50;font-family:inherit}
 #pc-side .logo{font:800 26px/1 Georgia,serif;letter-spacing:.14em;color:#F1ECF3;margin:4px 10px 4px}
-#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5}
+#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5;background:none;padding:0;border-radius:0;font-weight:400;white-space:normal;overflow-wrap:anywhere}
 #pc-side button,#pc-side a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#CFC6D6;font-size:15px;padding:11px 12px;border-radius:12px;cursor:pointer;text-decoration:none}
 #pc-side button:hover,#pc-side a:hover{background:#ffffff0d;color:#fff}
 #pc-side button.on{background:linear-gradient(135deg,#F0B77E33,#EE6F9733);color:#fff}
