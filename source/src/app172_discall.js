@@ -8980,7 +8980,7 @@
   function shim274(C) {
     C = C || {}; var V = C.vars || {}, GV = C.gvars || {}, LS = C.ls || {}, MEM = {};
     function post(m) { try { parent.postMessage(m, "*"); } catch (e) {} }
-    var lastH = 0; function hh() { var b = document.body; if (!b) return; var r = 0; for (var i = 0; i < b.children.length; i++) { var el = b.children[i]; if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName)) continue; var q = el.getBoundingClientRect(); if (q.height) r = Math.max(r, q.bottom + (window.scrollY || 0)); } var h = Math.ceil(r + 8); if (Math.abs(h - lastH) < 3) return; lastH = h; post({ c274: "h", h: h }); }   /* card281：原来量的是整页高度——页面至少和框一样高，框一调高页面又跟着变高，状态栏一直往下长、来回跳 ⇒ 改成量内容本身的底边 */
+    var lastH = 0; function hh() { var b = document.body; if (!b) return; var r = 0; for (var i = 0; i < b.children.length; i++) { var el = b.children[i]; if (/^(SCRIPT|STYLE|LINK|META)$/.test(el.tagName)) continue; var q = el.getBoundingClientRect(); if (q.height) r = Math.max(r, q.bottom + (window.scrollY || 0)); } var h = Math.ceil(r + 14);   /* card283：框高跟内容一致，不再出现框内滚动条 */ if (Math.abs(h - lastH) < 3) return; lastH = h; post({ c274: "h", h: h }); }   /* card281：原来量的是整页高度——页面至少和框一样高，框一调高页面又跟着变高，状态栏一直往下长、来回跳 ⇒ 改成量内容本身的底边 */
     addEventListener("load", hh); setTimeout(hh, 300); setTimeout(hh, 1500); try { new ResizeObserver(hh).observe(document.documentElement); } catch (e) {}
     function clone(o) { try { return JSON.parse(JSON.stringify(o == null ? {} : o)); } catch (e) { return {}; } }
     function strip(o) { return o && typeof o === "object" && o.stat_data && typeof o.stat_data === "object" ? o.stat_data : o; }
@@ -9057,7 +9057,7 @@
     const J = JSON.stringify(ctx || {}).replace(/<\//g, "<\\/");
     const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; media-src data: https:; style-src \'unsafe-inline\'; font-src data:; script-src \'unsafe-inline\'; connect-src \'none\'">'
       + "<script>(" + shim274.toString() + ")(" + J + ");<\/script>"
-      + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
+      + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:hidden}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
     f.setAttribute("sandbox", "allow-scripts");   /* card274/277：只开脚本，不给同源 / 网络 / 跳转 / 表单 */ f.setAttribute("referrerpolicy", "no-referrer");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
