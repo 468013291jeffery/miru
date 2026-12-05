@@ -183,7 +183,8 @@ def _lazy36(text):
               'set:function(v){Object.defineProperty(w,key,{value:v,writable:true,configurable:true,enumerable:true})}})}\n'
               '(function(){var go=function(){if(window.PACK36_FULL)return;var s=document.createElement("script");s.src="content36_packs.js?v=' + rev + '";s.async=true;document.head.appendChild(s)};'
               'var later=function(){(window.requestIdleCallback||setTimeout)(go,{timeout:20000})};'
-              'if(document.readyState==="complete")setTimeout(later,8000);else addEventListener("load",function(){setTimeout(later,8000)})})();')
+              'var late=function(){if(document.getElementById("prox"))return setTimeout(late,60000);later()};/* 2026-12-05 content36_packs.js 约 5.8MB，开页 8 秒就预取会和页面抢网络（网速慢时专业版打不开）⇒ 推迟到 3 分钟后，专业版开着就再等 */'
+              'if(document.readyState==="complete")setTimeout(late,180000);else addEventListener("load",function(){setTimeout(late,180000)})})();')
     out = "\n".join(L)
     a = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel","pack"].forEach(k=>w[k]=p[k]);'
     b = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel"].forEach(k=>w[k]=p[k]);PK36lazy(w,"pack",()=>PK36()[p.id]);'
