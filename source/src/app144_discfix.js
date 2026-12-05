@@ -2910,7 +2910,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       ["Reddit", "https://www.reddit.com/submit?url=" + enc(url) + "&title=" + enc(title)],
     ];
     sheet('<h2>📣 ' + esc(T2("推广《", "Promote “") + title + T2("》", "”")) + '</h2>' +
-      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + me.gemsPerUsd + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + me.gemsPerUsd + " gems).")) + '</p>' +
+      '<p class="sm dim" style="margin-top:6px;line-height:1.6">' + esc(T2("通过你的链接进来的新用户，" + me.days + " 天内每次充值，你都能拿到充值金额的 " + pct + "%（按 $1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " 钻自动发到你的钱包）。", "New players who join through your link: for " + me.days + " days you get " + pct + "% of every top-up they make, paid in gems ($1 = " + (me.gemsPerUsd * (window.GX273 || 1)) + " gems).")) + '</p>' +
       '<div class="pr167s"><span><b>' + (w0.clicks || 0) + '</b>' + esc(T2("点击", "Clicks")) + '</span><span><b>' + (w0.users || 0) + '</b>' + esc(T2("新用户", "New players")) + '</span><span><b>' + usd(w0.cents) + '</b>' + esc(T2("带来充值", "Sales")) + '</span></div>' +
       '<div class="pr167l"><code>' + esc(url) + '</code><button class="btn btn-g btn-sm" data-pr167copy="1">' + esc(T2("复制", "Copy")) + '</button></div>' +
       '<div class="pr167q"><canvas id="pr167cv"></canvas></div>' +
