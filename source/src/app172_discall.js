@@ -7500,14 +7500,15 @@
         ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("平行世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
         ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
   ];
-  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
+  /* 2026-12-05 老板：电脑上点「二创」没反应 —— 格子以前按位置编号（第几个），「继续草稿」这一格有时有、有时没有，编号就错位，点「二创」实际执行的是别的格子。⇒ 改成按图标认格子。 */
+  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
   function render() {
     try {
       const host = document.querySelector(".cre172"); if (!host || host.querySelector(".cz261")) return;
       const d = document.createElement("div"); d.className = "cz261";
       d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
         + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
-        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
       host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
@@ -7524,7 +7525,7 @@
     if (t.closest("[data-cz261x]")) { e.preventDefault(); close(); return; }
     if ((x = t.closest("[data-cz261t]"))) {
       e.preventDefault(); e.stopPropagation();
-      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && z.tools[+i];
+      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && (z.tools.find(tt => tt[0] === i) || (/^\d+$/.test(i) ? z.tools[+i] : null));
       if (!it) return; const inPage = !!t.closest("#cz261p");
       if (inPage && !/我的角色卡|My cards/.test(it[1])) close();
       setTimeout(() => { try { it[2](); } catch (_) {} }, inPage ? 60 : 0);
