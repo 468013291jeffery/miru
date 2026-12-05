@@ -29078,8 +29078,12 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   let io = null;
   function wire() {
     const g = document.getElementById("pc-grid"); if (!g) return;
-    if (!io && "IntersectionObserver" in window) io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { try { v.pause(); } catch (_) {} } }), { root: document.getElementById("pc-lib"), threshold: 0.45 });
-    g.querySelectorAll("video[data-src]").forEach(v => { if (io) io.observe(v); });
+    /* 2026-12-05 老板电脑（Tabbit）创作页卡死：右边剧目墙一屏同时自动播 6 个以上预告视频，加上中间 App 的视频，Tabbit 的视频解码扛不住，整个浏览器卡住。
+       ⇒ 剧目墙只显示封面，鼠标移到哪张卡就只播那一张，移开就停并释放解码器。 */
+    if (g.__hov205) return; g.__hov205 = 1;
+    io = io || 1;
+    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
   }
   /* App 里的作品卡（发现页横排等）：PC 上鼠标移上去就播预告，移开停 */
   let hv = false;
@@ -29119,6 +29123,10 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   addEventListener("resize", () => { clearTimeout(apply._t); apply._t = setTimeout(apply, 200); });
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", () => setTimeout(apply, 300)); else setTimeout(apply, 300);
   window.__pc195 = () => ({ on: document.documentElement.classList.contains("pc195"), items: items().length });
+  /* 2026-12-05 电脑上同一时间最多播 2 个视频：新的开始播，就把最早开始的那个停掉（Tabbit 同时解码多路视频会整个卡死） */
+  const PLAYING = [];
+  document.addEventListener("play", e => { const v = e.target; if (!(v instanceof HTMLVideoElement)) return; const i = PLAYING.indexOf(v); if (i >= 0) PLAYING.splice(i, 1); PLAYING.push(v); while (PLAYING.length > 2) { const o = PLAYING.shift(); try { if (o !== v && !o.paused) o.pause(); } catch (_) {} } }, true);
+  document.addEventListener("pause", e => { const i = PLAYING.indexOf(e.target); if (i >= 0) PLAYING.splice(i, 1); }, true);
 })();
 
 /* ===== mod196 · 2026-11-26 日 / 韩 / 西语：读预先翻好的全文 =====
