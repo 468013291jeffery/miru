@@ -9,7 +9,19 @@ import './pro.css';
    在 MIRU 里打开时（创作中心 → 专业模式），AI 和钻石走主站同一个账户（parent.ask / parent.spend）；单独打开也能写、能检查、能导出。 */
 
 /* 2026-12-04 电脑上专业版改在新标签页打开（嵌在主站里时有的电脑会整页卡死）：新标签页里通过 window.opener 用主站的钻石 / AI / 曲库 */
-const P = (() => { try { const o = window.opener; if (o && o !== window && o.MIRU_BRIDGE) return o; return window.parent !== window && window.parent.MIRU_BRIDGE ? window.parent : null; } catch (_) { return null; } })();
+let P = (() => { try { const o = window.opener; if (o && o !== window && o.MIRU_BRIDGE) return o; return window.parent !== window && window.parent.MIRU_BRIDGE ? window.parent : null; } catch (_) { return null; } })();
+/* pro282 · 2026-12-06 老板：电脑上嵌在主站里打开专业版会卡死，单独打开链接就不卡。
+   ⇒ 电脑网页版改成在当前标签页直接打开专业版（不再嵌在主站里）；专业版自己在后台放一个看不见的主站页面（/?bridge282=1），
+     钻石、AI、曲库、发布照旧通过它走（和以前 window.parent / window.opener 是同一套接口）。 */
+let HIDDEN_BRIDGE = false;
+if (!P && window.parent === window && !window.opener) {
+  try {
+    const f = document.createElement('iframe'); f.src = '/?bridge282=1'; f.title = 'MIRU bridge'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none';
+    const add = () => document.body.appendChild(f); if (document.body) add(); else window.addEventListener('DOMContentLoaded', add);
+    const t0 = Date.now(); const iv = setInterval(() => { try { const w = f.contentWindow; if (w && w.MIRU_BRIDGE && w.S) { P = w; HIDDEN_BRIDGE = true; clearInterval(iv); window.dispatchEvent(new Event('pro282bridge')); } } catch (_) {} if (Date.now() - t0 > 90000) clearInterval(iv); }, 400);
+  } catch (_) {}
+}
 const KEY = 'miru_pro_v1';
 const LN = { zh: '中文', en: 'English', ja: '日本語', ko: '한국어', es: 'Español' };
 const NAMES = { en: 'English (American)', ja: 'Japanese', ko: 'Korean', es: 'Spanish (Latin American)', zh: 'Simplified Chinese' };
@@ -78,7 +90,7 @@ function List({ db, setDb, open }) {
   const importMd = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const s = parseScript(t); /* imp221：没有 ⟦CHAR⟧ / CHAPTER 标记的普通剧本，用主站的人物识别和分章补上 */ try { const P = window.parent; if (!s.cast.length && P && P.MIRU_CAST221) s.cast = P.MIRU_CAST221(t).map(c => ({ ...c, key: '' })); if (!s.chapters.length && P && P.MIRU_CH221) s.chapters = P.MIRU_CH221(t); } catch (_) {} const p = blank(); p.title = s.title || f.name.replace(/\.\w+$/, ''); p.orient = s.orient || 'bg'; if (s.cast.length) p.cast = s.cast.map((c, i) => ({ ...blank().cast[0], ...c, key: 'c' + (i + 1) })); if (s.chapters.length) p.chapters = s.chapters; add(p); toast('已导入 ' + s.chapters.length + ' 章'); }); e.target.value = ''; };
   return (
     <div className="pro">
-      <header className="phead"><div><span className="eyebrow">MIRU Studio Pro</span><h1>官方标准剧本编辑器</h1><p className="dim">和 MIRU 官方剧同一套剧本写法、同一套发布审查：背景、插图、视频、来电、条件分支、小游戏、多语言版本都能写。</p></div>{P && <button className="pbtn ghost" onClick={() => P.closeStudioPro && P.closeStudioPro()}>✕ 关闭</button>}</header>
+      <header className="phead"><div><span className="eyebrow">MIRU Studio Pro</span><h1>官方标准剧本编辑器</h1><p className="dim">和 MIRU 官方剧同一套剧本写法、同一套发布审查：背景、插图、视频、来电、条件分支、小游戏、多语言版本都能写。</p></div>{(P || window.parent === window) && <button className="pbtn ghost" onClick={() => { if (HIDDEN_BRIDGE || !P) { location.href = '/'; return; } P.closeStudioPro && P.closeStudioPro(); }}>✕ 关闭</button>}</header>
       <div className="prow pwr">
         <button className="pbtn primary" onClick={() => add(blank())}>＋ 新建剧本</button>
         <button className="pbtn" onClick={fromGuide}>⇪ 从 AI 引导创作带入</button>
