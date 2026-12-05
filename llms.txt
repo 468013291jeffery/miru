@@ -367,3 +367,17 @@
 - [Sir Edward Sterling](https://miru.plus/characters/sir-edward-sterling-two-suns.html):  — in TWO SUNS
 - [Marcus Vale](https://miru.plus/characters/marcus-vale-two-suns.html):  — in TWO SUNS
 - [Lila Reed](https://miru.plus/characters/lila-reed-two-suns.html):  — in TWO SUNS
+
+## Features
+
+MIRU — Create Any World. Live Any Life. AI roleplay, interactive stories, games and simulators in one place.
+
+- [AI Roleplay](https://miru.plus/ai-roleplay.html): Free AI roleplay in your browser: step into fantasy, romance, mystery and anime-style worlds, talk to AI characters in your own words and change how the story ends.
+- [AI Character Chat](https://miru.plus/ai-character-chat.html): Chat with AI characters from interactive stories and community character cards. They remember your choices, keep their personality and react to what you do. Free at miru.plus.
+- [AI Simulator](https://miru.plus/ai-simulator.html): Play AI simulators where stats, relationships and events react to every move — or build your own simulator with no code: world, stats, characters, events and an opening profile.
+- [AI Game Maker](https://miru.plus/ai-game-maker.html): Describe a game idea and let AI design the rules and the interface, then play it and publish it. A no-code AI game maker for story games, RPGs and interactive fiction. Free to start.
+- [AI Interactive Stories](https://miru.plus/ai-interactive-stories.html): Interactive stories with chapters, choices and multiple endings, where you talk to the characters in your own words. Romance, fantasy, mystery, BL and GL. Free in your browser.
+- [AI World Builder](https://miru.plus/ai-world-builder.html): Build a world with AI: write a world book of lore, characters, places and rules, import it into any story, or enter your world and live in it. Free on MIRU.
+- [AI Dating Simulator](https://miru.plus/ai-dating-simulator.html): An AI dating simulator where every love interest has a story: mafia heirs, vampires, idols, princes and more. Talk freely, build affection and choose your ending. Free to play.
+- [AI Otome Game](https://miru.plus/ai-otome-game.html): Play AI otome games with multiple love interests, routes and endings — and talk to them in your own words. Or create your own otome game with no code. Free on MIRU.
+- [AI Visual Novel Maker](https://miru.plus/ai-visual-novel-maker.html): Create a visual novel with AI help: backgrounds, illustrations, videos, phone calls, conditional branches, mini-games and five languages. Publish to MIRU and let people play.
