@@ -1,6 +1,9 @@
 # MIRU iOS
 海外首发保留剧情、社区、AI、邮箱/Apple/Google 登录和钻石内购；首版无广告、无订阅。Bundle com.miru.plus.app，Team H79A5X8935，Apple ID 6834383803，最低 iOS 15。
 
+## 当前审核候选
+Build 12：`Archives/MIRU-Build12-Review.xcarchive`，`Archives/MIRU-Build12-Export/App.ipa`（约133MB）。补充新版个人页推广入口的iOS隐藏与点击拦截；原有网页功能保留。候选包签名、隐私/无广告及入口回归检查通过。Build11已由Apple接收并开始处理；Build12上传状态以 `../docs/ios-remediation/build12-review-artifact.json` 为准。尚未提交正式审核，真实Sandbox交易与授权凭证仍待完成。
+
 ## 最新真机测试版本
 Build 11 已签名归档、分发导出并覆盖安装 iPhone12：`Archives/MIRU-Build11-StoreLoading.xcarchive`，`Archives/MIRU-Build11-Export/App.ipa`（133,025,692 字节）。用于区分 MIRU 服务器与 App Store 商品查询超时，保留 b11 媒体及原支付规则。最新用户反馈为 MIRU 服务器超时，Sandbox 交易尚未验收，未上传 Apple。旧候选记录如下。
 

@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-12-05T10:25:00.664568+00:00",
+  "build": 12,
+  "bundleId": "com.miru.plus.app",
+  "ipaBytes": 133025695,
+  "ipaMB": 133.03,
+  "ipaSHA256": "59017ebe6ba1be21a737f986be8b0888debf555f76c74f617b69396b55e0c6db",
+  "remoteMediaVersion": "b11",
+  "remoteMediaCount": 6880,
+  "privacyAndNoAdsArtifactChecks": "passed",
+  "signatureIntegrity": "passed",
+  "latestProfilePromotionIOSGuard": "passed; native-only; website preserved",
+  "appStoreUploaded": false,
+  "appStoreReviewSubmitted": false,
+  "sandboxTransactionVerified": false,
+  "audioRightsEvidenceVerified": false
+}
