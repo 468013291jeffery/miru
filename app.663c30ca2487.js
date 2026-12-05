@@ -41301,7 +41301,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const d = document.createElement("div"); d.className = "cz261";
       d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
         + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
-        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+        + '<div class="hi">' + T("常用工具", "Shortcuts") + '</div><div class="qk">' + /* 2026-12-06 老板：下面的格子和上面三个大分区重复 ⇒ 去掉和分区本身重复的「模拟器 / 做角色卡」，二创、定制故事在「互动剧」里；只留 8 个常用工具，两行排满 */ [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "▦"], ["sim", "🎮"], ["sim", "📖"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
       host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
@@ -42303,9 +42303,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try {
         sheet('<div class="stack" style="gap:10px"><h3 style="margin:0">💎 ' + (n || "") + ' · ' + T("选择付款方式", "Choose how to pay") + '</h3>'
           + '<button class="btn btn-p btn-block" data-np250="card" data-sku="' + sku + '">💳 ' + T("银行卡 / 钱包", "Card / wallet") + '</button>'
-          + '<button class="btn btn-g btn-block" data-np250="crypto" data-sku="' + sku + '">🪙 ' + T("加密货币（USDT、BTC、ETH 等）", "Crypto (USDT, BTC, ETH…)") + '</button>'
-          + tipHTML(10.69, sku)
-          + '<p class="faint" style="margin:0;font-size:12px;line-height:1.6">' + T("加密货币付款确认后自动到账，一般几分钟；请按付款页显示的金额和网络转账。", "Crypto top-ups arrive automatically after confirmation, usually within minutes.") + "</p></div>");
+          + "</div>");   /* 2026-12-06 老板：加密货币暂时隐藏（按钮、提示都不显示；要恢复就把这三行加回来） */
         minTrc().then(m => { const el = document.querySelector("[data-np250tip]"); if (el) el.outerHTML = tipHTML(m, sku); });
       } catch (_) { crypto(sku); }
     };
@@ -42643,7 +42641,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   /* 付款方式弹窗里插入「支付宝」 */
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = "🅰️ " + T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const card = document.querySelector('.sheet [data-np250="card"]'); if (!card || card.parentElement.querySelector("[data-ap268]") || !allowed() || !(await enabled())) return; if (card.parentElement.querySelector("[data-ap268]")) return; const b = document.createElement("button"); b.className = "btn btn-g btn-block"; b.setAttribute("data-ap268", "1"); b.innerHTML = T("支付宝（在支付宝里选钻石套餐）", "Alipay (pick a pack in Alipay)"); b.style.cssText = "background:#1677ff;color:#fff;border-color:#1677ff"; card.parentElement.insertBefore(b, card.nextSibling); }, 60); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.addEventListener("click", e => { const t = e.target; if (t && t.closest && t.closest("[data-ap268]")) { e.preventDefault(); e.stopPropagation(); try { closeSheet(); } catch (_) {} pay(); } }, true);
   try { const t = Number(sessionStorage.getItem("ap268_pending") || 0); if (t && Date.now() - t < 30 * 60e3 && !/[?&]ap=done/.test(location.search)) setTimeout(() => { syncOnce().then(ok => { if (ok) { try { sessionStorage.removeItem("ap268_pending"); } catch (_) {} } else watch(); }); }, 2500); } catch (_) {}
   try { if (/[?&]ap=done/.test(location.search)) { history.replaceState(null, "", location.pathname + location.hash); setTimeout(() => { syncOnce().then(ok => { if (!ok) watch(); }); }, 1500); } } catch (_) {}
