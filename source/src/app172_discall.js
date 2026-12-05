@@ -9076,8 +9076,9 @@
       const out = [];
       ids.forEach((id, i) => {
         const c = ch(id), k = K(c), head = i === 0 ? LIM.head : 3000;
+        if (k.sim) out.push("SIMULATOR CARD — \"" + c.n + "\" is a simulator / game master, NOT one fixed character. Act as the system and narrator: let the player set their own identity (if they have not yet, briefly ask who they want to be), then generate NPCs, places, events and drama on the fly strictly within the creator's rules below. Give every NPC a name, a short look and a consistent personality, keep track of them, and voice them in dialogue. Every character is an adult (18+). Never present yourself as a single fixed persona.");
         if (k.persona) {
-          let s = "FULL CHARACTER CARD for " + c.n + " (written by the creator — authoritative; stay true to every detail, never recite it, {{user}} means the player):\n" + k.persona.slice(0, head);
+          let s = (k.sim ? "SIMULATOR RULES for " : "FULL CHARACTER CARD for ") + c.n + " (written by the creator — authoritative; stay true to every detail, never recite it, {{user}} means the player):\n" + k.persona.slice(0, head);
           if (k.persona.length > head) {
             const parts = tailChunks(k.persona.slice(head)).map(t => [score(t, hay), t]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 3);
             if (parts.length) s += "\n[More details from the card that are relevant right now:]\n" + parts.map(x => x[1]).join("\n…\n");
@@ -9163,7 +9164,7 @@
       const key = key270(th, v, p, box);
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
-      const open = p.dataset.open !== "0";
+      let open = p.dataset.open ? p.dataset.open !== "0" : true; if (!p.dataset.open) { try { open = localStorage.getItem("miru_p270open") !== "0"; } catch (_) {} p.dataset.open = open ? "1" : "0"; }   /* card280：状态栏折叠状态记住（下次也折叠） */
       p.style.cssText = html ? "margin:6px 0;padding:0;background:none;border:0" : "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* card276 · 李逵：作者自己做的状态栏外面不要再套我们的框 */   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
@@ -9187,7 +9188,7 @@
   }
   document.addEventListener("click", e => {
     const t = e.target; if (!t || !t.closest) return;
-    if (t.closest("[data-p270t]")) { const p = document.getElementById("p270"); if (p) { p.dataset.open = p.dataset.open === "0" ? "1" : "0"; pinKey = ""; pin(); } return; }
+    if (t.closest("[data-p270t]")) { const p = document.getElementById("p270"); if (p) { p.dataset.open = p.dataset.open === "0" ? "1" : "0"; try { localStorage.setItem("miru_p270open", p.dataset.open); } catch (_) {} pinKey = ""; pin(); } return; }
     if (t.closest("[data-p270v]")) { varSheet(); return; }
   }, true);
 
@@ -9230,7 +9231,7 @@
       examples: k ? (k.examples || c.examples || "") : "",
       lore: (w ? ((w.pack && w.pack.lore) || w.lore || []) : []).map(e => ({ keys: (e.keys || []).slice(), txt: e.txt || "", always: !!e.always })),
       mvu: k ? JSON.stringify(k.mvu.init || {}, null, 2) : "{}", rules: k ? (k.mvu.rules || "") : "",
-      html: k ? k.html : "", regex: k ? JSON.stringify(k.regex || [], null, 2) : "[]", tab: "ed"
+      html: k ? k.html : "", regex: k ? JSON.stringify(k.regex || [], null, 2) : "[]", tab: "ed", sim: !!(k && k.sim)
     };
   }
   function estimate(D) {
@@ -9251,6 +9252,8 @@
       + '<div class="wrap" data-tab="' + D.tab + '"><div class="ed">'
       + '<div class="cost" id="c270cost"></div>'
       /* ① 基本 */
+      /* card280 · 会议纪要：模拟器不强制写固定人物 —— 选「模拟器」后，名字写模拟器的名字，人设里只写世界和生成规则（随机 NPC、事件、边界），AI 当系统 / 主持人，玩家开局自设身份 */
+      + '<div class="sec"><h4>' + T("卡片类型", "Card type") + '</h4><div class="chips"><button data-c280sim="0" class="' + (D.sim ? "" : "on") + '">🧑 ' + T("角色卡（固定人物）", "Character (a fixed person)") + '</button><button data-c280sim="1" class="' + (D.sim ? "on" : "") + '">🎲 ' + T("模拟器（不固定人物，按规则随机生成）", "Simulator (no fixed character)") + "</button></div>" + (D.sim ? '<p class="cnt">' + T("名字填模拟器的名字（例如「人生模拟器」）；下面「背景 / 人设」里写世界观和生成规则：随机 NPC 的范围（年龄必须 18 岁以上、外貌、性格）、会发生哪些事件、哪些不能出现。玩家开局自己设定身份，AI 当系统和主持人按你的规则生成。", "Name = simulator name. In the persona box describe the world and generation rules; the player sets their own identity.") + "</p>" : "") + "</div>"
       + '<div class="sec"><h4>① ' + T("基本信息", "Basics") + '</h4><div class="row"><button class="av" data-c270av="1" style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '">' + (D.av ? "" : "＋ " + T("头像", "Avatar")) + '</button><div class="grow" style="display:flex;flex-direction:column;gap:8px">'
       + '<input data-k="n" maxlength="40" placeholder="' + E(T("名字", "Name")) + '" value="' + E(D.n) + '"><div class="row"><div class="chips">' + [["m", T("男性", "Male")], ["f", T("女性", "Female")], ["x", T("非二元", "Non-binary")]].map(([k, l]) => '<button data-c270g="' + k + '" class="' + (D.g === k ? "on" : "") + '">' + l + "</button>").join("") + '</div><input data-k="age" type="number" min="18" max="999" style="width:90px" value="' + E(D.age) + '" placeholder="' + E(T("年龄", "Age")) + '"></div></div></div>'
       + '<div><input data-k="tagline" maxlength="' + LIM.tagline + '" placeholder="' + E(T("标语：一句话卖点，显示在卡片上", "Tagline: one-line pitch shown on the card")) + '" value="' + E(D.tagline) + '"></div>'
@@ -9372,6 +9375,7 @@
       if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} closeSheet(); } return; }
       if ((x = t.closest("[data-c270tab]"))) { ED.tab = x.dataset.c270tab; render(); return; }
       if ((x = t.closest("[data-c270g]"))) { ED.g = x.dataset.c270g; render(); return; }
+      if ((x = t.closest("[data-c280sim]"))) { ED.sim = x.dataset.c280sim === "1"; render(); return; }
       if ((x = t.closest("[data-c270tag]"))) { const v = x.dataset.c270tag; const i = ED.tags.indexOf(v); if (i >= 0) ED.tags.splice(i, 1); else if (ED.tags.length < LIM.tags) ED.tags.push(v); else toastX(T("最多 " + LIM.tags + " 个标签", "Max " + LIM.tags + " tags")); render(); return; }
       if (t.closest("[data-c270oadd]")) { ED.openings.push(""); render(); return; }
       if ((x = t.closest("[data-c270odel]"))) { ED.openings.splice(+x.dataset.c270odel, 1); pvIdx = 0; render(); return; }
@@ -9533,7 +9537,7 @@
     c.n = D.n.trim(); c.age = age; c.g = D.g === "f" ? "f" : "m"; if (D.g === "x") c.nb270 = 1; else delete c.nb270;
     const k = K(c);
     k.persona = D.persona; k.examples = D.examples.slice(0, LIM.examples); k.tagline = D.tagline.slice(0, LIM.tagline); k.tags = D.tags.slice(0, LIM.tags);
-    k.openings = D.openings.map(s => String(s).slice(0, LIM.opening)).filter(s => s.trim()); k.mvu = { init: mv, rules: D.rules.slice(0, 3000) }; k.regex = rx.slice(0, 50); k.html = D.html.slice(0, LIM.html);
+    k.openings = D.openings.map(s => String(s).slice(0, LIM.opening)).filter(s => s.trim()); k.mvu = { init: mv, rules: D.rules.slice(0, 3000) }; k.regex = rx.slice(0, 50); k.html = D.html.slice(0, LIM.html); k.sim = !!D.sim;
     c.examples = k.examples; c.role = bi(k.tagline); c.looks = bi(D.persona.slice(0, 600)); c.vibe = bi(D.persona.slice(0, 600));
     const op = k.openings[0] || ""; c.solo = bi(op); c.pitch = bi("“" + op.replace(/\*[^*]*\*/g, "").trim().slice(0, 80) + "”");
     const w = wd(c.w); if (w) { w.lore = D.lore.filter(e => e.txt.trim() && (e.keys.length || e.always)).slice(0, LIM.entries).map(e => ({ keys: e.keys, txt: e.txt.slice(0, LIM.entry), only: [], always: !!e.always })); w.tags = k.tags.slice(0, 6); w.hook = bi(k.tagline); w.title = bi(c.n); }
@@ -9738,4 +9742,56 @@
     else if (!on && open) { open = false; unpark(); }
   }).observe(document.body, { childList: true });
   window.__p277 = () => ({ open, parked: parked.length });
+})();
+/* ===== card280 · 2026-12-06 会议纪要（李逵）：长期记忆池 —— 导出 / 导入关系记忆，换个新档接着玩 =====
+   「他记得的事」页面底部加两个按钮：
+   · 📦 导出记忆：把这个存档的记忆（结构化记忆、到目前为止的摘要、好感度、变量）存成一个 .json 文件，也会复制到剪贴板；
+   · 📥 导入记忆：选一个导出的文件（或粘贴内容），合并进当前存档（重复的不会重复记；好感度取较高的；已有的摘要后面接上导入的前情）。
+   只动当前这个存档，不会改别的存档，也不会上传到别处。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => (Z() ? a : b);
+  const say = m => { try { toast(m); } catch (_) {} };
+  function pack(th) {
+    const c = typeof ch === "function" && typeof mainOf === "function" ? ch(mainOf(th)) : null;
+    return { miru_memory: 1, v: 1, at: new Date().toISOString(), title: th.title || "", char: c ? c.n : "", cast: (th.cast || []).map(id => { const x = ch(id); return { id, n: x ? x.n : "" }; }),
+      mem2: (th.mem2 || []).filter(x => x && !x.del).map(x => ({ t: x.t, type: x.type, imp: x.imp, pin: x.pin || undefined, hush: x.hush || undefined, at: x.at })),
+      mem: (th.mem || []).slice(-200), sum: th.sum && th.sum.t ? th.sum.t : "", love: th.love || {}, vars: th.mvu270 || null };
+  }
+  function exportMem() {
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    const data = pack(th), txt = JSON.stringify(data, null, 2);
+    try { navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); } catch (_) {}
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = "miru-memory-" + String(data.char || data.title || "save").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 30) + "-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); } catch (_) {}
+    say(T("📦 已导出 " + data.mem2.length + " 条记忆（文件已下载，也复制到了剪贴板）", "📦 Exported " + data.mem2.length + " memories (downloaded + copied)"));
+  }
+  function importText(txt) {
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    let d = null; try { d = JSON.parse(String(txt || "").trim()); } catch (_) {}
+    if (!d || !d.miru_memory) return say(T("看不懂这个文件：请选从「导出记忆」得到的 .json", "Not a MIRU memory file"));
+    let n = 0;
+    (d.mem2 || []).slice(0, 400).forEach(x => { if (!x || !x.t) return; const r = typeof m2add === "function" ? m2add(th, { t: String(x.t), type: x.type, imp: x.imp, src: "import" }) : null; if (r) { if (x.pin) r.pin = true; if (x.hush) r.hush = true; n++; } });
+    if (Array.isArray(d.mem)) { th.mem = th.mem || []; d.mem.forEach(s => { if (typeof s === "string" && !th.mem.includes(s)) th.mem.push(s); }); th.mem = th.mem.slice(-300); }
+    if (d.sum) { const old = th.sum && th.sum.t ? th.sum.t : ""; th.sum = Object.assign({}, th.sum || {}, { t: (old ? old + "\n\n" : "") + T("【导入的前情】", "[Imported backstory] ") + String(d.sum).slice(0, 4000), at: Date.now() }); }
+    if (d.love && typeof d.love === "object") { th.love = th.love || {}; const byName = {}; (d.cast || []).forEach(x => { if (x && x.n) byName[x.n] = x.id; });
+      (th.cast || []).forEach(id => { const c = ch(id); const src = d.love[id] != null ? d.love[id] : (c && byName[c.n] != null ? d.love[byName[c.n]] : null); if (typeof src === "number") th.love[id] = Math.max(th.love[id] || 0, src); }); }
+    if (d.vars && typeof d.vars === "object" && !th.mvu270) th.mvu270 = d.vars;
+    try { save(); } catch (_) {}
+    say(T("📥 已导入 " + n + " 条记忆，他会接着记得这些事", "📥 Imported " + n + " memories"));
+    try { if (typeof m2Sheet === "function") m2Sheet(); } catch (_) {}
+  }
+  function importMem() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json,text/plain";
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; if (f.size > 3e6) return say(T("文件太大", "File too large")); f.text().then(importText); };
+    inp.click();
+  }
+  document.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-m280x]")) { e.preventDefault(); e.stopPropagation(); exportMem(); return; }
+    if (t.closest("[data-m280i]")) { e.preventDefault(); e.stopPropagation(); importMem(); return; }
+  }, true);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { const s = document.querySelector(".m2s"); if (s && !s.querySelector("[data-m280x]")) s.insertAdjacentHTML("beforeend", '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" style="flex:1" data-m280x="1">📦 ' + T("导出记忆", "Export memory") + '</button><button class="btn btn-g" style="flex:1" data-m280i="1">📥 ' + T("导入记忆", "Import memory") + '</button></div><p class="xs faint" style="margin:6px 2px 0">' + T("聊崩了想重开？先导出，新开一局后再导入，他会记得你们之间发生过的事。", "Starting over? Export here, then import into the new save.") + "</p>"); } catch (_) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MEM280 = { pack, importText };
 })();
