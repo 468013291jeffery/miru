@@ -28997,6 +28997,10 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
   "use strict";
   const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|Silk|Kindle|Opera Mini/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
   if (isMobileUA) return;
+  /* 2026-12-05 电脑上整站很卡（不只老板的电脑）：实测首页一秒只能画 3～24 帧。原因是首页每张作品卡的预告视频都在做 22 秒循环的缓慢放大动画（kb），
+     视频上面的文字卡又是毛玻璃（backdrop-filter 模糊），每一帧都要把视频重新放大再重新模糊一遍，电脑屏幕大、像素多就扛不住。
+     关掉这两样后同一页能到 56～61 帧。⇒ 电脑上：视频不做放大动画；文字卡改成不透明一点的深色底，不做实时模糊（文字和排版不变）。手机不受影响。 */
+  try { const pst = document.createElement("style"); pst.id = "perf195"; pst.textContent = ".fvid{animation:none!important;transform:none!important}.finfo{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(22,18,30,.86)!important}"; document.head.appendChild(pst); } catch (_) {}
   const zh = () => (typeof CL === "function" ? CL() === "zh" : false);
   const T = (z, e) => (zh() ? z : e);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -29008,7 +29012,7 @@ html.pc195 #dev{width:468px!important;max-width:468px!important;height:calc(100v
 #pc-side,#pc-lib{display:none}
 html.pc195 #pc-side{display:flex;position:fixed;left:0;top:0;bottom:0;width:248px;flex-direction:column;gap:6px;padding:26px 18px;border-right:1px solid #ffffff14;background:#0b0a10;z-index:50;font-family:inherit}
 #pc-side .logo{font:800 26px/1 Georgia,serif;letter-spacing:.14em;color:#F1ECF3;margin:4px 10px 4px}
-#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5}
+#pc-side .tag{color:#AAA1B0;font-size:12.5px;margin:0 10px 18px;line-height:1.5;background:none;padding:0;border-radius:0;font-weight:400;white-space:normal;overflow-wrap:anywhere}
 #pc-side button,#pc-side a{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:#CFC6D6;font-size:15px;padding:11px 12px;border-radius:12px;cursor:pointer;text-decoration:none}
 #pc-side button:hover,#pc-side a:hover{background:#ffffff0d;color:#fff}
 #pc-side button.on{background:linear-gradient(135deg,#F0B77E33,#EE6F9733);color:#fff}
@@ -29025,6 +29029,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
 #pc-lib .card{background:#16141C;border:1px solid #2A2531;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 #pc-lib .card:hover{transform:translateY(-3px);border-color:#F0B77E88}
 #pc-lib .card video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
+#pc-lib .vb277{position:relative;display:block}#pc-lib .vb277 video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .2s;background:transparent}#pc-lib .vb277 video.on{opacity:1}
 #pc-lib .card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
 #pc-lib .card b{display:block;font-size:15px;padding:10px 12px 0;line-height:1.35}
 #pc-lib .card small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#AAA1B0;font-size:12.5px;line-height:1.5;padding:6px 12px 14px}
@@ -29050,7 +29055,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   function gridHTML() {
     const L2 = items();
     if (!L2.length) return '<div class="empty">' + esc(T("没有找到作品", "No stories found")) + '</div>';
-    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<video muted loop playsinline preload="none"' + (x.img ? ' poster="' + esc(x.img) + '"' : '') + ' data-src="' + esc(x.vid) + '"></video>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
+    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<span class="vb277">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 6 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<video muted loop playsinline preload="none" data-src="' + esc(x.vid) + '"></video></span>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
   }
   function libHTML() {
     return '<h2>' + esc(T("全部剧目", "All stories")) + '</h2><p class="sub">' + esc(T("选一部开始：你说的话和做的选择都会改变结局。", "Pick a story — what you say and choose changes the ending.")) + '</p>' +
@@ -29084,8 +29089,10 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
        ⇒ 剧目墙只显示封面，鼠标移到哪张卡就只播那一张，移开就停并释放解码器。 */
     if (g.__hov205) return; g.__hov205 = 1;
     io = io || 1;
-    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
-    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
+    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; v.onplaying = () => { if (v.__on) v.classList.add("on"); }; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; v.classList.remove("on"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
+    /* 2026-12-05 剧目墙以前给每张卡的视频都直接挂封面（poster），封面图每张 2～3 MB、poster 不能懒加载 ⇒ 一打开电脑版就同时下载 50 多张、上百 MB，
+       网络和浏览器磁盘缓存被占满，整个浏览器发卡、专业版的页面也下载不下来。现在封面改成普通图片懒加载（滚到附近才下载），视频只在鼠标移上去时才加载。 */
   }
   /* App 里的作品卡（发现页横排等）：PC 上鼠标移上去就播预告，移开停 */
   let hv = false;
@@ -29115,6 +29122,15 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     lib.addEventListener("input", e => { if (e.target.id === "pc-q") { q = e.target.value; const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); } } });
     lib.addEventListener("click", e => { const c = e.target.closest("[data-pcf]"); if (c) { filter = c.dataset.pcf; lib.innerHTML = libHTML(); wire(); } });
     document.addEventListener("click", () => setTimeout(syncNav, 60));
+    /* 2026-12-05 老板：无痕窗口（新用户）点左边「发现 / 创作」中间整块变空、没反应 —— 新手引导（起名字 + 满 18 岁确认）还没走完时切页，引导页被盖掉、页面空着。
+       ⇒ 引导没走完时，左边导航先不切页，提示先完成中间的设置。 */
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("#pc-side [data-pcnav]"); if (!b) return;
+      let done = true; try { done = !!S.ob; } catch (_) {}
+      if (done || !document.querySelector("#s-ob")) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      try { toast(T("先在中间完成设置（起个名字、确认满 18 岁），再去别的页面", "Finish the quick setup in the middle first (your name + 18+ check)")); } catch (_) {}
+    }, true);
     let lang = null; setInterval(() => { try { const l = typeof CL === "function" ? CL() : ""; if (l !== lang) { lang = l; side.innerHTML = sideHTML(); lib.innerHTML = libHTML(); wire(); syncNav(); } } catch (_) {} }, 1500);
   }
   function apply() {
@@ -41269,14 +41285,15 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         ["📖", T("世界书", "World books"), () => clickSel(".cre172 [data-lb256home]")], ["🌍", T("平行世界", "Group world"), () => clickSel('.cre172 [data-cre="group"]')],
         ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] }
   ];
-  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + i + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
+  /* 2026-12-05 老板：电脑上点「二创」没反应 —— 格子以前按位置编号（第几个），「继续草稿」这一格有时有、有时没有，编号就错位，点「二创」实际执行的是别的格子。⇒ 改成按图标认格子。 */
+  function tiles(z) { return z.tools.map((x, i) => '<button class="tl" data-cz261t="' + z.k + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>").join(""); }
   function render() {
     try {
       const host = document.querySelector(".cre172"); if (!host || host.querySelector(".cz261")) return;
       const d = document.createElement("div"); d.className = "cz261";
       d.innerHTML = '<div class="hi">' + T("今天想创作什么？", "What will you make today?") + "</div>"
         + '<div class="zs">' + ZONES().map(z => '<button class="z" data-cz261="' + z.k + '" style="background:' + z.bg + '"><span class="gl big">' + z.ic + "</span><b>" + E(z.t) + "</b><small>" + E(z.d) + "</small></button>").join("") + "</div>"
-        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + ii + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
+        + '<div class="qk">' + [["story", "🧭"], ["story", "⚡"], ["story", "🛠"], ["story", "⑂"], ["sim", "🎲"], ["sim", "🎮"], ["sim", "📖"], ["char", "🧬"], ["story", "💭"], ["story", "▦"], ["char", "📸"], ["sim", "🌍"]].map(([zk, ic]) => { const z = ZONES().find(a => a.k === zk); const ii = z.tools.findIndex(t => t[0] === ic); const x = z.tools[ii]; return x ? '<button class="tl" data-cz261t="' + zk + "|" + E(x[0]) + '"><span class="gl">' + x[0] + "</span><b>" + E(x[1]) + "</b></button>" : ""; }).join("") + "</div>";
       host.insertBefore(d, host.firstChild);
     } catch (_) {}
   }
@@ -41293,7 +41310,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (t.closest("[data-cz261x]")) { e.preventDefault(); close(); return; }
     if ((x = t.closest("[data-cz261t]"))) {
       e.preventDefault(); e.stopPropagation();
-      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && z.tools[+i];
+      const [zk, i] = x.dataset.cz261t.split("|"); const z = ZONES().find(a => a.k === zk), it = z && (z.tools.find(tt => tt[0] === i) || (/^\d+$/.test(i) ? z.tools[+i] : null));
       if (!it) return; const inPage = !!t.closest("#cz261p");
       if (inPage && !/我的角色卡|My cards/.test(it[1])) close();
       setTimeout(() => { try { it[2](); } catch (_) {} }, inPage ? 60 : 0);
@@ -43342,6 +43359,32 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+/* ===== 2026-12-05 专业版「打开得有点慢，网络可能不太好」（pro277）=====
+   在老板电脑（Edge / Tabbit）上实测：点专业版后主线程一直正常（心跳每 0.5 秒都在），但编辑器页面本身迟迟下载不下来（框里 0 个元素），
+   服务器收到的诊断记录也晚 13～40 秒才到 —— 是网络被占满了：背后的主站页面还在同时下载、播放几十个预告视频（首页一屏就加载 40 个左右），
+   走 VPN / 网速一般时，编辑器的页面排在视频后面等。
+   ⇒ 打开专业版的那一刻，把背后主站所有视频停下并断开下载（腾出网络给编辑器），关掉专业版后再恢复。 */
+(function () {
+  "use strict";
+  const parked = [];
+  function park() {
+    document.querySelectorAll("video").forEach(v => {
+      if (v.closest("#prox") || v.__p277) return;
+      try { const src = v.getAttribute("src"); v.__p277 = { src, play: !v.paused }; v.pause(); if (src) { v.removeAttribute("src"); v.load(); } parked.push(v); } catch (_) {}
+    });
+  }
+  function unpark() {
+    while (parked.length) { const v = parked.pop(); const p = v.__p277; v.__p277 = null; try { if (p && p.src && !v.getAttribute("src")) v.setAttribute("src", p.src); if (p && p.play) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } } catch (_) {} }
+  }
+  let open = false;
+  new MutationObserver(() => {
+    const on = !!document.getElementById("prox");
+    if (on && !open) { open = true; park(); setTimeout(park, 1500); }
+    else if (!on && open) { open = false; unpark(); }
+  }).observe(document.body, { childList: true });
+  window.__p277 = () => ({ open, parked: parked.length });
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
