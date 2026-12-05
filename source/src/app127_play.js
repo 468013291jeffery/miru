@@ -13,6 +13,14 @@
   try {
     const q = new URLSearchParams(location.search);
     if (q.get("src") === "twa" || String(document.referrer || "").indexOf("android-app://") === 0) localStorage.setItem("miru_twa", "1");
+    /* 2026-12-05 老板手机网页版点钻石包却跳 Google Play：TWA 和手机 Chrome 共用同一份 localStorage，
+       在 App 里打开过一次，浏览器里的网页就一直被当成 App。⇒「在 App 里」只看这一次打开：
+       启动网址带 src=twa / av= / st=、来源是 android-app://、或者是 App 窗口（standalone / WebView）才算；
+       普通浏览器标签页把旧标记清掉，充值走网页版（Stripe 等）。 */
+    const launch = q.get("src") === "twa" || q.has("av") || q.has("st") || String(document.referrer || "").indexOf("android-app://") === 0;
+    if (launch) sessionStorage.setItem("miru_inapp", "1");
+    const appWin = (window.matchMedia && (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches)) || /; wv\)/.test(navigator.userAgent || "");
+    if (!launch && !appWin && sessionStorage.getItem("miru_inapp") !== "1") { ["miru_twa", "miru_twa189", "miru_store"].forEach(k => localStorage.removeItem(k)); }
     twa = localStorage.getItem("miru_twa") === "1";
   } catch (e) { console.warn("[play] detect", e); }
   window.MIRU_TWA = twa;
