@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="3d10ac5489a1 2026-12-05T18:22Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="50fa6b97e916 2026-12-05T18:40Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -45256,6 +45256,33 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { const s = document.querySelector(".m2s"); if (s && !s.querySelector("[data-m280x]")) s.insertAdjacentHTML("beforeend", '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" style="flex:1" data-m280x="1">📦 ' + T("导出记忆", "Export memory") + '</button><button class="btn btn-g" style="flex:1" data-m280i="1">📥 ' + T("导入记忆", "Import memory") + '</button></div><p class="xs faint" style="margin:6px 2px 0">' + T("聊崩了想重开？先导出，新开一局后再导入，他会记得你们之间发生过的事。", "Starting over? Export here, then import into the new save.") + "</p>"); } catch (_) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.MEM280 = { pack, importText };
+})();
+
+
+/* ===== bgm286 · 2026-12-06 老板：在角色卡聊天页，后台还在放刚才短剧的音乐 =====
+   原因：音乐只在离开聊天页（show 到别的页面）时才停；从一部剧的聊天直接换到另一段聊天，页面都是同一个聊天页，上一部剧的音乐就一直放。
+   另外角色卡 / 自建角色没有所属的剧，以前也会套一首默认配乐。
+   ⇒ 换到另一段对话时：新对话不属于任何剧 → 停掉音乐；属于另一部剧 → 先停掉，再按新剧的配乐放。没有所属剧的对话不再自动放配乐。 */
+(function () {
+  "use strict";
+  if (typeof openThread !== "function" || typeof bgmStop !== "function") return;
+  /* 角色卡（酒馆卡 / 自己做的卡）挂在一个自动生成的 uw… 世界下，不算「剧」，不放配乐 */
+  const widOf = th => { try { if (!th) return null; if (th.wid) return th.wid; const c = typeof ch === "function" && th.cast ? ch(th.cast[0]) : null; if (!c || c.card270 || /^uw/.test(String(c.w || ""))) return null; return c.w || null; } catch (_) { return null; } };
+  if (typeof bgmForThread === "function") { const B0 = bgmForThread; bgmForThread = function (th) { return widOf(th) ? B0.apply(this, arguments) : null; }; }
+  /* 聊天页的配乐钩子拿的是打包时的局部函数，上面那层包不到 ⇒ 在 bgmPlay 这里再拦一次：角色卡世界（uw…）一律不放，并停掉正在放的 */
+  if (typeof bgmPlay === "function") { const P0 = bgmPlay; bgmPlay = function (mood, wid) { if (/^uw/.test(String(wid || ""))) { try { bgmStop(); } catch (_) {} return; } return P0.apply(this, arguments); }; }
+  const O = openThread;
+  openThread = function () {
+    const prev = typeof curT !== "undefined" ? curT : null;
+    const r = O.apply(this, arguments);
+    try {
+      if (curT !== prev) {
+        const wid = widOf(S.threads && S.threads[curT]), want = typeof BGM !== "undefined" && BGM ? BGM.want : null;
+        if (!wid || !want || want.wid !== wid) bgmStop();
+      }
+    } catch (_) {}
+    return r;
+  };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
