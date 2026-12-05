@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="2557553ca92a 2026-12-05T19:44Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="cda46179e8de 2026-12-05T19:54Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -45352,13 +45352,21 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
 (function () {
   "use strict";
   try {
-    if (window.MIRU_TWA || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || /[?&]bridge282=1/.test(location.search)) return;
+    if (window.MIRU_TWA || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) return;
+    const BR = /[?&]bridge282=1/.test(location.search);   /* 专业版后台连接页也报（看它在老板的浏览器里有没有正常起来） */
     const sid = Math.random().toString(36).slice(2, 8), t0 = Date.now(); let n = 0, lastClick = "";
     const where = () => { try { const ov = ["prox", "cz261p", "au262p", "mc291", "c270", "lb256", "ss240", "g246"].filter(id => document.getElementById(id)); const sc = [...document.querySelectorAll(".screen")].filter(s => !s.hidden).map(s => s.id); return sc.concat(ov).concat(document.querySelector(".sheet") ? ["sheet"] : []).join(",") + "|" + ((typeof S !== "undefined" && S && S.lastTab) || ""); } catch (_) { return ""; } };
     const send = (step, extra) => { if (n >= 30) return; try { const m = performance.memory; const b = JSON.stringify({ events: [{ name: "prodiag", props: Object.assign({ p292: 1, sid, n: ++n, step, ms: Date.now() - t0, at: where(), click: lastClick, ifr: document.querySelectorAll("iframe").length, vid: [...document.querySelectorAll("video")].filter(v => !v.paused).length, nodes: document.getElementsByTagName("*").length, heap: m ? Math.round(m.usedJSHeapSize / 1e6) : 0, w: innerWidth, ua: navigator.userAgent.slice(-90) }, extra || {}) }] }); navigator.sendBeacon("/api/events", new Blob([b], { type: "application/json" })); } catch (_) {} };
     window.addEventListener("click", e => { try { const t = e.target && e.target.closest && e.target.closest("button,a,[data-cz261t],[data-cz261]"); lastClick = t ? (t.textContent || "").trim().slice(0, 16) + "@" + Math.round((Date.now() - t0) / 100) / 10 : ""; } catch (_) {} }, true);
     try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.duration < 1500) return; const a = (e.attribution && e.attribution[0]) || {}; send("lt", { dur: Math.round(e.duration), who: [a.containerType, a.containerName, a.containerId, String(a.containerSrc || "").slice(0, 80)].filter(Boolean).join(" ") }); })).observe({ type: "longtask" }); } catch (_) {}
     let last = Date.now(); setInterval(() => { const now = Date.now(), gap = now - last - 1000; last = now; if (gap > 3000 && document.visibilityState === "visible") send("stall", { dur: gap }); }, 1000);
+    /* 第二版：卡死不恢复的话上面两种都报不出来（要等卡完才有记录）⇒ 打开时报一条 boot；点创作页的格子 / 分区时，在点下去的那一刻先报一条，
+       之后 40 秒每 0.5 秒一次心跳；专业版打开流程里原有的每一步路标（__bc）也接进来。心跳停在哪一步，就是卡在哪一步。 */
+    send("boot", { path: location.pathname + location.hash, bridge: BR ? 1 : 0, top: window.top === window ? 1 : 0 }); if (BR) { setTimeout(() => send("bridge:5s", { ready: !!(window.MIRU_BRIDGE && typeof S !== "undefined") }), 5000); }
+    if (!window.__bc) window.__bc = (step, extra) => { if (step !== "hb") send("bc:" + step, extra); };
+    let hbT = 0, hbN = 0; const hbSend = () => { try { navigator.sendBeacon("/api/events", new Blob([JSON.stringify({ events: [{ name: "prodiag", props: { p292: 1, sid, step: "hb", ms: Date.now() - t0, at: where() } }] })], { type: "application/json" })); } catch (_) {} };
+    window.addEventListener("click", e => { try { const x = e.target && e.target.closest && e.target.closest("[data-cz261t],[data-cz261],[data-crh],[data-back],.fab,[data-au262go]"); if (!x) return; n = Math.min(n, 20); send("tap", { txt: (x.textContent || "").trim().slice(0, 16) }); clearInterval(hbT); hbN = 0; hbT = setInterval(() => { if (++hbN > 80) return clearInterval(hbT); hbSend(); }, 500); } catch (_) {} }, true);
+    window.addEventListener("pagehide", () => { try { send("hide", {}); } catch (_) {} });
     window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
   } catch (_) {}
 })();
