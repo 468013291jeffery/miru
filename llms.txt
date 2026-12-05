@@ -96,12 +96,12 @@
 - [Prince & Royal Boyfriend](https://miru.plus/boyfriends/royal.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Seven Genius Scientists, One Forbidden Experiment, Friday Night Rules, Midnight Covenant: Bound to Four
 - [Hockey & Athlete Boyfriend](https://miru.plus/boyfriends/athlete.html): Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction, OFF CAMERA, Puppy Love House, The City Fears Him, He Fears My Tears, Off Limits: The Hockey Boys
 - [Demon & Villain Boyfriend](https://miru.plus/boyfriends/demon.html): Offered to Monsters, Desired by the Forbidden, The Devil Who Knows My Name, The Villain Kissed Me First, The Villainess They Refused to Kill
-- [Professor & Teacher Boyfriend](https://miru.plus/boyfriends/professor.html): I Kissed My Professor
-- [Bodyguard Boyfriend](https://miru.plus/boyfriends/bodyguard.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction
+- [Professor & Teacher Boyfriend](https://miru.plus/boyfriends/professor.html): Star Bell Academy: Chosen by Three, I Kissed My Professor
+- [Bodyguard Boyfriend](https://miru.plus/boyfriends/bodyguard.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, Star Bell Academy: Chosen by Three, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction
 - [Celebrity Boyfriend](https://miru.plus/boyfriends/celebrity.html): Star Bell Academy: Chosen by Three, OFF CAMERA, Off Limits: The Hockey Boys, The Eighth Vow, Crown of Midnight, Tonight, Favor Runs Wild
 - [Dragon & Fantasy Boyfriend](https://miru.plus/boyfriends/dragon.html): I Stole the Dragon King's Heart, Friday Night Rules, Confess Your Darkest Desire, The Devil Who Knows My Name, My Fiancé’s Forbidden Brother, The Dragon's Last Trial
-- [Enemies to Lovers](https://miru.plus/romance/enemies-to-lovers.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Who's Lying Tonight?, Off Limits: The Hockey Boys, Everyone Wants You, I Died Once. They Remember.
-- [Second Chance Romance](https://miru.plus/romance/second-chance.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Her Ex, My Secret, Friday Night Rules, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address
+- [Enemies to Lovers](https://miru.plus/romance/enemies-to-lovers.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Star Bell Academy: Chosen by Three, Who's Lying Tonight?, Off Limits: The Hockey Boys, Everyone Wants You
+- [Second Chance Romance](https://miru.plus/romance/second-chance.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Her Ex, My Secret, Friday Night Rules, Star Bell Academy: Chosen by Three, Six Bad Boys, One Forbidden Address
 - [Love Triangle & Reverse Harem](https://miru.plus/romance/love-triangle.html): Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction, My Three Roommates Shift at Midnight, The Villain Kissed Me First
 - [Forbidden Romance](https://miru.plus/romance/forbidden-romance.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, Seven Genius Scientists, One Forbidden Experiment, Her Ex, My Secret, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address
 - [Fake Dating & Contract Romance](https://miru.plus/romance/fake-dating.html): I Saved a Siren Who Wants to Keep Me, Seven Genius Scientists, One Forbidden Experiment, Her Ex, My Secret, Friday Night Rules, The Devil Who Knows My Name, My Fiancé’s Forbidden Brother
@@ -139,6 +139,14 @@
 - [Adrian](https://miru.plus/characters/adrian-after-office-hours.html): Adrian Cole — in After Office Hours
 - [Martin](https://miru.plus/characters/martin-after-office-hours.html): Martin — in After Office Hours
 - [Rachel](https://miru.plus/characters/rachel-after-office-hours.html): Rachel — in After Office Hours
+- [Blane](https://miru.plus/characters/blane-star-bell-academy-chosen-by-three.html): 32 years old, Rock Bear, former Champion Group Guardian — in Star Bell Academy: Chosen by Three
+- [Lorne](https://miru.plus/characters/lorne-star-bell-academy-chosen-by-three.html): 27 years old, Red-Tailed Fox, exchange student — in Star Bell Academy: Chosen by Three
+- [Leon](https://miru.plus/characters/leon-star-bell-academy-chosen-by-three.html): 30 years old, Golden-Maned Lion, former Champion Group Captain — in Star Bell Academy: Chosen by Three
+- [Celine](https://miru.plus/characters/celine-star-bell-academy-chosen-by-three.html): 25 years old, a formidable rival in speed racing — in Star Bell Academy: Chosen by Three
+- [Via](https://miru.plus/characters/via-star-bell-academy-chosen-by-three.html): 24 years old, rival in the herb garden and route racing — in Star Bell Academy: Chosen by Three
+- [Odelle](https://miru.plus/characters/odelle-star-bell-academy-chosen-by-three.html): 49 years old, Caregiving Teacher — in Star Bell Academy: Chosen by Three
+- [Erin](https://miru.plus/characters/erin-star-bell-academy-chosen-by-three.html): 43 years old, Tournament Sponsorship Consultant — in Star Bell Academy: Chosen by Three
+- [Neve](https://miru.plus/characters/neve-star-bell-academy-chosen-by-three.html): 39 years old, Spirit Realm Bellkeeper — in Star Bell Academy: Chosen by Three
 - [Noah](https://miru.plus/characters/noah-don-t-pick-my-next-stop.html): 36 years old, American, mechanic, co-parenting father — in Don't Pick My Next Stop
 - [Mateo](https://miru.plus/characters/mateo-don-t-pick-my-next-stop.html): 30 years old, Mexican, documentary photographer — in Don't Pick My Next Stop
 - [Jasper](https://miru.plus/characters/jasper-don-t-pick-my-next-stop.html): 28 years old, Irish, touring bassist and sound technician — in Don't Pick My Next Stop
