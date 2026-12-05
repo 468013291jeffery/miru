@@ -9831,6 +9831,8 @@
   /* 角色卡（酒馆卡 / 自己做的卡）挂在一个自动生成的 uw… 世界下，不算「剧」，不放配乐 */
   const widOf = th => { try { if (!th) return null; if (th.wid) return th.wid; const c = typeof ch === "function" && th.cast ? ch(th.cast[0]) : null; if (!c || c.card270 || /^uw/.test(String(c.w || ""))) return null; return c.w || null; } catch (_) { return null; } };
   if (typeof bgmForThread === "function") { const B0 = bgmForThread; bgmForThread = function (th) { return widOf(th) ? B0.apply(this, arguments) : null; }; }
+  /* 聊天页的配乐钩子拿的是打包时的局部函数，上面那层包不到 ⇒ 在 bgmPlay 这里再拦一次：角色卡世界（uw…）一律不放，并停掉正在放的 */
+  if (typeof bgmPlay === "function") { const P0 = bgmPlay; bgmPlay = function (mood, wid) { if (/^uw/.test(String(wid || ""))) { try { bgmStop(); } catch (_) {} return; } return P0.apply(this, arguments); }; }
   const O = openThread;
   openThread = function () {
     const prev = typeof curT !== "undefined" ? curT : null;
