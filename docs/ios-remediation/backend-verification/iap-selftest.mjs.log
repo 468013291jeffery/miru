@@ -1,0 +1,34 @@
+PASS valid purpose-bound signed Sandbox transaction
+PASS changed payload fails signature
+PASS untrusted root fails
+PASS expired signing certificate fails
+PASS unexpected algorithm fails
+PASS revoked transaction fails
+PASS missing transaction ID fails
+PASS malformed JWS fails
+PASS built-in root fingerprint is Apple G3
+PASS test chain cannot use default production trust
+PASS reject wrongPurposeLeaf signed chain
+PASS reject wrongPurposeIntermediate signed chain
+PASS reject nonCAIntermediate signed chain
+PASS reject wrongIssuer signed chain
+PASS reject wrongCurve signed chain
+PASS wrong bundle cannot pass selected verifier
+PASS reject signed quantity 0
+PASS reject signed quantity 2
+PASS reject signed quantity -1
+PASS reject signed quantity "1"
+PASS reject signed quantity null
+PASS reject signed type Non-Consumable
+PASS reject signed type Auto-Renewable Subscription
+PASS reject signed type null
+PASS Xcode bypass environment cannot enter receipt delivery
+PASS missing account token fails
+PASS Production uses the registered public appAppleId by default
+PASS Explicit empty Production appAppleId fails closed
+PASS Production verifier accepts Production test fixture with fixture-only app ID
+PASS legacy Play bare SKU mapping retained
+PASS legacy Play prefixed SKU mapping retained
+PASS explicit custom mapping retained
+PASS unknown SKU rejected
+IAP: 33 passed / 0 failed

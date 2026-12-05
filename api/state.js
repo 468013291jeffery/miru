@@ -72,13 +72,18 @@ module.exports = L.wrap(async (req, res) => {
   const _cfg = await L.config();
   const MAX = (Number(_cfg.state_max_kb) || 900) * 1024;
   if (raw.length > MAX) return L.bad(res, 'state too large (' + Math.round(raw.length / 1024) + 'KB, limit ' + Math.round(MAX / 1024) + 'KB)', 413);
-  const base = Number(b.ver) || 0, force = !!b.force;
-  const cur = await sql('SELECT ver FROM states WHERE user_id=$1', [u.uid]);
-  if (cur[0] && !force && cur[0].ver > base) {
-    const r = await sql('SELECT data, ver FROM states WHERE user_id=$1', [u.uid]);
-    return L.send(res, 409, { error: 'newer copy on server', data: r[0].data, ver: r[0].ver });
+  const base = b.ver === undefined ? 0 : b.ver;
+  if (!Number.isSafeInteger(base) || base < 0) return L.bad(res, 'invalid state version');
+  // Even a deliberate replacement must name the copy it replaces; force cannot bypass CAS.
+  const r = base === 0
+    ? await sql(`INSERT INTO states (user_id, data, ver, updated_at) VALUES ($1, $2::jsonb, 1, now())
+        ON CONFLICT (user_id) DO UPDATE SET data=$2::jsonb, ver=states.ver+1, updated_at=now()
+        WHERE states.ver=$3 RETURNING ver`, [u.uid, raw, base])
+    : await sql(`UPDATE states SET data=$2::jsonb, ver=ver+1, updated_at=now()
+        WHERE user_id=$1 AND ver=$3 RETURNING ver`, [u.uid, raw, base]);
+  if (!r.length) {
+    const current = await sql('SELECT data, ver FROM states WHERE user_id=$1', [u.uid]);
+    return L.send(res, 409, Object.assign({ error: 'state version conflict', data: null, ver: 0 }, current[0]));
   }
-  const r = await sql(`INSERT INTO states (user_id, data, ver, updated_at) VALUES ($1, $2::jsonb, 1, now())
-    ON CONFLICT (user_id) DO UPDATE SET data=$2::jsonb, ver=states.ver+1, updated_at=now() RETURNING ver`, [u.uid, raw]);
   L.send(res, 200, { ver: r[0].ver });
 });

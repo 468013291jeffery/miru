@@ -114,9 +114,16 @@ async function write(sql,uid,body){
  return (await sql('SELECT miru_wallet_write($1,$2::jsonb) AS result',[uid,JSON.stringify(body)]))[0].result;
 }
 async function apply(sql,uid,delta,reason,key){return write(sql,uid,{delta,reason,key});}
+function sandboxDenial(uid,environment){
+ if(environment!=='Sandbox')return null;
+ const ids=String(process.env.IAP_SANDBOX_USER_IDS||'').split(/[\s,]+/).filter(Boolean);
+ if(typeof uid==='string'&&uid&&ids.includes(uid))return null;
+ return {code:403,error:'Test purchases require a dedicated MIRU test account',action:'use_dedicated_test_account'};
+}
 async function purchase(sql,uid,mapped,cfg,details){
+ if(details.platform==='ios'){const denied=sandboxDenial(uid,details.environment);if(denied)return denied;}
  const price=Number((((cfg||{}).skus||{})[mapped.sku]||{}).usd)||0;
  return write(sql,uid,{delta:mapped.gems,bonus:cfg.first_purchase_double===false?0:(BASE[mapped.sku]||0),reason:mapped.sku+'('+details.reason+')',key:details.key,
  order:{id:'o_'+crypto.randomUUID(),sku:mapped.sku,platform:details.platform,price,test:!!details.test,environment:details.environment||'Production'}});
 }
-module.exports={GX,INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay};
+module.exports={GX,INSTALL,SCHEMA,apply,write,purchase,info,accountToken,appleProducts,validateApple,validateIdentity,replay,sandboxDenial};

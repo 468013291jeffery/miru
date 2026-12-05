@@ -11,7 +11,7 @@ export const config = { runtime: 'edge' };
 
 const LONGCAT_MODELS = ['LongCat-2.0', 'LongCat-2.5-Preview'];
 const ALLOWED = [/^capacitor:\/\/localhost$/, /^https:\/\/(?:www\.)?miru\.plus$/, /^https:\/\/468013291jeffery\.github\.io$/, /^https:\/\/[a-z0-9-]+\.vercel\.app$/, /^http:\/\/localhost(:\d+)?$/, /^null$/];
-const FIRST_TOKEN_MS = Number(process.env.MIRU_FIRST_TOKEN_MS) || 10000; // edge 热路径：读 env 不读 DB（每次请求查一次库不值得）
+const FIRST_TOKEN_MS = Number(process.env.MIRU_FIRST_TOKEN_MS) || 10000;
 
 const env = (k, d) => (typeof process !== 'undefined' && process.env && process.env[k]) || d;
 /* SCNet: one key reaches many models. Without SCNET_MODEL we read the account's model list once and pick a good chat model. */
@@ -104,7 +104,7 @@ async function omni(o, headers) {
 
 function cors(origin) {
   const ok = !origin || ALLOWED.some(r => r.test(origin));
-  return { ok, headers: { 'Access-Control-Allow-Origin': ok && origin ? origin : 'null', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, X-Miru-Client', 'Access-Control-Expose-Headers': 'X-MIRU-Provider', 'Vary': 'Origin' } };
+  return { ok, headers: { 'Access-Control-Allow-Origin': ok && origin ? origin : 'null', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Miru-Client', 'Access-Control-Expose-Headers': 'X-MIRU-Provider', 'Vary': 'Origin' } };
 }
 const J = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { ...h, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
@@ -129,6 +129,23 @@ function sniffer(p) {
     eat(chunk) { try { buf += dec.decode(chunk, { stream: true }); const lines = buf.split('\n'); buf = lines.pop(); if (buf.length > 20000) buf = ''; for (const ln of lines) { if (ln.indexOf('"usage"') < 0) continue; try { const j = JSON.parse(ln.trim().replace(/^data:\s*/, '')); if (j && j.usage) last = Object.assign({ model: j.model }, j.usage); } catch (_) {} } } catch (_) {} },
     end() { try { if (buf.indexOf('"usage"') >= 0) { const j = JSON.parse(buf.trim().replace(/^data:\s*/, '')); if (j && j.usage) last = Object.assign({ model: j.model }, j.usage); } } catch (_) {} costAdd(p, last); last = null; }
   };
+}
+
+async function authorize(req, headers) {
+  const authorization = req.headers.get('authorization') || '';
+  if (!/^Bearer\s+\S+$/i.test(authorization)) return J({ error: { message: 'not signed in' } }, 401, headers);
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 5000);
+  try {
+    // Deployment configuration is trusted; the request Host/Origin must never select a credential recipient.
+    const origin = new URL(env('MIRU_AUTH_ORIGIN', 'https://miru.plus'));
+    if (origin.protocol !== 'https:' || origin.username || origin.password) throw new Error('invalid auth origin');
+    const r = await fetch(new URL('/api/auth?session=1', origin.origin).href, { headers: { Authorization: authorization }, redirect: 'error', signal: ctl.signal });
+    if ([401, 403, 409].includes(r.status)) return J({ error: { message: r.status === 403 ? 'account not permitted' : r.status === 409 ? 'account deletion pending' : 'session expired — please sign in again' } }, r.status, headers);
+    if (!r.ok || (await r.json()).ok !== true) throw new Error('auth unavailable');
+    return null;
+  } catch (_) { return J({ error: { message: 'authentication unavailable' } }, 503, headers); }
+  finally { clearTimeout(timer); }
+
 }
 
 /* open a streaming completion on one provider; resolves once the upstream answered with a 2xx and the first chunk arrived */
@@ -156,9 +173,10 @@ async function open(p, clean, deadline = Date.now() + 30000, solo = false) {
 export default async function handler(req) {
   const origin = req.headers.get('origin');
   const c = cors(origin);
+  if (!c.ok) return J({ error: { message: 'origin not allowed' } }, 403, c.headers);
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: c.headers });
   if (req.method !== 'POST') return new Response('POST only', { status: 405, headers: c.headers });
-  if (!c.ok) return J({ error: { message: 'origin not allowed' } }, 403, c.headers);
+  const denied = await authorize(req, c.headers); if (denied) return denied;
   await scnetResolve();
   let body;
   try { body = await req.json(); } catch { return J({ error: { message: 'bad json' } }, 400, c.headers); }

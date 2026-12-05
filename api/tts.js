@@ -9,7 +9,7 @@
 //   2) Hugging Face Space IndexTTS-2 (bilibili IndexTTS2 · free for commercial use under 100M MAU / ¥100M revenue) via the Gradio API.
 //      Set HF_TOKEN for a personal GPU quota (without it the Space treats every call as anonymous and the free quota runs out fast).
 // Voice references are real, consented Mandarin speakers from AISHELL-3 (Apache-2.0), adults only (age groups 26-40 / 41+).
-// Successful audio is cached on Vercel's CDN for a year, so each line is synthesised once for everyone.
+// Authenticated synthesis stays private; clients reuse local audio blobs during playback.
 const L = require('./_lib');
 const SPACE = process.env.TTS_SPACE_URL || 'https://indexteam-indextts-2-demo.hf.space';
 const A3 = 'https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/main/train/wav/';
@@ -298,7 +298,7 @@ async function viaInworld(text, voice, vec) {
 const DB_SPK_O = { m: ['zh_male_yunzhou_jupiter_bigtts', 'zh_male_xiaotian_jupiter_bigtts'], f: ['zh_female_vv_jupiter_bigtts', 'zh_female_xiaohe_jupiter_bigtts'],
   en_m: ['en_male_tim_uranus_bigtts'], en_f: ['en_female_dacey_uranus_bigtts', 'en_female_stokie_uranus_bigtts'] };
 /* ticket key: DOUBAO_RELAY_SECRET when set (worker checks it locally); otherwise derived from AUTH_SECRET and the worker asks us (?doubao_check=) */
-function dbKey() { if (process.env.DOUBAO_RELAY_SECRET) return process.env.DOUBAO_RELAY_SECRET; let s = ''; try { s = require('./_lib').secret ? require('./_lib').secret() : ''; } catch (_) {} s = s || process.env.AUTH_SECRET || process.env.LONGCAT_API_KEY || 'miru'; return require('crypto').createHash('sha256').update('doubao-relay:' + s).digest('hex'); }
+function dbKey() { if (process.env.DOUBAO_RELAY_SECRET) return process.env.DOUBAO_RELAY_SECRET; return require('crypto').createHash('sha256').update('doubao-relay:' + L.secret()).digest('hex'); }
 function doubaoCheck(t, res) {
   const crypto = require('crypto'), b64u = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
   let ok = false; try { const [body, mac] = String(t || '').split('.'); if (body && mac && b64u(crypto.createHmac('sha256', dbKey()).update(body).digest()) === mac) { const p = JSON.parse(Buffer.from(body.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString()); ok = p.exp > Date.now(); } } catch (_) {}
@@ -353,11 +353,15 @@ async function viaClone(req, text, id, vec) {
   throw last;
 }
 
-module.exports = async (req, res) => {
+module.exports = L.wrap(async (req, res) => {
   if (req.method === 'GET' && req.query && req.query.doubao_check) return doubaoCheck(req.query.doubao_check, res);
   const ok = cors(req, res);
   if (!ok) { res.status(403).json({ error: 'origin not allowed' }); return; }
   if (req.method === 'OPTIONS') { res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Miru-Client'); res.status(204).end(); return; }
+  const q = req.query || {};
+  if (req.method === 'GET' && q.vref) { const v = vfile(q.vref); if (!v) { res.status(404).json({ error: 'not found' }); return; } res.setHeader('Content-Type', v.type); res.setHeader('Cache-Control', 'private, no-store'); res.status(200).send(require('fs').readFileSync(v.f)); return; }
+  res.setHeader('Cache-Control', 'private, no-store');
+  if (!(await L.needAI(req, res))) return;
   if (req.method === 'POST') { let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = {}; } } b = b || {};
     res.setHeader('Access-Control-Expose-Headers', 'X-MIRU-Provider');
     if (b.omni) {
@@ -371,8 +375,6 @@ module.exports = async (req, res) => {
     if (b.img) { res.setHeader('Cache-Control', 'no-store'); if (!imgAllowed(req)) { res.status(429).json({ error: 'too many images, try again later' }); return; }
       try { res.status(200).json((b.img.image || (Array.isArray(b.img.images) && b.img.images.length)) && !b.img.model ? await editStart(b.img) : await genImage(b.img)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
     res.status(400).json({ error: 'bad request' }); return; }
-  const q = req.query || {};
-  if (q.vref) { const v = vfile(q.vref); if (!v) { res.status(404).json({ error: 'not found' }); return; } res.setHeader('Content-Type', v.type); res.setHeader('Cache-Control', 'private, no-store'); res.status(200).send(require('fs').readFileSync(v.f)); return; }
   if (q.doubao) { res.setHeader('Cache-Control', 'no-store'); return doubaoTicket(req, res); }
   if (q.imgtask) { res.setHeader('Cache-Control', 'no-store'); try { res.status(200).json(await editPoll(q.imgtask)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
   if (q.vid) { res.setHeader('Cache-Control', 'no-store'); try { res.status(200).json(await viduPoll(q.vid)); } catch (e) { res.status(502).json({ error: String(e.message || e).slice(0, 300) }); } return; }
@@ -402,10 +404,10 @@ module.exports = async (req, res) => {
     if (!out) out = (process.env.TTS_URL && !tc.url) ? await viaOpenAI(text, voice, tc) : await viaSpace(text, voice, vec);
     const riff = out.buf.slice(0, 4).toString() === 'RIFF';
     res.setHeader('Content-Type', /^audio\//.test(out.type) ? out.type : (riff ? 'audio/wav' : 'audio/mpeg'));
-    res.setHeader('Cache-Control', isUV(voice) ? 'private, no-store' : 'public, max-age=86400, s-maxage=31536000, immutable');
+    res.setHeader('Cache-Control', 'private, no-store');
     res.status(200).send(out.buf);
   } catch (e) {
     res.setHeader('Cache-Control', 'no-store');
     res.status(502).json({ error: String(e && e.message || e).slice(0, 300) });
   }
-};
+});

@@ -1,0 +1,126 @@
+[
+  {
+    "file": "terms.html",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "package-lock.json",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "package.json",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "privacy.html",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "native/ios-release.public.json",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "art/official/w_scmx5pmapa7c27c47f59.json",
+    "matchesMain": false,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "art/official/w_scmx5pmabw1fb13ad4b4.json",
+    "matchesMain": false,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "art/official/w_scmx5pmaiqe3859430fc.json",
+    "matchesMain": false,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "deploy/server.cjs",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "deploy/migrate.cjs",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/tts.js",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "api/translate.js",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/auth.js",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "api/_wallet.js",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "api/_iap.js",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/wallet.js",
+    "matchesMain": true,
+    "matchesTarget": false,
+    "tracked": true
+  },
+  {
+    "file": "api/_voice.js",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/_apple.js",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/i18n.js",
+    "matchesMain": true,
+    "matchesTarget": true,
+    "tracked": true
+  },
+  {
+    "file": "api/_lib.js",
+    "matchesMain": true,
+    "review": "sudo cmp production adapter against exact main production file passed"
+  },
+  {
+    "file": "api/longcat.js",
+    "matchesMain": true,
+    "review": "sudo cmp production adapter against exact main production file passed"
+  }
+]

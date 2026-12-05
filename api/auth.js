@@ -49,7 +49,10 @@ const codeMail = (code, what) => ({ subject: 'MIRU ' + (what === 'reg' ? 'sign-u
   text: 'Your MIRU code: ' + code + ' (15 minutes). 你的 MIRU 验证码：' + code + '（15 分钟内有效）' });
 module.exports = L.wrap(async (req, res) => {
   if (!L.cors(req, res)) return;
-  const sql = await L.db(); const q = req.query || {};
+  if (!L.hasAuthSecret()) return L.bad(res, 'authentication not configured', 503);
+  const q = req.query || {};
+  if (req.method === 'GET' && q.session === '1') { if (await L.needAI(req, res)) return L.send(res, 200, { ok: true }); return; }
+  const sql = await L.db();
   if (req.method === 'GET') {
     if (q.providers) { const cfg = await L.config(); const o = L.oauthConfig(); return L.send(res, 200, { google: o.google, apple: o.apple, email: true, reset: L.hasMail(), verify: L.hasMail(), sms: L.hasSMS(), firebase: L.firebaseConfig(), mail: L.hasBrevoMail() ? 'brevo' : L.hasSES() ? 'ses' : L.hasMail() ? 'resend' : null, guest: cfg.guest_allowed !== false, gredirect: process.env.GOOGLE_REDIRECT === '1' }); }
     const u = await L.needActive(req, res); if (!u) return;
