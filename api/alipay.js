@@ -60,7 +60,7 @@ async function sync(sql, key, uid) {
   const n = Number(s.consumed) || rem;
   const cfg = await L.config();
   try {
-    await W.purchase(sql, uid, { sku: 'alipay', gems: n }, Object.assign({}, cfg, { first_purchase_double: false }), { key: ('alipay:' + (s.consume_order_id || idem)).slice(0, 120), reason: 'alipay', platform: 'web', environment: 'Production', test: false });
+    await W.purchase(sql, uid, (() => { /* 2026-12-06 老板：首充翻倍不能变 ⇒ 支付宝积分包的数量和某个钻石套餐一样时按那个套餐记，第一次充值同样翻倍（数据库只在从没付过款时才给翻倍） */ const hit = Object.keys(cfg.skus || {}).find(k => Number((cfg.skus[k] || {}).gems) === n); return { sku: hit || 'alipay', gems: n }; })(), cfg, { key: ('alipay:' + (s.consume_order_id || idem)).slice(0, 120), reason: 'alipay', platform: 'web', environment: 'Production', test: false });
   } catch (e) { if (!/duplicate|unique/i.test(String(e && e.message))) throw e; }
   return { added: n };
 }
