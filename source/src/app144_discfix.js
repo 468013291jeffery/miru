@@ -5186,6 +5186,15 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
     lib.addEventListener("input", e => { if (e.target.id === "pc-q") { q = e.target.value; const g = document.getElementById("pc-grid"); if (g) { g.innerHTML = gridHTML(); wire(); } } });
     lib.addEventListener("click", e => { const c = e.target.closest("[data-pcf]"); if (c) { filter = c.dataset.pcf; lib.innerHTML = libHTML(); wire(); } });
     document.addEventListener("click", () => setTimeout(syncNav, 60));
+    /* 2026-12-05 老板：无痕窗口（新用户）点左边「发现 / 创作」中间整块变空、没反应 —— 新手引导（起名字 + 满 18 岁确认）还没走完时切页，引导页被盖掉、页面空着。
+       ⇒ 引导没走完时，左边导航先不切页，提示先完成中间的设置。 */
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("#pc-side [data-pcnav]"); if (!b) return;
+      let done = true; try { done = !!S.ob; } catch (_) {}
+      if (done || !document.querySelector("#s-ob")) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      try { toast(T("先在中间完成设置（起个名字、确认满 18 岁），再去别的页面", "Finish the quick setup in the middle first (your name + 18+ check)")); } catch (_) {}
+    }, true);
     let lang = null; setInterval(() => { try { const l = typeof CL === "function" ? CL() : ""; if (l !== lang) { lang = l; side.innerHTML = sideHTML(); lib.innerHTML = libHTML(); wire(); syncNav(); } } catch (_) {} }, 1500);
   }
   function apply() {
