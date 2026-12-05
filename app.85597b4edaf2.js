@@ -42669,10 +42669,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     k.persona = String(k.persona || ""); k.examples = String(k.examples || ""); k.tagline = String(k.tagline || "");
     k.openings = Array.isArray(k.openings) ? k.openings.map(String) : []; k.tags = Array.isArray(k.tags) ? k.tags.map(String) : [];
     k.mvu = k.mvu && typeof k.mvu === "object" ? k.mvu : { init: {}, rules: "" }; if (!k.mvu.init || typeof k.mvu.init !== "object") k.mvu.init = {};
-    k.regex = Array.isArray(k.regex) ? k.regex : []; k.html = String(k.html || "");
+    k.regex = Array.isArray(k.regex) ? k.regex : []; k.html = String(k.html || ""); k.scripts = Array.isArray(k.scripts) ? k.scripts.filter(s => s && typeof s.content === "string") : [];
     return k;
   }
-  const has = c => !!(c && c.card270 && (c.card270.persona || c.card270.html || c.card270.regex && c.card270.regex.length || Object.keys((c.card270.mvu || {}).init || {}).length));
+  const has = c => !!(c && c.card270 && (c.card270.persona || c.card270.html || c.card270.regex && c.card270.regex.length || c.card270.scripts && c.card270.scripts.length || Object.keys((c.card270.mvu || {}).init || {}).length));
   const loreOf = c => { try { const w = c && c.w ? wd(c.w) : null; return (w && ((w.pack && w.pack.lore) || w.lore)) || []; } catch (_) { return []; } };
   const txtOf = v => (v && typeof v === "object" ? (Z() ? v.zh || v.en : v.en || v.zh) : v) || "";
 
@@ -42742,15 +42742,101 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (raw && k.regex.length) body = applyRegex(raw, k.regex);
     else if (k.html) body = k.html;
     else if (raw) body = tagCards(raw);
-    if (!body) return "";
-    return macros(body, v, c);
+    /* card277：酒馆助手脚本（卡里的 JS：小手机、存档面板、按钮）跟状态栏一起跑 */
+    const sc = (k.scripts || []).filter(s => s.enabled !== false).map(s => "<script>" + String(s.content).replace(/<\/script/gi, "<\\/script") + "<\/script>").join("");
+    if (!body && !sc) return "";
+    return macros(body, v, c) + sc;
   }
-  function frame(html, h) {
-    const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\'; font-src data:; script-src \'unsafe-inline\'; connect-src \'none\'">'
-      + '<script>(function(){function snd(t){try{t=String(t==null?"":t).replace(/^\\s*\\/(send|sendas[^|]*\\|?|trigger|gen)\\s*/i,"").split("|")[0].trim();if(t)parent.postMessage({c274:"send",t:t.slice(0,500)},"*")}catch(e){}}function hh(){try{parent.postMessage({c274:"h",h:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))},"*")}catch(e){}}addEventListener("load",hh);setTimeout(hh,300);setTimeout(hh,1500);try{new ResizeObserver(hh).observe(document.documentElement)}catch(e){}window.triggerSlash=snd;window.sendMessage=snd;window.sendMessageAs=function(a,b){snd(b||a)};document.addEventListener("click",function(e){var x=e.target&&e.target.closest&&e.target.closest("[data-send],[data-reply],[data-choice]");if(x)snd(x.getAttribute("data-send")||x.getAttribute("data-reply")||x.getAttribute("data-choice")||x.textContent)})})();<\/script>'
+  /* card277 · 老板：卡片前端要「做活、能用」——给卡片里的脚本一套酒馆助手（TavernHelper / MVU / SillyTavern）兼容接口。
+     脚本跑在沙盒 iframe 里（不同源、不能联网），所有读写都通过 postMessage 交给 App：
+     · 变量：getVariables / replaceVariables / insertOrAssignVariables / updateVariablesWith / Mvu.*  → 写进这个存档的变量（和 AI 每轮更新的是同一份）
+     · 存档：localStorage → 存在这个聊天存档里（换设备随云存档走），卡里的「存档 / 读档」能用
+     · 指令：triggerSlash('/send …|/trigger')、/setvar、/addvar、/getvar、/echo
+     · 读聊天：getChatMessages、SillyTavern.getContext().chat、{{user}} {{char}}
+     发消息必须是玩家点在卡片里之后（iframe 拿到焦点）才会发出，脚本不能偷偷替玩家发消息、花钻石。 */
+  function shim274(C) {
+    C = C || {}; var V = C.vars || {}, GV = C.gvars || {}, LS = C.ls || {}, MEM = {};
+    function post(m) { try { parent.postMessage(m, "*"); } catch (e) {} }
+    function hh() { post({ c274: "h", h: Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)) }); }
+    addEventListener("load", hh); setTimeout(hh, 300); setTimeout(hh, 1500); try { new ResizeObserver(hh).observe(document.documentElement); } catch (e) {}
+    function clone(o) { try { return JSON.parse(JSON.stringify(o == null ? {} : o)); } catch (e) { return {}; } }
+    function strip(o) { return o && typeof o === "object" && o.stat_data && typeof o.stat_data === "object" ? o.stat_data : o; }
+    function isG(o) { return !!(o && o.type === "global"); }
+    function merge(a, b) { a = a && typeof a === "object" && !Array.isArray(a) ? a : {}; Object.keys(b || {}).forEach(function (k) { var x = b[k]; if (x && typeof x === "object" && !Array.isArray(x) && !("value" in x) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k]) && !("value" in a[k])) a[k] = merge(a[k], x); else a[k] = x; }); return a; }
+    function keys(p) { return String(p == null ? "" : p).replace(/^stat_data\./, "").split(".").filter(Boolean); }
+    function getPath(o, p) { var ks = keys(p), x = o; for (var i = 0; i < ks.length; i++) { if (x == null) return undefined; x = x[ks[i]]; } return x && typeof x === "object" && "value" in x ? x.value : x; }
+    function setLocal(o, p, val) { var ks = keys(p), x = o; if (!ks.length) return; for (var i = 0; i < ks.length - 1; i++) { if (x[ks[i]] == null || typeof x[ks[i]] !== "object") x[ks[i]] = {}; x = x[ks[i]]; } var l = ks[ks.length - 1]; if (x[l] && typeof x[l] === "object" && "value" in x[l]) x[l].value = val; else x[l] = val; }
+    function lit(s) { s = String(s == null ? "" : s).trim(); if (/^-?\d+(\.\d+)?$/.test(s)) return Number(s); if (/^(true|false)$/i.test(s)) return /^true$/i.test(s); try { if (/^[\[{]/.test(s)) return JSON.parse(s); } catch (e) {} return s.replace(/^["']|["']$/g, ""); }
+    function setPath(p, val, opt) { if (isG(opt)) { setLocal(GV, p, val); post({ c274: "vars", scope: "global", mode: "replace", data: clone(GV) }); return; } setLocal(V, p, val); post({ c274: "set", path: String(p), val: val }); }
+    function pushVars(mode, data, opt) { data = strip(clone(data)); if (isG(opt)) { GV = mode === "replace" ? data : merge(GV, data); post({ c274: "vars", scope: "global", mode: "replace", data: clone(GV) }); return; } V = mode === "replace" ? data : merge(V, data); post({ c274: "vars", scope: "chat", mode: mode, data: data }); }
+    function getVariables(opt) { if (isG(opt)) return clone(GV); var o = clone(V); o.stat_data = clone(V); return o; }
+    function toast(t) { post({ c274: "toast", t: String(t == null ? "" : t).slice(0, 200) }); }
+    function send(t) { t = String(t == null ? "" : t).trim(); if (t) post({ c274: "send", t: t.slice(0, 500) }); }
+    function slash(cmd) {
+      var out = "";
+      String(cmd || "").split(/\|(?![^{]*\})/).forEach(function (part) {
+        part = part.trim(); var m;
+        if (!part) return;
+        if ((m = part.match(/^\/(send|sendas|sys|narrate|input)\b\s*([\s\S]*)$/i))) send(m[2].replace(/^(name|as)=("[^"]*"|\S+)\s*/i, ""));
+        else if ((m = part.match(/^\/setvar\s+key=("?)([^"\s]+)\1\s+([\s\S]*)$/i)) || (m = part.match(/^\/setglobalvar\s+key=("?)([^"\s]+)\1\s+([\s\S]*)$/i))) setPath(m[2], lit(m[3]), /global/i.test(part.slice(0, 14)) ? { type: "global" } : null);
+        else if ((m = part.match(/^\/(addvar|incvar|decvar)\s+key=("?)([^"\s]+)\2\s*([\s\S]*)$/i))) { var cur = Number(getPath(V, m[3])) || 0, dlt = m[1].toLowerCase() === "incvar" ? 1 : m[1].toLowerCase() === "decvar" ? -1 : (Number(m[4]) || 0); setPath(m[3], cur + dlt); }
+        else if ((m = part.match(/^\/(getvar|getglobalvar)\s+(?:key=)?("?)([^"\s]+)\2/i))) { var g = getPath(/global/i.test(m[1]) ? GV : V, m[3]); out = g == null ? "" : typeof g === "object" ? JSON.stringify(g) : String(g); }
+        else if ((m = part.match(/^\/(echo|toast|popup)\s+([\s\S]*)$/i))) toast(m[2]);
+        else if (part.charAt(0) !== "/") send(part);
+      });
+      return Promise.resolve(out);
+    }
+    function mkStore(obj, persist) {
+      var s = {
+        getItem: function (k) { k = String(k); return Object.prototype.hasOwnProperty.call(obj, k) ? obj[k] : null; },
+        setItem: function (k, v) { k = String(k); v = String(v); obj[k] = v; if (persist) post({ c274: "ls", k: k, v: v }); },
+        removeItem: function (k) { k = String(k); delete obj[k]; if (persist) post({ c274: "ls", k: k, v: null }); },
+        clear: function () { Object.keys(obj).forEach(function (k) { delete obj[k]; if (persist) post({ c274: "ls", k: k, v: null }); }); },
+        key: function (i) { return Object.keys(obj)[i] || null; }
+      };
+      Object.defineProperty(s, "length", { get: function () { return Object.keys(obj).length; } });
+      return s;
+    }
+    try { Object.defineProperty(window, "localStorage", { value: mkStore(LS, true), configurable: true }); } catch (e) {}
+    try { Object.defineProperty(window, "sessionStorage", { value: mkStore(MEM, false), configurable: true }); } catch (e) {}
+    var msgs = (C.msgs || []).map(function (m, i) { return { message_id: i, name: m.name, role: m.role, is_user: m.role === "user", message: m.message, mes: m.message, data: {} }; });
+    var noop = function () { return { stop: function () {} }; };
+    var api = {
+      getVariables: getVariables, replaceVariables: function (o, opt) { pushVars("replace", o, opt); return Promise.resolve(); },
+      insertOrAssignVariables: function (o, opt) { pushVars("merge", o, opt); return Promise.resolve(); }, insertVariables: function (o, opt) { pushVars("merge", o, opt); return Promise.resolve(); },
+      updateVariablesWith: function (fn, opt) { var o = getVariables(opt), r = fn(o) || o; if (r && typeof r.then === "function") return r.then(function (x) { pushVars("replace", x || o, opt); return x; }); pushVars("replace", r, opt); return Promise.resolve(r); },
+      deleteVariable: function (p, opt) { var o = isG(opt) ? GV : V, ks = keys(p), x = o; for (var i = 0; i < ks.length - 1; i++) { if (!x) return Promise.resolve(); x = x[ks[i]]; } if (x) delete x[ks[ks.length - 1]]; pushVars("replace", o, opt); return Promise.resolve({ delete_occurred: true }); },
+      getvar: function (p) { return getPath(V, p); }, setvar: function (p, v) { setPath(p, v); },
+      triggerSlash: slash, triggerSlashWithResult: slash, sendMessage: send, sendMessageAs: function (a, b) { send(b == null ? a : b); },
+      getChatMessages: function () { return msgs.slice(); }, getLastMessageId: function () { return msgs.length - 1; }, getCurrentMessageId: function () { return msgs.length - 1; },
+      substitudeMacros: function (s) { return String(s).replace(/\{\{user\}\}/gi, C.user || "").replace(/\{\{char\}\}/gi, C.char || ""); },
+      generate: function (o) { var t = o && (o.user_input || o.prompt); if (t) send(t); return Promise.resolve(""); }, generateRaw: function () { return Promise.resolve(""); },
+      eventOn: noop, eventOnce: noop, eventMakeFirst: noop, eventMakeLast: noop, eventOnButton: noop, eventRemoveListener: function () {}, eventEmit: function () { return Promise.resolve(); },
+      getCharData: function () { return { name: C.char || "" }; }, getCurrentCharPrimaryLorebook: function () { return null; }, errorCatched: function (f) { return f; }
+    };
+    api.substituteMacros = api.substitudeMacros;
+    Object.keys(api).forEach(function (k) { try { window[k] = api[k]; } catch (e) {} });
+    window.TavernHelper = api;
+    try { window.tavern_events = window.iframe_events = new Proxy({}, { get: function (t, k) { return String(k); } }); } catch (e) {}
+    window.toastr = { success: toast, info: toast, warning: toast, error: toast, clear: function () {} };
+    window.Mvu = { getMvuData: function () { return { stat_data: clone(V) }; }, replaceMvuData: function (d) { pushVars("replace", d); return Promise.resolve(); }, setMvuVariable: function (d, p, v) { setPath(p, v); return Promise.resolve(true); }, getMvuVariable: function (d, p) { return getPath(V, p); }, events: new Proxy({}, { get: function (t, k) { return String(k); } }) };
+    window.SillyTavern = { getContext: function () { return { chat: msgs.map(function (m) { return { name: m.name, is_user: m.is_user, mes: m.message }; }), name1: C.user || "", name2: C.char || "", characters: [], chatMetadata: { variables: V }, variables: { local: { get: function (k) { return getPath(V, k); }, set: function (k, v) { setPath(k, v); } }, global: { get: function (k) { return getPath(GV, k); }, set: function (k, v) { setPath(k, v, { type: "global" }); } } }, executeSlashCommandsWithOptions: slash, executeSlashCommands: slash }; } };
+    document.addEventListener("click", function (e) { var x = e.target && e.target.closest && e.target.closest("[data-send],[data-reply],[data-choice]"); if (x) send(x.getAttribute("data-send") || x.getAttribute("data-reply") || x.getAttribute("data-choice") || x.textContent); });
+  }
+  function ctx274(th, c) {
+    try {
+      const nm = (typeof me === "function" && me()) || T("你", "you");
+      return { vars: (th && vars(th, c)) || (c && c.card270 ? norm(clone((c.card270.mvu || {}).init || {})) : {}), gvars: S.gv270 || {}, ls: (th && th.ls270) || {}, user: nm, char: (c && c.n) || "",
+        msgs: ((th && th.msgs) || []).filter(m => m && typeof m.txt === "string").slice(-30).map(m => ({ name: m.who === "me" ? nm : m.who === "sys" ? "system" : (c && c.n) || "", role: m.who === "me" ? "user" : m.who === "sys" ? "system" : "assistant", message: String(m.txt).slice(0, 4000) })) };
+    } catch (_) { return {}; }
+  }
+  function frame(html, h, ctx) {
+    const J = JSON.stringify(ctx || {}).replace(/<\//g, "<\\/");
+    const doc = '<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; media-src data: https:; style-src \'unsafe-inline\'; font-src data:; script-src \'unsafe-inline\'; connect-src \'none\'">'
+      + "<script>(" + shim274.toString() + ")(" + J + ");<\/script>"
       + '<meta name="color-scheme" content="dark"><style>html,body{margin:0;padding:8px;background:#17131f;color:#eee;font:13px/1.5 system-ui,sans-serif;overflow:auto}img{max-width:100%}pre{white-space:pre-wrap;margin:0}</style>' + html;
     const f = document.createElement("iframe");
-    f.setAttribute("sandbox", "allow-scripts");   /* card274：卡里的按钮（选项、翻页、展开）要能点 —— 只开脚本，不给同源 / 网络 / 跳转 / 表单 */ f.setAttribute("referrerpolicy", "no-referrer");
+    f.setAttribute("sandbox", "allow-scripts");   /* card274/277：只开脚本，不给同源 / 网络 / 跳转 / 表单 */ f.setAttribute("referrerpolicy", "no-referrer");
     f.style.cssText = "width:100%;border:0;border-radius:12px;background:rgba(255,255,255,.04);height:" + (h || 220) + "px";
     f.srcdoc = doc; return f;
   }
@@ -42844,6 +42930,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
 
   /* ---------- 聊天页：置顶状态栏 + 变量表 ---------- */
   let pinKey = "";
+  /* card277：卡片脚本自己改了变量 / 存档时，不要因此重画状态栏（重画会把脚本的界面状态清掉，还可能来回刷新） */
+  function key270(th, v, p, box) { return curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box && box.lastElementChild === p ? 1 : 0); }
   function pin() {
     try {
       const th = S.threads && S.threads[curT]; const box = document.getElementById("msgs");
@@ -42851,14 +42939,14 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       let p = document.getElementById("p270");
       if (!box || !c || !(c.card270.html || c.card270.regex.length || th.panel270 || vars(th, c))) { if (p) p.remove(); pinKey = ""; return; }
       const v = vars(th, c), html = panelHTML(c, th);
-      const key = curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box && box.lastElementChild === p ? 1 : 0);
+      const key = key270(th, v, p, box);
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
       const open = p.dataset.open !== "0";
       p.style.cssText = html ? "margin:6px 0;padding:0;background:none;border:0" : "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* card276 · 李逵：作者自己做的状态栏外面不要再套我们的框 */   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
-        if (html) p.appendChild(frame(html, 200));
+        if (html) p.appendChild(frame(html, 200, ctx274(th, c)));
         else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); p.appendChild(d); }
       }
       if (p.parentNode !== box || box.lastElementChild !== p) box.appendChild(p);
@@ -43145,6 +43233,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const rs = [].concat(ext.regex_scripts || [], (ext.SPreset && ext.SPreset.RegexBinding && ext.SPreset.RegexBinding.regexes) || []);
       rs.forEach(r => { if (!r || r.disabled) return; const placement = r.placement || [2]; if (placement.length && !placement.includes(2) && !placement.includes(1)) return; if (r.promptOnly) return; out.regex.push({ name: String(r.scriptName || "").slice(0, 60), find: String(r.findRegex || ""), replace: String(r.replaceString || "").slice(0, LIM.html) }); });
       const th = ext.tavern_helper || ext.TavernHelper_scripts; if (th) out.helper = true;
+      /* card277：把酒馆助手脚本也收进来（新版 tavern_helper.scripts，可能套文件夹；旧版 TavernHelper_scripts） */
+      out.scripts = []; const walk = a => (Array.isArray(a) ? a : []).forEach(s => { if (!s || typeof s !== "object") return; if (Array.isArray(s.scripts)) return walk(s.scripts); const content = s.content || s.script || ""; if (typeof content === "string" && content.trim() && out.scripts.length < 20) out.scripts.push({ name: String(s.name || "").slice(0, 60), content: content.slice(0, 60000), enabled: s.enabled !== false }); });
+      if (th) walk(Array.isArray(th) ? th : th.scripts || []);
     } catch (e) { console.warn("[card270] extras", e); }
     return out;
   }
@@ -43192,7 +43283,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     k.openings = [sub(d.first_mes)].concat((d.alternate_greetings || []).map(sub)).filter(Boolean).map(s => s.slice(0, LIM.opening)).slice(0, 20);
     k.examples = sub(d.mes_example).slice(0, LIM.examples); c.examples = k.examples;
     k.tagline = sub(d.creator_notes || "").split("\n")[0].slice(0, LIM.tagline); k.tags = (d.tags || []).map(String).slice(0, LIM.tags);
-    const x = stExtras(d); k.mvu = { init: norm(x.init), rules: x.rules }; k.regex = x.regex;
+    const x = stExtras(d); k.mvu = { init: norm(x.init), rules: x.rules }; k.regex = x.regex; k.scripts = x.scripts || [];
     if (w) w.lore = x.lore.map(e => ({ keys: e.keys, txt: sub(e.txt), only: [], always: e.always }));
     if (x.helper || (k.regex.some(r => /<script/i.test(r.replace)))) setTimeout(() => toastX(T("这张卡用到了酒馆专用脚本（JS），MIRU 里只显示样式、不运行脚本", "This card uses Tavern scripts (JS); MIRU shows the styling but doesn't run scripts")), 1800);
     if (OPEN_AFTER) { try { c.__noOpen270 = 1; } catch (_) {} }
@@ -43254,6 +43345,21 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
 
   /* card274：状态栏 / 前端里的按钮（triggerSlash("/send …") 等）→ 填进聊天框发出去。只认我们自己画的沙盒 iframe */
   window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 === "h" && typeof d.h === "number") { const f = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (f) f.style.height = Math.max(40, Math.min(1400, d.h + 6)) + "px"; return; }   /* card276：状态栏高度跟着内容走，不再固定 200px 再滚动 */
+      const fr = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (!fr) return;
+      if (d.c274 === "toast") { toastX(String(d.t || "").slice(0, 160)); return; }
+      if (d.c274 === "set" || d.c274 === "vars" || d.c274 === "ls") {
+        const th = S.threads && S.threads[curT]; if (!th || !document.getElementById("p270") || !document.getElementById("p270").contains(fr)) return;   /* 只有聊天里的状态栏能写存档（编辑页预览不写） */
+        const c = (th.cast || []).map(ch).find(has);
+        const mergeInto = (a, b) => { Object.keys(b || {}).forEach(k => { if (k === "__proto__" || k === "constructor") return; const x = b[k]; if (x && typeof x === "object" && !Array.isArray(x) && !("value" in x) && a[k] && typeof a[k] === "object" && !Array.isArray(a[k]) && !("value" in a[k])) mergeInto(a[k], x); else a[k] = x; }); return a; };
+        if (d.c274 === "ls") { th.ls270 = th.ls270 || {}; const k = String(d.k || "").slice(0, 200); if (d.v == null) delete th.ls270[k]; else { const s = String(d.v); if (s.length <= 200000 && JSON.stringify(th.ls270).length + s.length < 600000) th.ls270[k] = s; } }
+        else if (d.c274 === "set") { if (!vars(th, c)) th.mvu270 = {}; setPath(vars(th, c), String(d.path || "").slice(0, 200), d.val); }
+        else if (d.scope === "global") S.gv270 = norm(d.data && typeof d.data === "object" ? d.data : {});
+        else { const nd = norm(d.data && typeof d.data === "object" ? d.data : {}); if (d.mode === "replace" || !vars(th, c)) th.mvu270 = nd; else mergeInto(vars(th, c), nd); }
+        try { save(); } catch (_) {}
+        try { const box = document.getElementById("msgs"), p = document.getElementById("p270"); pinKey = key270(th, vars(th, c), p, box); } catch (_) {}
+        return;
+      }
+      if (d.c274 === "send" && typeof d.t === "string") { if (document.activeElement !== fr) return; if (Date.now() - (window.__c277s || 0) < 2500) return; window.__c277s = Date.now(); }   /* 只有玩家点在卡片里时才发，两次之间至少 2.5 秒 */
       if (d.c274 !== "send" || typeof d.t !== "string") return; const ok = [].some.call(document.querySelectorAll("iframe[sandbox]"), f => f.contentWindow === e.source); if (!ok) return; const ta = document.getElementById("cin"), b = document.querySelector("[data-send]"); if (!ta || !b) return toastX(T("先打开和角色的聊天", "Open the chat first")); ta.value = d.t.slice(0, 500); b.click(); } catch (_) {} });
   window.CARD270 = { open: openEditor, fromST, stExtras, loreFromJSON, applyRegex, panelHTML, setPath, getPath, stripSets, norm, yamlish, weight, gemsPerTurn, LIM };
 })();
