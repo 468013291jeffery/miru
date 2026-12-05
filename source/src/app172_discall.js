@@ -9869,26 +9869,35 @@
 
 
 /* ===== mc291 · 2026-12-06 老板：点「角色 → 我的角色卡」应该是单独一页 =====
-   以前是关掉分区、在创作页里滚到那一段，经常找不到。⇒ 单独一页：我做过的全部角色卡（本机做的 + 账号里其他设备发布的），
-   每张卡的试玩 / 编辑 / 发布按钮照旧；最上面「＋ 做一张新角色卡」。点试玩、编辑会关掉这一页再打开对应页面；点发布留在这一页、状态自动刷新。 */
+   第二版（老板：这一页太丑）：自己画，不再照搬创作页那一段。居中一栏；每张卡 = 头像 + 名字 + 一句身份 + 状态小标签，
+   下面一排按钮（💬 试玩 / ✎ 编辑 / 🌐 公开发布 / 🔒 先自己看）；电脑上两列。按钮沿用原来的处理逻辑。 */
 (function () {
   "use strict";
   const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
   const T = (a, b) => zh() ? a : b;
-  let tm = 0, lastK = null;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let tm = 0, lastK = null, SRV = null, srvAt = 0;
+  const local = () => { try { return Object.keys((S.mine && S.mine.chars) || {}).filter(id => { const c = S.mine.chars[id]; const w = c && typeof wd === "function" ? wd(c.w) : null; return c && c.n && w && (w.cast || []).length === 1 && !w.pack && !w.community; }); } catch (_) { return []; } };
+  function srv() { if (Date.now() - srvAt < 60000) return; srvAt = Date.now(); let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return; Promise.resolve(capi("/works?mine=1")).then(r => { SRV = ((r && r.ok && r.j && r.j.works) || []).filter(w => w && w.format === "card"); lastK = null; paint(); }).catch(() => {}); }
+  const chip = s => s === "live" ? '<i class="st live">🌐 ' + T("已公开", "Live") + "</i>" : s === "private" ? '<i class="st priv">🔒 ' + T("仅自己可见", "Only me") + "</i>" : s ? '<i class="st rev">⏳ ' + T("审核中", "In review") + "</i>" : '<i class="st none">' + T("还没发布", "Not published") + "</i>";
+  const one = o => '<div class="mc"><div class="hd">' + o.av + '<div class="nm"><b>' + E(o.name) + "</b><small>" + E(o.sub) + "</small>" + chip(o.st) + (o.far ? '<i class="st none">' + T("其他设备做的", "From another device") + "</i>" : "") + '</div></div><div class="bt">' + o.btns + "</div></div>";
   function paint() {
     const d = document.getElementById("mc291"); if (!d) { clearInterval(tm); return; }
-    const src = document.querySelector(".cre172 .c251mine");
-    const k = src ? (src.dataset.k || "") + "|" + src.innerHTML.length : "none";
+    srv();
+    const ids = local(); const have = new Set(ids.map(id => S.mine.chars[id].c251cloud).filter(Boolean)); const extra = (SRV || []).filter(w => w && w.id && !have.has(w.id)).slice(0, 30);
+    const k = ids.map(id => id + (S.mine.chars[id].c251st || "") + S.mine.chars[id].n).join(",") + "|" + extra.map(w => w.id + w.status).join(",");
     if (k === lastK) return; lastK = k;
     const body = d.querySelector(".mcb"); if (!body) return;
-    if (!src) { body.innerHTML = '<div class="mce"><div style="font-size:42px">🎭</div><b>' + T("还没有角色卡", "No characters yet") + '</b><p class="xs faint">' + T("做一张角色卡，发布后别人就能在发现页找到 TA 来聊。", "Make a character; once published, others can find and chat with them in Discover.") + "</p></div>"; return; }
-    const c = src.cloneNode(true); const h = c.querySelector("h4"); if (h) h.remove();
-    body.innerHTML = ""; body.appendChild(c);
+    if (!ids.length && !extra.length) { body.innerHTML = '<div class="mce"><div style="font-size:46px">🎭</div><b>' + T("还没有角色卡", "No characters yet") + "</b><p>" + T("做一张角色卡，发布后别人就能在发现页找到 TA 来聊。", "Make a character; once published, others can find and chat with them in Discover.") + "</p></div>"; return; }
+    const letter = n => '<div class="av lt">' + E(String(n || "?").trim().charAt(0).toUpperCase()) + "</div>";
+    body.innerHTML = '<p class="tip">' + T("公开发布后出现在发现页「角色 · 🔥 社区角色」，聊的人越多越靠前；新卡前 7 天有额外曝光。", "Published cards appear in Discover → Characters; more chats rank higher.") + '</p><div class="grid">'
+      + ids.map(id => { const c = S.mine.chars[id]; const sid = String(id).replace(/[^\w-]/g, ""); let av = ""; try { av = typeof avatar === "function" ? avatar(id, 56) : ""; } catch (_) {} let sub = ""; try { sub = String((typeof L === "function" ? L(c.role) : "") || "").replace(/\s+/g, " ").slice(0, 40); } catch (_) {}
+        return one({ av: av || letter(c.n), name: c.n, sub, st: c.c251st, btns: '<button class="b1" data-c272play="' + sid + '">💬 ' + T("试玩", "Play") + '</button><button data-c270open="' + E(id) + '">✎ ' + T("编辑", "Edit") + "</button>" + (c.c251st === "live" ? "" : '<button data-c251pub="' + E(id) + '">🌐 ' + T("公开发布", "Publish") + "</button>" + (c.c251st === "private" ? "" : '<button data-c251priv="' + E(id) + '">🔒 ' + T("先自己看", "Only me") + "</button>")) }); }).join("")
+      + extra.map(w => one({ av: letter(w.title), name: w.title || "", sub: "", st: w.status, far: 1, btns: '<button class="b1" data-wopen210="' + E(w.id) + '">💬 ' + T("试玩", "Play") + '</button><button data-wedit210="' + E(w.id) + '">✎ ' + T("编辑", "Edit") + "</button>" })).join("") + "</div>";
   }
   function open() {
     let d = document.getElementById("mc291"); if (!d) { d = document.createElement("div"); d.id = "mc291"; document.body.appendChild(d); }
-    d.innerHTML = '<div class="top"><button data-mc291x="1">‹</button><b>🎭 ' + T("我的角色卡", "My characters") + '</b></div><button class="btn btn-p btn-block mcn" data-mc291new="1">＋ ' + T("做一张新角色卡", "New character") + '</button><div class="mcb"></div>';
+    d.innerHTML = '<div class="in"><div class="top"><button data-mc291x="1">‹</button><b>🎭 ' + T("我的角色卡", "My characters") + '</b><button class="new" data-mc291new="1">＋ ' + T("新角色卡", "New") + '</button></div><div class="mcb"></div></div>';
     lastK = null; paint(); clearInterval(tm); tm = setInterval(paint, 1500);
   }
   function close() { const d = document.getElementById("mc291"); if (d) d.remove(); clearInterval(tm); }
@@ -9896,17 +9905,24 @@
     const t = e.target; if (!t || !t.closest) return;
     if (t.closest("[data-mc291x]")) { e.preventDefault(); close(); return; }
     if (t.closest("[data-mc291new]")) { e.preventDefault(); close(); try { if (window.CARD270 && CARD270.open) CARD270.open(null); } catch (_) {} return; }
-    if (t.closest("#mc291 .c251mine button")) { if (t.closest("[data-c251pub],[data-c251priv]")) setTimeout(() => { lastK = null; }, 800); else setTimeout(close, 60); }
+    if (t.closest("#mc291 .bt button")) { if (t.closest("[data-c251pub],[data-c251priv]")) { [800, 2500, 6000].forEach(ms => setTimeout(() => { lastK = null; }, ms)); } else setTimeout(close, 60); }
   }, true);
   const st = document.createElement("style");
-  st.textContent = "#mc291{position:fixed;inset:0;z-index:8400;overflow:auto;color:#F6F0F4;background:linear-gradient(150deg,#2a3f63,#151a2b 70%),#120f18;padding:0 14px 40px}"
-    + "#mc291 .top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 2px 10px}#mc291 .top button{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:34px;height:34px}#mc291 .top b{font-size:18px}"
-    + "#mc291 .mcn{margin:4px 0 12px}#mc291 .c251mine{display:flex;flex-direction:column;gap:8px}#mc291 .c251mine>p{margin:0 0 4px}#mc291 .card{background:rgba(10,8,16,.4);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}"
-    + "#mc291 .mce{text-align:center;padding:40px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}";
+  st.textContent = "#mc291{position:fixed;inset:0;z-index:9000;overflow:auto;color:#F6F0F4;background:radial-gradient(circle at 15% 0%,rgba(120,150,255,.16),transparent 45%),linear-gradient(160deg,#1d2740,#120f18 60%)}"
+    + "#mc291 .in{max-width:920px;margin:0 auto;padding:0 16px 60px}"
+    + "#mc291 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 12px;background:linear-gradient(#1b2338 70%,transparent)}#mc291 .top>button:first-child{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}#mc291 .top b{font-size:19px;flex:1}"
+    + "#mc291 .top .new{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}"
+    + "#mc291 .tip{font-size:12.5px;opacity:.6;margin:2px 0 14px;line-height:1.6}"
+    + "#mc291 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}"
+    + "#mc291 .mc{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}"
+    + "#mc291 .hd{display:flex;gap:12px;align-items:center;min-width:0}#mc291 .av{flex:none;width:56px!important;height:56px!important;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#6a5acd,#e87ea1)}#mc291 .av img{width:100%;height:100%;object-fit:cover;display:block}#mc291 .av.lt{display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}"
+    + "#mc291 .nm{min-width:0;flex:1}#mc291 .nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mc291 .nm small{display:block;font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}"
+    + "#mc291 .st{display:inline-block;font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:6px;background:rgba(255,255,255,.08)}#mc291 .st.live{background:rgba(80,200,140,.18);color:#8fe3b5}#mc291 .st.priv{background:rgba(240,183,126,.16);color:#f0c896}#mc291 .st.rev{background:rgba(120,160,255,.18);color:#a9c3ff}#mc291 .st.none{opacity:.7}"
+    + "#mc291 .bt{display:flex;gap:8px;flex-wrap:wrap}#mc291 .bt button{flex:1 1 auto;min-width:76px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}#mc291 .bt button:hover{background:rgba(255,255,255,.12)}#mc291 .bt .b1{background:linear-gradient(90deg,rgba(232,185,138,.9),rgba(232,126,161,.9));color:#1b1520;border:0;font-weight:700}"
+    + "#mc291 .mce{text-align:center;padding:70px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}#mc291 .mce p{opacity:.6;font-size:13px;max-width:320px}";
   document.head.appendChild(st);
   window.MC291 = { open, close };
 })();
-
 
 /* ===== perf292 · 2026-12-06 老板：电脑网页版创作中心卡顿 / 点了没反应，我这边的浏览器复现不出来 =====
    ⇒ 电脑网页版常开一个很轻的卡顿探针：主线程一次卡住超过 1.5 秒，或者 1 秒一次的心跳断了 3 秒以上，就用 sendBeacon 报一条
