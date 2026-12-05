@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-05T03:04:05.144866+00:00",
+  "model": "iPhone 12",
+  "os": "17.4.1",
+  "developerMode": "enabled",
+  "build": 10,
+  "mediaVersion": "b11",
+  "installation": "overlay; existing user data retained",
+  "installConfirmed": true,
+  "launchConfirmed": true,
+  "screenPreviewConnected": true,
+  "cleanInstallTestCompleted": false,
+  "microphoneFlowVerified": false,
+  "sandboxPurchaseVerified": false,
+  "userConfirmedMicrophoneFlow": {
+    "recordAndPlayback": true,
+    "deniedPermissionPrompt": true,
+    "reenabledPermissionRecordAndPlayback": true,
+    "evidence": "user reports; first no-sound observation resolved after stopping QuickTime capture/raising volume; exact routing root cause not instrumented",
+    "cleanInstallVerified": false
+  },
+  "iapDiagnosis": {
+    "at": "2026-12-05T03:13:16.791249+00:00",
+    "userObservation": "Connecting to App Store",
+    "reviewAccountServerLoginSeconds": 0.16,
+    "reviewAccountWalletSeconds": 0.08,
+    "serverConfigSeconds": 0.01,
+    "productIds": 7,
+    "serverCatalogAvailable": true,
+    "deviceStoreKitProductsVerified": false,
+    "purchaseAttempted": false,
+    "relaunchResult": "User confirms product list appears after app relaunch while foreground",
+    "rootCauseConfirmed": false,
+    "storeKitProductListUserConfirmed": true,
+    "updatedAt": "2026-12-05T09:07:25.285650+00:00"
+  }
+}

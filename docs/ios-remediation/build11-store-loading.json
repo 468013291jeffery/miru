@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-05T09:30:29.674437+00:00",
+  "build": 11,
+  "installedAndLaunched": true,
+  "sourcePurpose": "Distinguish server catalog loading and Apple product lookup timeout; add retry",
+  "serverTimeoutFixture": "passed",
+  "appleTimeoutFixture": "passed",
+  "successFixture": "passed",
+  "microphoneTests": 17,
+  "privacyManifests": 11,
+  "signatureVerified": true,
+  "mediaVersion": "b11",
+  "originalConnectionRootCauseConfirmed": false,
+  "realSandboxTransactionVerified": false,
+  "appStoreUploaded": false
+}

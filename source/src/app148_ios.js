@@ -39,19 +39,21 @@
   }catch(e){toast(String(e.message||e))}
   finally{buying=false}
  }
- function storeLoad(promise){
+ function storeLoad(promise,stage){
   let timer;
-  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(say('连接超时，请检查网络后重试。','Connection timed out. Check your network and try again.'))),20000)})]).finally(()=>clearTimeout(timer));
+  return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(stage==='apple'?say('读取 App Store 商品超时，请稍后重试。','App Store product lookup timed out. Please retry.'):say('连接 MIRU 服务器超时，请检查网络后重试。','MIRU server connection timed out. Check your network and retry.'))),20000)})]).finally(()=>clearTimeout(timer));
  }
  paySheet=function(){
   const id='ios-packs-'+Date.now();
-  sheet('<h2>💎 '+say('充值','Top up')+'</h2><div id="'+id+'">'+say('正在连接 App Store…','Connecting to the App Store…')+'</div><button class="lnk" data-ios-sync>'+say('同步购买与余额','Sync purchases and balance')+'</button>');
+  sheet('<h2>💎 '+say('充值','Top up')+'</h2><div id="'+id+'">'+say('正在同步账号与商品配置…','Syncing account and product configuration…')+'</div><button class="lnk" data-ios-sync>'+say('同步购买与余额','Sync purchases and balance')+'</button>');
   (async()=>{
-   const [w,h]=await storeLoad(Promise.all([capi('/wallet'),capi('/health?config=1')]));
+   const [w,h]=await storeLoad(Promise.all([capi('/wallet'),capi('/health?config=1')]),'server');
    if(!w.ok||!h.ok)throw new Error('Store connection unavailable');
    balance(w.j);
    const iap=w.j.iap;if(!iap||!iap.available)throw new Error(say('内购暂不可用，请稍后重试。','Purchases are currently unavailable. Please try again later.'));
-   const skus=(h.j.config||{}).skus||{},items=await storeLoad(N.products({ids:iap.productIds})),box=document.getElementById(id);if(!box)return;
+   const pending=document.getElementById(id);if(!pending)return;
+   pending.textContent=say('正在读取 App Store 商品…','Loading App Store products…');
+   const skus=(h.j.config||{}).skus||{},items=await storeLoad(N.products({ids:iap.productIds}),'apple'),box=document.getElementById(id);if(!box)return;
    const products=items.products||[];
    box.innerHTML='<div class="packs packs84">'+products.map(p=>{
     const v=Object.values(skus).find(s=>s.apple===p.productId);if(!v)return '';
@@ -59,7 +61,7 @@
    }).join('')+'</div>'+(!products.length?'<p>'+say('商品暂不可用，请稍后重试。','Products are unavailable. Please try again.')+'</p>':'')+
    '<p class="xs faint">'+say('钻石保存在你的 MIRU 账号中。首充奖励以服务端结算为准。','Diamonds are saved in your MIRU account. Any first-purchase bonus is confirmed by the server.')+'</p>'+
    (iap.test?'<p class="xs">'+say('测试购买余额','Test purchase balance')+'</p>':'');
-  })().catch(e=>{const box=document.getElementById(id);if(box)box.textContent=e.message});
+  })().catch(e=>{const box=document.getElementById(id);if(box)box.innerHTML='<p>'+esc(e.message)+'</p><button class="btn btn-g btn-sm" data-ios-retry>'+say('重试','Retry')+'</button>'});
  };
  async function apple(){
   const c=await capi('/auth',{json:{op:'apple_challenge',client:'ios'}});
@@ -108,8 +110,9 @@
  adBtn=function(){return ''};
  watchAd=async function(){};
  window.addEventListener('click',function(e){
-  const x=e.target.closest('[data-ios-product],[data-buy],[data-buyplus],[data-buymax],[data-ios-sync],[data-au70="apple"],[data-au70="google"],[data-au70card="del"]');
+  const x=e.target.closest('[data-ios-retry],[data-ios-product],[data-buy],[data-buyplus],[data-buymax],[data-ios-sync],[data-au70="apple"],[data-au70="google"],[data-au70card="del"]');
   if(!x)return;e.preventDefault();e.stopImmediatePropagation();
+  if(x.hasAttribute('data-ios-retry')){paySheet();return}
   if(x.hasAttribute('data-ios-product')){purchase(x.dataset.iosProduct);return}
   if(x.hasAttribute('data-ios-sync')){recover().then(()=>walletPull()).then(()=>toast(say('余额已同步','Balance synced'))).catch(e=>toast(e.message));return}
   if(x.hasAttribute('data-au70')){login(x.dataset.au70);return}
