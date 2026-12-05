@@ -24,7 +24,7 @@ const WRITES = require('./_boardwrite');
 
 const VOTE_HEAT = 520, TALK_HEAT = 20, CHAPTER_HEAT = 10, TALK_CAP = 50;
 const PACKS = { s: { gems: 1, votes: 5 }, m: { gems: 5, votes: 30 } };
-const GX = 10;   /* 2026-12-05 钻石 ×10：这里的价格 / 奖励是基础单位，写钱包时 ×10 */
+const GX = 100;   /* 2026-12-05 钻石 ×10：这里的价格 / 奖励是基础单位，写钱包时 ×10 */
 
 /* ---------- tables (created on first use; nothing touches api/_lib.js) ---------- */
 let _ready = null;
