@@ -531,16 +531,16 @@ module.exports = L.wrap(async (req, res) => {
           names.delete('旁白'); names.delete('你');
           const nameMap = {};
           /* 日韩西：人名沿用英文版（人物卡按顺序对、台词按说话人对） */
-          if (LG !== 'en' && typeof p.script_en === 'string' && p.script_en.trim()) { const E0 = decC(p.script_en); const enChars = E0.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); const zl = zh.split('\n'), el = E0.split('\n'); if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
+          if (LG !== 'en' && typeof p.script_en === 'string' && p.script_en.trim()) { const E0 = decC(p.script_en); const enChars = E0.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); const charZ = new Set(zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).map(l => l.split('|')[1])); const zl = zh.split('\n'), el = E0.split('\n'); if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && charZ.has(a[2]) && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
           if (oldEn) { const enChars = oldEn.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); }
           /* 修补模式下中英文逐行对齐：用台词行的说话人对照（玛丽安：… ↔ Marianne: …），保证人物卡名字和台词一致 */
           if (oldEn) { const zl = zh.split('\n'), el = base; if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
           const nl = [...names].filter(n => !nameMap[n]);
           if (nl.length) {
-            const sysN = 'Give each Chinese character name an English rendering for an American romance-drama app. If it is a transliteration of a Western name (e.g. 卢西恩 → Lucien, 阿德里安 → Adrian), return that Western name; if it is a Chinese name, return it in pinyin with capital letters (e.g. 沈砚 → Shen Yan); titles/roles like 摄政王 → The Regent. Return ONLY a JSON array of strings, same order and length.';
+            const sysN = LG !== 'en' ? ('For a script in ' + LGN[LG] + ', render each Chinese speaker label. Personal names of characters must use the Latin spelling an English edition would use: Western transliterations as the Western name (卢西恩 → Lucien), Chinese names in pinyin (沈砚 → Shen Yan). Roles, titles and labels that are not personal names (店员, 摄政王, 玩家自由回复入口, 系统) are translated into the target language. Return ONLY a JSON array of strings, same order and length.') : 'Give each Chinese character name an English rendering for an American romance-drama app. If it is a transliteration of a Western name (e.g. 卢西恩 → Lucien, 阿德里安 → Adrian), return that Western name; if it is a Chinese name, return it in pinyin with capital letters (e.g. 沈砚 → Shen Yan); titles/roles like 摄政王 → The Regent. Return ONLY a JSON array of strings, same order and length.';
             for (let tries = 0; tries < 3 && nl.some(n => !nameMap[n]); tries++) {
               const left = nl.filter(n => !nameMap[n]);
-              try { const txt = await L.llm([{ role: 'system', content: sysN }, { role: 'user', content: JSON.stringify(left) }], 2000, 90000); const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(arr) && arr.length === left.length) left.forEach((n, i) => { const e = String(arr[i] || '').trim(); if (e && !HAN.test(e) && e.length < 40) nameMap[n] = e; }); } catch (_) {}
+              try { const txt = await L.llm([{ role: 'system', content: sysN }, { role: 'user', content: JSON.stringify(left) }], 2000, 90000); const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(arr) && arr.length === left.length) left.forEach((n, i) => { const e = String(arr[i] || '').trim(); if (e && (LG === 'ja' || !HAN.test(e)) && e.length < 40) nameMap[n] = e; }); } catch (_) {}
             }
           }
           gloss = Object.entries(nameMap).map(([a, e]) => a + ' → ' + e).join('; '); ST.nameMap = nameMap;
@@ -573,6 +573,7 @@ module.exports = L.wrap(async (req, res) => {
             const sys = p.spk === '旁白' || p.spk === '你'; if (sys) text = String(text).replace(/^\s*(?:(?:旁白|你|Narrator|You)\s*[：:]\s*)+/i, '');
             const spk = sys ? p.spk : (nameMap[p.spk] || (HAN.test(p.spk) ? null : p.spk));
             if (!spk) { bad++; return; }
+            if (!sys) { const pf = [spk, p.spk].filter(Boolean); for (let g = 0; g < 3; g++) pf.forEach(x => { const q = String(text).trimStart(); if (q.startsWith(x + '：') || q.startsWith(x + ':')) text = q.slice(x.length + 1).trimStart(); }); }   /* 模型有时把说话人名字也写进台词（「Kael：Kael：…」），去掉 */
             outL[i] = p.pre + spk + (sys || LG !== 'en' ? p.sep : ': ') + text;
           });
           /* 台词里残留的中文人名 → 英文名（长名先换） */
