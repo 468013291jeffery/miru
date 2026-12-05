@@ -7515,7 +7515,7 @@
         ["🗂", T("我的草稿", "Drafts"), () => crh("works")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["🌐", T("一键翻译", "Translate"), () => window.TR264 && TR264.open()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "char", ic: "🧬", t: T("角色", "Characters"), d: T("做角色卡 · 让别人来聊", "Make a character"), bg: "linear-gradient(150deg,#2a3f63,#151a2b 70%)",
       tools: [["🧬", T("做角色卡", "New character"), () => { if (window.CARD270 && CARD270.open) return CARD270.open(null); crh("char"); }], ["📥", T("导入酒馆卡", "Import card"), () => { if (!(window.CARD270 && CARD270.open)) return crh("char"); CARD270.open(null); setTimeout(() => { const b = document.querySelector("#c270 [data-c270imp]"); if (b) b.click(); }, 80); }], ["⚡", T("快速捏人", "Quick builder"), () => crh("char")], ["✨", T("AI 定制角色", "AI character"), () => { if (window.DREAM198 && DREAM198.openChar) return DREAM198.openChar(); crh("char"); }],
-        ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { const el = [...document.querySelectorAll(".cre172 .sec, .cre172 h3, .cre172 b")].find(x => /我的角色卡|My character cards/.test(x.textContent)); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); }, 150); }],
+        ["🎭", T("我的角色卡", "My cards"), () => { close(); setTimeout(() => { if (window.MC291) MC291.open(); }, 60); }],
         ["📸", T("拍贴机", "Photo booth"), () => clickSel(".cre172 [data-booth]")], ["🎨", T("美化工坊", "Style studio"), () => window.SK263 && SK263.studio()], ["📘", T("创作导览", "Guide"), () => clickSel(".cre172 [data-g225]")]] },
     { k: "sim", ic: "🎲", t: T("模拟器 · 游戏", "Sims & games"), d: T("数值 · 事件 · 小游戏 · 世界书", "Stats · events · games · lore"), bg: "linear-gradient(150deg,#3d2a66,#17132a 70%)",
       tools: [["🎲", T("模拟器", "Simulator"), () => clickSel(".cre172 [data-ss240]")], ["🎮", T("小游戏", "Mini game"), () => clickSel(".cre172 [data-g249open]")],
@@ -9865,4 +9865,44 @@
     } catch (_) {}
     return r;
   };
+})();
+
+
+/* ===== mc291 · 2026-12-06 老板：点「角色 → 我的角色卡」应该是单独一页 =====
+   以前是关掉分区、在创作页里滚到那一段，经常找不到。⇒ 单独一页：我做过的全部角色卡（本机做的 + 账号里其他设备发布的），
+   每张卡的试玩 / 编辑 / 发布按钮照旧；最上面「＋ 做一张新角色卡」。点试玩、编辑会关掉这一页再打开对应页面；点发布留在这一页、状态自动刷新。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  let tm = 0, lastK = null;
+  function paint() {
+    const d = document.getElementById("mc291"); if (!d) { clearInterval(tm); return; }
+    const src = document.querySelector(".cre172 .c251mine");
+    const k = src ? (src.dataset.k || "") + "|" + src.innerHTML.length : "none";
+    if (k === lastK) return; lastK = k;
+    const body = d.querySelector(".mcb"); if (!body) return;
+    if (!src) { body.innerHTML = '<div class="mce"><div style="font-size:42px">🎭</div><b>' + T("还没有角色卡", "No characters yet") + '</b><p class="xs faint">' + T("做一张角色卡，发布后别人就能在发现页找到 TA 来聊。", "Make a character; once published, others can find and chat with them in Discover.") + "</p></div>"; return; }
+    const c = src.cloneNode(true); const h = c.querySelector("h4"); if (h) h.remove();
+    body.innerHTML = ""; body.appendChild(c);
+  }
+  function open() {
+    let d = document.getElementById("mc291"); if (!d) { d = document.createElement("div"); d.id = "mc291"; document.body.appendChild(d); }
+    d.innerHTML = '<div class="top"><button data-mc291x="1">‹</button><b>🎭 ' + T("我的角色卡", "My characters") + '</b></div><button class="btn btn-p btn-block mcn" data-mc291new="1">＋ ' + T("做一张新角色卡", "New character") + '</button><div class="mcb"></div>';
+    lastK = null; paint(); clearInterval(tm); tm = setInterval(paint, 1500);
+  }
+  function close() { const d = document.getElementById("mc291"); if (d) d.remove(); clearInterval(tm); }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-mc291x]")) { e.preventDefault(); close(); return; }
+    if (t.closest("[data-mc291new]")) { e.preventDefault(); close(); try { if (window.CARD270 && CARD270.open) CARD270.open(null); } catch (_) {} return; }
+    if (t.closest("#mc291 .c251mine button")) { if (t.closest("[data-c251pub],[data-c251priv]")) setTimeout(() => { lastK = null; }, 800); else setTimeout(close, 60); }
+  }, true);
+  const st = document.createElement("style");
+  st.textContent = "#mc291{position:fixed;inset:0;z-index:8400;overflow:auto;color:#F6F0F4;background:linear-gradient(150deg,#2a3f63,#151a2b 70%),#120f18;padding:0 14px 40px}"
+    + "#mc291 .top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 2px 10px}#mc291 .top button{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:34px;height:34px}#mc291 .top b{font-size:18px}"
+    + "#mc291 .mcn{margin:4px 0 12px}#mc291 .c251mine{display:flex;flex-direction:column;gap:8px}#mc291 .c251mine>p{margin:0 0 4px}#mc291 .card{background:rgba(10,8,16,.4);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px}"
+    + "#mc291 .mce{text-align:center;padding:40px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}";
+  document.head.appendChild(st);
+  window.MC291 = { open, close };
 })();
