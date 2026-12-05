@@ -44,6 +44,7 @@
 - [Star Bell Academy: Chosen by Three](https://miru.plus/stories/star-bell-academy-chosen-by-three.html): An adult transfer student must protect her scholarship, uncover a corrupted contest, and build trust with three adult spirit companions.
   - Tags: Fantasy, Romance, Academy
 - [Don't Pick My Next Stop](https://miru.plus/stories/don-t-pick-my-next-stop.html): A one-way journey, a final radio broadcast, and five lives crossing yours. Decide whose voices may be heard, and where you go next.
+  - Characters: Noah (36 years old, American, mechanic, co-parenting father); Mateo (30 years old, Mexican, documentary photographer); Jasper (28 years old, Irish, touring bassist and sound technician); Silas (34 years old, Canadian, mountain volunteer rescuer and forestry technician); Julian (37 years old, French, coastal ferry captain); Ada (58 years old, American, interviewee and community archive volunteer)
   - Tags: Romance, Adventure
 - [Six Bad Boys, One Forbidden Address](https://miru.plus/stories/six-bad-boys-one-forbidden-address.html): A Brooklyn walk-up for $1,200, utilities included. Three strange house rules. Six dangerous, beautiful roommates. On your first night, someone stands guard outside your door until dawn.
   - Premise: Fresh off being fired from your law firm, you move into 17 Halsey Street because it's cheap. The landlord leaves three rules: don't go into the basement, don't ask what happens at night, and never, under any circumstances, call the police. Six men live here: street racer Axel, hacker Noah, mechanic Roman, underground boxer Blake, frontman Jace, and tattoo artist Leon. Every night they disappear together, and one by one they come back before dawn. Behind the double-locked basement door lies the truth about a girl who vanished three years ago—and the real reason you lost your job. Who you trust, who you get close to, whose door you open is up to you. Who you end up with, or no one at all, is up to you too.
@@ -297,6 +298,12 @@
 - [Adrian](https://miru.plus/characters/adrian-after-office-hours.html): Adrian Cole — in After Office Hours
 - [Martin](https://miru.plus/characters/martin-after-office-hours.html): Martin — in After Office Hours
 - [Rachel](https://miru.plus/characters/rachel-after-office-hours.html): Rachel — in After Office Hours
+- [Noah](https://miru.plus/characters/noah-don-t-pick-my-next-stop.html): 36 years old, American, mechanic, co-parenting father — in Don't Pick My Next Stop
+- [Mateo](https://miru.plus/characters/mateo-don-t-pick-my-next-stop.html): 30 years old, Mexican, documentary photographer — in Don't Pick My Next Stop
+- [Jasper](https://miru.plus/characters/jasper-don-t-pick-my-next-stop.html): 28 years old, Irish, touring bassist and sound technician — in Don't Pick My Next Stop
+- [Silas](https://miru.plus/characters/silas-don-t-pick-my-next-stop.html): 34 years old, Canadian, mountain volunteer rescuer and forestry technician — in Don't Pick My Next Stop
+- [Julian](https://miru.plus/characters/julian-don-t-pick-my-next-stop.html): 37 years old, French, coastal ferry captain — in Don't Pick My Next Stop
+- [Ada](https://miru.plus/characters/ada-don-t-pick-my-next-stop.html): 58 years old, American, interviewee and community archive volunteer — in Don't Pick My Next Stop
 - [Axel](https://miru.plus/characters/axel-six-bad-boys-one-forbidden-address.html): Street racer—all provocation on the outside, still searching for his missing sister — in Six Bad Boys, One Forbidden Address
 - [Noah](https://miru.plus/characters/noah-six-bad-boys-one-forbidden-address.html): Genius hacker—cold and sharp-tongued, until you get close — in Six Bad Boys, One Forbidden Address
 - [Roman](https://miru.plus/characters/roman-six-bad-boys-one-forbidden-address.html): Motorcycle mechanic—the building's real keeper, steady as a wall — in Six Bad Boys, One Forbidden Address

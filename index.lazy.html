@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="648ce338f218 2026-12-05T20:09Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="344a8e854205 2026-12-05T20:25Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -31430,11 +31430,14 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
 (function () {
   "use strict";
   /* pro282：作为专业版后台连接页打开时（/?bridge282=1，看不见），不画界面、不放视频和音乐、不做预加载，只提供钻石 / AI / 发布接口 */
-  if (/[?&]bridge282=1/.test(location.search)) { try { const st = document.createElement("style"); st.textContent = "body>*{display:none!important}"; document.head.appendChild(st); const mk = () => { if (!document.getElementById("prox")) { const d = document.createElement("div"); d.id = "prox"; d.style.display = "none"; document.body.appendChild(d); } }; if (document.body) mk(); else addEventListener("DOMContentLoaded", mk); setInterval(() => { mk(); document.querySelectorAll("audio,video").forEach(m => { try { m.muted = true; m.pause(); } catch (_) {} }); }, 1000); } catch (_) {} }
+  if (/[?&]bridge282=1/.test(location.search)) { try { const st = document.createElement("style"); st.textContent = "body>*{display:none!important}"; document.head.appendChild(st); const mk = () => { if (!document.getElementById("prox")) { const d = document.createElement("div"); d.id = "prox"; d.style.display = "none"; document.body.appendChild(d); } }; /* perf292 实测（老板电脑）：专业版页面打开 3 秒后心跳就停了 —— 正是这个后台页在同一个标签里把整个主站跑起来的时候（首页、80 多部剧的素材、视频、广告，内存 226MB）。
+       ⇒ 后台页不再启动主站界面：不画首页 / 引导页（startApp、renderOB 变成空函数），只留下数据、钻石、AI、发布这些接口。 */
+    try { startApp = function () {}; } catch (_) {} try { renderOB = function () {}; } catch (_) {} try { renderMain = function () {}; } catch (_) {} try { renderTab = function () {}; } catch (_) {}
+    if (document.body) mk(); else addEventListener("DOMContentLoaded", mk); setInterval(() => { mk(); document.querySelectorAll("audio,video").forEach(m => { try { m.muted = true; m.pause(); } catch (_) {} }); }, 1000); } catch (_) {} }
   window.openStudioPro = function () {
     if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
     /* pro282：电脑网页版直接在当前标签页打开专业版（嵌在主站里会卡死）；专业版自己在后台连主站。想恢复嵌入：localStorage.miru_pro_embed="1" */
-    try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) { try { save(); } catch (_) {} location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; return; } } catch (_) {}
+    try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) { (window.__bc||function(){})("nav:save"); try { save(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; return; } } catch (_) {}
     /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
     try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
@@ -36340,8 +36343,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         if (c.n > FREE) {
           const blk = Math.floor((c.n - FREE - 1) / 10); c.paid = c.paid || 0;
           if (blk >= c.paid) {
-            if (c.n === FREE + 1) { try { toast(LZ(FREE + " 轮免费体验用完了，之后每 10 轮 1 💎", "Your " + FREE + " free turns are used — then 1 💎 per 10 turns")); } catch (_) {} }
-            let ok = false; try { ok = typeof spend === "function" ? spend(1, "sim") : true; } catch (_) {}
+            if (c.n === FREE + 1) { try { toast(LZ(FREE + " 轮免费体验用完了，之后每 10 轮 2 💎", "Your " + FREE + " free turns are used — then 2 💎 per 10 turns")); } catch (_) {} }
+            let ok = false; try { ok = typeof spend === "function" ? spend(2, "sim")   /* 2026-12-06 老板同意：模拟器每 10 轮 1 → 2（显示为 200 钻），原价扣掉首充翻倍后贴着成本 */ : true; } catch (_) {}
             if (!ok) { if (!ctx._retry185) c.n--; save(); return false; }
             c.paid = blk + 1;
           }
@@ -36372,7 +36375,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const html = '<div class="sim184opt" style="margin-top:12px;display:flex;flex-direction:column;gap:8px">' +
       '<button class="opt" data-sim184go="' + E(wid) + '"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式", "Free mode") + '</b><span>' + LZ("没有剧本和选项，想做什么都行；AI 演整个世界和所有角色", "No script, no choices — do anything; AI plays the whole world and cast") + '</span></span></button>' +
       (has ? '<button class="opt" data-sim184go="' + E(wid) + '" data-sim184cont="1"><span class="ic">🎲</span><span class="grow"><b>' + LZ("自由模式 · 接着我的剧本进度", "Free mode · continue from my story") + '</b><span>' + LZ("把剧本里最近发生的事带进来，从那里自由发展", "Brings in what just happened in the story and goes free from there") + '</span></span></button>' : '') +
-      '<small class="xs faint">' + LZ("前 " + FREE + " 轮免费体验，之后每 10 轮 1 💎", "First " + FREE + " turns free, then 1 💎 per 10 turns") + '</small></div>';
+      '<small class="xs faint">' + LZ("前 " + FREE + " 轮免费体验，之后每 10 轮 2 💎", "First " + FREE + " turns free, then 2 💎 per 10 turns") + '</small></div>';
     const st = sh.querySelector(".sheet-card .stack");
     if (st) st.insertAdjacentHTML("afterend", html);
     else { const card = sh.querySelector(".sheet-card"); if (card) card.insertAdjacentHTML("beforeend", html); }
@@ -45307,8 +45310,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
 
 
 /* ===== mc291 · 2026-12-06 老板：点「角色 → 我的角色卡」应该是单独一页 =====
-   第二版（老板：这一页太丑）：自己画，不再照搬创作页那一段。居中一栏；每张卡 = 头像 + 名字 + 一句身份 + 状态小标签，
-   下面一排按钮（💬 试玩 / ✎ 编辑 / 🌐 公开发布 / 🔒 先自己看）；电脑上两列。按钮沿用原来的处理逻辑。 */
+   第三版（老板：还是丑）：做成和发现页一样的海报卡 —— 3:4 立绘铺满，名字和一句介绍压在图下方的渐变上，左上角状态标签；
+   图下面一个主按钮「开始聊天」，再一排「编辑 / 公开发布」。电脑上一排 3～4 张，手机两张；第一格是「＋ 新角色卡」。 */
 (function () {
   "use strict";
   const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
@@ -45317,8 +45320,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let tm = 0, lastK = null, SRV = null, srvAt = 0;
   const local = () => { try { return Object.keys((S.mine && S.mine.chars) || {}).filter(id => { const c = S.mine.chars[id]; const w = c && typeof wd === "function" ? wd(c.w) : null; return c && c.n && w && (w.cast || []).length === 1 && !w.pack && !w.community; }); } catch (_) { return []; } };
   function srv() { if (Date.now() - srvAt < 60000) return; srvAt = Date.now(); let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return; Promise.resolve(capi("/works?mine=1")).then(r => { SRV = ((r && r.ok && r.j && r.j.works) || []).filter(w => w && w.format === "card"); lastK = null; paint(); }).catch(() => {}); }
-  const chip = s => s === "live" ? '<i class="st live">🌐 ' + T("已公开", "Live") + "</i>" : s === "private" ? '<i class="st priv">🔒 ' + T("仅自己可见", "Only me") + "</i>" : s ? '<i class="st rev">⏳ ' + T("审核中", "In review") + "</i>" : '<i class="st none">' + T("还没发布", "Not published") + "</i>";
-  const one = o => '<div class="m291c"><div class="hd">' + o.av + '<div class="nm"><b>' + E(o.name) + "</b><small>" + E(o.sub) + "</small>" + chip(o.st) + (o.far ? '<i class="st none">' + T("其他设备做的", "From another device") + "</i>" : "") + '</div></div><div class="bt">' + o.btns + "</div></div>";
+  const chip = s => s === "live" ? '<i class="st live">' + T("已公开", "Live") + "</i>" : s === "private" ? '<i class="st priv">' + T("仅自己可见", "Only me") + "</i>" : s ? '<i class="st rev">' + T("审核中", "In review") + "</i>" : '<i class="st none">' + T("未发布", "Draft") + "</i>";
+  const HUES = [[262, 330], [215, 280], [340, 20], [170, 220], [25, 340], [290, 200]];
+  const ph = n => { const s = String(n || "?"); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; const p = HUES[h % HUES.length]; return '<div class="ph" style="background:linear-gradient(155deg,hsl(' + p[0] + ',55%,42%),hsl(' + p[1] + ',60%,22%))"><span>' + E(s.trim().charAt(0).toUpperCase()) + "</span></div>"; };
+  const one = o => '<div class="m291c"><div class="cv">' + (o.img ? '<img src="' + E(o.img) + '" alt="" loading="lazy">' : ph(o.name)) + chip(o.st) + '<div class="ov"><b>' + E(o.name) + "</b>" + (o.sub ? "<small>" + E(o.sub) + "</small>" : "") + (o.far ? "<small>" + T("其他设备做的", "From another device") + "</small>" : "") + '</div></div><div class="bt">' + o.btns + "</div></div>";
   function paint() {
     const d = document.getElementById("mc291"); if (!d) { clearInterval(tm); return; }
     srv();
@@ -45326,16 +45331,18 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const k = ids.map(id => id + (S.mine.chars[id].c251st || "") + S.mine.chars[id].n).join(",") + "|" + extra.map(w => w.id + w.status).join(",");
     if (k === lastK) return; lastK = k;
     const body = d.querySelector(".mcb"); if (!body) return;
-    if (!ids.length && !extra.length) { body.innerHTML = '<div class="mce"><div style="font-size:46px">🎭</div><b>' + T("还没有角色卡", "No characters yet") + "</b><p>" + T("做一张角色卡，发布后别人就能在发现页找到 TA 来聊。", "Make a character; once published, others can find and chat with them in Discover.") + "</p></div>"; return; }
-    const letter = n => '<div class="av lt">' + E(String(n || "?").trim().charAt(0).toUpperCase()) + "</div>";
-    body.innerHTML = '<p class="tip">' + T("公开发布后出现在发现页「角色 · 🔥 社区角色」，聊的人越多越靠前；新卡前 7 天有额外曝光。", "Published cards appear in Discover → Characters; more chats rank higher.") + '</p><div class="m291g">'
-      + ids.map(id => { const c = S.mine.chars[id]; const sid = String(id).replace(/[^\w-]/g, ""); let av = ""; try { av = typeof avatar === "function" ? avatar(id, 56) : ""; } catch (_) {} let sub = ""; try { sub = String((typeof L === "function" ? L(c.role) : "") || "").replace(/\s+/g, " ").slice(0, 40); } catch (_) {}
-        return one({ av: av || letter(c.n), name: c.n, sub, st: c.c251st, btns: '<button class="b1" data-c272play="' + sid + '">💬 ' + T("试玩", "Play") + '</button><button data-c270open="' + E(id) + '">✎ ' + T("编辑", "Edit") + "</button>" + (c.c251st === "live" ? "" : '<button data-c251pub="' + E(id) + '">🌐 ' + T("公开发布", "Publish") + "</button>" + (c.c251st === "private" ? "" : '<button data-c251priv="' + E(id) + '">🔒 ' + T("先自己看", "Only me") + "</button>")) }); }).join("")
-      + extra.map(w => one({ av: letter(w.title), name: w.title || "", sub: "", st: w.status, far: 1, btns: '<button class="b1" data-wopen210="' + E(w.id) + '">💬 ' + T("试玩", "Play") + '</button><button data-wedit210="' + E(w.id) + '">✎ ' + T("编辑", "Edit") + "</button>" })).join("") + "</div>";
+    const cnt = d.querySelector(".top em"); if (cnt) cnt.textContent = (ids.length + extra.length) || "";
+    const add = '<button class="m291n" data-mc291new="1"><span>＋</span><b>' + T("新角色卡", "New character") + "</b><small>" + T("自己写，或导入酒馆卡", "Write one or import a card") + "</small></button>";
+    body.innerHTML = '<div class="m291g">' + add
+      + ids.map(id => { const c = S.mine.chars[id]; const sid = String(id).replace(/[^\w-]/g, ""); let img = ""; try { img = typeof artSrc === "function" ? String(artSrc(id) || "") : ""; } catch (_) {} if (/^data:image\/svg/.test(img)) img = "";
+        let sub = ""; try { sub = String((c.card270 && c.card270.tagline) || (typeof L === "function" ? L(c.role) : "") || "").replace(/\s+/g, " ").slice(0, 44); } catch (_) {}
+        return one({ img, name: c.n, sub, st: c.c251st, btns: '<button class="b1" data-c272play="' + sid + '">' + T("开始聊天", "Chat") + '</button><button data-c270open="' + E(id) + '">' + T("编辑", "Edit") + "</button>" + (c.c251st === "live" ? '<button disabled>' + T("已公开", "Live") + "</button>" : '<button data-c251pub="' + E(id) + '">' + T("公开发布", "Publish") + "</button>") }); }).join("")
+      + extra.map(w => one({ img: typeof w.cover === "string" ? w.cover : "", name: w.title || "", sub: "", st: w.status, far: 1, btns: '<button class="b1" data-wopen210="' + E(w.id) + '">' + T("开始聊天", "Chat") + '</button><button class="wide" data-wedit210="' + E(w.id) + '">' + T("编辑", "Edit") + "</button>" })).join("") + "</div>"
+      + '<p class="tip">' + T("公开发布后会出现在发现页「角色 · 社区角色」，聊的人越多越靠前；新卡前 7 天有额外曝光。", "Published cards appear in Discover → Characters; more chats rank higher.") + "</p>";
   }
   function open() {
     let d = document.getElementById("mc291"); if (!d) { d = document.createElement("div"); d.id = "mc291"; document.body.appendChild(d); }
-    d.innerHTML = '<div class="in"><div class="top"><button data-mc291x="1">‹</button><b>🎭 ' + T("我的角色卡", "My characters") + '</b><button class="new" data-mc291new="1">＋ ' + T("新角色卡", "New") + '</button></div><div class="mcb"></div></div>';
+    d.innerHTML = '<div class="top"><div class="tin"><button data-mc291x="1" aria-label="back">‹</button><b>' + T("我的角色卡", "My characters") + '</b><em></em></div></div><div class="in"><div class="mcb"></div></div>';
     lastK = null; paint(); clearInterval(tm); tm = setInterval(paint, 1500);
   }
   function close() { const d = document.getElementById("mc291"); if (d) d.remove(); clearInterval(tm); }
@@ -45343,23 +45350,63 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const t = e.target; if (!t || !t.closest) return;
     if (t.closest("[data-mc291x]")) { e.preventDefault(); close(); return; }
     if (t.closest("[data-mc291new]")) { e.preventDefault(); close(); try { if (window.CARD270 && CARD270.open) CARD270.open(null); } catch (_) {} return; }
-    if (t.closest("#mc291 .bt button")) { if (t.closest("[data-c251pub],[data-c251priv]")) { [800, 2500, 6000].forEach(ms => setTimeout(() => { lastK = null; }, ms)); } else setTimeout(close, 60); }
+    if (t.closest("#mc291 .bt button")) { if (t.closest("[data-c251pub],[data-c251priv]")) { [800, 2500, 6000].forEach(ms => setTimeout(() => { lastK = null; }, ms)); } else if (!t.closest("[disabled]")) setTimeout(close, 60); }
   }, true);
   const st = document.createElement("style");
-  st.textContent = "#mc291{position:fixed;inset:0;z-index:9000;overflow:auto;color:#F6F0F4;background:radial-gradient(circle at 15% 0%,rgba(120,150,255,.16),transparent 45%),linear-gradient(160deg,#1d2740,#120f18 60%)}"
-    + "#mc291 .in{max-width:920px;margin:0 auto;padding:0 16px 60px}"
-    + "#mc291 .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 12px;background:linear-gradient(#1b2338 70%,transparent)}#mc291 .top>button:first-child{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:inherit;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}#mc291 .top b{font-size:19px;flex:1}"
-    + "#mc291 .top .new{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer}"
-    + "#mc291 .tip{font-size:12.5px;opacity:.6;margin:2px 0 14px;line-height:1.6}"
-    + "#mc291 .m291g{width:auto;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}"
-    + "#mc291 .m291c{aspect-ratio:auto;width:auto;max-width:none;min-height:0;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}"
-    + "#mc291 .hd{display:flex;gap:12px;align-items:center;min-width:0}#mc291 .av{flex:none;width:56px!important;height:56px!important;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#6a5acd,#e87ea1)}#mc291 .av img{width:100%;height:100%;object-fit:cover;display:block}#mc291 .av.lt{display:grid;place-items:center;font-size:24px;font-weight:700;color:#fff}"
-    + "#mc291 .nm{min-width:0;flex:1}#mc291 .nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mc291 .nm small{display:block;font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 6px}"
-    + "#mc291 .st{display:inline-block;font-style:normal;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:6px;background:rgba(255,255,255,.08)}#mc291 .st.live{background:rgba(80,200,140,.18);color:#8fe3b5}#mc291 .st.priv{background:rgba(240,183,126,.16);color:#f0c896}#mc291 .st.rev{background:rgba(120,160,255,.18);color:#a9c3ff}#mc291 .st.none{opacity:.7}"
-    + "#mc291 .bt{display:flex;gap:8px;flex-wrap:wrap}#mc291 .bt button{flex:1 1 auto;min-width:76px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}#mc291 .bt button:hover{background:rgba(255,255,255,.12)}#mc291 .bt .b1{background:linear-gradient(90deg,rgba(232,185,138,.9),rgba(232,126,161,.9));color:#1b1520;border:0;font-weight:700}"
-    + "#mc291 .mce{text-align:center;padding:70px 10px;display:flex;flex-direction:column;gap:8px;align-items:center}#mc291 .mce p{opacity:.6;font-size:13px;max-width:320px}";
+  st.textContent = "#mc291{position:fixed;inset:0;z-index:9000;overflow:auto;color:#F6F0F4;background:radial-gradient(900px 500px at 80% -10%,rgba(232,126,161,.13),transparent 60%),radial-gradient(700px 500px at 0% 0%,rgba(122,99,201,.16),transparent 60%),#0e0b14}"
+    + "#mc291 .top{position:sticky;top:0;z-index:3;background:rgba(14,11,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}"
+    + "#mc291 .tin{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 20px 12px}#mc291 .tin button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:inherit;border-radius:999px;width:38px;height:38px;font-size:20px;line-height:1;cursor:pointer}#mc291 .tin b{font-size:20px;font-weight:700;letter-spacing:.02em}#mc291 .tin em{font-style:normal;font-size:13px;opacity:.5}"
+    + "#mc291 .in{max-width:1080px;margin:0 auto;padding:22px 20px 70px}"
+    + "#mc291 .m291g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px;width:auto;max-width:none}"
+    + "#mc291 .m291c{aspect-ratio:auto;width:auto;max-width:none;min-height:0;border-radius:20px;overflow:hidden;background:#17131f;border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}#mc291 .m291c:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5);border-color:rgba(232,185,138,.35)}"
+    + "#mc291 .cv{position:relative;aspect-ratio:3/4;overflow:hidden;background:#201a2c}#mc291 .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#mc291 .ph{position:absolute;inset:0;display:grid;place-items:center}#mc291 .ph span{font-size:72px;font-weight:800;color:rgba(255,255,255,.9);text-shadow:0 6px 24px rgba(0,0,0,.35)}"
+    + "#mc291 .ov{position:absolute;left:0;right:0;bottom:0;padding:54px 14px 12px;background:linear-gradient(transparent,rgba(12,9,18,.78) 45%,rgba(12,9,18,.96))}#mc291 .ov b{display:block;font-size:17px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mc291 .ov small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.45;opacity:.72;margin-top:3px}"
+    + "#mc291 .st{position:absolute;top:10px;left:10px;z-index:1;font-style:normal;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(14,11,20,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14)}#mc291 .st.live{color:#8fe3b5;border-color:rgba(143,227,181,.4)}#mc291 .st.priv{color:#f0c896;border-color:rgba(240,200,150,.4)}#mc291 .st.rev{color:#a9c3ff;border-color:rgba(169,195,255,.4)}#mc291 .st.none{color:rgba(255,255,255,.75)}"
+    + "#mc291 .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}#mc291 .bt button{padding:9px 6px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .15s}#mc291 .bt button:hover{background:rgba(255,255,255,.12)}#mc291 .bt button[disabled]{opacity:.45;cursor:default}#mc291 .bt .b1,#mc291 .bt .wide{grid-column:1/-1}#mc291 .bt .b1{background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;border:0;font-weight:700;font-size:14px;padding:10px 6px}#mc291 .bt .b1:hover{filter:brightness(1.07);background:linear-gradient(90deg,#e8b98a,#e87ea1)}"
+    + "#mc291 .m291n{border-radius:20px;border:1.5px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03);color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:260px;transition:background .15s,border-color .15s}#mc291 .m291n:hover{background:rgba(232,185,138,.08);border-color:rgba(232,185,138,.6)}#mc291 .m291n span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520}#mc291 .m291n b{font-size:15px}#mc291 .m291n small{font-size:12px;opacity:.55}"
+    + "#mc291 .tip{font-size:12.5px;opacity:.45;margin:26px 0 0;line-height:1.7;text-align:center}"
+    + "@media(max-width:560px){#mc291 .in{padding:16px 14px 60px}#mc291 .m291g{grid-template-columns:repeat(2,1fr);gap:12px}#mc291 .ph span{font-size:54px}#mc291 .ov b{font-size:15px}#mc291 .m291n{min-height:200px}}";
   document.head.appendChild(st);
   window.MC291 = { open, close };
+})();
+
+/* ===== au293 · 2026-12-06 老板：现在没有地方改创作者名字 =====
+   作者中心名字旁边加 ✎：改的是账号的创作者名字（作品、世界书、创作者主页上显示的作者名），和「故事里的名字」无关。
+   保存后服务器把已发布作品和世界书上的作者名一起换掉。 */
+(function () {
+  "use strict";
+  const zh = () => (typeof CL === "function" ? CL() === "zh" : true);
+  const T = (a, b) => zh() ? a : b;
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const say = m => { try { toast(m); } catch (_) {} };
+  function mount() { try { const b = document.querySelector("#au262p .me .nm b"); if (!b || b.parentElement.querySelector("[data-au293]")) return; if (typeof S !== "undefined" && S.creatorName293) b.textContent = S.creatorName293; b.insertAdjacentHTML("afterend", '<button data-au293="1" title="' + T("改名字", "Rename") + '" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:28px;height:28px;margin-left:8px;cursor:pointer;font-size:13px">✎</button>'); } catch (_) {} }
+  function ask() {
+    let tk = ""; try { tk = cloudInfo().token; } catch (_) {} if (!tk) return say(T("请先登录账号", "Please sign in first"));
+    const cur = (document.querySelector("#au262p .me .nm b") || {}).textContent || "";
+    let d = document.getElementById("au293"); if (d) d.remove(); d = document.createElement("div"); d.id = "au293";
+    d.style.cssText = "position:fixed;inset:0;z-index:10010;background:rgba(8,6,12,.72);display:grid;place-items:center;padding:20px";
+    d.innerHTML = '<div style="width:min(420px,100%);background:#1a1524;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;color:#F6F0F4;box-shadow:0 20px 60px rgba(0,0,0,.5)"><b style="font-size:17px">' + T("创作者名字", "Creator name") + '</b><p style="font-size:12.5px;opacity:.6;margin:6px 0 14px;line-height:1.6">' + T("显示在你发布的作品、世界书和创作者主页上（2～24 个字）。改了以后，已发布的作品也会一起换成新名字。", "Shown on your works, world books and creator page (2–24 characters). Published works are updated too.") + '</p><input id="au293i" maxlength="24" value="' + E(cur) + '" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:15px"><div style="display:flex;gap:10px;margin-top:16px"><button data-au293x="1" style="flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:none;color:inherit;font:inherit;cursor:pointer">' + T("取消", "Cancel") + '</button><button data-au293s="1" style="flex:1;padding:11px;border-radius:12px;border:0;background:linear-gradient(90deg,#e8b98a,#e87ea1);color:#1b1520;font:inherit;font-weight:700;cursor:pointer">' + T("保存", "Save") + "</button></div></div>";
+    document.body.appendChild(d); setTimeout(() => { const i = document.getElementById("au293i"); if (i) { i.focus(); i.select(); } }, 50);
+  }
+  async function saveName(btn) {
+    const i = document.getElementById("au293i"); const name = String((i && i.value) || "").trim();
+    if (name.length < 2) return say(T("名字至少 2 个字", "At least 2 characters"));
+    btn.disabled = true; btn.textContent = T("保存中…", "Saving…");
+    let r = null; try { r = await capi("/auth", { json: { op: "profile", name, creator: true } }); } catch (_) {}
+    if (!r || !r.ok) { btn.disabled = false; btn.textContent = T("保存", "Save"); return say(r && r.j && /not allowed/.test(r.j.error || "") ? T("这个名字不能用，换一个", "That name isn't allowed") : T("没保存成功，稍后再试", "Couldn't save — try again")); }
+    try { S.creatorName293 = name; save(); } catch (_) {}
+    const b = document.querySelector("#au262p .me .nm b"); if (b) b.textContent = name; const av = document.querySelector("#au262p .me .av"); if (av && !av.querySelector("img")) av.textContent = name.charAt(0).toUpperCase();
+    const d = document.getElementById("au293"); if (d) d.remove();
+    const n = (r.j && r.j.works) || 0; say(n ? T("已改名，" + n + " 部作品的作者名也换好了", "Renamed — " + n + " works updated") : T("已改名", "Renamed"));
+  }
+  window.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return; let x;
+    if (t.closest("[data-au293]")) { e.preventDefault(); e.stopPropagation(); ask(); return; }
+    if (t.closest("[data-au293x]") || t.id === "au293") { e.preventDefault(); const d = document.getElementById("au293"); if (d) d.remove(); return; }
+    if ((x = t.closest("[data-au293s]"))) { e.preventDefault(); saveName(x); return; }
+  }, true);
+  window.addEventListener("keydown", e => { if (e.key === "Enter" && e.target && e.target.id === "au293i") { const b = document.querySelector("[data-au293s]"); if (b) saveName(b); } });
+  setInterval(mount, 800);
 })();
 
 /* ===== perf292 · 2026-12-06 老板：电脑网页版创作中心卡顿 / 点了没反应，我这边的浏览器复现不出来 =====
