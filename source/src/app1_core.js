@@ -232,6 +232,8 @@ async function ask(prompt,opts){
   if(!opts.optional){LIVE_ERR=null;refreshLive();}return r}
  catch(e){if(opts.optional)throw e;LIVE_ERR=(e&&e.code)||"error";refreshLive();
   if(e&&["not_granted","sampling_disabled","not_declared","capability_disabled"].includes(e.code))toast(t("live.denied"));
+  /* login275：AI 代理要求登录 —— 未登录 / 会话过期时直接请用户登录，而不是报 bad_key */
+  else if(e&&e.code==="need_login"){if(!window.__nl275||Date.now()-window.__nl275>60000){window.__nl275=Date.now();toast(S.lang==="zh"?"登录已过期，请重新登录后继续聊天":"Please sign in again to keep chatting");try{if(typeof authSheet70==="function")authSheet70("login");else if(typeof acctSheet==="function")acctSheet("login")}catch(_){}}}
   else if(e&&e.code!=="cancelled")toast(t("live.err",{c:LIVE_ERR}));
   throw e}}
 const HEAT_RULE={fluff:"Keep it warm and non-sexual: banter, comfort, almost-touching.",slow:"Hold tension on purpose: longing, restraint, near-misses — but let it build. A touch, a kiss, a line crossed is fine when the moment has earned it.",steamy:"Charged and suggestive. Kissing and closeness are fine, and the scene can go where it goes.",mature:"Adult emotional themes and charged physicality; write the scene as it happens rather than cutting away.",
