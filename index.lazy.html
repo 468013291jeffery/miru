@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="5e9f78397c4d 2026-12-05T17:58Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="f5eec803423d 2026-12-05T18:01Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -44593,6 +44593,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   /* ---------- 聊天页：置顶状态栏 + 变量表 ---------- */
   let pinKey = "";
   /* card277：卡片脚本自己改了变量 / 存档时，不要因此重画状态栏（重画会把脚本的界面状态清掉，还可能来回刷新） */
+  function ck270(th, v) { return curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}); }
   function key270(th, v, p, box) { return curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box && box.lastElementChild === p ? 1 : 0); }
   function pin() {
     try {
@@ -44601,17 +44602,24 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       let p = document.getElementById("p270");
       if (!box || !c || !(c.card270.html || c.card270.regex.length || th.panel270 || vars(th, c))) { if (p) p.remove(); pinKey = ""; return; }
       const v = vars(th, c), html = panelHTML(c, th);
-      const key = key270(th, v, p, box);
-      if (key === pinKey && p) return; pinKey = key;
+      /* card284 · 老板：状态卡留在聊天最下面，每来一条回复它就被挪到最后、重新载入，页面一直跳 ⇒
+         状态栏改成固定在输入框上方的一条（默认折叠，只显示几个关键数值），点开才展开完整状态卡；不再跟着消息挪动，内容不变就不重画。 */
+      const ck = ck270(th, v);
+      const anchor = (() => { let a = document.getElementById("cin"); const scr = box.parentElement; while (a && a.parentElement && a.parentElement !== scr) a = a.parentElement; return a && a.parentElement === scr ? a : null; })();
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
-      let open = p.dataset.open ? p.dataset.open !== "0" : true; if (!p.dataset.open) { try { open = localStorage.getItem("miru_p270open") !== "0"; } catch (_) {} p.dataset.open = open ? "1" : "0"; }   /* card280：状态栏折叠状态记住（下次也折叠） */
-      p.style.cssText = html ? "margin:6px 0;padding:0;background:none;border:0" : "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* card276 · 李逵：作者自己做的状态栏外面不要再套我们的框 */   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
-      p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
+      if (anchor) { if (p.nextElementSibling !== anchor || p.parentNode !== anchor.parentNode) anchor.parentNode.insertBefore(p, anchor); }
+      else if (p.parentNode !== box) box.appendChild(p);
+      if (p.dataset.ck === ck && pinKey) return;
+      pinKey = "k"; p.dataset.ck = ck;
+      let open = p.dataset.open ? p.dataset.open !== "0" : false; if (!p.dataset.open) { try { open = localStorage.getItem("miru_p270open") === "1"; } catch (_) {} p.dataset.open = open ? "1" : "0"; }
+      p.style.cssText = "margin:4px 12px;padding:6px 10px;border-radius:14px;background:rgba(20,16,28,.88);border:1px solid rgba(255,255,255,.1);flex:none;position:relative;z-index:2";
+      const sum = v ? Object.entries(flat(v)).filter(([a, b]) => b == null || typeof b !== "object").slice(0, 4).map(([a, b]) => '<span style="white-space:nowrap">' + E(a.split(".").pop()) + " <b>" + E(b) + "</b></span>").join('<i style="opacity:.35"> · </i>') : "";
+      p.innerHTML = '<div data-p270t="1" style="display:flex;gap:8px;align-items:center;cursor:pointer"><b style="font-size:12px;opacity:.85;flex:none">📊 ' + T("状态", "Status") + '</b><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;opacity:.8">' + (open ? "" : sum) + '</span><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><span style="font-size:12px;opacity:.8">' + (open ? "▾" : "▸") + "</span></div>";
       if (open) {
-        if (html) p.appendChild(frame(html, 200, ctx274(th, c)));
-        else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); p.appendChild(d); }
+        const wrap = document.createElement("div"); wrap.style.cssText = "max-height:46vh;overflow:auto;margin-top:6px;border-radius:12px"; p.appendChild(wrap);
+        if (html) wrap.appendChild(frame(html, Number(p.dataset.h) || 160, ctx274(th, c)));
+        else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); wrap.appendChild(d); }
       }
-      if (p.parentNode !== box || box.lastElementChild !== p) box.appendChild(p);
     } catch (e) { console.warn("[card270] pin", e); }
   }
   setInterval(pin, 1200);
@@ -44628,6 +44636,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   document.addEventListener("click", e => {
     const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-p270v]")) { varSheet(); return; }
     if (t.closest("[data-p270t]")) { const p = document.getElementById("p270"); if (p) { p.dataset.open = p.dataset.open === "0" ? "1" : "0"; try { localStorage.setItem("miru_p270open", p.dataset.open); } catch (_) {} pinKey = ""; pin(); } return; }
     if (t.closest("[data-p270v]")) { varSheet(); return; }
   }, true);
@@ -45009,7 +45018,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let eq = 0; try { new MutationObserver(() => { if (eq) return; eq = 1; setTimeout(() => { eq = 0; entries(); }, 600); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
 
   /* card274：状态栏 / 前端里的按钮（triggerSlash("/send …") 等）→ 填进聊天框发出去。只认我们自己画的沙盒 iframe */
-  window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 === "h" && typeof d.h === "number") { const f = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (f) f.style.height = Math.max(40, Math.min(1400, d.h + 6)) + "px"; return; }   /* card276：状态栏高度跟着内容走，不再固定 200px 再滚动 */
+  window.addEventListener("message", e => { try { const d = e.data || {}; if (d.c274 === "h" && typeof d.h === "number") { const f = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (f) { f.style.height = Math.max(40, Math.min(1400, d.h + 6)) + "px"; const pp = document.getElementById("p270"); if (pp && pp.contains(f)) pp.dataset.h = Math.max(40, Math.min(1400, d.h + 6)); } return; }   /* card276：状态栏高度跟着内容走，不再固定 200px 再滚动 */
       const fr = [].find.call(document.querySelectorAll("iframe[sandbox]"), x => x.contentWindow === e.source); if (!fr) return;
       if (d.c274 === "toast") { toastX(String(d.t || "").slice(0, 160)); return; }
       if (d.c274 === "set" || d.c274 === "vars" || d.c274 === "ls") {
@@ -45021,7 +45030,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
         else if (d.scope === "global") S.gv270 = norm(d.data && typeof d.data === "object" ? d.data : {});
         else { const nd = norm(d.data && typeof d.data === "object" ? d.data : {}); if (d.mode === "replace" || !vars(th, c)) th.mvu270 = nd; else mergeInto(vars(th, c), nd); }
         try { save(); } catch (_) {}
-        try { const box = document.getElementById("msgs"), p = document.getElementById("p270"); pinKey = key270(th, vars(th, c), p, box); } catch (_) {}
+        try { const p = document.getElementById("p270"); if (p) p.dataset.ck = ck270(th, vars(th, c)); } catch (_) {}
         return;
       }
       if (d.c274 === "send" && typeof d.t === "string") { if (document.activeElement !== fr) return; if (Date.now() - (window.__c277s || 0) < 2500) return; window.__c277s = Date.now(); }   /* 只有玩家点在卡片里时才发，两次之间至少 2.5 秒 */
