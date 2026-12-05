@@ -4547,7 +4547,7 @@
     try {
       const pack = packOf(P);
       const r = await capi("/works", { json: { op: "publish", private: test ? true : !!P.priv, work: { id: test ? (P.testId || undefined) : (P.cloudId || undefined), title: (test ? T("【试玩】", "[Test] ") : "") + (P.title || T("未命名模拟器", "Untitled")), hook: String(P.intro || "").slice(0, 200), lang: Z() ? "zh" : "en", orient: "all", tags: [P.kind === "game" ? "Game" : "Simulator"].concat((P.tags || []).filter(g => g !== "Simulator" && g !== "Game" && TAGS.some(t => t[0] === g))).slice(0, 10), cover: P.cover || null, pack } } });
-      if (!r || !r.ok) return toastS((r && r.j && (r.j.error || (r.j.reasons || []).join("，"))) || T("发布没成功", "Publish failed"));
+      if (!r || !r.ok) { /* 2026-12-06 老板：发布被挡只显示一句英文「blocked by safety review」，不知道为什么 ⇒ 说清楚原因和怎么办 */ const rs = (r && r.j && r.j.reasons) || []; if (r && r.status === 422 && rs.length) return toastS(T("没通过内容检查：", "Content check failed: ") + rs.map(x => /^explicit/.test(x) ? T("公开作品里有露骨词（" + x.replace(/^explicit:\s*/, "") + "），改掉这些词，或者先勾「仅自己可见」发布", "explicit words (" + x.replace(/^explicit:\s*/, "") + ") — remove them or publish as Only me") : /minor/.test(x) ? T("出现了未成年人和恋爱内容，角色必须是成年人", "minors in a romance — characters must be adults") : x).join("；")); return toastS((r && r.j && (r.j.error || rs.join("，"))) || T("发布没成功", "Publish failed")); }
       const id = r.j.id;
       if (test) { P.testId = id; persist(); if (window.MIRU_TESTPLAY225) { document.getElementById("ss240").remove(); await window.MIRU_TESTPLAY225(id); } return; }
       P.cloudId = id; persist(); render();
