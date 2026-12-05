@@ -118,7 +118,7 @@ module.exports = L.wrap(async (req, res) => {
       success_url: 'https://miru.plus/?xs=done',
       cancel_url: 'https://miru.plus/',
       locale: lang === 'zh' ? 'zh' : lang,
-      line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: PRICE[sku], product_data: { name: 'MIRU ' + ((((await L.config()).skus || {})[sku] && Number((await L.config()).skus[sku].gems) || GEMS[sku]) * 10) + ' Diamonds', description: 'MIRU in-app diamonds (' + sku + ')', tax_code: TAX } } } },
+      line_items: { 0: { quantity: 1, price_data: { currency: 'usd', unit_amount: PRICE[sku], product_data: { name: 'MIRU ' + ((((await L.config()).skus || {})[sku] && Number((await L.config()).skus[sku].gems) || GEMS[sku]) * 100) + ' Diamonds', description: 'MIRU in-app diamonds (' + sku + ')', tax_code: TAX } } } },
       metadata: { uid: String(u.uid), sku },
       payment_intent_data: { metadata: { uid: String(u.uid), sku } },
       payment_method_options: { wechat_pay: { client: 'web' } }   /* 2026-12-05：微信支付在 Checkout 里要声明 client=web 才会出现 */
