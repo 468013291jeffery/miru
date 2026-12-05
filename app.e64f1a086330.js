@@ -29029,6 +29029,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
 #pc-lib .card{background:#16141C;border:1px solid #2A2531;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 #pc-lib .card:hover{transform:translateY(-3px);border-color:#F0B77E88}
 #pc-lib .card video{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
+#pc-lib .vb277{position:relative;display:block}#pc-lib .vb277 video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .2s;background:transparent}#pc-lib .vb277 video.on{opacity:1}
 #pc-lib .card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1a25;display:block}
 #pc-lib .card b{display:block;font-size:15px;padding:10px 12px 0;line-height:1.35}
 #pc-lib .card small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#AAA1B0;font-size:12.5px;line-height:1.5;padding:6px 12px 14px}
@@ -29054,7 +29055,7 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
   function gridHTML() {
     const L2 = items();
     if (!L2.length) return '<div class="empty">' + esc(T("没有找到作品", "No stories found")) + '</div>';
-    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<video muted loop playsinline preload="none"' + (x.img ? ' poster="' + esc(x.img) + '"' : '') + ' data-src="' + esc(x.vid) + '"></video>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
+    return L2.map((x, i) => '<button class="card" data-' + x.k + '="' + esc(x.id) + '">' + (x.vid ? '<span class="vb277">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 6 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<video muted loop playsinline preload="none" data-src="' + esc(x.vid) + '"></video></span>' : x.img ? '<img src="' + esc(x.img) + '" alt="" decoding="async"' + (i < 12 ? '' : ' loading="lazy"') + '>' : '<img alt="">') + '<b>' + esc(x.t) + '</b><small>' + esc(x.h) + '</small></button>').join("");
   }
   function libHTML() {
     return '<h2>' + esc(T("全部剧目", "All stories")) + '</h2><p class="sub">' + esc(T("选一部开始：你说的话和做的选择都会改变结局。", "Pick a story — what you say and choose changes the ending.")) + '</p>' +
@@ -29088,8 +29089,10 @@ html.pc195 #pc-lib{display:block;position:fixed;left:748px;right:0;top:0;bottom:
        ⇒ 剧目墙只显示封面，鼠标移到哪张卡就只播那一张，移开就停并释放解码器。 */
     if (g.__hov205) return; g.__hov205 = 1;
     io = io || 1;
-    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
-    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
+    g.addEventListener("mouseover", e => { const c = e.target.closest && e.target.closest(".card"); const v = c && c.querySelector("video[data-src]"); if (!v || v.__on) return; v.__on = 1; if (!v.src) v.src = v.dataset.src; v.onplaying = () => { if (v.__on) v.classList.add("on"); }; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    g.addEventListener("mouseout", e => { const c = e.target.closest && e.target.closest(".card"); if (!c || (e.relatedTarget && c.contains(e.relatedTarget))) return; const v = c.querySelector("video[data-src]"); if (!v || !v.__on) return; v.__on = 0; v.classList.remove("on"); try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_) {} });
+    /* 2026-12-05 剧目墙以前给每张卡的视频都直接挂封面（poster），封面图每张 2～3 MB、poster 不能懒加载 ⇒ 一打开电脑版就同时下载 50 多张、上百 MB，
+       网络和浏览器磁盘缓存被占满，整个浏览器发卡、专业版的页面也下载不下来。现在封面改成普通图片懒加载（滚到附近才下载），视频只在鼠标移上去时才加载。 */
   }
   /* App 里的作品卡（发现页横排等）：PC 上鼠标移上去就播预告，移开停 */
   let hv = false;
@@ -43355,6 +43358,32 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       .observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
   }
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+
+/* ===== 2026-12-05 专业版「打开得有点慢，网络可能不太好」（pro277）=====
+   在老板电脑（Edge / Tabbit）上实测：点专业版后主线程一直正常（心跳每 0.5 秒都在），但编辑器页面本身迟迟下载不下来（框里 0 个元素），
+   服务器收到的诊断记录也晚 13～40 秒才到 —— 是网络被占满了：背后的主站页面还在同时下载、播放几十个预告视频（首页一屏就加载 40 个左右），
+   走 VPN / 网速一般时，编辑器的页面排在视频后面等。
+   ⇒ 打开专业版的那一刻，把背后主站所有视频停下并断开下载（腾出网络给编辑器），关掉专业版后再恢复。 */
+(function () {
+  "use strict";
+  const parked = [];
+  function park() {
+    document.querySelectorAll("video").forEach(v => {
+      if (v.closest("#prox") || v.__p277) return;
+      try { const src = v.getAttribute("src"); v.__p277 = { src, play: !v.paused }; v.pause(); if (src) { v.removeAttribute("src"); v.load(); } parked.push(v); } catch (_) {}
+    });
+  }
+  function unpark() {
+    while (parked.length) { const v = parked.pop(); const p = v.__p277; v.__p277 = null; try { if (p && p.src && !v.getAttribute("src")) v.setAttribute("src", p.src); if (p && p.play) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } } catch (_) {} }
+  }
+  let open = false;
+  new MutationObserver(() => {
+    const on = !!document.getElementById("prox");
+    if (on && !open) { open = true; park(); setTimeout(park, 1500); }
+    else if (!on && open) { open = false; unpark(); }
+  }).observe(document.body, { childList: true });
+  window.__p277 = () => ({ open, parked: parked.length });
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
