@@ -219,7 +219,8 @@ module.exports = L.wrap(async (req, res) => {
     const priv = b.private === true || w.private === true;
     const status = (prev[0] && ['rejected', 'takedown'].includes(prev[0].status)) ? 'pending' : priv ? 'private' : (s.err.length || cfg.community_auto_live === false) ? 'pending' : 'live';
     const me = await sql('SELECT name, email FROM users WHERE id=$1', [u.uid]);
-    const author = (b.authorName || (me[0] && (me[0].name || (me[0].email || '').split('@')[0])) || 'creator').slice(0, 40);
+    /* 2026-12-06 作者名以账号里的创作者名字为准（作者中心可以改）；没设过才用客户端带来的名字 */
+    const author = ((me[0] && me[0].name) || b.authorName || (me[0] && (me[0].email || '').split('@')[0]) || 'creator').slice(0, 40);
     const id = w.id && /^w_[a-z0-9]+$/.test(w.id) ? w.id : L.newId('w_');
     const own = await sql('SELECT author FROM works WHERE id=$1', [id]);
     if (own[0] && own[0].author !== u.uid) return L.bad(res, 'not your work', 403);
