@@ -24,7 +24,7 @@ async function lcCall(input,opts){opts=opts||{};const key=lcKey();if(!key&&!LC_P
  let r;try{r=await fetch(url,{method:"POST",headers:hd,body:JSON.stringify(body),signal:ctl.signal})}
  catch(e){clearTimeout(tm);throw {code:opts.signal&&opts.signal.aborted?"cancelled":ctl.signal.aborted?"timeout":"network",message:String(e&&e.message||e)}}
  if(!r.ok){clearTimeout(tm);let msg="";try{const j=await r.json();msg=(j.error&&(j.error.message||j.error.code))||j.message||""}catch(_){}
-  throw {code:r.status===401||r.status===403?"bad_key":r.status===429?"rate_limited":"http_"+r.status,message:msg}}
+  throw {code:r.status===401||r.status===403?(!key&&/sign|session|account|admin token/i.test(msg)?"need_login":"bad_key"):r.status===429?"rate_limited":"http_"+r.status,message:msg}}
  if(!stream){let j;try{j=await r.json()}catch(e){clearTimeout(tm);throw {code:"bad_response",message:String(e&&e.message||e)}}clearTimeout(tm);if(j&&j.error&&!j.choices)throw {code:String(j.error.code||"upstream"),message:j.error.message||""};const ch0=(j.choices||[])[0]||{};return {text:lcClean(ch0.message&&ch0.message.content),truncated:ch0.finish_reason==="length"}}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf="",text="",fin=null;
  while(true){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
