@@ -9819,3 +9819,27 @@
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { const s = document.querySelector(".m2s"); if (s && !s.querySelector("[data-m280x]")) s.insertAdjacentHTML("beforeend", '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" style="flex:1" data-m280x="1">📦 ' + T("导出记忆", "Export memory") + '</button><button class="btn btn-g" style="flex:1" data-m280i="1">📥 ' + T("导入记忆", "Import memory") + '</button></div><p class="xs faint" style="margin:6px 2px 0">' + T("聊崩了想重开？先导出，新开一局后再导入，他会记得你们之间发生过的事。", "Starting over? Export here, then import into the new save.") + "</p>"); } catch (_) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   window.MEM280 = { pack, importText };
 })();
+
+
+/* ===== bgm286 · 2026-12-06 老板：在角色卡聊天页，后台还在放刚才短剧的音乐 =====
+   原因：音乐只在离开聊天页（show 到别的页面）时才停；从一部剧的聊天直接换到另一段聊天，页面都是同一个聊天页，上一部剧的音乐就一直放。
+   另外角色卡 / 自建角色没有所属的剧，以前也会套一首默认配乐。
+   ⇒ 换到另一段对话时：新对话不属于任何剧 → 停掉音乐；属于另一部剧 → 先停掉，再按新剧的配乐放。没有所属剧的对话不再自动放配乐。 */
+(function () {
+  "use strict";
+  if (typeof openThread !== "function" || typeof bgmStop !== "function") return;
+  const widOf = th => { try { return th ? (th.wid || ((typeof ch === "function" && th.cast && ch(th.cast[0])) || {}).w || null) : null; } catch (_) { return null; } };
+  if (typeof bgmForThread === "function") { const B0 = bgmForThread; bgmForThread = function (th) { return widOf(th) ? B0.apply(this, arguments) : null; }; }
+  const O = openThread;
+  openThread = function () {
+    const prev = typeof curT !== "undefined" ? curT : null;
+    const r = O.apply(this, arguments);
+    try {
+      if (curT !== prev) {
+        const wid = widOf(S.threads && S.threads[curT]), want = typeof BGM !== "undefined" && BGM ? BGM.want : null;
+        if (!wid || !want || want.wid !== wid) bgmStop();
+      }
+    } catch (_) {}
+    return r;
+  };
+})();
