@@ -199,7 +199,8 @@ module.exports = L.wrap(async (req, res) => {
     if (op === 'logout_all') { const up = await sql('UPDATE users SET tv=COALESCE(tv,0)+1 WHERE id=$1 RETURNING *', [u.id]); return signedIn(res, sql, up[0]); }
     /* 2026-12-04 自定义头像：上传的小图（data:image，≤60KB）或模板编号 tpl:N；空 = 恢复默认 */
     if (op === 'avatar') { const v = b.avatar == null ? '' : String(b.avatar); if (v && !(/^tpl:\d{1,2}$/.test(v) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length <= 60000))) return L.bad(res, 'bad avatar'); const up = await sql('UPDATE users SET avatar=$2 WHERE id=$1 RETURNING *', [u.id, v || null]); return L.send(res, 200, { user: pubUser(up[0]) }); }
-    if (op === 'profile') { const up = await sql('UPDATE users SET name=$2 WHERE id=$1 RETURNING *', [u.id, String(b.name || '').slice(0, 40) || null]); return L.send(res, 200, { user: pubUser(up[0]) }); }
+    /* 2026-12-06 老板：要能改创作者名字 ⇒ 改名后，已发布的作品和世界书上的作者名一起换 */
+    if (op === 'profile') { const nm = String(b.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 24); if (b.creator === true && nm.length < 2) return L.bad(res, 'name too short'); if (nm && L.safety([nm]).length) return L.bad(res, 'name not allowed'); const up = await sql('UPDATE users SET name=$2 WHERE id=$1 RETURNING *', [u.id, nm || null]); let n = 0; if (nm) { try { n = (await sql('UPDATE works SET author_name=$2 WHERE author=$1 RETURNING id', [u.id, nm])).length; } catch (_) {} try { await sql("UPDATE events SET props = jsonb_set(props, '{author_name}', to_jsonb($2::text)) WHERE name='lorebook' AND props->>'author'=$1", [u.id, nm]); } catch (_) {} } return L.send(res, 200, { user: pubUser(up[0]), works: n }); }
   }
 
   const email = String(b.email || '').trim().toLowerCase(), pw = String(b.password || '');
