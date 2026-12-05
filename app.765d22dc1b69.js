@@ -41550,11 +41550,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   const ROLE = [["#msgs > .m-narr", "narration"], ["#msgs > .m-act", "action"], ["#msgs > .m-react", "reaction"], ["#msgs > .m-row.me", "player"], ["#msgs > .m-row:not(.me)", "bubble-row"], ["#msgs > .m-row:not(.me) .bubble", "bubble"], ["#msgs .m-who", "name"], ["#msgs .bubn", "name"], ["#msgs > .s229c", "options"]];
   let skStyle = null, lastCss = null;
+  window.__sk263apply = () => { try { applyChat(); const th = curTh(), sk = th && skinOf(th); return sk ? (sk.cssWy ? 2 : 1) : 0; } catch (_) { return 0; } };
   function applyChat() {
     try {
       const th = document.querySelector("#s-chat.on, #s-chat:not([hidden])") ? curTh() : null; const sk = th && skinOf(th);
+      /* card279 · 李逵：作者的美化和平台的「📜 文游模式」叠在一起，两套样式混着出 ⇒ 有作者美化的作品，样式完全交给作者：
+         💬 气泡 = 作者的「样式 CSS」，📜 文游 = 作者的「文游模式样式」（没写就继续用气泡那套），平台自己的文游长卷样式不再叠上去。 */
+      let wy = false; try { wy = localStorage.getItem("miru_wy262b") === "1"; } catch (_) {}
       document.body.classList.toggle("sk263", !!sk);
-      const css = sk ? scope(sk.css, "body.sk263 #s-chat") : "";
+      if (sk) document.body.classList.remove("wy262"); else document.body.classList.toggle("wy262", wy);
+      document.body.classList.toggle("sk263wy", !!(sk && wy && sk.cssWy));
+      const css = sk ? scope(wy && sk.cssWy ? sk.cssWy : sk.css, "body.sk263 #s-chat") : "";
       if (css !== lastCss) { if (!skStyle) { skStyle = document.createElement("style"); skStyle.id = "sk263css"; document.head.appendChild(skStyle); } skStyle.textContent = css; lastCss = css; }
       if (sk) ROLE.forEach(([q, c]) => document.querySelectorAll("#s-chat " + q + ":not(." + c + ")").forEach(el => el.classList.add(c)));
     } catch (_) {}
@@ -41624,10 +41630,10 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div class="pv"><div class="pvh"><span>👁 ' + T("实时预览", "Live preview") + '</span><button data-sk263tpl="1">✨ ' + T("套用示例模板", "Use example") + '</button></div><div class="host"></div></div>'
       + '<div class="tabs"><button data-sk263tab="f" class="on">' + T("输出格式", "Format") + '</button><button data-sk263tab="c">' + T("样式 CSS", "CSS") + '</button><button data-sk263tab="t">' + T("示例回复", "Sample") + "</button></div>"
       + '<div class="pane" data-p="f"><p class="hint">' + T("告诉 AI 每一轮要带哪些标签，标签会在聊天里变成卡片。", "Tags the AI adds each turn; they render as cards in chat.") + '</p><textarea data-sk263f rows="6" placeholder="' + E(T("例：每轮最后带上 <status>时间｜地点｜好感</status>，再给 3 个选项 <options><option>…</option></options>。点下面「套用示例模板」看完整写法", "e.g. end each turn with <status>time | place | affection</status> and 3 <options>. Tap “Use example template” below")) + '"></textarea></div>'
-      + '<div class="pane" data-p="c" hidden><p class="hint">' + T("可用的类名：", "Classes: ") + '<code>.narration .bubble .name .action .player .options .option .t-标签名</code><button data-sk263clr="1">' + T("清空", "Clear") + '</button></p><textarea data-sk263c rows="9" spellcheck="false" placeholder=".bubble{ background:#2a1f3d; border-radius:16px }\n.name{ color:#ffb86b }\n.t-status{ text-align:center }"></textarea></div>'
+      + '<div class="pane" data-p="c" hidden><p class="hint">' + T("可用的类名：", "Classes: ") + '<code>.narration .bubble .name .action .player .options .option .t-标签名</code><button data-sk263clr="1">' + T("清空", "Clear") + '</button></p><textarea data-sk263c rows="9" spellcheck="false" placeholder=".bubble{ background:#2a1f3d; border-radius:16px }\n.name{ color:#ffb86b }\n.t-status{ text-align:center }"></textarea><p class="hint">' + T("📜 文游模式样式（选填）：玩家在顶栏切到「📜 文游」时用这一套；不写就一直用上面这套。", "📜 Novel-mode CSS (optional): used when the player switches to novel mode.") + '</p><textarea data-sk263cw rows="6" spellcheck="false" placeholder=".narration{ font-size:16px; line-height:2 }\n.bubble{ background:none; border:0; padding:0 }"></textarea></div>'
       + '<div class="pane" data-p="t" hidden><p class="hint">' + T("贴一段回复：「旁白：」「名字：」「*动作*」「你：」和标签都能识别。", "Paste a reply: Narration:, Name:, *action*, You: and tags.") + '</p><textarea data-sk263t rows="8"></textarea></div></div>';
     const host = d.querySelector(".host"); const sh = host.attachShadow({ mode: "open" });
-    const fill = w => { const s = w.skin263 || {}; d.querySelector("[data-sk263on]").checked = s.on !== false && !!(s.css || s.fmt); d.querySelector("[data-sk263f]").value = s.fmt || ""; d.querySelector("[data-sk263c]").value = s.css || ""; d.querySelector("[data-sk263t]").value = s.sample || SAMPLE_TXT; render(); };
+    const fill = w => { const s = w.skin263 || {}; d.querySelector("[data-sk263on]").checked = s.on !== false && !!(s.css || s.fmt); d.querySelector("[data-sk263f]").value = s.fmt || ""; d.querySelector("[data-sk263c]").value = s.css || ""; { const cw = d.querySelector("[data-sk263cw]"); if (cw) cw.value = s.cssWy || ""; } d.querySelector("[data-sk263t]").value = s.sample || SAMPLE_TXT; render(); };
     const render = () => { const css = d.querySelector("[data-sk263c]").value, txt = d.querySelector("[data-sk263t]").value; sh.innerHTML = "<style>" + BASE + "\n" + css.replace(/<\/style/gi, "") + '</style><div class="chat">' + sampleHTML(txt) + "</div>"; };
     let tm = 0; d.addEventListener("input", e => { if (e.target.matches("[data-sk263c],[data-sk263t]")) { clearTimeout(tm); tm = setTimeout(render, 120); } });
     d.addEventListener("change", e => { if (e.target.matches("[data-sk263w]")) { const w = L.find(x => x._id === e.target.value); if (w) fill(w); } });
@@ -41644,7 +41650,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (t.closest("[data-sk263save]")) {
       const w = d._cur(); if (!w) return; const real = S.mine.worlds[w._id]; if (!real) return;
       const css = d.querySelector("[data-sk263c]").value.slice(0, 20000), fmt = d.querySelector("[data-sk263f]").value.slice(0, 2500), sample = d.querySelector("[data-sk263t]").value.slice(0, 4000);
-      real.skin263 = { on: d.querySelector("[data-sk263on]").checked, css, fmt, sample, at: Date.now() };
+      real.skin263 = { on: d.querySelector("[data-sk263on]").checked, css, cssWy: ((d.querySelector("[data-sk263cw]") || {}).value || "").slice(0, 20000), fmt, sample, at: Date.now() };
       try { save(); } catch (_) {}
       try { toast(T("已保存。在这部作品的聊天里就能看到；发布或重新发布到社区后，别人玩也是这套样式", "Saved — applies in this story's chat and travels with it when published")); } catch (_) {}
       lastCss = null; applyChat();
@@ -42161,6 +42167,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.addEventListener("click", e => {
     if (!e.target.closest || !e.target.closest("[data-wy262]")) return;
     e.preventDefault(); e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (_) {} apply();
+    /* card279：有作者美化的作品由作者的两套样式切换 */
+    { let r = 0; try { r = window.__sk263apply ? window.__sk263apply() : 0; } catch (_) {} if (r === 1) { try { toast(zh() ? "这部作品用的是作者做的美化样式（作者没有单独做文游版）" : "This story uses the creator's own style"); } catch (_) {} return; } if (r === 2) { try { toast(on ? (zh() ? "📜 作者的文游样式" : "Creator's novel style") : (zh() ? "💬 作者的气泡样式" : "Creator's bubble style")); } catch (_) {} return; } }
     try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
   }, true);
   const P = "body.wy262 #s-chat #msgs > ";
@@ -42477,9 +42485,11 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest) return; let x;
     /* 2026-12-05 老板：点「公开发布 / 先自己看」后应该直接跳去试玩 ⇒ 发布成功就打开和这张卡的聊天 */
+    /* card279 · 李逵：点「私密发布」有时没反应 —— 网络慢时要等好几秒，按钮没有任何变化，看起来像没点上；连点还会重复发布 ⇒ 点了按钮立刻变成「发布中…」并锁住，结束后恢复 */
+    const busy = (x, p) => { if (x.dataset.c279) return null; x.dataset.c279 = "1"; const old = x.innerHTML; x.disabled = true; x.textContent = T("发布中…", "Publishing…"); return Promise.resolve(p).finally(() => { x.disabled = false; x.innerHTML = old; delete x.dataset.c279; }); };
     const go251 = id => ok => { if (!ok) return; setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 300); };
-    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251pub; Promise.resolve(publishChar(id, false)).then(go251(id)); return; }
-    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251priv; Promise.resolve(publishChar(id, true)).then(go251(id)); }
+    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); if (x.dataset.c279) return; const id = x.dataset.c251pub; busy(x, publishChar(id, false)).then(go251(id)); return; }
+    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); if (x.dataset.c279) return; const id = x.dataset.c251priv; busy(x, publishChar(id, true)).then(go251(id)); }
   }, true);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
@@ -42855,8 +42865,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const out = [];
       ids.forEach((id, i) => {
         const c = ch(id), k = K(c), head = i === 0 ? LIM.head : 3000;
+        if (k.sim) out.push("SIMULATOR CARD — \"" + c.n + "\" is a simulator / game master, NOT one fixed character. Act as the system and narrator: let the player set their own identity (if they have not yet, briefly ask who they want to be), then generate NPCs, places, events and drama on the fly strictly within the creator's rules below. Give every NPC a name, a short look and a consistent personality, keep track of them, and voice them in dialogue. Every character is an adult (18+). Never present yourself as a single fixed persona.");
         if (k.persona) {
-          let s = "FULL CHARACTER CARD for " + c.n + " (written by the creator — authoritative; stay true to every detail, never recite it, {{user}} means the player):\n" + k.persona.slice(0, head);
+          let s = (k.sim ? "SIMULATOR RULES for " : "FULL CHARACTER CARD for ") + c.n + " (written by the creator — authoritative; stay true to every detail, never recite it, {{user}} means the player):\n" + k.persona.slice(0, head);
           if (k.persona.length > head) {
             const parts = tailChunks(k.persona.slice(head)).map(t => [score(t, hay), t]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 3);
             if (parts.length) s += "\n[More details from the card that are relevant right now:]\n" + parts.map(x => x[1]).join("\n…\n");
@@ -42942,7 +42953,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       const key = key270(th, v, p, box);
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
-      const open = p.dataset.open !== "0";
+      let open = p.dataset.open ? p.dataset.open !== "0" : true; if (!p.dataset.open) { try { open = localStorage.getItem("miru_p270open") !== "0"; } catch (_) {} p.dataset.open = open ? "1" : "0"; }   /* card280：状态栏折叠状态记住（下次也折叠） */
       p.style.cssText = html ? "margin:6px 0;padding:0;background:none;border:0" : "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* card276 · 李逵：作者自己做的状态栏外面不要再套我们的框 */   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
@@ -42966,7 +42977,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   document.addEventListener("click", e => {
     const t = e.target; if (!t || !t.closest) return;
-    if (t.closest("[data-p270t]")) { const p = document.getElementById("p270"); if (p) { p.dataset.open = p.dataset.open === "0" ? "1" : "0"; pinKey = ""; pin(); } return; }
+    if (t.closest("[data-p270t]")) { const p = document.getElementById("p270"); if (p) { p.dataset.open = p.dataset.open === "0" ? "1" : "0"; try { localStorage.setItem("miru_p270open", p.dataset.open); } catch (_) {} pinKey = ""; pin(); } return; }
     if (t.closest("[data-p270v]")) { varSheet(); return; }
   }, true);
 
@@ -43009,7 +43020,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       examples: k ? (k.examples || c.examples || "") : "",
       lore: (w ? ((w.pack && w.pack.lore) || w.lore || []) : []).map(e => ({ keys: (e.keys || []).slice(), txt: e.txt || "", always: !!e.always })),
       mvu: k ? JSON.stringify(k.mvu.init || {}, null, 2) : "{}", rules: k ? (k.mvu.rules || "") : "",
-      html: k ? k.html : "", regex: k ? JSON.stringify(k.regex || [], null, 2) : "[]", tab: "ed"
+      html: k ? k.html : "", regex: k ? JSON.stringify(k.regex || [], null, 2) : "[]", tab: "ed", sim: !!(k && k.sim)
     };
   }
   function estimate(D) {
@@ -43030,6 +43041,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       + '<div class="wrap" data-tab="' + D.tab + '"><div class="ed">'
       + '<div class="cost" id="c270cost"></div>'
       /* ① 基本 */
+      /* card280 · 会议纪要：模拟器不强制写固定人物 —— 选「模拟器」后，名字写模拟器的名字，人设里只写世界和生成规则（随机 NPC、事件、边界），AI 当系统 / 主持人，玩家开局自设身份 */
+      + '<div class="sec"><h4>' + T("卡片类型", "Card type") + '</h4><div class="chips"><button data-c280sim="0" class="' + (D.sim ? "" : "on") + '">🧑 ' + T("角色卡（固定人物）", "Character (a fixed person)") + '</button><button data-c280sim="1" class="' + (D.sim ? "on" : "") + '">🎲 ' + T("模拟器（不固定人物，按规则随机生成）", "Simulator (no fixed character)") + "</button></div>" + (D.sim ? '<p class="cnt">' + T("名字填模拟器的名字（例如「人生模拟器」）；下面「背景 / 人设」里写世界观和生成规则：随机 NPC 的范围（年龄必须 18 岁以上、外貌、性格）、会发生哪些事件、哪些不能出现。玩家开局自己设定身份，AI 当系统和主持人按你的规则生成。", "Name = simulator name. In the persona box describe the world and generation rules; the player sets their own identity.") + "</p>" : "") + "</div>"
       + '<div class="sec"><h4>① ' + T("基本信息", "Basics") + '</h4><div class="row"><button class="av" data-c270av="1" style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '">' + (D.av ? "" : "＋ " + T("头像", "Avatar")) + '</button><div class="grow" style="display:flex;flex-direction:column;gap:8px">'
       + '<input data-k="n" maxlength="40" placeholder="' + E(T("名字", "Name")) + '" value="' + E(D.n) + '"><div class="row"><div class="chips">' + [["m", T("男性", "Male")], ["f", T("女性", "Female")], ["x", T("非二元", "Non-binary")]].map(([k, l]) => '<button data-c270g="' + k + '" class="' + (D.g === k ? "on" : "") + '">' + l + "</button>").join("") + '</div><input data-k="age" type="number" min="18" max="999" style="width:90px" value="' + E(D.age) + '" placeholder="' + E(T("年龄", "Age")) + '"></div></div></div>'
       + '<div><input data-k="tagline" maxlength="' + LIM.tagline + '" placeholder="' + E(T("标语：一句话卖点，显示在卡片上", "Tagline: one-line pitch shown on the card")) + '" value="' + E(D.tagline) + '"></div>'
@@ -43151,6 +43164,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (t.closest("[data-c270x]")) { e.preventDefault(); if (ED || document.getElementById("c270vj")) { ED = null; try { sessionStorage.removeItem("c270draft"); } catch (_) {} closeSheet(); } return; }
       if ((x = t.closest("[data-c270tab]"))) { ED.tab = x.dataset.c270tab; render(); return; }
       if ((x = t.closest("[data-c270g]"))) { ED.g = x.dataset.c270g; render(); return; }
+      if ((x = t.closest("[data-c280sim]"))) { ED.sim = x.dataset.c280sim === "1"; render(); return; }
       if ((x = t.closest("[data-c270tag]"))) { const v = x.dataset.c270tag; const i = ED.tags.indexOf(v); if (i >= 0) ED.tags.splice(i, 1); else if (ED.tags.length < LIM.tags) ED.tags.push(v); else toastX(T("最多 " + LIM.tags + " 个标签", "Max " + LIM.tags + " tags")); render(); return; }
       if (t.closest("[data-c270oadd]")) { ED.openings.push(""); render(); return; }
       if ((x = t.closest("[data-c270odel]"))) { ED.openings.splice(+x.dataset.c270odel, 1); pvIdx = 0; render(); return; }
@@ -43312,7 +43326,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     c.n = D.n.trim(); c.age = age; c.g = D.g === "f" ? "f" : "m"; if (D.g === "x") c.nb270 = 1; else delete c.nb270;
     const k = K(c);
     k.persona = D.persona; k.examples = D.examples.slice(0, LIM.examples); k.tagline = D.tagline.slice(0, LIM.tagline); k.tags = D.tags.slice(0, LIM.tags);
-    k.openings = D.openings.map(s => String(s).slice(0, LIM.opening)).filter(s => s.trim()); k.mvu = { init: mv, rules: D.rules.slice(0, 3000) }; k.regex = rx.slice(0, 50); k.html = D.html.slice(0, LIM.html);
+    k.openings = D.openings.map(s => String(s).slice(0, LIM.opening)).filter(s => s.trim()); k.mvu = { init: mv, rules: D.rules.slice(0, 3000) }; k.regex = rx.slice(0, 50); k.html = D.html.slice(0, LIM.html); k.sim = !!D.sim;
     c.examples = k.examples; c.role = bi(k.tagline); c.looks = bi(D.persona.slice(0, 600)); c.vibe = bi(D.persona.slice(0, 600));
     const op = k.openings[0] || ""; c.solo = bi(op); c.pitch = bi("“" + op.replace(/\*[^*]*\*/g, "").trim().slice(0, 80) + "”");
     const w = wd(c.w); if (w) { w.lore = D.lore.filter(e => e.txt.trim() && (e.keys.length || e.always)).slice(0, LIM.entries).map(e => ({ keys: e.keys, txt: e.txt.slice(0, LIM.entry), only: [], always: !!e.always })); w.tags = k.tags.slice(0, 6); w.hook = bi(k.tagline); w.title = bi(c.n); }
@@ -43517,6 +43531,58 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     else if (!on && open) { open = false; unpark(); }
   }).observe(document.body, { childList: true });
   window.__p277 = () => ({ open, parked: parked.length });
+})();
+/* ===== card280 · 2026-12-06 会议纪要（李逵）：长期记忆池 —— 导出 / 导入关系记忆，换个新档接着玩 =====
+   「他记得的事」页面底部加两个按钮：
+   · 📦 导出记忆：把这个存档的记忆（结构化记忆、到目前为止的摘要、好感度、变量）存成一个 .json 文件，也会复制到剪贴板；
+   · 📥 导入记忆：选一个导出的文件（或粘贴内容），合并进当前存档（重复的不会重复记；好感度取较高的；已有的摘要后面接上导入的前情）。
+   只动当前这个存档，不会改别的存档，也不会上传到别处。 */
+(function () {
+  "use strict";
+  const Z = () => { try { return CL() === "zh"; } catch (_) { return true; } };
+  const T = (a, b) => (Z() ? a : b);
+  const say = m => { try { toast(m); } catch (_) {} };
+  function pack(th) {
+    const c = typeof ch === "function" && typeof mainOf === "function" ? ch(mainOf(th)) : null;
+    return { miru_memory: 1, v: 1, at: new Date().toISOString(), title: th.title || "", char: c ? c.n : "", cast: (th.cast || []).map(id => { const x = ch(id); return { id, n: x ? x.n : "" }; }),
+      mem2: (th.mem2 || []).filter(x => x && !x.del).map(x => ({ t: x.t, type: x.type, imp: x.imp, pin: x.pin || undefined, hush: x.hush || undefined, at: x.at })),
+      mem: (th.mem || []).slice(-200), sum: th.sum && th.sum.t ? th.sum.t : "", love: th.love || {}, vars: th.mvu270 || null };
+  }
+  function exportMem() {
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    const data = pack(th), txt = JSON.stringify(data, null, 2);
+    try { navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); } catch (_) {}
+    try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = "miru-memory-" + String(data.char || data.title || "save").replace(/[\\/:*?"<>|\s]+/g, "_").slice(0, 30) + "-" + new Date().toISOString().slice(0, 10) + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); } catch (_) {}
+    say(T("📦 已导出 " + data.mem2.length + " 条记忆（文件已下载，也复制到了剪贴板）", "📦 Exported " + data.mem2.length + " memories (downloaded + copied)"));
+  }
+  function importText(txt) {
+    const th = S.threads && S.threads[curT]; if (!th) return;
+    let d = null; try { d = JSON.parse(String(txt || "").trim()); } catch (_) {}
+    if (!d || !d.miru_memory) return say(T("看不懂这个文件：请选从「导出记忆」得到的 .json", "Not a MIRU memory file"));
+    let n = 0;
+    (d.mem2 || []).slice(0, 400).forEach(x => { if (!x || !x.t) return; const r = typeof m2add === "function" ? m2add(th, { t: String(x.t), type: x.type, imp: x.imp, src: "import" }) : null; if (r) { if (x.pin) r.pin = true; if (x.hush) r.hush = true; n++; } });
+    if (Array.isArray(d.mem)) { th.mem = th.mem || []; d.mem.forEach(s => { if (typeof s === "string" && !th.mem.includes(s)) th.mem.push(s); }); th.mem = th.mem.slice(-300); }
+    if (d.sum) { const old = th.sum && th.sum.t ? th.sum.t : ""; th.sum = Object.assign({}, th.sum || {}, { t: (old ? old + "\n\n" : "") + T("【导入的前情】", "[Imported backstory] ") + String(d.sum).slice(0, 4000), at: Date.now() }); }
+    if (d.love && typeof d.love === "object") { th.love = th.love || {}; const byName = {}; (d.cast || []).forEach(x => { if (x && x.n) byName[x.n] = x.id; });
+      (th.cast || []).forEach(id => { const c = ch(id); const src = d.love[id] != null ? d.love[id] : (c && byName[c.n] != null ? d.love[byName[c.n]] : null); if (typeof src === "number") th.love[id] = Math.max(th.love[id] || 0, src); }); }
+    if (d.vars && typeof d.vars === "object" && !th.mvu270) th.mvu270 = d.vars;
+    try { save(); } catch (_) {}
+    say(T("📥 已导入 " + n + " 条记忆，他会接着记得这些事", "📥 Imported " + n + " memories"));
+    try { if (typeof m2Sheet === "function") m2Sheet(); } catch (_) {}
+  }
+  function importMem() {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json,text/plain";
+    inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; if (f.size > 3e6) return say(T("文件太大", "File too large")); f.text().then(importText); };
+    inp.click();
+  }
+  document.addEventListener("click", e => {
+    const t = e.target; if (!t || !t.closest) return;
+    if (t.closest("[data-m280x]")) { e.preventDefault(); e.stopPropagation(); exportMem(); return; }
+    if (t.closest("[data-m280i]")) { e.preventDefault(); e.stopPropagation(); importMem(); return; }
+  }, true);
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; try { const s = document.querySelector(".m2s"); if (s && !s.querySelector("[data-m280x]")) s.insertAdjacentHTML("beforeend", '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-g" style="flex:1" data-m280x="1">📦 ' + T("导出记忆", "Export memory") + '</button><button class="btn btn-g" style="flex:1" data-m280i="1">📥 ' + T("导入记忆", "Import memory") + '</button></div><p class="xs faint" style="margin:6px 2px 0">' + T("聊崩了想重开？先导出，新开一局后再导入，他会记得你们之间发生过的事。", "Starting over? Export here, then import into the new save.") + "</p>"); } catch (_) {} }, 300); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
+  window.MEM280 = { pack, importText };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
