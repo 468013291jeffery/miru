@@ -18,16 +18,17 @@ try{
  assert(html.indexOf('ios-microphone.js')>html.indexOf('ios-bootstrap.js')&&html.indexOf('ios-microphone.js')<html.indexOf('config.js'),'microphone adapter loads after native bridge and before product code');
  await assert.rejects(prepare(root,path.join(root,'elsewhere')),/Destination/);
  // Two tiers: chapter media and large video go to the server; covers, referenced pages and data stay bundled.
- for(const d of ['art/official/w1','scripts/game','video'])await mkdir(path.join(root,d),{recursive:true});
+ for(const d of ['art/official/w1','scripts/game','video','content/official/story/assets/audio'])await mkdir(path.join(root,d),{recursive:true});
  await writeFile(path.join(root,'index.html'),'<script src="config.js"></script><script>open("/scripts/game/games.html");img.src="art/official/w1/hero.png";v.src="video/loop.mp4"</script>');
  await writeFile(path.join(root,'art/official/w1/scene01.png'),'scene');await writeFile(path.join(root,'art/official/w1/cover.png'),'cover');
  await writeFile(path.join(root,'art/official/w1/hero.png'),'hero');await writeFile(path.join(root,'art/official/w1.json'),'{"poster":"art/official/w1/scene01.png"}');
  await writeFile(path.join(root,'art/official/w1/voice.mp3'),'voice');await writeFile(path.join(root,'art/official/w1/data.json'),'{}');
  await writeFile(path.join(root,'scripts/game/games.html'),'<p>game</p>');await writeFile(path.join(root,'scripts/game/draft.html'),'draft');
  await writeFile(path.join(root,'video/big.mp4'),Buffer.alloc(1600000));await writeFile(path.join(root,'video/loop.mp4'),'tiny');
+ await writeFile(path.join(root,'content/official/story/assets/audio/bgm.wav'),'story-bgm');
  const c=await prepare(root),remote=JSON.parse(await readFile(path.join(root,'native/www/ios-remote.json'),'utf8'));
- assert.equal(remote.base,'https://miru.plus/ios-assets/b10/');
- assert.deepEqual(Object.keys(remote.files).sort(),['art/official/w1/voice.mp3','video/big.mp4']);
+ assert.equal(remote.base,'https://miru.plus/ios-assets/b11/');
+ assert.deepEqual(Object.keys(remote.files).sort(),['art/official/w1/voice.mp3','content/official/story/assets/audio/bgm.wav','video/big.mp4']);
  for(const x of ['art/official/w1/cover.png','art/official/w1/hero.png','art/official/w1/scene01.png','art/official/w1/data.json','scripts/game/games.html','video/loop.mp4'])assert(c.includes(x),x);
  assert(!c.includes('scripts/game/draft.html'));assert(!Object.keys(remote.files).some(x=>/\.(js|json|html|css)$/.test(x)));
  assert.deepEqual(remote.files['art/official/w1/voice.mp3'],[5,createHash('sha256').update('voice').digest('hex')]);

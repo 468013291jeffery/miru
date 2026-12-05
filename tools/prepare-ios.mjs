@@ -11,12 +11,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const REMOTE_VERSION='b10';
+export const REMOTE_VERSION='b11';
 export const REMOTE_BASE='https://miru.plus/ios-assets/'+REMOTE_VERSION+'/';
 const EXT=new Set(['.js','.css','.json','.png','.jpg','.jpeg','.webp','.svg','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm','.woff','.woff2']);
 const MEDIA=new Set(['.png','.jpg','.jpeg','.webp','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm']);
 // 这些目录下的媒体默认放服务器（封面和首页直接引用的除外）
-const REMOTE_ROOTS=['art/official/','scripts/','video/'];
+const REMOTE_ROOTS=['art/official/','scripts/','video/','content/official/'];
 const COVER_NAME=/封面|cover|poster|thumb/i;
 const COVER_KEY=/^(cover|covers|coverImg|coverUrl|poster|thumb|thumbnail|banner|hero|card|avatar)$/i;
 const FILES=['index.html','config.js','tune.js','pdfjs_embed.js','miru_rules.js','miru_dialogue_runtime.js','privacy.html','terms.html','contact.html','about.html','delete-account.html','manifest.webmanifest','art/ui/facefinder'];

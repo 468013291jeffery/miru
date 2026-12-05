@@ -2,6 +2,9 @@
 海外首发保留剧情、社区、AI、邮箱/Apple/Google 登录和钻石内购；首版无广告、无订阅。Bundle com.miru.plus.app，Team H79A5X8935，Apple ID 6834383803，最低 iOS 15。
 
 ## 当前候选
+优先采用 1.0 Build 10 Optimized：`Archives/MIRU-Build10-Optimized.xcarchive`，分发包 `Archives/MIRU-Build10-Optimized-Export/App.ipa`（133,025,527 字节）。远程媒体 b11；原始 Build10 未优化包保留作为历史备份。尚未上传 Apple，实体录音、媒体和 Sandbox 验收待完成；ASC 内购尚未实时核对。见 `../docs/ios-remediation/iap-and-package-progress-20261205.txt`。
+
+## 之前候选
 2026-12-05 UTC：当前候选为 **1.0 / Build 10**，`Archives/MIRU-Build10-Remediation.xcarchive`，App Store 分发导出 `Archives/MIRU-Build10-Export/App.ipa`。与生产后端 `921c23c1` 及最新 ×10 钻石规则对齐。签名、11 份隐私清单、arm64、OAuth 和无广告检查通过；远程媒体 b10 共 6,509 文件全部核对 SHA-256。尚未上传或提交审核；实体录音、真实 Sandbox 购买和运营演练仍待验收。详见 `../docs/ios-remediation/release-progress-20261205.md`。本机发布配置先运行 `node tools/ios-release-check.mjs --check` 生成，`ios/release.public.xcconfig` 保持忽略。旧包历史如下。
 
 1.0（Build 5）：Archives/AppStoreExport-Build5/App.ipa（917,377,546 字节）。实际 Release 签名归档及 App Store 分发导出成功；包标识、最终资源、分发 profile 和无 GMA/UMP 已核验。已通过 Xcode 上传到 App Store Connect，尚未提交审核。
