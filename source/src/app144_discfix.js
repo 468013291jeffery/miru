@@ -4837,7 +4837,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       const cb = el.querySelector("#og190"), y = el.querySelector("#ogY190");
       cb.onchange = () => { y.disabled = !cb.checked; y.style.opacity = cb.checked ? "1" : ".5"; };
       const tf = el.querySelector("#ogF190");
-      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (zh() ? "zh" : "en"); tf.style.display = "flex"; };
+      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (function () { try { const l = String(CL() || ""); return ["en", "zh", "ja", "ko", "es"].indexOf(l) >= 0 ? l : "en"; } catch (_) { return zh() ? "zh" : "en"; } })();   /* 协议五种语言，按当前界面语言打开 */ tf.style.display = "flex"; };
       el.querySelector("#ogX190").onclick = () => { tf.style.display = "none"; };
       el.querySelector("#ogN190").onclick = () => { el.remove(); resolve(false); };
       y.onclick = () => { if (!cb.checked) return; el.remove(); resolve(true); };
