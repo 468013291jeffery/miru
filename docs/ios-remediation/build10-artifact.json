@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-05T01:54:56.734331+00:00",
+  "baseBackendCommit": "921c23c14ef5ad147ef3d2a1441c91fd3da92c8f",
+  "bundleId": "com.miru.plus.app",
+  "build": "10",
+  "version": "1.0",
+  "privacyManifests": 11,
+  "remoteMedia": 6509,
+  "audioLedgerFilesVerified": 238,
+  "audioRightsVerified": false,
+  "archiveSigned": true,
+  "appStoreUploaded": false,
+  "physicalDeviceAcceptance": false,
+  "realSandboxPurchaseVerified": false,
+  "appStoreDistributionExported": true,
+  "ipaBytes": 345928049,
+  "ipaSHA256": "3ba6a2645e3b0f4a84e448a644c49dd627814242f70a17e364cad168532143d7"
+}

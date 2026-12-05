@@ -71,6 +71,9 @@ parts.extend(["app172_discall.js"])   # 2026-11-29 发现页加「全部作品�
 parts.extend(["app163_three_stories_v22.js"])
 parts.extend(["app175_urban_games_data.js", "app175_urban_games.js", "app175_urban_secrets.js"])
 
+# Native services and privacy gates must precede synchronous boot.
+parts.remove("app99_boot.js")
+parts.extend(["app148_ios.js", "app149_ai_consent.js", "app99_boot.js"])
 def block(names): return "\n".join(open("src/"+p, encoding="utf8").read() for p in names)
 js=block(parts)
 open("all.js","w",encoding="utf8",newline="\n").write(js)
