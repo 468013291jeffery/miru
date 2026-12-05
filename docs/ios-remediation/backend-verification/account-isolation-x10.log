@@ -1,0 +1,20 @@
+PASS logout isolates B and returning A retains unsynced private progress
+PASS existing B with empty cloud stays isolated
+PASS existing B with unreadable cloud stays isolated
+PASS anonymous new-account upgrade keeps legitimate guest progress
+PASS linked guest keeps its own progress and cloud base version
+PASS queued A spend captures A credentials and cannot change B balance
+PASS late wallet response is discarded even after A to B to A
+PASS late A cloud pull cannot install A data under B
+PASS late A save neither changes B version nor unlocks B in-flight save
+PASS 409 retains local base and stops subsequent automatic overwrites
+PASS explicit remote choice preserves local backup before applying remote data
+PASS explicit local choice uses confirmed remote base and still respects another conflict
+PASS new local changes during save stay dirty for a later save
+PASS storage failure aborts switching without discarding current private data
+PASS cloud progress cannot replace an authoritative wallet balance
+PASS older same-account pull cannot replace a newer completed pull
+PASS pull started during a save cannot roll back the completed local save
+PASS edits made while choosing remote copy remain local and require another decision
+PASS account switch closes old voice call before preserving its final memory
+19 passed, 0 failed; real network/database calls: 0

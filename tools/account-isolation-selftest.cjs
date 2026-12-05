@@ -38,6 +38,7 @@ function harness(fetcher, seed = initial()) {
   const core = read('source/src/app1_core.js');
   run(core.slice(0, core.indexOf('const $=')));
   run(read('source/src/app68_cloud.js'));
+  if(process.env.MIRU_TEST_X10==='1'){const x=read('source/src/app172_discall.js');run('(()=>{const GX=10;'+x.slice(x.indexOf('  if (typeof walletDiff === "function")'),x.indexOf('  /* ③ 显示'))+'})();');}
   const login = read('source/src/app70_login.js');
   run(login.slice(login.indexOf('async function au70Done('), login.indexOf('/* after the sign-in page')));
   run(login.slice(login.indexOf('/* ---------- Me → account card ---------- */'), login.indexOf('/* ---------- suspended accounts ---------- */')));
