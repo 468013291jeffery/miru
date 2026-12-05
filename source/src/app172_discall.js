@@ -7761,11 +7761,17 @@
   }
   const ROLE = [["#msgs > .m-narr", "narration"], ["#msgs > .m-act", "action"], ["#msgs > .m-react", "reaction"], ["#msgs > .m-row.me", "player"], ["#msgs > .m-row:not(.me)", "bubble-row"], ["#msgs > .m-row:not(.me) .bubble", "bubble"], ["#msgs .m-who", "name"], ["#msgs .bubn", "name"], ["#msgs > .s229c", "options"]];
   let skStyle = null, lastCss = null;
+  window.__sk263apply = () => { try { applyChat(); const th = curTh(), sk = th && skinOf(th); return sk ? (sk.cssWy ? 2 : 1) : 0; } catch (_) { return 0; } };
   function applyChat() {
     try {
       const th = document.querySelector("#s-chat.on, #s-chat:not([hidden])") ? curTh() : null; const sk = th && skinOf(th);
+      /* card279 · 李逵：作者的美化和平台的「📜 文游模式」叠在一起，两套样式混着出 ⇒ 有作者美化的作品，样式完全交给作者：
+         💬 气泡 = 作者的「样式 CSS」，📜 文游 = 作者的「文游模式样式」（没写就继续用气泡那套），平台自己的文游长卷样式不再叠上去。 */
+      let wy = false; try { wy = localStorage.getItem("miru_wy262b") === "1"; } catch (_) {}
       document.body.classList.toggle("sk263", !!sk);
-      const css = sk ? scope(sk.css, "body.sk263 #s-chat") : "";
+      if (sk) document.body.classList.remove("wy262"); else document.body.classList.toggle("wy262", wy);
+      document.body.classList.toggle("sk263wy", !!(sk && wy && sk.cssWy));
+      const css = sk ? scope(wy && sk.cssWy ? sk.cssWy : sk.css, "body.sk263 #s-chat") : "";
       if (css !== lastCss) { if (!skStyle) { skStyle = document.createElement("style"); skStyle.id = "sk263css"; document.head.appendChild(skStyle); } skStyle.textContent = css; lastCss = css; }
       if (sk) ROLE.forEach(([q, c]) => document.querySelectorAll("#s-chat " + q + ":not(." + c + ")").forEach(el => el.classList.add(c)));
     } catch (_) {}
@@ -7835,10 +7841,10 @@
       + '<div class="pv"><div class="pvh"><span>👁 ' + T("实时预览", "Live preview") + '</span><button data-sk263tpl="1">✨ ' + T("套用示例模板", "Use example") + '</button></div><div class="host"></div></div>'
       + '<div class="tabs"><button data-sk263tab="f" class="on">' + T("输出格式", "Format") + '</button><button data-sk263tab="c">' + T("样式 CSS", "CSS") + '</button><button data-sk263tab="t">' + T("示例回复", "Sample") + "</button></div>"
       + '<div class="pane" data-p="f"><p class="hint">' + T("告诉 AI 每一轮要带哪些标签，标签会在聊天里变成卡片。", "Tags the AI adds each turn; they render as cards in chat.") + '</p><textarea data-sk263f rows="6" placeholder="' + E(T("例：每轮最后带上 <status>时间｜地点｜好感</status>，再给 3 个选项 <options><option>…</option></options>。点下面「套用示例模板」看完整写法", "e.g. end each turn with <status>time | place | affection</status> and 3 <options>. Tap “Use example template” below")) + '"></textarea></div>'
-      + '<div class="pane" data-p="c" hidden><p class="hint">' + T("可用的类名：", "Classes: ") + '<code>.narration .bubble .name .action .player .options .option .t-标签名</code><button data-sk263clr="1">' + T("清空", "Clear") + '</button></p><textarea data-sk263c rows="9" spellcheck="false" placeholder=".bubble{ background:#2a1f3d; border-radius:16px }\n.name{ color:#ffb86b }\n.t-status{ text-align:center }"></textarea></div>'
+      + '<div class="pane" data-p="c" hidden><p class="hint">' + T("可用的类名：", "Classes: ") + '<code>.narration .bubble .name .action .player .options .option .t-标签名</code><button data-sk263clr="1">' + T("清空", "Clear") + '</button></p><textarea data-sk263c rows="9" spellcheck="false" placeholder=".bubble{ background:#2a1f3d; border-radius:16px }\n.name{ color:#ffb86b }\n.t-status{ text-align:center }"></textarea><p class="hint">' + T("📜 文游模式样式（选填）：玩家在顶栏切到「📜 文游」时用这一套；不写就一直用上面这套。", "📜 Novel-mode CSS (optional): used when the player switches to novel mode.") + '</p><textarea data-sk263cw rows="6" spellcheck="false" placeholder=".narration{ font-size:16px; line-height:2 }\n.bubble{ background:none; border:0; padding:0 }"></textarea></div>'
       + '<div class="pane" data-p="t" hidden><p class="hint">' + T("贴一段回复：「旁白：」「名字：」「*动作*」「你：」和标签都能识别。", "Paste a reply: Narration:, Name:, *action*, You: and tags.") + '</p><textarea data-sk263t rows="8"></textarea></div></div>';
     const host = d.querySelector(".host"); const sh = host.attachShadow({ mode: "open" });
-    const fill = w => { const s = w.skin263 || {}; d.querySelector("[data-sk263on]").checked = s.on !== false && !!(s.css || s.fmt); d.querySelector("[data-sk263f]").value = s.fmt || ""; d.querySelector("[data-sk263c]").value = s.css || ""; d.querySelector("[data-sk263t]").value = s.sample || SAMPLE_TXT; render(); };
+    const fill = w => { const s = w.skin263 || {}; d.querySelector("[data-sk263on]").checked = s.on !== false && !!(s.css || s.fmt); d.querySelector("[data-sk263f]").value = s.fmt || ""; d.querySelector("[data-sk263c]").value = s.css || ""; { const cw = d.querySelector("[data-sk263cw]"); if (cw) cw.value = s.cssWy || ""; } d.querySelector("[data-sk263t]").value = s.sample || SAMPLE_TXT; render(); };
     const render = () => { const css = d.querySelector("[data-sk263c]").value, txt = d.querySelector("[data-sk263t]").value; sh.innerHTML = "<style>" + BASE + "\n" + css.replace(/<\/style/gi, "") + '</style><div class="chat">' + sampleHTML(txt) + "</div>"; };
     let tm = 0; d.addEventListener("input", e => { if (e.target.matches("[data-sk263c],[data-sk263t]")) { clearTimeout(tm); tm = setTimeout(render, 120); } });
     d.addEventListener("change", e => { if (e.target.matches("[data-sk263w]")) { const w = L.find(x => x._id === e.target.value); if (w) fill(w); } });
@@ -7855,7 +7861,7 @@
     if (t.closest("[data-sk263save]")) {
       const w = d._cur(); if (!w) return; const real = S.mine.worlds[w._id]; if (!real) return;
       const css = d.querySelector("[data-sk263c]").value.slice(0, 20000), fmt = d.querySelector("[data-sk263f]").value.slice(0, 2500), sample = d.querySelector("[data-sk263t]").value.slice(0, 4000);
-      real.skin263 = { on: d.querySelector("[data-sk263on]").checked, css, fmt, sample, at: Date.now() };
+      real.skin263 = { on: d.querySelector("[data-sk263on]").checked, css, cssWy: ((d.querySelector("[data-sk263cw]") || {}).value || "").slice(0, 20000), fmt, sample, at: Date.now() };
       try { save(); } catch (_) {}
       try { toast(T("已保存。在这部作品的聊天里就能看到；发布或重新发布到社区后，别人玩也是这套样式", "Saved — applies in this story's chat and travels with it when published")); } catch (_) {}
       lastCss = null; applyChat();
@@ -8372,6 +8378,8 @@
   window.addEventListener("click", e => {
     if (!e.target.closest || !e.target.closest("[data-wy262]")) return;
     e.preventDefault(); e.stopPropagation(); on = !on; try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (_) {} apply();
+    /* card279：有作者美化的作品由作者的两套样式切换 */
+    { let r = 0; try { r = window.__sk263apply ? window.__sk263apply() : 0; } catch (_) {} if (r === 1) { try { toast(zh() ? "这部作品用的是作者做的美化样式（作者没有单独做文游版）" : "This story uses the creator's own style"); } catch (_) {} return; } if (r === 2) { try { toast(on ? (zh() ? "📜 作者的文游样式" : "Creator's novel style") : (zh() ? "💬 作者的气泡样式" : "Creator's bubble style")); } catch (_) {} return; } }
     try { if (typeof toast === "function") toast(on ? (zh() ? "📜 文游模式：一轮连成一整段" : "Novel mode") : (zh() ? "💬 气泡模式" : "Bubble mode")); } catch (_) {}
   }, true);
   const P = "body.wy262 #s-chat #msgs > ";
@@ -8688,9 +8696,11 @@
   window.addEventListener("click", e => {
     const t = e.target; if (!t.closest) return; let x;
     /* 2026-12-05 老板：点「公开发布 / 先自己看」后应该直接跳去试玩 ⇒ 发布成功就打开和这张卡的聊天 */
+    /* card279 · 李逵：点「私密发布」有时没反应 —— 网络慢时要等好几秒，按钮没有任何变化，看起来像没点上；连点还会重复发布 ⇒ 点了按钮立刻变成「发布中…」并锁住，结束后恢复 */
+    const busy = (x, p) => { if (x.dataset.c279) return null; x.dataset.c279 = "1"; const old = x.innerHTML; x.disabled = true; x.textContent = T("发布中…", "Publishing…"); return Promise.resolve(p).finally(() => { x.disabled = false; x.innerHTML = old; delete x.dataset.c279; }); };
     const go251 = id => ok => { if (!ok) return; setTimeout(() => { try { openThread(dmThread96(id).id); } catch (_) { try { openChar(id); } catch (__) {} } }, 300); };
-    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251pub; Promise.resolve(publishChar(id, false)).then(go251(id)); return; }
-    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); const id = x.dataset.c251priv; Promise.resolve(publishChar(id, true)).then(go251(id)); }
+    if ((x = t.closest("[data-c251pub]"))) { e.preventDefault(); e.stopPropagation(); if (x.dataset.c279) return; const id = x.dataset.c251pub; busy(x, publishChar(id, false)).then(go251(id)); return; }
+    if ((x = t.closest("[data-c251priv]"))) { e.preventDefault(); e.stopPropagation(); if (x.dataset.c279) return; const id = x.dataset.c251priv; busy(x, publishChar(id, true)).then(go251(id)); }
   }, true);
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; mine(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
