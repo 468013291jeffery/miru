@@ -132,7 +132,7 @@ module.exports=L.wrap(async(req,res)=>{
  }
  const b=L.jsonBody(req),respond=r=>L.send(res,r&&r.code?r.code:200,r);
  if(b.op==='spend'){
-  const n=Math.round(Number(b.amount)*10)/10;if(!(n>0&&n<=500))return L.bad(res,'bad amount');   /* 2026-12-05 ×10 后可以扣 0.1 个基础单位（= 1 钻） */
+  const n=Math.round(Number(b.amount)*100)/100;if(!(n>0&&n<=500))return L.bad(res,'bad amount');   /* 2026-12-05 ×10 后可以扣 0.1 个基础单位（= 1 钻） */
   const r=await apply(sql,u.uid,-n,b.reason||'spend',b.key?'spend:'+u.uid+':'+String(b.key).slice(0,80):null);
   if(!r){const w=await sql('SELECT gems FROM wallet WHERE user_id=$1',[u.uid]);return L.send(res,402,{error:'not enough diamonds',gems:w[0]?w[0].gems:0});}return respond(r);
  }
@@ -202,7 +202,7 @@ module.exports=L.wrap(async(req,res)=>{
   if(b.op==='pp_create'){
    const mapped=gemsForSku(String(b.sku||''),cfg);if(!mapped)return L.bad(res,'unknown product');
    const cents=Number((((cfg.skus||{})[mapped.sku])||{}).usd)||0;if(!(cents>=50))return L.bad(res,'product has no price');
-   const r=await fetch(PP_API+'/v2/checkout/orders',{method:'POST',headers:H,body:JSON.stringify({intent:'CAPTURE',purchase_units:[{reference_id:mapped.sku,custom_id:u.uid,description:'MIRU '+(mapped.gems*10)+' diamonds',amount:{currency_code:'USD',value:(cents/100).toFixed(2)}}],application_context:{brand_name:'MIRU',shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'}})});
+   const r=await fetch(PP_API+'/v2/checkout/orders',{method:'POST',headers:H,body:JSON.stringify({intent:'CAPTURE',purchase_units:[{reference_id:mapped.sku,custom_id:u.uid,description:'MIRU '+(mapped.gems*100)+' diamonds',amount:{currency_code:'USD',value:(cents/100).toFixed(2)}}],application_context:{brand_name:'MIRU',shipping_preference:'NO_SHIPPING',user_action:'PAY_NOW'}})});
    const j=await r.json().catch(()=>({}));if(!r.ok||!j.id)return L.send(res,502,{error:'paypal create failed',detail:String((j.details&&j.details[0]&&(j.details[0].issue+' '+(j.details[0].description||'')))||j.message||j.name||'').slice(0,240)});
    return L.send(res,200,{id:j.id});
   }
