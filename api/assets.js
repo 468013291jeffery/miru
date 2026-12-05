@@ -9,7 +9,7 @@ const L = require('./_lib');
 const PRICE = { audio: 5, image: 3, video: 10, game: 2 };
 const LIM = { audio: 4, image: 3, video: 4 };
 async function charge(sql, uid, n, reason, key) {
-  n = Math.round(n * 10);   /* 2026-12-05 钻石 ×10：上传价是基础单位 */
+  n = Math.round(n * 100);   /* 2026-12-05 钻石 ×10：上传价是基础单位 */
   await sql('INSERT INTO wallet (user_id, gems) VALUES ($1, 0) ON CONFLICT DO NOTHING', [uid]);
   const dup = await sql('SELECT balance FROM ledger WHERE key=$1', [key]); if (dup[0]) return true;
   const r = await sql('UPDATE wallet SET gems=gems-$2, updated_at=now() WHERE user_id=$1 AND gems>=$2 RETURNING gems', [uid, n]);
