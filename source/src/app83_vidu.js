@@ -13,19 +13,19 @@ function vidShrink(src){return new Promise((ok,no)=>{const im=new Image();im.cro
 function vidPrompt(th,m){try{const b=aiPromptBase(th,m);return ("Cinematic romance drama shot. "+(fem(b.c)?"The woman":"The man")+" "+b.P+"; subtle natural motion — breathing, a blink, hair moving slightly, a small turn of the head toward the camera; slow gentle camera push-in. Setting: "+b.place+". Moody practical lighting, film look, photoreal, keep the face identical. No text.").replace(/\s+/g," ")}catch(_){return "Subtle cinematic motion, slow camera push-in, natural breathing and blinking, keep the face identical, photoreal."}}
 function vidSrcOf(th,m){if(IMG&&IMG.o&&IMG.o.im)return IMG.o.im;try{return artSrc(m.who)}catch(_){return null}}
 function vidShow(m){const pv=$("#imgPrev");if(!pv||!m||!m.vid||!m.vid.url)return;pv.innerHTML='<video src="'+esc(m.vid.url)+'" '+(m.vid.cover?'poster="'+esc(m.vid.cover)+'" ':'')+'autoplay loop muted playsinline controls style="width:100%;border-radius:14px;display:block"></video>'}
-async function vidPoll(m,th,tries){for(let i=0;i<(tries||72);i++){await new Promise(r=>setTimeout(r,5000));
-  let j;try{j=await fetch(VID.ep+"?vid="+encodeURIComponent(m.vid.id)).then(r=>r.json())}catch(_){continue}
+async function vidPoll(m,th,tries,auth){auth=auth||aiAuthHeaders(VID.ep);for(let i=0;i<(tries||72);i++){await new Promise(r=>setTimeout(r,5000));
+  let j;try{j=await fetch(VID.ep+"?vid="+encodeURIComponent(m.vid.id),{headers:auth}).then(r=>r.json())}catch(_){continue}
   if(j.state==="success"&&j.url){m.vid.url=j.url;m.vid.cover=j.cover;m.vid.state="success";m.vid.at=Date.now();save();if(IMG.m===m)vidShow(m);const st=$("#aiSt");if(st&&IMG.m===m)st.textContent="🎬 "+vidT("done");else toast("🎬 "+vidT("done"));return true}
   if(j.state==="failed"||j.error&&/bad id/.test(j.error)){break}}
  m.vid.state="failed";if(!m.vid.refunded){m.vid.refunded=1;if(!m.vid.free){S.keys+=VID.price}}save();const st=$("#aiSt");if(st&&IMG.m===m)st.textContent=vidT("fail");else toast(vidT("fail"));return false}
-async function vidGo(){const th=IMG.th,m=IMG.m;if(!th||!m||!VID.ep)return;const st=$("#aiSt");
+async function vidGo(){const th=IMG.th,m=IMG.m;if(!th||!m||!VID.ep)return;const st=$("#aiSt"),auth=aiAuthHeaders(VID.ep);
  if(m.vid&&m.vid.state==="run"){if(st)st.textContent=vidT("busy");return}
  const src=vidSrcOf(th,m);if(!src)return;
  const free=!!S.plus&&false;if(!free&&!spend(VID.price,"event"))return;
  const btn=$("[data-vidgo]");if(btn)btn.disabled=true;if(st)st.textContent="🎬 "+vidT("wait");
- try{const image=await vidShrink(src);const r=await fetch(VID.ep,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vid:{image,prompt:vidPrompt(th,m)}})});const j=await r.json().catch(()=>({}));
+ try{const image=await vidShrink(src);const r=await fetch(VID.ep,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},auth),body:JSON.stringify({vid:{image,prompt:vidPrompt(th,m)}})});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.id)throw new Error(j.error||r.status);
-  m.vid={id:j.id,state:"run",t0:Date.now(),free};save();vidPoll(m,th)}
+  m.vid={id:j.id,state:"run",t0:Date.now(),free};save();vidPoll(m,th,undefined,auth)}
  catch(e){if(!free)S.keys+=VID.price;save();if(st)st.textContent=vidT("fail");if(btn)btn.disabled=false}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-vidgo]")){vidGo();return}});
 const _imgSheet83=imgSheet;imgSheet=function(th,m){const r=_imgSheet83.apply(this,arguments);try{if(VID.ep){const a=$("#aiSt")||$("#imgPrev");

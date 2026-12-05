@@ -1,0 +1,61 @@
+PASS AI permission uses stored role/status/version for config-admin
+PASS AI permission uses stored role/status/version for writer-admin
+PASS AI permission uses stored role/status/version for analyst-admin
+PASS AI permission uses stored role/status/version for revoked-admin
+PASS AI permission uses stored role/status/version for disabled-admin
+PASS Longcat rejects missing account before model network
+PASS TTS rejects missing account before synthesis
+PASS Longcat rejects bogus account before model network
+PASS TTS rejects bogus account before synthesis
+PASS Longcat rejects expired account before model network
+PASS TTS rejects expired account before synthesis
+PASS Longcat rejects banned account before model network
+PASS TTS rejects banned account before synthesis
+PASS Longcat rejects revoked account before model network
+PASS TTS rejects revoked account before synthesis
+PASS Longcat rejects deleted account before model network
+PASS TTS rejects deleted account before synthesis
+PASS Longcat rejects pending account before model network
+PASS TTS rejects pending account before synthesis
+PASS Longcat rejects unknown account before model network
+PASS TTS rejects unknown account before synthesis
+PASS TTS omni requires an active account
+PASS TTS image requires an active account
+PASS TTS video requires an active account
+PASS TTS clone save requires an active account
+PASS TTS clone delete requires an active account
+PASS TTS image polling requires an active account
+PASS TTS video polling requires an active account
+PASS TTS voice probe requires an active account
+PASS TTS provider probe requires an active account
+PASS TTS realtime ticket requires an active account
+PASS Longcat {"probe":true} requires authentication
+PASS Longcat {"probe":true,"embed":true} requires authentication
+PASS Longcat {"probe":true,"qwen":true} requires authentication
+PASS Longcat {"omni":{"msgs":[]}} requires authentication
+PASS Longcat permits an active user and preserves the streaming response
+PASS Longcat preserves the non-streaming OpenAI response for an active user
+PASS authentication runs before automatic SCNet model discovery
+PASS TTS permits an active user and returns audio
+PASS auth session response is small and uses the same status checks
+PASS Longcat forwards credentials only to the configured auth origin
+PASS Longcat fails closed when auth is offline
+PASS Longcat fails closed when auth is malformed
+PASS Longcat fails closed when auth is redirect
+PASS preflight permits Authorization without calling auth or models
+PASS untrusted preflight origins remain blocked
+PASS uncredentialed voice reference capability remains accessible
+PASS uncredentialed Doubao callback still verifies its signed capability
+PASS realtime ticket rejects revoked accounts and remains valid for active accounts
+PASS a public voice reference parameter cannot bypass the POST account gate
+PASS an account disabled after a successful call is rejected on its next request
+PASS missing AUTH_SECRET cannot sign or trust provider-key/default signatures
+PASS existing independent AUTH_SECRET sessions remain compatible
+PASS blank AUTH_SECRET cannot sign or authenticate
+PASS legacy Doubao provider-key fallback is no longer a usable capability
+PASS invalid auth origin configuration is rejected before forwarding credentials
+PASS invalid auth origin configuration is rejected before forwarding credentials
+PASS active users retain Qwen-Omni SSE through both supported handlers
+PASS active users retain image generation and asynchronous edit polling
+PASS active users retain video generation and polling
+60 passed, 0 failed

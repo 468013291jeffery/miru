@@ -3,12 +3,12 @@
    Doubao's end-to-end realtime voice model: the mic streams continuously, Doubao hears, thinks and answers in one model,
    you can talk over him (barge-in), and his voice starts within ~1s. Other languages, or any failure → Qwen-Omni (app81).
    Protocol: binary frames over wss — [0x11, type<<4|flags, ser<<4|comp, 0] + event(int32) + [sid] + size + payload. */
-const DB93={cfg:null,at:0,fail:0};
+const DB93={cfg:null,at:0,fail:0,auth:""};
 const DBE={START_CONN:1,FIN_CONN:2,START_SES:100,FIN_SES:102,AUDIO:200,HELLO:300,TEXT:501,
  CONN_OK:50,CONN_FAIL:51,SES_OK:150,SES_END:152,SES_FAIL:153,TTS_START:350,TTS_AUDIO:352,TTS_END:359,ASR_INFO:450,ASR:451,ASR_END:459,CHAT:550,CHAT_END:559,ERR:599};
-async function db93Cfg(){if(DB93.cfg&&Date.now()-DB93.at<5*60e3)return DB93.cfg;
+async function db93Cfg(){const auth=aiAuthHeaders(VC.ep),session=auth.Authorization||"";if(DB93.cfg&&DB93.auth===session&&Date.now()-DB93.at<60e3)return DB93.cfg;
  if(typeof CLOUD_EP==="undefined"||!CLOUD_EP||!VC.ep)return null;
- try{const r=await fetch(VC.ep+"?doubao=1",{headers:cloudAuth()});const j=await r.json();DB93.cfg=j&&j.url?j:null;DB93.at=Date.now();return DB93.cfg}catch(_){return null}}
+ try{const r=await fetch(VC.ep+"?doubao=1",{headers:auth});const j=await r.json();DB93.cfg=r.ok&&j&&j.url?j:null;DB93.auth=session;DB93.at=Date.now();return DB93.cfg}catch(_){return null}}
 function db93Want(){if(!call)return Promise.resolve(null);if(call.dbP)return call.dbP;
  call.dbP=(async()=>{if(S.callVoice==="off"||DB93.fail>=2||!window.WebSocket)return null;const c=await db93Cfg();
   if(!c||!(c.langs||[]).includes(vcLang()))return null;return c})();return call.dbP}
@@ -39,7 +39,7 @@ function dbSession(c){const cc=ch(call.cid)||{n:"Him"},sys=String(vcSys(cc,call.
 /* ---------- the session ---------- */
 function dbOpen(first){return new Promise(async res=>{const c=await db93Want();if(!c||!call)return res(false);let done=false;const fin=ok=>{if(!done){done=true;res(ok)}};
  const D={sid:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)),ready:false,said:"",heard:"",turnOpen:false,q:Promise.resolve()};
- let ws;try{ws=new WebSocket(c.url)}catch(_){DB93.fail++;return fin(false)}ws.binaryType="arraybuffer";D.ws=ws;call.db=D;const me0=call;
+ let ws;try{if(window.MIRU_AI&&!window.MIRU_AI.allowed(true))return fin(false);ws=new WebSocket(c.url);if(window.MIRU_AI){const close=()=>ws.close();window.addEventListener('miru-ai-withdrawn',close,{once:true});ws.addEventListener('close',()=>window.removeEventListener('miru-ai-withdrawn',close),{once:true});const send=ws.send.bind(ws);ws.send=function(data){if(window.MIRU_AI.allowed(false))return send(data)}}}catch(_){DB93.fail++;return fin(false)}ws.binaryType="arraybuffer";D.ws=ws;call.db=D;const me0=call;
  const to=setTimeout(()=>{if(!D.ready){DB93.fail++;try{ws.close()}catch(_){}fin(false)}},8000);
  ws.onopen=()=>ws.send(dbJSON(DBE.START_CONN,null,{}));
  ws.onerror=()=>{if(!D.ready){DB93.fail++;clearTimeout(to);fin(false)}};
@@ -66,8 +66,8 @@ function dbPlay(u8){const ctx=vcCtx();if(!ctx||!call)return;const n=u8.length>>1
  const t=Math.max(ctx.currentTime+.05,call.vNext||0);src.start(t);call.vNext=t+buf.duration;(call.vSrc=call.vSrc||[]).push(src);if(call.vSrc.length>400)call.vSrc.splice(0,200);call.talking=true;const w=$("#cvW");w&&w.classList.add("on");
  clearTimeout(call.dbTk);call.dbTk=setTimeout(function k(){if(!call)return;if(vcTalkingNow()){call.dbTk=setTimeout(k,200);return}call.talking=false;const w2=$("#cvW");w2&&w2.classList.remove("on")},300)}
 /* ---------- mic: continuous 16 kHz PCM, ~100 ms per frame ---------- */
-async function dbMic(){if(!call||call.mic||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return;
- try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!call){st.getTracks().forEach(t=>t.stop());return}
+async function dbMic(){if(!call||call.mic)return;
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){if(!window.MIRU_MICROPHONE)return;await window.MIRU_MICROPHONE.requestPermission();throw Object.assign(new Error('Live microphone capture unavailable'),{code:'MIC_UNAVAILABLE'})}const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});if(!call){st.getTracks().forEach(t=>t.stop());return}
   const ctx=vcCtx();const src=ctx.createMediaStreamSource(st),pr=ctx.createScriptProcessor(2048,1,1),mute=ctx.createGain();mute.gain.value=0;const ratio=ctx.sampleRate/16000;let acc=[],accN=0,frac=0;
   pr.onaudioprocess=e=>{const D=call&&call.db;if(!D||!D.ready||D.ws.readyState!==1)return;const x=e.inputBuffer.getChannelData(0);
    const muted=!!document.querySelector("[data-cvmute].on");let s=0;for(let i=0;i<x.length;i+=4)s+=x[i]*x[i];const rms=Math.sqrt(s/(x.length/4));
@@ -77,7 +77,7 @@ async function dbMic(){if(!call||call.mic||!navigator.mediaDevices||!navigator.m
    if(accN>=1600){const all=new Int16Array(accN);let k=0;acc.forEach(a=>{all.set(a,k);k+=a.length});acc=[];accN=0;const raw=new Uint8Array(all.buffer);
     dbGz(raw).then(gz=>{if(D.ws.readyState===1)D.ws.send(gz?dbFrame(2,0,1,DBE.AUDIO,D.sid,gz):dbFrame(2,0,0,DBE.AUDIO,D.sid,raw))})}};
   src.connect(pr);pr.connect(mute);mute.connect(ctx.destination);call.mic={st,src,pr,mute};call.micOn=true;vcHint();
- }catch(e){call&&(call.micOn=false);toast(vcT("nomic"))}}
+ }catch(e){call&&(call.micOn=false);toast(window.MIRU_MICROPHONE?window.MIRU_MICROPHONE.errorMessage(e,vcLang()==="zh"):vcT("nomic"))}}
 /* the relay dropped mid-call: carry on with Qwen-Omni (turn-based) */
 function dbLost(){if(!call)return;call.db=null;call.dbP=Promise.resolve(null);DB93.fail++;if(call.mic&&call.mic.db93){vcMicOff();_vcMic93()}vcFallbackNote();vcHint()}
 function dbBye(){const D=call&&call.db;if(!D)return;D.bye=1;try{if(D.ws.readyState===1){D.ws.send(dbJSON(DBE.FIN_SES,D.sid,{}));D.ws.send(dbJSON(DBE.FIN_CONN,null,{}))}}catch(_){}setTimeout(()=>{try{D.ws.close()}catch(_){}},300);call.db=null}

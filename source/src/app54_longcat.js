@@ -5,6 +5,7 @@
 const LC_KEY="miru.lc.key",LC_MODELS=["LongCat-2.0","LongCat-2.5-Preview"],LC_BASE="https://api.longcat.chat/openai";
 /* MIRU-hosted proxy: the site owner's key lives on the server, never in the page. Same-origin /api/longcat on Vercel, or window.MIRU_PROXY. */
 const LC_PROXY=window.MIRU_PROXY||(/\.vercel\.app$/.test(location.hostname)?location.origin+"/api/longcat":"");
+function aiAuthHeaders(url){try{const u=new URL(url,location.href),own=u.origin===location.origin&&/^https?:$/.test(u.protocol),trusted=["https://miru.plus","https://www.miru.plus","https://miru-kk-396c.vercel.app"].includes(u.origin);return (own||trusted)&&/^\/api\/(?:longcat|tts)$/.test(u.pathname)&&typeof cloudAuth==="function"?Object.assign({},cloudAuth()):{}}catch(_){return {}}}
 function lcProxyMode(){return !!LC_PROXY&&!lcKey()}
 function lcCfg(){S.ai=S.ai||{provider:LC_PROXY?"longcat":"claude",model:LC_MODELS[0],base:LC_BASE};return S.ai}
 function lcKey(){try{return localStorage.getItem(LC_KEY)||""}catch(_){return ""}}
@@ -20,11 +21,12 @@ async function lcCall(input,opts){opts=opts||{};const key=lcKey();if(!key&&!LC_P
  const max=opts.maxTokens||{quick:2048,default:8192,complex:20000}[opts.modelTier||"default"]||8192;const stream=typeof opts.onText==="function";
  const body={model:c.model||LC_MODELS[0],messages:lcMsgs(input),max_tokens:max,temperature:0.85,stream,interactive:!!opts.interactive,thinking:{type:"disabled"}};
  const t0=Date.now();const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),opts.timeout||60000);if(opts.signal){if(opts.signal.aborted)ctl.abort();else opts.signal.addEventListener("abort",()=>ctl.abort(),{once:true});}
- const url=key?(c.base||LC_BASE).replace(/\/+$/,"")+"/v1/chat/completions":LC_PROXY,hd={"Content-Type":"application/json"};if(key)hd.Authorization="Bearer "+key;
+ const url=key?(c.base||LC_BASE).replace(/\/+$/,"")+"/v1/chat/completions":LC_PROXY,hd=Object.assign({"Content-Type":"application/json"},key?{Authorization:"Bearer "+key}:aiAuthHeaders(url));
+ if(key&&window.MIRU_AI&&!window.MIRU_AI.recipient(new URL(url))){clearTimeout(tm);throw Object.assign(new Error('AI sharing is off'),{code:'ai_consent'})}
  let r;try{r=await fetch(url,{method:"POST",headers:hd,body:JSON.stringify(body),signal:ctl.signal})}
  catch(e){clearTimeout(tm);throw {code:opts.signal&&opts.signal.aborted?"cancelled":ctl.signal.aborted?"timeout":"network",message:String(e&&e.message||e)}}
  if(!r.ok){clearTimeout(tm);let msg="";try{const j=await r.json();msg=(j.error&&(j.error.message||j.error.code))||j.message||""}catch(_){}
-  throw {code:r.status===401||r.status===403?"bad_key":r.status===429?"rate_limited":"http_"+r.status,message:msg}}
+  throw {code:!key&&[401,403,409].includes(r.status)?"account_auth":r.status===401||r.status===403?"bad_key":r.status===429?"rate_limited":"http_"+r.status,message:msg}}
  if(!stream){let j;try{j=await r.json()}catch(e){clearTimeout(tm);throw {code:"bad_response",message:String(e&&e.message||e)}}clearTimeout(tm);if(j&&j.error&&!j.choices)throw {code:String(j.error.code||"upstream"),message:j.error.message||""};const ch0=(j.choices||[])[0]||{};return {text:lcClean(ch0.message&&ch0.message.content),truncated:ch0.finish_reason==="length"}}
  const rd=r.body.getReader(),dec=new TextDecoder();let buf="",text="",fin=null;
  while(true){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split("\n");buf=lines.pop();
@@ -49,7 +51,7 @@ function lcApply(){if(lcOn()){if(SAMPLE&&SAMPLE!==LC_SAMPLE)CLAUDE_SAMPLE=SAMPLE
  else if(SAMPLE===LC_SAMPLE){SAMPLE=CLAUDE_SAMPLE;LIVE_STATE=SAMPLE?"ready":"na";LIVE_ERR=null;refreshLive()}}
 /* the Claude sampler resolves asynchronously after load; keep LongCat in charge when it's selected */
 setInterval(lcApply,1000);setTimeout(lcApply,50);
-const _liveWhy54=liveWhy;liveWhy=function(code){if(lcCfg().provider==="longcat"){const M={no_key:LL("还没填 LongCat API Key。","No LongCat API key yet."),bad_key:LL("LongCat 拒绝了这个 Key（401/403）。检查一下是否填错或已失效。","LongCat rejected this key (401/403)."),
+const _liveWhy54=liveWhy;liveWhy=function(code){if(code==="account_auth")return LL("请重新登录后再试；如账号已受限，请联系支持。","Please sign in again; contact support if your account is restricted.");if(lcCfg().provider==="longcat"){const M={no_key:LL("还没填 LongCat API Key。","No LongCat API key yet."),bad_key:LL("LongCat 拒绝了这个 Key（401/403）。检查一下是否填错或已失效。","LongCat rejected this key (401/403)."),
   rate_limited:LL("LongCat 请求太频繁（429），稍等一分钟再试。","LongCat rate limit (429) — wait a minute."),timeout:LL("LongCat 超时没有回应。","LongCat timed out."),
   network:LL("浏览器没能连上 LongCat。claude.ai 上的网页版不允许直接连外部接口；请用本地文件版（D 盘里的 html）打开，或在下面填你自己的代理地址。","The browser couldn't reach LongCat. Pages on claude.ai can't call outside APIs directly — open the local file copy, or set your own proxy URL below.")};
   if(M[code])return M[code];if(/^http_/.test(code))return LL("LongCat 返回错误 ","LongCat error ")+code.slice(5)}return _liveWhy54(code)};

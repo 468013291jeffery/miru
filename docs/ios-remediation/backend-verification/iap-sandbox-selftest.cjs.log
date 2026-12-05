@@ -1,0 +1,11 @@
+PASS missing server allowlist denies signed Sandbox without credit
+PASS dedicated review and test accounts can buy, spend and replay once
+PASS allowlist uses exact account IDs and never substring or wildcard matches
+PASS ordinary Production purchases remain available without Sandbox permission
+PASS client environment or user fields cannot bypass signed Sandbox policy
+PASS editing signed environment to Production fails verification before credit
+PASS allowlisting cannot bypass signed account-token ownership
+PASS removing test permission denies replays without changing credited assets
+PASS internal iOS purchase helper also rejects unauthorized Sandbox credit
+PASS rollout preserves historical balances and flags ambiguous labels for audit
+10 passed, 0 failed; signed fixture transactions, isolated PGlite; production/Apple calls: 0

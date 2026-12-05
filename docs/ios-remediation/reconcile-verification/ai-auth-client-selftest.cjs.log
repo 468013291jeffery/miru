@@ -1,0 +1,13 @@
+PASS hosted text generation carries the captured account credential
+PASS hosted authentication errors ask for account recovery instead of a model key
+PASS personal model servers receive only the personal API key
+PASS custom proxy configuration cannot receive account credentials
+PASS TTS uses headers for auth while audio remains a local blob
+PASS voice-call turns carry the account credential
+PASS native call capture requests OS permission before reporting unavailable WebKit audio
+PASS image generation and polling keep the credential from before image processing
+PASS video start and polling carry account credentials
+PASS Doubao ticket cache cannot cross account changes
+PASS native API routing captures auth without leaking it to external hosts
+PASS native recording methods forward to the real plugin contract
+12 passed, 0 failed

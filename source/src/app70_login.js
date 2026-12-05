@@ -178,21 +178,30 @@ function au70Err(r) {
 }
 /* after any successful sign-in */
 async function au70Done(j, method) {
-  const c = cloudInfo(); const sameUser = c.uid === j.user.id;
-  c.token = j.token; c.uid = j.user.id; c.email = j.user.email; c.provider = j.user.provider; c.name = j.user.name;
-  CL0.on = true; CL0.checked = true; if (!sameUser) c.ver = 0; save0();
+  const selected = cloudSelect(j), c = cloudInfo(), session = cloudSession();
+  function syncWallet() {
+    if (!cloudCurrent(session)) return Promise.resolve();
+    // Sign-in already returned the server balance; iOS need not wait for another read to enter.
+    if (window.MIRU_NATIVE && window.MIRU_NATIVE.platform === "ios" && Number.isSafeInteger(j.gems) && j.gems >= 0) {
+      S.keys = j.gems; cloudInfo().known = j.gems; save0(); walletPull().catch(() => {}); return Promise.resolve();
+    }
+    return walletPull().catch(() => {});
+  }
+  const sameUser = selected.sameUser;
+  CL0.on = true; CL0.checked = true; save0();
   track("login", { method, restored: !!j.restored });
   closeSheet();
-  if (j.restored && !sameUser) {
+  if ((j.restored && !sameUser) || c.pullPending) {
     /* 2026-11-21：登录框关掉之后还要从服务器取存档和钻石（网慢时要好几秒），以前这段时间页面上什么提示都没有，像卡死了。先说一声。 */
     try { toast(au("syncing")); } catch (_) {}
     let had = false; try { had = await cloudPull(); } catch (_) {}
-    const cc = cloudInfo(); cc.token = j.token; cc.uid = j.user.id; cc.email = j.user.email; cc.provider = j.user.provider;
-    S.authChoice = method; save0(); await walletPull().catch(() => {});
-    toast(au("welcomeBack"));
+    if (!cloudCurrent(session)) return;
+    S.authChoice = method; save0(); await syncWallet();
+    if (!cloudCurrent(session)) return;
+    toast(au(had ? "welcomeBack" : "hi"));
     if (had && S.ob) { au70After(); return; }
   } else {
-    S.authChoice = method; save0(); await walletPull().catch(() => {}); cloudPush(true); toast(au("hi"));
+    S.authChoice = method; save0(); await syncWallet(); if (!cloudCurrent(session)) return; cloudPush(false); toast(au("hi"));
   }
   if (!S.ob || ($("#s-ob") && !$("#s-ob").hidden)) au70After(); else { try { renderTab(S.lastTab || "me"); } catch (_) {} }
 }
@@ -263,11 +272,11 @@ document.addEventListener("click", async e => {
 acctCardHTML = function () {
   if (!CLOUD_EP) return "";
   const c = cloudInfo();
-  if (!au70Loggedin()) return '<div class="card acct68 au70card"><div class="row"><div class="grow"><b>☁️ ' + esc(au("acct")) + '</b><p class="xs faint">' + esc(au("guestAcct")) + '</p></div><button class="btn btn-p btn-sm" data-au70card="bind">' + esc(au("bind")) + '</button></div></div>';
+  if (!au70Loggedin()) return '<div class="card acct68 au70card"><div class="row"><div class="grow"><b>☁️ ' + esc(au("acct")) + '</b><p class="xs faint">' + esc(au("guestAcct")) + '</p></div><button class="btn btn-p btn-sm" data-au70card="bind">' + esc(au("bind")) + '</button></div>' + cloudSyncHTML() + '</div>';
   const who = c.name || c.email || c.uid;
   return '<div class="card acct68 au70card"><div class="row"><div class="au70av">' + esc(String(who || "?").slice(0, 1).toUpperCase()) + '</div><div class="grow"><b>' + esc(who) + '</b><p class="xs faint">' + esc(au("via")) + ' ' + esc(provName70(c.provider)) + (c.email && c.name ? ' · ' + esc(c.email) : '') + (c.syncedAt ? ' · ☁️ ' + esc(au("synced")) : '') + '</p></div></div>' +
     '<div class="au70acts">' + (c.provider === "email" || (c.email && !c.provider) ? '<button class="btn btn-g btn-sm" data-au70card="pw">' + esc(au("chpw")) + '</button>' : '') +
-    '<button class="btn btn-g btn-sm" data-au70card="out">' + esc(au("out")) + '</button><button class="btn btn-g btn-sm" data-au70card="outall">' + esc(au("outAll")) + '</button><button class="lnk au70del" data-au70card="del">' + esc(au("del")) + '</button></div></div>';
+    '<button class="btn btn-g btn-sm" data-au70card="out">' + esc(au("out")) + '</button><button class="btn btn-g btn-sm" data-au70card="outall">' + esc(au("outAll")) + '</button><button class="lnk au70del" data-au70card="del">' + esc(au("del")) + '</button></div>' + cloudSyncHTML() + '</div>';
 };
 document.addEventListener("click", async e => {
   const x = e.target.closest("[data-au70card]"); if (!x) return; e.preventDefault(); e.stopImmediatePropagation();
@@ -276,7 +285,7 @@ document.addEventListener("click", async e => {
   if (k === "pw") { sheet('<div class="au70s"><h2>' + esc(au("chpw")) + '</h2><input id="au7o" type="password" autocomplete="current-password" placeholder="' + esc(au("oldpw")) + '" class="up66i"><input id="au7p" type="password" autocomplete="new-password" placeholder="' + esc(au("newpw")) + '" class="up66i"><button class="btn btn-p btn-block" data-au70card="pwgo">' + esc(au("chpw")) + '</button></div>'); return; }
   if (k === "pwgo") { const r = await capi("/auth", { json: { op: "password", old: ($("#au7o") || {}).value, password: ($("#au7p") || {}).value } }); if (r.ok) { cloudInfo().token = r.j.token; save0(); closeSheet(); toast(au("saved")); } else au70Err(r); return; }
   if (k === "outall") { const r = await capi("/auth", { json: { op: "logout_all" } }); if (r.ok) { cloudInfo().token = r.j.token; save0(); toast(au("saved")); } else au70Err(r); return; }
-  if (k === "out") { await cloudPush(true).catch(() => {}); const c = cloudInfo(); ["token", "email", "uid", "provider", "name", "syncedAt"].forEach(f => delete c[f]); c.ver = 0; S.authChoice = null; save0(); CL0.on = false; CL0.checked = false; toast(au("out")); cloudBoot(); startApp(); return; }
+  if (k === "out") { cloudPush(false).catch(() => {}); try { cloudSignOut(); } catch (_) { toast(S.lang === "zh" ? "无法保留本机副本，请释放存储空间后重试。" : "Could not keep your copy. Free device storage and retry."); return; } toast(au("out")); cloudBoot(); startApp(); return; }
   if (k === "del") {
     if (!confirm(au("delAsk"))) return;
     const r = await capi("/auth", { json: { op: "delete" } });

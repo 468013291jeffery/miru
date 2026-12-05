@@ -7,7 +7,7 @@
 // DELETE ?id=          remove my work
 const L = require('./_lib');
 const MAXPACK_FALLBACK = 1500 * 1024;   // 真正的上限读 config.max_pack_kb
-const pub = r => ({ id: r.id, author_id: r.author || undefined, author_lv: r.author_lv || undefined, sim: r.simkind === 'sim' || undefined, gamekind: r.gamekind || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
+const pub = r => ({ id: r.id, author_id: r.author || null, author_lv: r.author_lv || undefined, sim: r.simkind === 'sim' || undefined, gamekind: r.gamekind || undefined, adult: r.adult === true, author: r.author_name || 'MIRU creator', title: r.title, hook: r.hook, lang: r.lang, orient: r.orient, tags: r.tags || [], cover: r.cover, plays: r.plays, likes: r.likes, status: r.status, featured: !!r.featured, created_at: r.created_at, en: r.en || undefined, langs: Array.isArray(r.langs) ? r.langs : (r.pack && r.pack.meta && Array.isArray(r.pack.meta.langs) ? r.pack.meta.langs : undefined), format: r.format || (r.pack && r.pack.meta && r.pack.meta.format) || undefined, media: r.media || (r.pack && r.pack.meta && r.pack.meta.media) || undefined, official: r.official === true || r.author === 'miru' });
 /* ---------- 自动补全（2026-11-26）：发现页分类标签 / 人物卡 / 语言 ---------- */
 const AUTO_TAGS = [[/mafia|黑帮|教父|cartel/i, 'Mafia'], [/bratva/i, 'Bratva'], [/billionaire|\bceo\b|总裁|富豪|继承人/i, 'Billionaire'], [/vampire|吸血鬼/i, 'Vampires'], [/werewolf|狼人|\balpha\b/i, 'Werewolves'],
   [/hockey|冰球/i, 'Hockey'], [/royal|prince|王子|王储|皇室/i, 'Royal Court'], [/college|campus|大学|校园/i, 'Campus'], [/celebrity|idol|明星|偶像|演员/i, 'Celebrity'], [/dragon|巨龙/i, 'Dragons'],
@@ -81,7 +81,9 @@ module.exports = L.wrap(async (req, res) => {
       if (u && (await sql('SELECT 1 FROM user_blocks WHERE user_id=$1 AND author_id=$2', [u.uid, w.author]))[0]) return L.bad(res, 'not found', 404);
       if (L.isAdultWork(w) && !L.isAdmin(req)) { const g = await L.adultAccess(req); if (!g.ok) return L.send(res, 451, { error: 'adult_gate', why: g.why, self: g.why === 'verify' && (await L.config()).adult_self_verify === true }); }
       if (q.play) { await sql('UPDATE works SET plays=plays+1 WHERE id=$1', [w.id]); if (u) await require('./_level').readerHit(sql, u.uid, w); }
-      return L.send(res, 200, Object.assign(pub(w), { pack: w.pack, qa: w.qa }));
+      /* 对外作者标识：服务端真实作者字段覆盖包内声明，作者不能靠上传内容伪造身份。 */
+      const pack = w.pack && w.pack.world ? {...w.pack, world:{...w.pack.world, authorId:w.author, authorName:w.author_name}} : w.pack;
+      return L.send(res, 200, Object.assign(pub(w), { pack, qa: w.qa }));
     }
     /* 待精选（2026-11-26，后台用）：每天自动算出够格的用户作品，运营点「通过」才真正进精选。
        门槛：剧本无必改问题（有 AI 审稿分的要 ≥80）/ 图片位置基本挂齐 / 每章有小游戏 / 读者数和点赞率达标。视频只决定进哪条道。 */
@@ -255,7 +257,13 @@ module.exports = L.wrap(async (req, res) => {
     const r = await sql('SELECT author,author_name FROM works WHERE id=$1', [String(b.id || '')]);
     if (!r[0] || !r[0].author) return L.bad(res, 'not found', 404);
     if (r[0].author === u.uid) return L.bad(res, 'cannot block yourself', 400);
-    await sql('INSERT INTO user_blocks (user_id,author_id) VALUES ($1,$2) ON CONFLICT DO NOTHING', [u.uid,r[0].author]);
+    // A new block is both a personal filter and an actionable case. One atomic write avoids a lost notification.
+    await sql(`WITH blocked AS (
+      INSERT INTO user_blocks (user_id,author_id) VALUES ($1,$2) ON CONFLICT DO NOTHING RETURNING author_id
+    ), reported AS (
+      INSERT INTO reports (user_id,target_kind,target_id,reason,snapshot)
+      SELECT $1,'user',author_id,'Blocked author',$3 FROM blocked RETURNING id
+    ) INSERT INTO moderation_notifications(report_id) SELECT id FROM reported`,[u.uid,r[0].author,'Blocked via work '+String(b.id || '').slice(0,100)]);
     return L.send(res,200,{ok:true,author_id:r[0].author,name:r[0].author_name});
   }
   if (b.op === 'unblock') {
@@ -265,7 +273,9 @@ module.exports = L.wrap(async (req, res) => {
   if (b.op === 'report') {
     const id = String(b.id || '');
     const kind = ['work','message','asset','other'].includes(b.kind) ? b.kind : 'work';
-    await sql('INSERT INTO reports (user_id, target_kind, target_id, reason, snapshot) VALUES ($1,$2,$3,$4,$5)', [u.uid, kind, id, String(b.reason || '').slice(0, 300), String(b.snap || '').slice(0, 4000)]);
+    await sql(`WITH reported AS (
+      INSERT INTO reports (user_id,target_kind,target_id,reason,snapshot) VALUES ($1,$2,$3,$4,$5) RETURNING id
+    ) INSERT INTO moderation_notifications(report_id) SELECT id FROM reported`, [u.uid, kind, id, String(b.reason || '').slice(0, 300), String(b.snap || '').slice(0, 4000)]);
     const r = kind === 'work' ? await sql("UPDATE works SET reports=reports+1, status=CASE WHEN reports+1>=$2 AND status='live' THEN 'pending' ELSE status END WHERE id=$1 RETURNING status", [id, Number(cfg.report_threshold) || 5]) : [];
     return L.send(res, 200, { ok: true, status: r[0] && r[0].status });
   }

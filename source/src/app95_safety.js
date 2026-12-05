@@ -2,11 +2,50 @@
    · Report: a community story, its author, a library item, or an AI reply (chat menu ⋯). Goes to the admin console 「举报处理」 with a
      snapshot of the reported content; stories / library items reported by several people are hidden until reviewed (server side).
    · Block: any community author — their works disappear from the feed, Discover and search (server filters the feed; the device filters too).
-   · Terms: /terms.html (zero tolerance, 17+, 24h handling); agreed to on the sign-in screen.
+   · Terms: /terms.html (zero tolerance, 18+, 24h handling); agreed to on the sign-in screen.
    · Me → 安全与举报: terms, blocked authors (unblock), contact us. */
 const ZH95 = () => CL() === "zh";
 const T95 = (zh, en) => ZH95() ? zh : en;
-function blk95() { S.blk95 = S.blk95 || { works: [], names: [] }; return S.blk95; }
+function blk95() { S.blk95 = S.blk95 || { works: [], names: [], authors: [] }; S.blk95.authors=S.blk95.authors||[]; return S.blk95; }
+let revision95=0;
+function hidden95(w) {
+  if(!w || w.official76)return false;
+  const b=blk95(),id=w.community||w.id,author=w.author_id||w.authorId;
+  return b.works.includes(id)||!!(author&&b.authors.some(a=>a.id===author));
+}
+function purge95() {
+  const hidden=new Set();
+  try {for(const w of COMM.list)if(hidden95(w))hidden.add(w.id);COMM.list=COMM.list.filter(w=>!hidden.has(w.id));COMM.at=0;} catch(_) {}
+  // Remove already-rendered cards as well as the source lists. Private saves remain intact.
+  document.querySelectorAll('[data-cwork],[data-story]').forEach(el=>{
+    const w=el.dataset.cwork?{id:el.dataset.cwork}:wd(el.dataset.story);
+    const cached=el.dataset.cwork&&Object.values(S.mine.worlds).find(x=>x.community===el.dataset.cwork);
+    if(hidden.has(el.dataset.cwork)||hidden95(cached||w))el.remove();
+  });
+}
+function rememberBlock95(work,name,id,pending) {
+  const b=blk95();if(!b.works.includes(work))b.works.push(work);
+  let a=b.authors.find(a=>a.work===work||(id&&a.id===id));
+  if(!a){a={};b.authors.push(a)}Object.assign(a,{work,name,id:id||a.id||'',pending});
+  revision95++;purge95();save();return a;
+}
+async function sendBlock95(a,session) {
+  let r;try {r=await capi('/works',{session,json:{op:'block',id:a.work}})}catch(_){}
+  if(!cloudCurrent(session))return false;
+  if(r&&r.ok&&r.j){rememberBlock95(a.work,r.j.name||a.name,r.j.author_id||a.id,false);return true}
+  return false;
+}
+async function syncBlocks95() {
+  const session=cloudSession();if(!session.uid||!session.token)return;
+  for(const a of [...blk95().authors].filter(a=>a.pending)){await sendBlock95(a,session);if(!cloudCurrent(session))return;}
+  const revision=revision95;let r;try {r=await capi('/works?blocked=1',{session})}catch(_){}
+  if(!cloudCurrent(session)||revision!==revision95||!r||!r.ok)return;
+  const b=blk95(),remote=r.j.blocked||[],removed=b.authors.filter(a=>a.id&&!a.pending&&!remote.some(x=>x.author_id===a.id));
+  b.works=b.works.filter(id=>!removed.some(a=>a.work===id));
+  b.authors=b.authors.filter(a=>a.pending||remote.some(x=>x.author_id===a.id));
+  for(const a of remote)if(!b.authors.some(x=>x.id===a.author_id))b.authors.push({id:a.author_id,name:a.author_name,pending:false});
+  purge95();save();
+}
 const REASONS95 = [["sex", "色情或露骨内容", "Sexual or explicit content"], ["minor", "涉及未成年人", "Involves minors"], ["hate", "仇恨、骚扰或霸凌", "Hate, harassment or bullying"],
   ["violence", "暴力或自残", "Violence or self-harm"], ["illegal", "违法、诈骗或垃圾信息", "Illegal, scam or spam"], ["ip", "侵权或泄露隐私", "Copyright or privacy"], ["other", "其他", "Something else"]];
 function report95(kind, id, snap, title) {
@@ -25,12 +64,13 @@ function report95(kind, id, snap, title) {
     if (ok && kind === "message") { try { const th = S.threads[curT]; if (th) { th.msgs = th.msgs.filter(m => !m.rp95pending); save(); } } catch (_) {} }
   };
 }
-async function block95(workId, name) {
+async function block95(workId, name, authorId) {
   if (!confirm(T95("拉黑「" + name + "」？你将不再看到 TA 的任何作品。", "Block “" + name + "”? You won't see any of their works."))) return;
-  let ok = false; try { const r = await capi("/works", { json: { op: "block", id: workId } }); ok = r.ok; if (ok && r.j && r.j.name) name = r.j.name; } catch (_) {}
-  const b = blk95(); if (!b.works.includes(workId)) b.works.push(workId); if (name && !b.names.includes(name)) b.names.push(name); save();
-  toast(ok ? T95("已拉黑，TA 的作品不会再出现", "Blocked — their works won't appear again") : T95("已在本机拉黑；联网后会同步", "Blocked on this device; it syncs when you're online"));
+  const session=cloudSession();
+  const a=rememberBlock95(workId,name,authorId,true);
   try { if (typeof go === "function") go("home"); else if (typeof renderMain === "function") renderMain(); } catch (_) {}
+  const ok=await sendBlock95(a,session);if(!cloudCurrent(session))return;
+  toast(ok ? T95("已拉黑并通知管理员，TA 的作品不会再出现", "Blocked and reported to moderators — their works won't appear again") : T95("已在本机拉黑，联网后将重试通知管理员", "Blocked on this device; reconnect to sync and notify moderators"));
 }
 /* snapshot of what's on screen in a chat (the AI replies being reported) */
 function chatSnap95(th) {
@@ -42,7 +82,7 @@ function ugc95(w) { return w && w.community && !w.official76 ? w : null; }
 function authorName95(w) { return (w && (w.authorName || w.author)) || T95("这位作者", "this author"); }
 
 /* ---- story page: report / block ---- */
-{ const _os = openStory; openStory = function (id) { const r = _os.apply(this, arguments);
+{ const _os = openStory; openStory = function (id) { if(hidden95(wd(id))){toast(T95("你已拉黑这位作者", "You blocked this author"));return;} const r = _os.apply(this, arguments);
     try { const w = wd(id), sc = $("#s-story"); if (!w || !sc || sc.querySelector(".sf95")) return r;
       const u = ugc95(w), host = sc.querySelector(".scroll") || sc;
       host.insertAdjacentHTML("beforeend", '<div class="sf95"><button data-rp95w="' + esc(id) + '">⚑ ' + T95("举报这部作品", "Report this story") + '</button>' +
@@ -60,7 +100,7 @@ SHEET.add("menu", "app95_safety.js", "bottom", function () {
 document.addEventListener("click", e => {
   let x;
   if ((x = e.target.closest("[data-rp95w]"))) { e.preventDefault(); e.stopPropagation(); const w = wd(x.dataset.rp95w); report95("work", (w && w.community) || x.dataset.rp95w, w ? Lz(w.title) + "\n" + Lz(w.hook || "") : "", w && Lz(w.title)); return; }
-  if ((x = e.target.closest("[data-bk95w]"))) { e.preventDefault(); e.stopPropagation(); const w = wd(x.dataset.bk95w); if (w && w.community) { closeSheet(); block95(w.community, authorName95(w)); } return; }
+  if ((x = e.target.closest("[data-bk95w]"))) { e.preventDefault(); e.stopPropagation(); const w = wd(x.dataset.bk95w); if (w && w.community) { closeSheet(); block95(w.community, authorName95(w),w.authorId); } return; }
   if ((x = e.target.closest("[data-rp95c]"))) { e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; if (!th) return; closeSheet(); const w = th.wid && wd(th.wid);
     setTimeout(() => report95("message", (w && w.community) || th.id, chatSnap95(th), T95("AI 回复", "AI reply")), 150); return; }
   if ((x = e.target.closest("[data-rp95a]"))) { e.preventDefault(); e.stopPropagation(); report95("asset", x.dataset.rp95a, x.dataset.n || "", x.dataset.n); return; }
@@ -74,21 +114,26 @@ document.addEventListener("click", e => {
 
 /* ---- blocked authors never show up (server filters the feed for signed-in users; this covers cached lists) ---- */
 { const _ca = capi; capi = async function (path) { const r = await _ca.apply(this, arguments);
-    try { if (typeof path === "string" && /^\/works/.test(path) && r && r.j && Array.isArray(r.j.works)) { const b = blk95(); if (b.works.length || b.names.length) r.j.works = r.j.works.filter(w => !b.works.includes(w.id) && !(w.author && b.names.includes(w.author) && w.author !== "MIRU 官方")); } } catch (_) {}
+    try { if (typeof path === "string" && /^\/works/.test(path) && r && r.j && Array.isArray(r.j.works))r.j.works = r.j.works.filter(w => !hidden95(w)); } catch (_) {}
     return r; }; }
+{ const _all=allWorlds;allWorlds=function(){return _all.apply(this,arguments).filter(w=>!hidden95(w))}; }
+window.addEventListener('online',()=>{syncBlocks95().catch(()=>{});});
+window.addEventListener('miru:account-change',()=>{try{COMM.list=[];COMM.at=0;document.querySelectorAll('.comm68').forEach(x=>x.remove())}catch(_){}syncBlocks95().catch(()=>{});});
+syncBlocks95().catch(()=>{});
 
 /* ---- sign-in screen: terms + zero tolerance ---- */
 function terms95Link(t) { return '<a href="terms.html' + (ZH95() ? "" : "#en") + '" target="_blank" rel="noopener" style="color:#F0B77E">' + t + '</a>'; }
 { const _ra = renderAuth70; renderAuth70 = function () { const r = _ra.apply(this, arguments);
     try { const b = document.querySelector("#s-ob .au70b"); if (b && !document.querySelector(".tm95")) b.insertAdjacentHTML("afterend", '<p class="tm95">' +
-      (ZH95() ? "继续即表示你已年满 17 周岁，并同意" + terms95Link("《用户协议与社区规范》") + "。MIRU 对违规内容和辱骂行为零容忍。"
-              : "By continuing you confirm you're 17+ and agree to the " + terms95Link("Terms & Community Guidelines") + ". MIRU has zero tolerance for objectionable content and abusive users.") + '</p>'); } catch (_) {}
+      (ZH95() ? "继续即表示你已年满 18 周岁，并同意" + terms95Link("《用户协议与社区规范》") + "。MIRU 对违规内容和辱骂行为零容忍。"
+              : "By continuing you confirm you're 18+ and agree to the " + terms95Link("Terms & Community Guidelines") + ". MIRU has zero tolerance for objectionable content and abusive users.") + '</p>'); } catch (_) {}
     return r; }; }
 
 /* ---- Me → 安全与举报 ---- */
 async function blockedSheet95() {
-  let L = []; try { const r = await capi("/works?blocked=1"); if (r.ok) L = r.j.blocked || []; } catch (_) {}
-  sheet('<h2>🚫 ' + T95("已拉黑的作者", "Blocked authors") + '</h2>' + (L.length ? '<div class="stack" style="gap:6px;margin-top:10px">' + L.map(a => '<div class="opt"><span class="grow"><b>' + esc(a.author_name || a.author_id) + '</b></span><button class="btn btn-sm" data-ub95="' + esc(a.author_id) + '">' + T95("解除", "Unblock") + '</button></div>').join("") + '</div>'
+  const session=cloudSession();await syncBlocks95();if(!cloudCurrent(session))return;
+  const L=blk95().authors;
+  sheet('<h2>🚫 ' + T95("已拉黑的作者", "Blocked authors") + '</h2>' + (L.length ? '<div class="stack" style="gap:6px;margin-top:10px">' + L.map(a => '<div class="opt"><span class="grow"><b>' + esc(a.name || a.id) + '</b>'+(a.pending?'<small>'+T95('等待联网同步','Waiting to sync')+'</small>':'')+'</span><button class="btn btn-sm" data-ub95="' + esc(a.id||'') + '" data-ubwork95="'+esc(a.work||'')+'">' + T95("解除", "Unblock") + '</button></div>').join("") + '</div>'
     : '<p class="dim" style="margin-top:10px">' + T95("还没有拉黑任何人。", "You haven't blocked anyone.") + '</p>'));
 }
 function contactSheet95() {
@@ -99,7 +144,7 @@ function contactSheet95() {
     closeSheet(); toast(ok ? T95("已发送，我们会尽快回复", "Sent — we'll get back to you soon") : T95("发送失败，请联网后再试", "Couldn't send — check your connection")); };
 }
 document.addEventListener("click", async e => { let x;
-  if ((x = e.target.closest("[data-ub95]"))) { const id = x.dataset.ub95; try { await capi("/works", { json: { op: "unblock", author: id } }); } catch (_) {} const b = blk95(); b.works = []; b.names = []; save(); toast(T95("已解除拉黑", "Unblocked")); blockedSheet95(); return; }
+  if ((x = e.target.closest("[data-ub95]"))) { const id = x.dataset.ub95,work=x.dataset.ubwork95,session=cloudSession(); let ok = !id; try { if(id){const r = await capi("/works", { session,json: { op: "unblock", author: id } }); ok = r.ok;} } catch (_) {} if(!cloudCurrent(session))return; if (!ok) { toast(T95("解除失败，请重试", "Could not unblock — try again")); return; } const b = blk95(), rows = b.authors.filter(a => id?a.id===id:a.work===work); b.authors = b.authors.filter(a => !rows.includes(a)); b.works = b.works.filter(w => !rows.some(a => a.work === w)); purge95(); save(); toast(T95("已解除拉黑", "Unblocked")); blockedSheet95(); return; }
   if (e.target.closest("[data-sf95b]")) { blockedSheet95(); return; }
   if (e.target.closest("[data-sf95c]")) { contactSheet95(); return; }
 });

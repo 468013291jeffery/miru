@@ -9534,7 +9534,7 @@
   /* ② 钱包同步：零头（比如聊天每轮 0.24）攒着，够 0.1 再报给服务器（服务器 ×10 后是整数），不再被取整吃掉 */
   if (typeof walletDiff === "function") {
     walletDiff = function () {
-      const c = cloudInfo(); if (c.known == null) { c.known = S.keys; return; }
+      const session = cloudSession(), c = session.info; if (c.known == null) { c.known = S.keys; return; }
       const raw = (S.keys || 0) - c.known, sku = PENDING_SKU;
       const d = sku ? raw : (raw < 0 ? -Math.floor(-raw * GX + 1e-6) / GX : Math.floor(raw * GX + 1e-6) / GX);
       if (!d && !sku) return;
@@ -9542,9 +9542,10 @@
       const key = Date.now().toString(36) + Math.random().toString(36).slice(2, 7); PENDING_SKU = null;
       WQ = WQ.then(async () => {
         let r;
-        if (sku) { r = await capi("/wallet", { json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
-        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
-        else r = await capi("/wallet", { json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
+        if (sku) { r = await capi("/wallet", { session, json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
+        else if (d < 0) r = await capi("/wallet", { session, json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
+        else r = await capi("/wallet", { session, json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
+        if (!cloudCurrent(session)) return;
         const g = r && r.j && r.j.gems;
         if (r && r.status === 501) toast(CL() === "zh" ? "支付通道还在接入中，这次购买没有生效" : "Payments aren't connected yet — this purchase didn't go through");
         else if (r && r.status === 402) toast(CL() === "zh" ? "钻石不足（以服务器余额为准）" : "Not enough diamonds (server balance)");
