@@ -10,8 +10,13 @@
   "privacyAndNoAdsArtifactChecks": "passed",
   "signatureIntegrity": "passed",
   "latestProfilePromotionIOSGuard": "passed; native-only; website preserved",
-  "appStoreUploaded": false,
+  "appStoreUploaded": true,
   "appStoreReviewSubmitted": false,
   "sandboxTransactionVerified": false,
-  "audioRightsEvidenceVerified": false
+  "audioRightsEvidenceVerified": false,
+  "appleUploadResult": "Upload succeeded; uploaded package is processing",
+  "appleUploadLocalTime": "2026-12-05 02:26:54 America/Los_Angeles",
+  "installedAndLaunchedOnIPhone": true,
+  "uploadWarning": "Xcode also reported local validation skipped because disk space ran out; successful Apple upload is explicit in log, App Store processing outcome still needs Connect verification",
+  "appStoreProcessingCompleteVerified": false
 }
