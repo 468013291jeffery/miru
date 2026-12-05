@@ -2409,7 +2409,9 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
     } catch (e) { console.warn("[leads165]", e); }
   }
   /* 2026-11-21 性能：同 app126 —— 不等整页 load（会被连不上的谷歌内嵌页拖 40 秒），脚本跑完 2.5 秒后就开始，只跑一次。 */
-  let started = false; const start = () => { if (started) return; started = true; setTimeout(run, 2500); };
+  /* 2026-12-05 电脑上网速慢时整站卡、专业版打不开：这里一打开页面 2.5 秒就去逐个下载三十多部官方剧的完整剧本包（几 MB），和页面抢网络。
+     人物卡登记不急 ⇒ 改成 60 秒后再跑；那时专业版开着就再往后推。 */
+  let started = false; const later = () => { if (document.getElementById("prox")) { setTimeout(later, 30000); return; } run(); }; const start = () => { if (started) return; started = true; setTimeout(later, 60000); };
   if (document.readyState !== "loading") start(); else { document.addEventListener("DOMContentLoaded", start); window.addEventListener("load", start); }
 })();
 
