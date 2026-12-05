@@ -42567,7 +42567,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       try {
         sheet('<div class="stack" style="gap:10px;text-align:center"><h3 style="margin:0">' + T("支付宝扫码充值", "Pay with Alipay") + '</h3>'
           + '<img src="' + Eq(qr) + '" alt="QR" style="width:220px;height:220px;margin:4px auto;background:#fff;border-radius:14px;padding:10px;box-sizing:content-box">'
-          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 10 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 10 diamonds). Diamonds arrive automatically.") + '</p>'
+          + '<p style="margin:0;line-height:1.7">' + T("打开手机支付宝「扫一扫」，在支付宝里选钻石套餐付款（1 积分 = 100 钻石）。付完钻石会自动到账，这个窗口可以关掉。", "Scan with the Alipay app, pick a pack and pay (1 point = 100 diamonds). Diamonds arrive automatically.") + '</p>'
           + '<a href="' + Eq(qr) + '" target="_blank" rel="noopener" class="faint" style="font-size:12.5px">' + T("二维码显示不出来？点这里打开", "QR not showing? Open it here") + '</a></div>');
       } catch (_) { location.href = qr; }
       return;
@@ -42800,17 +42800,17 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       let p = document.getElementById("p270");
       if (!box || !c || !(c.card270.html || c.card270.regex.length || th.panel270 || vars(th, c))) { if (p) p.remove(); pinKey = ""; return; }
       const v = vars(th, c), html = panelHTML(c, th);
-      const key = curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box ? 1 : 0);
+      const key = curT + "|" + (th.panel270 ? th.panel270.at : 0) + "|" + JSON.stringify(v || {}).length + JSON.stringify(v || {}).slice(0, 200) + "|" + (p && p.parentNode === box && box.lastElementChild === p ? 1 : 0);
       if (key === pinKey && p) return; pinKey = key;
       if (!p) { p = document.createElement("div"); p.id = "p270"; }
       const open = p.dataset.open !== "0";
-      p.style.cssText = "position:sticky;top:0;z-index:5;margin:0 0 8px;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)";
+      p.style.cssText = "margin:8px 0;padding:8px;border-radius:14px;background:rgba(20,16,28,.92);border:1px solid rgba(255,255,255,.08)";   /* 状态栏跟在最新一条回复下面（和酒馆一样），不再钉在顶上 */
       p.innerHTML = '<div style="display:flex;gap:8px;align-items:center"><b style="flex:1;font-size:12px;opacity:.8">📊 ' + T("状态", "Status") + '</b><button data-p270v="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + T("变量", "Variables") + '</button><button data-p270t="1" class="btn btn-g btn-sm" style="padding:2px 8px">' + (open ? "▾" : "▸") + "</button></div>";
       if (open) {
         if (html) p.appendChild(frame(html, 200));
         else if (v) { const d = document.createElement("div"); d.style.cssText = "display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px"; d.innerHTML = Object.entries(flat(v)).slice(0, 24).map(([a, b]) => '<span style="padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07)">' + E(a) + " <b>" + E(typeof b === "object" ? JSON.stringify(b) : b) + "</b></span>").join(""); p.appendChild(d); }
       }
-      if (p.parentNode !== box) box.insertBefore(p, box.firstChild);
+      if (p.parentNode !== box || box.lastElementChild !== p) box.appendChild(p);
     } catch (e) { console.warn("[card270] pin", e); }
   }
   setInterval(pin, 1200);
@@ -42929,15 +42929,15 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   function paintPreview() {
     const D = ED, pv = document.getElementById("c270pv"); if (!D || !pv) return;
     const op = D.openings[Math.min(pvIdx, D.openings.length - 1)] || "";
-    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
+    const TG = /<([A-Za-z_][\w-]{0,40})>[\s\S]*?<\/\1>/g, opTags = (op.match(TG) || []).join("\n"), opTxt = op.replace(TG, "").replace(/<!--[\s\S]*?-->/g, "").trim();   /* 开场白里的 <status> 之类：从正文拿出来，按状态栏样式显示 */
     pv.innerHTML = '<div class="pvh"><i style="' + (D.av ? "background-image:url('" + E(D.av) + "')" : "") + '"></i><div class="grow"><b>' + E(D.n || T("未命名", "Untitled")) + '</b><small>' + E(D.tagline || "") + '</small></div></div>'
       + '<div class="pvb"><div class="chips">' + D.tags.map(t => '<button class="on" style="pointer-events:none">' + E(t) + "</button>").join("") + "</div>"
-      + '<div id="c270pvp"></div>' + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>")
+      + (opTxt ? bubble(opTxt) : '<p class="cnt">' + T("写一条开场白，这里会显示玩家进入时看到的第一句话", "Write an opening message to preview it here") + "</p>") + '<div id="c270pvp"></div>'   /* 2026-12-05 老板：状态栏放在上面很怪 ⇒ 和酒馆一样放在回复下面 */
       + '<p class="cnt" style="text-align:center">' + T("↑ 玩家进入聊天时看到的样子", "↑ What the player sees first") + (D.openings.length > 1 ? T(" · 第 " + (pvIdx + 1) + "/" + D.openings.length + " 条", " · " + (pvIdx + 1) + "/" + D.openings.length) : "") + "</p></div>";
     const fake = { n: D.n, card270: { html: D.html, regex: safeJ(D.regex, []), mvu: { init: safeJ(D.mvu, {}) }, persona: "", examples: "", openings: [], tags: [] } };
     if (TC && TC.msgs.length) fake.card270.mvu.init = TC.v;   /* 测试聊天时，状态栏显示聊出来的变量 */
     const html = panelHTML(fake, null, (TC && TC.raw) || opTags || null), host = pv.querySelector("#c270pvp");
-    if (host && html) { const fr = frame(html, 300); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
+    if (host && html) { const fr = frame(html, 200); fr.className = "pvf"; host.appendChild(fr); }   /* 2026-12-05 李逵：状态栏 150px 看不全 ⇒ 300px，右下角可以拖高 */
     else if (host && Object.keys(fake.card270.mvu.init).length) host.innerHTML = '<div class="chips">' + Object.entries(flat(norm(fake.card270.mvu.init))).slice(0, 16).map(([a, b]) => '<button style="pointer-events:none">' + E(a) + " " + E(typeof b === "object" ? JSON.stringify(b) : b) + "</button>").join("") + "</div>";
     pv.insertAdjacentHTML("beforeend", tcHTML());
   }
@@ -43271,7 +43271,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
    ⚠ 换算过的数字后面带一个看不见的 U+2060，避免同一段文字被重复 ×10。聊天正文里的 💎 不动。 */
 (function () {
   "use strict";
-  const GX = 10; window.GX273 = GX;
+  const GX = 100; window.GX273 = GX;   /* 2026-12-05 老板：最终定为 ×100 */
   /* ① 服务器余额 ÷10（NOWPayments 的回执里 gems 是本次到账数，本来就是基础单位，不动） */
   if (typeof capi === "function" && !capi.__x10) {
     const C0 = capi;
@@ -43294,7 +43294,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       WQ = WQ.then(async () => {
         let r;
         if (sku) { r = await capi("/wallet", { json: { op: "purchase", sku, receipt: key } }); if (r && r.ok) track("purchase", { sku }); }
-        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 10) / 10, reason: "app", key } });
+        else if (d < 0) r = await capi("/wallet", { json: { op: "spend", amount: Math.round(-d * 100) / 100, reason: "app", key } });
         else r = await capi("/wallet", { json: { op: "earn", amount: Math.min(d, 50), reason: "app", key } });
         const g = r && r.j && r.j.gems;
         if (r && r.status === 501) toast(CL() === "zh" ? "支付通道还在接入中，这次购买没有生效" : "Payments aren't connected yet — this purchase didn't go through");
