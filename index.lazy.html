@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="c6b1d286f2b9 2026-12-06T13:23Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="f21f0db2edef 2026-12-06T13:27Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -45576,6 +45576,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     + "#ld300 b{font-size:18px;letter-spacing:.04em}#ld300 span{opacity:.65}#ld300 .bar{width:min(300px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}#ld300 .bar i{display:block;height:100%;width:8%;border-radius:4px;background:linear-gradient(90deg,#e8b98a,#e86a9a);animation:ld300b 6s ease-out forwards}"
     + "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
     + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:ld300s .8s linear infinite}#busy300.on{display:block}"
+    + "#ld300.soft{animation:ld301in .18s step-end}@keyframes ld301in{from{opacity:0}to{opacity:1}}"
     + "@keyframes ld300s{to{transform:rotate(360deg)}}@keyframes ld300b{0%{width:8%}60%{width:72%}100%{width:92%}}";
   document.head.appendChild(st);
   let page = null, dot = null;
@@ -45591,10 +45592,12 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     try {
       const vis = [...document.querySelectorAll(".screen")].filter(s => !s.hidden && s.offsetParent !== null && s.getBoundingClientRect().height > 100);
       if (!vis.length) return true;
-      const s = vis[vis.length - 1];
-      const txt = (s.innerText || "").replace(/\s+/g, "").length;
-      const media = [...s.querySelectorAll("img,video,canvas,iframe")].some(m => m.getBoundingClientRect().height > 60);
-      return txt < 25 && !media;
+      const s0 = vis[vis.length - 1], s = s0.querySelector("#tabv") || s0;
+      /* ld301：底部导航栏、顶部标题栏的字不算内容（原来它们让黑屏也被当成「有内容」，返回首页时就不出等待页） */
+      let txt = (s.innerText || "").replace(/\s+/g, "").length;
+      s.querySelectorAll("nav,.tabbar,.chead,.backbtn,header").forEach(n => { txt -= (n.innerText || "").replace(/\s+/g, "").length; });
+      const media = [...s.querySelectorAll("img,video,canvas,iframe")].some(m => { const r = m.getBoundingClientRect(); return r.height > 60 && r.bottom > 0 && r.top < innerHeight; });
+      return txt < 60 && !media;
     } catch (_) { return false; }
   }
   /* ① 开站 / 返回 */
@@ -45621,8 +45624,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     const age = Date.now() - t0;
     const busy = t0 && age > 450 && age < 10000 && inflight > 0;
     if (!dot) { dot = document.createElement("div"); dot.id = "busy300"; document.body.appendChild(dot); }
-    if (busy) { if (blank()) { dot.classList.remove("on"); showPage(); } else { hidePage(); dot.classList.add("on"); } }
-    if (!t0 || age >= 10000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; dot.classList.remove("on"); hidePage(); }
+    if (busy) { if (blank()) { dot.classList.remove("on"); showPage(); } else { if (!navTimer) hidePage(); dot.classList.add("on"); } }
+    if (!t0 || age >= 10000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; dot.classList.remove("on"); if (!navTimer) hidePage(); }
   }
   document.addEventListener("click", e => {
     try {
@@ -45630,9 +45633,20 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       if (!t || t.closest("#ld300,#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示 */
       t0 = Date.now(); inflight = 0;
       if (!timer) timer = setInterval(tick, 120);
+      /* ld301：返回 / 切底部标签（比如从「互动剧」「本周主题」回首页）——马上盖一层等待页（0.18 秒内就画好的页面根本看不到它），新页面有内容了立刻撤 */
+      if (t.matches("[data-back],.backbtn,[data-tab]")) navCover();
     } catch (_) {}
   }, true);
-  window.MIRU_LOADING = { show: showPage, hide: hidePage };
+  let navT = 0, navTimer = 0;
+  function navCover() {
+    navT = Date.now(); mkPage(); page.classList.add("soft"); showPage();
+    clearInterval(navTimer);
+    navTimer = setInterval(() => {
+      const age = Date.now() - navT;
+      if ((age > 150 && !blank()) || (age > 700 && inflight === 0) || age > 12000) { clearInterval(navTimer); navTimer = 0; hidePage(); setTimeout(() => page && page.classList.remove("soft"), 300); }
+    }, 100);
+  }
+  window.MIRU_LOADING = { show: showPage, hide: hidePage, nav: navCover };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
