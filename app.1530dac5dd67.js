@@ -15951,7 +15951,7 @@ async function off94Feed() {
   const worker = async () => { while (next < rows.length) { const i = next++; try { maps[i] = await off94Assets(rows[i].id); } catch (_) { maps[i] = null; } } };
   await Promise.all(Array.from({ length: Math.min(6, rows.length) }, worker));
   const out = [];
-  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); });
+  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); else if (w.cover) out.push(Object.assign({}, w, { A: Object.assign({}, A || {}, { cover: w.cover }) })); }); /* 2026-12-06 all300：没有官方素材表（art/official/<id>.json）但作品自带封面的官方剧（如 Five Champions、Six Bad Boys）以前整部被漏掉，「全部作品」少了几部 ⇒ 用作品封面 */
   OFFF94.list = out; OFFF94.at = Date.now(); return out;
 }
 /* a Chinese title must not carry its English name ("冰场之外 Off the Ice" → "冰场之外") */
@@ -15959,6 +15959,8 @@ function zh94(s) { s = String(s || ""); return /[\u4e00-\u9fff]/.test(s) ? s.rep
 function off94Title(w) { const zh = CL() === "zh"; return zh ? zh94(w.title || "") : ((w.en && w.en.title) || w.title || ""); }
 function off94Hook(w) { const zh = CL() === "zh"; return (!zh && w.en && w.en.hook) || w.hook || ""; }
 const OFF94_SHOWCASE = "w_scmw2calg4a57f5c1974"; /* 首页视频卡对应的剧 */
+/* 2026-12-06 show300 · 老板：首页第一张视频卡放每天最新的那部 ⇒ 取上线时间最新、带开场视频的官方剧；一部都没有视频时才回到上面固定的那部 */
+function SHOW300(L) { try { return (L || []).filter(w => w && w.A && w.A.vid_open).sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))[0] || null; } catch (_) { return null; } }
 function off94PreviewSrc(w) {
   const A = w.A || {};
   if (A.home_video) return A.home_video;
@@ -15984,8 +15986,8 @@ renderHome = function (v) {
   try {
     const put = L => { const feed = $("#feed"); if (!feed || feed.querySelector(".off94") || !L.length) return; const showcase=feed.querySelector("[data-home-showcase]");
       /* 首页第一张视频卡 = 直接进剧（2026-11-06）：用上线剧（优先《丝绒谎言》）的标题/简介/开始看，背景沿用这段视频 */
-      if(showcase){ const sw=L.find(w=>w.id===OFF94_SHOWCASE)||L[0], sv=showcase.querySelector("video"), src=sv&&sv.dataset.src;
-        const card=off94FCard(Object.assign({},sw,{A:Object.assign({},sw.A,{vid_open:src||sw.A.vid_open})})).replace('<video class="fvid"','<video class="fvid" muted').replace('class="fcard off94"','class="fcard off94 home-showcase" data-home-showcase="1"');
+      if(showcase){ const nw=SHOW300(L), sw=nw||L.find(w=>w.id===OFF94_SHOWCASE)||L[0], sv=showcase.querySelector("video"), src=sv&&sv.dataset.src;
+        const card=off94FCard(Object.assign({},sw,{A:Object.assign({},sw.A,{vid_open:(nw&&sw.A.vid_open)||src||sw.A.vid_open})})).replace('<video class="fvid"','<video class="fvid" muted').replace('class="fcard off94"','class="fcard off94 home-showcase" data-home-showcase="1"');
         showcase.insertAdjacentHTML("afterend", card + L.filter(w=>w!==sw).map(off94FCard).join("")); showcase.remove(); }
       else feed.insertAdjacentHTML("afterbegin", L.map(off94FCard).join("")); const em = feed.querySelector(".empty"); if (em) em.remove(); feedWire(); };
     if (OFFF94.list) put(OFFF94.list); else off94Feed().then(put);
@@ -29798,7 +29800,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
     try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) {
       /* 2026-12-06 老板：点专业版后原页面停住一两秒没反应，用户不知道在加载 ⇒ 点下去立刻盖一层「正在打开专业版」的加载页，等它画出来再存档、跳转 */
       try { if (!document.getElementById("pro294")) { const zh = typeof CL !== "function" || CL() === "zh"; const L = document.createElement("div"); L.id = "pro294"; L.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:radial-gradient(800px 500px at 50% 30%,rgba(122,99,201,.25),transparent 70%),#0e0b14;color:#F6F0F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:15px/1.6 system-ui,sans-serif"; L.innerHTML = '<style>@keyframes pro294s{to{transform:rotate(360deg)}}@keyframes pro294b{0%{width:8%}60%{width:72%}100%{width:92%}}</style><div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#e8b98a;animation:pro294s .8s linear infinite"></div><b style="font-size:19px;letter-spacing:.04em">MIRU Studio Pro</b><span style="opacity:.65">' + (zh ? "正在打开专业版编辑器，第一次打开大约需要几秒…" : "Opening Studio Pro — this takes a few seconds the first time…") + '</span><div style="width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;background:linear-gradient(90deg,#e8b98a,#e87ea1);animation:pro294b 4s ease-out forwards"></i></div>'; document.body.appendChild(L); addEventListener("pageshow", () => { const x = document.getElementById("pro294"); if (x) x.remove(); }, { once: true }); /* 从专业版按「返回」回来时浏览器可能直接恢复旧页面，把加载层拿掉 */ } } catch (_) {}
-      const go = () => { (window.__bc||function(){})("nav:save"); try { save(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
+      const go = () => { (window.__bc||function(){})("nav:save"); /* p295：要离开主站了，老剧整包（content36_packs.js 约 5.8MB）不再需要；先放一个空表，离开前的存档 / 收尾代码碰到老剧的 pack 也不会再发同步请求去下这 5.8MB（网速慢时会把整页卡住十几秒） */ try { if (!window.PACK36_FULL) window.PACK36_FULL = {}; } catch (_) {} try { save(); } catch (_) {} try { if (window.SAVE && SAVE.flush) SAVE.flush(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 30)));
       return;
     } } catch (_) {}
@@ -30782,7 +30784,7 @@ function authoredQueue(th){if(!th?.pk?.authoredContract)return;function walk(arr
       // Reconcile cards inside the existing scroller. Replacing the whole feed
       // resets its snap position and interrupts a trailer that is already playing.
       const feed=before,existing=new Map([...feed.querySelectorAll('.fcard.off94')].map(c=>[c.dataset.off94,c]));
-      const pin=feed.querySelector('.home-showcase.off94')?.dataset.off94 || OFF94_SHOWCASE;
+      const pin=(typeof SHOW300==='function'&&SHOW300(list)?.id) || feed.querySelector('.home-showcase.off94')?.dataset.off94 || OFF94_SHOWCASE; /* show300：最新带视频的那部放第一 */
       const first=list.find(w=>w.id===pin),ordered=first?[first,...list.filter(w=>w.id!==pin)]:list;
       const wanted=new Set();let cursor=feed.firstChild;
       for(const w of ordered) {
@@ -33614,7 +33616,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
   /* 2026-12-06 老板：拍贴机打开后示例图要等好久才出来 ⇒ 示例图包（booth.json）全站共用一份请求，并且打开 App 十来秒后空闲时就先下好；
      图出来之前格子里放一层流动的占位光，不再是一块空白。 */
-  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
+  /* 2026-12-06 bt300：网络慢时第一次没取到（或服务器回了错误），以前这份「空结果」被一直缓存，示例图永远出不来 ⇒ 没取到就清掉，下次重取 */
+  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).then(j => { if (!j) window.__boothPicsP = null; return j; }).catch(() => { window.__boothPicsP = null; return null; }));
   try { setTimeout(() => { const go = () => { try { pics(); } catch (_) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 }); else go(); }, 12000); } catch (_) {}
   try { const st = document.createElement("style"); st.textContent = "@keyframes b7shim{0%{background-position:-200% 0}100%{background-position:200% 0}}#s-booth .b7grid i:not([style*=background-image]),#s-booth .btprev .b7sk{background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 70%)!important;background-size:200% 100%!important;animation:b7shim 1.2s linear infinite}"; document.head.appendChild(st); } catch (_) {}
   const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
@@ -33647,7 +33650,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
       BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
     show("s-booth");
-    const P = await pics(); if (my !== seq) return;
+    let P = await pics(); for (let k = 0; !P && k < 4 && my === seq; k++) { await new Promise(z => setTimeout(z, 1500 * (k + 1))); P = await pics(); } if (my !== seq) return; /* bt300：取不到就隔一会儿再取，最多 4 次 */
     const S4 = P ? [1, 2, 3, 4].map(i => P[set() + "_" + i]) : null;
     const g = document.getElementById("b7g");
     if (g && S4) g.querySelectorAll("i").forEach((el, i) => { el.style.backgroundImage = "url(" + S4[i] + ")"; });
@@ -41858,6 +41861,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   "use strict";
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const NAMES = ["", "铜", "银", "金", "铂金", "钻石", "传说"];
+  /* v300：已经叠出来的那一屏，打开作者中心时立刻收拾成一层 */
+  setInterval(() => { try { document.querySelectorAll("#au262p .sub").forEach(s => { const m = String(s.textContent).match(/^(\s*V\d+\s*[^\s·]*\s*·\s*){2,}/); if (m) s.textContent = m[0].split("·")[0].trim() + " · " + s.textContent.slice(m[0].length); }); } catch (_) {} }, 1500);
   /* 第二版（老板：这个好 low）：头像框改成整张矢量框——铜 / 银：月桂叶环；金：月桂 + 小皇冠 + 红宝石；铂金：双翼 + 皇冠；
      钻石：大翼 + 顶上钻石 + 星光；传说：彩虹环 + 大皇冠 + 金翼 + 星光。V4 起带呼吸光。 */
   /* 头像框 SVG：viewBox 0..160，头像圆心 (80,80) 半径 44 */
@@ -41970,7 +41975,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let mine = null, at = 0;
   async function me() { if (mine && Date.now() - at < 120000) return mine; try { const r = await capi("/social?r=badge"); if (r && r.ok) { mine = r.j; at = Date.now(); } } catch (_) {} return mine; }
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr" data-fr="1">' + av(nm, b, 84) + "</div>"; /* 2026-12-06 换上去的新头像也要带 data-fr，否则页面一有变化就再换一次、名字下面「V3 金 ·」越叠越长 */ const s = document.querySelector("#au262p .sub"); if (s && b.v && !/^V\d/.test(s.textContent)) s.textContent = "V" + b.v + " " + NAMES[b.v] + " · " + s.textContent; if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr" data-fr="1">' + av(nm, b, 84) + "</div>"; /* 2026-12-06 换上去的新头像也要带 data-fr，否则页面一有变化就再换一次、名字下面「V3 金 ·」越叠越长 */ const s = document.querySelector("#au262p .sub"); if (s && b.v) { const base = String(s.textContent).replace(/^(\s*V\d+\s*[^\s·]*\s*·\s*)+/, ""), want = "V" + b.v + " " + NAMES[b.v] + " · " + base; if (s.textContent !== want) s.textContent = want; } /* 2026-12-06 v300：老板手机上又叠成一整屏「V3 金 ·」⇒ 不管之前叠了多少层，先全部去掉再加一层，永远只有一个 */ if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
       const lv = document.querySelector("#au262p .nm .lv"); if (lv && !lv.children.length) { const LN = ["", "新人创作者", "见习创作者", "潜力创作者", "人气创作者", "优质创作者", "金牌创作者", "王牌创作者", "殿堂创作者"]; const c = b.c || 1; lv.innerHTML = '<span class="lv267"><i class="bdi">' + BDSVG(c) + "</i> Lv" + c + " " + LN[c] + "</span>"; } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   const st2 = document.createElement("style");
   st2.textContent = ".lv267{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,185,138,.5);background:rgba(232,185,138,.12);color:#f3cf9f}#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
@@ -43463,7 +43468,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (wid in FMT) return FMT[wid];
     let w = await fetchWork(wid); if (!w) { await new Promise(r => setTimeout(r, 900)); w = await fetchWork(wid); }
     if (!w) return null;   /* card276 · 李逵「打开全凭运气」：网络慢时读不到作品，原来当成「不是角色卡」缓存起来，于是跳去剧本页 ⇒ 读不到就提示再点一次，不缓存 */
-    const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+    const ok = !!(w && w.pack && w.pack.meta && (w.pack.meta.format === "card" || w.pack.meta.studio === "card")); /* card296：服务器以前把角色卡的 format 改成了 lite，看 studio 也算 */ FMT[wid] = ok; return ok;
   }
   const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
   async function ensureLocal(wid) {
@@ -43802,6 +43807,12 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     let hbT = 0, hbN = 0; const hbSend = () => { try { navigator.sendBeacon("/api/events", new Blob([JSON.stringify({ events: [{ name: "prodiag", props: { p292: 1, sid, step: "hb", ms: Date.now() - t0, at: where() } }] })], { type: "application/json" })); } catch (_) {} };
     window.addEventListener("click", e => { try { const x = e.target && e.target.closest && e.target.closest("[data-cz261t],[data-cz261],[data-crh],[data-back],.fab,[data-au262go]"); if (!x) return; n = Math.min(n, 20); send("tap", { txt: (x.textContent || "").trim().slice(0, 16) }); clearInterval(hbT); hbN = 0; hbT = setInterval(() => { if (++hbN > 80) return clearInterval(hbT); hbSend(); }, 500); } catch (_) {} }, true);
     window.addEventListener("pagehide", () => { try { send("hide", {}); } catch (_) {} });
+    /* 2026-12-06 p296：每次点击到下一帧画出来超过 1.2 秒就记一条（点的是什么、卡了多久），老板说创作中心很多按钮都会卡，靠它找出是哪几个 */
+    window.addEventListener("click", e => { try { const t0c = performance.now(); const tg = e.target && e.target.closest && e.target.closest("button,a,[data-cz261t],[data-cz261],[role=button]"); const txt = tg ? (tg.textContent || "").trim().slice(0, 18) : ""; const ds = tg ? Object.keys(tg.dataset || {}).slice(0, 2).join(",") : ""; requestAnimationFrame(() => setTimeout(() => { const d = Math.round(performance.now() - t0c); if (d > 1200) send("slowclick", { dur: d, txt, ds }); }, 0)); } catch (_) {} }, true);
+    /* 头一分钟里同时在下的大请求（作品整包 / 图片），一分钟时汇总报一次，看开页时网络被什么占满 */
+    setTimeout(() => { try { const R = performance.getEntriesByType("resource"); const g = {}; R.forEach(x => { const k = x.name.replace(location.origin, "").replace(/\?.*/, "").replace(/w_[a-z0-9]+/, "W").replace(/\/art\/.*/, "/art/*").slice(0, 40); g[k] = g[k] || [0, 0, 0]; g[k][0]++; g[k][1] += Math.round((x.transferSize || 0) / 1024); g[k][2] = Math.max(g[k][2], Math.round(x.duration)); }); const top = Object.entries(g).sort((p, q) => q[1][1] - p[1][1]).slice(0, 8).map(([k, v]) => k + ":" + v.join("/")).join(" ; "); send("net60", { top: top.slice(0, 400) }); } catch (_) {} }, 60000);
+    /* 2026-12-06 p295：同步请求会把整页卡住（网速慢时十几秒），记下是谁发的、花了多久 */
+    try { const XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open = function (m, u, a) { this.__p295 = a === false ? String(u || "").slice(0, 80) : ""; return XO.apply(this, arguments); }; XMLHttpRequest.prototype.send = function () { if (!this.__p295) return XS.apply(this, arguments); const t1 = Date.now(); try { return XS.apply(this, arguments); } finally { const d = Date.now() - t1; if (d > 300) send("syncxhr", { url: this.__p295, dur: d, why: String(new Error().stack || "").split("\n").slice(2, 6).join(" < ").slice(0, 240) }); } }; } catch (_) {}
     window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
   } catch (_) {}
 })();
@@ -43873,6 +43884,74 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
   let q = 0;
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; row(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(row, 1500); }
+})();
+
+/* ===== 2026-12-06 art297 · 角色头像兜底 =====
+   老板截图（手机「创建世界」选角色）：一整页都是字母头像，没有人物。原因：官方剧男主的立绘只从 art/official/leads.json 里来，
+   这个文件没加载成功、被旧缓存挡住，或者里面本来就没填图（如《谁是 S++》），就只剩按名字画的字母图。
+   ⇒ 碰到这种角色（ld_ 开头、没有图），按它所属的作品去取作品包，用包里的人物立绘 / 角色卡图 / 素材 char_xx 按名字或 key 补上，
+     同一部作品只取一次，取到后页面上的头像立刻换成真图，并存进本地。 */
+(function () {
+  "use strict";
+  const asked = {};
+  function put(cid, u) { try { S.art[cid] = u; document.querySelectorAll('img[data-art="' + cid + '"]').forEach(im => { if (im.src !== u) im.src = u; }); } catch (_) {} }
+  async function fill(id) {
+    let c = null; try { c = ch(id); } catch (_) {} const wid = c && c.ld126; if (!wid || asked[wid]) return; asked[wid] = 1;
+    try {
+      const r = await fetch("/api/works?id=" + encodeURIComponent(wid)).then(x => x.ok ? x.json() : null).catch(() => null); const p = r && r.pack; if (!p) return;
+      const A = p.assets || {}, M = {};
+      (p.characters || []).forEach(x => { const u = x.portrait || (x.key && A["char_" + x.key]) || ""; if (!u) return; if (x.key) M["#" + x.key] = u; if (x.name) M[x.name] = u; });
+      ((p.meta && p.meta.leads) || []).forEach(L => { if (!L || !L.art) return; if (L.key) M["#" + L.key] = L.art; const n = L.n && typeof L.n === "object" ? L.n : { zh: L.n, en: L.n }; if (n.zh) M[n.zh] = L.art; if (n.en) M[n.en] = L.art; });
+      const w = typeof wd === "function" ? wd(c.w) : null, cast = (w && w.cast) || [id];
+      cast.forEach(cid => { try { if (S.art[cid]) return; const cc = ch(cid); if (!cc) return; const key = String(cid).split("_").slice(2).join("_"), n94 = cc.n94 || {}; const u = M["#" + key] || M[n94.zh] || M[n94.en] || M[typeof first === "function" ? first(cc.n) : cc.n] || M[cc.n]; if (u) put(cid, u); } catch (_) {} });
+      try { save(); } catch (_) {}
+    } catch (_) {}
+  }
+  if (typeof artSrc === "function") {
+    const as = artSrc;
+    artSrc = function (id) {
+      const r = as.apply(this, arguments);
+      try { if ((!r || /^data:image/.test(String(r))) && /^ld_/.test(String(id)) && !(S.art && S.art[id])) setTimeout(() => fill(id), 0); } catch (_) {}
+      return r;
+    };
+  }
+})();
+
+/* ===== 2026-12-06 busy300 · 点了以后在等的时候给个转圈 =====
+   老板：创作中心很多地方点下去是一段黑屏过渡，不知道是在加载还是卡死了，要有个「等待」的标识。
+   ⇒ 点了按钮之后，如果 0.45 秒还没好、而且确实还在等（这次点击之后发出的网络请求还没回来），
+     屏幕中间出一个转圈；请求回来就自动消失。点了没反应的普通按钮（只是换个状态）不会出现。最多转 8 秒。 */
+(function () {
+  "use strict";
+  if (window.__busy300) return; window.__busy300 = 1;
+  const st = document.createElement("style");
+  st.textContent = "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
+    + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:busy300s .8s linear infinite}"
+    + "#busy300.on{display:block}@keyframes busy300s{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  let el = null, t0 = 0, inflight = 0, timer = 0;
+  const F0 = window.fetch;
+  window.fetch = function () {
+    const mine = t0 && Date.now() - t0 < 1500; /* 只算点下去 1.5 秒内发出的请求 */ if (mine) inflight++;
+    let p; try { p = F0.apply(this, arguments); } catch (e) { if (mine) inflight = Math.max(0, inflight - 1); throw e; }
+    if (mine) p.then(() => { inflight = Math.max(0, inflight - 1); }, () => { inflight = Math.max(0, inflight - 1); });
+    return p;
+  };
+  function tick() {
+    const now = Date.now(), age = now - t0;
+    const busy = t0 && age > 450 && age < 8000 && inflight > 0;
+    if (!el) { el = document.createElement("div"); el.id = "busy300"; document.body.appendChild(el); }
+    el.classList.toggle("on", !!busy);
+    if (!t0 || age >= 8000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; el.classList.remove("on"); }
+  }
+  document.addEventListener("click", e => {
+    try {
+      const t = e.target && e.target.closest && e.target.closest("button,a,[role=button],[data-tab],[data-back],[data-cz261t],[data-cz261],[data-cwork],[data-c251]");
+      if (!t || t.closest("#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示，不叠转圈 */
+      t0 = Date.now(); inflight = 0;
+      if (!timer) timer = setInterval(tick, 120);
+    } catch (_) {}
+  }, true);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */

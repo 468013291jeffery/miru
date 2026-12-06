@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="dbe61ba582dd 2026-12-06T10:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="d71f2078d58b 2026-12-06T10:46Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -35261,7 +35261,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
   /* 2026-12-06 老板：拍贴机打开后示例图要等好久才出来 ⇒ 示例图包（booth.json）全站共用一份请求，并且打开 App 十来秒后空闲时就先下好；
      图出来之前格子里放一层流动的占位光，不再是一块空白。 */
-  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
+  /* 2026-12-06 bt300：网络慢时第一次没取到（或服务器回了错误），以前这份「空结果」被一直缓存，示例图永远出不来 ⇒ 没取到就清掉，下次重取 */
+  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).then(j => { if (!j) window.__boothPicsP = null; return j; }).catch(() => { window.__boothPicsP = null; return null; }));
   try { setTimeout(() => { const go = () => { try { pics(); } catch (_) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 }); else go(); }, 12000); } catch (_) {}
   try { const st = document.createElement("style"); st.textContent = "@keyframes b7shim{0%{background-position:-200% 0}100%{background-position:200% 0}}#s-booth .b7grid i:not([style*=background-image]),#s-booth .btprev .b7sk{background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 70%)!important;background-size:200% 100%!important;animation:b7shim 1.2s linear infinite}"; document.head.appendChild(st); } catch (_) {}
   const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
@@ -35294,7 +35295,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
       BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
     show("s-booth");
-    const P = await pics(); if (my !== seq) return;
+    let P = await pics(); for (let k = 0; !P && k < 4 && my === seq; k++) { await new Promise(z => setTimeout(z, 1500 * (k + 1))); P = await pics(); } if (my !== seq) return; /* bt300：取不到就隔一会儿再取，最多 4 次 */
     const S4 = P ? [1, 2, 3, 4].map(i => P[set() + "_" + i]) : null;
     const g = document.getElementById("b7g");
     if (g && S4) g.querySelectorAll("i").forEach((el, i) => { el.style.backgroundImage = "url(" + S4[i] + ")"; });
@@ -45559,6 +45560,43 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
       return r;
     };
   }
+})();
+
+/* ===== 2026-12-06 busy300 · 点了以后在等的时候给个转圈 =====
+   老板：创作中心很多地方点下去是一段黑屏过渡，不知道是在加载还是卡死了，要有个「等待」的标识。
+   ⇒ 点了按钮之后，如果 0.45 秒还没好、而且确实还在等（这次点击之后发出的网络请求还没回来），
+     屏幕中间出一个转圈；请求回来就自动消失。点了没反应的普通按钮（只是换个状态）不会出现。最多转 8 秒。 */
+(function () {
+  "use strict";
+  if (window.__busy300) return; window.__busy300 = 1;
+  const st = document.createElement("style");
+  st.textContent = "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
+    + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:busy300s .8s linear infinite}"
+    + "#busy300.on{display:block}@keyframes busy300s{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  let el = null, t0 = 0, inflight = 0, timer = 0;
+  const F0 = window.fetch;
+  window.fetch = function () {
+    const mine = t0 && Date.now() - t0 < 1500; /* 只算点下去 1.5 秒内发出的请求 */ if (mine) inflight++;
+    let p; try { p = F0.apply(this, arguments); } catch (e) { if (mine) inflight = Math.max(0, inflight - 1); throw e; }
+    if (mine) p.then(() => { inflight = Math.max(0, inflight - 1); }, () => { inflight = Math.max(0, inflight - 1); });
+    return p;
+  };
+  function tick() {
+    const now = Date.now(), age = now - t0;
+    const busy = t0 && age > 450 && age < 8000 && inflight > 0;
+    if (!el) { el = document.createElement("div"); el.id = "busy300"; document.body.appendChild(el); }
+    el.classList.toggle("on", !!busy);
+    if (!t0 || age >= 8000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; el.classList.remove("on"); }
+  }
+  document.addEventListener("click", e => {
+    try {
+      const t = e.target && e.target.closest && e.target.closest("button,a,[role=button],[data-tab],[data-back],[data-cz261t],[data-cz261],[data-cwork],[data-c251]");
+      if (!t || t.closest("#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示，不叠转圈 */
+      t0 = Date.now(); inflight = 0;
+      if (!timer) timer = setInterval(tick, 120);
+    } catch (_) {}
+  }, true);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
