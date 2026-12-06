@@ -1,0 +1,412 @@
+{
+  "official_release_slug": "the-billion-dollar-heiress",
+  "hook": "父親留下十億美元和一段錄音：一個男人毀了你家，另一個為你放棄了一切。",
+  "as": "你",
+  "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cover.jpg",
+  "adult": false,
+  "langs": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "es"
+  ],
+  "assets": {
+    "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cover.jpg",
+    "char_你": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/player.jpg",
+    "char_Adrian": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/adrian_vale.jpg",
+    "char_Julian": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/julian_cross.jpg",
+    "char_Dante": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/dante_moretti.jpg",
+    "char_Noah": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/noah_bennett.jpg",
+    "opening_video": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+    "vid_open": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+    "home_video": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+    "bg_c01s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s01.jpg",
+    "heiress_sfx_paper": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_paper.wav",
+    "heiress_bgm_ledger": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_ledger.mp3",
+    "bg_c01s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s02.jpg",
+    "bg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s03.jpg",
+    "heiress_fx_recorder": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_recorder.png",
+    "heiress_sfx_recorder": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_recorder.wav",
+    "bg_c02s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s01.jpg",
+    "bg_c02s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s02.jpg",
+    "bg_c02s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s03.jpg",
+    "heiress_fx_ink": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_ink.png",
+    "bg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s01.jpg",
+    "heiress_bgm_cityglass": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_cityglass.mp3",
+    "bg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s02.jpg",
+    "heiress_sfx_coin": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_coin.wav",
+    "bg_c03s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s03.jpg",
+    "bg_c04s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s01.jpg",
+    "bg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s02.jpg",
+    "bg_c04s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s03.jpg",
+    "heiress_fx_pendant": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_pendant.png",
+    "bg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s01.jpg",
+    "heiress_bgm_gala": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_gala.mp3",
+    "bg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s02.jpg",
+    "cg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c05s02.jpg",
+    "heiress_fx_motes": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_motes.png",
+    "heiress_sfx_heel": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_heel.wav",
+    "bg_c05s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s03.jpg",
+    "bg_c06s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s01.jpg",
+    "heiress_fx_rain": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_rain.png",
+    "heiress_sfx_rain": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_rain.wav",
+    "bg_c06s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s02.jpg",
+    "bg_c06s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s03.jpg",
+    "bg_c07s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s01.jpg",
+    "bg_c07s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s02.jpg",
+    "bg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s03.jpg",
+    "bg_c08s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s01.jpg",
+    "bg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s02.jpg",
+    "cg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c08s02.jpg",
+    "heiress_sfx_seal": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_seal.wav",
+    "bg_c08s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s03.jpg",
+    "bg_c09s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s01.jpg",
+    "bg_c09s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s02.jpg",
+    "bg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s03.jpg",
+    "bg_c10s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s01.jpg",
+    "bg_c10s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s02.jpg",
+    "bg_c10s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s03.jpg",
+    "bg_c11s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s01.jpg",
+    "bg_c11s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s02.jpg",
+    "bg_c11s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s03.jpg",
+    "bg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s01.jpg",
+    "cg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c12s01.jpg",
+    "bg_c12s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s02.jpg",
+    "bg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s03.jpg",
+    "bg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s01.jpg",
+    "cg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c13s01.jpg",
+    "bg_c13s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s02.jpg",
+    "bg_c13s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s03.jpg",
+    "bg_c14s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s01.jpg",
+    "bg_c14s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s02.jpg",
+    "bg_c14s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s03.jpg",
+    "bg_c15s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s01.jpg",
+    "bg_c15s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s02.jpg",
+    "bg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s03.jpg",
+    "cg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c15s03.jpg",
+    "leads": [
+      "Adrian",
+      "Julian",
+      "Dante",
+      "Noah"
+    ],
+    "rv33": {
+      "slug": "the-billion-dollar-heiress",
+      "schema": 1
+    },
+    "char_Victoria": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/victoria.jpg",
+    "char_Robert": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/robert.jpg",
+    "char_Eleanor": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/eleanor.jpg",
+    "char_Maya": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/maya.jpg",
+    "char_Morgan": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/morgan_vale.jpg",
+    "scene_present": {
+      "bg_c01s01": [
+        "Adrian"
+      ],
+      "bg_c01s02": [
+        "Adrian",
+        "Julian",
+        "Victoria"
+      ],
+      "bg_c01s03": [
+        "Adrian",
+        "Dante"
+      ],
+      "bg_c02s01": [
+        "Adrian",
+        "Robert"
+      ],
+      "bg_c02s02": [
+        "Eleanor"
+      ],
+      "bg_c02s03": [
+        "Robert",
+        "Eleanor"
+      ],
+      "bg_c03s01": [
+        "Julian"
+      ],
+      "bg_c03s02": [
+        "Julian",
+        "Robert"
+      ],
+      "bg_c03s03": [
+        "Julian"
+      ],
+      "bg_c04s01": [
+        "Noah",
+        "Maya"
+      ],
+      "bg_c04s02": [
+        "Noah"
+      ],
+      "bg_c04s03": [
+        "Noah",
+        "Maya"
+      ],
+      "bg_c05s01": [
+        "Eleanor"
+      ],
+      "bg_c05s02": [
+        "Adrian",
+        "Julian",
+        "Noah"
+      ],
+      "bg_c05s03": [
+        "Dante",
+        "Maya"
+      ],
+      "bg_c06s01": [
+        "Dante"
+      ],
+      "bg_c06s02": [
+        "Dante",
+        "Maya"
+      ],
+      "bg_c06s03": [
+        "Dante"
+      ],
+      "bg_c07s01": [
+        "Adrian",
+        "Eleanor"
+      ],
+      "bg_c07s02": [
+        "Adrian"
+      ],
+      "bg_c07s03": [
+        "Adrian"
+      ],
+      "bg_c08s01": [
+        "Julian",
+        "Noah",
+        "Victoria"
+      ],
+      "bg_c08s02": [
+        "Adrian",
+        "Victoria"
+      ],
+      "bg_c08s03": [
+        "Adrian",
+        "Maya"
+      ],
+      "bg_c09s01": [
+        "Julian",
+        "Maya"
+      ],
+      "bg_c09s02": [
+        "Julian",
+        "Robert"
+      ],
+      "bg_c09s03": [
+        "Julian"
+      ],
+      "bg_c10s01": [
+        "Noah"
+      ],
+      "bg_c10s02": [
+        "Dante"
+      ],
+      "bg_c10s03": [
+        "Eleanor"
+      ],
+      "bg_c11s01": [
+        "Robert",
+        "Maya"
+      ],
+      "bg_c11s02": [
+        "Adrian"
+      ],
+      "bg_c11s03": [
+        "Adrian",
+        "Eleanor"
+      ],
+      "bg_c12s01": [
+        "Victoria",
+        "Robert"
+      ],
+      "bg_c12s02": [
+        "Morgan"
+      ],
+      "bg_c12s03": [
+        "Robert",
+        "Eleanor"
+      ],
+      "bg_c13s01": [
+        "Robert",
+        "Eleanor"
+      ],
+      "bg_c13s02": [
+        "Noah",
+        "Maya"
+      ],
+      "bg_c13s03": [
+        "Victoria",
+        "Robert"
+      ],
+      "bg_c14s01": [
+        "Victoria",
+        "Robert"
+      ],
+      "bg_c14s02": [
+        "Dante",
+        "Noah"
+      ],
+      "bg_c14s03": [
+        "Eleanor"
+      ],
+      "bg_c15s01": [
+        "Victoria",
+        "Robert"
+      ],
+      "bg_c15s02": [
+        "Dante",
+        "Eleanor"
+      ],
+      "bg_c15s03": [
+        "Eleanor"
+      ]
+    }
+  },
+  "premise": "昨天，你還在為房租發愁。今天，昨天拒絕錄用你的公司，竟然成了你名下的產業。",
+  "en": {
+    "title": "The Billion-Dollar Heiress",
+    "premise": "Yesterday, you were worried about rent. Today, the company that wouldn't hire you belongs to you. A father you never met has left you a billion dollars in cash, a private estate, and a business empire everyone wants a piece of. Adrian, New York's most expensive lawyer, already has a home ready for you. Julian, a ruthless dealmaker, reschedules a major negotiation just to ask you out for breakfast. Dante, your quiet security consultant, recognizes an heirloom your mother left behind. Noah, an artist who turns down million-dollar offers, offers you a painting for one dollar. Then your father's recording tells you that one of these men destroyed your family's life, while another gave up everything to protect you. Spend a million, investigate the truth, or go on a date. This time, the life you build is yours.",
+    "hook": "Your father leaves you a billion dollars and a recording: one man ruined your family; another gave up everything for you."
+  },
+  "es": {
+    "title": "La heredera de mil millones de dólares",
+    "premise": "Ayer te preocupaba cómo pagar la renta. Hoy eres dueña de la empresa que se negó a contratarte. Un padre al que nunca conociste te dejó mil millones de dólares en efectivo, una propiedad privada y un imperio empresarial que todos codician. Adrian, el abogado más caro de Nueva York, ya tiene una casa lista para ti. Julian, un empresario implacable, aplaza una negociación importante solo para invitarte a desayunar. Dante, tu reservado asesor de seguridad, reconoce una reliquia de tu madre. Noah, un artista que rechaza ofertas millonarias, te ofrece un cuadro por un dólar. Entonces escuchas la grabación de tu padre: uno de esos cuatro hombres destruyó la vida de tu familia; otro renunció a todo para protegerte. Gasta un millón, investiga la verdad o acepta una cita. Esta vez, tú decides cómo vivir.",
+    "hook": "Ayer te preocupaba cómo pagar la renta."
+  },
+  "ja": {
+    "title": "10億ドルを相続した人生",
+    "premise": "昨日まで家賃のことで頭を抱えていた。なのに今日、あなたを不採用にした会社が、あなたのものになった。一度も会ったことのない実の父が遺したのは、10億ドルの現金、私邸、そして誰もが狙う巨大企業。ニューヨーク屈指の弁護士Adrianは、すでにあなたの住まいを用意している。交渉の鬼と呼ばれるJulianは、大事な商談を延期してまで朝食に誘ってくる。無口な警護の専門家Danteは母の形見に見覚えがあるらしい。大金を積まれても絵を売らない画家Noahは、あなたには1ドルで譲るという。父の録音には、四人のうち一人が家族の人生を壊し、もう一人はあなたを守るためにすべてを手放した、と残されていた。100万ドルを使っても、真実を追っても、気になる相手とデートしてもいい。今度こそ、自分の人生は自分で決められる。",
+    "hook": "昨日まで家賃のことで頭を抱えていた。"
+  },
+  "ko": {
+    "title": "10억 달러를 상속받은 인생",
+    "premise": "어제까지만 해도 월세 걱정에 잠을 설쳤다. 그런데 오늘, 당신을 채용하지 않겠다던 회사가 당신의 것이 되었다. 얼굴 한 번 본 적 없는 친아버지가 현금 10억 달러와 저택, 그리고 모두가 탐내는 기업 제국을 남겼다. 뉴욕 최고의 변호사 Adrian은 이미 당신이 머물 집을 마련해 두었다. 냉철한 사업가 Julian은 중요한 협상까지 미루고 당신에게 아침 식사를 제안한다. 과묵한 경호 전문가 Dante는 어머니의 유품을 알아본다. 거액의 제안을 거절하던 예술가 Noah는 당신에게 그림 한 점을 단돈 1달러에 팔겠다고 한다. 아버지의 녹음에는 충격적인 말이 남아 있다. 네 남자 중 한 명은 가족의 삶을 무너뜨렸고, 또 한 명은 당신을 지키기 위해 모든 것을 포기했다. 백만 달러를 써도 좋고, 진실을 찾아도 좋고, 마음에 드는 사람과 데이트해도 좋다. 이제 당신의 인생은 당신이 정한다.",
+    "hook": "어제까지만 해도 월세 걱정에 잠을 설쳤다."
+  },
+  "leads": [
+    {
+      "key": "Adrian",
+      "n": "Adrian",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/adrian_vale.jpg",
+      "role": "attorney",
+      "age": 35,
+      "g": "m"
+    },
+    {
+      "key": "Julian",
+      "n": "Julian",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/julian_cross.jpg",
+      "role": "founder",
+      "age": 29,
+      "g": "m"
+    },
+    {
+      "key": "Dante",
+      "n": "Dante",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/dante_moretti.jpg",
+      "role": "security consultant",
+      "age": 28,
+      "g": "m"
+    },
+    {
+      "key": "Noah",
+      "n": "Noah",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/noah_bennett.jpg",
+      "role": "artist",
+      "age": 25,
+      "g": "m"
+    }
+  ],
+  "games": [
+    {
+      "id": "rv3_the_heiress_mg_01",
+      "source_game_id": "heiress_mg_01",
+      "scene_id": "bg_c01s02",
+      "event_id": "heiress_01",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_01",
+      "optional": true,
+      "title": "Chair at the Head",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_the_heiress_mg_02",
+      "source_game_id": "heiress_mg_02",
+      "scene_id": "bg_c02s03",
+      "event_id": "heiress_02",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_02",
+      "optional": true,
+      "title": "The Anonymous Ledger",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_the_heiress_mg_03",
+      "source_game_id": "heiress_mg_03",
+      "scene_id": "bg_c03s02",
+      "event_id": "heiress_03",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_03",
+      "optional": true,
+      "title": "Keep the Deal Separate",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_the_heiress_mg_04",
+      "source_game_id": "heiress_mg_04",
+      "scene_id": "bg_c04s03",
+      "event_id": "heiress_04",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_04",
+      "optional": true,
+      "title": "Signs on the Frame",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_the_heiress_mg_05",
+      "source_game_id": "heiress_mg_05",
+      "scene_id": "bg_c08s03",
+      "event_id": "heiress_08",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_05",
+      "optional": true,
+      "title": "After the Masquerade",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_the_heiress_mg_06",
+      "source_game_id": "heiress_mg_06",
+      "scene_id": "bg_c09s02",
+      "event_id": "heiress_09",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_06",
+      "optional": true,
+      "title": "An Apology on the Record",
+      "slug": "the-billion-dollar-heiress",
+      "type": "miru:minigame:result",
+      "success_key": "status",
+      "success_value": "complete",
+      "skip_value": "skipped"
+    }
+  ]
+}

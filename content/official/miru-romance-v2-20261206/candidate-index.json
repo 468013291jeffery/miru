@@ -1,0 +1,48 @@
+{
+  "status": "draft text/code only; binary media still pending; not ready to merge or publish",
+  "works": [
+    {
+      "title": "The Billion-Dollar Heiress",
+      "candidate_directory": "content/official/miru-romance-v2-20261206/the-billion-dollar-heiress",
+      "static_directory": "art/official/miru-romance-v2-20261206/the-billion-dollar-heiress",
+      "assets": 73,
+      "scene_count": 45,
+      "minigame_count": 6,
+      "leads": [
+        "Adrian",
+        "Julian",
+        "Dante",
+        "Noah"
+      ]
+    },
+    {
+      "title": "Everyone Wants You",
+      "candidate_directory": "content/official/miru-romance-v2-20261206/everyone-wants-you",
+      "static_directory": "art/official/miru-romance-v2-20261206/everyone-wants-you",
+      "assets": 74,
+      "scene_count": 45,
+      "minigame_count": 6,
+      "leads": [
+        "Alexander",
+        "Leo",
+        "Damien",
+        "Ethan",
+        "Oliver"
+      ]
+    },
+    {
+      "title": "Love Is Illegal",
+      "candidate_directory": "content/official/miru-romance-v2-20261206/love-is-illegal",
+      "static_directory": "art/official/miru-romance-v2-20261206/love-is-illegal",
+      "assets": 84,
+      "scene_count": 45,
+      "minigame_count": 6,
+      "leads": [
+        "Cassian",
+        "Riven",
+        "Lucien",
+        "Aiden"
+      ]
+    }
+  ]
+}
