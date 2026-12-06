@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="f21f0db2edef 2026-12-06T13:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="203af2c4bb13 2026-12-06T13:46Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -45647,6 +45647,16 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     }, 100);
   }
   window.MIRU_LOADING = { show: showPage, hide: hidePage, nav: navCover };
+})();
+
+/* ===== 2026-12-06 av301 · 圆头像里看不到脸 =====
+   老板：「这些头像怎么都没有人物」（创建世界选角色）。查到很多立绘是竖长图（900×1600），圆头像按正中间裁，只剩胸口和手。
+   ⇒ 头像图片改成靠上取景（脸一般在上面 1/5 处），方图不受影响。 */
+(function () {
+  if (window.__av301) return; window.__av301 = 1;
+  const st = document.createElement("style");
+  st.textContent = ".av img,img.av,.avatar img,img.avatar{object-position:50% 14%}";
+  (document.head || document.documentElement).appendChild(st);
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
