@@ -593,7 +593,9 @@ module.exports = L.wrap(async (req, res) => {
               try { const txt = await L.llm([{ role: 'system', content: FIXSYS }, { role: 'user', content: JSON.stringify(part) }], Math.min(7000, 400 + part.join('').length * 3), 120000); arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); } catch (_) { arr = null; }
               if (Array.isArray(arr) && arr.length === part.length) arr.forEach((d, j) => { d = fixNames(String(d == null ? '' : d)); if (d.trim() && shape(part[j]) === shape(d) && hanN(keyless(d)) < hanN(keyless(part[j]))) outL[rest[k + j]] = d; });
               await new Promise(z => setTimeout(z, 1200)); } }
-          const badLeft = LG === 'ja' ? bad : idx.filter(i => HAN.test(keyless(outL[i] == null ? '' : outL[i]))).length;
+          /* tr297：和逐行校验用同一把尺子 —— 行内保留的系统键「你：/旁白：」、韩语括号里注的汉字不算，残留 ≤1 个汉字算过（以前这里只要有 1 个汉字就算没过，两边标准不一，S++ 两百多行明明翻好了却被判失败） */
+          const hanLeft297 = l => { let s = keyless(l == null ? '' : l).replace(/(旁白|你)\s*[：:]/g, ''); if (LG === 'ko') s = s.replace(/[（(][^）)]{0,16}[）)]/g, ''); return hanN(s); };
+          const badLeft = LG === 'ja' ? bad : idx.filter(i => hanLeft297(outL[i]) > 1).length;
           const en = wasEnc ? encC(outL.join('\n')) : outL.join('\n'), left = hanN(outL.map(keyless).join('\n'));
           if (badLeft > Math.max(3, idx.length * 0.05)) throw new Error('未通过校验的行太多：' + badLeft + '/' + idx.length);
           const np = Object.assign({}, p, { ['script_' + LG]: en });
