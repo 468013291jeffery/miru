@@ -18,8 +18,11 @@ if (!P && window.parent === window && !window.opener) {
   try {
     const f = document.createElement('iframe'); f.src = '/?bridge282=1'; f.title = 'MIRU bridge'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
     f.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none';
-    const add = () => document.body.appendChild(f); if (document.body) add(); else window.addEventListener('DOMContentLoaded', add);
-    const t0 = Date.now(); const iv = setInterval(() => { try { const w = f.contentWindow; if (w && w.MIRU_BRIDGE && w.S) { P = w; HIDDEN_BRIDGE = true; clearInterval(iv); window.dispatchEvent(new Event('pro282bridge')); } } catch (_) {} if (Date.now() - t0 > 90000) clearInterval(iv); }, 400);
+    /* 2026-12-06 p296：后台连接页要加载整个主站（主脚本约 9MB），和专业版抢网络、抢主线程 —— 老板电脑上点专业版要等十几秒才出来。
+       ⇒ 先让编辑器自己画出来（页面 load 之后再等浏览器空闲，最多 3 秒），再在后台挂连接页；钻石、AI 这些接口本来就是等它连上再用。 */
+    const add = () => { if (f.isConnected) return; const go = () => { if (!f.isConnected) document.body.appendChild(f); }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };
+    if (document.readyState === 'complete') add(); else window.addEventListener('load', add);
+    const t0 = Date.now(); const iv = setInterval(() => { try { const w = f.contentWindow; if (w && w.MIRU_BRIDGE && w.S) { P = w; HIDDEN_BRIDGE = true; clearInterval(iv); window.dispatchEvent(new Event('pro282bridge')); } } catch (_) {} if (Date.now() - t0 > 150000) clearInterval(iv); }, 400);
   } catch (_) {}
 }
 const KEY = 'miru_pro_v1';
