@@ -43877,6 +43877,37 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; row(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(row, 1500); }
 })();
 
+/* ===== 2026-12-06 art297 · 角色头像兜底 =====
+   老板截图（手机「创建世界」选角色）：一整页都是字母头像，没有人物。原因：官方剧男主的立绘只从 art/official/leads.json 里来，
+   这个文件没加载成功、被旧缓存挡住，或者里面本来就没填图（如《谁是 S++》），就只剩按名字画的字母图。
+   ⇒ 碰到这种角色（ld_ 开头、没有图），按它所属的作品去取作品包，用包里的人物立绘 / 角色卡图 / 素材 char_xx 按名字或 key 补上，
+     同一部作品只取一次，取到后页面上的头像立刻换成真图，并存进本地。 */
+(function () {
+  "use strict";
+  const asked = {};
+  function put(cid, u) { try { S.art[cid] = u; document.querySelectorAll('img[data-art="' + cid + '"]').forEach(im => { if (im.src !== u) im.src = u; }); } catch (_) {} }
+  async function fill(id) {
+    let c = null; try { c = ch(id); } catch (_) {} const wid = c && c.ld126; if (!wid || asked[wid]) return; asked[wid] = 1;
+    try {
+      const r = await fetch("/api/works?id=" + encodeURIComponent(wid)).then(x => x.ok ? x.json() : null).catch(() => null); const p = r && r.pack; if (!p) return;
+      const A = p.assets || {}, M = {};
+      (p.characters || []).forEach(x => { const u = x.portrait || (x.key && A["char_" + x.key]) || ""; if (!u) return; if (x.key) M["#" + x.key] = u; if (x.name) M[x.name] = u; });
+      ((p.meta && p.meta.leads) || []).forEach(L => { if (!L || !L.art) return; if (L.key) M["#" + L.key] = L.art; const n = L.n && typeof L.n === "object" ? L.n : { zh: L.n, en: L.n }; if (n.zh) M[n.zh] = L.art; if (n.en) M[n.en] = L.art; });
+      const w = typeof wd === "function" ? wd(c.w) : null, cast = (w && w.cast) || [id];
+      cast.forEach(cid => { try { if (S.art[cid]) return; const cc = ch(cid); if (!cc) return; const key = String(cid).split("_").slice(2).join("_"), n94 = cc.n94 || {}; const u = M["#" + key] || M[n94.zh] || M[n94.en] || M[typeof first === "function" ? first(cc.n) : cc.n] || M[cc.n]; if (u) put(cid, u); } catch (_) {} });
+      try { save(); } catch (_) {}
+    } catch (_) {}
+  }
+  if (typeof artSrc === "function") {
+    const as = artSrc;
+    artSrc = function (id) {
+      const r = as.apply(this, arguments);
+      try { if ((!r || /^data:image/.test(String(r))) && /^ld_/.test(String(id)) && !(S.art && S.art[id])) setTimeout(() => fill(id), 0); } catch (_) {}
+      return r;
+    };
+  }
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
