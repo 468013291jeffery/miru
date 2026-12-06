@@ -357,7 +357,7 @@ async function off94Feed() {
   const worker = async () => { while (next < rows.length) { const i = next++; try { maps[i] = await off94Assets(rows[i].id); } catch (_) { maps[i] = null; } } };
   await Promise.all(Array.from({ length: Math.min(6, rows.length) }, worker));
   const out = [];
-  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); });
+  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); else if (w.cover) out.push(Object.assign({}, w, { A: Object.assign({}, A || {}, { cover: w.cover }) })); }); /* 2026-12-06 all300：没有官方素材表（art/official/<id>.json）但作品自带封面的官方剧（如 Five Champions、Six Bad Boys）以前整部被漏掉，「全部作品」少了几部 ⇒ 用作品封面 */
   OFFF94.list = out; OFFF94.at = Date.now(); return out;
 }
 /* a Chinese title must not carry its English name ("冰场之外 Off the Ice" → "冰场之外") */
