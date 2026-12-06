@@ -32,7 +32,11 @@
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
-  let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  /* 2026-12-06 老板：拍贴机打开后示例图要等好久才出来 ⇒ 示例图包（booth.json）全站共用一份请求，并且打开 App 十来秒后空闲时就先下好；
+     图出来之前格子里放一层流动的占位光，不再是一块空白。 */
+  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
+  try { setTimeout(() => { const go = () => { try { pics(); } catch (_) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 }); else go(); }, 12000); } catch (_) {}
+  try { const st = document.createElement("style"); st.textContent = "@keyframes b7shim{0%{background-position:-200% 0}100%{background-position:200% 0}}#s-booth .b7grid i:not([style*=background-image]),#s-booth .btprev .b7sk{background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 70%)!important;background-size:200% 100%!important;animation:b7shim 1.2s linear infinite}"; document.head.appendChild(st); } catch (_) {}
   const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
   let G = null, Q = "";
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
