@@ -484,7 +484,7 @@ module.exports = L.wrap(async (req, res) => {
     const ORD297 = [null, 'deepseek', 'longcat', 'scnet', 'glm'];
     const llmArr = async (lines, gloss, depth) => {
       let arr = null;
-      for (const o of ((depth || 0) >= 9 ? ORD297 : [null])) {
+      for (const o of ((depth || 0) >= 9 ? ORD297 : (depth || 0) === 0 ? [null, 'deepseek'] : [null])) {
         let txt = '';
         try {
           txt = await L.llm([{ role: 'system', content: SYS(gloss) }, { role: 'user', content: JSON.stringify(lines) }], Math.min(7000, 400 + lines.join('').length * 4), 120000, o || undefined);
@@ -520,7 +520,7 @@ module.exports = L.wrap(async (req, res) => {
       todo.sort((x, y) => ((x.pack && x.pack.meta && x.pack.meta.adult) ? 1 : 0) - ((y.pack && y.pack.meta && y.pack.meta.adult) ? 1 : 0) || String((x.pack || {}).script || '').length - String((y.pack || {}).script || '').length);
       say('待处理 ' + todo.length + ' 部');
       for (const w of todo) for (const LG0 of LGS) {
-        ST.cur = w.title + ' · ' + LG0; ST.deadline = Date.now() + 15 * 60e3;
+        ST.cur = w.title + ' · ' + LG0; ST.deadline = Date.now() + 40 * 60e3; /* tr297：成人内容多的剧要逐家换模型，15 分钟不够 */
         try {
           const fresh = (await sql('SELECT pack FROM works WHERE id=$1', [w.id]))[0]; const p = (fresh && fresh.pack) || w.pack;
           LG = LG0;
