@@ -55,8 +55,10 @@
   - Premise: Fresh off being fired from your law firm, you move into 17 Halsey Street because it's cheap. The landlord leaves three rules: don't go into the basement, don't ask what happens at night, and never, under any circumstances, call the police. Six men live here: street racer Axel, hacker Noah, mechanic Roman, underground boxer Blake, frontman Jace, and tattoo artist Leon. Every night they disappear together, and one by one they come back before dawn. Behind the double-locked basement door lies the truth about a girl who vanished three years ago—and the real reason you lost your job. Who you trust, who you get close to, whose door you open is up to you. Who you end up with, or no one at all, is up to you too.
   - Tags: 多男主, 合租, 坏男孩, 悬疑, 都市, 被迫同处, 暗恋, 狗血大戏
 - [Toward You, With Earth](https://miru.plus/stories/toward-you-with-earth.html): An impossible engine signal threatens humanity’s journey. As engineer Claire Bennett, uncover the truth, lead the rescue, and choose who shares your life beyond the crisis.
+  - Characters: Eric (Male Lead 01; Norwegian; Erik Solberg; Surface Rescue Captain); Julian (Male Lead 02; British; Julian Mercer; Chief Scientist of Collaborative Control); Raphael (Male Lead 03; Brazilian; Rafael Costa; Heavy-load Driver and Electromechanical Technician); Zhou Lan (Control Zone Duty Supervisor); Xu He (Medical and Transfer Lead; Female Friend); Han Qiming (Old Engineer); Mira (Orbital Observation Engineer; Remote Collaboration)
   - Tags: Sci-Fi, Adventure, Romance
 - [Save the World, Then Dinner](https://miru.plus/stories/save-the-world-then-dinner.html): A city trapped in a rescue network, an engineer with independent evidence, and Tony Stark learning to make it home for dinner.
+  - Characters: Tony (Sole romantic lead; inventor, Iron Man); Pepper (Head of Stark Industries; female lead's professional ally); Natasha (On-site evidence collection and evacuation coordination; reliable friend); Steve (Ground rescue and public trust; non-romantic teammate); Thor (Interdimensional assistance and physical rescue; non-romantic teammate); Bruce (Energy modeling and cross-verification; non-romantic teammate); Rhodey (Aerial rescue command; non-romantic teammate); Strange (Magic boundary consultant; non-romantic teammate)
   - Tags: Sci-Fi, Adventure, Romance
 - [Five Champions, One Dangerous Attraction](https://miru.plus/stories/five-champions-one-dangerous-attraction.html): Thirty days. Five champions. One Miami villa. You're the director hired to film them—and someone is secretly cutting the truth.
   - Premise: After six months out of work, you land a job: film five champions from five different sports for thirty days in a Miami training villa. Quarterback Jaxon always stands in front of everyone, hiding a shoulder injury he won't admit. Hockey forward Nikolai barely speaks, but he's the first to catch you when you slip. Shooting guard Dante jokes and flirts, then turns shy when you look at him seriously. Boxer Kai is "Mad Dog" to the press, but unbelievably patient when he teaches you a stance. Swimmer Ethan is sweet and clingy, and what scares him most is being forgotten. On the very first night, you find ten minutes cut from the villa's security footage. Producer Marcus wants a scandal. Sponsor Apex Pulse wants silence. Who you trust, who you get close to, what you film and what you don't is up to you. Who you end up with, or no one at all, is up to you too.
@@ -70,6 +72,7 @@
   - Characters: Riven (Fox spirit); Ash (Wolf spirit); Silas (Nightmare); Noel (Raven spirit); Hale (Estate lawyer); Vesper (Hunters' Society envoy)
   - Tags: Romantasy, Paranormal, Gothic Romance, Why Choose, Slow Burn, Secret Identity, Fox Spirit, Werewolves
 - [The Night List](https://miru.plus/stories/the-night-list.html): Every night at eleven, he writes a list. Your name is on the first line, dated five years ago.
+  - Characters: Dante (Head of the Ferraro family; Only romantic lead); Nico (Dante's cousin and second-in-command); Bianca (Ferraro estate housekeeper); Lucia (Family lawyer); Sergio (Your uncle; The actual power holder of the Conti family); Aurelio (Your father); Cappuano (Third-party mediator)
   - Tags: Mafia, Mystery, Slow Burn, Dark Romance
 - [Confess Your Darkest Desire](https://miru.plus/stories/confess-your-darkest-desire.html): At midnight, inside a confessional that has been sealed for seven years, a man describes the clothes your missing mother wore on her last known day. ‘A blue coat. One button missing.’
   - Premise: At midnight, inside a confessional that has been sealed for seven years, a man describes the clothes your missing mother wore on her last known day. ‘A blue coat. One button missing.’ You're a 29-year-old historical archive editor. Your mother Mara vanished from the abbey seven years ago, and everyone insisted she'd left willingly. Now your grandmother's will brings you back to the valley with a strange condition: stay seven nights to receive the inheritance. Lucian, 36, once kept the abbey's records and left religious office seven years ago. He offers you Mara's rosary and a basement key. ‘I opened the door for her. I saw them lock it from the outside.’ Agnes, the administrator, welcomes you to stay. Nora, an independent investigator, warns that medical records have been altered. Lucian wants to be close, but he stops before touching you. His attraction is visible; so is the secret he c
@@ -230,8 +233,10 @@
   - Characters: Dante (Mafia-linked business patriarch; protagonist); Elena (Independent attorney and community advocate); Vince (Head of security); Mara (Restaurant owner, Dante’s mother’s friend); Salvatore (Uncle; primary antagonist and waterfront fraud architect); Nora (Luca’s former assistant and protected witness); Luca (Dante’s younger brother, alive; absent from present-day onstage dialogue); June (Adult community student representative)
   - Tags: Mafia, Slow Burn, Mystery, Romance
 - [TWO SUNS](https://miru.plus/stories/two-suns.html): Two rivals. One film. A love that can’t be cut.
+  - Characters: Lucian (Oscar Winner / Founder & Producer of Sterling Pictures); Felix (Gold-standard Hollywood Producer (Partner at Carter & Hayes Productions)); Miles (Talent Agent (Owner of Reed Management)); Walt (Legendary Director (Two-time Oscar Winner for Best Director)); Elisabeth (Retired Professor of Germanic Literature); Edward (Veteran British Stage & Film Actor); Marcus (Attorney / Chief Legal Officer of Sterling Pictures); Lila (College Student (NYU, Film Studies))
   - Tags: BL, Hollywood, Romance
 - [The Crown’s Last Oath](https://miru.plus/stories/the-crown-s-last-oath.html): Every oath has a cost. Who should bear it?
+  - Characters: Kaelan (Crown Prince; Clock Repair and Covenant Investigation); Rowan (Captain of the Guard; Procedure and Security); Elira (Commoners' Council Representative; Testimony and Policy); Marek (Regent Advisor; Court Affairs); The Official (The Official; Ceremonial Protocol); The Archivist (The Archivist; Files and Handover); Elder of the West (Elder of the West; Witness of the Ancient Vow); Prince Leon (The Prince from a Century Ago; Appears only through historical documents)
   - Tags: Fantasy, Mystery, Romance
 
 ## FAQ
@@ -256,10 +261,10 @@
 - [Prince & Royal Boyfriend](https://miru.plus/boyfriends/royal.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Seven Genius Scientists, One Forbidden Experiment, Friday Night Rules, Midnight Covenant: Bound to Four
 - [Hockey & Athlete Boyfriend](https://miru.plus/boyfriends/athlete.html): Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction, OFF CAMERA, Puppy Love House, The City Fears Him, He Fears My Tears, Off Limits: The Hockey Boys
 - [Demon & Villain Boyfriend](https://miru.plus/boyfriends/demon.html): Offered to Monsters, Desired by the Forbidden, The Devil Who Knows My Name, The Villain Kissed Me First, The Villainess They Refused to Kill
-- [Professor & Teacher Boyfriend](https://miru.plus/boyfriends/professor.html): Star Bell Academy: Chosen by Three, I Kissed My Professor
+- [Professor & Teacher Boyfriend](https://miru.plus/boyfriends/professor.html): Star Bell Academy: Chosen by Three, I Kissed My Professor, TWO SUNS
 - [Bodyguard Boyfriend](https://miru.plus/boyfriends/bodyguard.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, Star Bell Academy: Chosen by Three, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction
 - [Celebrity Boyfriend](https://miru.plus/boyfriends/celebrity.html): Star Bell Academy: Chosen by Three, OFF CAMERA, Off Limits: The Hockey Boys, The Eighth Vow, Crown of Midnight, Tonight, Favor Runs Wild
-- [Dragon & Fantasy Boyfriend](https://miru.plus/boyfriends/dragon.html): I Stole the Dragon King's Heart, Friday Night Rules, Confess Your Darkest Desire, The Devil Who Knows My Name, My Fiancé’s Forbidden Brother, The Dragon's Last Trial
+- [Dragon & Fantasy Boyfriend](https://miru.plus/boyfriends/dragon.html): I Stole the Dragon King's Heart, Friday Night Rules, Toward You, With Earth, Confess Your Darkest Desire, The Devil Who Knows My Name, My Fiancé’s Forbidden Brother
 - [Enemies to Lovers](https://miru.plus/romance/enemies-to-lovers.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Star Bell Academy: Chosen by Three, Who's Lying Tonight?, Off Limits: The Hockey Boys, Everyone Wants You
 - [Second Chance Romance](https://miru.plus/romance/second-chance.html): I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Her Ex, My Secret, Friday Night Rules, Star Bell Academy: Chosen by Three, Six Bad Boys, One Forbidden Address
 - [Love Triangle & Reverse Harem](https://miru.plus/romance/love-triangle.html): Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction, My Three Roommates Shift at Midnight, The Villain Kissed Me First
@@ -267,7 +272,7 @@
 - [Fake Dating & Contract Romance](https://miru.plus/romance/fake-dating.html): I Saved a Siren Who Wants to Keep Me, Seven Genius Scientists, One Forbidden Experiment, Her Ex, My Secret, Friday Night Rules, The Devil Who Knows My Name, My Fiancé’s Forbidden Brother
 - [Slow Burn Romance](https://miru.plus/romance/slow-burn.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Seven Genius Scientists, One Forbidden Experiment, Midnight Covenant: Bound to Four, The Night List
 - [Dark Romance](https://miru.plus/romance/dark-romance.html): Offered to Monsters, Desired by the Forbidden, I Saved a Siren Who Wants to Keep Me, I Stole the Dragon King's Heart, Six Bad Boys, One Forbidden Address, Six Bad Boys, One Forbidden Address, Five Champions, One Dangerous Attraction
-- [Fantasy Romance](https://miru.plus/romance/fantasy-romance.html): Offered to Monsters, Desired by the Forbidden, I Stole the Dragon King's Heart, Star Bell Academy: Chosen by Three, My Three Roommates Shift at Midnight, Nightshift: The Last Vampire ER, The Younger Man: Five Reasons to Stay
+- [Fantasy Romance](https://miru.plus/romance/fantasy-romance.html): Offered to Monsters, Desired by the Forbidden, I Stole the Dragon King's Heart, Star Bell Academy: Chosen by Three, Save the World, Then Dinner, My Three Roommates Shift at Midnight, Nightshift: The Last Vampire ER
 - [Office & Workplace Romance](https://miru.plus/romance/workplace-romance.html): After Office Hours, Five Champions, One Dangerous Attraction, Five Champions, One Dangerous Attraction, Confess Your Darkest Desire, The Devil Who Knows My Name, Letters From Tomorrow
 
 ## Characters
@@ -325,6 +330,21 @@
 - [Blake](https://miru.plus/characters/blake-six-bad-boys-one-forbidden-address-5b0e0.html): Underground boxer—few words, short temper, never admits he's hurt — in Six Bad Boys, One Forbidden Address
 - [Jace](https://miru.plus/characters/jace-six-bad-boys-one-forbidden-address-5b0e0.html): Underground band frontman—the best flirt, can never finish the chorus — in Six Bad Boys, One Forbidden Address
 - [Leon](https://miru.plus/characters/leon-six-bad-boys-one-forbidden-address-5b0e0.html): Tattoo artist and fixer—keeps a record of everyone who ever lived here — in Six Bad Boys, One Forbidden Address
+- [Eric](https://miru.plus/characters/eric-toward-you-with-earth.html): Male Lead 01; Norwegian; Erik Solberg; Surface Rescue Captain — in Toward You, With Earth
+- [Julian](https://miru.plus/characters/julian-toward-you-with-earth.html): Male Lead 02; British; Julian Mercer; Chief Scientist of Collaborative Control — in Toward You, With Earth
+- [Raphael](https://miru.plus/characters/raphael-toward-you-with-earth.html): Male Lead 03; Brazilian; Rafael Costa; Heavy-load Driver and Electromechanical Technician — in Toward You, With Earth
+- [Zhou Lan](https://miru.plus/characters/zhou-lan-toward-you-with-earth.html): Control Zone Duty Supervisor — in Toward You, With Earth
+- [Xu He](https://miru.plus/characters/xu-he-toward-you-with-earth.html): Medical and Transfer Lead; Female Friend — in Toward You, With Earth
+- [Han Qiming](https://miru.plus/characters/han-qiming-toward-you-with-earth.html): Old Engineer — in Toward You, With Earth
+- [Mira](https://miru.plus/characters/mira-toward-you-with-earth.html): Orbital Observation Engineer; Remote Collaboration — in Toward You, With Earth
+- [Tony](https://miru.plus/characters/tony-save-the-world-then-dinner.html): Sole romantic lead; inventor, Iron Man — in Save the World, Then Dinner
+- [Pepper](https://miru.plus/characters/pepper-save-the-world-then-dinner.html): Head of Stark Industries; female lead's professional ally — in Save the World, Then Dinner
+- [Natasha](https://miru.plus/characters/natasha-save-the-world-then-dinner.html): On-site evidence collection and evacuation coordination; reliable friend — in Save the World, Then Dinner
+- [Steve](https://miru.plus/characters/steve-save-the-world-then-dinner.html): Ground rescue and public trust; non-romantic teammate — in Save the World, Then Dinner
+- [Thor](https://miru.plus/characters/thor-save-the-world-then-dinner.html): Interdimensional assistance and physical rescue; non-romantic teammate — in Save the World, Then Dinner
+- [Bruce](https://miru.plus/characters/bruce-save-the-world-then-dinner.html): Energy modeling and cross-verification; non-romantic teammate — in Save the World, Then Dinner
+- [Rhodey](https://miru.plus/characters/rhodey-save-the-world-then-dinner.html): Aerial rescue command; non-romantic teammate — in Save the World, Then Dinner
+- [Strange](https://miru.plus/characters/strange-save-the-world-then-dinner.html): Magic boundary consultant; non-romantic teammate — in Save the World, Then Dinner
 - [Jaxon](https://miru.plus/characters/jaxon-five-champions-one-dangerous-attraction.html): NFL quarterback, the five's captain—hiding a shoulder injury — in Five Champions, One Dangerous Attraction
 - [Nikolai](https://miru.plus/characters/nikolai-five-champions-one-dangerous-attraction.html): Hockey forward—cool, dry, obsessive about your safety — in Five Champions, One Dangerous Attraction
 - [Dante](https://miru.plus/characters/dante-five-champions-one-dangerous-attraction.html): Basketball shooting guard—flirty, shy when taken seriously — in Five Champions, One Dangerous Attraction
@@ -535,6 +555,14 @@
 - [Sir Edward Sterling](https://miru.plus/characters/sir-edward-sterling-two-suns.html):  — in TWO SUNS
 - [Marcus Vale](https://miru.plus/characters/marcus-vale-two-suns.html):  — in TWO SUNS
 - [Lila Reed](https://miru.plus/characters/lila-reed-two-suns.html):  — in TWO SUNS
+- [Kaelan](https://miru.plus/characters/kaelan-the-crown-s-last-oath.html): Crown Prince; Clock Repair and Covenant Investigation — in The Crown’s Last Oath
+- [Rowan](https://miru.plus/characters/rowan-the-crown-s-last-oath.html): Captain of the Guard; Procedure and Security — in The Crown’s Last Oath
+- [Elira](https://miru.plus/characters/elira-the-crown-s-last-oath.html): Commoners' Council Representative; Testimony and Policy — in The Crown’s Last Oath
+- [Marek](https://miru.plus/characters/marek-the-crown-s-last-oath.html): Regent Advisor; Court Affairs — in The Crown’s Last Oath
+- [The Official](https://miru.plus/characters/the-official-the-crown-s-last-oath.html): The Official; Ceremonial Protocol — in The Crown’s Last Oath
+- [The Archivist](https://miru.plus/characters/the-archivist-the-crown-s-last-oath.html): The Archivist; Files and Handover — in The Crown’s Last Oath
+- [Elder of the West](https://miru.plus/characters/elder-of-the-west-the-crown-s-last-oath.html): Elder of the West; Witness of the Ancient Vow — in The Crown’s Last Oath
+- [Prince Leon](https://miru.plus/characters/prince-leon-the-crown-s-last-oath.html): The Prince from a Century Ago; Appears only through historical documents — in The Crown’s Last Oath
 
 ## Features
 

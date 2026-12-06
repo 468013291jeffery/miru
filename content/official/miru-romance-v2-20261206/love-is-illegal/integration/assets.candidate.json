@@ -1,0 +1,227 @@
+{
+  "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cover.jpg",
+  "char_你": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/portraits/player.jpg",
+  "char_Cassian": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/portraits/cassian.jpg",
+  "char_Riven": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/portraits/riven.jpg",
+  "char_Lucien": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/portraits/lucien.jpg",
+  "char_Aiden": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/portraits/aiden.jpg",
+  "opening_video": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/trailer/Love_Is_Illegal_Promo_EN_10s.mp4",
+  "vid_open": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/trailer/Love_Is_Illegal_Promo_EN_10s.mp4",
+  "home_video": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/trailer/Love_Is_Illegal_Promo_EN_10s.mp4",
+  "bg_c01s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c01s01.jpg",
+  "fx_eden_scan": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_eden_scan.webp",
+  "sfx_matching_confirmation": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_matching_confirmation.ogg",
+  "sfx_lilies_removed": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_lilies_removed.ogg",
+  "bgm_cold_white_protocol": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/bgm_cold_white_protocol.ogg",
+  "bg_c01s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c01s02.jpg",
+  "sfx_ring_box_shut": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_ring_box_shut.ogg",
+  "bg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c01s03.jpg",
+  "cg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cg/bg_c01s03.jpg",
+  "fx_blank_letter_release": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_blank_letter_release.webp",
+  "sfx_letter_stack": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_letter_stack.ogg",
+  "bg_c02s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c02s01.jpg",
+  "fx_public_archive_frame": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_public_archive_frame.webp",
+  "sfx_public_record_flip": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_public_record_flip.ogg",
+  "bg_c02s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c02s02.jpg",
+  "sfx_consent_screen_focus": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_consent_screen_focus.ogg",
+  "bg_c02s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c02s03.jpg",
+  "sfx_independent_house_key": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_independent_house_key.ogg",
+  "bg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c03s01.jpg",
+  "cg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cg/bg_c03s01.jpg",
+  "fx_red_petals": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_red_petals.webp",
+  "bgm_midnight_bar_variation": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/bgm_midnight_bar_variation.ogg",
+  "bg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c03s02.jpg",
+  "bg_c03s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c03s03.jpg",
+  "bg_c04s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c04s01.jpg",
+  "sfx_bar_room_air": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_bar_room_air.ogg",
+  "bg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c04s02.jpg",
+  "bg_c04s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c04s03.jpg",
+  "bg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c05s01.jpg",
+  "bgm_the_city_outside": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/bgm_the_city_outside.ogg",
+  "bg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c05s02.jpg",
+  "sfx_community_room_air": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_community_room_air.ogg",
+  "bg_c05s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c05s03.jpg",
+  "bg_c06s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c06s01.jpg",
+  "bg_c06s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c06s02.jpg",
+  "bg_c06s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c06s03.jpg",
+  "bg_c07s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c07s01.jpg",
+  "bg_c07s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c07s02.jpg",
+  "bg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c07s03.jpg",
+  "cg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cg/bg_c07s03.jpg",
+  "bg_c08s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c08s01.jpg",
+  "bg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c08s02.jpg",
+  "bg_c08s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c08s03.jpg",
+  "bg_c09s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c09s01.jpg",
+  "bg_c09s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c09s02.jpg",
+  "bg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c09s03.jpg",
+  "bg_c10s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c10s01.jpg",
+  "fx_conflicting_memories": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_conflicting_memories.webp",
+  "sfx_contradictory_file": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_contradictory_file.ogg",
+  "bgm_pending_memory": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/bgm_pending_memory.ogg",
+  "bg_c10s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c10s02.jpg",
+  "sfx_hearing_mic_open": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_hearing_mic_open.ogg",
+  "bg_c10s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c10s03.jpg",
+  "bg_c11s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c11s01.jpg",
+  "bg_c11s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c11s02.jpg",
+  "bg_c11s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c11s03.jpg",
+  "bg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c12s01.jpg",
+  "fx_system_interruption": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/fx/fx_system_interruption.webp",
+  "sfx_ninth_notice": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_ninth_notice.ogg",
+  "bg_c12s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c12s02.jpg",
+  "bg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c12s03.jpg",
+  "cg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cg/bg_c12s03.jpg",
+  "bg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c13s01.jpg",
+  "bg_c13s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c13s02.jpg",
+  "bg_c13s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c13s03.jpg",
+  "sfx_transit_disruption": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_transit_disruption.ogg",
+  "bg_c14s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c14s01.jpg",
+  "bg_c14s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c14s02.jpg",
+  "bg_c14s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c14s03.jpg",
+  "bg_c15s01": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c15s01.jpg",
+  "bgm_blank_envelope": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/bgm_blank_envelope.ogg",
+  "bg_c15s02": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c15s02.jpg",
+  "bg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/bg/bg_c15s03.jpg",
+  "cg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/art/cg/bg_c15s03.jpg",
+  "sfx_blank_envelope": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/audio/sfx_blank_envelope.ogg",
+  "leads": [
+    "Cassian",
+    "Riven",
+    "Lucien",
+    "Aiden"
+  ],
+  "rv33": {
+    "slug": "love-is-illegal",
+    "schema": 1
+  },
+  "scene_present": {
+    "bg_c01s01": [
+      "Cassian"
+    ],
+    "bg_c01s02": [
+      "Cassian"
+    ],
+    "bg_c01s03": [
+      "Cassian"
+    ],
+    "bg_c02s01": [
+      "Cassian"
+    ],
+    "bg_c02s02": [],
+    "bg_c02s03": [
+      "Cassian"
+    ],
+    "bg_c03s01": [
+      "Aiden"
+    ],
+    "bg_c03s02": [
+      "Aiden"
+    ],
+    "bg_c03s03": [],
+    "bg_c04s01": [
+      "Aiden"
+    ],
+    "bg_c04s02": [
+      "Aiden"
+    ],
+    "bg_c04s03": [
+      "Aiden"
+    ],
+    "bg_c05s01": [
+      "Riven"
+    ],
+    "bg_c05s02": [
+      "Riven"
+    ],
+    "bg_c05s03": [
+      "Riven"
+    ],
+    "bg_c06s01": [
+      "Lucien"
+    ],
+    "bg_c06s02": [
+      "Lucien"
+    ],
+    "bg_c06s03": [
+      "Lucien"
+    ],
+    "bg_c07s01": [
+      "Lucien"
+    ],
+    "bg_c07s02": [
+      "Riven"
+    ],
+    "bg_c07s03": [],
+    "bg_c08s01": [
+      "Cassian"
+    ],
+    "bg_c08s02": [
+      "Cassian"
+    ],
+    "bg_c08s03": [
+      "Cassian"
+    ],
+    "bg_c09s01": [
+      "Aiden"
+    ],
+    "bg_c09s02": [
+      "Riven",
+      "Aiden"
+    ],
+    "bg_c09s03": [],
+    "bg_c10s01": [
+      "Lucien"
+    ],
+    "bg_c10s02": [
+      "Cassian",
+      "Riven"
+    ],
+    "bg_c10s03": [],
+    "bg_c11s01": [
+      "Lucien"
+    ],
+    "bg_c11s02": [
+      "Lucien"
+    ],
+    "bg_c11s03": [
+      "Cassian"
+    ],
+    "bg_c12s01": [
+      "Cassian"
+    ],
+    "bg_c12s02": [
+      "Lucien"
+    ],
+    "bg_c12s03": [
+      "Cassian"
+    ],
+    "bg_c13s01": [
+      "Riven"
+    ],
+    "bg_c13s02": [
+      "Riven"
+    ],
+    "bg_c13s03": [
+      "Aiden"
+    ],
+    "bg_c14s01": [
+      "Cassian"
+    ],
+    "bg_c14s02": [
+      "Riven",
+      "Aiden"
+    ],
+    "bg_c14s03": [
+      "Cassian",
+      "Lucien"
+    ],
+    "bg_c15s01": [],
+    "bg_c15s02": [
+      "Riven",
+      "Lucien",
+      "Aiden"
+    ],
+    "bg_c15s03": [
+      "Cassian"
+    ]
+  }
+}

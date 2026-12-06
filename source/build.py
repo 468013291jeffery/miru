@@ -70,6 +70,7 @@ parts.extend(["app171_boothai.js"])   # 2026-11-29 拍贴机 AI 合照照着示�
 parts.extend(["app172_discall.js"])   # 2026-11-29 发现页加「全部作品」排：没进 discover.json 的新剧也能找到
 parts.extend(["app163_three_stories_v22.js"])
 parts.extend(["app175_urban_games_data.js", "app175_urban_games.js", "app175_urban_secrets.js"])
+parts.extend(["app176_romance_v33_data.js", "app176_romance_v33.js"])
 
 parts.extend(["app176_seven_locales.js"])
 

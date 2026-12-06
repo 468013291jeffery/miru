@@ -1,0 +1,444 @@
+{
+  "official_release_slug": "everyone-wants-you",
+  "hook": "五張選票都寫著你的名字，前任卻當著直播鏡頭要求停拍。",
+  "as": "你",
+  "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cover.jpg",
+  "adult": false,
+  "langs": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "es"
+  ],
+  "assets": {
+    "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cover.jpg",
+    "char_你": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/player.jpg",
+    "char_Alexander": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/alexander_reed.jpg",
+    "char_Leo": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/leo_hayes.jpg",
+    "char_Damien": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/damien_cole.jpg",
+    "char_Ethan": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/ethan_blake.jpg",
+    "char_Oliver": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/oliver_quinn.jpg",
+    "opening_video": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+    "vid_open": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+    "home_video": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+    "bg_c01s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s01.jpg",
+    "EW_FX_SUN_GLINT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_SUN_GLINT.png",
+    "EW_SFX_PAPER": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_PAPER.wav",
+    "EW_BGM_TIDE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_TIDE.wav",
+    "bg_c01s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s02.jpg",
+    "EW_SFX_SURF": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_SURF.wav",
+    "bg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s03.jpg",
+    "EW_FX_BALLOT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_BALLOT.png",
+    "EW_SFX_STUDIO": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_STUDIO.wav",
+    "bg_c02s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s01.jpg",
+    "bg_c02s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s02.jpg",
+    "bg_c02s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s03.jpg",
+    "bg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s01.jpg",
+    "bg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s02.jpg",
+    "cg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c03s02.jpg",
+    "bg_c03s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s03.jpg",
+    "bg_c04s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s01.jpg",
+    "bg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s02.jpg",
+    "cg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c04s02.jpg",
+    "bg_c04s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s03.jpg",
+    "EW_SFX_CUE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_CUE.wav",
+    "bg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s01.jpg",
+    "cg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c05s01.jpg",
+    "EW_FX_EDIT_CUE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_EDIT_CUE.png",
+    "EW_BGM_OFF_AIR": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_OFF_AIR.wav",
+    "bg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s02.jpg",
+    "bg_c05s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s03.jpg",
+    "bg_c06s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s01.jpg",
+    "bg_c06s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s02.jpg",
+    "bg_c06s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s03.jpg",
+    "bg_c07s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s01.jpg",
+    "bg_c07s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s02.jpg",
+    "bg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s03.jpg",
+    "bg_c08s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s01.jpg",
+    "bg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s02.jpg",
+    "bg_c08s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s03.jpg",
+    "bg_c09s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s01.jpg",
+    "bg_c09s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s02.jpg",
+    "bg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s03.jpg",
+    "cg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c09s03.jpg",
+    "EW_SFX_GAVEL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_GAVEL.wav",
+    "bg_c10s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s01.jpg",
+    "bg_c10s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s02.jpg",
+    "bg_c10s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s03.jpg",
+    "bg_c11s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s01.jpg",
+    "bg_c11s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s02.jpg",
+    "bg_c11s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s03.jpg",
+    "bg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s01.jpg",
+    "EW_FX_CONSENT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_CONSENT.png",
+    "bg_c12s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s02.jpg",
+    "bg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s03.jpg",
+    "bg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s01.jpg",
+    "cg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c13s01.jpg",
+    "bg_c13s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s02.jpg",
+    "bg_c13s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s03.jpg",
+    "bg_c14s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s01.jpg",
+    "EW_BGM_FAREWELL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_FAREWELL.wav",
+    "bg_c14s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s02.jpg",
+    "bg_c14s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s03.jpg",
+    "bg_c15s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s01.jpg",
+    "EW_FX_FAREWELL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_FAREWELL.png",
+    "bg_c15s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s02.jpg",
+    "bg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s03.jpg",
+    "EW_SFX_DOCK": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_DOCK.wav",
+    "leads": [
+      "Alexander",
+      "Leo",
+      "Damien",
+      "Ethan",
+      "Oliver"
+    ],
+    "rv33": {
+      "slug": "everyone-wants-you",
+      "schema": 1
+    },
+    "char_Sienna": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/sienna.jpg",
+    "char_Chloe": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/chloe.jpg",
+    "char_Natalie": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/natalie.jpg",
+    "char_Morgan": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/morgan.jpg",
+    "char_Vivian": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/vivian.jpg",
+    "scene_present": {
+      "bg_c01s01": [
+        "Alexander",
+        "Leo",
+        "Damien",
+        "Ethan",
+        "Oliver"
+      ],
+      "bg_c01s02": [
+        "Alexander",
+        "Leo",
+        "Oliver"
+      ],
+      "bg_c01s03": [
+        "Morgan"
+      ],
+      "bg_c02s01": [
+        "Leo",
+        "Oliver",
+        "Chloe"
+      ],
+      "bg_c02s02": [
+        "Alexander",
+        "Natalie"
+      ],
+      "bg_c02s03": [
+        "Chloe",
+        "Morgan"
+      ],
+      "bg_c03s01": [
+        "Leo",
+        "Sienna",
+        "Morgan"
+      ],
+      "bg_c03s02": [
+        "Leo",
+        "Chloe"
+      ],
+      "bg_c03s03": [
+        "Leo",
+        "Natalie",
+        "Morgan"
+      ],
+      "bg_c04s01": [
+        "Alexander",
+        "Morgan"
+      ],
+      "bg_c04s02": [
+        "Alexander"
+      ],
+      "bg_c04s03": [
+        "Chloe",
+        "Morgan"
+      ],
+      "bg_c05s01": [
+        "Damien",
+        "Morgan",
+        "Vivian"
+      ],
+      "bg_c05s02": [
+        "Damien"
+      ],
+      "bg_c05s03": [
+        "Natalie",
+        "Morgan",
+        "Vivian"
+      ],
+      "bg_c06s01": [
+        "Damien"
+      ],
+      "bg_c06s02": [
+        "Damien",
+        "Oliver"
+      ],
+      "bg_c06s03": [
+        "Damien"
+      ],
+      "bg_c07s01": [
+        "Alexander",
+        "Sienna"
+      ],
+      "bg_c07s02": [
+        "Alexander",
+        "Natalie"
+      ],
+      "bg_c07s03": [
+        "Alexander"
+      ],
+      "bg_c08s01": [
+        "Oliver",
+        "Chloe"
+      ],
+      "bg_c08s02": [
+        "Oliver"
+      ],
+      "bg_c08s03": [
+        "Oliver",
+        "Natalie"
+      ],
+      "bg_c09s01": [
+        "Ethan",
+        "Sienna",
+        "Morgan"
+      ],
+      "bg_c09s02": [
+        "Ethan"
+      ],
+      "bg_c09s03": [
+        "Ethan",
+        "Morgan",
+        "Vivian"
+      ],
+      "bg_c10s01": [
+        "Sienna",
+        "Chloe",
+        "Natalie"
+      ],
+      "bg_c10s02": [
+        "Leo",
+        "Sienna"
+      ],
+      "bg_c10s03": [
+        "Chloe",
+        "Morgan"
+      ],
+      "bg_c11s01": [
+        "Chloe",
+        "Morgan"
+      ],
+      "bg_c11s02": [
+        "Alexander",
+        "Leo"
+      ],
+      "bg_c11s03": [
+        "Morgan",
+        "Vivian"
+      ],
+      "bg_c12s01": [
+        "Damien",
+        "Sienna",
+        "Natalie",
+        "Morgan"
+      ],
+      "bg_c12s02": [
+        "Alexander",
+        "Leo",
+        "Oliver"
+      ],
+      "bg_c12s03": [
+        "Ethan",
+        "Morgan"
+      ],
+      "bg_c13s01": [
+        "Ethan",
+        "Morgan"
+      ],
+      "bg_c13s02": [
+        "Ethan"
+      ],
+      "bg_c13s03": [
+        "Natalie",
+        "Morgan"
+      ],
+      "bg_c14s01": [
+        "Alexander",
+        "Natalie",
+        "Morgan"
+      ],
+      "bg_c14s02": [
+        "Sienna",
+        "Chloe",
+        "Vivian"
+      ],
+      "bg_c14s03": [
+        "Oliver",
+        "Morgan"
+      ],
+      "bg_c15s01": [
+        "Morgan"
+      ],
+      "bg_c15s02": [
+        "Sienna",
+        "Chloe",
+        "Natalie"
+      ],
+      "bg_c15s03": [
+        "Morgan"
+      ]
+    }
+  },
+  "premise": "參加戀愛真人秀的第一天，你的前男友竟當著所有人的面，要求停止錄影。",
+  "en": {
+    "title": "Everyone Wants You",
+    "premise": "On your first day on a dating reality show, your ex demands that the cameras be turned off. You came to a private island for a $50,000 appearance fee: five men, three other women, fourteen days, and an entire country watching. Alexander looks like an ordinary investor, but his fortune makes producers nervous. Leo, a racing star, wastes no time asking you out. Damien, who walked out three years ago, can barely say hello. Ethan knows how to make an audience swoon, but which lines are real? Oliver's unpublished novel contains oddly familiar details from your life. On the first night, the host opens five ballots: if you could take one contestant away from the cameras, who would it be? Every card has your name. Then an anonymous warning arrives: someone is paid to make a person fall for him and reject them on camera. Enjoy the attention, reconnect with your ex, expose the lies, or rewrite the rules. Who will stay once the cameras stop rolling?",
+    "hook": "Five ballots name you on live TV. Then your ex tries to shut off the cameras."
+  },
+  "es": {
+    "title": "Todos quieren estar contigo",
+    "premise": "El primer día de un reality de citas, tu ex exige que apaguen las cámaras delante de todos. Viniste a una isla privada por un pago de 50 mil dólares: cinco hombres, otras tres mujeres, catorce días y todo el país mirando. Alexander parece un inversionista común, pero su fortuna intimida a los productores. Leo, un piloto famoso, te invita a salir sin perder el tiempo. Damien, que se marchó hace tres años, apenas logra saludarte. Ethan sabe enamorar al público, pero ¿qué parte de lo que dice es sincera? La novela inédita del reservado Oliver contiene detalles demasiado familiares de tu vida. La primera noche, el presentador abre cinco votos especiales: si pudieras llevarte a alguien lejos de las cámaras, ¿a quién elegirías? Las cinco tarjetas llevan tu nombre. Después llega una advertencia anónima: alguien tiene la misión de enamorar a una persona y rechazarla en público. Disfruta de las citas, reencuéntrate con tu ex, descubre las mentiras o cambia las reglas. Cuando se apaguen las cámaras, ¿quién seguirá a tu lado?",
+    "hook": "El primer día de un reality de citas, tu ex exige que apaguen las cámaras delante de todos."
+  },
+  "ja": {
+    "title": "全員が恋に落ちる：最高の恋愛リアリティショー",
+    "premise": "恋愛リアリティ番組に参加した初日、元恋人が全員の前で撮影中止を求めた。出演料5万ドルのためにやってきたのは、外界から隔絶されたプライベートアイランド。男性参加者5人、ほかの女性参加者3人、14日間の滞在、そして全米の視聴者。普通の投資家に見えるAlexanderは、制作陣すら一目置く資産家。人気レーサーのLeoは早速デートに誘ってくる。3年前に去ったDamienは、久しぶりの挨拶すらできない。俳優Ethanの甘い言葉はどこまで本気なのか。静かな作家Oliverの未刊行小説には、あなたの生活にそっくりな描写がある。初日の特別投票では、カメラのない場所へ一緒に行きたい相手として5枚すべてにあなたの名前が書かれていた。続いて匿名の警告が届く。誰かが、相手を惚れさせてからカメラの前で振るという仕事を引き受けている。追われる恋を楽しむのも、過去と向き合うのも、嘘を暴くのも自由。カメラが止まったあと、誰がそばに残るだろう。",
+    "hook": "恋愛リアリティ番組に参加した初日、元恋人が全員の前で撮影中止を求めた。"
+  },
+  "ko": {
+    "title": "모두가 너에게 반했다: 최고의 연애 리얼리티",
+    "premise": "연애 리얼리티 쇼에 출연한 첫날, 전 남자친구가 모두 앞에서 촬영을 중단하라고 요구한다. 당신은 출연료 5만 달러를 받으려고 외딴 섬에 왔다. 남성 출연자 다섯 명, 다른 여성 출연자 세 명, 14일간의 휴가, 그리고 전국의 시청자들. 평범한 투자자로 보이는 Alexander는 제작진도 함부로 대할 수 없는 재력가다. 인기 레이서 Leo는 만나자마자 데이트를 신청한다. 3년 전 떠난 Damien은 오랜만이라는 말조차 제대로 하지 못한다. 배우 Ethan의 설레는 말들은 어디까지가 진심일까? 조용한 작가 Oliver의 미출간 소설에는 당신에게 익숙한 일상의 흔적이 있다. 첫날 밤, 카메라 밖으로 함께 나가고 싶은 사람을 묻는 특별 투표에서 다섯 장 모두 당신의 이름이 나온다. 뒤이어 익명의 경고가 도착한다. 누군가는 상대를 사랑에 빠뜨린 뒤 공개적으로 차 버리는 임무를 맡았다. 마음껏 관심을 즐기거나, 과거의 연인과 마주하거나, 거짓말을 밝혀도 좋다. 카메라가 꺼진 뒤에도 누가 곁에 남을까?",
+    "hook": "연애 리얼리티 쇼에 출연한 첫날, 전 남자친구가 모두 앞에서 촬영을 중단하라고 요구한다."
+  },
+  "leads": [
+    {
+      "key": "Alexander",
+      "n": "Alexander",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/alexander_reed.jpg",
+      "role": "investor",
+      "age": 32,
+      "g": "m"
+    },
+    {
+      "key": "Leo",
+      "n": "Leo",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/leo_hayes.jpg",
+      "role": "racing driver",
+      "age": 26,
+      "g": "m"
+    },
+    {
+      "key": "Damien",
+      "n": "Damien",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/damien_cole.jpg",
+      "role": "architect",
+      "age": 30,
+      "g": "m"
+    },
+    {
+      "key": "Ethan",
+      "n": "Ethan",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/ethan_blake.jpg",
+      "role": "actor",
+      "age": 28,
+      "g": "m"
+    },
+    {
+      "key": "Oliver",
+      "n": "Oliver",
+      "art": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/oliver_quinn.jpg",
+      "role": "novelist",
+      "age": 27,
+      "g": "m"
+    }
+  ],
+  "games": [
+    {
+      "id": "rv3_everyone_ew_g01",
+      "source_game_id": "EW_G01",
+      "scene_id": "bg_c01s03",
+      "event_id": "dating_01",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G01.html",
+      "optional": true,
+      "title": "The Five Envelopes",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_everyone_ew_g02",
+      "source_game_id": "EW_G02",
+      "scene_id": "bg_c03s02",
+      "event_id": "dating_03",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G02.html",
+      "optional": true,
+      "title": "The Missing Flag",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_everyone_ew_g03",
+      "source_game_id": "EW_G03",
+      "scene_id": "bg_c06s02",
+      "event_id": "dating_06",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G03.html",
+      "optional": true,
+      "title": "The Forwarded Notice",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_everyone_ew_g04",
+      "source_game_id": "EW_G04",
+      "scene_id": "bg_c09s03",
+      "event_id": "dating_09",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G04.html",
+      "optional": true,
+      "title": "Read the Redaction",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_everyone_ew_g05",
+      "source_game_id": "EW_G05",
+      "scene_id": "bg_c11s03",
+      "event_id": "dating_11",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G05.html",
+      "optional": true,
+      "title": "Cut Before Arrival",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    },
+    {
+      "id": "rv3_everyone_ew_g06",
+      "source_game_id": "EW_G06",
+      "scene_id": "bg_c12s01",
+      "event_id": "dating_12",
+      "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G06.html",
+      "optional": true,
+      "title": "Rewrite the Release",
+      "slug": "everyone-wants-you",
+      "type": "miru:minigame-result",
+      "success_key": "status",
+      "success_value": "completed",
+      "skip_value": "skipped"
+    }
+  ]
+}

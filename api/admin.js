@@ -761,6 +761,17 @@ module.exports = L.wrap(async (req, res) => {
      归属记在 config.owner_id（创建它的后台账号 id；老剧本没有 = 只有非作者账号能看）。不改表结构，数据库账号没有 ALTER 权限也能用。 */
   const WR = A.role === 'writer';
   const ownerOf = s => (s && s.config && s.config.owner_id) || '';
+  const ReleaseV33 = require('./_v33release');
+  const releaseSlug = s => (s && s.config && s.config.official_release_slug) || '';
+  const auditV33 = async s => {
+    const translations = {}, cf = s.config || {};
+    for (const lg of ReleaseV33.LOCALES) {
+      const sid = cf[lg + '_sid'];
+      if (typeof sid !== 'string' || !sid) continue;
+      translations[lg] = (await sql('SELECT id, title, lang, chapters FROM scripts WHERE id=$1', [sid]))[0];
+    }
+    return { ...ReleaseV33.audit(s, translations), translations };
+  };
   if (r === 'scripts') {
     if (!need('scripts')) return;
     return L.send(res, 200, { rows: await sql("SELECT id, title, orient, lang, stage, status, work_id, config->>'owner_id' AS owner_id, created_by, updated_by, created_at, updated_at, published_at, jsonb_array_length(COALESCE(chapters,'[]'::jsonb))::int AS chapters FROM scripts" + (WR ? " WHERE config->>'owner_id'=$1" : "") + " ORDER BY updated_at DESC LIMIT 200", WR ? [A.id] : []) });
@@ -815,12 +826,16 @@ module.exports = L.wrap(async (req, res) => {
     }
     if (op === 'create') {
       const title = String(b.title || '').trim().slice(0, 80); if (!title) return L.bad(res, '标题必填');
-      const id = L.newId('sc_');
-      await sql('INSERT INTO scripts (id, title, orient, lang, config, research, brief, created_by, updated_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$8)', [id, title, String(b.orient || 'bl').slice(0, 4), String(b.lang || 'zh').slice(0, 5), JSON.stringify(Object.assign({}, b.config || {}, { owner_id: A.id })), b.research ? JSON.stringify(b.research) : null, b.brief ? String(b.brief).slice(0, 60000) : null, who]);
+      const id = L.newId('sc_'), cf = Object.assign({}, b.config || {}, { owner_id: A.id });
+      if (Object.hasOwn(cf, 'official_release_slug')) {
+        if (!ReleaseV33.roleCanAssign(A.role)) return deny(res);
+        if (!ReleaseV33.hasSlug(cf.official_release_slug) || (b.lang || 'zh') !== 'zh') return L.bad(res, '无效的 v3.3 官方发布标识或主稿语言');
+      }
+      await sql('INSERT INTO scripts (id, title, orient, lang, config, research, brief, created_by, updated_by) VALUES ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$8)', [id, title, String(b.orient || 'bl').slice(0, 4), String(b.lang || 'zh').slice(0, 5), JSON.stringify(cf), b.research ? JSON.stringify(b.research) : null, b.brief ? String(b.brief).slice(0, 60000) : null, who]);
       await log('script_create', 'script', id, { title }); return L.send(res, 200, { id });
     }
     const s = (await sql('SELECT * FROM scripts WHERE id=$1', [String(b.id || '')]))[0]; if (!s) return L.bad(res, '剧本不存在', 404);
-    if (WR && ownerOf(s) !== A.id) return deny(res);
+    if (WR && (ownerOf(s) !== A.id || releaseSlug(s))) return deny(res);
     /* ---------- 自动审查（D先生）----------
        2026-10-28：官方剧的 publish 原来只查「有章节」+「有人点了审改通过」，
        而「这份文本能不能播」没有任何东西看。这一步就是那个看的人：
@@ -835,13 +850,25 @@ module.exports = L.wrap(async (req, res) => {
       const st = Style.checkDsl(md);
       const err = q.err.concat(sf.length ? ['受限词：' + sf.join('; ')] : [], st.err.map(x => '样式：' + x));
       /* 2026-11-27 产品决定：每章 2 个小游戏，少了算硬错（dslQA 本身只给提醒） */
-      (q.perCh || []).forEach(c => { if ((c.mg || 0) < 2) err.push('第 ' + c.n + ' 章只有 ' + (c.mg || 0) + ' 个小游戏 ⟦MG|…⟧：规范要求每章 2 个'); });
+      const v33 = releaseSlug(s) ? await auditV33(s) : null;
+      if (v33) {
+        err.push(...v33.errors);
+        for (const [lg, e] of Object.entries(v33.translations)) {
+          if (!e) continue;
+          const text = ReleaseV33.markdown(e);
+          const safety = L.safety([text]);
+          if (safety.length) err.push(lg + '：受限词：' + safety.join('; '));
+          Style.checkDsl(text).err.forEach(x => err.push(lg + '：样式：' + x));
+        }
+      } else {
+        (q.perCh || []).forEach(c => { if ((c.mg || 0) < 2) err.push('第 ' + c.n + ' 章只有 ' + (c.mg || 0) + ' 个小游戏 ⟦MG|…⟧：规范要求每章 2 个'); });
+      }
       q.warn = (q.warn || []).filter(x => !/个小游戏 ⟦MG\|…⟧：规范要求每章 2 个/.test(x));
       /* 2026-11-27 日 / 韩 / 西 / 英 独立剧本一起查：结构硬错算进来；和中文版章节数、行数对不上、或者有大量重复套话，都要拦（规则「日韩西版本」） */
       { const cf = s.config || {}; const LBL = { en: '英文版', ja: '日文版', ko: '韩文版', es: '西语版' };
         const zl = md.split('\n').filter(x => x.trim()).length;
         for (const LG of ['en', 'ja', 'ko', 'es']) { const sid = cf[LG + '_sid']; if (!sid) continue;
-          const e = (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (!e) { err.push(LBL[LG] + '：关联的剧本不存在'); continue; }
+          const e = v33 ? v33.translations[LG] : (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (!e) { err.push(LBL[LG] + '：关联的剧本不存在'); continue; }
           const ch2 = (e.chapters || []).slice().sort((x, y) => x.n - y.n); const md2 = '# ' + e.title + '\n\n' + ch2.map(c => c.md).join('\n\n');
           const q2 = QA.dslQA(md2); q2.err.forEach(x => err.push(LBL[LG] + '：' + x));
           if (ch2.length !== (s.chapters || []).length) err.push(LBL[LG] + '：章节数 ' + ch2.length + ' 和中文版 ' + (s.chapters || []).length + ' 不一样');
@@ -850,6 +877,7 @@ module.exports = L.wrap(async (req, res) => {
           (q2.warn || []).filter(x => /重复了 4 次/.test(x)).forEach(x => q.warn.push(LBL[LG] + '：' + x)); } }
       q.warn = (q.warn || []).concat(st.warn.map(x => '样式：' + x));
       const review = { approved: !err.length, auto: true, by: 'D先生', at: Date.now(), notes: '自动审查：结构' + (q.ok ? '通过' : '不通过') + ' · 受限词 ' + sf.length + ' · 样式硬错 ' + st.err.length, checks: { list: [], stats: q.stats, perCh: q.perCh } };
+      if (v33) review.release = { policy: ReleaseV33.POLICY, slug: releaseSlug(s), fingerprint: v33.fingerprint };
       /* 回执（2026-10-29 · Ann）：「bl 还是 bg 应该第一时间就能回复」——所以回执是**固定形状的一段话**，
          谁跑审查都能整段复制给药方/编剧，不用自己拼。取向那一行是重点：声明 / 推断分开写。 */
       const ORLBL = { bg: '女性向 M/F', bl: 'BL', gl: 'GL' };
@@ -878,13 +906,25 @@ module.exports = L.wrap(async (req, res) => {
       if ('title' in f) put('title', String(f.title || s.title).slice(0, 80));
       if ('orient' in f) put('orient', String(f.orient || 'bl').slice(0, 4));
       if ('lang' in f) put('lang', String(f.lang || 'zh').slice(0, 5));
-      if ('config' in f) { const c = Object.assign({}, f.config || {}); if (!c.assets && s.config && s.config.assets) c.assets = s.config.assets; /* 素材表只由上传接口写，别被旧的页面数据盖掉 */ if (ownerOf(s)) c.owner_id = ownerOf(s); else delete c.owner_id; /* 归属不能从页面改 */ put('config', c, true); }
+      if ('config' in f) {
+        const c = Object.assign({}, f.config || {}), slug = releaseSlug(s);
+        if (Object.hasOwn(c, 'official_release_slug') && c.official_release_slug !== slug) return L.bad(res, '不能变更官方发布标识');
+        if (slug) c.official_release_slug = slug; else delete c.official_release_slug;
+        if (!c.assets && s.config && s.config.assets) c.assets = s.config.assets; /* 素材表只由上传接口写，别被旧的页面数据盖掉 */
+        if (ownerOf(s)) c.owner_id = ownerOf(s); else delete c.owner_id; /* 归属不能从页面改 */
+        put('config', c, true);
+      }
       if ('research' in f) put('research', f.research || null, true);
       if ('brief' in f) put('brief', String(f.brief || '').slice(0, 60000));
       if ('outline' in f) put('outline', String(f.outline || '').slice(0, 120000));
       if ('chapters' in f) { const ch = Array.isArray(f.chapters) ? f.chapters.slice(0, 40).map(c => ({ n: Number(c.n) || 0, t: String(c.t || '').slice(0, 80), md: String(c.md || '').slice(0, 200000), at: c.at || Date.now(), by: c.by || who })) : []; if (JSON.stringify(ch).length > 3500000) return L.bad(res, '剧本太大（超过 3.5MB）', 413); put('chapters', ch, true); }
       if ('qa' in f) put('qa', f.qa || null, true);
-      if ('review' in f) put('review', Object.assign({}, f.review || {}, { by: who, at: Date.now() }), true);
+      if ('review' in f) {
+        const manualReview = Object.assign({}, f.review || {}, { by: who, at: Date.now() });
+        // The v3.3 fingerprint/approval can only come from the server-side review.
+        if (releaseSlug(s)) { delete manualReview.release; delete manualReview.auto; }
+        put('review', manualReview, true);
+      }
       if ('stage' in f) { const st = Math.max(1, Math.min(5, Number(f.stage) || 1)); put('stage', st); }
       if (!sets.length) return L.bad(res, '没有要保存的内容');
       args.push(who); sets.push('updated_by=$' + args.length); sets.push('updated_at=now()');
@@ -910,6 +950,17 @@ module.exports = L.wrap(async (req, res) => {
       if (s.qa && Array.isArray(s.qa.err) && s.qa.err.length && !b.force) return L.bad(res, '自动检查还有 ' + s.qa.err.length + ' 个错误，请先修改（或由超级管理员强制上线）');
       if (b.force && A.role !== 'owner') return deny(res);
       const md = '# ' + s.title + '\n\n' + ch.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n');
+      const v33 = releaseSlug(s) ? await auditV33(s) : null;
+      if (v33) {
+        if (b.force) return L.bad(res, 'v3.3 官方发布不能强制上线');
+        if (v33.errors.length) return L.bad(res, 'v3.3 发布检查不通过：' + v33.errors.slice(0, 3).join('; '));
+        const cached = s.review && s.review.release;
+        if (!s.review.auto || !cached || cached.policy !== ReleaseV33.POLICY || cached.slug !== releaseSlug(s) || !v33.fingerprint || cached.fingerprint !== v33.fingerprint) {
+          return L.bad(res, 'v3.3 当前的五语稿需先重新运行后台自动审查');
+        }
+        // Safety may evolve independently of content; check every locale at publish time too.
+        for (const [lg, e] of Object.entries(v33.translations)) if (L.safety([ReleaseV33.markdown(e)]).length) return L.bad(res, lg + '：受限词命中');
+      }
       /* 上线前再跑一次受限词（防的是"审完之后又改了正文"，review 是旧的、文本是新的） */
       if (!b.force) { const sf = L.safety([md]); if (sf.length) return L.bad(res, '受限词命中：' + sf.slice(0, 3).join('; ') + '（先改文本，或由超级管理员强制上线）'); }
       const cfg = s.config || {};
@@ -925,15 +976,15 @@ module.exports = L.wrap(async (req, res) => {
       if (!s.work_id && !leads.length && !b.force) return L.bad(res, '还没有人物卡——每个能和玩家互动的主要角色都要有一张（会出现在 App「发现 → 角色」）。在第⑤步点「自动生成人物卡」，检查保存后再上线');
       const id = s.work_id || ('w_' + s.id.replace(/[^a-z0-9]/gi, '').toLowerCase());
       let mdEn = null;
-      if (cfg.en_sid) { const e = (await sql('SELECT chapters FROM scripts WHERE id=$1', [String(cfg.en_sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdEn = '# ' + ((cfg.en && cfg.en.title) || s.title) + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
+      if (cfg.en_sid) { const e = v33 ? v33.translations.en : (await sql('SELECT chapters FROM scripts WHERE id=$1', [String(cfg.en_sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdEn = '# ' + ((cfg.en && cfg.en.title) || s.title) + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
       /* 2026-11-25 没有单独的英文剧本时，保留线上已翻好的英文版（中文正文没变才保留；变了就清空，让 en_backfill 整篇重翻） */
       if (!mdEn) { const old = (await sql("SELECT pack->>'script_en' AS e, pack->>'script' AS z FROM works WHERE id=$1", [id]))[0]; if (old && old.e && old.z === md) mdEn = old.e; }
-      const pack = { script: md, script_en: mdEn, ver: Date.now(), meta: { title: s.title, hook: cfg.hook || '', premise: cfg.premise || '', you: cfg.you || '', tags: cfg.tags || [], heat: cfg.heat || '', taste: cfg.taste || null, as: cfg.as || '', en: cfg.en || null, adult: cfg.adult === true, leads, langs: Array.from(new Set([s.lang || 'zh', 'en'].concat(Array.isArray(cfg.langs) ? cfg.langs : ['zh', 'en', 'ja', 'ko', 'es']))).filter(x => /^(zh|en|ja|ko|es)$/.test(x)), disc: cfg.disc || null }, assets: Object.keys(AS).length ? AS : null, games: Array.isArray(cfg.games) ? cfg.games.slice(0, 80) : null, official: true, rules: b.rulesVersion || null };
+      const pack = { script: md, script_en: mdEn, ver: Date.now(), meta: { title: s.title, hook: cfg.hook || '', premise: cfg.premise || '', you: cfg.you || '', tags: cfg.tags || [], heat: cfg.heat || '', taste: cfg.taste || null, as: cfg.as || '', en: cfg.en || null, adult: cfg.adult === true, leads, langs: Array.from(new Set([s.lang || 'zh', 'en'].concat(Array.isArray(cfg.langs) ? cfg.langs : ['zh', 'en', 'ja', 'ko', 'es']))).filter(x => /^(zh|en|ja|ko|es)$/.test(x)), disc: cfg.disc || null }, assets: Object.keys(AS).length ? AS : null, games: Array.isArray(cfg.games) ? cfg.games.slice(0, 80) : null, official: true, rules: v33 ? 'v3.3' : (b.rulesVersion || null) };
       /* 2026-11-26 日 / 韩 / 西语：剧本 config.ja_sid / ko_sid / es_sid 指向各语言的独立剧本（同样的章节结构），上线时进 pack.script_ja 等；
          App（mod196）按当前界面语言把它合进作品，读者看到的是预先翻好的全文，不再边看边翻。没有对应剧本时保留线上已有的那份（中文正文没变才保留）。 */
       { const oldP = (await sql("SELECT pack FROM works WHERE id=$1", [id]))[0]; const op = (oldP && oldP.pack) || {};
         for (const LG of ['ja', 'ko', 'es']) { let mdL = null; const sid = cfg[LG + '_sid'];
-          if (sid) { const e = (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdL = '# ' + e.title + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
+          if (sid) { const e = v33 ? v33.translations[LG] : (await sql('SELECT title, chapters FROM scripts WHERE id=$1', [String(sid)]))[0]; if (e && Array.isArray(e.chapters) && e.chapters.length) mdL = '# ' + e.title + '\n\n' + e.chapters.slice().sort((x, y) => x.n - y.n).map(c => c.md).join('\n\n'); }
           if (!mdL && op['script_' + LG] && op.script === md) mdL = op['script_' + LG];
           if (mdL) pack['script_' + LG] = mdL; }
         ['ja', 'ko', 'es'].forEach(LG => { if (cfg[LG] && typeof cfg[LG] === 'object') pack.meta[LG] = cfg[LG]; }); }
