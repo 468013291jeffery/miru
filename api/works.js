@@ -134,8 +134,10 @@ module.exports = L.wrap(async (req, res) => {
     if (q.before) { args.push(new Date(Number(q.before)).toISOString()); where += ` AND created_at < $${args.length}`; }
     if (q.feed === 'featured') where += ' AND featured';
     /* 创作者专区（2026-11-26）：只看用户作品；可按呈现形式筛选 */
-    if (q.feed === 'creator') where += " AND author<>'miru'";
-    if (q.feed === 'creator_featured') where += " AND featured AND author<>'miru'";
+    /* 2026-12-06 sim295：用户发布的模拟器不进「创作者专区」（那里是剧本），单独在发现页最下面「🎲 模拟器」一行 */
+    if (q.feed === 'creator') where += " AND author<>'miru' AND COALESCE(pack->'sim'->>'kind','')<>'sim'";
+    if (q.feed === 'creator_featured') where += " AND featured AND author<>'miru' AND COALESCE(pack->'sim'->>'kind','')<>'sim'";
+    if (q.feed === 'sim') where += " AND pack->'sim'->>'kind'='sim' AND pack->'sim'->>'gk' IS NULL";
     if (['film', 'illus', 'lite'].includes(String(q.format || ''))) { args.push(String(q.format)); where += ` AND COALESCE(pack->'meta'->>'format','lite')=$${args.length}`; }
     const viewer = L.who(req);
     if (viewer) { args.push(viewer.uid); where += ` AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.user_id=$${args.length} AND b.author_id=works.author)`; }
