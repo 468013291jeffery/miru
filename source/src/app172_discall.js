@@ -9996,3 +9996,69 @@
     window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
   } catch (_) {}
 })();
+
+/* ===== 2026-12-06 sim295 · 用户发布的模拟器 =====
+   老板截图：自己做的模拟器发布后，在「创作者专区」里成了一张没封面的📖剧本卡，点开也是按剧本（第 1 章 · 开局）在跑。
+   原因：社区作品的点击统一走「装到本机 → 开剧本」，没有看作品是不是模拟器。
+   ⇒ ① 模拟器不再进创作者专区，发现页「精选」最下面单独一行「🎲 模拟器」（带封面）；
+      ② 凡是模拟器作品（不管从哪里点开），装好后进模拟器开局页（S253），不再当剧本打开。 */
+(function () {
+  "use strict";
+  const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SIMS = window.__sim295 = window.__sim295 || new Set();
+  if (typeof capi === "function") {
+    const C0 = capi;
+    capi = async function () {
+      const r = await C0.apply(this, arguments);
+      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (w && w.id && w.sim && !w.gamekind) SIMS.add(w.id); }); } catch (_) {}
+      return r;
+    };
+  }
+  let busy = 0;
+  window.addEventListener("click", async e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const x = t.closest("[data-cwork]"); if (!x) return;
+    const id = x.getAttribute("data-cwork"); if (!id || !(SIMS.has(id) || x.dataset.sim295 === "1")) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (busy) return; busy = 1;
+    try {
+      const wid = await installWork(id); if (!wid) return;
+      const w = wd(wid);
+      if (w && !((w.pack && w.pack.sim) || w.sim240)) {
+        try { const r = await capi("/works?id=" + encodeURIComponent(id)); if (r && r.ok && r.j && r.j.pack && r.j.pack.sim) { w.sim240 = r.j.pack.sim; save(); } } catch (_) {}
+      }
+      (window.openStory || openStory)(wid);
+    } catch (_) {} finally { busy = 0; }
+  }, true);
+
+  const css = document.createElement("style");
+  css.textContent = ".sim295{margin:18px 0 14px}.sim295 .row9{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.sim295 .row9::-webkit-scrollbar{display:none}"
+    + ".sim295 .gc{flex:0 0 132px;text-align:left;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}"
+    + ".sim295 .gi{height:176px;border-radius:14px;background:linear-gradient(160deg,#2a2140,#14111c) center/cover no-repeat;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px}"
+    + ".sim295 .gi span{position:absolute;left:6px;top:6px;font-size:11px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}"
+    + ".sim295 .gc b{display:block;font-size:13px;margin-top:6px;line-height:1.4;max-height:2.8em;overflow:hidden}.sim295 .gc small{opacity:.6;font-size:11.5px}";
+  document.head.appendChild(css);
+
+  let sl = null, sAt = 0, sBusy = false;
+  async function row() {
+    try {
+      const body = document.getElementById("htabBody"), old = document.querySelector(".sim295");
+      if (!body || body.style.display === "none" || (typeof discChip !== "undefined" && discChip !== "main")) { if (old) old.remove(); return; }
+      /* 放在整页最下面：创作者专区（.cz207）在发现页滚动区里、精选内容之后，有它就排在它后面 */
+      const z = document.querySelector("#s-main .scroll > .cz207"), after = z && z.style.display !== "none" && z.parentElement.contains(body) ? z : null;
+      const place = el => { if (after) { if (el.previousElementSibling !== after) after.after(el); } else if (el.parentElement !== body || body.lastElementChild !== el) body.appendChild(el); };
+      if (old) { place(old); return; }
+      if (!sl || Date.now() - sAt > 600000) { if (sBusy) return; sBusy = true; try { const r = await capi("/works?feed=sim&limit=40"); sl = (r && r.ok && r.j.works) || []; sAt = Date.now(); } catch (_) { sl = []; } sBusy = false; }
+      if (!sl.length || document.querySelector(".sim295")) return;
+      sl.forEach(w => SIMS.add(w.id));
+      const box = document.createElement("div"); box.className = "sim295";
+      box.innerHTML = ('<div class="sim295"><div class="cr8-h">🎲 ' + T("模拟器", "Simulators") + '</div><div class="row9">'
+        + sl.slice(0, 16).map(w => '<button class="gc" data-cwork="' + E(w.id) + '" data-sim295="1"><div class="gi"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + ">" + (w.cover ? "<span>🎲 " + T("模拟器", "Simulator") + "</span>" : "🎲") + "</div><b>" + E(w.title) + "</b><small>" + E(w.author || "") + " · ▶ " + (w.plays || 0) + "</small></button>").join("")
+        + "</div>").replace(/^<div class="sim295">/, "");
+      place(box);
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; row(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(row, 1500); }
+})();
