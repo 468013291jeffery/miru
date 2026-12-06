@@ -15,5 +15,8 @@
   "archive_verified": true,
   "ipa_bytes": 136144656,
   "ipa_sha256": "39e3c2d935bc88acda2f212ae7694c387a13642994190d16401a195c5c6986fd",
-  "installed_on_iphone": true
+  "installed_on_iphone": true,
+  "app_store_upload_succeeded": true,
+  "apple_processing_complete_verified": false,
+  "app_review_submitted": false
 }

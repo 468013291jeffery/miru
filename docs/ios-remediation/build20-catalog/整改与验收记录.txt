@@ -36,3 +36,5 @@ MIRU iOS Build 20：作品缺失系统整改记录
 IPA：136,144,656 字节（136.14 MB）。SHA256：39e3c2d935bc88acda2f212ae7694c387a13642994190d16401a195c5c6986fd
 
 正式版前台启动：安装成功，但设备当前锁屏，系统返回 Locked；已请用户解锁，不能把诊断包目录验证等同于最终正式版界面验收。
+
+2026-12-06 08:32:18（America/Los_Angeles）：Xcode 返回 Upload succeeded，Build 20 已上传，Apple 开始处理。未确认处理完成，未提交最终 App Review。
