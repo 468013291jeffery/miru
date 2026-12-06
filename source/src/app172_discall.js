@@ -9993,6 +9993,8 @@
     let hbT = 0, hbN = 0; const hbSend = () => { try { navigator.sendBeacon("/api/events", new Blob([JSON.stringify({ events: [{ name: "prodiag", props: { p292: 1, sid, step: "hb", ms: Date.now() - t0, at: where() } }] })], { type: "application/json" })); } catch (_) {} };
     window.addEventListener("click", e => { try { const x = e.target && e.target.closest && e.target.closest("[data-cz261t],[data-cz261],[data-crh],[data-back],.fab,[data-au262go]"); if (!x) return; n = Math.min(n, 20); send("tap", { txt: (x.textContent || "").trim().slice(0, 16) }); clearInterval(hbT); hbN = 0; hbT = setInterval(() => { if (++hbN > 80) return clearInterval(hbT); hbSend(); }, 500); } catch (_) {} }, true);
     window.addEventListener("pagehide", () => { try { send("hide", {}); } catch (_) {} });
+    /* 2026-12-06 p295：同步请求会把整页卡住（网速慢时十几秒），记下是谁发的、花了多久 */
+    try { const XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open = function (m, u, a) { this.__p295 = a === false ? String(u || "").slice(0, 80) : ""; return XO.apply(this, arguments); }; XMLHttpRequest.prototype.send = function () { if (!this.__p295) return XS.apply(this, arguments); const t1 = Date.now(); try { return XS.apply(this, arguments); } finally { const d = Date.now() - t1; if (d > 300) send("syncxhr", { url: this.__p295, dur: d, why: String(new Error().stack || "").split("\n").slice(2, 6).join(" < ").slice(0, 240) }); } }; } catch (_) {}
     window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
   } catch (_) {}
 })();
