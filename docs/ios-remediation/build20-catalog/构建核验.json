@@ -1,0 +1,19 @@
+{
+  "build": 20,
+  "source": {
+    "sourceCommit": "a21b9f952a475faaed1504397e5af04ee2df87b1",
+    "mainCommit": "559ff656f90744ab5e70230982fb424df1336df7",
+    "remoteVersion": "b20"
+  },
+  "bundled_resources": 1292,
+  "remote_media": 7125,
+  "privacy_manifests": 11,
+  "catalog_expected": 68,
+  "catalog_actual": 68,
+  "catalog_missing": 0,
+  "published_story_game_html": 20,
+  "archive_verified": true,
+  "ipa_bytes": 136144656,
+  "ipa_sha256": "39e3c2d935bc88acda2f212ae7694c387a13642994190d16401a195c5c6986fd",
+  "installed_on_iphone": true
+}
