@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="ba0f88f2f1cd 2026-12-06T08:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="0d422d121081 2026-12-06T08:47Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -45108,7 +45108,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     if (wid in FMT) return FMT[wid];
     let w = await fetchWork(wid); if (!w) { await new Promise(r => setTimeout(r, 900)); w = await fetchWork(wid); }
     if (!w) return null;   /* card276 · 李逵「打开全凭运气」：网络慢时读不到作品，原来当成「不是角色卡」缓存起来，于是跳去剧本页 ⇒ 读不到就提示再点一次，不缓存 */
-    const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+    const ok = !!(w && w.pack && w.pack.meta && (w.pack.meta.format === "card" || w.pack.meta.studio === "card")); /* card296：服务器以前把角色卡的 format 改成了 lite，看 studio 也算 */ FMT[wid] = ok; return ok;
   }
   const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
   async function ensureLocal(wid) {
