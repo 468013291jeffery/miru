@@ -446,7 +446,7 @@ module.exports = L.wrap(async (req, res) => {
     const ST = global.__enfill || (global.__enfill = { running: false, at: null, cur: null, done: [], fail: [], log: [] });
     const HAN = /[一-鿿]/, hanN = s => (String(s || '').match(/[一-鿿]/g) || []).length;
     if (req.method === 'GET') {
-      const rows = await sql("SELECT id, title, length(pack->>'script') AS zh, length(pack->>'script_en') AS en FROM works WHERE status='live' ORDER BY created_at");
+      const rows = await sql("SELECT id, title, length(pack->>'script') AS zh, length(pack->>'script_en') AS en, length(pack->>'script_ja') AS ja, length(pack->>'script_ko') AS ko, length(pack->>'script_es') AS es FROM works WHERE status='live' ORDER BY created_at");
       return L.send(res, 200, { state: ST, works: rows });
     }
     /* 人物卡改名：英文版 ⟦CHAR|名字|…⟧ 和台词里的名字对不上时用（只改 CHAR 行的名字字段，保持原来的编码方式） */
@@ -461,15 +461,23 @@ module.exports = L.wrap(async (req, res) => {
       return L.send(res, 200, { ok: true, n });
     }
     if (b.op !== 'start') return L.bad(res, 'unknown op');
+    /* 2026-12-06 l10n287 · 老板：在线作品五种语言都要齐 ⇒ 同一套流程也能翻日 / 韩 / 西（b.lang 或 b.langs，默认 en）。
+       日韩西从中文稿整篇翻，人名沿用英文版的拉丁拼写（和已上线的五语言作品一致），说话人分隔用全角「：」，日语台词用「」；
+       同时把标题 / 简介 / 前提 / 你的身份翻成 meta.<lang>，并登记上线语言。 */
+    const LGS = (Array.isArray(b.langs) ? b.langs : [b.lang || 'en']).map(String).filter(x => /^(en|ja|ko|es)$/.test(x)); if (!LGS.length) return L.bad(res, 'lang 只能是 en / ja / ko / es');
+    let LG = 'en';
+    const LGN = { en: 'natural, vivid American English for an English-language app', ja: 'natural, emotionally vivid Japanese for a Japanese otome / romance-game app', ko: 'natural, emotionally vivid Korean for a Korean romance-game app', es: 'natural, vivid Latin American Spanish for a Spanish-language romance app' };
+    const KANA = /[ぁ-ヿ]/, HANG = /[가-힯]/;
     if (ST.running) return L.send(res, 200, { ok: true, already: true, state: ST });
     const say = m => { ST.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); if (ST.log.length > 200) ST.log.splice(0, ST.log.length - 200); };
-    const SYS = (gloss) => 'You translate an interactive romance-drama script from Simplified Chinese into natural, vivid American English for an English-language app. ' +
+    const SYS = (gloss) => 'You translate an interactive romance-drama script from Simplified Chinese into ' + LGN[LG] + '. ' +
       'You receive a JSON array of script lines and must return ONLY a JSON array of the same length, one translated line per input line, same order. Rules: ' +
       '(1) Keep every markup token exactly: lines may start with "#", "####", or contain ⟦...⟧ commands. Inside ⟦CMD|a|b|...⟧ keep the command word and the number and order of "|" fields; translate only fields that are human-readable Chinese text (names, descriptions, scene labels); never translate ids, codes, numbers, flags or variable names. ' +
       '(2) Heading keywords stay as they are (CHAPTER, SCENE, CHOICE, ENDING, option letters like "A｜"); keep the full-width "｜" separator. ' +
       '(3) Dialogue lines look like "名字：“台词”" → write "Name: “line”" (English colon + space, keep curly quotes). The speaker keys "旁白" (narrator) and "你" (the player) are system keys: keep them exactly as written, e.g. "旁白：“…”" stays "旁白：" + translated text, "你：" stays "你：" + translated text; in ⟦CHAR|你|…⟧ keep the name field "你". Translate every other speaker name. ' +
       '(4) Keep tone (flirty, tense, dramatic), keep second person ("you") for the player, no added notes, no explanations, no quotes around the whole line. ' +
-      (gloss ? '(5) Use these character names consistently: ' + gloss + '.' : '');
+      (gloss ? '(5) Use these character names consistently: ' + gloss + '.' : '') +
+      (LG === 'ja' ? ' (6) Output Japanese. Put spoken dialogue in 「」 instead of “”. Address the player as あなた. Keep character names in the Latin spelling from the name list; do not convert them to katakana.' : LG === 'ko' ? ' (6) Output Korean. Keep “” quotes. Address the player as 너 unless the scene is formal. Keep character names in the Latin spelling from the name list.' : LG === 'es' ? ' (6) Output Spanish. Keep “” quotes. Address the player as tú. Keep character names in the Latin spelling from the name list.' : '');
     const llmArr = async (lines, gloss, depth) => {
       let arr = null;
       try {
@@ -487,7 +495,7 @@ module.exports = L.wrap(async (req, res) => {
     const encC = s => String(s || '').split('\n').map(l => /^\s*⟦CHAR\|/.test(l) ? l.replace(/⟦CHAR\|([^⟧]*)⟧/, (m, x) => '⟦CHAR|' + x.split('|').map(f => encodeURIComponent(f)).join('|') + '⟧') : l).join('\n');
     const keyless = s => String(s).replace(/^(\s*)(?:(?:旁白|你)\s*[：:]\s*)+/, '$1').replace(/⟦CHAR\|你\|/g, '⟦CHAR||').replace(/\|(旁白|你)\s*[：:]/g, '|');
     const fixNames = s => { let o = String(s); Object.entries(ST.nameMap || {}).sort((x, y) => y[0].length - x[0].length).forEach(([a, e]) => { if (o.includes(a)) o = o.split(a).join(e); }); return o; };
-    const okLine = (src, dst) => !!dst.trim() && shape(src) === shape(dst) && hanN(keyless(dst)) <= 1;
+    const okLine = (src, dst) => { if (!String(dst).trim() || shape(src) !== shape(dst)) return false; if (LG === 'ja') return dst !== src && (KANA.test(dst) || hanN(dst) <= 6); if (LG === 'ko') return hanN(keyless(dst)) <= 1 && (HANG.test(dst) || String(dst).trim().length < 4); return hanN(keyless(dst)) <= 1; };
     const translateLines = async (lines, gloss) => {   /* lines: 只含要翻的行；返回同长数组（失败的行为 null） */
       const out = new Array(lines.length).fill(null), CH = 36, jobs = [];
       for (let i = 0; i < lines.length; i += CH) jobs.push(i);
@@ -501,15 +509,18 @@ module.exports = L.wrap(async (req, res) => {
     const run = async () => {
       const rows = await sql("SELECT id, title, pack FROM works WHERE status='live' ORDER BY created_at");
       const todo = rows.filter(w => { const p = w.pack || {}; if (Array.isArray(b.ids) && b.ids.length && !b.ids.includes(w.id)) return false; const zh = typeof p.script === 'string' ? p.script : ''; const en = typeof p.script_en === 'string' ? p.script_en : '';
-        if (!zh.trim()) return false; return b.force === true || !en.trim() || /^\s*(旁白|你)\s*[：:]\s*(旁白|你)\s*[：:]/m.test(en) || hanN(decC(en).split('\n').map(keyless).join('\n')) > 0; });
+        if (!zh.trim()) return false; return LGS.some(LG0 => LG0 !== 'en' ? (b.force === true || !String(p['script_' + LG0] || '').trim()) : (b.force === true || !en.trim() || /^\s*(旁白|你)\s*[：:]\s*(旁白|你)\s*[：:]/m.test(en) || hanN(decC(en).split('\n').map(keyless).join('\n')) > 0)); });
       todo.sort((x, y) => ((x.pack && x.pack.meta && x.pack.meta.adult) ? 1 : 0) - ((y.pack && y.pack.meta && y.pack.meta.adult) ? 1 : 0) || String((x.pack || {}).script || '').length - String((y.pack || {}).script || '').length);
       say('待处理 ' + todo.length + ' 部');
-      for (const w of todo) {
-        ST.cur = w.title; ST.deadline = Date.now() + 15 * 60e3;
+      for (const w of todo) for (const LG0 of LGS) {
+        ST.cur = w.title + ' · ' + LG0; ST.deadline = Date.now() + 15 * 60e3;
         try {
           const fresh = (await sql('SELECT pack FROM works WHERE id=$1', [w.id]))[0]; const p = (fresh && fresh.pack) || w.pack;
+          LG = LG0;
+          if (LG !== 'en' && b.force !== true && String(p['script_' + LG] || '').trim()) continue;
+          if (LG === 'en' && b.force !== true && String(p.script_en || '').trim() && !/^\s*(旁白|你)\s*[：:]\s*(旁白|你)\s*[：:]/m.test(p.script_en) && !hanN(decC(p.script_en).split('\n').map(keyless).join('\n'))) continue;
           const wasEnc = /⟦CHAR\|[^⟧]*%[0-9A-Fa-f]{2}/.test(String(p.script || ''));
-          const zh = decC(p.script), oldEn = decC(typeof p.script_en === 'string' && p.script_en.trim() && b.force !== true ? p.script_en : '');
+          const zh = decC(p.script), oldEn = decC(LG === 'en' && typeof p.script_en === 'string' && p.script_en.trim() && b.force !== true ? p.script_en : '');
           /* 修补模式：英文版已存在，只重翻里面还带中文的行；否则从中文稿整篇翻 */
           const base = (oldEn ? oldEn.split('\n') : zh.split('\n')).map(s => String(s).replace(/^(\s*)(旁白|你)\s*([：:])\s*(?:(?:旁白|你)\s*[：:]\s*)+/, '$1$2$3'));
           let gloss = '';
@@ -519,15 +530,17 @@ module.exports = L.wrap(async (req, res) => {
           (zh + '\n' + base.join('\n')).split('\n').forEach(l => { const t = l.trim(); if (/^⟦CHAR\|/.test(t)) { const a = t.split('|')[1]; if (a) names.add(a); } else if (!/^[⟦#]/.test(t)) { const m = t.match(SPK); if (m && HAN.test(m[2])) names.add(m[2]); } });
           names.delete('旁白'); names.delete('你');
           const nameMap = {};
+          /* 日韩西：人名沿用英文版（人物卡按顺序对、台词按说话人对） */
+          if (LG !== 'en' && typeof p.script_en === 'string' && p.script_en.trim()) { const E0 = decC(p.script_en); const enChars = E0.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); const charZ = new Set(zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).map(l => l.split('|')[1])); const zl = zh.split('\n'), el = E0.split('\n'); if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && charZ.has(a[2]) && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
           if (oldEn) { const enChars = oldEn.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())); zh.split('\n').filter(l => /^⟦CHAR\|/.test(l.trim())).forEach((l, i) => { const a = l.split('|')[1], e = enChars[i] && enChars[i].split('|')[1]; if (a && e && a !== '你' && !HAN.test(e)) nameMap[a] = e; }); }
           /* 修补模式下中英文逐行对齐：用台词行的说话人对照（玛丽安：… ↔ Marianne: …），保证人物卡名字和台词一致 */
           if (oldEn) { const zl = zh.split('\n'), el = base; if (zl.length === el.length) zl.forEach((l, i) => { const a = l.match(SPK), e = String(el[i] || '').match(SPK); if (a && e && HAN.test(a[2]) && !HAN.test(e[2]) && a[2] !== '旁白' && a[2] !== '你') nameMap[a[2]] = e[2].trim(); }); }
           const nl = [...names].filter(n => !nameMap[n]);
           if (nl.length) {
-            const sysN = 'Give each Chinese character name an English rendering for an American romance-drama app. If it is a transliteration of a Western name (e.g. 卢西恩 → Lucien, 阿德里安 → Adrian), return that Western name; if it is a Chinese name, return it in pinyin with capital letters (e.g. 沈砚 → Shen Yan); titles/roles like 摄政王 → The Regent. Return ONLY a JSON array of strings, same order and length.';
+            const sysN = LG !== 'en' ? ('For a script in ' + LGN[LG] + ', render each Chinese speaker label. Personal names of characters must use the Latin spelling an English edition would use: Western transliterations as the Western name (卢西恩 → Lucien), Chinese names in pinyin (沈砚 → Shen Yan). Roles, titles and labels that are not personal names (店员, 摄政王, 玩家自由回复入口, 系统) are translated into the target language. Return ONLY a JSON array of strings, same order and length.') : 'Give each Chinese character name an English rendering for an American romance-drama app. If it is a transliteration of a Western name (e.g. 卢西恩 → Lucien, 阿德里安 → Adrian), return that Western name; if it is a Chinese name, return it in pinyin with capital letters (e.g. 沈砚 → Shen Yan); titles/roles like 摄政王 → The Regent. Return ONLY a JSON array of strings, same order and length.';
             for (let tries = 0; tries < 3 && nl.some(n => !nameMap[n]); tries++) {
               const left = nl.filter(n => !nameMap[n]);
-              try { const txt = await L.llm([{ role: 'system', content: sysN }, { role: 'user', content: JSON.stringify(left) }], 2000, 90000); const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(arr) && arr.length === left.length) left.forEach((n, i) => { const e = String(arr[i] || '').trim(); if (e && !HAN.test(e) && e.length < 40) nameMap[n] = e; }); } catch (_) {}
+              try { const txt = await L.llm([{ role: 'system', content: sysN }, { role: 'user', content: JSON.stringify(left) }], 2000, 90000); const arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(arr) && arr.length === left.length) left.forEach((n, i) => { const e = String(arr[i] || '').trim(); if (e && (LG === 'ja' || !HAN.test(e)) && e.length < 40) nameMap[n] = e; }); } catch (_) {}
             }
           }
           gloss = Object.entries(nameMap).map(([a, e]) => a + ' → ' + e).join('; '); ST.nameMap = nameMap;
@@ -560,27 +573,31 @@ module.exports = L.wrap(async (req, res) => {
             const sys = p.spk === '旁白' || p.spk === '你'; if (sys) text = String(text).replace(/^\s*(?:(?:旁白|你|Narrator|You)\s*[：:]\s*)+/i, '');
             const spk = sys ? p.spk : (nameMap[p.spk] || (HAN.test(p.spk) ? null : p.spk));
             if (!spk) { bad++; return; }
-            outL[i] = p.pre + spk + (sys ? p.sep : ': ') + text;
+            if (!sys) { const pf = [spk, p.spk].filter(Boolean); for (let g = 0; g < 3; g++) pf.forEach(x => { const q = String(text).trimStart(); if (q.startsWith(x + '：') || q.startsWith(x + ':')) text = q.slice(x.length + 1).trimStart(); }); }   /* 模型有时把说话人名字也写进台词（「Kael：Kael：…」），去掉 */
+            outL[i] = p.pre + spk + (sys || LG !== 'en' ? p.sep : ': ') + text;
           });
           /* 台词里残留的中文人名 → 英文名（长名先换） */
           const nm = Object.entries(nameMap).sort((x, y) => y[0].length - x[0].length);
           idx.forEach(i => { let s = outL[i]; nm.forEach(([a, e]) => { if (s.includes(a) && !(s.trim().startsWith(a + '：'))) s = s.split(a).join(e); }); outL[i] = s; });
           /* 兜底：拆分翻译后仍带中文的行，整行再交给模型修一遍（行首系统键原样保留，行内的「你」按普通文字翻） */
-          { const rest = []; outL.forEach((l, i) => { if (HAN.test(keyless(l))) rest.push(i); });
+          { const rest = []; if (LG === 'en') outL.forEach((l, i) => { if (HAN.test(keyless(l))) rest.push(i); });
             const FIXSYS = 'You fix partially translated lines of an English interactive-story script. Input: a JSON array of lines. Return ONLY a JSON array of the same length, same order. In each line translate every remaining Chinese character into natural English (place names, labels, notes; the pronoun 你 = you/You). Keep everything else exactly: ⟦CMD|…⟧ markup with the same command word and the same number of "|" fields, "#" headings, backtick code, ids, flags, numbers, curly quotes. Only exception: a line that STARTS with the speaker key "旁白：" or "你：" keeps that key exactly, and "旁白：" right after a "|" inside ⟦…⟧ stays as is; anywhere else "旁白：" becomes "Narrator: ".' + (gloss ? ' Character names: ' + gloss : '');
             for (let k = 0; k < rest.length; k += 20) { if (Date.now() > (ST.deadline || Infinity)) break; const part = rest.slice(k, k + 20).map(i => outL[i]); let arr = null;
               try { const txt = await L.llm([{ role: 'system', content: FIXSYS }, { role: 'user', content: JSON.stringify(part) }], Math.min(7000, 400 + part.join('').length * 3), 120000); arr = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); } catch (_) { arr = null; }
               if (Array.isArray(arr) && arr.length === part.length) arr.forEach((d, j) => { d = fixNames(String(d == null ? '' : d)); if (d.trim() && shape(part[j]) === shape(d) && hanN(keyless(d)) < hanN(keyless(part[j]))) outL[rest[k + j]] = d; });
               await new Promise(z => setTimeout(z, 1200)); } }
-          const badLeft = idx.filter(i => HAN.test(keyless(outL[i] == null ? '' : outL[i]))).length;
+          const badLeft = LG === 'ja' ? bad : idx.filter(i => HAN.test(keyless(outL[i] == null ? '' : outL[i]))).length;
           const en = wasEnc ? encC(outL.join('\n')) : outL.join('\n'), left = hanN(outL.map(keyless).join('\n'));
           if (badLeft > Math.max(3, idx.length * 0.05)) throw new Error('未通过校验的行太多：' + badLeft + '/' + idx.length);
-          const np = Object.assign({}, p, { script_en: en });
-          np.meta = Object.assign({}, p.meta || {}); const langs = new Set([].concat(np.meta.langs || [], ['en'])); np.meta.langs = Array.from(langs);
+          const np = Object.assign({}, p, { ['script_' + LG]: en });
+          np.meta = Object.assign({}, p.meta || {}); const langs = new Set([].concat(np.meta.langs || [], [LG])); np.meta.langs = Array.from(langs);
+          if (LG !== 'en') { const m0 = p.meta || {}; const src4 = [m0.title || w.title || '', m0.hook || '', m0.premise || '', m0.you || '']; let arr4 = null;
+            for (let t = 0; t < 3 && !arr4; t++) { try { const txt = await L.llm([{ role: 'system', content: 'Translate these four store texts of an interactive romance story (title, one-line hook, premise, the player role) from Simplified Chinese into ' + LGN[LG] + '. Keep character names in this Latin spelling: ' + (gloss || '-') + '. Return ONLY a JSON array of 4 strings, same order.' }, { role: 'user', content: JSON.stringify(src4) }], 3000, 90000); const a = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); if (Array.isArray(a) && a.length === 4 && a.every(x => typeof x === 'string')) arr4 = a; } catch (_) {} }
+            if (arr4) np.meta[LG] = { title: arr4[0], hook: arr4[1], premise: arr4[2], you: arr4[3] }; }
           await sql('UPDATE works SET pack=$2::jsonb, updated_at=now() WHERE id=$1', [w.id, JSON.stringify(np)]);
-          ST.done.push({ id: w.id, title: w.title, lines: idx.length, bad, han_left: left });
-          say('✓ ' + w.title + '（' + idx.length + ' 行，残留中文 ' + left + ' 字，未过校验 ' + bad + ' 行）');
-        } catch (e) { ST.fail.push({ id: w.id, title: w.title, error: String(e.message || e).slice(0, 200) }); say('✗ ' + w.title + '：' + String(e.message || e).slice(0, 160)); }
+          ST.done.push({ id: w.id, lang: LG, title: w.title, lines: idx.length, bad, han_left: left });
+          say('✓ [' + LG + '] ' + w.title + '（' + idx.length + ' 行，残留中文 ' + left + ' 字，未过校验 ' + bad + ' 行）');
+        } catch (e) { ST.fail.push({ id: w.id, lang: LG, title: w.title, error: String(e.message || e).slice(0, 200) }); say('✗ [' + LG + '] ' + w.title + '：' + String(e.message || e).slice(0, 160)); }
       }
       ST.cur = null; say('全部结束');
     };

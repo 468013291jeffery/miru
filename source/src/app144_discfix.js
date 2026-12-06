@@ -4840,7 +4840,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       const cb = el.querySelector("#og190"), y = el.querySelector("#ogY190");
       cb.onchange = () => { y.disabled = !cb.checked; y.style.opacity = cb.checked ? "1" : ".5"; };
       const tf = el.querySelector("#ogF190");
-      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (zh() ? "zh" : "en"); tf.style.display = "flex"; };
+      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (function () { try { const l = String(CL() || ""); return ["en", "zh", "ja", "ko", "es"].indexOf(l) >= 0 ? l : "en"; } catch (_) { return zh() ? "zh" : "en"; } })();   /* 协议五种语言，按当前界面语言打开 */ tf.style.display = "flex"; };
       el.querySelector("#ogX190").onclick = () => { tf.style.display = "none"; };
       el.querySelector("#ogN190").onclick = () => { el.remove(); resolve(false); };
       y.onclick = () => { if (!cb.checked) return; el.remove(); resolve(true); };
@@ -5852,8 +5852,21 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
    现在打开作品时按完整定义登记。 */
 (function () {
   "use strict";
+  /* pro282：作为专业版后台连接页打开时（/?bridge282=1，看不见），不画界面、不放视频和音乐、不做预加载，只提供钻石 / AI / 发布接口 */
+  if (/[?&]bridge282=1/.test(location.search)) { try { const st = document.createElement("style"); st.textContent = "body>*{display:none!important}"; document.head.appendChild(st); const mk = () => { if (!document.getElementById("prox")) { const d = document.createElement("div"); d.id = "prox"; d.style.display = "none"; document.body.appendChild(d); } }; /* perf292 实测（老板电脑）：专业版页面打开 3 秒后心跳就停了 —— 正是这个后台页在同一个标签里把整个主站跑起来的时候（首页、80 多部剧的素材、视频、广告，内存 226MB）。
+       ⇒ 后台页不再启动主站界面：不画首页 / 引导页（startApp、renderOB 变成空函数），只留下数据、钻石、AI、发布这些接口。 */
+    try { startApp = function () {}; } catch (_) {} try { renderOB = function () {}; } catch (_) {} try { renderMain = function () {}; } catch (_) {} try { renderTab = function () {}; } catch (_) {}
+    if (document.body) mk(); else addEventListener("DOMContentLoaded", mk); setInterval(() => { mk(); document.querySelectorAll("audio,video").forEach(m => { try { m.muted = true; m.pause(); } catch (_) {} }); }, 1000); } catch (_) {} }
   window.openStudioPro = function () {
     if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
+    /* pro282：电脑网页版直接在当前标签页打开专业版（嵌在主站里会卡死）；专业版自己在后台连主站。想恢复嵌入：localStorage.miru_pro_embed="1" */
+    try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) {
+      /* 2026-12-06 老板：点专业版后原页面停住一两秒没反应，用户不知道在加载 ⇒ 点下去立刻盖一层「正在打开专业版」的加载页，等它画出来再存档、跳转 */
+      try { if (!document.getElementById("pro294")) { const zh = typeof CL !== "function" || CL() === "zh"; const L = document.createElement("div"); L.id = "pro294"; L.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:radial-gradient(800px 500px at 50% 30%,rgba(122,99,201,.25),transparent 70%),#0e0b14;color:#F6F0F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:15px/1.6 system-ui,sans-serif"; L.innerHTML = '<style>@keyframes pro294s{to{transform:rotate(360deg)}}@keyframes pro294b{0%{width:8%}60%{width:72%}100%{width:92%}}</style><div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#e8b98a;animation:pro294s .8s linear infinite"></div><b style="font-size:19px;letter-spacing:.04em">MIRU Studio Pro</b><span style="opacity:.65">' + (zh ? "正在打开专业版编辑器，第一次打开大约需要几秒…" : "Opening Studio Pro — this takes a few seconds the first time…") + '</span><div style="width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;background:linear-gradient(90deg,#e8b98a,#e87ea1);animation:pro294b 4s ease-out forwards"></i></div>'; document.body.appendChild(L); addEventListener("pageshow", () => { const x = document.getElementById("pro294"); if (x) x.remove(); }, { once: true }); /* 从专业版按「返回」回来时浏览器可能直接恢复旧页面，把加载层拿掉 */ } } catch (_) {}
+      const go = () => { (window.__bc||function(){})("nav:save"); try { save(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 30)));
+      return;
+    } } catch (_) {}
     /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
     try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
