@@ -14,7 +14,7 @@
 
 # SCENE｜集團招聘大廳
 ⟦BG|bg_c01s01|%E9%9B%86%E5%9C%98%E6%8B%9B%E8%81%98%E5%A4%A7%E5%BB%B3⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：昨天拒絕你的招聘主管仍坐在原來的位置，桌上甚至還壓著你的履歷。
 主管：「抱歉，我們的職缺已經招滿了。」
@@ -25,7 +25,7 @@ Adrian：「今天的行程由你決定，不必向任何人交代。」
 
 # SCENE｜董事會會議室
 ⟦BG|bg_c01s02|%E8%91%A3%E4%BA%8B%E6%9C%83%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：長桌盡頭留著一張空椅，桌牌刻著你的姓氏。
 Victoria：「有錢不代表有資格管理這家公司。」
@@ -42,7 +42,7 @@ Julian：「那就讓她親自告訴我，她想要什麼。」
 
 # SCENE｜曼哈頓頂樓公寓
 ⟦BG|bg_c01s03|%E6%9B%BC%E5%93%88%E9%A0%93%E9%A0%82%E6%A8%93%E5%85%AC%E5%AF%93⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：落地窗外整座城市亮起，桌上卻擺著一台破舊的錄音機。
 Dante：「這是你父親留下的。我沒有聽過裡面的內容。」
@@ -73,7 +73,7 @@ Adrian：「我知道部分內情。你可以問我，也可以自己查。」
 
 # SCENE｜私人銀行貴賓室
 ⟦BG|bg_c02s01|%E7%A7%81%E4%BA%BA%E9%8A%80%E8%A1%8C%E8%B2%B4%E8%B3%93%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_01_a⟧
 旁白：先前的安排仍然有效：由律師啟動資產交接，招聘主管的處置另行決定。
@@ -92,7 +92,7 @@ Robert：「還有一項舊帳：有人替一個家庭支付過十多年的房�
 
 # SCENE｜精品店私人試衣間
 ⟦BG|bg_c02s02|%E7%B2%BE%E5%93%81%E5%BA%97%E7%A7%81%E4%BA%BA%E8%A9%A6%E8%A1%A3%E9%96%93⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：衣架上掛著整季新品，店員把購物帳單留白。
 Eleanor：「喜歡才買，不必為了證明什麼把店搬空。」
@@ -102,7 +102,7 @@ Eleanor：「你也可以一件都不買。這裡的規矩，從來不該替你�
 
 # SCENE｜莊園書房
 ⟦BG|bg_c02s03|%E8%8E%8A%E5%9C%92%E6%9B%B8%E6%88%BF⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert帶來匿名援助的原始帳簿，紙張邊緣已有磨損。
 Robert：「最早的紀錄在你成年之前，款項都交給家人或房東。」
@@ -138,7 +138,7 @@ Robert：「要追查付款人，需要你授權獨立核對。」
 
 # SCENE｜街角早餐店
 ⟦BG|bg_c03s01|%E8%A1%97%E8%A7%92%E6%97%A9%E9%A4%90%E5%BA%97⟧
-⟦TIME|08:30⟧
+⟦TIME|08%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_02_a⟧
 旁白：先前的安排仍然有效：會計師開始核對匯款來源。
@@ -157,7 +157,7 @@ Julian：「會議改期。這跟你是否答應我的提案無關。」
 
 # SCENE｜集團談判室
 ⟦BG|bg_c03s02|%E9%9B%86%E5%9C%98%E8%AB%87%E5%88%A4%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：桌上並排放著一枚硬幣和一份收購案。
 Julian：「一美元買的是負債累累的子公司，並由我承接債務，不是買你。」
@@ -173,7 +173,7 @@ Julian：「別因為我陪你吃早餐就給我好條件。我希望你贏得�
 
 # SCENE｜私人俱樂部露台
 ⟦BG|bg_c03s03|%E7%A7%81%E4%BA%BA%E4%BF%B1%E6%A8%82%E9%83%A8%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：夕陽照在Julian摘下的腕錶上，他把一封餐廳邀請函放在收購案之外。
 Julian：「我對這筆生意有野心，對你有好奇心。它們不是同一件事。」
@@ -203,7 +203,7 @@ Julian：「如果你要查我的過去，我不會阻止。」
 
 # SCENE｜獨立畫廊
 ⟦BG|bg_c04s01|%E7%8D%A8%E7%AB%8B%E7%95%AB%E5%BB%8A⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_03_a⟧
 旁白：先前的安排仍然有效：邀約依玩家偏好安排，商業條款維持獨立。
@@ -222,7 +222,7 @@ Noah看向你：「如果你真的喜歡它，一美元。但你也可以說不�
 
 # SCENE｜畫廊工作室
 ⟦BG|bg_c04s02|%E7%95%AB%E5%BB%8A%E5%B7%A5%E4%BD%9C%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：半乾的畫布旁放著工廠關閉當年的報紙。
 Noah：「我母親在那家工廠工作，關門之後再也沒找到穩定工作。」
@@ -232,7 +232,7 @@ Noah：「我不會把父輩的錯算到你頭上，但也不會為了你忘記�
 
 # SCENE｜畫廊後室
 ⟦BG|bg_c04s03|%E7%95%AB%E5%BB%8A%E5%BE%8C%E5%AE%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya把展覽登記冊放在桌上，畫框背後露出一枚舊標記。
 Noah：「那是工人互助會的標誌，我母親曾經參與。」
@@ -268,7 +268,7 @@ Noah：「我們先談畫，還是談那段歷史？都可以。」
 
 # SCENE｜莊園更衣室
 ⟦BG|bg_c05s01|%E8%8E%8A%E5%9C%92%E6%9B%B4%E8%A1%A3%E5%AE%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_04_a⟧
 旁白：先前的安排仍然有效：作品保留雙方同意的交易條件與出處。
@@ -287,7 +287,7 @@ Eleanor：「今晚最重要的不是誰站在你身邊，是你想站在哪裡�
 
 # SCENE｜慈善舞會大廳
 ⟦BG|bg_c05s02|%E6%85%88%E5%96%84%E8%88%9E%E6%9C%83%E5%A4%A7%E5%BB%B3⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：吊燈下，Julian伸出手，Adrian則安靜地留在一旁。
 Julian：「一支舞的時間，我保證不談股票。」
@@ -299,7 +299,7 @@ Noah：「後院有露天畫展。想看畫的人不用跳舞。」
 
 # SCENE｜舞會捐助展示區
 ⟦BG|bg_c05s03|%E8%88%9E%E6%9C%83%E6%8D%90%E5%8A%A9%E5%B1%95%E7%A4%BA%E5%8D%80⟧
-⟦TIME|21:30⟧
+⟦TIME|21%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：一份捐助名冊掛在展牆上，Dante忽然認出其中一個姓名。
 Maya：「這個基金最初的受助者大多是工廠員工。」
@@ -329,7 +329,7 @@ Dante：「我母親也曾經拿過這個基金的補助。」
 
 # SCENE｜莊園庭院
 ⟦BG|bg_c06s01|%E8%8E%8A%E5%9C%92%E5%BA%AD%E9%99%A2⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_05_a⟧
 旁白：先前的安排仍然有效：只有實際接受的邀請生效，其他邀請保留禮貌距離。
@@ -348,7 +348,7 @@ Dante：「我接這份工作有私人原因，但你不欠我任何東西。」
 
 # SCENE｜互助會舊辦公室
 ⟦BG|bg_c06s02|%E4%BA%92%E5%8A%A9%E6%9C%83%E8%88%8A%E8%BE%A6%E5%85%AC%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：牆上貼著工人名單，文件櫃裡留著歷年的援助收據。
 Maya：「這些是公開捐助紀錄，私人資訊需要另外取得同意。」
@@ -358,7 +358,7 @@ Dante：「我能證明她幫助過我家，但我不知道她跟財團之間發
 
 # SCENE｜莊園車庫
 ⟦BG|bg_c06s03|%E8%8E%8A%E5%9C%92%E8%BB%8A%E5%BA%AB⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Dante把車鑰匙放到架上，取出一張保存多年的合影。
 Dante：「當時有個律師負責調查工廠。我記得他的姓氏。」
@@ -388,7 +388,7 @@ Dante：「如果你想要別人接手這部分調查，我也會接受。」
 
 # SCENE｜公寓早餐區
 ⟦BG|bg_c07s01|%E5%85%AC%E5%AF%93%E6%97%A9%E9%A4%90%E5%8D%80⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_06_a⟧
 旁白：先前的安排仍然有效：他可分享親身經歷，保留尚未知悉的內容。
@@ -407,7 +407,7 @@ Adrian：「當時我只知道受助家庭的基本資料。」
 
 # SCENE｜律師事務所檔案室
 ⟦BG|bg_c07s02|%E5%BE%8B%E5%B8%AB%E4%BA%8B%E5%8B%99%E6%89%80%E6%AA%94%E6%A1%88%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：文件盒依年度排列，從你成年之前到最近一年。
 Adrian：「援助來自信託，也有幾筆是我先行墊付。」
@@ -417,7 +417,7 @@ Adrian：「我接受過你父親的保密委託。那不代表我有權介入�
 
 # SCENE｜公寓落地窗前
 ⟦BG|bg_c07s03|%E5%85%AC%E5%AF%93%E8%90%BD%E5%9C%B0%E7%AA%97%E5%89%8D⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian站在窗前，袖口的金屬扣反射城市燈光。
 Adrian：「如果你只希望我做好律師的工作，我會遵守。」
@@ -447,7 +447,7 @@ Adrian：「你可以先知道真相，再決定要不要讓我留在這裡。�
 
 # SCENE｜私人博物館宴會廳
 ⟦BG|bg_c08s01|%E7%A7%81%E4%BA%BA%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%AE%B4%E6%9C%83%E5%BB%B3⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_07_a⟧
 旁白：先前的安排仍然有效：他得以坦白自己的有限知情與援助責任。
@@ -466,7 +466,7 @@ Noah：「有些人平常根本不需要面具。」
 
 # SCENE｜博物館側廊
 ⟦BG|bg_c08s02|%E5%8D%9A%E7%89%A9%E9%A4%A8%E5%81%B4%E5%BB%8A⟧
-⟦TIME|20:40⟧
+⟦TIME|20%3A40⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：側廊的燈光昏暗，Adrian手裡握著一份密封資料。
 Victoria：「你當初接下委託，不就是為了阻止那筆繼承？」
@@ -477,7 +477,7 @@ Adrian：「我已經終止那份委託。不要再拿它作為籌碼。」
 
 # SCENE｜博物館休息室
 ⟦BG|bg_c08s03|%E5%8D%9A%E7%89%A9%E9%A4%A8%E4%BC%91%E6%81%AF%E5%AE%A4⟧
-⟦TIME|21:15⟧
+⟦TIME|21%3A15⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya將可合法取得的會議議程放在桌面。
 Maya：「密會不能單獨證明有罪，但這裡有必要核對的時間點。」
@@ -513,7 +513,7 @@ Adrian：「我應該先向你說明利益衝突。你有權要求我迴避。�
 
 # SCENE｜工廠舊址
 ⟦BG|bg_c09s01|%E5%B7%A5%E5%BB%A0%E8%88%8A%E5%9D%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_08_a⟧
 旁白：先前的安排仍然有效：相關人士須向獨立顧問說明。
@@ -532,7 +532,7 @@ Julian：「以前我只看報表。那是我的責任。」
 
 # SCENE｜重整聽證室
 ⟦BG|bg_c09s02|%E9%87%8D%E6%95%B4%E8%81%BD%E8%AD%89%E5%AE%A4⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian將一份補償計畫交給獨立審核員，而非交給你簽名。
 Julian：「我不會把這筆錢當作送你的禮物。」
@@ -548,7 +548,7 @@ Robert：「款項必須由受影響的人選擇是否接受。」
 
 # SCENE｜咖啡館靠窗座位
 ⟦BG|bg_c09s03|%E5%92%96%E5%95%A1%E9%A4%A8%E9%9D%A0%E7%AA%97%E5%BA%A7%E4%BD%8D⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian摘下腕錶，露出一圈深色錶痕。
 Julian：「我很擅長贏，但那不代表我從沒做錯過。」
@@ -578,7 +578,7 @@ Julian：「你可以不原諒我。這份文件仍然屬於調查的一部分�
 
 # SCENE｜舊公寓街區
 ⟦BG|bg_c10s01|%E8%88%8A%E5%85%AC%E5%AF%93%E8%A1%97%E5%8D%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_09_a⟧
 旁白：先前的安排仍然有效：補償方案交由外部機構核對。
@@ -597,7 +597,7 @@ Noah：「不管你今天戴什麼錶，這裡的咖啡都是三美元。」
 
 # SCENE｜街區公園
 ⟦BG|bg_c10s02|%E8%A1%97%E5%8D%80%E5%85%AC%E5%9C%92⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante把一包街邊麵包放在長椅上，沒有穿平時的制服。
 Dante：「今天沒有正式行程。如果你希望我離開，我就在別處等。」
@@ -607,7 +607,7 @@ Dante：「有時候，普通的一天才最難得。」
 
 # SCENE｜公寓客廳
 ⟦BG|bg_c10s03|%E5%85%AC%E5%AF%93%E5%AE%A2%E5%BB%B3⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Eleanor把一張舊鄰居留下的聯絡卡放到桌面。
 Eleanor：「他願意描述自己看見的事情，但不保證記得全部。」
@@ -637,7 +637,7 @@ Eleanor：「明天要休息，還是繼續查，都由你決定。」
 
 # SCENE｜集團資料室
 ⟦BG|bg_c11s01|%E9%9B%86%E5%9C%98%E8%B3%87%E6%96%99%E5%AE%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_10_a⟧
 旁白：先前的安排仍然有效：陪同者僅依玩家邀請加入，資產不受影響。
@@ -656,7 +656,7 @@ Robert：「收款者是Adrian的事務所。」
 
 # SCENE｜律師事務所會議室
 ⟦BG|bg_c11s02|%E5%BE%8B%E5%B8%AB%E4%BA%8B%E5%8B%99%E6%89%80%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian將自己的利益衝突聲明攤開。
 Adrian：「我接受過那份委託，後來發現證據不支持他們的要求。」
@@ -666,7 +666,7 @@ Adrian：「終止它是我應該做的事，不是你必須原諒我的理由�
 
 # SCENE｜公寓書房
 ⟦BG|bg_c11s03|%E5%85%AC%E5%AF%93%E6%9B%B8%E6%88%BF⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Eleanor把會議摘要交給你，Adrian站在門外而非直接進入。
 Adrian：「如果你希望我走，我會把資料完整交接。」
@@ -696,7 +696,7 @@ Eleanor：「你不必今晚就決定以後要相信誰。」
 
 # SCENE｜集團接待室
 ⟦BG|bg_c12s01|%E9%9B%86%E5%9C%98%E6%8E%A5%E5%BE%85%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_11_a⟧
 旁白：先前的安排仍然有效：獨立律師接手，Adrian保留證人身分。
@@ -716,7 +716,7 @@ Robert：「文件要獨立鑑定，誰都不能僅憑一張紙宣布結果。�
 
 # SCENE｜私人調解室
 ⟦BG|bg_c12s02|%E7%A7%81%E4%BA%BA%E8%AA%BF%E8%A7%A3%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Morgan將一張她母親留下的信紙攤開。
 Morgan：「我不是來搶你的生活。我只是厭倦被人當成不存在。」
@@ -726,7 +726,7 @@ Morgan：「我不是來搶你的生活。我只是厭倦被人當成不存在�
 
 # SCENE｜莊園圖書室
 ⟦BG|bg_c12s03|%E8%8E%8A%E5%9C%92%E5%9C%96%E6%9B%B8%E5%AE%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：桌上擺著兩份不同的信封，封口日期相隔多年。
 Eleanor：「你父親知道有人可能會來找你。」
@@ -756,7 +756,7 @@ Robert：「但我們需要分開查證，不能因為它是遺物就當作全�
 
 # SCENE｜莊園圖書室
 ⟦BG|bg_c13s01|%E8%8E%8A%E5%9C%92%E5%9C%96%E6%9B%B8%E5%AE%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_12_a⟧
 旁白：先前的安排仍然有效：主張交由中立程序審理，不凍結已依法交接的無爭議資產。
@@ -776,7 +776,7 @@ Robert：「他承認批准過重整，也留下補救紀錄。」
 
 # SCENE｜工廠互助會
 ⟦BG|bg_c13s02|%E5%B7%A5%E5%BB%A0%E4%BA%92%E5%8A%A9%E6%9C%83⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Noah把父親信件的影本放在母親昔日工作的照片旁。
 Noah：「有些人一輩子都沒等到這句道歉。」
@@ -786,7 +786,7 @@ Noah：「你可以有自己的立場。我也有權保留我的感受。」
 
 # SCENE｜集團合規室
 ⟦BG|bg_c13s03|%E9%9B%86%E5%9C%98%E5%90%88%E8%A6%8F%E5%AE%A4⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert將歷年董事投票紀錄放在桌面。
 Victoria：「如果你要公開，我希望所有人的決議一起接受審查。」
@@ -816,7 +816,7 @@ Robert：「你的決定只關於你能控制的資產與治理權。」
 
 # SCENE｜集團會議室
 ⟦BG|bg_c14s01|%E9%9B%86%E5%9C%98%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_13_a⟧
 旁白：先前的安排仍然有效：資料交由獨立機構保存，補償須另行審核。
@@ -835,7 +835,7 @@ Robert：「保留、委託、出售，都需要正式程序。」
 
 # SCENE｜莊園花房
 ⟦BG|bg_c14s02|%E8%8E%8A%E5%9C%92%E8%8A%B1%E6%88%BF⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Noah把一幅未完成的畫靠在窗邊，Dante正替花房換上一盞壞掉的燈。
 Noah：「如果明天你決定什麼都不做，今天也值得好好過。」
@@ -845,7 +845,7 @@ Dante：「你可以把行程交給別人，也可以把一天留給自己。」
 
 # SCENE｜公寓書房
 ⟦BG|bg_c14s03|%E5%85%AC%E5%AF%93%E6%9B%B8%E6%88%BF⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：四張私人邀請卡來自不同的人，沒有任何一張附帶商業條件。
 Eleanor：「這些都是邀約，不是需要完成的任務。」
@@ -875,7 +875,7 @@ Eleanor：「你現在有能力選擇什麼值得占用你的時間。」
 
 # SCENE｜集團頂樓
 ⟦BG|bg_c15s01|%E9%9B%86%E5%9C%98%E9%A0%82%E6%A8%93⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_14_a⟧
 旁白：先前的安排仍然有效：新治理制度進入準備階段，私人關係獨立決定。
@@ -894,7 +894,7 @@ Victoria：「我們可以繼續合作，也可以依正式程序重新安排。
 
 # SCENE｜莊園露台
 ⟦BG|bg_c15s02|%E8%8E%8A%E5%9C%92%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：露台上擺著飲品，遠處的車道通往城市。
 Dante：「如果你想旅行，我可以協助安排安全計畫。如果想獨自出發，也可以。」
@@ -904,7 +904,7 @@ Eleanor：「你喜歡的人可以來，但沒有人需要因為劇情而留在�
 
 # SCENE｜公寓落地窗前
 ⟦BG|bg_c15s03|%E5%85%AC%E5%AF%93%E8%90%BD%E5%9C%B0%E7%AA%97%E5%89%8D⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：城市燈光一盞盞亮起，桌上仍有一枚舊吊墜。
 Eleanor：「這是你的人生，不是你父親留下的第二份遺囑。」

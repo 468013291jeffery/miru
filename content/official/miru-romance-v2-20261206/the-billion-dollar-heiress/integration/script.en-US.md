@@ -14,7 +14,7 @@
 
 # SCENE｜Corporate recruitment lobby
 ⟦BG|bg_c01s01|Corporate%20recruitment%20lobby⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：The manager who turned you down yesterday is still at the same desk. Your résumé is right there.
 Manager：Sorry, the position's been filled.
@@ -25,7 +25,7 @@ Adrian：You're in charge of your schedule today. You don't owe anyone an explan
 
 # SCENE｜Boardroom
 ⟦BG|bg_c01s02|Boardroom⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：An empty chair waits at the head of the table. Your surname is engraved on its nameplate.
 Victoria：Having money doesn't qualify you to run a company.
@@ -42,7 +42,7 @@ Julian：Then let her tell me what she wants.
 
 # SCENE｜Manhattan penthouse
 ⟦BG|bg_c01s03|Manhattan%20penthouse⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：The city lights up beyond the floor-to-ceiling windows. An old tape recorder sits on the desk.
 Dante：Your father left this. I haven't listened to it.
@@ -73,7 +73,7 @@ Adrian：I know part of the story. You can ask me, or you can find out for yours
 
 # SCENE｜Private bank lounge
 ⟦BG|bg_c02s01|Private%20bank%20lounge⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_01_a⟧
 旁白：The previous arrangement still stands: The attorney begins the transfer process; any employment decisions remain separate.
@@ -92,7 +92,7 @@ Robert：There's also an older ledger. Someone paid a family's rent for more tha
 
 # SCENE｜Private fitting room
 ⟦BG|bg_c02s02|Private%20fitting%20room⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：An entire season's collection hangs on the racks; the sales associate leaves the order form blank.
 Eleanor：Buy what you love. You don't have to buy the whole store to prove a point.
@@ -102,7 +102,7 @@ Eleanor：Or buy nothing. The price tag doesn't get to decide your taste.
 
 # SCENE｜Estate study
 ⟦BG|bg_c02s03|Estate%20study⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert arrives with the original ledger of anonymous payments, its pages worn at the edges.
 Robert：The earliest payments predate your adulthood. They went to family members or landlords.
@@ -138,7 +138,7 @@ Robert：If you want to identify the payer, I'll arrange an independent audit wi
 
 # SCENE｜Corner breakfast diner
 ⟦BG|bg_c03s01|Corner%20breakfast%20diner⟧
-⟦TIME|08:30⟧
+⟦TIME|08%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_02_a⟧
 旁白：The previous arrangement still stands: The accountant begins tracing the transfers.
@@ -157,7 +157,7 @@ Julian：Reschedule it. And that has nothing to do with whether you take my offe
 
 # SCENE｜Corporate negotiation room
 ⟦BG|bg_c03s02|Corporate%20negotiation%20room⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：A dollar coin rests beside an acquisition proposal.
 Julian：The dollar buys a failing subsidiary, and I take on its debts. It doesn't buy you.
@@ -173,7 +173,7 @@ Julian：Don't give me better terms because I bought breakfast. I want you to wi
 
 # SCENE｜Private club terrace
 ⟦BG|bg_c03s03|Private%20club%20terrace⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：The sunset catches Julian's watch as he sets a dinner invitation apart from the acquisition papers.
 Julian：I'm ambitious about the deal. I'm curious about you. Those are two different things.
@@ -203,7 +203,7 @@ Julian：If you want to look into my past, I won't stop you.
 
 # SCENE｜Independent gallery
 ⟦BG|bg_c04s01|Independent%20gallery⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_03_a⟧
 旁白：The previous arrangement still stands: The date is arranged according to your wishes; business terms stay separate.
@@ -222,7 +222,7 @@ Noah：If you genuinely like it, it's yours for a dollar. But you're free to say
 
 # SCENE｜Gallery studio
 ⟦BG|bg_c04s02|Gallery%20studio⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Beside a half-dry canvas lies a newspaper from the year the factory closed.
 Noah：My mother worked there. She never found steady work again after it shut down.
@@ -232,7 +232,7 @@ Noah：I won't blame you for your father's mistakes. But I won't pretend they ne
 
 # SCENE｜Gallery back room
 ⟦BG|bg_c04s03|Gallery%20back%20room⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya sets the exhibition register on the table. An old emblem is visible behind the frame.
 Noah：That's the workers' mutual aid society. My mother belonged to it.
@@ -268,7 +268,7 @@ Noah：Would you rather talk about the painting or the past? Either is fine.
 
 # SCENE｜Estate dressing room
 ⟦BG|bg_c05s01|Estate%20dressing%20room⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_04_a⟧
 旁白：The previous arrangement still stands: The agreed price and provenance are recorded.
@@ -287,7 +287,7 @@ Eleanor：Tonight isn't about who stands beside you. It's about where you want t
 
 # SCENE｜Charity ballroom
 ⟦BG|bg_c05s02|Charity%20ballroom⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：Beneath the chandelier, Julian offers his hand. Adrian waits quietly nearby.
 Julian：One dance. I promise not to mention stocks.
@@ -299,7 +299,7 @@ Noah：There's an outdoor exhibition in the courtyard. No dancing required.
 
 # SCENE｜Gala donor exhibition
 ⟦BG|bg_c05s03|Gala%20donor%20exhibition⟧
-⟦TIME|21:30⟧
+⟦TIME|21%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante recognizes a name on the donor wall.
 Maya：Most of the original beneficiaries worked at the factory.
@@ -329,7 +329,7 @@ Dante：My mother received help from this fund, too.
 
 # SCENE｜Estate courtyard
 ⟦BG|bg_c06s01|Estate%20courtyard⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_05_a⟧
 旁白：The previous arrangement still stands: Only the invitation you accept takes effect; the others respect your choice.
@@ -348,7 +348,7 @@ Dante：I took this job for personal reasons. You don't owe me anything.
 
 # SCENE｜Mutual aid society office
 ⟦BG|bg_c06s02|Mutual%20aid%20society%20office⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Lists of workers cover the walls; old aid receipts remain in the filing cabinet.
 Maya：These donation records are public. Private information requires separate permission.
@@ -358,7 +358,7 @@ Dante：I can prove she helped my family. I don't know what happened between her
 
 # SCENE｜Estate garage
 ⟦BG|bg_c06s03|Estate%20garage⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Dante puts the keys away and produces a photograph he's kept for years.
 Dante：A lawyer was investigating the factory back then. I remember his surname.
@@ -388,7 +388,7 @@ Dante：If you'd rather someone else handle this part of the investigation, I'll
 
 # SCENE｜Penthouse breakfast area
 ⟦BG|bg_c07s01|Penthouse%20breakfast%20area⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_06_a⟧
 旁白：The previous arrangement still stands: He may share his firsthand experiences without claiming knowledge he lacks.
@@ -407,7 +407,7 @@ Adrian：Back then, all I knew were the family's basic details.
 
 # SCENE｜Law firm archive
 ⟦BG|bg_c07s02|Law%20firm%20archive⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Document boxes are arranged by year, from before you were an adult to last year.
 Adrian：The support came from a trust. I covered a few payments myself before reimbursement.
@@ -417,7 +417,7 @@ Adrian：I accepted a confidential assignment from your father. That doesn't giv
 
 # SCENE｜Penthouse windows
 ⟦BG|bg_c07s03|Penthouse%20windows⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian stands by the window, his cuff links reflecting the city lights.
 Adrian：If you only want me to be your lawyer, I'll respect that.
@@ -447,7 +447,7 @@ Adrian：You can learn the truth before deciding whether you want me here.
 
 # SCENE｜Private museum ballroom
 ⟦BG|bg_c08s01|Private%20museum%20ballroom⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_07_a⟧
 旁白：The previous arrangement still stands: He may disclose his limited knowledge and his role in the aid.
@@ -466,7 +466,7 @@ Noah：Some of them don't usually need one.
 
 # SCENE｜Museum side corridor
 ⟦BG|bg_c08s02|Museum%20side%20corridor⟧
-⟦TIME|20:40⟧
+⟦TIME|20%3A40⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：In the dim corridor, Adrian holds a sealed file.
 Victoria：Didn't you take the original assignment to stop the inheritance?
@@ -477,7 +477,7 @@ Adrian：I terminated that engagement. Stop trying to use it as leverage.
 
 # SCENE｜Museum lounge
 ⟦BG|bg_c08s03|Museum%20lounge⟧
-⟦TIME|21:15⟧
+⟦TIME|21%3A15⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya sets a lawfully obtained meeting agenda on the table.
 Maya：A private meeting doesn't prove wrongdoing. But these dates need checking.
@@ -513,7 +513,7 @@ Adrian：I should have explained the conflict first. You have the right to ask m
 
 # SCENE｜Former factory site
 ⟦BG|bg_c09s01|Former%20factory%20site⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_08_a⟧
 旁白：The previous arrangement still stands: Those involved must explain themselves to independent advisers.
@@ -532,7 +532,7 @@ Julian：Back then I only looked at spreadsheets. That's on me.
 
 # SCENE｜Restructuring hearing room
 ⟦BG|bg_c09s02|Restructuring%20hearing%20room⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian hands a restitution plan to an independent reviewer, not to you for signature.
 Julian：I'm not calling this money a gift to you.
@@ -548,7 +548,7 @@ Robert：The affected people must decide whether to accept it.
 
 # SCENE｜Café window seat
 ⟦BG|bg_c09s03|Caf%C3%A9%20window%20seat⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian removes his watch, revealing a dark mark around his wrist.
 Julian：I'm good at winning. That doesn't mean I've never been wrong.
@@ -578,7 +578,7 @@ Julian：You don't have to forgive me. This document still belongs in the invest
 
 # SCENE｜Old apartment neighborhood
 ⟦BG|bg_c10s01|Old%20apartment%20neighborhood⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_09_a⟧
 旁白：The previous arrangement still stands: The proposal is reviewed by an outside organization.
@@ -597,7 +597,7 @@ Neighbor：Your father? I saw a man come looking for your mother once.
 
 # SCENE｜Neighborhood park
 ⟦BG|bg_c10s02|Neighborhood%20park⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante sets a bag of bakery bread on a bench. He's not wearing his usual uniform.
 Dante：No formal schedule today. If you'd prefer me to leave, I'll wait elsewhere.
@@ -607,7 +607,7 @@ Dante：Sometimes a perfectly ordinary day is the hardest thing to come by.
 
 # SCENE｜Penthouse living room
 ⟦BG|bg_c10s03|Penthouse%20living%20room⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Eleanor leaves the former neighbor's contact card on the table.
 Eleanor：He's willing to describe what he saw, though he may not remember everything.
@@ -637,7 +637,7 @@ Eleanor：Rest tomorrow or keep investigating. It's up to you.
 
 # SCENE｜Corporate records room
 ⟦BG|bg_c11s01|Corporate%20records%20room⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_10_a⟧
 旁白：The previous arrangement still stands: Companions join only by invitation; your assets are unchanged.
@@ -656,7 +656,7 @@ Robert：Adrian's firm received the payment.
 
 # SCENE｜Law firm meeting room
 ⟦BG|bg_c11s02|Law%20firm%20meeting%20room⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian lays out his conflict-of-interest disclosure.
 Adrian：I took that assignment. Then I found the evidence didn't support what they wanted.
@@ -666,7 +666,7 @@ Independent attorney：Whether he continues to represent you is entirely your de
 
 # SCENE｜Penthouse study
 ⟦BG|bg_c11s03|Penthouse%20study⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Eleanor brings the meeting summary. Adrian waits outside the door instead of walking in.
 Adrian：If you want me gone, I'll hand everything over properly.
@@ -696,7 +696,7 @@ Eleanor：You don't have to decide tonight who you'll trust for the rest of your
 
 # SCENE｜Corporate reception room
 ⟦BG|bg_c12s01|Corporate%20reception%20room⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_11_a⟧
 旁白：The previous arrangement still stands: An independent attorney takes over; Adrian remains available as a witness.
@@ -716,7 +716,7 @@ Robert：The documents require independent verification. Nobody decides this fro
 
 # SCENE｜Private mediation room
 ⟦BG|bg_c12s02|Private%20mediation%20room⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Morgan unfolds a letter her mother left behind.
 Morgan：I'm not here to steal your life. I'm tired of being treated as if I don't exist.
@@ -726,7 +726,7 @@ Independent attorney：Biological relationships, beneficiary status and the vali
 
 # SCENE｜Estate library
 ⟦BG|bg_c12s03|Estate%20library⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Two envelopes lie on the table, sealed years apart.
 Eleanor：Your father knew someone might come looking for you.
@@ -756,7 +756,7 @@ Robert：We need to verify each document separately. A family heirloom isn't pro
 
 # SCENE｜Estate library
 ⟦BG|bg_c13s01|Estate%20library⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_12_a⟧
 旁白：The previous arrangement still stands: The claim goes through neutral proceedings without freezing lawfully transferred, undisputed assets.
@@ -776,7 +776,7 @@ Robert：He admits approving the restructuring and left records of remedial effo
 
 # SCENE｜Factory mutual aid society
 ⟦BG|bg_c13s02|Factory%20mutual%20aid%20society⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Noah places a copy of your father's letter beside a photograph of his mother's workplace.
 Noah：Some people spent their entire lives waiting for that apology.
@@ -786,7 +786,7 @@ Noah：You can have your own position. I'm entitled to my feelings, too.
 
 # SCENE｜Corporate compliance office
 ⟦BG|bg_c13s03|Corporate%20compliance%20office⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert sets years of board voting records on the table.
 Victoria：If you make this public, I expect every director's decision to be reviewed.
@@ -816,7 +816,7 @@ Robert：Your decision concerns the assets and governance rights you actually co
 
 # SCENE｜Corporate meeting room
 ⟦BG|bg_c14s01|Corporate%20meeting%20room⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_13_a⟧
 旁白：The previous arrangement still stands: An independent body preserves evidence; restitution is reviewed separately.
@@ -835,7 +835,7 @@ Robert：Retaining control, delegating or selling all require formal processes.
 
 # SCENE｜Estate greenhouse
 ⟦BG|bg_c14s02|Estate%20greenhouse⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Noah leans an unfinished painting against the window. Dante replaces a broken light.
 Noah：Even if you do nothing tomorrow, today is still worth living.
@@ -845,7 +845,7 @@ Dante：You can delegate the schedule. Or keep a whole day for yourself.
 
 # SCENE｜Penthouse study
 ⟦BG|bg_c14s03|Penthouse%20study⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Four private invitations from different people sit on the desk. None carries business conditions.
 Eleanor：These are invitations, not assignments you have to complete.
@@ -875,7 +875,7 @@ Eleanor：You can finally decide what's worth your time.
 
 # SCENE｜Corporate executive floor
 ⟦BG|bg_c15s01|Corporate%20executive%20floor⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_14_a⟧
 旁白：The previous arrangement still stands: New governance arrangements begin; personal relationships remain independent.
@@ -894,7 +894,7 @@ Victoria：We can keep working together or formally make other arrangements.
 
 # SCENE｜Estate terrace
 ⟦BG|bg_c15s02|Estate%20terrace⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Drinks wait on the terrace, and the driveway leads toward the city.
 Dante：If you'd like to travel, I can help plan security. You're also free to go alone.
@@ -904,7 +904,7 @@ Eleanor：People you like are welcome here. Nobody has to stay because of the st
 
 # SCENE｜Penthouse windows
 ⟦BG|bg_c15s03|Penthouse%20windows⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：The city lights come on, one by one. Your old pendant is still on the table.
 Eleanor：This is your life, not a second will your father left behind.

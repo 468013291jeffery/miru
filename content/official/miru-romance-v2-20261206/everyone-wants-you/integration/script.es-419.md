@@ -15,7 +15,7 @@
 
 # SCENE｜Sala de la villa en la isla
 ⟦BG|bg_c01s01|Sala%20de%20la%20villa%20en%20la%20isla⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Las presentaciones se transmiten en vivo. Damien levanta la vista y su sonrisa desaparece.
 Damien：Apaguen las cámaras. Si hubiera sabido que ella venía, jamás habría firmado.
@@ -26,7 +26,7 @@ Alexander：Primero pregúntale si quiere estar en el mismo programa que tú.
 
 # SCENE｜Terraza de la villa
 ⟦BG|bg_c01s02|Terraza%20de%20la%20villa⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo deja una bebida fría en la mesa. Oliver mueve una silla vacía a la sombra.
 Leo：¿Te gustaría salir mañana con alguien que todavía no te ha decepcionado?
@@ -36,7 +36,7 @@ Alexander：Dejen que acomode sus cosas. La competencia puede esperar.
 
 # SCENE｜Estudio en vivo
 ⟦BG|bg_c01s03|Estudio%20en%20vivo⟧
-⟦TIME|23:00⟧
+⟦TIME|23%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：El presentador abre los votos especiales grabados con anterioridad: si pudieras llevarte a alguien lejos de las cámaras, ¿a quién elegirías?
 Morgan：Cinco tarjetas, y todas tienen el mismo nombre.
@@ -72,7 +72,7 @@ Morgan：Cinco tarjetas, y todas tienen el mismo nombre.
 
 # SCENE｜Cocina de la villa
 ⟦BG|bg_c02s01|Cocina%20de%20la%20villa⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_01_a⟧
 旁白：El acuerdo anterior sigue vigente: La producción debe aclarar el proceso de selección y las condiciones de salida.
@@ -91,7 +91,7 @@ Chloe：Quiero una foto de esto. Es más real que la edición de ayer.
 
 # SCENE｜Mesa junto a la piscina
 ⟦BG|bg_c02s02|Mesa%20junto%20a%20la%20piscina⟧
-⟦TIME|10:30⟧
+⟦TIME|10%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Alexander deja el desayuno cerrado en la mesa común sin ponerle ningún nombre.
 Natalie：Quieren que nos peleemos por alguien. Yo prefiero comer primero.
@@ -101,7 +101,7 @@ Alexander：Yo también. Una conexión real no depende del cronómetro del prese
 
 # SCENE｜Sala común
 ⟦BG|bg_c02s03|Sala%20com%C3%BAn⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe recoge la tarjeta y se la lleva al presentador.
 Morgan：Es una indicación para el equipo, no una obligación de los participantes.
@@ -131,7 +131,7 @@ Chloe：Entonces, ¿por qué aparecen nuestros nombres?
 
 # SCENE｜Zona de desafíos de la playa
 ⟦BG|bg_c03s01|Zona%20de%20desaf%C3%ADos%20de%20la%20playa⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_02_a⟧
 旁白：El acuerdo anterior sigue vigente: El participante podrá convivir contigo según la interacción real.
@@ -150,7 +150,7 @@ Morgan：Si no participan, no perderán su lugar en el programa.
 
 # SCENE｜Puesto de suministros
 ⟦BG|bg_c03s02|Puesto%20de%20suministros⟧
-⟦TIME|15:30⟧
+⟦TIME|15%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Al equipo de Leo le falta una bandera. Chloe señala las dunas.
 Leo：Si voy a buscarla ahora, otro equipo podría ganar.
@@ -167,7 +167,7 @@ Leo：Prefiero perder contra un rival de verdad.
 
 # SCENE｜Podio de la isla
 ⟦BG|bg_c03s03|Podio%20de%20la%20isla⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：El presentador anuncia los resultados y muestra una tarjeta de premio especial.
 Morgan：El ganador puede invitar a alguien a una cita privada. La otra persona puede negarse.
@@ -197,7 +197,7 @@ Natalie：El premio no es una persona, sino la posibilidad de invitarla.
 
 # SCENE｜Tablero de horarios
 ⟦BG|bg_c04s01|Tablero%20de%20horarios⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_03_a⟧
 旁白：El acuerdo anterior sigue vigente: El resultado depende de su desempeño real.
@@ -216,7 +216,7 @@ Alexander：Seguro. Pero ella decide si acepta mi invitación.
 
 # SCENE｜Terraza privada frente al mar
 ⟦BG|bg_c04s02|Terraza%20privada%20frente%20al%20mar⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Solo hay té, brisa marina y dos sillas. No hay cámaras públicas.
 Alexander：No voy a pedirte que conviertas una conversación privada en contenido.
@@ -227,7 +227,7 @@ Alexander：Si no quieres hablar de romance, cuéntame qué quieres hacer de ver
 
 # SCENE｜Detrás del escenario
 ⟦BG|bg_c04s03|Detr%C3%A1s%20del%20escenario⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe trae un memorando de grabación que está autorizada a consultar.
 Chloe：Pide que algunos participantes pongan cara de celos en ciertas tomas.
@@ -257,7 +257,7 @@ Morgan：Son indicaciones de producción, no pruebas de sentimientos reales.
 
 # SCENE｜Zona de entrevistas
 ⟦BG|bg_c05s01|Zona%20de%20entrevistas⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_04_a⟧
 旁白：El acuerdo anterior sigue vigente: La cita se organiza con tu consentimiento; no establece una relación automáticamente.
@@ -277,7 +277,7 @@ Morgan：El interés no es autorización. Detengan la reproducción.
 
 # SCENE｜Pasillo lateral de la villa
 ⟦BG|bg_c05s02|Pasillo%20lateral%20de%20la%20villa⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien devuelve el micrófono y se detiene a unos pasos de ti.
 Damien：Esa relación no es una historia que pueda contar por ti.
@@ -287,7 +287,7 @@ Damien：Hay algo de aquella época que quisiera explicar. No tiene que ser fren
 
 # SCENE｜Sala de producción
 ⟦BG|bg_c05s03|Sala%20de%20producci%C3%B3n⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie abre el contrato en la cláusula de autorización de datos privados.
 Natalie：Si pueden publicar el pasado de cualquiera, todos tenemos un problema.
@@ -317,7 +317,7 @@ Vivian：Revisaremos las autorizaciones originales.
 
 # SCENE｜Banca junto al mar
 ⟦BG|bg_c06s01|Banca%20junto%20al%20mar⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_05_a⟧
 旁白：El acuerdo anterior sigue vigente: Solo se publica lo que autorices.
@@ -336,7 +336,7 @@ Damien：Ni siquiera te pregunté. Fue un error mío.
 
 # SCENE｜Biblioteca
 ⟦BG|bg_c06s02|Biblioteca⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver prepara el equipo para verificar el correo y deja los registros ante Damien.
 Damien：Lo que recibí fue un mensaje reenviado. No venía de ti.
@@ -352,7 +352,7 @@ Oliver：Podemos comprobar el origen y la fecha. Los sentimientos no se demuestr
 
 # SCENE｜Jardín de la villa
 ⟦BG|bg_c06s03|Jard%C3%ADn%20de%20la%20villa⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien devuelve la carta al sobre y deja una copia para comprobarla.
 Damien：Pensé que irme primero dolería menos. Solo conseguí hacerle daño a alguien más.
@@ -382,7 +382,7 @@ Damien：No tienes que perdonarme nunca. Respetaré lo que decidas.
 
 # SCENE｜Recepción de la villa
 ⟦BG|bg_c07s01|Recepci%C3%B3n%20de%20la%20villa⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_06_a⟧
 旁白：El acuerdo anterior sigue vigente: Puede contar lo que sabe sin presuponer reconciliación.
@@ -401,7 +401,7 @@ Alexander：Es una pieza de exhibición del patrocinador, no un regalo personal.
 
 # SCENE｜Sala de negocios de la isla
 ⟦BG|bg_c07s02|Sala%20de%20negocios%20de%20la%20isla⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie consulta información pública de los inversionistas.
 Natalie：¿Tu fondo tiene acciones del canal?
@@ -411,7 +411,7 @@ Alexander：Indirectamente. No participé en la selección antes de venir.
 
 # SCENE｜Terraza
 ⟦BG|bg_c07s03|Terraza⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Alexander deja la caja en la exhibición pública y solo trae un menú.
 Alexander：Sé que el dinero a veces dificulta decir que no.
@@ -441,7 +441,7 @@ Alexander：Quiero que rechazarme sea tan fácil como rechazar a cualquiera.
 
 # SCENE｜Zona de lectura
 ⟦BG|bg_c08s01|Zona%20de%20lectura⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_07_a⟧
 旁白：El acuerdo anterior sigue vigente: Alexander comparte información pública y verificable.
@@ -460,7 +460,7 @@ Oliver：Asistí a una lectura pública. Alguien hizo que recordara un detalle.
 
 # SCENE｜Rincón de lectura al aire libre
 ⟦BG|bg_c08s02|Rinc%C3%B3n%20de%20lectura%20al%20aire%20libre⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver separa el cartel del acto público de sus notas personales.
 Oliver：Recuerdo una pregunta que hiciste. Eso no significa que conozca tu vida.
@@ -470,7 +470,7 @@ Oliver：El personaje es ficticio. Si algo te incomoda, lo resolveré.
 
 # SCENE｜Mesa común
 ⟦BG|bg_c08s03|Mesa%20com%C3%BAn⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie compara la fecha de la convocatoria con la del cartel.
 Natalie：Así que solicitaste entrar poco después de aquella lectura.
@@ -500,7 +500,7 @@ Oliver：Sí. Quería conocer gente real, no terminar una novela.
 
 # SCENE｜Comedor en directo
 ⟦BG|bg_c09s01|Comedor%20en%20directo⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_08_a⟧
 旁白：El acuerdo anterior sigue vigente: Oliver explica el encuentro público y los límites de su creación.
@@ -519,7 +519,7 @@ Morgan：Corten la transmisión. Hay que verificar el documento.
 
 # SCENE｜Pasillo de los vestidores
 ⟦BG|bg_c09s02|Pasillo%20de%20los%20vestidores⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan se quita los accesorios de su vestuario y deja una copia del contrato en la banca.
 Ethan：Creía que actuar bien era conseguir que el público se lo creyera.
@@ -529,7 +529,7 @@ Ethan：Tienes derecho a dudar de mí y a no volver a salir conmigo.
 
 # SCENE｜Sala de revisión contractual
 ⟦BG|bg_c09s03|Sala%20de%20revisi%C3%B3n%20contractual⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan compara el contrato original con la captura de pantalla.
 Vivian：Algunas cláusulas comerciales no pueden emitirse, pero sí revisarse por un tercero.
@@ -566,7 +566,7 @@ Ethan：Que las revise. No voy a usar la confidencialidad para obligar a nadie a
 
 # SCENE｜Sala de las participantes
 ⟦BG|bg_c10s01|Sala%20de%20las%20participantes⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_09_a⟧
 旁白：El acuerdo anterior sigue vigente: Un representante neutral revisa el contrato respetando la privacidad.
@@ -585,7 +585,7 @@ Chloe：Podemos pedir juntas el material original.
 
 # SCENE｜Cocina común
 ⟦BG|bg_c10s02|Cocina%20com%C3%BAn⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Sienna deja fruta cortada en el centro de la mesa.
 Leo：Hoy no pareces tener ganas de dar entrevistas.
@@ -595,7 +595,7 @@ Sienna：Prefiero asegurarme de que no conviertan mis palabras en otra historia.
 
 # SCENE｜Exterior del archivo de edición
 ⟦BG|bg_c10s03|Exterior%20del%20archivo%20de%20edici%C3%B3n⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan recibe las solicitudes firmadas para revisar el material.
 Chloe：El código de tiempo de este original no coincide con lo que salió anoche.
@@ -625,7 +625,7 @@ Morgan：Guardaremos el original y verificaremos las autorizaciones.
 
 # SCENE｜Sala audiovisual
 ⟦BG|bg_c11s01|Sala%20audiovisual⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_10_a⟧
 旁白：El acuerdo anterior sigue vigente: Cada participante entrega información voluntariamente y conserva su privacidad.
@@ -644,7 +644,7 @@ Morgan：Nadie tiene que defenderse ante una cámara en este instante.
 
 # SCENE｜Terraza de descanso
 ⟦BG|bg_c11s02|Terraza%20de%20descanso⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Leo dobla el comunicado que le entrega el equipo.
 Leo：No voy a poner en tu boca palabras que no dijiste.
@@ -654,7 +654,7 @@ Alexander：Si quieres una corrección, podemos pedirla por la vía formal.
 
 # SCENE｜Sala de control
 ⟦BG|bg_c11s03|Sala%20de%20control⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：En la lista de avances aparece un video incompleto titulado Traición final.
 Vivian：Esto no tenía que publicarse hoy.
@@ -690,7 +690,7 @@ Morgan：El problema es que lo hicieron antes de que pasara nada.
 
 # SCENE｜Sala de reuniones de producción
 ⟦BG|bg_c12s01|Sala%20de%20reuniones%20de%20producci%C3%B3n⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_11_a⟧
 旁白：El acuerdo anterior sigue vigente: El contenido se corrige dentro de las autorizaciones de los involucrados.
@@ -715,7 +715,7 @@ Sienna：Quiero quedarme, pero no hacerme famosa humillando a alguien.
 
 # SCENE｜Zona de reunión junto al mar
 ⟦BG|bg_c12s02|Zona%20de%20reuni%C3%B3n%20junto%20al%20mar⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Los camarógrafos esperan un horario nuevo; cada participante decide si se suma.
 Leo：Si hoy no grabamos, me voy a nadar.
@@ -725,7 +725,7 @@ Alexander：Nadie debe ser obligado a unirse a una acción colectiva.
 
 # SCENE｜Recepción de producción
 ⟦BG|bg_c12s03|Recepci%C3%B3n%20de%20producci%C3%B3n⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan recibe un sobre con el logotipo del programa.
 Morgan：Puedes pedir que lo revise un representante independiente.
@@ -755,7 +755,7 @@ Ethan：Si contradice lo que les prometí a otros, no lo ejecutaré a ciegas.
 
 # SCENE｜Sala de revisión contractual
 ⟦BG|bg_c13s01|Sala%20de%20revisi%C3%B3n%20contractual⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_12_a⟧
 旁白：El acuerdo anterior sigue vigente: Se proponen condiciones de grabación voluntaria y privacidad.
@@ -775,7 +775,7 @@ Morgan：No es una indicación normal de actuación. La otra persona tiene derec
 
 # SCENE｜Jardín de la villa
 ⟦BG|bg_c13s02|Jard%C3%ADn%20de%20la%20villa⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan cuelga el vestuario y se queda con una camisa blanca común.
 Ethan：Puedo renunciar al pago y cancelar la misión formalmente.
@@ -785,7 +785,7 @@ Ethan：Pero no voy a usar eso como una razón para que tengas que quererme.
 
 # SCENE｜Sala común
 ⟦BG|bg_c13s03|Sala%20com%C3%BAn⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie revisa la partida del pago; Morgan registra su origen.
 Natalie：No salió del presupuesto normal de producción.
@@ -815,7 +815,7 @@ Morgan：Proviene de un acuerdo de inversión distinto.
 
 # SCENE｜Sala de revisión de inversiones
 ⟦BG|bg_c14s01|Sala%20de%20revisi%C3%B3n%20de%20inversiones⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_13_a⟧
 旁白：El acuerdo anterior sigue vigente: Se verifica el contenido y se conservan las pruebas.
@@ -834,7 +834,7 @@ Morgan：No se usará material privado sin permiso en la final.
 
 # SCENE｜Comedor de la isla
 ⟦BG|bg_c14s02|Comedor%20de%20la%20isla⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：El podio se sustituye por mesas de libre elección.
 Vivian：La actividad final ya no exigirá que nadie se empareje.
@@ -844,7 +844,7 @@ Chloe：Nosotras decidimos qué recuerdos conservar.
 
 # SCENE｜Playa al atardecer
 ⟦BG|bg_c14s03|Playa%20al%20atardecer⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Morgan pone una invitación en blanco sobre la mesa.
 Morgan：Mañana puedes declarar tus sentimientos o simplemente despedirte.
@@ -874,7 +874,7 @@ Oliver：Algunas relaciones no necesitan respuesta en plena transmisión.
 
 # SCENE｜Cena de despedida
 ⟦BG|bg_c15s01|Cena%20de%20despedida⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_14_a⟧
 旁白：El acuerdo anterior sigue vigente: Solo se usa el contenido que autorices expresamente.
@@ -894,7 +894,7 @@ Damien：Aunque sea una despedida, quiero hacerla bien esta vez.
 
 # SCENE｜Porche de la villa
 ⟦BG|bg_c15s02|Porche%20de%20la%20villa⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Los participantes preparan el equipaje sin una cuenta regresiva.
 Chloe：Podemos organizar nuestro próximo viaje por nuestra cuenta.
@@ -904,7 +904,7 @@ Sienna：Esta vez cada quien decide qué fotos guarda.
 
 # SCENE｜Muelle de la isla
 ⟦BG|bg_c15s03|Muelle%20de%20la%20isla⟧
-⟦TIME|22:00⟧
+⟦TIME|22%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Un barco espera para regresar a la ciudad. Morgan recoge las confirmaciones de viaje.
 Morgan：El programa terminó. No queda una pregunta romántica que debas responder.

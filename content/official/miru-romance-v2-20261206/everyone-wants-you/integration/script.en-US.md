@@ -15,7 +15,7 @@
 
 # SCENE｜Island villa living room
 ⟦BG|bg_c01s01|Island%20villa%20living%20room⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：The introductions are being filmed live. Damien looks up, and his smile vanishes.
 Damien：Cut the cameras. If I'd known she was coming, I'd never have signed.
@@ -26,7 +26,7 @@ Alexander：Maybe ask her whether she wants to be on the same show as you.
 
 # SCENE｜Villa terrace
 ⟦BG|bg_c01s02|Villa%20terrace⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo sets an iced drink on the table. Oliver pulls a spare chair into the shade.
 Leo：Want to go out tomorrow with a guy who hasn't let you down yet?
@@ -36,7 +36,7 @@ Alexander：Let her unpack first. The competition can wait.
 
 # SCENE｜Live studio
 ⟦BG|bg_c01s03|Live%20studio⟧
-⟦TIME|23:00⟧
+⟦TIME|23%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：The host opens the pre-recorded special ballot: if you could take one contestant away from the cameras, who would it be?
 Morgan：Five cards. Every single one has the same name.
@@ -72,7 +72,7 @@ Morgan：Five cards. Every single one has the same name.
 
 # SCENE｜Villa kitchen
 ⟦BG|bg_c02s01|Villa%20kitchen⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_01_a⟧
 旁白：The previous arrangement still stands: The producer must explain casting and withdrawal terms.
@@ -91,7 +91,7 @@ Chloe：I'd love a picture of this. It's more real than yesterday's edit.
 
 # SCENE｜Poolside dining table
 ⟦BG|bg_c02s02|Poolside%20dining%20table⟧
-⟦TIME|10:30⟧
+⟦TIME|10%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Alexander leaves the unopened breakfast on the communal table without anyone's name on it.
 Natalie：Production wants us fighting over people. I'd rather eat first.
@@ -101,7 +101,7 @@ Alexander：Same. A real connection shouldn't depend on the host's stopwatch.
 
 # SCENE｜Common lounge
 ⟦BG|bg_c02s03|Common%20lounge⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe picks up the card and takes it to the host.
 Morgan：This is a crew cue, not something contestants are required to do.
@@ -131,7 +131,7 @@ Chloe：Then why are our names on it?
 
 # SCENE｜Beach challenge area
 ⟦BG|bg_c03s01|Beach%20challenge%20area⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_02_a⟧
 旁白：The previous arrangement still stands: That contestant has a chance to spend time with you based on your actual interaction.
@@ -150,7 +150,7 @@ Morgan：Sitting this one out won't affect your place on the show.
 
 # SCENE｜Beach supply station
 ⟦BG|bg_c03s02|Beach%20supply%20station⟧
-⟦TIME|15:30⟧
+⟦TIME|15%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo's team has lost an essential relay flag. Chloe points toward the dunes.
 Leo：If I go looking now, somebody else might take the win.
@@ -167,7 +167,7 @@ Leo：I'd rather lose to a real opponent.
 
 # SCENE｜Island awards platform
 ⟦BG|bg_c03s03|Island%20awards%20platform⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：The host announces the results and holds up a special prize card.
 Morgan：The winner can nominate someone for a private date. The invitee can say no.
@@ -197,7 +197,7 @@ Natalie：So the prize isn't a person. It's the chance to invite one.
 
 # SCENE｜Villa schedule board
 ⟦BG|bg_c04s01|Villa%20schedule%20board⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_03_a⟧
 旁白：The previous arrangement still stands: You complete the challenge according to your actual performance.
@@ -216,7 +216,7 @@ Alexander：Absolutely. But the invitation is hers to accept.
 
 # SCENE｜Private seaside terrace
 ⟦BG|bg_c04s02|Private%20seaside%20terrace⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：There is only tea, the ocean breeze and two empty chairs; no public cameras.
 Alexander：I'm not asking you to turn a private conversation into content.
@@ -227,7 +227,7 @@ Alexander：If you don't want to talk romance, tell me what you actually want to
 
 # SCENE｜Production backstage
 ⟦BG|bg_c04s03|Production%20backstage⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe approaches with a filming memo she is authorized to review.
 Chloe：It tells contestants to look jealous in certain shots.
@@ -257,7 +257,7 @@ Morgan：Those are production notes, not proof of anybody's feelings.
 
 # SCENE｜Breakfast interview area
 ⟦BG|bg_c05s01|Breakfast%20interview%20area⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_04_a⟧
 旁白：The previous arrangement still stands: The date is arranged with your consent; no relationship is established automatically.
@@ -277,7 +277,7 @@ Morgan：Curiosity isn't permission. Stop the playback.
 
 # SCENE｜Villa side corridor
 ⟦BG|bg_c05s02|Villa%20side%20corridor⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien returns his microphone to the crew and stops a few steps away from you.
 Damien：That relationship isn't my story to tell for you.
@@ -287,7 +287,7 @@ Damien：There's something about back then I'd like to explain. It doesn't have 
 
 # SCENE｜Production meeting room
 ⟦BG|bg_c05s03|Production%20meeting%20room⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie opens the contract to its private-information release clause.
 Natalie：If the show can expose someone's past whenever it wants, all of us have a problem.
@@ -317,7 +317,7 @@ Vivian：We'll review the original permissions.
 
 # SCENE｜Seaside bench
 ⟦BG|bg_c06s01|Seaside%20bench⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_05_a⟧
 旁白：The previous arrangement still stands: Only the details you authorize are made public.
@@ -336,7 +336,7 @@ Damien：I didn't even ask you. That was my mistake.
 
 # SCENE｜Library
 ⟦BG|bg_c06s02|Library⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver sets up the show's email verification equipment and leaves the records in front of Damien.
 Damien：What I got was a forwarded notice. It didn't come from you.
@@ -352,7 +352,7 @@ Oliver：We can check the source and date. Feelings aren't something we can prov
 
 # SCENE｜Villa garden
 ⟦BG|bg_c06s03|Villa%20garden⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien slips the letter back into its envelope, leaving a copy available to verify.
 Damien：I thought leaving first would hurt less. All I did was hurt someone else.
@@ -382,7 +382,7 @@ Damien：You never have to forgive me. I'll respect whatever you decide.
 
 # SCENE｜Villa reception area
 ⟦BG|bg_c07s01|Villa%20reception%20area⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_06_a⟧
 旁白：The previous arrangement still stands: Damien can explain what he knows without assuming reconciliation.
@@ -401,7 +401,7 @@ Alexander：It's a sponsor display item. It shouldn't be treated as anybody's pe
 
 # SCENE｜Island business room
 ⟦BG|bg_c07s02|Island%20business%20room⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie reviews public investor information for the show's company.
 Natalie：Your fund owns shares in the network?
@@ -411,7 +411,7 @@ Alexander：Indirectly, through the fund. I wasn't involved in casting before I 
 
 # SCENE｜Terrace
 ⟦BG|bg_c07s03|Terrace⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Alexander leaves the gift box in the display area and brings only a restaurant menu.
 Alexander：I know money can make it hard for people to say no.
@@ -441,7 +441,7 @@ Alexander：I want turning me down to be as easy as turning down anyone else.
 
 # SCENE｜Villa reading area
 ⟦BG|bg_c08s01|Villa%20reading%20area⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_07_a⟧
 旁白：The previous arrangement still stands: Alexander discloses public and verifiable information.
@@ -460,7 +460,7 @@ Oliver：I went to a public reading once. Someone there made a detail stick in m
 
 # SCENE｜Outdoor reading nook
 ⟦BG|bg_c08s02|Outdoor%20reading%20nook⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver places a public event poster separately from his personal notes.
 Oliver：I remember a question you asked that day. That doesn't mean I know your life.
@@ -470,7 +470,7 @@ Oliver：The character is fictional. If something makes you uncomfortable, I'll 
 
 # SCENE｜Communal dining table
 ⟦BG|bg_c08s03|Communal%20dining%20table⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie compares the casting announcement with the date on the event poster.
 Natalie：So you applied to the show not long after that reading.
@@ -500,7 +500,7 @@ Oliver：I did. I wanted to meet real people, not finish a novel.
 
 # SCENE｜Live dining room
 ⟦BG|bg_c09s01|Live%20dining%20room⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_08_a⟧
 旁白：The previous arrangement still stands: Oliver explains the public encounter and his limits as a writer.
@@ -519,7 +519,7 @@ Morgan：Cut the live feed. We need to verify this document.
 
 # SCENE｜Dressing room corridor
 ⟦BG|bg_c09s02|Dressing%20room%20corridor⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan removes his carefully styled accessories and lays a copy of the contract on the bench.
 Ethan：I used to think a good performance meant making the audience believe it.
@@ -529,7 +529,7 @@ Ethan：You have every right to doubt me. And to stop seeing me.
 
 # SCENE｜Contract review room
 ⟦BG|bg_c09s03|Contract%20review%20room⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan compares the original contract with the screenshot.
 Vivian：Some commercial terms can't be broadcast, but an independent representative can review them.
@@ -566,7 +566,7 @@ Ethan：Then let them review it. I'm not using confidentiality to make anyone tr
 
 # SCENE｜Women's lounge
 ⟦BG|bg_c10s01|Women%27s%20lounge⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_09_a⟧
 旁白：The previous arrangement still stands: A neutral reviewer examines the contract while protecting personal information.
@@ -585,7 +585,7 @@ Chloe：We can ask for the raw footage together.
 
 # SCENE｜Communal kitchen
 ⟦BG|bg_c10s02|Communal%20kitchen⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Sienna pushes a plate of sliced fruit toward the center of the table.
 Leo：You don't look like you're in the mood for interviews today.
@@ -595,7 +595,7 @@ Sienna：I'd rather know my words won't be cut into a different story.
 
 # SCENE｜Outside the editing archive
 ⟦BG|bg_c10s03|Outside%20the%20editing%20archive⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan receives the contestants' signed requests to review footage.
 Chloe：The timecode on this raw clip doesn't match what aired last night.
@@ -625,7 +625,7 @@ Morgan：We'll preserve the original and confirm what everyone agreed to release
 
 # SCENE｜Villa screening room
 ⟦BG|bg_c11s01|Villa%20screening%20room⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_10_a⟧
 旁白：The previous arrangement still stands: Contestants submit material voluntarily and retain privacy.
@@ -644,7 +644,7 @@ Morgan：Nobody should have to defend themselves on camera this instant.
 
 # SCENE｜Terrace lounge
 ⟦BG|bg_c11s02|Terrace%20lounge⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Leo folds a statement handed to him by the crew.
 Leo：I'm not putting words in your mouth.
@@ -654,7 +654,7 @@ Alexander：If you want a correction, we can request a formal process.
 
 # SCENE｜Production control room
 ⟦BG|bg_c11s03|Production%20control%20room⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：A rough teaser labeled Final Betrayal appears in the preview list.
 Vivian：That wasn't supposed to go out today.
@@ -690,7 +690,7 @@ Morgan：The problem is that it was made before anything even happened.
 
 # SCENE｜Production conference hall
 ⟦BG|bg_c12s01|Production%20conference%20hall⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_11_a⟧
 旁白：The previous arrangement still stands: Public material is corrected within the participants' authorizations.
@@ -715,7 +715,7 @@ Sienna：I want to stay. I don't want to get famous by humiliating somebody.
 
 # SCENE｜Seaside gathering area
 ⟦BG|bg_c12s02|Seaside%20gathering%20area⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Cameras wait for a new schedule while contestants decide whether to join in.
 Leo：If we don't film today, I'm going swimming.
@@ -725,7 +725,7 @@ Alexander：Nobody should be forced to join a collective action.
 
 # SCENE｜Production reception area
 ⟦BG|bg_c12s03|Production%20reception%20area⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：An envelope stamped with the show's logo is handed to Ethan.
 Morgan：You can have an independent representative review it first.
@@ -755,7 +755,7 @@ Ethan：If it conflicts with what I've promised people, I'm not doing it blindly
 
 # SCENE｜Contract review room
 ⟦BG|bg_c13s01|Contract%20review%20room⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_12_a⟧
 旁白：The previous arrangement still stands: Contestants propose voluntary filming and privacy terms together.
@@ -775,7 +775,7 @@ Morgan：That's not an ordinary acting cue. The person involved has the right to
 
 # SCENE｜Villa lawn
 ⟦BG|bg_c13s02|Villa%20lawn⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan hangs up his performance outfit and wears a plain white shirt instead.
 Ethan：I can turn down the money and formally cancel the task.
@@ -785,7 +785,7 @@ Ethan：But I'm not going to make that a reason you're supposed to love me.
 
 # SCENE｜Common reception room
 ⟦BG|bg_c13s03|Common%20reception%20room⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie checks the budget line for the task while Morgan logs the evidence source.
 Natalie：This wasn't charged to the ordinary production budget.
@@ -815,7 +815,7 @@ Morgan：It came from a separate investment agreement.
 
 # SCENE｜Investment review room
 ⟦BG|bg_c14s01|Investment%20review%20room⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_13_a⟧
 旁白：The previous arrangement still stands: A neutral representative verifies the instructions and preserves evidence.
@@ -834,7 +834,7 @@ Morgan：Private footage without consent stays out of the finale.
 
 # SCENE｜Island dining hall
 ⟦BG|bg_c14s02|Island%20dining%20hall⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：The awards podium has been replaced by tables where everyone can choose their own seats.
 Vivian：The final event will no longer require anyone to pair up.
@@ -844,7 +844,7 @@ Chloe：We get to choose what we want to remember.
 
 # SCENE｜Beach sunset area
 ⟦BG|bg_c14s03|Beach%20sunset%20area⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Morgan sets a blank invitation on the table.
 Morgan：Tomorrow you can make a declaration. Or you can just say goodbye.
@@ -874,7 +874,7 @@ Oliver：Some relationships don't need an answer during a live broadcast.
 
 # SCENE｜Farewell dinner
 ⟦BG|bg_c15s01|Farewell%20dinner⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_14_a⟧
 旁白：The previous arrangement still stands: Only material you expressly authorize is used.
@@ -894,7 +894,7 @@ Damien：Even if it's just goodbye, I want to say it properly this time.
 
 # SCENE｜Villa porch
 ⟦BG|bg_c15s02|Villa%20porch⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Contestants pack their bags without a countdown from the host.
 Chloe：We can plan our next trip ourselves.
@@ -904,7 +904,7 @@ Sienna：This time, everyone decides which photos they want to keep.
 
 # SCENE｜Island dock
 ⟦BG|bg_c15s03|Island%20dock⟧
-⟦TIME|22:00⟧
+⟦TIME|22%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：A boat waits to take people back to the city. Morgan gathers everyone's travel confirmations.
 Morgan：The show is over. There's no final relationship question you have to answer.

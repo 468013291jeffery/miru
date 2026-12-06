@@ -14,7 +14,7 @@
 
 # SCENE｜그룹 채용 로비
 ⟦BG|bg_c01s01|%EA%B7%B8%EB%A3%B9%20%EC%B1%84%EC%9A%A9%20%EB%A1%9C%EB%B9%84⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：어제 당신을 탈락시킨 담당자가 같은 자리에 앉아 있다. 책상 위에는 아직도 당신의 이력서가 놓여 있다.
 담당자：죄송하지만 채용은 이미 마감됐습니다.
@@ -25,7 +25,7 @@ Adrian：오늘 일정은 직접 정하시면 됩니다. 누구에게도 설명�
 
 # SCENE｜이사회 회의실
 ⟦BG|bg_c01s02|%EC%9D%B4%EC%82%AC%ED%9A%8C%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：긴 테이블 끝에 빈 의자 하나가 있다. 명패에는 당신의 성이 새겨져 있다.
 Victoria：돈이 있다고 회사를 경영할 자격까지 생기는 건 아니죠.
@@ -42,7 +42,7 @@ Julian：그럼 본인에게 직접 듣죠. 뭘 원하시는지.
 
 # SCENE｜맨해튼 펜트하우스
 ⟦BG|bg_c01s03|%EB%A7%A8%ED%95%B4%ED%8A%BC%20%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：통유리 너머로 도시의 불빛이 켜진다. 책상 위에는 낡은 녹음기 한 대가 놓여 있다.
 Dante：아버님이 남기신 겁니다. 내용은 듣지 않았습니다.
@@ -73,7 +73,7 @@ Adrian：저도 일부는 알고 있습니다. 제게 물으셔도, 직접 알�
 
 # SCENE｜프라이빗 뱅크 VIP실
 ⟦BG|bg_c02s01|%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97%20%EB%B1%85%ED%81%AC%20VIP%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_01_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 변호사가 자산 인계 절차를 시작한다. 채용 담당자에 관한 결정은 별도로 남겨 둔다.
@@ -92,7 +92,7 @@ Robert：오래된 장부도 있습니다. 누군가 한 가족의 월세를 10�
 
 # SCENE｜부티크 개인 피팅룸
 ⟦BG|bg_c02s02|%EB%B6%80%ED%8B%B0%ED%81%AC%20%EA%B0%9C%EC%9D%B8%20%ED%94%BC%ED%8C%85%EB%A3%B8⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：옷걸이에 이번 시즌 신상품이 가득하다. 직원은 주문서를 빈칸으로 둔다.
 Eleanor：마음에 드는 것만 사세요. 뭔가를 증명하려고 가게를 통째로 살 필요는 없어요.
@@ -102,7 +102,7 @@ Eleanor：아무것도 안 사셔도 돼요. 가격표가 취향을 정해 주�
 
 # SCENE｜저택 서재
 ⟦BG|bg_c02s03|%EC%A0%80%ED%83%9D%20%EC%84%9C%EC%9E%AC⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert가 가장자리가 닳은 익명 지원 장부 원본을 가져온다.
 Robert：첫 지원 기록은 성인이 되기 전입니다. 가족이나 집주인에게 지급됐습니다.
@@ -138,7 +138,7 @@ Robert：송금인을 알고 싶으시면 독립적인 검토를 의뢰하겠습
 
 # SCENE｜길모퉁이 아침 식당
 ⟦BG|bg_c03s01|%EA%B8%B8%EB%AA%A8%ED%89%81%EC%9D%B4%20%EC%95%84%EC%B9%A8%20%EC%8B%9D%EB%8B%B9⟧
-⟦TIME|08:30⟧
+⟦TIME|08%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_02_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 회계사가 송금 출처를 조사하기 시작한다.
@@ -157,7 +157,7 @@ Julian：미뤄요. 이분이 제 사업 제안을 받아들일지와는 상관�
 
 # SCENE｜그룹 협상실
 ⟦BG|bg_c03s02|%EA%B7%B8%EB%A3%B9%20%ED%98%91%EC%83%81%EC%8B%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：탁자 위에 1달러 동전과 인수 제안서가 나란히 놓인다.
 Julian：1달러로 사는 건 부채가 쌓인 자회사예요. 빚도 제가 떠안죠. 당신을 사겠다는 게 아닙니다.
@@ -173,7 +173,7 @@ Julian：아침 같이 먹었다고 좋은 조건 주지 마요. 제대로 이�
 
 # SCENE｜프라이빗 클럽 테라스
 ⟦BG|bg_c03s03|%ED%94%84%EB%9D%BC%EC%9D%B4%EB%B9%97%20%ED%81%B4%EB%9F%BD%20%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：노을이 Julian의 시계에 비친다. 그는 저녁 초대장을 인수 서류와 따로 놓는다.
 Julian：거래에 대한 욕심과 당신에 대한 호기심은 별개예요.
@@ -203,7 +203,7 @@ Julian：제 과거를 알아보고 싶다면 막지 않겠습니다.
 
 # SCENE｜독립 갤러리
 ⟦BG|bg_c04s01|%EB%8F%85%EB%A6%BD%20%EA%B0%A4%EB%9F%AC%EB%A6%AC⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_03_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 당신의 뜻에 맞춰 약속을 잡고 거래 조건은 별도로 유지한다.
@@ -222,7 +222,7 @@ Noah：정말 마음에 든다면 1달러에 드릴게요. 물론 안 사셔도 
 
 # SCENE｜갤러리 작업실
 ⟦BG|bg_c04s02|%EA%B0%A4%EB%9F%AC%EB%A6%AC%20%EC%9E%91%EC%97%85%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：덜 마른 캔버스 옆에 공장이 문을 닫았던 해의 신문이 놓여 있다.
 Noah：어머니는 그 공장에서 일했어요. 폐업 뒤에는 안정적인 직장을 구하지 못했죠.
@@ -232,7 +232,7 @@ Noah：부모 세대의 잘못을 당신 탓으로 돌리지 않을 거예요. �
 
 # SCENE｜갤러리 안쪽 방
 ⟦BG|bg_c04s03|%EA%B0%A4%EB%9F%AC%EB%A6%AC%20%EC%95%88%EC%AA%BD%20%EB%B0%A9⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya가 전시 기록을 놓자 액자 뒤의 오래된 문양이 드러난다.
 Noah：노동자 상호부조회 마크예요. 어머니도 회원이었어요.
@@ -268,7 +268,7 @@ Noah：그림 이야기부터 할까요, 아니면 그때 이야기부터 할까
 
 # SCENE｜저택 드레스룸
 ⟦BG|bg_c05s01|%EC%A0%80%ED%83%9D%20%EB%93%9C%EB%A0%88%EC%8A%A4%EB%A3%B8⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_04_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 합의한 가격과 작품의 출처를 기록한다.
@@ -287,7 +287,7 @@ Eleanor：누가 곁에 서느냐보다 어디에 서고 싶으신지가 중요�
 
 # SCENE｜자선 무도회장
 ⟦BG|bg_c05s02|%EC%9E%90%EC%84%A0%20%EB%AC%B4%EB%8F%84%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：샹들리에 아래 Julian이 손을 내밀고 Adrian은 조용히 기다린다.
 Julian：한 곡만요. 주식 이야기는 안 할게요.
@@ -299,7 +299,7 @@ Noah：뒤뜰에 야외 전시가 있어요. 춤추지 않아도 돼요.
 
 # SCENE｜무도회 후원 전시 구역
 ⟦BG|bg_c05s03|%EB%AC%B4%EB%8F%84%ED%9A%8C%20%ED%9B%84%EC%9B%90%20%EC%A0%84%EC%8B%9C%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|21:30⟧
+⟦TIME|21%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante가 후원 명단에서 한 이름을 알아본다.
 Maya：초기 수혜자는 대부분 공장 직원이었어요.
@@ -329,7 +329,7 @@ Dante：제 어머니도 이 기금의 도움을 받았습니다.
 
 # SCENE｜저택 정원
 ⟦BG|bg_c06s01|%EC%A0%80%ED%83%9D%20%EC%A0%95%EC%9B%90⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_05_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 수락한 제안만 유효하며 나머지는 거리를 존중한다.
@@ -348,7 +348,7 @@ Dante：개인적인 이유로 이 일을 맡았습니다. 하지만 제게 빚�
 
 # SCENE｜상호부조회 옛 사무실
 ⟦BG|bg_c06s02|%EC%83%81%ED%98%B8%EB%B6%80%EC%A1%B0%ED%9A%8C%20%EC%98%9B%20%EC%82%AC%EB%AC%B4%EC%8B%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：벽에는 노동자 명단이, 서류함에는 오래된 지원 영수증이 남아 있다.
 Maya：공개된 기부 기록이에요. 사적인 정보는 따로 동의가 필요하고요.
@@ -358,7 +358,7 @@ Dante：어머님이 우리 가족을 도와주셨다는 건 증명할 수 있�
 
 # SCENE｜저택 차고
 ⟦BG|bg_c06s03|%EC%A0%80%ED%83%9D%20%EC%B0%A8%EA%B3%A0⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Dante가 차 열쇠를 걸어 두고 오랫동안 간직한 사진을 꺼낸다.
 Dante：그때 공장을 조사하던 변호사가 있었습니다. 성은 기억납니다.
@@ -388,7 +388,7 @@ Dante：다른 사람에게 조사를 맡기고 싶으시면 받아들이겠습�
 
 # SCENE｜펜트하우스 식사 공간
 ⟦BG|bg_c07s01|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%8B%9D%EC%82%AC%20%EA%B3%B5%EA%B0%84⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_06_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 그가 직접 경험한 내용을 설명할 수 있다.
@@ -407,7 +407,7 @@ Adrian：당시에는 그 가족의 기본 정보만 알고 있었습니다.
 
 # SCENE｜법률 사무소 자료실
 ⟦BG|bg_c07s02|%EB%B2%95%EB%A5%A0%20%EC%82%AC%EB%AC%B4%EC%86%8C%20%EC%9E%90%EB%A3%8C%EC%8B%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：당신이 성인이 되기 전부터 최근까지 연도별 서류 상자가 줄지어 있다.
 Adrian：지원금은 신탁에서 나왔습니다. 몇 차례는 제가 먼저 지급하기도 했습니다.
@@ -417,7 +417,7 @@ Adrian：아버님에게 비밀 유지 의뢰를 받았지만, 그렇다고 지�
 
 # SCENE｜펜트하우스 통유리 앞
 ⟦BG|bg_c07s03|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%ED%86%B5%EC%9C%A0%EB%A6%AC%20%EC%95%9E⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian이 창가에 서 있다. 소매의 커프스 버튼에 도시의 불빛이 비친다.
 Adrian：변호사로서만 일하길 원하시면 그렇게 하겠습니다.
@@ -447,7 +447,7 @@ Adrian：진실을 알고 나서 저를 곁에 둘지 결정하셔도 됩니다.
 
 # SCENE｜개인 박물관 연회장
 ⟦BG|bg_c08s01|%EA%B0%9C%EC%9D%B8%20%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%97%B0%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_07_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 그가 알고 있는 범위와 지원에 관한 역할을 설명한다.
@@ -466,7 +466,7 @@ Noah：평소에도 가면이 필요 없는 분들이 있죠.
 
 # SCENE｜박물관 옆 복도
 ⟦BG|bg_c08s02|%EB%B0%95%EB%AC%BC%EA%B4%80%20%EC%98%86%20%EB%B3%B5%EB%8F%84⟧
-⟦TIME|20:40⟧
+⟦TIME|20%3A40⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：어두운 복도에서 Adrian이 봉인된 자료를 쥐고 있다.
 Victoria：애초에 상속을 막으려고 의뢰를 맡은 거 아니었나요?
@@ -477,7 +477,7 @@ Adrian：이미 그 의뢰는 해지했습니다. 더는 협상 카드로 쓰지
 
 # SCENE｜박물관 휴게실
 ⟦BG|bg_c08s03|%EB%B0%95%EB%AC%BC%EA%B4%80%20%ED%9C%B4%EA%B2%8C%EC%8B%A4⟧
-⟦TIME|21:15⟧
+⟦TIME|21%3A15⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya가 적법하게 확보한 회의 안건을 놓는다.
 Maya：비공개 만남만으로 잘못을 증명할 수는 없어요. 하지만 날짜는 확인해야죠.
@@ -513,7 +513,7 @@ Adrian：먼저 이해충돌을 설명했어야 합니다. 제게 회피를 요�
 
 # SCENE｜옛 공장 부지
 ⟦BG|bg_c09s01|%EC%98%9B%20%EA%B3%B5%EC%9E%A5%20%EB%B6%80%EC%A7%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_08_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 관계자들이 독립 자문진에게 설명한다.
@@ -532,7 +532,7 @@ Julian：그때는 숫자밖에 안 봤습니다. 제 책임입니다.
 
 # SCENE｜구조조정 청문회장
 ⟦BG|bg_c09s02|%EA%B5%AC%EC%A1%B0%EC%A1%B0%EC%A0%95%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian이 당신에게 서명을 요구하는 대신 외부 심사인에게 보상안을 낸다.
 Julian：이 돈을 당신에게 주는 선물이라고 부르지 않겠습니다.
@@ -548,7 +548,7 @@ Robert：피해를 입은 당사자가 수락 여부를 결정해야 합니다.
 
 # SCENE｜카페 창가
 ⟦BG|bg_c09s03|%EC%B9%B4%ED%8E%98%20%EC%B0%BD%EA%B0%80⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian이 시계를 벗자 손목에 짙은 자국이 드러난다.
 Julian：이기는 건 잘하죠. 그렇다고 한 번도 틀린 적이 없다는 뜻은 아니고요.
@@ -578,7 +578,7 @@ Julian：저를 용서하지 않아도 됩니다. 이 서류는 조사에 써 �
 
 # SCENE｜옛 아파트 동네
 ⟦BG|bg_c10s01|%EC%98%9B%20%EC%95%84%ED%8C%8C%ED%8A%B8%20%EB%8F%99%EB%84%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_09_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 외부 기관이 보상안을 검토한다.
@@ -597,7 +597,7 @@ Noah：어떤 시계를 차고 와도 여기 커피는 3달러예요.
 
 # SCENE｜동네 공원
 ⟦BG|bg_c10s02|%EB%8F%99%EB%84%A4%20%EA%B3%B5%EC%9B%90⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante가 빵 봉투를 벤치에 놓는다. 평소의 근무복을 입지 않았다.
 Dante：오늘은 공식 일정이 없습니다. 혼자 있고 싶다면 다른 곳에서 기다리겠습니다.
@@ -607,7 +607,7 @@ Dante：어쩌면 가장 평범한 하루가 제일 얻기 힘든 것 같습니�
 
 # SCENE｜펜트하우스 거실
 ⟦BG|bg_c10s03|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EA%B1%B0%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Eleanor가 옛 이웃의 연락처를 탁자에 놓는다.
 Eleanor：본 것은 이야기해 주겠대요. 다 기억한다는 보장은 없고요.
@@ -637,7 +637,7 @@ Eleanor：내일 쉬든 계속 알아보든, 마음대로 하시면 돼요.
 
 # SCENE｜그룹 자료실
 ⟦BG|bg_c11s01|%EA%B7%B8%EB%A3%B9%20%EC%9E%90%EB%A3%8C%EC%8B%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_10_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 초대한 사람만 동행하며 자산은 변하지 않는다.
@@ -656,7 +656,7 @@ Robert：받은 곳은 Adrian의 법률 사무소입니다.
 
 # SCENE｜법률 사무소 회의실
 ⟦BG|bg_c11s02|%EB%B2%95%EB%A5%A0%20%EC%82%AC%EB%AC%B4%EC%86%8C%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian이 이해충돌 공개 서류를 펼친다.
 Adrian：그 의뢰를 받아들였습니다. 이후 증거가 상대방 주장을 뒷받침하지 않는다는 걸 알았습니다.
@@ -666,7 +666,7 @@ Adrian：해지하는 게 당연했습니다. 저를 용서해야 할 이유는 
 
 # SCENE｜펜트하우스 서재
 ⟦BG|bg_c11s03|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%84%9C%EC%9E%AC⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Eleanor가 회의 요약을 가져온다. Adrian은 방에 들어오지 않고 문밖에서 기다린다.
 Adrian：제가 떠나길 바라시면 자료는 빠짐없이 인계하겠습니다.
@@ -696,7 +696,7 @@ Eleanor：앞으로 누구를 믿을지 오늘 밤 결정하지 않으셔도 돼
 
 # SCENE｜그룹 접견실
 ⟦BG|bg_c12s01|%EA%B7%B8%EB%A3%B9%20%EC%A0%91%EA%B2%AC%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_11_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 독립 변호사가 인계하고 Adrian은 증인으로 남는다.
@@ -716,7 +716,7 @@ Robert：자료를 독립적으로 감정해야 합니다. 종이 한 장으로 
 
 # SCENE｜개인 조정실
 ⟦BG|bg_c12s02|%EA%B0%9C%EC%9D%B8%20%EC%A1%B0%EC%A0%95%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Morgan이 어머니가 남긴 편지를 펼친다.
 Morgan：당신 인생을 빼앗으러 온 게 아니에요. 존재하지 않는 사람 취급을 받는 게 지겨워요.
@@ -726,7 +726,7 @@ Morgan：당신 인생을 빼앗으러 온 게 아니에요. 존재하지 않는
 
 # SCENE｜저택 도서실
 ⟦BG|bg_c12s03|%EC%A0%80%ED%83%9D%20%EB%8F%84%EC%84%9C%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：몇 년 간격으로 봉인된 봉투 두 통이 탁자에 있다.
 Eleanor：아버님은 누군가 찾아올 수도 있다는 걸 알고 계셨네요.
@@ -756,7 +756,7 @@ Robert：각각 검증해야 합니다. 유품이 모든 사실을 증명하는 
 
 # SCENE｜저택 도서실
 ⟦BG|bg_c13s01|%EC%A0%80%ED%83%9D%20%EB%8F%84%EC%84%9C%EC%8B%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_12_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 합법적으로 이전한 분쟁 없는 재산은 동결하지 않고 중립 절차로 심사한다.
@@ -776,7 +776,7 @@ Robert：구조조정을 승인했던 사실을 인정하고 보완 조치의 �
 
 # SCENE｜공장 상호부조회
 ⟦BG|bg_c13s02|%EA%B3%B5%EC%9E%A5%20%EC%83%81%ED%98%B8%EB%B6%80%EC%A1%B0%ED%9A%8C⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Noah가 아버지 편지의 사본을 어머니의 옛 직장 사진 옆에 둔다.
 Noah：평생 이 사과를 기다렸던 사람도 있어요.
@@ -786,7 +786,7 @@ Noah：당신에게 당신의 입장이 있듯, 저도 제 감정을 가질 권�
 
 # SCENE｜그룹 준법 사무실
 ⟦BG|bg_c13s03|%EA%B7%B8%EB%A3%B9%20%EC%A4%80%EB%B2%95%20%EC%82%AC%EB%AC%B4%EC%8B%A4⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert가 역대 이사들의 표결 자료를 펼친다.
 Victoria：공개하실 거라면 모든 이사의 결정을 같이 심사해 주세요.
@@ -816,7 +816,7 @@ Robert：결정은 실제로 보유하신 자산과 의결권의 범위에서 �
 
 # SCENE｜그룹 회의실
 ⟦BG|bg_c14s01|%EA%B7%B8%EB%A3%B9%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_13_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 독립 기관이 증거를 보관하고 보상안은 별도로 검토한다.
@@ -835,7 +835,7 @@ Robert：유지와 위임, 매각 모두 공식 절차가 필요합니다.
 
 # SCENE｜저택 온실
 ⟦BG|bg_c14s02|%EC%A0%80%ED%83%9D%20%EC%98%A8%EC%8B%A4⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Noah는 미완성 그림을 창가에 기대 놓고 Dante는 고장 난 조명을 바꾼다.
 Noah：내일 아무것도 안 하기로 해도 오늘은 충분히 소중해요.
@@ -845,7 +845,7 @@ Dante：일정을 다른 사람에게 맡겨도, 하루를 온전히 자신에�
 
 # SCENE｜펜트하우스 서재
 ⟦BG|bg_c14s03|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%EC%84%9C%EC%9E%AC⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：네 사람의 초대장에는 어떤 사업 조건도 붙어 있지 않다.
 Eleanor：초대일 뿐이지, 반드시 끝내야 할 임무는 아니에요.
@@ -875,7 +875,7 @@ Eleanor：이제 무엇에 시간을 쓸지 스스로 고를 수 있으세요.
 
 # SCENE｜그룹 최상층
 ⟦BG|bg_c15s01|%EA%B7%B8%EB%A3%B9%20%EC%B5%9C%EC%83%81%EC%B8%B5⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_14_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 새로운 지배구조를 준비하며 개인 관계는 별도로 정한다.
@@ -894,7 +894,7 @@ Victoria：계속 협력할 수도 있고 정식 절차로 다른 방식을 택�
 
 # SCENE｜저택 테라스
 ⟦BG|bg_c15s02|%EC%A0%80%ED%83%9D%20%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：테라스에 음료가 있고 먼 진입로는 도시로 이어진다.
 Dante：여행을 원하시면 경호 계획을 준비하겠습니다. 혼자 가셔도 됩니다.
@@ -904,7 +904,7 @@ Eleanor：마음에 드는 사람은 초대하셔도 돼요. 누구도 이야기
 
 # SCENE｜펜트하우스 통유리 앞
 ⟦BG|bg_c15s03|%ED%8E%9C%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4%20%ED%86%B5%EC%9C%A0%EB%A6%AC%20%EC%95%9E⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：도시의 불빛이 하나둘 켜지고 책상 위에는 오래된 펜던트가 놓여 있다.
 Eleanor：이건 당신의 인생이지, 아버님이 남긴 두 번째 유언장이 아니에요.

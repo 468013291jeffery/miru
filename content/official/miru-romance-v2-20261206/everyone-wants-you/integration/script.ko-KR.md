@@ -15,7 +15,7 @@
 
 # SCENE｜섬의 빌라 거실
 ⟦BG|bg_c01s01|%EC%84%AC%EC%9D%98%20%EB%B9%8C%EB%9D%BC%20%EA%B1%B0%EC%8B%A4⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：첫 만남이 생방송으로 촬영되고 있다. Damien이 고개를 들자 얼굴에서 미소가 사라진다.
 Damien：카메라 꺼 주세요. 이 사람이 나온다는 걸 알았으면 계약 안 했습니다.
@@ -26,7 +26,7 @@ Alexander：우선 본인에게 물어보시죠. 당신과 같은 방송에 출�
 
 # SCENE｜빌라 테라스
 ⟦BG|bg_c01s02|%EB%B9%8C%EB%9D%BC%20%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo가 차가운 음료를 내려놓고, Oliver는 빈 의자를 그늘로 옮긴다.
 Leo：내일은 아직 당신을 실망시킨 적 없는 남자랑 데이트 어때요?
@@ -36,7 +36,7 @@ Alexander：짐부터 풀게 해 주죠. 경쟁은 나중에 해도 됩니다.
 
 # SCENE｜라이브 스튜디오
 ⟦BG|bg_c01s03|%EB%9D%BC%EC%9D%B4%EB%B8%8C%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4⟧
-⟦TIME|23:00⟧
+⟦TIME|23%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：진행자가 사전 특별 투표를 공개한다. 카메라 밖으로 한 사람을 데려갈 수 있다면 누구를 선택할 것인가?
 Morgan：다섯 장이 전부 같은 이름입니다.
@@ -72,7 +72,7 @@ Morgan：다섯 장이 전부 같은 이름입니다.
 
 # SCENE｜빌라 주방
 ⟦BG|bg_c02s01|%EB%B9%8C%EB%9D%BC%20%EC%A3%BC%EB%B0%A9⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_01_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 제작진은 섭외 및 하차 조건을 설명해야 한다.
@@ -91,7 +91,7 @@ Chloe：이건 사진 찍고 싶다. 어제 편집본보다 훨씬 진짜 같아
 
 # SCENE｜수영장 옆 식탁
 ⟦BG|bg_c02s02|%EC%88%98%EC%98%81%EC%9E%A5%20%EC%98%86%20%EC%8B%9D%ED%83%81⟧
-⟦TIME|10:30⟧
+⟦TIME|10%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Alexander는 뜯지 않은 아침 식사를 공용 테이블에 놓는다. 따로 이름표는 없다.
 Natalie：제작진은 우리끼리 사람을 뺏고 빼앗기길 바라나 봐요. 전 밥부터 먹고 싶은데.
@@ -101,7 +101,7 @@ Alexander：동감입니다. 진짜 관계가 진행자의 초시계로 결정�
 
 # SCENE｜공용 라운지
 ⟦BG|bg_c02s03|%EA%B3%B5%EC%9A%A9%20%EB%9D%BC%EC%9A%B4%EC%A7%80⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe가 카드를 주워 진행자에게 건넨다.
 Morgan：스태프용 지시 카드입니다. 출연자가 반드시 따라야 하는 건 아니에요.
@@ -131,7 +131,7 @@ Chloe：그럼 왜 저희 이름이 적혀 있어요?
 
 # SCENE｜해변 챌린지 구역
 ⟦BG|bg_c03s01|%ED%95%B4%EB%B3%80%20%EC%B1%8C%EB%A6%B0%EC%A7%80%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_02_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 실제 교류에 따라 해당 출연자와 시간을 보낼 기회가 생긴다.
@@ -150,7 +150,7 @@ Morgan：참여하지 않아도 이후 출연 자격에는 영향이 없습니�
 
 # SCENE｜해변 보급소
 ⟦BG|bg_c03s02|%ED%95%B4%EB%B3%80%20%EB%B3%B4%EA%B8%89%EC%86%8C⟧
-⟦TIME|15:30⟧
+⟦TIME|15%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo의 팀이 중요한 계주 깃발을 잃어버린다. Chloe가 멀리 모래언덕을 가리킨다.
 Leo：지금 찾으러 가면 우승은 다른 팀이 가져갈 수도 있겠네요.
@@ -167,7 +167,7 @@ Leo：진짜 상대에게 지는 게 낫죠.
 
 # SCENE｜섬의 시상대
 ⟦BG|bg_c03s03|%EC%84%AC%EC%9D%98%20%EC%8B%9C%EC%83%81%EB%8C%80⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：진행자가 순위를 발표하고 특별 상품 카드를 내놓는다.
 Morgan：우승자는 비공개 데이트를 한 번 제안할 수 있습니다. 상대는 거절할 수 있고요.
@@ -197,7 +197,7 @@ Natalie：그러니까 상품은 사람이 아니라 초대할 기회군요.
 
 # SCENE｜빌라 일정판
 ⟦BG|bg_c04s01|%EB%B9%8C%EB%9D%BC%20%EC%9D%BC%EC%A0%95%ED%8C%90⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_03_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 실제 경기 결과에 따라 진행한다.
@@ -216,7 +216,7 @@ Alexander：네. 다만 초대를 받아들일지는 상대가 정해야죠.
 
 # SCENE｜해변의 개인 테라스
 ⟦BG|bg_c04s02|%ED%95%B4%EB%B3%80%EC%9D%98%20%EA%B0%9C%EC%9D%B8%20%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：테라스에는 차와 바닷바람, 빈 의자 두 개만 있다. 공개 촬영 장비는 없다.
 Alexander：개인적인 대화를 방송 소재로 삼아 달라고 부탁하지 않을 겁니다.
@@ -227,7 +227,7 @@ Alexander：연애 이야기가 싫다면, 정말 하고 싶은 일을 이야기
 
 # SCENE｜방송 백스테이지
 ⟦BG|bg_c04s03|%EB%B0%A9%EC%86%A1%20%EB%B0%B1%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe가 열람 권한이 있는 촬영 메모를 들고 온다.
 Chloe：특정 장면에서 질투하는 표정을 지으라는 지시가 있어요.
@@ -257,7 +257,7 @@ Morgan：제작상의 지시일 뿐, 실제 감정의 증거로 여겨서는 안
 
 # SCENE｜아침 인터뷰 구역
 ⟦BG|bg_c05s01|%EC%95%84%EC%B9%A8%20%EC%9D%B8%ED%84%B0%EB%B7%B0%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_04_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 동의를 얻어 일정을 잡으며 관계는 자동으로 성립하지 않는다.
@@ -277,7 +277,7 @@ Morgan：관심과 동의는 다릅니다. 재생을 중단하세요.
 
 # SCENE｜빌라 옆 복도
 ⟦BG|bg_c05s02|%EB%B9%8C%EB%9D%BC%20%EC%98%86%20%EB%B3%B5%EB%8F%84⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien이 마이크를 스태프에게 돌려주고 몇 걸음 떨어져 멈춘다.
 Damien：그 관계는 내가 너 대신 이야기할 수 있는 일이 아니야.
@@ -287,7 +287,7 @@ Damien：그때 일에 대해 설명하고 싶은 게 있어. 카메라 앞일 �
 
 # SCENE｜제작진 회의실
 ⟦BG|bg_c05s03|%EC%A0%9C%EC%9E%91%EC%A7%84%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie가 계약서의 개인 자료 공개 동의 조항을 펼친다.
 Natalie：제작진 마음대로 한 사람의 과거를 공개할 수 있다면 우리 모두의 문제예요.
@@ -317,7 +317,7 @@ Vivian：기존 동의서를 다시 검토하겠습니다.
 
 # SCENE｜바닷가 벤치
 ⟦BG|bg_c06s01|%EB%B0%94%EB%8B%B7%EA%B0%80%20%EB%B2%A4%EC%B9%98⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_05_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 당신이 동의한 범위만 공개한다.
@@ -336,7 +336,7 @@ Damien：너한테 물어보지도 않았지. 내 잘못이야.
 
 # SCENE｜도서실
 ⟦BG|bg_c06s02|%EB%8F%84%EC%84%9C%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver가 방송에서 마련한 이메일 검증 장비를 준비하고 자료를 Damien 앞에 둔다.
 Damien：내가 받은 건 전달된 통지였어. 네가 직접 보낸 게 아니었어.
@@ -352,7 +352,7 @@ Oliver：출처와 날짜는 확인할 수 있어요. 감정까지 추론으로 
 
 # SCENE｜빌라 정원
 ⟦BG|bg_c06s03|%EB%B9%8C%EB%9D%BC%20%EC%A0%95%EC%9B%90⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien은 편지를 봉투에 넣고 검증할 수 있는 사본을 남긴다.
 Damien：내가 먼저 떠나면 덜 아플 줄 알았어. 결국 다른 사람을 아프게 했지.
@@ -382,7 +382,7 @@ Damien：평생 날 용서하지 않아도 돼. 네 결정을 존중할게.
 
 # SCENE｜빌라 접수 구역
 ⟦BG|bg_c07s01|%EB%B9%8C%EB%9D%BC%20%EC%A0%91%EC%88%98%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_06_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 그가 알고 있는 사실을 설명하되 재결합을 전제로 하지 않는다.
@@ -401,7 +401,7 @@ Alexander：협찬사의 전시품입니다. 누구의 개인 선물로 여겨�
 
 # SCENE｜섬의 비즈니스룸
 ⟦BG|bg_c07s02|%EC%84%AC%EC%9D%98%20%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%A3%B8⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie가 제작사의 공개 투자자 정보를 확인한다.
 Natalie：Alexander의 펀드가 방송사 지분을 보유하고 있어요?
@@ -411,7 +411,7 @@ Alexander：펀드를 통해 간접 보유합니다. 출연 전 섭외에는 관
 
 # SCENE｜테라스
 ⟦BG|bg_c07s03|%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Alexander는 선물을 전시 구역에 남겨 두고 식당 메뉴만 들고 온다.
 Alexander：돈이 있으면 상대가 거절하기 어려울 때도 있다는 걸 압니다.
@@ -441,7 +441,7 @@ Alexander：저를 거절하는 일도 다른 사람을 거절하는 것만큼 �
 
 # SCENE｜빌라 독서 공간
 ⟦BG|bg_c08s01|%EB%B9%8C%EB%9D%BC%20%EB%8F%85%EC%84%9C%20%EA%B3%B5%EA%B0%84⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_07_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 공개되었거나 검증할 수 있는 정보를 설명한다.
@@ -460,7 +460,7 @@ Oliver：공개 낭독회에 갔었는데, 누군가의 작은 행동이 기억�
 
 # SCENE｜야외 독서 코너
 ⟦BG|bg_c08s02|%EC%95%BC%EC%99%B8%20%EB%8F%85%EC%84%9C%20%EC%BD%94%EB%84%88⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver가 공개 행사 포스터와 개인 메모를 따로 놓는다.
 Oliver：그날 당신이 했던 질문은 기억해요. 그렇다고 당신의 인생을 다 안다는 건 아니에요.
@@ -470,7 +470,7 @@ Oliver：소설 속 인물은 허구예요. 불편한 부분이 있다면 수정
 
 # SCENE｜공용 식탁
 ⟦BG|bg_c08s03|%EA%B3%B5%EC%9A%A9%20%EC%8B%9D%ED%83%81⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie가 모집 공고 날짜와 행사 포스터를 비교한다.
 Natalie：그 낭독회에 다녀온 직후 방송에 지원했군요.
@@ -500,7 +500,7 @@ Oliver：네. 소설을 끝내기 위해서가 아니라 진짜 사람들을 만
 
 # SCENE｜생방송 식당
 ⟦BG|bg_c09s01|%EC%83%9D%EB%B0%A9%EC%86%A1%20%EC%8B%9D%EB%8B%B9⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_08_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 공개 행사에서의 만남과 창작의 한계를 설명한다.
@@ -519,7 +519,7 @@ Morgan：생방송을 중단하세요. 자료 출처부터 확인해야 합니�
 
 # SCENE｜대기실 밖 복도
 ⟦BG|bg_c09s02|%EB%8C%80%EA%B8%B0%EC%8B%A4%20%EB%B0%96%20%EB%B3%B5%EB%8F%84⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan이 화려한 액세서리를 빼고 계약서 사본을 벤치에 놓는다.
 Ethan：예전엔 관객이 믿으면 좋은 연기라고 생각했어요.
@@ -529,7 +529,7 @@ Ethan：저를 의심할 권리도, 다시 데이트하지 않을 권리도 있�
 
 # SCENE｜계약 검토실
 ⟦BG|bg_c09s03|%EA%B3%84%EC%95%BD%20%EA%B2%80%ED%86%A0%EC%8B%A4⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan이 원본 계약서와 화면 캡처를 비교한다.
 Vivian：일부 사업 조건은 방송에 공개할 수 없지만 독립 대표는 검토할 수 있습니다.
@@ -566,7 +566,7 @@ Ethan：그럼 검토받죠. 비밀 유지 조항으로 누군가의 신뢰를 �
 
 # SCENE｜여성 출연자 휴게실
 ⟦BG|bg_c10s01|%EC%97%AC%EC%84%B1%20%EC%B6%9C%EC%97%B0%EC%9E%90%20%ED%9C%B4%EA%B2%8C%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_09_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 중립적인 대표가 사생활을 보호하며 계약을 검토한다.
@@ -585,7 +585,7 @@ Chloe：같이 원본을 보여 달라고 하자.
 
 # SCENE｜공용 주방
 ⟦BG|bg_c10s02|%EA%B3%B5%EC%9A%A9%20%EC%A3%BC%EB%B0%A9⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Sienna가 자른 과일을 공용 탁자 가운데 놓는다.
 Leo：오늘은 인터뷰할 기분이 아닌 것 같네요.
@@ -595,7 +595,7 @@ Sienna：제 말이 다른 이야기로 편집되지 않을지 먼저 확인하�
 
 # SCENE｜편집 자료실 밖
 ⟦BG|bg_c10s03|%ED%8E%B8%EC%A7%91%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EB%B0%96⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan이 출연자들의 서명된 영상 심사 요청서를 받는다.
 Chloe：원본 영상의 타임코드가 어젯밤 방송과 달라요.
@@ -625,7 +625,7 @@ Morgan：원본을 보존하고 당사자들이 동의한 공개 범위를 확�
 
 # SCENE｜빌라 영상실
 ⟦BG|bg_c11s01|%EB%B9%8C%EB%9D%BC%20%EC%98%81%EC%83%81%EC%8B%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_10_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 각 출연자가 자발적으로 자료를 제출하고 사생활을 보호한다.
@@ -644,7 +644,7 @@ Morgan：지금 당장 카메라 앞에서 결백을 증명하라고 요구하�
 
 # SCENE｜테라스 휴게 공간
 ⟦BG|bg_c11s02|%ED%85%8C%EB%9D%BC%EC%8A%A4%20%ED%9C%B4%EA%B2%8C%20%EA%B3%B5%EA%B0%84⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Leo가 스태프가 준 공개 발언문을 접는다.
 Leo：당신이 하지 않은 말을 만들어 내진 않을게요.
@@ -654,7 +654,7 @@ Alexander：정정을 원하시면 공식 절차를 요구할 수 있습니다.
 
 # SCENE｜제작진 제어실
 ⟦BG|bg_c11s03|%EC%A0%9C%EC%9E%91%EC%A7%84%20%EC%A0%9C%EC%96%B4%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：예고 영상 목록에 최종 배신이라고 표시된 미완성 영상이 있다.
 Vivian：오늘 공개할 예정이 아니었는데요.
@@ -690,7 +690,7 @@ Morgan：문제는 아무 일도 일어나기 전에 만들어졌다는 겁니�
 
 # SCENE｜제작진 회의장
 ⟦BG|bg_c12s01|%EC%A0%9C%EC%9E%91%EC%A7%84%20%ED%9A%8C%EC%9D%98%EC%9E%A5⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_11_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 당사자들의 동의 범위에서 공개 내용을 바로잡는다.
@@ -715,7 +715,7 @@ Sienna：남고 싶어요. 하지만 누군가를 망신 줘서 유명해지고 
 
 # SCENE｜해변 집결 구역
 ⟦BG|bg_c12s02|%ED%95%B4%EB%B3%80%20%EC%A7%91%EA%B2%B0%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：카메라맨은 새 일정을 기다리고 출연자는 각자 참여 여부를 결정한다.
 Leo：오늘 촬영 안 하면 수영이나 갈래요.
@@ -725,7 +725,7 @@ Alexander：누구도 단체 행동에 강제로 참여해서는 안 됩니다.
 
 # SCENE｜제작진 접수 구역
 ⟦BG|bg_c12s03|%EC%A0%9C%EC%9E%91%EC%A7%84%20%EC%A0%91%EC%88%98%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan이 프로그램 로고가 찍힌 봉투를 받는다.
 Morgan：먼저 독립 대리인에게 보여 줘도 됩니다.
@@ -755,7 +755,7 @@ Ethan：다른 사람에게 한 약속과 충돌한다면 무작정 실행하지
 
 # SCENE｜계약 검토실
 ⟦BG|bg_c13s01|%EA%B3%84%EC%95%BD%20%EA%B2%80%ED%86%A0%EC%8B%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_12_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 출연자들이 자발적인 촬영과 사생활 보호 조건을 공동 제안한다.
@@ -775,7 +775,7 @@ Morgan：일반적인 연기 지시가 아닙니다. 상대방은 참여를 거�
 
 # SCENE｜빌라 잔디밭
 ⟦BG|bg_c13s02|%EB%B9%8C%EB%9D%BC%20%EC%9E%94%EB%94%94%EB%B0%AD⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan이 공연 의상을 걸어 두고 평범한 흰 셔츠만 입는다.
 Ethan：이 돈을 포기하고 정식으로 임무 계약을 해지할 수 있어요.
@@ -785,7 +785,7 @@ Ethan：그렇다고 그게 저를 좋아해야 할 이유가 되는 건 아니�
 
 # SCENE｜공용 접견실
 ⟦BG|bg_c13s03|%EA%B3%B5%EC%9A%A9%20%EC%A0%91%EA%B2%AC%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie가 임무 보수의 예산 항목을 확인하고 Morgan이 자료 출처를 기록한다.
 Natalie：일반 제작비로 지급된 게 아니에요.
@@ -815,7 +815,7 @@ Morgan：별도로 체결한 투자 계약에서 나왔습니다.
 
 # SCENE｜투자 계약 검토실
 ⟦BG|bg_c14s01|%ED%88%AC%EC%9E%90%20%EA%B3%84%EC%95%BD%20%EA%B2%80%ED%86%A0%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_13_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 독립 대표가 임무 내용을 검토하고 증거를 보관한다.
@@ -834,7 +834,7 @@ Morgan：동의 없는 개인 영상은 마지막 촬영에 쓰지 않겠습니�
 
 # SCENE｜섬의 연회장
 ⟦BG|bg_c14s02|%EC%84%AC%EC%9D%98%20%EC%97%B0%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：시상대 대신 자유롭게 앉을 수 있는 테이블이 놓인다.
 Vivian：마지막 행사에서 누구에게도 짝을 만들라고 요구하지 않겠습니다.
@@ -844,7 +844,7 @@ Chloe：어떤 기억을 남길지는 우리가 정하자.
 
 # SCENE｜해질녘 해변
 ⟦BG|bg_c14s03|%ED%95%B4%EC%A7%88%EB%85%98%20%ED%95%B4%EB%B3%80⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Morgan이 빈 초대장을 탁자에 놓는다.
 Morgan：내일 고백해도 좋고 그냥 작별 인사를 해도 됩니다.
@@ -874,7 +874,7 @@ Oliver：생방송 중에 답을 내지 않아도 되는 관계가 있죠.
 
 # SCENE｜작별 만찬
 ⟦BG|bg_c15s01|%EC%9E%91%EB%B3%84%20%EB%A7%8C%EC%B0%AC⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_14_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 명확히 허락한 내용만 사용한다.
@@ -894,7 +894,7 @@ Damien：작별 인사뿐이라도 이번에는 제대로 하고 싶어.
 
 # SCENE｜빌라 현관
 ⟦BG|bg_c15s02|%EB%B9%8C%EB%9D%BC%20%ED%98%84%EA%B4%80⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：출연자들이 짐을 싸고 있다. 진행자의 카운트다운은 들리지 않는다.
 Chloe：다음 여행은 우리끼리 계획하자.
@@ -904,7 +904,7 @@ Sienna：이번 사진은 각자 남길지 정하자.
 
 # SCENE｜섬의 선착장
 ⟦BG|bg_c15s03|%EC%84%AC%EC%9D%98%20%EC%84%A0%EC%B0%A9%EC%9E%A5⟧
-⟦TIME|22:00⟧
+⟦TIME|22%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：도시로 돌아갈 배가 기다리고 Morgan이 출연자들의 일정 확인서를 모은다.
 Morgan：방송은 끝났습니다. 반드시 풀어야 할 마지막 연애 문제는 없어요.

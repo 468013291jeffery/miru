@@ -14,7 +14,7 @@
 
 # SCENE｜Vestíbulo de contratación del grupo
 ⟦BG|bg_c01s01|Vest%C3%ADbulo%20de%20contrataci%C3%B3n%20del%20grupo⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：La persona que te rechazó ayer sigue en el mismo escritorio. Tu currículum todavía está allí.
 Responsable：Lo siento, la vacante ya está cubierta.
@@ -25,7 +25,7 @@ Adrian：Tú decides tu agenda de hoy. No le debes explicaciones a nadie.
 
 # SCENE｜Sala del consejo
 ⟦BG|bg_c01s02|Sala%20del%20consejo⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Hay una silla vacía al fondo de la larga mesa. La placa lleva grabado tu apellido.
 Victoria：Tener dinero no significa estar capacitada para dirigir una empresa.
@@ -42,7 +42,7 @@ Julian：Entonces que me diga ella misma qué quiere.
 
 # SCENE｜Ático en Manhattan
 ⟦BG|bg_c01s03|%C3%81tico%20en%20Manhattan⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Las luces de la ciudad se encienden tras los ventanales. Sobre el escritorio hay una vieja grabadora.
 Dante：Te la dejó tu padre. No he escuchado la grabación.
@@ -73,7 +73,7 @@ Adrian：Conozco parte de la historia. Puedes preguntarme o averiguarlo por tu c
 
 # SCENE｜Sala VIP del banco
 ⟦BG|bg_c02s01|Sala%20VIP%20del%20banco⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_01_a⟧
 旁白：El acuerdo anterior sigue vigente: El abogado inicia la transferencia. Las decisiones sobre el personal se tomarán por separado.
@@ -92,7 +92,7 @@ Robert：Hay un registro antiguo. Alguien pagó la renta de una familia durante 
 
 # SCENE｜Probador privado de una boutique
 ⟦BG|bg_c02s02|Probador%20privado%20de%20una%20boutique⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：La colección de toda la temporada cuelga de los percheros. La cuenta está en blanco.
 Eleanor：Compra lo que te guste. No tienes que llevarte toda la tienda para demostrar nada.
@@ -102,7 +102,7 @@ Eleanor：También puedes no comprar nada. El precio no decide tu gusto.
 
 # SCENE｜Estudio de la finca
 ⟦BG|bg_c02s03|Estudio%20de%20la%20finca⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert trae el libro original de pagos anónimos, con los bordes desgastados.
 Robert：Los primeros pagos son anteriores a tu mayoría de edad. Iban a familiares o arrendadores.
@@ -138,7 +138,7 @@ Robert：Con tu autorización puedo encargar una auditoría independiente.
 
 # SCENE｜Cafetería de la esquina
 ⟦BG|bg_c03s01|Cafeter%C3%ADa%20de%20la%20esquina⟧
-⟦TIME|08:30⟧
+⟦TIME|08%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_02_a⟧
 旁白：El acuerdo anterior sigue vigente: El contador empieza a rastrear los pagos.
@@ -157,7 +157,7 @@ Julian：Cámbiala de fecha. Esto no tiene nada que ver con que aceptes mi propu
 
 # SCENE｜Sala de negociación
 ⟦BG|bg_c03s02|Sala%20de%20negociaci%C3%B3n⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Una moneda de un dólar descansa junto a la propuesta de compra.
 Julian：El dólar compra una filial endeudada y yo asumo sus deudas. No te compra a ti.
@@ -173,7 +173,7 @@ Julian：No me des mejores condiciones por el desayuno. Quiero que ganes limpiam
 
 # SCENE｜Terraza del club privado
 ⟦BG|bg_c03s03|Terraza%20del%20club%20privado⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：La puesta de sol ilumina su reloj. Separa una invitación a cenar de los documentos de compra.
 Julian：El negocio me interesa por ambición. Tú, por curiosidad. Son cosas distintas.
@@ -203,7 +203,7 @@ Julian：Si quieres investigar mi pasado, no voy a impedírtelo.
 
 # SCENE｜Galería independiente
 ⟦BG|bg_c04s01|Galer%C3%ADa%20independiente⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_03_a⟧
 旁白：El acuerdo anterior sigue vigente: La cita se organiza según tus preferencias; las condiciones comerciales siguen independientes.
@@ -222,7 +222,7 @@ Noah：Si de verdad te gusta, te lo vendo por un dólar. También puedes decir q
 
 # SCENE｜Taller de la galería
 ⟦BG|bg_c04s02|Taller%20de%20la%20galer%C3%ADa⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Junto al lienzo a medio secar hay un periódico del año en que cerró la fábrica.
 Noah：Mi madre trabajaba allí. Nunca volvió a conseguir un empleo estable.
@@ -232,7 +232,7 @@ Noah：No te culpo por los errores de tu padre. Tampoco voy a fingir que no ocur
 
 # SCENE｜Trastienda de la galería
 ⟦BG|bg_c04s03|Trastienda%20de%20la%20galer%C3%ADa⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya coloca el registro de la exposición sobre la mesa. Un símbolo antiguo aparece tras el marco.
 Noah：Es el de la asociación de ayuda mutua de los trabajadores. Mi madre pertenecía a ella.
@@ -268,7 +268,7 @@ Noah：¿Hablamos del cuadro o de aquella historia? Las dos cosas están bien.
 
 # SCENE｜Vestidor de la finca
 ⟦BG|bg_c05s01|Vestidor%20de%20la%20finca⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_04_a⟧
 旁白：El acuerdo anterior sigue vigente: Se registran las condiciones acordadas y la procedencia de la obra.
@@ -287,7 +287,7 @@ Eleanor：Lo importante no es quién esté a tu lado. Es dónde quieres estar t�
 
 # SCENE｜Salón de la gala benéfica
 ⟦BG|bg_c05s02|Sal%C3%B3n%20de%20la%20gala%20ben%C3%A9fica⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：Bajo la lámpara, Julian extiende la mano. Adrian espera en silencio.
 Julian：Un baile. Prometo no hablar de acciones.
@@ -299,7 +299,7 @@ Noah：Hay una exposición al aire libre. No hace falta bailar.
 
 # SCENE｜Exposición de donantes
 ⟦BG|bg_c05s03|Exposici%C3%B3n%20de%20donantes⟧
-⟦TIME|21:30⟧
+⟦TIME|21%3A30⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante reconoce un nombre en el muro de donantes.
 Maya：La mayoría de los primeros beneficiarios eran empleados de la fábrica.
@@ -329,7 +329,7 @@ Dante：Mi madre también recibió ayuda de este fondo.
 
 # SCENE｜Patio de la finca
 ⟦BG|bg_c06s01|Patio%20de%20la%20finca⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_05_a⟧
 旁白：El acuerdo anterior sigue vigente: Solo se concreta la invitación aceptada; los demás respetan tu decisión.
@@ -348,7 +348,7 @@ Dante：Acepté este trabajo por motivos personales. No me debes nada.
 
 # SCENE｜Antigua oficina de ayuda mutua
 ⟦BG|bg_c06s02|Antigua%20oficina%20de%20ayuda%20mutua⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Las paredes conservan listas de trabajadores. En el archivador quedan recibos antiguos.
 Maya：Estos registros son públicos. Los datos privados requieren otro permiso.
@@ -358,7 +358,7 @@ Dante：Puedo demostrar que ayudó a mi familia. No sé qué ocurrió entre ella
 
 # SCENE｜Garaje de la finca
 ⟦BG|bg_c06s03|Garaje%20de%20la%20finca⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Dante guarda las llaves y saca una fotografía que conserva desde hace años.
 Dante：Un abogado investigaba la fábrica. Recuerdo su apellido.
@@ -388,7 +388,7 @@ Dante：Entenderé si prefieres que otra persona investigue esta parte.
 
 # SCENE｜Comedor del ático
 ⟦BG|bg_c07s01|Comedor%20del%20%C3%A1tico⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_06_a⟧
 旁白：El acuerdo anterior sigue vigente: Puede compartir sus experiencias directas sin afirmar lo que desconoce.
@@ -407,7 +407,7 @@ Adrian：Entonces solo conocía los datos básicos de la familia.
 
 # SCENE｜Archivo del despacho jurídico
 ⟦BG|bg_c07s02|Archivo%20del%20despacho%20jur%C3%ADdico⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Las cajas de documentos están ordenadas por años, desde antes de tu mayoría de edad.
 Adrian：La ayuda venía de un fideicomiso. Yo adelanté algunos pagos.
@@ -417,7 +417,7 @@ Adrian：Acepté un encargo confidencial de tu padre. Eso no me da derecho a int
 
 # SCENE｜Ventanales del ático
 ⟦BG|bg_c07s03|Ventanales%20del%20%C3%A1tico⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian está frente al cristal; sus gemelos reflejan las luces de la ciudad.
 Adrian：Si solo quieres que sea tu abogado, lo respetaré.
@@ -447,7 +447,7 @@ Adrian：Puedes saber la verdad antes de decidir si quieres que siga aquí.
 
 # SCENE｜Salón del museo privado
 ⟦BG|bg_c08s01|Sal%C3%B3n%20del%20museo%20privado⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_gala⟧
 ⟦IF|heiress_07_a⟧
 旁白：El acuerdo anterior sigue vigente: Puede revelar lo que sabe y su papel en los pagos.
@@ -466,7 +466,7 @@ Noah：Algunos ni siquiera la necesitan normalmente.
 
 # SCENE｜Pasillo lateral del museo
 ⟦BG|bg_c08s02|Pasillo%20lateral%20del%20museo⟧
-⟦TIME|20:40⟧
+⟦TIME|20%3A40⟧
 ⟦BGM|heiress_bgm_gala⟧
 旁白：En el pasillo oscuro, Adrian sostiene un expediente sellado.
 Victoria：¿No aceptaste aquel encargo para detener la herencia?
@@ -477,7 +477,7 @@ Adrian：Lo di por terminado. Deja de usarlo como moneda de cambio.
 
 # SCENE｜Sala de descanso del museo
 ⟦BG|bg_c08s03|Sala%20de%20descanso%20del%20museo⟧
-⟦TIME|21:15⟧
+⟦TIME|21%3A15⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Maya deja sobre la mesa una agenda obtenida legalmente.
 Maya：Reunirse en privado no demuestra un delito. Estas fechas sí merecen revisión.
@@ -513,7 +513,7 @@ Adrian：Debí explicarte antes el conflicto. Tienes derecho a pedirme que me ap
 
 # SCENE｜Antigua fábrica
 ⟦BG|bg_c09s01|Antigua%20f%C3%A1brica⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_08_a⟧
 旁白：El acuerdo anterior sigue vigente: Los involucrados deben explicar la reunión a asesores independientes.
@@ -532,7 +532,7 @@ Julian：En esa época solo miraba las cifras. Es responsabilidad mía.
 
 # SCENE｜Sala de audiencia
 ⟦BG|bg_c09s02|Sala%20de%20audiencia⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian entrega un plan de reparación a un revisor externo, no a ti para firmarlo.
 Julian：No voy a presentar este dinero como un regalo para ti.
@@ -548,7 +548,7 @@ Robert：Los afectados deben decidir si lo aceptan.
 
 # SCENE｜Mesa junto a la ventana del café
 ⟦BG|bg_c09s03|Mesa%20junto%20a%20la%20ventana%20del%20caf%C3%A9⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Julian se quita el reloj y deja al descubierto una marca oscura en la muñeca.
 Julian：Soy bueno ganando. Eso no quiere decir que nunca me equivoque.
@@ -578,7 +578,7 @@ Julian：No tienes que perdonarme. Este documento sigue siendo parte de la inves
 
 # SCENE｜Barrio de tu antiguo departamento
 ⟦BG|bg_c10s01|Barrio%20de%20tu%20antiguo%20departamento⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_09_a⟧
 旁白：El acuerdo anterior sigue vigente: Una entidad externa evalúa la propuesta.
@@ -597,7 +597,7 @@ Vecino：¿Tu padre? Una vez vi a un hombre que buscaba a tu madre.
 
 # SCENE｜Parque del barrio
 ⟦BG|bg_c10s02|Parque%20del%20barrio⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Dante deja una bolsa de pan en una banca. No lleva su uniforme habitual.
 Dante：Hoy no hay agenda formal. Si prefieres que me vaya, esperaré en otro sitio.
@@ -607,7 +607,7 @@ Dante：A veces un día común y corriente es lo más difícil de conseguir.
 
 # SCENE｜Sala del ático
 ⟦BG|bg_c10s03|Sala%20del%20%C3%A1tico⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Eleanor deja la tarjeta de contacto del vecino sobre la mesa.
 Eleanor：Está dispuesto a contar lo que vio, aunque no recuerda todo.
@@ -637,7 +637,7 @@ Eleanor：Mañana puedes descansar o seguir investigando. Tú eliges.
 
 # SCENE｜Archivo corporativo
 ⟦BG|bg_c11s01|Archivo%20corporativo⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_10_a⟧
 旁白：El acuerdo anterior sigue vigente: Solo se suman quienes invites; los bienes no cambian.
@@ -656,7 +656,7 @@ Robert：El despacho de Adrian recibió el pago.
 
 # SCENE｜Sala del despacho jurídico
 ⟦BG|bg_c11s02|Sala%20del%20despacho%20jur%C3%ADdico⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Adrian extiende su declaración de conflicto de intereses.
 Adrian：Acepté el encargo. Luego vi que las pruebas no respaldaban lo que querían.
@@ -666,7 +666,7 @@ Abogado：Que siga representándote depende exclusivamente de ti.
 
 # SCENE｜Estudio del ático
 ⟦BG|bg_c11s03|Estudio%20del%20%C3%A1tico⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Eleanor trae el resumen de la reunión; Adrian espera fuera en lugar de entrar.
 Adrian：Si quieres que me vaya, entregaré todo como corresponde.
@@ -696,7 +696,7 @@ Eleanor：No tienes que decidir esta noche en quién confiarás el resto de tu v
 
 # SCENE｜Sala de recepción corporativa
 ⟦BG|bg_c12s01|Sala%20de%20recepci%C3%B3n%20corporativa⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_11_a⟧
 旁白：El acuerdo anterior sigue vigente: Otro abogado asume el trabajo y Adrian queda disponible como testigo.
@@ -716,7 +716,7 @@ Robert：Hay que verificar los documentos. Una sola hoja no decide nada.
 
 # SCENE｜Sala de mediación
 ⟦BG|bg_c12s02|Sala%20de%20mediaci%C3%B3n⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Morgan despliega una carta de su madre.
 Morgan：No vine a robarte la vida. Estoy harta de que me traten como si no existiera.
@@ -726,7 +726,7 @@ Abogado：El parentesco, la condición de beneficiaria y la validez del testamen
 
 # SCENE｜Biblioteca de la finca
 ⟦BG|bg_c12s03|Biblioteca%20de%20la%20finca⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Dos sobres, sellados con años de diferencia, esperan en la mesa.
 Eleanor：Tu padre sabía que alguien podría buscarte.
@@ -756,7 +756,7 @@ Robert：Hay que comprobar cada documento por separado. Una reliquia no demuestr
 
 # SCENE｜Biblioteca de la finca
 ⟦BG|bg_c13s01|Biblioteca%20de%20la%20finca⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 ⟦IF|heiress_12_a⟧
 旁白：El acuerdo anterior sigue vigente: La reclamación se tramita sin congelar bienes no disputados transferidos legalmente.
@@ -776,7 +776,7 @@ Robert：Admite que aprobó la reestructuración y dejó constancia de medidas c
 
 # SCENE｜Asociación de ayuda mutua
 ⟦BG|bg_c13s02|Asociaci%C3%B3n%20de%20ayuda%20mutua⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Noah pone una copia de la carta junto a una foto del antiguo lugar de trabajo de su madre.
 Noah：Hay gente que pasó toda su vida esperando esta disculpa.
@@ -786,7 +786,7 @@ Noah：Tú tienes derecho a tu postura. Yo también tengo derecho a mis sentimie
 
 # SCENE｜Oficina de cumplimiento
 ⟦BG|bg_c13s03|Oficina%20de%20cumplimiento⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|heiress_bgm_ledger⟧
 旁白：Robert extiende los registros de votación de años anteriores.
 Victoria：Si vas a publicarlo, espero que revisen las decisiones de todos.
@@ -816,7 +816,7 @@ Robert：Tu decisión solo afecta los bienes y derechos que realmente controlas.
 
 # SCENE｜Sala de reuniones del grupo
 ⟦BG|bg_c14s01|Sala%20de%20reuniones%20del%20grupo⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_13_a⟧
 旁白：El acuerdo anterior sigue vigente: Una entidad independiente conserva las pruebas y revisa la compensación aparte.
@@ -835,7 +835,7 @@ Robert：Conservar el control, delegarlo o vender requiere un procedimiento form
 
 # SCENE｜Invernadero de la finca
 ⟦BG|bg_c14s02|Invernadero%20de%20la%20finca⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Noah apoya un cuadro sin terminar en la ventana; Dante cambia una lámpara rota.
 Noah：Aunque mañana decidas no hacer nada, hoy merece la pena.
@@ -845,7 +845,7 @@ Dante：Puedes delegar tu agenda. O reservarte el día entero.
 
 # SCENE｜Estudio del ático
 ⟦BG|bg_c14s03|Estudio%20del%20%C3%A1tico⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Cuatro invitaciones privadas de personas distintas están sobre el escritorio, sin condiciones comerciales.
 Eleanor：Son invitaciones, no tareas pendientes.
@@ -875,7 +875,7 @@ Eleanor：Ahora puedes decidir qué merece tu tiempo.
 
 # SCENE｜Piso ejecutivo del grupo
 ⟦BG|bg_c15s01|Piso%20ejecutivo%20del%20grupo⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 ⟦IF|heiress_14_a⟧
 旁白：El acuerdo anterior sigue vigente: Se preparan nuevas reglas de gobierno corporativo; las relaciones quedan aparte.
@@ -894,7 +894,7 @@ Victoria：Podemos seguir trabajando juntos o reorganizarnos formalmente.
 
 # SCENE｜Terraza de la finca
 ⟦BG|bg_c15s02|Terraza%20de%20la%20finca⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Hay bebidas en la terraza; el camino de entrada conduce hacia la ciudad.
 Dante：Si quieres viajar, puedo ayudarte a organizar la seguridad. También puedes ir sola.
@@ -904,7 +904,7 @@ Eleanor：Quien te agrade será bienvenido, pero nadie tiene que quedarse por ob
 
 # SCENE｜Ventanales del ático
 ⟦BG|bg_c15s03|Ventanales%20del%20%C3%A1tico⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|heiress_bgm_cityglass⟧
 旁白：Se encienden las luces de la ciudad. El antiguo colgante sigue en el escritorio.
 Eleanor：Esta es tu vida, no un segundo testamento de tu padre.

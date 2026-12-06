@@ -138,3 +138,25 @@
     };
   }
 })();
+/* Capture consumed scene transitions for only the three v3.3 titles. */
+(() => {
+  'use strict';
+  if (typeof pkDirective !== 'function') return;
+  const slugs = new Set(['the-billion-dollar-heiress','everyone-wants-you','love-is-illegal']);
+  const handler=pkDirective;
+  pkDirective=function(th,beat) {
+    const result=handler.apply(this,arguments);
+    const w=th&&wd(th.wid), d=beat&&beat[2];
+    const assets=w&&OFF94.assets[w.community];
+    if (w?.pack && assets?.rv33?.schema===1 && slugs.has(assets.rv33.slug) && th.pk &&
+        beat[0]==='sys' && beat[1]==='scene' && !(th.pk.q||[]).includes(beat) &&
+        d && Object.hasOwn(assets.scene_present||{},d.bg94)) {
+      const names=assets.scene_present[d.bg94];
+      const ids=names.map(name=>(w.cast||[]).find(id=>(ch(id)?.n94?.zh||ch(id)?.n)===name)).filter(Boolean);
+      th.present=ids.slice();
+      if(th.addr&&!th.present.includes(th.addr)) th.addr=null;
+      th.pk.nativeScene={place:d.place,time:d.time,present:ids.slice()};
+    }
+    return result;
+  };
+})();

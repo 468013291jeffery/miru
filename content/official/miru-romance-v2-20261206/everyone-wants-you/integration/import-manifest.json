@@ -3,30 +3,30 @@
     "locale": "en-US",
     "title": "Everyone Wants You",
     "source_sha256": "a208f5857055dba5d82cbfc6083183b74dc156dcb6d66e096e6bf691d2573da8",
-    "import_sha256": "dbf9d6b6b96bb9f23059d084e088fcdd6a4a4420013efe076b216e511288ef59"
+    "import_sha256": "d2a32f1edae4729a6c0eb5a3f45836081c479a96a85b3a7253d0f78ceacd05df"
   },
   {
     "locale": "es-419",
     "title": "Todos quieren estar contigo",
     "source_sha256": "3319b8c2c28da39e317456f93810b4462ae152ffd220ee93e54ff06a111b00b2",
-    "import_sha256": "382041bed7f56784bfb8ddd5f88b003b4bda0fccd716967829118d2d49345605"
+    "import_sha256": "c434512e5d7a5672a0abf57ce9b36b8e3273838d8aac736e20465acfd6280263"
   },
   {
     "locale": "ja-JP",
     "title": "全員が恋に落ちる：最高の恋愛リアリティショー",
     "source_sha256": "e776d0ff639b80e7589a27661f58c70ef681833fceead08c8addb47cecc04cf2",
-    "import_sha256": "49a4e1663bd2db9a4368315e0a75ff3bbdf348aaa1770996585d7dd5527a860f"
+    "import_sha256": "055e6541bdc69942457d2dc6beb5e73bd403738de199d745c8b3c4a72fed2b57"
   },
   {
     "locale": "ko-KR",
     "title": "모두가 너에게 반했다: 최고의 연애 리얼리티",
     "source_sha256": "f4493852717072545a4844eab684a6222f55388bd2a52d0e855ff6a2c4523c94",
-    "import_sha256": "d8b1c01d7f758703d24615320d03c1085347f0e6dbdc5816975d5f2a464ba5f1"
+    "import_sha256": "0130aed11c1d39a821f36f1ea763b9b9e13984948d78101e18a8e7d57282779a"
   },
   {
     "locale": "zh-Hant",
     "title": "全員心動：頂級戀綜",
     "source_sha256": "00e8cf26c10050b54063e3074be71a87a4fb183a8595e04a7fa5b7ded40c6c04",
-    "import_sha256": "3bd74ad0d822b6dcdb68c6d581ec9e324fe71b5b62c6a385628ccf9a3902d246"
+    "import_sha256": "72edc51ded7982168c4e039377d9ab3b8c75bf6bc966ccb029aaefde2a9615d2"
   }
 ]

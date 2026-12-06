@@ -15,7 +15,7 @@
 
 # SCENE｜海島別墅客廳
 ⟦BG|bg_c01s01|%E6%B5%B7%E5%B3%B6%E5%88%A5%E5%A2%85%E5%AE%A2%E5%BB%B3⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：客廳正在直播初次見面，Damien抬頭時笑容突然消失。
 Damien：「關掉攝影機。如果我知道她會來，我根本不會簽約。」
@@ -26,7 +26,7 @@ Alexander：「先問她願不願意跟你待在同一個節目裡。」
 
 # SCENE｜別墅露台
 ⟦BG|bg_c01s02|%E5%88%A5%E5%A2%85%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo把冰飲放在桌上，Oliver則把另一張椅子拉到陰影裡。
 Leo：「明天要不要跟一個沒讓你失望過的男人約會？」
@@ -36,7 +36,7 @@ Alexander：「讓她先放好行李，你們的競爭可以晚點開始。」
 
 # SCENE｜直播大廳
 ⟦BG|bg_c01s03|%E7%9B%B4%E6%92%AD%E5%A4%A7%E5%BB%B3⟧
-⟦TIME|23:00⟧
+⟦TIME|23%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：主持人拆開預錄的特別投票：如果能帶一位嘉賓離開鏡頭，你會選誰？
 Morgan：「五張卡片上，竟然都是同一個名字。」
@@ -72,7 +72,7 @@ Morgan：「五張卡片上，竟然都是同一個名字。」
 
 # SCENE｜別墅廚房
 ⟦BG|bg_c02s01|%E5%88%A5%E5%A2%85%E5%BB%9A%E6%88%BF⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_01_a⟧
 旁白：先前的安排仍然有效：製作人需說明選角與退出條款。
@@ -91,7 +91,7 @@ Chloe：「我想拍一張這個畫面，比昨天的剪輯真實多了。」
 
 # SCENE｜泳池餐桌
 ⟦BG|bg_c02s02|%E6%B3%B3%E6%B1%A0%E9%A4%90%E6%A1%8C⟧
-⟦TIME|10:30⟧
+⟦TIME|10%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Alexander把未拆封的早餐放在公共桌上，沒有特意留下誰的名字。
 Natalie：「節目組希望我們互相搶人，我比較想先吃飯。」
@@ -101,7 +101,7 @@ Alexander：「同感。真正的關係不該由主持人的秒錶決定。」
 
 # SCENE｜公共休息室
 ⟦BG|bg_c02s03|%E5%85%AC%E5%85%B1%E4%BC%91%E6%81%AF%E5%AE%A4⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe撿起卡片，交給主持人核對。
 Morgan：「這是工作人員用的提示卡，不是嘉賓的義務。」
@@ -131,7 +131,7 @@ Chloe：「上面為什麼有我們的名字？」
 
 # SCENE｜海灘挑戰區
 ⟦BG|bg_c03s01|%E6%B5%B7%E7%81%98%E6%8C%91%E6%88%B0%E5%8D%80⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_02_a⟧
 旁白：先前的安排仍然有效：該嘉賓依真實互動獲得相處機會。
@@ -150,7 +150,7 @@ Morgan：「不參加也不影響你接下來的節目資格。」
 
 # SCENE｜海灘補給站
 ⟦BG|bg_c03s02|%E6%B5%B7%E7%81%98%E8%A3%9C%E7%B5%A6%E7%AB%99⟧
-⟦TIME|15:30⟧
+⟦TIME|15%3A30⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Leo的隊伍遺失了重要接力旗，Chloe指向遠處的沙丘。
 Leo：「如果我現在去找，冠軍可能就是別人的了。」
@@ -167,7 +167,7 @@ Leo：「我寧願輸給真正的對手。」
 
 # SCENE｜海島頒獎台
 ⟦BG|bg_c03s03|%E6%B5%B7%E5%B3%B6%E9%A0%92%E7%8D%8E%E5%8F%B0⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：主持人宣布名次，並拿出一張特別獎品卡。
 Morgan：「獲勝者可提名一次私人約會時段，受邀者可以拒絕。」
@@ -197,7 +197,7 @@ Natalie：「所以獎品不是某個人，而是提出邀請的機會。」
 
 # SCENE｜別墅行程板
 ⟦BG|bg_c04s01|%E5%88%A5%E5%A2%85%E8%A1%8C%E7%A8%8B%E6%9D%BF⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 ⟦IF|dating_03_a⟧
 旁白：先前的安排仍然有效：兩人依實際表現完成挑戰。
@@ -216,7 +216,7 @@ Alexander：「確定。不過邀約要由對方接受。」
 
 # SCENE｜海邊私人露台
 ⟦BG|bg_c04s02|%E6%B5%B7%E9%82%8A%E7%A7%81%E4%BA%BA%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：露台上只有茶、海風與兩張空椅，沒有公開攝影器材。
 Alexander：「我不會要求你把私人談話當成節目的素材。」
@@ -227,7 +227,7 @@ Alexander：「如果不想聊感情，我們可以聊你真正想做的事。�
 
 # SCENE｜節目後台
 ⟦BG|bg_c04s03|%E7%AF%80%E7%9B%AE%E5%BE%8C%E5%8F%B0⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_TIDE⟧
 旁白：Chloe拿著自己有權查閱的錄製備忘錄走來。
 Chloe：「上面有要求嘉賓在某些畫面做出嫉妒表情的指令。」
@@ -257,7 +257,7 @@ Morgan：「那是製作提示，不應該當成真實感情證據。」
 
 # SCENE｜早餐訪談區
 ⟦BG|bg_c05s01|%E6%97%A9%E9%A4%90%E8%A8%AA%E8%AB%87%E5%8D%80⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_04_a⟧
 旁白：先前的安排仍然有效：依玩家同意安排，不自動建立關係。
@@ -277,7 +277,7 @@ Morgan：「興趣不是授權。現在先停止播放。」
 
 # SCENE｜別墅側廊
 ⟦BG|bg_c05s02|%E5%88%A5%E5%A2%85%E5%81%B4%E5%BB%8A⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien把收音麥克風交回工作人員，停在離你一段距離的位置。
 Damien：「那段關係不是我可以替你講述的故事。」
@@ -287,7 +287,7 @@ Damien：「我有一件當年的事想解釋，但不必在鏡頭前。」
 
 # SCENE｜製作組會議室
 ⟦BG|bg_c05s03|%E8%A3%BD%E4%BD%9C%E7%B5%84%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie將合約翻到私人資料授權條款。
 Natalie：「如果節目可以任意公布一個人的過去，那所有人都有問題。」
@@ -317,7 +317,7 @@ Vivian：「我們會重新審查原始授權。」
 
 # SCENE｜海邊長椅
 ⟦BG|bg_c06s01|%E6%B5%B7%E9%82%8A%E9%95%B7%E6%A4%85⟧
-⟦TIME|08:00⟧
+⟦TIME|08%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_05_a⟧
 旁白：先前的安排仍然有效：公開內容限定玩家同意的範圍。
@@ -336,7 +336,7 @@ Damien：「我甚至沒問你。那是我的錯。」
 
 # SCENE｜圖書室
 ⟦BG|bg_c06s02|%E5%9C%96%E6%9B%B8%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver取出節目提供的郵件核對設備，將資料留在Damien面前。
 Damien：「我收到的是一封轉寄的通知，不是你親自寄給我的。」
@@ -352,7 +352,7 @@ Oliver：「來源和日期可以查，感情不能靠推理判定。」
 
 # SCENE｜別墅花園
 ⟦BG|bg_c06s03|%E5%88%A5%E5%A2%85%E8%8A%B1%E5%9C%92⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Damien把信收回信封，留下一份可供核對的副本。
 Damien：「我曾經以為先離開就能少受傷，結果只讓別人受傷。」
@@ -382,7 +382,7 @@ Damien：「你可以永遠不原諒我。我會尊重你的決定。」
 
 # SCENE｜別墅接待區
 ⟦BG|bg_c07s01|%E5%88%A5%E5%A2%85%E6%8E%A5%E5%BE%85%E5%8D%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_06_a⟧
 旁白：先前的安排仍然有效：Damien可坦白已知事實，不預設復合。
@@ -401,7 +401,7 @@ Alexander：「這是贊助商展示品，不該被當成任何人的私人禮�
 
 # SCENE｜海島商務室
 ⟦BG|bg_c07s02|%E6%B5%B7%E5%B3%B6%E5%95%86%E5%8B%99%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie查閱公開的節目公司投資者資料。
 Natalie：「你的基金持有電視台股份？」
@@ -411,7 +411,7 @@ Alexander：「透過基金間接持有。我來之前沒有參與選角。」
 
 # SCENE｜露台
 ⟦BG|bg_c07s03|%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Alexander把禮盒留在公共展示區，自己只帶了一張餐廳菜單。
 Alexander：「我知道錢有時候會讓人很難說不。」
@@ -441,7 +441,7 @@ Alexander：「我希望你拒絕我時，跟拒絕其他人一樣容易。」
 
 # SCENE｜別墅閱讀區
 ⟦BG|bg_c08s01|%E5%88%A5%E5%A2%85%E9%96%B1%E8%AE%80%E5%8D%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_07_a⟧
 旁白：先前的安排仍然有效：Alexander說明已公開與可核對的資料。
@@ -460,7 +460,7 @@ Oliver：「我參加過一場公開閱讀活動，有人讓我記住了一個�
 
 # SCENE｜露天閱讀角
 ⟦BG|bg_c08s02|%E9%9C%B2%E5%A4%A9%E9%96%B1%E8%AE%80%E8%A7%92⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Oliver把公開活動的海報和自己的筆記分開放置。
 Oliver：「我記得那天你問過一個問題。但我不會說自己因此了解你的人生。」
@@ -470,7 +470,7 @@ Oliver：「小說人物是虛構的。如果有讓你不舒服的部分，我�
 
 # SCENE｜公共餐桌
 ⟦BG|bg_c08s03|%E5%85%AC%E5%85%B1%E9%A4%90%E6%A1%8C⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie看到選角公告的日期，指向桌上的活動海報。
 Natalie：「原來你參加那場活動後不久就報名了節目。」
@@ -500,7 +500,7 @@ Oliver：「對。我是為了嘗試認識真實的人，不是為了完成小�
 
 # SCENE｜直播餐廳
 ⟦BG|bg_c09s01|%E7%9B%B4%E6%92%AD%E9%A4%90%E5%BB%B3⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_08_a⟧
 旁白：先前的安排仍然有效：Oliver分享公開活動的相遇與創作限制。
@@ -519,7 +519,7 @@ Morgan：「先停止直播，我們需要確認這份文件的來源。」
 
 # SCENE｜更衣室外走廊
 ⟦BG|bg_c09s02|%E6%9B%B4%E8%A1%A3%E5%AE%A4%E5%A4%96%E8%B5%B0%E5%BB%8A⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan摘下平時精緻的造型配件，將合約副本放在長椅上。
 Ethan：「我以前以為，只要觀眾相信，就算演得好。」
@@ -529,7 +529,7 @@ Ethan：「你有權質疑我，也有權不再跟我約會。」
 
 # SCENE｜合約審查室
 ⟦BG|bg_c09s03|%E5%90%88%E7%B4%84%E5%AF%A9%E6%9F%A5%E5%AE%A4⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan將原始版本與螢幕截圖並排比對。
 Vivian：「部分商業條款不能在直播中公布，但可由獨立代表審查。」
@@ -566,7 +566,7 @@ Ethan：「那就請代表審查。我不會拿保密條款逼人信任我。」
 
 # SCENE｜女孩們的休息室
 ⟦BG|bg_c10s01|%E5%A5%B3%E5%AD%A9%E5%80%91%E7%9A%84%E4%BC%91%E6%81%AF%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_09_a⟧
 旁白：先前的安排仍然有效：合約交由中立人員審查，限制私人資料披露。
@@ -585,7 +585,7 @@ Chloe：「我們可以一起要求看原始素材。」
 
 # SCENE｜公共廚房
 ⟦BG|bg_c10s02|%E5%85%AC%E5%85%B1%E5%BB%9A%E6%88%BF⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Sienna把切好的水果推向公共桌中央。
 Leo：「你今天看起來不太想錄訪談。」
@@ -595,7 +595,7 @@ Sienna：「我希望先確定我的話不會被拼成另一個故事。」
 
 # SCENE｜剪輯資料室外
 ⟦BG|bg_c10s03|%E5%89%AA%E8%BC%AF%E8%B3%87%E6%96%99%E5%AE%A4%E5%A4%96⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Morgan接收各嘉賓簽署的素材審查要求。
 Chloe：「這段原始影片的時間碼，跟昨晚播出的版本不一樣。」
@@ -625,7 +625,7 @@ Morgan：「我們會保留原檔，先確認當事人同意的範圍。」
 
 # SCENE｜別墅影音室
 ⟦BG|bg_c11s01|%E5%88%A5%E5%A2%85%E5%BD%B1%E9%9F%B3%E5%AE%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_10_a⟧
 旁白：先前的安排仍然有效：各嘉賓自願提交資料並保留隱私。
@@ -644,7 +644,7 @@ Morgan：「不要在鏡頭前要求任何人立刻自證清白。」
 
 # SCENE｜露台休息區
 ⟦BG|bg_c11s02|%E9%9C%B2%E5%8F%B0%E4%BC%91%E6%81%AF%E5%8D%80⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Leo把工作人員遞來的公開發言稿折起。
 Leo：「我不會替你編一句你沒說過的話。」
@@ -654,7 +654,7 @@ Alexander：「如果你希望更正，我們可以要求正式程序。」
 
 # SCENE｜製作組控制室
 ⟦BG|bg_c11s03|%E8%A3%BD%E4%BD%9C%E7%B5%84%E6%8E%A7%E5%88%B6%E5%AE%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：控制室的預告列表出現一段標示為『最終背叛』的未完成影片。
 Vivian：「這段本來不該今天發布。」
@@ -690,7 +690,7 @@ Morgan：「問題是它在事件尚未發生前就已經做好了。」
 
 # SCENE｜節目會議廳
 ⟦BG|bg_c12s01|%E7%AF%80%E7%9B%AE%E6%9C%83%E8%AD%B0%E5%BB%B3⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_11_a⟧
 旁白：先前的安排仍然有效：公開內容依當事人授權修正。
@@ -715,7 +715,7 @@ Sienna：「我想留下。我不想靠羞辱別人出名。」
 
 # SCENE｜海邊集合區
 ⟦BG|bg_c12s02|%E6%B5%B7%E9%82%8A%E9%9B%86%E5%90%88%E5%8D%80⟧
-⟦TIME|15:00⟧
+⟦TIME|15%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：攝影師等待新安排，嘉賓自行決定是否參加。
 Leo：「今天如果不拍，我就去游泳。」
@@ -725,7 +725,7 @@ Alexander：「任何一個人都不應該被迫加入集體行動。」
 
 # SCENE｜製作組接待區
 ⟦BG|bg_c12s03|%E8%A3%BD%E4%BD%9C%E7%B5%84%E6%8E%A5%E5%BE%85%E5%8D%80⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：一只印有節目標誌的信封交到Ethan手中。
 Morgan：「你可以請獨立代表先看。」
@@ -755,7 +755,7 @@ Ethan：「如果內容和我對別人的承諾衝突，我不會直接執行。
 
 # SCENE｜合約審查室
 ⟦BG|bg_c13s01|%E5%90%88%E7%B4%84%E5%AF%A9%E6%9F%A5%E5%AE%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 ⟦IF|dating_12_a⟧
 旁白：先前的安排仍然有效：嘉賓共同提出自願錄影及隱私條款。
@@ -775,7 +775,7 @@ Morgan：「這不是一般演出提示。當事人有權拒絕參與。」
 
 # SCENE｜別墅草坪
 ⟦BG|bg_c13s02|%E5%88%A5%E5%A2%85%E8%8D%89%E5%9D%AA⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Ethan把演出服掛回衣架，只穿著普通白襯衫。
 Ethan：「我可以放棄這筆報酬，正式解除任務。」
@@ -785,7 +785,7 @@ Ethan：「但我不能把拒絕任務包裝成你應該愛我的理由。」
 
 # SCENE｜公共會客室
 ⟦BG|bg_c13s03|%E5%85%AC%E5%85%B1%E6%9C%83%E5%AE%A2%E5%AE%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_OFF_AIR⟧
 旁白：Natalie核對任務報酬的預算科目，Morgan記錄證據來源。
 Natalie：「這筆費用不是一般節目製作支出。」
@@ -815,7 +815,7 @@ Morgan：「它來自一份另行簽署的投資案。」
 
 # SCENE｜投資案審查室
 ⟦BG|bg_c14s01|%E6%8A%95%E8%B3%87%E6%A1%88%E5%AF%A9%E6%9F%A5%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_13_a⟧
 旁白：先前的安排仍然有效：獨立代表核對任務內容並保存證據。
@@ -834,7 +834,7 @@ Morgan：「未經同意的私人畫面不得用於最終錄製。」
 
 # SCENE｜海島晚宴廳
 ⟦BG|bg_c14s02|%E6%B5%B7%E5%B3%B6%E6%99%9A%E5%AE%B4%E5%BB%B3⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：原本的頒獎台被撤下，換成一張張可自由入座的餐桌。
 Vivian：「最終活動將不再要求任何人配對。」
@@ -844,7 +844,7 @@ Chloe：「我們自己決定留下什麼紀念。」
 
 # SCENE｜海灘日落區
 ⟦BG|bg_c14s03|%E6%B5%B7%E7%81%98%E6%97%A5%E8%90%BD%E5%8D%80⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：Morgan將一張空白邀請函放在桌面。
 Morgan：「明晚可以告白，也可以只說再見。」
@@ -874,7 +874,7 @@ Oliver：「有些關係不必在直播時刻得到答案。」
 
 # SCENE｜告別晚宴
 ⟦BG|bg_c15s01|%E5%91%8A%E5%88%A5%E6%99%9A%E5%AE%B4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 ⟦IF|dating_14_a⟧
 旁白：先前的安排仍然有效：僅使用玩家明確授權的內容。
@@ -894,7 +894,7 @@ Damien：「就算只說再見，我也希望這一次能好好說完。」
 
 # SCENE｜別墅門廊
 ⟦BG|bg_c15s02|%E5%88%A5%E5%A2%85%E9%96%80%E5%BB%8A⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：嘉賓陸續收拾行李，門廊沒有主持人的倒數聲。
 Chloe：「我們可以自己安排下一次旅行。」
@@ -904,7 +904,7 @@ Sienna：「這次的照片，大家自己決定要不要留。」
 
 # SCENE｜海島碼頭
 ⟦BG|bg_c15s03|%E6%B5%B7%E5%B3%B6%E7%A2%BC%E9%A0%AD⟧
-⟦TIME|22:00⟧
+⟦TIME|22%3A00⟧
 ⟦BGM|EW_BGM_FAREWELL⟧
 旁白：海面上停著返回城市的船，Morgan將各人的行程確認表收齊。
 Morgan：「節目已經結束，沒有最後一道必須完成的戀愛題。」

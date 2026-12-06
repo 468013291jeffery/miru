@@ -14,7 +14,7 @@
 
 # SCENE｜Salón de emparejamiento de la Torre Central EDEN
 ⟦BG|bg_c01s01|Sal%C3%B3n%20de%20emparejamiento%20de%20la%20Torre%20Central%20EDEN⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Una enorme pantalla anuncia una coincidencia: 99,8 % de compatibilidad.
 Encargado：Felicidades, inspector Cassian. Es su primer encuentro oficial.
@@ -25,7 +25,7 @@ Cassian：Pues añádalo. Y no la apresure a firmar.
 
 # SCENE｜Sala privada de espera de la Torre Central
 ⟦BG|bg_c01s02|Sala%20privada%20de%20espera%20de%20la%20Torre%20Central⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian deja una solicitud de apelación en la mesa y cierra la caja del anillo.
 Cassian：Puedes aplazar el registro. Ya preparé los documentos.
@@ -36,7 +36,7 @@ Cassian：Si prefieres resolver eso en privado, puedo salir.
 
 # SCENE｜Sala de reuniones independiente
 ⟦BG|bg_c01s03|Sala%20de%20reuniones%20independiente⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Hay nueve cartas cuidadosamente conservadas, todas dirigidas a ti.
 Cassian：Si vuelves a olvidarme, permíteme conocerte de nuevo. Así empieza cada carta.
@@ -73,7 +73,7 @@ Cassian：No me debes los recuerdos que perdiste. Solo quiero que esta vez decid
 
 # SCENE｜Oficina neutral de apelaciones
 ⟦BG|bg_c02s01|Oficina%20neutral%20de%20apelaciones⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_01_a⟧
 旁白：El acuerdo anterior sigue vigente: Se abre el acceso a los registros verificables de asignación y a su testimonio personal.
@@ -92,7 +92,7 @@ Cassian：Escribí lo que recuerdo. No significa que conozca toda la historia.
 
 # SCENE｜Mostrador de archivos de la Torre Central
 ⟦BG|bg_c02s02|Mostrador%20de%20archivos%20de%20la%20Torre%20Central⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El archivista enumera los registros disponibles después de verificar tu identidad.
 Archivista：Los primeros ocho tratamientos sí ocurrieron. Distintos departamentos conservan sus detalles.
@@ -102,7 +102,7 @@ Archivista：Puedes detener la consulta cuando quieras.
 
 # SCENE｜Sala común de la residencia independiente
 ⟦BG|bg_c02s03|Sala%20com%C3%BAn%20de%20la%20residencia%20independiente⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian deja una llave en la mesa, sin condicionar tu alojamiento.
 Cassian：Pase lo que pase con el registro, puedes decidir dónde vivir.
@@ -132,7 +132,7 @@ Cassian：Puedo ayudarte a apelar, pero no tomar una decisión médica por ti.
 
 # SCENE｜Florería de Ciudad Central
 ⟦BG|bg_c03s01|Florer%C3%ADa%20de%20Ciudad%20Central⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_02_a⟧
 旁白：El acuerdo anterior sigue vigente: El encargado facilita fechas y vías legales de consulta.
@@ -152,7 +152,7 @@ Aiden：No tienen nada de mágico. Simplemente le gustaban a alguien.
 
 # SCENE｜Esquina de la florería
 ⟦BG|bg_c03s02|Esquina%20de%20la%20florer%C3%ADa⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden coloca junto al ramo una tarjeta con información histórica pública.
 Aiden：No te metas en problemas por unas flores. Si quieres saber la historia, pasa por el bar.
@@ -162,7 +162,7 @@ Aiden：No hace falta amar a nadie para que te guste una flor.
 
 # SCENE｜Exposición cultural pública
 ⟦BG|bg_c03s03|Exposici%C3%B3n%20cultural%20p%C3%BAblica⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Las paredes muestran fotografías antiguas de bodas y festivales, algunas con descripciones revisadas.
 Archivista：Puedes consultar la historia cultural. Los registros privados requieren otra autorización.
@@ -192,7 +192,7 @@ Archivista：¿Quieres conocer la historia o prefieres quedarte con la tarjeta?
 
 # SCENE｜Bar de Medianoche
 ⟦BG|bg_c04s01|Bar%20de%20Medianoche⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_03_a⟧
 旁白：El acuerdo anterior sigue vigente: Se habilita el acceso a su procedencia y a registros culturales públicos.
@@ -211,7 +211,7 @@ Aiden：No tienes que recordar este lugar. La silla no se ofende.
 
 # SCENE｜Muro de fotografías del bar
 ⟦BG|bg_c04s02|Muro%20de%20fotograf%C3%ADas%20del%20bar⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：El muro conserva fotos de actividades culturales públicas de hace años.
 Aiden：Recuerdo que preguntaste si en esta ciudad una persona podía ser ella misma.
@@ -227,7 +227,7 @@ Aiden：Solo sé lo que vi. No sé adónde fuiste después.
 
 # SCENE｜Mesa junto a la ventana
 ⟦BG|bg_c04s03|Mesa%20junto%20a%20la%20ventana⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden anota los datos del evento original.
 Aiden：Puedes comprobarlos o usar este sitio solo para venir por algo caliente.
@@ -257,7 +257,7 @@ Aiden：Puedes salvar al mundo mañana. Tómate la noche libre.
 
 # SCENE｜Centro comunitario del Distrito Libre
 ⟦BG|bg_c05s01|Centro%20comunitario%20del%20Distrito%20Libre⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_04_a⟧
 旁白：El acuerdo anterior sigue vigente: Aiden proporciona la procedencia verificable de los objetos.
@@ -276,7 +276,7 @@ Riven：No tienes que elegir un bando. Empieza con tus propias pruebas.
 
 # SCENE｜Sala de exposiciones comunitaria
 ⟦BG|bg_c05s02|Sala%20de%20exposiciones%20comunitaria⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Las paredes muestran distintas propuestas de reforma de las leyes sobre el amor.
 Riven：No todos estamos de acuerdo en cómo hacerlo.
@@ -286,7 +286,7 @@ Riven：Aunque me hayas prometido algo entonces, no tienes que cumplirlo hoy.
 
 # SCENE｜Sala pública de lectura
 ⟦BG|bg_c05s03|Sala%20p%C3%BAblica%20de%20lectura⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：El archivista verifica el origen y la fecha de la fotografía.
 Archivista：Coincide con la lista del evento, pero no demuestra una relación romántica.
@@ -316,7 +316,7 @@ Riven：Es lo único de tu identidad que puedo confirmar. Lo demás tendrás que
 
 # SCENE｜Recepción del Instituto Torre Blanca
 ⟦BG|bg_c06s01|Recepci%C3%B3n%20del%20Instituto%20Torre%20Blanca⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_05_a⟧
 旁白：El acuerdo anterior sigue vigente: Se obtienen pistas públicas sobre el acto y sus participantes.
@@ -335,7 +335,7 @@ Representante médico：Los datos clínicos y de investigación se revisan con p
 
 # SCENE｜Sala de reuniones del Instituto
 ⟦BG|bg_c06s02|Sala%20de%20reuniones%20del%20Instituto⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Lucien explica la tecnología sin usar tecnicismos innecesarios.
 Lucien：Puede alterar parte de la memoria emocional. No puede reescribir una vida entera con precisión.
@@ -345,7 +345,7 @@ Lucien：Participé en la investigación. No puedo culpar al algoritmo por mi re
 
 # SCENE｜Oficina del representante médico
 ⟦BG|bg_c06s03|Oficina%20del%20representante%20m%C3%A9dico⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El representante muestra los registros de consentimiento verificados.
 Representante médico：Este documento dice que la paciente se opuso, pero el tratamiento se aprobó de todos modos.
@@ -375,7 +375,7 @@ Lucien：Debí hacer más.
 
 # SCENE｜Exposición histórica de la Torre Blanca
 ⟦BG|bg_c07s01|Exposici%C3%B3n%20hist%C3%B3rica%20de%20la%20Torre%20Blanca⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_06_a⟧
 旁白：El acuerdo anterior sigue vigente: Un representante neutral verifica los registros.
@@ -394,7 +394,7 @@ Archivista：Estos registros laborales demuestran tu participación en el proyec
 
 # SCENE｜Centro comunitario del Distrito Libre
 ⟦BG|bg_c07s02|Centro%20comunitario%20del%20Distrito%20Libre⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El voluntario deja en la mesa críticas públicas de los primeros años de EDEN.
 Voluntario：Algunos creen que todos los desarrolladores deberían responder por el sistema.
@@ -404,7 +404,7 @@ Riven：La responsabilidad depende de lo que hizo cada persona, no de su antiguo
 
 # SCENE｜Archivo público
 ⟦BG|bg_c07s03|Archivo%20p%C3%BAblico⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El boceto original está protegido por una cubierta transparente.
 Archivista：Dice que nunca debe realizarse tratamiento de memoria sin consentimiento libre.
@@ -435,7 +435,7 @@ Archivista：Podemos rastrear las modificaciones, no reconstruir todos tus pensa
 
 # SCENE｜Sala de reuniones de la Agencia de Supervisión Emocional
 ⟦BG|bg_c08s01|Sala%20de%20reuniones%20de%20la%20Agencia%20de%20Supervisi%C3%B3n%20Emocional⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_07_a⟧
 旁白：El acuerdo anterior sigue vigente: Se habilitan registros de diseño comprobables.
@@ -454,7 +454,7 @@ Cassian：La paciente no había aceptado. No podía garantizar que lograría imp
 
 # SCENE｜Zona de apelaciones de la Agencia
 ⟦BG|bg_c08s02|Zona%20de%20apelaciones%20de%20la%20Agencia⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El representante separa la sanción del resultado de la apelación posterior.
 Cassian：También obedecí órdenes legales que hicieron daño. No puedo mostrarte solo la vez que me resistí.
@@ -464,7 +464,7 @@ Representante：Puedes revisar los documentos relacionados directamente con tu c
 
 # SCENE｜Patio común de la residencia
 ⟦BG|bg_c08s03|Patio%20com%C3%BAn%20de%20la%20residencia⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian cuelga la chaqueta del uniforme y deja té sin aditivos sobre la mesa.
 Cassian：Antes ponía el orden por encima de los sentimientos de las personas.
@@ -494,7 +494,7 @@ Cassian：No voy a pedirte que creas que cambié por completo. Puedes verlo con 
 
 # SCENE｜Terraza del Bar de Medianoche
 ⟦BG|bg_c09s01|Terraza%20del%20Bar%20de%20Medianoche⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_08_a⟧
 旁白：El acuerdo anterior sigue vigente: Se habilitan los registros accesibles de suspensión y apelación.
@@ -519,7 +519,7 @@ Músico：Más tarde habrá baile. Se suma quien quiera.
 
 # SCENE｜Jardín público de las afueras
 ⟦BG|bg_c09s02|Jard%C3%ADn%20p%C3%BAblico%20de%20las%20afueras⟧
-⟦TIME|18:30⟧
+⟦TIME|18%3A30⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Riven guarda el aviso de reunión mientras la gente pasea por el jardín.
 Riven：A veces la libertad no necesita un discurso. Solo elegir con quién caminar.
@@ -529,7 +529,7 @@ Aiden：O caminar a solas. Las dos cosas están bien.
 
 # SCENE｜Exposición de Cultura Libre
 ⟦BG|bg_c09s03|Exposici%C3%B3n%20de%20Cultura%20Libre⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：El archivista muestra copias de solicitudes de matrimonio presentadas voluntariamente.
 Archivista：No todos fueron necesariamente felices. Pero el sistema no eligió por ellos.
@@ -559,7 +559,7 @@ Archivista：Puedes volver mañana si quieres seguir explorando.
 
 # SCENE｜Archivo público
 ⟦BG|bg_c10s01|Archivo%20p%C3%BAblico⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_09_a⟧
 旁白：El acuerdo anterior sigue vigente: Se genera una actividad privada sin confirmar matrimonio automáticamente.
@@ -584,7 +584,7 @@ Lucien：Solo puedo confirmar la parte que presencié.
 
 # SCENE｜Sala neutral de reuniones
 ⟦BG|bg_c10s02|Sala%20neutral%20de%20reuniones⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Los dos hombres se sientan frente a frente. El representante fija los límites de sus testimonios.
 Cassian：Recuerdo que alguien intentó enviarla al instituto ese día.
@@ -594,7 +594,7 @@ Representante：Ambas cosas podrían ser ciertas. También podrían faltar detal
 
 # SCENE｜Sala de lectura del archivo
 ⟦BG|bg_c10s03|Sala%20de%20lectura%20del%20archivo⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Una declaración liberada con tu permiso aparece en la terminal.
 Declaración：Nadie debería invocar el amor, el orden o la felicidad para quitarle a otro sus decisiones.
@@ -624,7 +624,7 @@ Archivista：Puedes conservarla. No te exige repetir hoy la decisión que tomast
 
 # SCENE｜Recepción de archivos originales de la Torre Blanca
 ⟦BG|bg_c11s01|Recepci%C3%B3n%20de%20archivos%20originales%20de%20la%20Torre%20Blanca⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_10_a⟧
 旁白：El acuerdo anterior sigue vigente: Se establece una cronología independiente y sus fuentes.
@@ -643,7 +643,7 @@ Archivista：El diseño original conservaba la apelación voluntaria y la libert
 
 # SCENE｜Oficina de revisión independiente
 ⟦BG|bg_c11s02|Oficina%20de%20revisi%C3%B3n%20independiente⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：El representante separa responsabilidades técnicas y decisiones políticas.
 Representante：Un puesto anterior no te hace responsable de todas las políticas posteriores.
@@ -653,7 +653,7 @@ Lucien：Yo elegí quedarme. Esa responsabilidad es mía, no tuya.
 
 # SCENE｜Sala de información pública de la Torre Central
 ⟦BG|bg_c11s03|Sala%20de%20informaci%C3%B3n%20p%C3%BAblica%20de%20la%20Torre%20Central⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：La historia de las políticas autorizadas aparece página por página.
 Archivista：El procedimiento de aprobación de tratamientos está bajo revisión formal.
@@ -683,7 +683,7 @@ Cassian：Puedo testificar, pero no decidiré si tus datos personales se publica
 
 # SCENE｜Centro de apelaciones médicas
 ⟦BG|bg_c12s01|Centro%20de%20apelaciones%20m%C3%A9dicas⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_11_a⟧
 旁白：El acuerdo anterior sigue vigente: Se recopilan las versiones que pueden publicarse legalmente.
@@ -708,7 +708,7 @@ Cassian：No pude detenerlos la vez anterior. Esta vez apoyaré tu decisión.
 
 # SCENE｜Sala neutral de audiencias
 ⟦BG|bg_c12s02|Sala%20neutral%20de%20audiencias⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Lucien presenta documentos de investigación y del octavo tratamiento.
 Lucien：Sin una necesidad médica creíble, no pueden disfrazar esto de tratamiento.
@@ -718,7 +718,7 @@ Representante：Puedes negarte, apelar o buscar otra opinión profesional.
 
 # SCENE｜Sala común de la residencia
 ⟦BG|bg_c12s03|Sala%20com%C3%BAn%20de%20la%20residencia⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Cassian coloca la novena carta junto a las otras ocho.
 Cassian：La escribí porque sabía que mañana podrían pedirte que olvidaras otra vez.
@@ -749,7 +749,7 @@ Cassian：No tienes que recuperar ningún recuerdo por mí.
 
 # SCENE｜Sala pública de Corazones Libres
 ⟦BG|bg_c13s01|Sala%20p%C3%BAblica%20de%20Corazones%20Libres⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_12_a⟧
 旁白：El acuerdo anterior sigue vigente: Representantes médicos y jurídicos neutrales tramitan la cancelación.
@@ -768,7 +768,7 @@ Riven：Porque sustituir las decisiones de todos por el poder de una persona es 
 
 # SCENE｜Cafetería de las afueras
 ⟦BG|bg_c13s02|Cafeter%C3%ADa%20de%20las%20afueras⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Riven deja sobre la mesa la versión pública de la propuesta.
 Riven：Hay quien quiere controlar en nombre de la libertad. No te pediré que confíes en ellos.
@@ -778,7 +778,7 @@ Riven：Aunque nunca te unas a nosotros, tu libertad sigue importando.
 
 # SCENE｜Estación de transporte público
 ⟦BG|bg_c13s03|Estaci%C3%B3n%20de%20transporte%20p%C3%BAblico⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Los avisos de emparejamiento cambian a una alerta de interrupción del servicio.
 Ciudadano：Hoy recibí dos resultados completamente contradictorios.
@@ -808,7 +808,7 @@ Aiden：No te apresures a creer en ninguno. Dicen que abrirán apelaciones manua
 
 # SCENE｜Plaza pública de la Torre Central
 ⟦BG|bg_c14s01|Plaza%20p%C3%BAblica%20de%20la%20Torre%20Central⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_13_a⟧
 旁白：El acuerdo anterior sigue vigente: Los miembros pueden participar voluntariamente en la revisión.
@@ -827,7 +827,7 @@ Cassian：Primero protejan la autonomía de los ciudadanos. Después resuelvan e
 
 # SCENE｜Puesto comunitario de ayuda
 ⟦BG|bg_c14s02|Puesto%20comunitario%20de%20ayuda⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Se ofrecen alimentos, orientación y datos sobre alojamiento temporal.
 Aiden：La libertad no es solo elegir a alguien. También es contar con ayuda cuando todo se complica.
@@ -843,7 +843,7 @@ Riven：Quiero una reforma pública, no otro grupo que decida por todos.
 
 # SCENE｜Sala de audiencia pública
 ⟦BG|bg_c14s03|Sala%20de%20audiencia%20p%C3%BAblica⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：El instituto presenta un informe de riesgos y registros históricos.
 Lucien：El sistema puede sugerir. No debería convertir sus sugerencias en órdenes.
@@ -873,7 +873,7 @@ Representante：Aceptar, apelar o rechazar debe ser decisión de cada ciudadano 
 
 # SCENE｜Plaza pública de la Torre Central
 ⟦BG|bg_c15s01|Plaza%20p%C3%BAblica%20de%20la%20Torre%20Central⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 ⟦IF|eden_14_a⟧
 旁白：El acuerdo anterior sigue vigente: Se habilitan apelaciones voluntarias y eventos de reforma.
@@ -892,7 +892,7 @@ Representante：También puedes dedicarte a vivir tu propia vida.
 
 # SCENE｜Bar de Medianoche
 ⟦BG|bg_c15s02|Bar%20de%20Medianoche⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Aiden limpia la barra. Riven deja un aviso de debate público y Lucien trae un resumen de investigación.
 Aiden：Hoy podemos no hablar de nada de eso.
@@ -902,7 +902,7 @@ Lucien：Si ya no quieres investigar el pasado, lo respetaré.
 
 # SCENE｜Jardín común de la residencia
 ⟦BG|bg_c15s03|Jard%C3%ADn%20com%C3%BAn%20de%20la%20residencia⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Cassian deja un sobre en blanco en la banca, sin escribir ningún nombre.
 Cassian：Antes escribía cartas con la esperanza de que me recordaras.

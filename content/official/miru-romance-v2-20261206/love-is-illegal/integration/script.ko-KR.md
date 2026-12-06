@@ -14,7 +14,7 @@
 
 # SCENE｜EDEN 중앙 타워 혼인 배정 홀
 ⟦BG|bg_c01s01|EDEN%20%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%ED%98%BC%EC%9D%B8%20%EB%B0%B0%EC%A0%95%20%ED%99%80⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：거대한 화면에 매칭 성공과 적합도 99.8%가 표시된다.
 등록 담당자：축하드립니다, Cassian 감찰관님. 두 분의 첫 공식 만남입니다.
@@ -25,7 +25,7 @@ Cassian：그럼 추가하십시오. 서명도 재촉하지 마시고요.
 
 # SCENE｜중앙 타워 개인 대기실
 ⟦BG|bg_c01s02|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EA%B0%9C%EC%9D%B8%20%EB%8C%80%EA%B8%B0%EC%8B%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian이 이의 신청서를 책상 위에 놓고 반지 상자를 닫는다.
 Cassian：등록을 미룰 수 있습니다. 서류는 준비해 두었습니다.
@@ -36,7 +36,7 @@ Cassian：혼자 처리하고 싶으시면 제가 나가 있겠습니다.
 
 # SCENE｜독립 면담실
 ⟦BG|bg_c01s03|%EB%8F%85%EB%A6%BD%20%EB%A9%B4%EB%8B%B4%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：잘 보존된 편지 아홉 통이 나란히 놓여 있다. 모두 당신의 이름이 적혀 있다.
 Cassian：다시 저를 잊게 된다면, 당신을 처음부터 다시 알아갈 수 있게 해 주세요. 모든 편지가 그렇게 시작됩니다.
@@ -73,7 +73,7 @@ Cassian：잃어버린 기억을 저에게 돌려줄 의무는 없습니다. 이
 
 # SCENE｜중립적인 이의 신청 사무소
 ⟦BG|bg_c02s01|%EC%A4%91%EB%A6%BD%EC%A0%81%EC%9D%B8%20%EC%9D%B4%EC%9D%98%20%EC%8B%A0%EC%B2%AD%20%EC%82%AC%EB%AC%B4%EC%86%8C⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_01_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 검증할 수 있는 배정 자료와 개인적인 증언이 제공된다.
@@ -92,7 +92,7 @@ Cassian：제가 기억하는 부분을 남겼을 뿐입니다. 모든 것을 �
 
 # SCENE｜중앙 타워 기록 창구
 ⟦BG|bg_c02s02|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EA%B8%B0%EB%A1%9D%20%EC%B0%BD%EA%B5%AC⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：기록 담당자가 본인 확인 후 제공 가능한 치료 기록을 나열한다.
 기록 담당자：앞선 여덟 차례 치료는 실제로 진행됐습니다. 세부 내용은 부서별로 보관 중입니다.
@@ -102,7 +102,7 @@ Cassian：제가 기억하는 부분을 남겼을 뿐입니다. 모든 것을 �
 
 # SCENE｜독립 주거지 공용 응접실
 ⟦BG|bg_c02s03|%EB%8F%85%EB%A6%BD%20%EC%A3%BC%EA%B1%B0%EC%A7%80%20%EA%B3%B5%EC%9A%A9%20%EC%9D%91%EC%A0%91%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian이 공용 탁자에 열쇠를 놓는다. 거주지 선택은 혼인과 별개다.
 Cassian：등록이 어떻게 되든 사는 곳은 직접 정하십시오.
@@ -132,7 +132,7 @@ Cassian：이의 신청을 도울 수는 있지만 의료 결정을 대신할 �
 
 # SCENE｜중앙 도시 꽃집
 ⟦BG|bg_c03s01|%EC%A4%91%EC%95%99%20%EB%8F%84%EC%8B%9C%20%EA%BD%83%EC%A7%91⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_02_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 등록 담당자가 날짜와 적법한 조회 방법을 제공한다.
@@ -152,7 +152,7 @@ Aiden：마법 같은 건 없어요. 그냥 누군가 좋아했던 꽃이죠.
 
 # SCENE｜꽃집 앞 거리
 ⟦BG|bg_c03s02|%EA%BD%83%EC%A7%91%20%EC%95%9E%20%EA%B1%B0%EB%A6%AC⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden이 공개 역사 자료가 적힌 카드를 꽃다발 옆에 놓는다.
 Aiden：꽃 때문에 괜히 곤란해지지 마요. 이야기가 궁금하면 가게로 와요.
@@ -162,7 +162,7 @@ Aiden：누군가를 사랑해야만 꽃을 좋아할 수 있는 건 아니니�
 
 # SCENE｜공공 문화 전시실
 ⟦BG|bg_c03s03|%EA%B3%B5%EA%B3%B5%20%EB%AC%B8%ED%99%94%20%EC%A0%84%EC%8B%9C%EC%8B%A4⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：벽에는 옛 결혼식과 축제 사진이 나란히 걸려 있다. 일부 설명은 수정돼 있다.
 기록 담당자：옛 문화 자료는 여기서 볼 수 있습니다. 개인 기록은 별도의 허가가 필요하고요.
@@ -192,7 +192,7 @@ Aiden：누군가를 사랑해야만 꽃을 좋아할 수 있는 건 아니니�
 
 # SCENE｜미드나잇 바
 ⟦BG|bg_c04s01|%EB%AF%B8%EB%93%9C%EB%82%98%EC%9E%87%20%EB%B0%94⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_03_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 공개 문화 자료와 출처를 확보한다.
@@ -211,7 +211,7 @@ Aiden：여길 기억하지 않아도 괜찮아요. 의자가 서운해하진 �
 
 # SCENE｜술집 사진 벽
 ⟦BG|bg_c04s02|%EC%88%A0%EC%A7%91%20%EC%82%AC%EC%A7%84%20%EB%B2%BD⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：벽에는 오래전 공개 문화 행사에서 찍은 단체 사진들이 남아 있다.
 Aiden：이 도시에서 사람이 그냥 자기 자신으로 살 수 있냐고 물었던 걸 기억해요.
@@ -227,7 +227,7 @@ Aiden：제가 본 건 거기까지예요. 그 뒤 어디로 갔는지는 몰라
 
 # SCENE｜술집 창가 자리
 ⟦BG|bg_c04s03|%EC%88%A0%EC%A7%91%20%EC%B0%BD%EA%B0%80%20%EC%9E%90%EB%A6%AC⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden이 원래 행사의 정보를 쪽지에 적는다.
 Aiden：직접 알아봐도 되고, 그냥 따뜻한 음료 마시러 와도 돼요.
@@ -257,7 +257,7 @@ Aiden：세상 구하는 건 내일 해요. 오늘 밤은 좀 쉬어 가요.
 
 # SCENE｜자유 외곽 지구 커뮤니티 센터
 ⟦BG|bg_c05s01|%EC%9E%90%EC%9C%A0%20%EC%99%B8%EA%B3%BD%20%EC%A7%80%EA%B5%AC%20%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EC%84%BC%ED%84%B0⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_04_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. Aiden이 확인 가능한 물건의 출처를 제공한다.
@@ -276,7 +276,7 @@ Riven：지금 당장 어느 편에 설 필요 없어. 먼저 네 증거부터 �
 
 # SCENE｜커뮤니티 전시실
 ⟦BG|bg_c05s02|%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EC%A0%84%EC%8B%9C%EC%8B%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：벽에는 자유연애 제도 개혁에 관한 주민들의 다양한 의견이 전시돼 있다.
 Riven：우리 모두가 같은 방법에 동의하는 건 아니야.
@@ -286,7 +286,7 @@ Riven：예전에 내게 뭘 약속했더라도 지금의 네가 따를 의무�
 
 # SCENE｜공공 열람실
 ⟦BG|bg_c05s03|%EA%B3%B5%EA%B3%B5%20%EC%97%B4%EB%9E%8C%EC%8B%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：기록 담당자가 사진의 행사 출처와 등록 날짜를 확인한다.
 기록 담당자：사진은 행사 명단과 일치합니다. 다만 연애 관계를 증명하지는 않죠.
@@ -316,7 +316,7 @@ Riven：내가 확인할 수 있는 네 신분은 여기까지야. 나머지는 
 
 # SCENE｜화이트 타워 연구원 접수처
 ⟦BG|bg_c06s01|%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%83%80%EC%9B%8C%20%EC%97%B0%EA%B5%AC%EC%9B%90%20%EC%A0%91%EC%88%98%EC%B2%98⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_05_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 공개 가능한 행사 및 인물 단서를 얻는다.
@@ -335,7 +335,7 @@ Lucien：본인의 기록을 얻기 위해 치료에 동의하실 필요는 없�
 
 # SCENE｜화이트 타워 연구원 회의실
 ⟦BG|bg_c06s02|%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%83%80%EC%9B%8C%20%EC%97%B0%EA%B5%AC%EC%9B%90%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Lucien이 어려운 용어를 피한 기술 설명을 탁자에 놓는다.
 Lucien：감정과 관련된 기억 일부에 영향을 줄 수 있지만 인생 전체를 정밀하게 다시 쓸 수는 없습니다.
@@ -345,7 +345,7 @@ Lucien：저는 이 연구에 참여했습니다. 제 책임을 알고리즘 탓
 
 # SCENE｜의료 대리인 사무실
 ⟦BG|bg_c06s03|%EC%9D%98%EB%A3%8C%20%EB%8C%80%EB%A6%AC%EC%9D%B8%20%EC%82%AC%EB%AC%B4%EC%8B%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：대리인이 허가를 받아 확인한 동의 기록을 보여 준다.
 의료 대리인：이 문서에는 본인이 반대했다고 기록되어 있는데 이후에도 치료가 승인됐습니다.
@@ -375,7 +375,7 @@ Lucien：그때 제가 더 많은 일을 했어야 했습니다.
 
 # SCENE｜화이트 타워 역사 전시실
 ⟦BG|bg_c07s01|%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%83%80%EC%9B%8C%20%EC%97%AD%EC%82%AC%20%EC%A0%84%EC%8B%9C%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_06_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 자격을 갖춘 중립 대리인이 치료 기록을 확인한다.
@@ -394,7 +394,7 @@ Lucien：초기 목적은 관계의 갈등을 줄이는 것이었지 자유로�
 
 # SCENE｜자유 외곽 지구 커뮤니티 센터
 ⟦BG|bg_c07s02|%EC%9E%90%EC%9C%A0%20%EC%99%B8%EA%B3%BD%20%EC%A7%80%EA%B5%AC%20%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EC%84%BC%ED%84%B0⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：자원봉사자가 EDEN에 대한 초기 공개 비판 자료를 탁자에 놓는다.
 자원봉사자：모든 개발자가 책임져야 한다고 생각하는 사람도 있어요.
@@ -404,7 +404,7 @@ Riven：책임은 실제로 한 일을 따져야지. 옛 직함만 보고 정할
 
 # SCENE｜공공 기록관
 ⟦BG|bg_c07s03|%EA%B3%B5%EA%B3%B5%20%EA%B8%B0%EB%A1%9D%EA%B4%80⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：원본 설계도는 투명 보호 덮개 아래에 있다.
 기록 담당자：본인의 자발적인 동의 없이는 기억 치료를 해서는 안 된다고 적혀 있습니다.
@@ -435,7 +435,7 @@ Riven：책임은 실제로 한 일을 따져야지. 옛 직함만 보고 정할
 
 # SCENE｜감정 감찰국 접견실
 ⟦BG|bg_c08s01|%EA%B0%90%EC%A0%95%20%EA%B0%90%EC%B0%B0%EA%B5%AD%20%EC%A0%91%EA%B2%AC%EC%8B%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_07_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 검증할 수 있는 설계 이력을 확보한다.
@@ -454,7 +454,7 @@ Cassian：당사자가 동의하지 않았습니다. 제가 막을 수 있을지
 
 # SCENE｜감찰국 이의 신청 구역
 ⟦BG|bg_c08s02|%EA%B0%90%EC%B0%B0%EA%B5%AD%20%EC%9D%B4%EC%9D%98%20%EC%8B%A0%EC%B2%AD%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：대리인이 징계 기록과 이후 이의 신청 결과를 구분한다.
 Cassian：합법이라는 이유로 사람을 해치는 명령을 따른 적도 있습니다. 저항했던 한 번만 보여 드릴 수는 없죠.
@@ -464,7 +464,7 @@ Cassian：합법이라는 이유로 사람을 해치는 명령을 따른 적도 
 
 # SCENE｜주거 구역 공용 정원
 ⟦BG|bg_c08s03|%EC%A3%BC%EA%B1%B0%20%EA%B5%AC%EC%97%AD%20%EA%B3%B5%EC%9A%A9%20%EC%A0%95%EC%9B%90⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian이 제복 재킷을 의자에 건다. 탁자에는 아무것도 넣지 않은 차가 있다.
 Cassian：한때 저는 사람의 감정보다 질서를 우선했습니다.
@@ -494,7 +494,7 @@ Cassian：지금 제가 완전히 달라졌다고 믿으라고 하진 않겠습�
 
 # SCENE｜미드나잇 바 테라스
 ⟦BG|bg_c09s01|%EB%AF%B8%EB%93%9C%EB%82%98%EC%9E%87%20%EB%B0%94%20%ED%85%8C%EB%9D%BC%EC%8A%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_08_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 적법하게 조회할 수 있는 정직과 이의 신청 자료를 확보한다.
@@ -519,7 +519,7 @@ Aiden：오늘은 아무하고도 데이트하지 않아도 돼요. 그것도 �
 
 # SCENE｜외곽 지구 공원
 ⟦BG|bg_c09s02|%EC%99%B8%EA%B3%BD%20%EC%A7%80%EA%B5%AC%20%EA%B3%B5%EC%9B%90⟧
-⟦TIME|18:30⟧
+⟦TIME|18%3A30⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：사람들이 정원을 걷는 동안 Riven은 조직 회의 통지를 주머니에 넣는다.
 Riven：때로 자유에는 연설이 필요 없어. 누구와 걸을지 정할 수 있으면 돼.
@@ -529,7 +529,7 @@ Aiden：혼자 걷는 것도 좋고요. 둘 다 괜찮죠.
 
 # SCENE｜자유 문화 전시실
 ⟦BG|bg_c09s03|%EC%9E%90%EC%9C%A0%20%EB%AC%B8%ED%99%94%20%EC%A0%84%EC%8B%9C%EC%8B%A4⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：담당자가 오래전 시민들이 자발적으로 낸 혼인 신청서 사본을 보여 준다.
 기록 담당자：모두 행복했던 건 아니겠죠. 그래도 시스템이 대신 선택하지는 않았습니다.
@@ -559,7 +559,7 @@ Aiden：혼자 걷는 것도 좋고요. 둘 다 괜찮죠.
 
 # SCENE｜공공 기록관
 ⟦BG|bg_c10s01|%EA%B3%B5%EA%B3%B5%20%EA%B8%B0%EB%A1%9D%EA%B4%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_09_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 개인 활동이 열리며 혼인은 자동으로 성립하지 않는다.
@@ -584,7 +584,7 @@ Lucien：제가 직접 본 부분만 확인해 드릴 수 있습니다.
 
 # SCENE｜중립 회의실
 ⟦BG|bg_c10s02|%EC%A4%91%EB%A6%BD%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：두 남자가 탁자를 사이에 두고 앉는다. 대리인이 증언 범위를 정한다.
 Cassian：그날 누군가 그분을 연구원으로 보내려 했던 걸 기억합니다.
@@ -594,7 +594,7 @@ Riven：내가 기억하는 건 자료를 공개 심사에 넘겨 달라고 했�
 
 # SCENE｜기록관 열람 구역
 ⟦BG|bg_c10s03|%EA%B8%B0%EB%A1%9D%EA%B4%80%20%EC%97%B4%EB%9E%8C%20%EA%B5%AC%EC%97%AD⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：본인의 허가로 공개된 성명이 단말기에 뜬다.
 성명：누구도 사랑이나 질서, 행복을 이유로 다른 사람의 선택을 빼앗아서는 안 된다.
@@ -624,7 +624,7 @@ Riven：내가 기억하는 건 자료를 공개 심사에 넘겨 달라고 했�
 
 # SCENE｜화이트 타워 원본 자료실 응접 공간
 ⟦BG|bg_c11s01|%ED%99%94%EC%9D%B4%ED%8A%B8%20%ED%83%80%EC%9B%8C%20%EC%9B%90%EB%B3%B8%20%EC%9E%90%EB%A3%8C%EC%8B%A4%20%EC%9D%91%EC%A0%91%20%EA%B3%B5%EA%B0%84⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_10_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 독립적인 시간표와 증거 출처를 정리한다.
@@ -643,7 +643,7 @@ Lucien：당신은 초기 설계자 중 한 명이었습니다. 전체 시스템
 
 # SCENE｜독립 심사 사무실
 ⟦BG|bg_c11s02|%EB%8F%85%EB%A6%BD%20%EC%8B%AC%EC%82%AC%20%EC%82%AC%EB%AC%B4%EC%8B%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：대리인이 기술 설계 책임과 정책 결정 책임을 따로 정리한다.
 중립 대리인：옛 직책이 이후 모든 정책에 대한 책임을 뜻하는 건 아닙니다.
@@ -653,7 +653,7 @@ Lucien：제가 남기로 결정한 것은 제 책임입니다. 대신 짊어지
 
 # SCENE｜중앙 타워 공개 자료실
 ⟦BG|bg_c11s03|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EA%B3%B5%EA%B0%9C%20%EC%9E%90%EB%A3%8C%EC%8B%A4⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：공개가 승인된 정책 변경 이력이 단말기에 차례로 뜬다.
 기록 담당자：현재 치료 승인 절차는 공식 심사 중입니다.
@@ -683,7 +683,7 @@ Cassian：증언은 할 수 있습니다. 하지만 당신의 개인 자료 공�
 
 # SCENE｜의료 이의 신청 센터
 ⟦BG|bg_c12s01|%EC%9D%98%EB%A3%8C%20%EC%9D%B4%EC%9D%98%20%EC%8B%A0%EC%B2%AD%20%EC%84%BC%ED%84%B0⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_11_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 심사 기관이 적법하게 공개 가능한 버전을 수집한다.
@@ -708,7 +708,7 @@ Cassian：지난번에는 막지 못했습니다. 이번에는 당신이 내린 
 
 # SCENE｜중앙 타워 중립 청문회장
 ⟦BG|bg_c12s02|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EC%A4%91%EB%A6%BD%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Lucien이 연구 자료와 여덟 번째 개입 기록을 제출한다.
 Lucien：믿을 만한 의학적 필요성이 없다면 치료라는 이름으로 포장할 수 없습니다.
@@ -718,7 +718,7 @@ Lucien：믿을 만한 의학적 필요성이 없다면 치료라는 이름으�
 
 # SCENE｜주거 구역 공용 응접실
 ⟦BG|bg_c12s03|%EC%A3%BC%EA%B1%B0%20%EA%B5%AC%EC%97%AD%20%EA%B3%B5%EC%9A%A9%20%EC%9D%91%EC%A0%91%EC%8B%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Cassian이 아홉 번째 편지를 앞의 여덟 통과 나란히 놓는다.
 Cassian：내일 누군가 다시 잊으라고 요구할 수 있다는 걸 알고 이 편지를 썼습니다.
@@ -749,7 +749,7 @@ Cassian：하지만 저를 위해 기억을 되찾으실 필요는 없습니다.
 
 # SCENE｜자유의 심장 공개 회의실
 ⟦BG|bg_c13s01|%EC%9E%90%EC%9C%A0%EC%9D%98%20%EC%8B%AC%EC%9E%A5%20%EA%B3%B5%EA%B0%9C%20%ED%9A%8C%EC%9D%98%EC%8B%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_12_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 중립 의료 및 법률 대리인이 취소 절차를 처리한다.
@@ -768,7 +768,7 @@ Riven：한 사람의 힘으로 모두의 선택을 대신하는 게 바로 우�
 
 # SCENE｜외곽 지구 카페
 ⟦BG|bg_c13s02|%EC%99%B8%EA%B3%BD%20%EC%A7%80%EA%B5%AC%20%EC%B9%B4%ED%8E%98⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Riven이 조직 제안의 공개 버전을 탁자에 놓는다.
 Riven：자유라는 이름으로 통제하려는 사람도 있어. 그들을 믿으라고 요구하지 않을게.
@@ -778,7 +778,7 @@ Riven：우리에게 합류하지 않아도 네 자유가 부정될 이유는 �
 
 # SCENE｜대중교통역
 ⟦BG|bg_c13s03|%EB%8C%80%EC%A4%91%EA%B5%90%ED%86%B5%EC%97%AD⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：역 화면의 배정 안내가 갑자기 서비스 이상 알림으로 바뀐다.
 시민：오늘 서로 모순되는 매칭 결과가 두 개나 왔어요.
@@ -808,7 +808,7 @@ Aiden：어느 쪽도 성급하게 믿지 마세요. 수동 이의 신청 창구
 
 # SCENE｜중앙 타워 공공 광장
 ⟦BG|bg_c14s01|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EA%B3%B5%EA%B3%B5%20%EA%B4%91%EC%9E%A5⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_13_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 조직원은 자발적으로 심사에 참여할 수 있다.
@@ -827,7 +827,7 @@ Cassian：시민의 자기 결정권부터 보호하십시오. 제도 문제는 
 
 # SCENE｜커뮤니티 지원소
 ⟦BG|bg_c14s02|%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0%20%EC%A7%80%EC%9B%90%EC%86%8C⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：지원소가 음식과 상담, 임시 숙소 정보를 제공한다.
 Aiden：자유는 누구를 선택하느냐만의 문제가 아니에요. 혼란을 견딜 수 있게 도와줄 사람이 있는 것도 중요하죠.
@@ -843,7 +843,7 @@ Riven：공개된 절차로 개혁하고 싶어. 다른 집단이 모든 사람�
 
 # SCENE｜공개 청문회장
 ⟦BG|bg_c14s03|%EA%B3%B5%EA%B0%9C%20%EC%B2%AD%EB%AC%B8%ED%9A%8C%EC%9E%A5⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：연구원이 제도 변경 위험 평가와 역사 기록을 제출한다.
 Lucien：시스템은 제안할 수 있지만 그 제안을 명령으로 바꾸어서는 안 됩니다.
@@ -873,7 +873,7 @@ Lucien：시스템은 제안할 수 있지만 그 제안을 명령으로 바꾸�
 
 # SCENE｜중앙 타워 공공 광장
 ⟦BG|bg_c15s01|%EC%A4%91%EC%95%99%20%ED%83%80%EC%9B%8C%20%EA%B3%B5%EA%B3%B5%20%EA%B4%91%EC%9E%A5⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 ⟦IF|eden_14_a⟧
 旁白：앞서 정한 내용은 여전히 유효하다. 자발적 이의 신청 및 개혁 이벤트가 열린다.
@@ -892,7 +892,7 @@ Lucien：시스템은 제안할 수 있지만 그 제안을 명령으로 바꾸�
 
 # SCENE｜미드나잇 바
 ⟦BG|bg_c15s02|%EB%AF%B8%EB%93%9C%EB%82%98%EC%9E%87%20%EB%B0%94⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Aiden이 카운터를 닦고 Riven은 공개 토론 안내를, Lucien은 연구 요약을 가져온다.
 Aiden：오늘은 그런 이야기 안 해도 돼요.
@@ -902,7 +902,7 @@ Lucien：과거를 더 알아보고 싶지 않다면 그 뜻을 존중하겠습�
 
 # SCENE｜주거 구역 공용 정원
 ⟦BG|bg_c15s03|%EC%A3%BC%EA%B1%B0%20%EA%B5%AC%EC%97%AD%20%EA%B3%B5%EC%9A%A9%20%EC%A0%95%EC%9B%90⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Cassian이 이름을 적지 않은 빈 봉투를 벤치에 놓는다.
 Cassian：예전에는 저를 기억해 주길 바라며 계속 편지를 썼습니다.

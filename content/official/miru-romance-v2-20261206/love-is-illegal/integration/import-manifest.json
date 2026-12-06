@@ -3,30 +3,30 @@
     "locale": "en-US",
     "title": "Love Is Illegal",
     "source_sha256": "f9d9f1b7952b2145587ac8f31dbdf6caac4a42eb9648b955aeb4bd8343ca2a06",
-    "import_sha256": "badf796c3c63f475010fc81538d28853b36f114601f0fcfc69cfccb5c76751d0"
+    "import_sha256": "708be66a3b1dc37b5bd215ba95d54d8e2103d6a497881ad16b136e21586d9706"
   },
   {
     "locale": "es-419",
     "title": "El amor es ilegal",
     "source_sha256": "6c13241e8599bf413ac5bcda52ca4d3e6b09286b71afe345a33b6399342f0e83",
-    "import_sha256": "d55d7fa59e4210b7174038d324df84b49863e20a084891354ea05129e9c60366"
+    "import_sha256": "edc633dfe50a9898ca753a9991d648ac577fad4a51b3f1438bbfdb215c649280"
   },
   {
     "locale": "ja-JP",
     "title": "恋愛が違法な街",
     "source_sha256": "ef7597cc433c15697fe2255565f333ef5a0bd974f5926e92cf61689f3f2e9837",
-    "import_sha256": "09d1ae33beac108e8a7933e0f8052c729c7a3c77836875f5a7d5b95f5c010b1a"
+    "import_sha256": "0700ae0ddb56069226d8a71a71370a4309a1fcc90b28641c600ad8d1e3322498"
   },
   {
     "locale": "ko-KR",
     "title": "사랑이 불법인 도시",
     "source_sha256": "2b07522f5f05b64912fdd60f53a0bc24833818960ed80ae32585ea459d36506b",
-    "import_sha256": "c246fa04438693cc582945d7a3a742b240bcfe0e86a20501a63b341bc9cf267f"
+    "import_sha256": "7e50ba9dfac1bb27abcc0bffe087d6174c238ad91b151cb4b83c6255cdb6969b"
   },
   {
     "locale": "zh-Hant",
     "title": "愛情非法的城市",
     "source_sha256": "7dca02b5e143d8ae2507093f3c49f765708b3c4c49d673887eae454d422c5e1c",
-    "import_sha256": "8dbb31f03d84bf139c154ed6ba86c68eaf9fdf230c66f327cc360399c02e2bb7"
+    "import_sha256": "5acbb83afeebadda8335023c9568eacffa281913b8478d7dfec3496f78860e53"
   }
 ]

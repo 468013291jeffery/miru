@@ -14,7 +14,7 @@
 
 # SCENE｜EDEN中央塔婚配大廳
 ⟦BG|bg_c01s01|EDEN%E4%B8%AD%E5%A4%AE%E5%A1%94%E5%A9%9A%E9%85%8D%E5%A4%A7%E5%BB%B3⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：巨大螢幕顯示匹配成功，兼容度百分之九十九點八。
 登記員：「Cassian監察官，恭喜，這是你們首次正式見面。」
@@ -25,7 +25,7 @@ Cassian：「那就記上。婚配文件先別催她簽。」
 
 # SCENE｜中央塔私人等候室
 ⟦BG|bg_c01s02|%E4%B8%AD%E5%A4%AE%E5%A1%94%E7%A7%81%E4%BA%BA%E7%AD%89%E5%80%99%E5%AE%A4⟧
-⟦TIME|11:00⟧
+⟦TIME|11%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian將一份申訴表放在桌上，並把戒指盒闔上。
 Cassian：「你可以推遲登記，我已經準備好材料。」
@@ -36,7 +36,7 @@ Cassian：「如果想單獨處理那件事，我可以出去。」
 
 # SCENE｜獨立會客室
 ⟦BG|bg_c01s03|%E7%8D%A8%E7%AB%8B%E6%9C%83%E5%AE%A2%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：九封保存完好的信件排在桌面，每封都有你的姓名。
 Cassian：「如果你再次忘記我，請允許我重新認識你。這是每封信的第一句。」
@@ -73,7 +73,7 @@ Cassian：「你不欠我那些失去的記憶。我只希望這一次你能自�
 
 # SCENE｜中立申訴辦公室
 ⟦BG|bg_c02s01|%E4%B8%AD%E7%AB%8B%E7%94%B3%E8%A8%B4%E8%BE%A6%E5%85%AC%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_01_a⟧
 旁白：先前的安排仍然有效：開啟可核對的婚配資料與私人證詞。
@@ -92,7 +92,7 @@ Cassian：「我留下的是自己記得的部分，不代表我知道全部。�
 
 # SCENE｜中央塔檔案櫃檯
 ⟦BG|bg_c02s02|%E4%B8%AD%E5%A4%AE%E5%A1%94%E6%AA%94%E6%A1%88%E6%AB%83%E6%AA%AF⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：檔案員把經身份驗證後可提供的治療紀錄列出。
 檔案員：「前八次確實存在，但內容分別由不同部門保管。」
@@ -102,7 +102,7 @@ Cassian：「我留下的是自己記得的部分，不代表我知道全部。�
 
 # SCENE｜獨立住宅會客區
 ⟦BG|bg_c02s03|%E7%8D%A8%E7%AB%8B%E4%BD%8F%E5%AE%85%E6%9C%83%E5%AE%A2%E5%8D%80⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian把鑰匙放在公共桌上，讓住宅安排保持獨立選擇。
 Cassian：「無論婚配登記結果如何，你都可以決定住在哪裡。」
@@ -132,7 +132,7 @@ Cassian：「我能協助你申訴，但不能替你作出醫療決定。」
 
 # SCENE｜中央城花店
 ⟦BG|bg_c03s01|%E4%B8%AD%E5%A4%AE%E5%9F%8E%E8%8A%B1%E5%BA%97⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_02_a⟧
 旁白：先前的安排仍然有效：登記代表提供日期核對及合法查詢途徑。
@@ -152,7 +152,7 @@ Aiden：「它沒有神奇能力，只是有人曾經很喜歡。」
 
 # SCENE｜花店街角
 ⟦BG|bg_c03s02|%E8%8A%B1%E5%BA%97%E8%A1%97%E8%A7%92⟧
-⟦TIME|12:00⟧
+⟦TIME|12%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden把標有公開歷史資料的卡片放在花束旁。
 Aiden：「別因為這束花替自己惹上麻煩。想知道故事，來酒吧就好。」
@@ -162,7 +162,7 @@ Aiden：「你不需要喜歡任何人，才有資格喜歡一朵花。」
 
 # SCENE｜公共文化展廳
 ⟦BG|bg_c03s03|%E5%85%AC%E5%85%B1%E6%96%87%E5%8C%96%E5%B1%95%E5%BB%B3⟧
-⟦TIME|16:00⟧
+⟦TIME|16%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：展牆上是一系列過去的婚禮與節日照片，部分說明已被更新。
 檔案員：「舊文化資料可以在這裡查閱，但私人紀錄需要另外授權。」
@@ -192,7 +192,7 @@ Aiden：「你不需要喜歡任何人，才有資格喜歡一朵花。」
 
 # SCENE｜午夜酒吧
 ⟦BG|bg_c04s01|%E5%8D%88%E5%A4%9C%E9%85%92%E5%90%A7⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_03_a⟧
 旁白：先前的安排仍然有效：取得公開文化資料與來源。
@@ -211,7 +211,7 @@ Aiden：「你可以不記得這裡。座位也不會要求你記得。」
 
 # SCENE｜酒吧照片牆
 ⟦BG|bg_c04s02|%E9%85%92%E5%90%A7%E7%85%A7%E7%89%87%E7%89%86⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：照片牆保存了多年前公開文化活動的合照。
 Aiden：「我記得你曾經問，人在這座城市能不能只做自己。」
@@ -227,7 +227,7 @@ Aiden：「我只知道我見過的部分，不知道你後來去了哪裡。」
 
 # SCENE｜酒吧靠窗桌
 ⟦BG|bg_c04s03|%E9%85%92%E5%90%A7%E9%9D%A0%E7%AA%97%E6%A1%8C⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Aiden把照片的原始活動資訊寫在便條上。
 Aiden：「你可以自行查證，也可以只把這裡當作喝熱飲的地方。」
@@ -257,7 +257,7 @@ Aiden：「明天要拯救世界也行。今晚先讓自己休息一會兒。」
 
 # SCENE｜自由邊緣區社區中心
 ⟦BG|bg_c05s01|%E8%87%AA%E7%94%B1%E9%82%8A%E7%B7%A3%E5%8D%80%E7%A4%BE%E5%8D%80%E4%B8%AD%E5%BF%83⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_04_a⟧
 旁白：先前的安排仍然有效：Aiden交出可核對的物件來源。
@@ -276,7 +276,7 @@ Riven：「你不需要現在選邊。先看看你自己的證據。」
 
 # SCENE｜社區展覽室
 ⟦BG|bg_c05s02|%E7%A4%BE%E5%8D%80%E5%B1%95%E8%A6%BD%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：一面展牆展示居民對自由戀愛制度改革的不同主張。
 Riven：「我們不是所有人都同意同一種做法。」
@@ -286,7 +286,7 @@ Riven：「如果你曾經答應過我什麼，也不代表今天的你必須照
 
 # SCENE｜公共閱覽室
 ⟦BG|bg_c05s03|%E5%85%AC%E5%85%B1%E9%96%B1%E8%A6%BD%E5%AE%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：檔案員核對合影的活動來源和登記日期。
 檔案員：「照片與活動名單相符，但不能證明某段戀情。」
@@ -316,7 +316,7 @@ Riven：「這是我唯一能確定的身分線索。剩下的要問研究院。
 
 # SCENE｜白塔研究院接待處
 ⟦BG|bg_c06s01|%E7%99%BD%E5%A1%94%E7%A0%94%E7%A9%B6%E9%99%A2%E6%8E%A5%E5%BE%85%E8%99%95⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_05_a⟧
 旁白：先前的安排仍然有效：取得可公開的活動與人物線索。
@@ -335,7 +335,7 @@ Lucien：「你不必同意任何治療才能取得自己的紀錄。」
 
 # SCENE｜白塔研究院會議室
 ⟦BG|bg_c06s02|%E7%99%BD%E5%A1%94%E7%A0%94%E7%A9%B6%E9%99%A2%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Lucien把技術說明放在桌上，刻意避免使用艱深術語。
 Lucien：「它可以干預部分情緒記憶，但無法精準重寫整個人生。」
@@ -345,7 +345,7 @@ Lucien：「我參與過這個研究。我不能把那段責任推給演算法�
 
 # SCENE｜醫療代表辦公室
 ⟦BG|bg_c06s03|%E9%86%AB%E7%99%82%E4%BB%A3%E8%A1%A8%E8%BE%A6%E5%85%AC%E5%AE%A4⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：代表展示經授權核對的同意紀錄。
 醫療代表：「這一份文件寫著本人曾提出反對，但後續仍被批准。」
@@ -375,7 +375,7 @@ Lucien：「我當時應該做得更多。」
 
 # SCENE｜白塔歷史展廳
 ⟦BG|bg_c07s01|%E7%99%BD%E5%A1%94%E6%AD%B7%E5%8F%B2%E5%B1%95%E5%BB%B3⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_06_a⟧
 旁白：先前的安排仍然有效：治療紀錄由合格中立代表核對。
@@ -394,7 +394,7 @@ Lucien：「初期目標是降低關係中的衝突，而非禁止自由選擇�
 
 # SCENE｜自由邊緣區社區中心
 ⟦BG|bg_c07s02|%E8%87%AA%E7%94%B1%E9%82%8A%E7%B7%A3%E5%8D%80%E7%A4%BE%E5%8D%80%E4%B8%AD%E5%BF%83⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：志工將早期公開批評EDEN的資料放在桌上。
 志工：「有人認為所有研發者都應該負責。」
@@ -404,7 +404,7 @@ Riven：「責任要看實際做了什麼。不能只看過去的職稱。」
 
 # SCENE｜公共檔案館
 ⟦BG|bg_c07s03|%E5%85%AC%E5%85%B1%E6%AA%94%E6%A1%88%E9%A4%A8⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：原始設計草圖被放在透明保護罩下。
 檔案員：「上面寫著，任何記憶治療不得在缺乏自主同意時實施。」
@@ -435,7 +435,7 @@ Riven：「責任要看實際做了什麼。不能只看過去的職稱。」
 
 # SCENE｜情感監察局會客室
 ⟦BG|bg_c08s01|%E6%83%85%E6%84%9F%E7%9B%A3%E5%AF%9F%E5%B1%80%E6%9C%83%E5%AE%A2%E5%AE%A4⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_07_a⟧
 旁白：先前的安排仍然有效：取得可審查的設計歷史。
@@ -454,7 +454,7 @@ Cassian：「當事人沒有同意。我當時也不能保證自己能阻止結�
 
 # SCENE｜監察局申訴區
 ⟦BG|bg_c08s02|%E7%9B%A3%E5%AF%9F%E5%B1%80%E7%94%B3%E8%A8%B4%E5%8D%80⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：代表把處分紀錄與其後的申訴結果分開。
 Cassian：「我也曾依法執行過傷害人的命令，不能只讓你看我反抗的那一次。」
@@ -464,7 +464,7 @@ Cassian：「我也曾依法執行過傷害人的命令，不能只讓你看我�
 
 # SCENE｜住宅區公共庭院
 ⟦BG|bg_c08s03|%E4%BD%8F%E5%AE%85%E5%8D%80%E5%85%AC%E5%85%B1%E5%BA%AD%E9%99%A2⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：Cassian把制服外套掛在椅背上，桌上放著一杯未加任何調味的茶。
 Cassian：「我曾經把秩序看得比人的感受重要。」
@@ -494,7 +494,7 @@ Cassian：「我不會要求你相信今天的我已經完全不同。你可以�
 
 # SCENE｜午夜酒吧露台
 ⟦BG|bg_c09s01|%E5%8D%88%E5%A4%9C%E9%85%92%E5%90%A7%E9%9C%B2%E5%8F%B0⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 ⟦IF|eden_08_a⟧
 旁白：先前的安排仍然有效：取得合法可查的停職與申訴資料。
@@ -519,7 +519,7 @@ Aiden：「今天可以跟誰都不約會，這也是自由。」
 
 # SCENE｜邊緣區公共花園
 ⟦BG|bg_c09s02|%E9%82%8A%E7%B7%A3%E5%8D%80%E5%85%AC%E5%85%B1%E8%8A%B1%E5%9C%92⟧
-⟦TIME|18:30⟧
+⟦TIME|18%3A30⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：Riven把原本的組織會議通知收進口袋，花園裡的人正在散步。
 Riven：「有時候自由不需要一場演說，只需要能選擇和誰散步。」
@@ -529,7 +529,7 @@ Aiden：「或者一個人走，兩者都很好。」
 
 # SCENE｜自由文化展廳
 ⟦BG|bg_c09s03|%E8%87%AA%E7%94%B1%E6%96%87%E5%8C%96%E5%B1%95%E5%BB%B3⟧
-⟦TIME|20:00⟧
+⟦TIME|20%3A00⟧
 ⟦BGM|bgm_midnight_bar_variation⟧
 旁白：檔案員展示多年前民眾自願提交的婚姻申請副本。
 檔案員：「這些人不一定都幸福，但他們的選擇不是由系統代替。」
@@ -559,7 +559,7 @@ Aiden：「或者一個人走，兩者都很好。」
 
 # SCENE｜公共檔案館
 ⟦BG|bg_c10s01|%E5%85%AC%E5%85%B1%E6%AA%94%E6%A1%88%E9%A4%A8⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_09_a⟧
 旁白：先前的安排仍然有效：生成私人活動，不自動確認婚姻。
@@ -584,7 +584,7 @@ Lucien：「我只能證明自己在場的部分。」
 
 # SCENE｜中立會議室
 ⟦BG|bg_c10s02|%E4%B8%AD%E7%AB%8B%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：兩個男人隔著桌面坐下，代表先規定證詞範圍。
 Cassian：「我記得那天有人試圖將她送進研究院。」
@@ -594,7 +594,7 @@ Riven：「我記得的是她曾經要求把資料交給公開審查。」
 
 # SCENE｜檔案館閱覽區
 ⟦BG|bg_c10s03|%E6%AA%94%E6%A1%88%E9%A4%A8%E9%96%B1%E8%A6%BD%E5%8D%80⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：一份經本人授權解封的聲明出現在終端上。
 聲明：「任何人都不應用愛、秩序或幸福作為取消他人選擇的理由。」
@@ -624,7 +624,7 @@ Riven：「我記得的是她曾經要求把資料交給公開審查。」
 
 # SCENE｜白塔原始資料庫會客區
 ⟦BG|bg_c11s01|%E7%99%BD%E5%A1%94%E5%8E%9F%E5%A7%8B%E8%B3%87%E6%96%99%E5%BA%AB%E6%9C%83%E5%AE%A2%E5%8D%80⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 ⟦IF|eden_10_a⟧
 旁白：先前的安排仍然有效：建立獨立時間線與證據來源。
@@ -643,7 +643,7 @@ Lucien：「你是其中一位早期設計者，不是整套系統唯一的創�
 
 # SCENE｜獨立審查辦公室
 ⟦BG|bg_c11s02|%E7%8D%A8%E7%AB%8B%E5%AF%A9%E6%9F%A5%E8%BE%A6%E5%85%AC%E5%AE%A4⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：代表將技術設計責任與政策決策責任分列。
 中立代表：「過去的職務不等於所有後續政策的責任。」
@@ -653,7 +653,7 @@ Lucien：「我選擇留下來，是我自己的責任。這點不能由你替�
 
 # SCENE｜中央塔公開資料廳
 ⟦BG|bg_c11s03|%E4%B8%AD%E5%A4%AE%E5%A1%94%E5%85%AC%E9%96%8B%E8%B3%87%E6%96%99%E5%BB%B3⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_cold_white_protocol⟧
 旁白：已核准公開的政策沿革在終端上逐頁展開。
 檔案員：「目前的治療批准程序正受到正式審查。」
@@ -683,7 +683,7 @@ Cassian：「我可以作證，但不會替你決定是否公開自己的資料�
 
 # SCENE｜醫療申訴中心
 ⟦BG|bg_c12s01|%E9%86%AB%E7%99%82%E7%94%B3%E8%A8%B4%E4%B8%AD%E5%BF%83⟧
-⟦TIME|09:00⟧
+⟦TIME|09%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 ⟦IF|eden_11_a⟧
 旁白：先前的安排仍然有效：審查機構收集合法可公開的版本。
@@ -708,7 +708,7 @@ Cassian：「上一次我沒能阻止他們。我這次會支持你自己作出�
 
 # SCENE｜中央塔中立聽證室
 ⟦BG|bg_c12s02|%E4%B8%AD%E5%A4%AE%E5%A1%94%E4%B8%AD%E7%AB%8B%E8%81%BD%E8%AD%89%E5%AE%A4⟧
-⟦TIME|13:00⟧
+⟦TIME|13%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Lucien提交研究資料與第八次干預的紀錄。
 Lucien：「沒有可信的醫療必要性，就不能把這件事包裝成治療。」
@@ -718,7 +718,7 @@ Lucien：「沒有可信的醫療必要性，就不能把這件事包裝成治�
 
 # SCENE｜住宅區公共會客室
 ⟦BG|bg_c12s03|%E4%BD%8F%E5%AE%85%E5%8D%80%E5%85%AC%E5%85%B1%E6%9C%83%E5%AE%A2%E5%AE%A4⟧
-⟦TIME|19:00⟧
+⟦TIME|19%3A00⟧
 ⟦BGM|bgm_pending_memory⟧
 旁白：Cassian把第九封信與先前的八封並排。
 Cassian：「我寫這封信，是因為知道明天可能有人再一次要求你忘記。」
@@ -749,7 +749,7 @@ Cassian：「但你不必為了我恢復任何一段記憶。」
 
 # SCENE｜自由之心公共會議室
 ⟦BG|bg_c13s01|%E8%87%AA%E7%94%B1%E4%B9%8B%E5%BF%83%E5%85%AC%E5%85%B1%E6%9C%83%E8%AD%B0%E5%AE%A4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_12_a⟧
 旁白：先前的安排仍然有效：由中立醫療與法律代表處理撤銷。
@@ -768,7 +768,7 @@ Riven：「因為我們反對的正是用某個人的能力取代所有人的選
 
 # SCENE｜邊緣區咖啡店
 ⟦BG|bg_c13s02|%E9%82%8A%E7%B7%A3%E5%8D%80%E5%92%96%E5%95%A1%E5%BA%97⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：Riven把組織提案的公開版本放在桌上。
 Riven：「有人想用自由的名義取得控制權。我不會替他們要求你信任。」
@@ -778,7 +778,7 @@ Riven：「就算你選擇不加入我們，你的自由也不該被否定。」
 
 # SCENE｜公共交通站
 ⟦BG|bg_c13s03|%E5%85%AC%E5%85%B1%E4%BA%A4%E9%80%9A%E7%AB%99⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：車站螢幕上原有的婚配指示突然改為服務異常通知。
 普通市民：「我今天收到兩個互相矛盾的匹配結果。」
@@ -808,7 +808,7 @@ Aiden：「先別急著相信任何一個。官方說會開放人工申訴。」
 
 # SCENE｜中央塔公開廣場
 ⟦BG|bg_c14s01|%E4%B8%AD%E5%A4%AE%E5%A1%94%E5%85%AC%E9%96%8B%E5%BB%A3%E5%A0%B4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 ⟦IF|eden_13_a⟧
 旁白：先前的安排仍然有效：組織成員可在自願條件下參與審查。
@@ -827,7 +827,7 @@ Cassian：「先保護公民的人身自主，再處理制度問題。」
 
 # SCENE｜社區互助站
 ⟦BG|bg_c14s02|%E7%A4%BE%E5%8D%80%E4%BA%92%E5%8A%A9%E7%AB%99⟧
-⟦TIME|14:00⟧
+⟦TIME|14%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：互助站提供食物、諮詢和臨時住宿資訊。
 Aiden：「自由不只是能選誰，也包括有人願意幫你渡過混亂。」
@@ -843,7 +843,7 @@ Riven：「我希望改革有公開程序，而不是換另一群人決定所有
 
 # SCENE｜公開聽證廳
 ⟦BG|bg_c14s03|%E5%85%AC%E9%96%8B%E8%81%BD%E8%AD%89%E5%BB%B3⟧
-⟦TIME|18:00⟧
+⟦TIME|18%3A00⟧
 ⟦BGM|bgm_the_city_outside⟧
 旁白：研究院提交制度變更的風險評估與歷史紀錄。
 Lucien：「系統可以提供建議，但不應把建議當成命令。」
@@ -873,7 +873,7 @@ Lucien：「系統可以提供建議，但不應把建議當成命令。」
 
 # SCENE｜中央塔公開廣場
 ⟦BG|bg_c15s01|%E4%B8%AD%E5%A4%AE%E5%A1%94%E5%85%AC%E9%96%8B%E5%BB%A3%E5%A0%B4⟧
-⟦TIME|10:00⟧
+⟦TIME|10%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 ⟦IF|eden_14_a⟧
 旁白：先前的安排仍然有效：建立自願申訴及改革事件路線。
@@ -892,7 +892,7 @@ Lucien：「系統可以提供建議，但不應把建議當成命令。」
 
 # SCENE｜午夜酒吧
 ⟦BG|bg_c15s02|%E5%8D%88%E5%A4%9C%E9%85%92%E5%90%A7⟧
-⟦TIME|17:00⟧
+⟦TIME|17%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Aiden擦拭吧台，Riven將一份公開討論通知留在桌上，Lucien帶來可供查閱的研究摘要。
 Aiden：「今天不談那些事也可以。」
@@ -902,7 +902,7 @@ Lucien：「如果你不想再研究過去，我會尊重。」
 
 # SCENE｜住宅區公共花園
 ⟦BG|bg_c15s03|%E4%BD%8F%E5%AE%85%E5%8D%80%E5%85%AC%E5%85%B1%E8%8A%B1%E5%9C%92⟧
-⟦TIME|21:00⟧
+⟦TIME|21%3A00⟧
 ⟦BGM|bgm_blank_envelope⟧
 旁白：Cassian將一個空白信封放在長椅上，沒有在上面寫任何名字。
 Cassian：「以前我總在寫信，希望你記得我。」
