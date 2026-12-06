@@ -43917,41 +43917,77 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   }
 })();
 
-/* ===== 2026-12-06 busy300 · 点了以后在等的时候给个转圈 =====
-   老板：创作中心很多地方点下去是一段黑屏过渡，不知道是在加载还是卡死了，要有个「等待」的标识。
-   ⇒ 点了按钮之后，如果 0.45 秒还没好、而且确实还在等（这次点击之后发出的网络请求还没回来），
-     屏幕中间出一个转圈；请求回来就自动消失。点了没反应的普通按钮（只是换个状态）不会出现。最多转 8 秒。 */
+/* ===== 2026-12-06 ld300 · 黑屏的时候换成「正在加载」页 =====
+   老板：黑屏过渡的地方，做成像专业版那样的等待页面（转圈 + 一句话 + 进度条）。
+   ① 打开网站 / 从专业版返回：开屏图撤掉以后、首页内容画出来以前那一段黑屏 → 盖一层等待页，内容出来就淡出（最多 15 秒）。
+   ② 点了按钮在等网络：0.45 秒后，如果当前页面基本是空的（黑屏）→ 整页等待页；页面上已有内容 → 只在中间放一个小转圈。 */
 (function () {
   "use strict";
-  if (window.__busy300) return; window.__busy300 = 1;
+  if (window.__ld300) return; window.__ld300 = 1;
+  const zh = () => { try { return typeof CL !== "function" || CL() === "zh"; } catch (_) { return true; } };
   const st = document.createElement("style");
-  st.textContent = "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
-    + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:busy300s .8s linear infinite}"
-    + "#busy300.on{display:block}@keyframes busy300s{to{transform:rotate(360deg)}}";
+  st.textContent = "#ld300{position:fixed;inset:0;z-index:2147482000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(800px 500px at 50% 30%,rgba(122,99,201,.25),transparent 70%),#0e0b14;color:#F6F0F4;font:15px/1.6 system-ui,sans-serif;transition:opacity .25s}"
+    + "#ld300.on{display:flex}#ld300.fade{opacity:0}#ld300 .sp{width:50px;height:50px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#e8b98a;animation:ld300s .8s linear infinite}"
+    + "#ld300 b{font-size:18px;letter-spacing:.04em}#ld300 span{opacity:.65}#ld300 .bar{width:min(300px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}#ld300 .bar i{display:block;height:100%;width:8%;border-radius:4px;background:linear-gradient(90deg,#e8b98a,#e86a9a);animation:ld300b 6s ease-out forwards}"
+    + "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
+    + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:ld300s .8s linear infinite}#busy300.on{display:block}"
+    + "@keyframes ld300s{to{transform:rotate(360deg)}}@keyframes ld300b{0%{width:8%}60%{width:72%}100%{width:92%}}";
   document.head.appendChild(st);
-  let el = null, t0 = 0, inflight = 0, timer = 0;
+  let page = null, dot = null;
+  function mkPage(msg) {
+    if (!page) { page = document.createElement("div"); page.id = "ld300"; page.innerHTML = '<div class="sp"></div><b>MIRU</b><span></span><div class="bar"><i></i></div>'; (document.body || document.documentElement).appendChild(page); }
+    page.querySelector("span").textContent = msg || (zh() ? "正在加载，请稍等…" : "Loading…");
+    return page;
+  }
+  function showPage(msg) { const p = mkPage(msg); if (!p.classList.contains("on")) { const i = p.querySelector(".bar i"); i.style.animation = "none"; void i.offsetWidth; i.style.animation = ""; } p.classList.remove("fade"); p.classList.add("on"); }
+  function hidePage() { if (!page || !page.classList.contains("on")) return; page.classList.add("fade"); setTimeout(() => { if (page.classList.contains("fade")) page.classList.remove("on", "fade"); }, 260); }
+  /* 当前看得见的那一页是不是基本空的（= 用户看到的是黑屏） */
+  function blank() {
+    try {
+      const vis = [...document.querySelectorAll(".screen")].filter(s => !s.hidden && s.offsetParent !== null && s.getBoundingClientRect().height > 100);
+      if (!vis.length) return true;
+      const s = vis[vis.length - 1];
+      const txt = (s.innerText || "").replace(/\s+/g, "").length;
+      const media = [...s.querySelectorAll("img,video,canvas,iframe")].some(m => m.getBoundingClientRect().height > 60);
+      return txt < 25 && !media;
+    } catch (_) { return false; }
+  }
+  /* ① 开站 / 返回 */
+  try {
+    const t0 = Date.now(); let shown = false;
+    const boot = setInterval(() => {
+      const splash = document.getElementById("boot-splash");
+      if (splash) return;                                   /* 开屏图还在：它自己就是等待页 */
+      const empty = blank();
+      if (empty && Date.now() - t0 < 15000) { if (!shown) { shown = true; showPage(); } return; }
+      clearInterval(boot); hidePage();
+    }, 150);
+  } catch (_) {}
+  /* ② 点了按钮在等网络 */
+  let t0 = 0, inflight = 0, timer = 0;
   const F0 = window.fetch;
   window.fetch = function () {
-    const mine = t0 && Date.now() - t0 < 1500; /* 只算点下去 1.5 秒内发出的请求 */ if (mine) inflight++;
+    const mine = t0 && Date.now() - t0 < 1500; if (mine) inflight++;
     let p; try { p = F0.apply(this, arguments); } catch (e) { if (mine) inflight = Math.max(0, inflight - 1); throw e; }
     if (mine) p.then(() => { inflight = Math.max(0, inflight - 1); }, () => { inflight = Math.max(0, inflight - 1); });
     return p;
   };
   function tick() {
-    const now = Date.now(), age = now - t0;
-    const busy = t0 && age > 450 && age < 8000 && inflight > 0;
-    if (!el) { el = document.createElement("div"); el.id = "busy300"; document.body.appendChild(el); }
-    el.classList.toggle("on", !!busy);
-    if (!t0 || age >= 8000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; el.classList.remove("on"); }
+    const age = Date.now() - t0;
+    const busy = t0 && age > 450 && age < 10000 && inflight > 0;
+    if (!dot) { dot = document.createElement("div"); dot.id = "busy300"; document.body.appendChild(dot); }
+    if (busy) { if (blank()) { dot.classList.remove("on"); showPage(); } else { hidePage(); dot.classList.add("on"); } }
+    if (!t0 || age >= 10000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; dot.classList.remove("on"); hidePage(); }
   }
   document.addEventListener("click", e => {
     try {
       const t = e.target && e.target.closest && e.target.closest("button,a,[role=button],[data-tab],[data-back],[data-cz261t],[data-cz261],[data-cwork],[data-c251]");
-      if (!t || t.closest("#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示，不叠转圈 */
+      if (!t || t.closest("#ld300,#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示 */
       t0 = Date.now(); inflight = 0;
       if (!timer) timer = setInterval(tick, 120);
     } catch (_) {}
   }, true);
+  window.MIRU_LOADING = { show: showPage, hide: hidePage };
 })();
 
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
