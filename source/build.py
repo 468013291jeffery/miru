@@ -311,6 +311,27 @@ def _externalize(html):
     if _ADS in page:
         page = page.replace(_ADS, '<script>window.__adsDefer=1;addEventListener("load",function(){setTimeout(function(){if(/[?&]bridge282=1/.test(location.search))return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059";document.head.appendChild(s)},2000)});</script>', 1)
     page = re.sub(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)" media="print" onload="this\.media=\'all\'"[^>]*>', lambda m: '<script>addEventListener("load",function(){var l=document.createElement("link");l.rel="stylesheet";l.referrerPolicy="no-referrer";l.href="' + m.group(1).replace("&amp;", "&") + '";document.head.appendChild(l)});</script>', page, count=1)
+    # 2026-12-06 seo296 · 老板拿 SEO 检查工具测首页：没有描述 / H1 / canonical / viewport / lang / og / JSON-LD、正文 0 字。
+    #   原因：页面没有 <html>/<head>，最前面是十几 KB 的诊断脚本和开屏样式，标题、描述这些标签排在 4~6KB 之后，
+    #   H1（noscript 里）在快 200KB 的位置 —— 只读开头一段的检查工具（以及部分抓取器）就什么都看不到。
+    #   ⇒ 补上 <html lang="en"><head>（不加 doctype：页面一直是兼容模式排版，加了会改变布局），把 meta / link / title / JSON-LD 全部提到最前面的 <head> 里，
+    #     </head><body> 后先放 noscript 里的 H1 正文，其余（诊断脚本、开屏样式、主脚本）原样跟在后面。页面外观和运行顺序不变。
+    _k = page.find('<div id="boot-splash"')
+    if _k < 0: _k = page.find('<div class="app">')
+    if _k > 0:
+        _top, _rest = page[:_k], page[_k:]
+        _head, _keep = [], []
+        for _l in _top.split("\n"):
+            if _l == '<meta charset="utf-8">': continue
+            if _l.startswith(('<meta', '<link', '<title', '<script type="application/ld+json">')) and _l.rstrip().endswith('>'): _head.append(_l)
+            else: _keep.append(_l)
+        _ns = re.search(r'<noscript><div style="max-width:720px.*?</noscript>', _rest, re.S)
+        _nsh = ""
+        if _ns:
+            _nsh = _ns.group(0); _rest = _rest[:_ns.start()] + _rest[_ns.end():]
+        page = ('<html lang="en">\n<head>\n<meta charset="utf-8">\n' + "\n".join(_head) + "\n</head>\n<body>\n"
+                + (_nsh + "\n" if _nsh else "") + "\n".join(_keep) + _rest)
+        if "</body>" not in page: page = page.rstrip("\n") + "\n</body>\n</html>\n"
     print("externalize:", name, len(js_body), "chars; page", len(page), "chars")
     return page
 open(os.path.join(ROOT, "index.lazy.html"), "w", encoding="utf8", newline="\n").write(_html_lazy)
