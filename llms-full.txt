@@ -212,7 +212,7 @@
   - Tags: Romantasy, Gothic Romance, Vampires, Royal Court, Why Choose, Slow Burn, Arranged Marriage, Hidden Identity, Protective, Morally Grey
 - [Eclipse Oath](https://miru.plus/stories/eclipse-oath.html): Three wolf seals, an inherited manor, and an oath you can choose to change.
   - Premise: You are an adult woman of twenty-five or older, newly inheriting your late aunt's manor in Blackpine. You remain human, yet you have begun hearing echoes from the valley's ancient moon well. On a stormy night, Kael, the pack's leader, Rowan, an exiled tracker, and Lucien, a seer, each come to meet you. Each has ties to your aunt's past and things he has not yet explained. Mara, the manor's caretaker, offers practical support. The council calls you Moonbound and claims an old oath has already chosen your future. A mark is not consent, and protection is not ownership. Whom to trust, whether to grow closer, and how the valley should be governed remain yours to decide.
-  - Characters: Kael (Northern pack leader who relinquishes his former power); Rowan (Exiled tracker and Iris's brother); Lucien (Moonshadow seer learning to live with uncertainty); Mara (Manor caretaker and your aunt's old friend); Iris (Independent apothecary and Rowan's sister); Evelyn (Council inspector); Dorian (Kael's uncle and a powerful figure in the old order)
+  - Characters: Kael (Leader of the Northern Wolf Pack, gradually relinquishing old power); Rowan (Exiled tracker, Iris's older brother); Lucien (Moonshadow Prophet, learning to face the unknown); Mara (Manor Butler, an old friend of your aunt); Iris (Independent Apothecary, Rowan's younger sister); Evelyn (Council Overseer); Dorian (Kyle's uncle, a power player in the old order)
   - Tags: 狼人, 奇幻, 自主选择, 信任修复
 - [Crown of Midnight](https://miru.plus/stories/crown-of-midnight.html): Condemned to death, you watch your executioner lower his sword as the crown shatters—and four men with old grudges each want to claim you.
   - Premise: You are Lia, a 24-year-old clockmaker born without magic. When the royal crown cracks at your execution and your shackles glow with words only you can read, everything changes. A knight defies orders, a genius mage forgets someone important, a dragon-fire wielder clings to a broken cup, and a blind astrologer cannot promise his visions are true. Each hides secrets, and with seven sunrises before the city's protective magic may vanish, you must decide who to trust—or trust no one at all.
@@ -530,13 +530,13 @@
 - [Elias](https://miru.plus/characters/elias-the-eighth-vow.html): Healing prince of the White Rose Sanctum — in The Eighth Vow
 - [Riven](https://miru.plus/characters/riven-the-eighth-vow.html): Exiled prince of the Ember Wastes — in The Eighth Vow
 - [Severin](https://miru.plus/characters/severin-the-eighth-vow.html): The Regent — in The Eighth Vow
-- [Kael](https://miru.plus/characters/kael-eclipse-oath.html): Northern pack leader who relinquishes his former power — in Eclipse Oath
-- [Rowan](https://miru.plus/characters/rowan-eclipse-oath.html): Exiled tracker and Iris's brother — in Eclipse Oath
-- [Lucien](https://miru.plus/characters/lucien-eclipse-oath.html): Moonshadow seer learning to live with uncertainty — in Eclipse Oath
-- [Mara](https://miru.plus/characters/mara-eclipse-oath.html): Manor caretaker and your aunt's old friend — in Eclipse Oath
-- [Iris](https://miru.plus/characters/iris-eclipse-oath.html): Independent apothecary and Rowan's sister — in Eclipse Oath
-- [Evelyn](https://miru.plus/characters/evelyn-eclipse-oath.html): Council inspector — in Eclipse Oath
-- [Dorian](https://miru.plus/characters/dorian-eclipse-oath.html): Kael's uncle and a powerful figure in the old order — in Eclipse Oath
+- [Kael](https://miru.plus/characters/kael-eclipse-oath.html): Leader of the Northern Wolf Pack, gradually relinquishing old power — in Eclipse Oath
+- [Rowan](https://miru.plus/characters/rowan-eclipse-oath.html): Exiled tracker, Iris's older brother — in Eclipse Oath
+- [Lucien](https://miru.plus/characters/lucien-eclipse-oath.html): Moonshadow Prophet, learning to face the unknown — in Eclipse Oath
+- [Mara](https://miru.plus/characters/mara-eclipse-oath.html): Manor Butler, an old friend of your aunt — in Eclipse Oath
+- [Iris](https://miru.plus/characters/iris-eclipse-oath.html): Independent Apothecary, Rowan's younger sister — in Eclipse Oath
+- [Evelyn](https://miru.plus/characters/evelyn-eclipse-oath.html): Council Overseer — in Eclipse Oath
+- [Dorian](https://miru.plus/characters/dorian-eclipse-oath.html): Kyle's uncle, a power player in the old order — in Eclipse Oath
 - [Kyle](https://miru.plus/characters/kyle-crown-of-midnight.html): Captain of the royal judgment knights, charged with carrying out sentences and keeping order in the royal city — in Crown of Midnight
 - [Lucian](https://miru.plus/characters/lucian-crown-of-midnight.html): The court's chief mage, a genius who studies the crown and old contracts — in Crown of Midnight
 - [Ron](https://miru.plus/characters/ron-crown-of-midnight.html): A dragon-blooded flamekeeper who wields dragonfire and is searching for his scattered kin — in Crown of Midnight

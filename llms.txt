@@ -359,13 +359,13 @@
 - [Elias](https://miru.plus/characters/elias-the-eighth-vow.html): Healing prince of the White Rose Sanctum — in The Eighth Vow
 - [Riven](https://miru.plus/characters/riven-the-eighth-vow.html): Exiled prince of the Ember Wastes — in The Eighth Vow
 - [Severin](https://miru.plus/characters/severin-the-eighth-vow.html): The Regent — in The Eighth Vow
-- [Kael](https://miru.plus/characters/kael-eclipse-oath.html): Northern pack leader who relinquishes his former power — in Eclipse Oath
-- [Rowan](https://miru.plus/characters/rowan-eclipse-oath.html): Exiled tracker and Iris's brother — in Eclipse Oath
-- [Lucien](https://miru.plus/characters/lucien-eclipse-oath.html): Moonshadow seer learning to live with uncertainty — in Eclipse Oath
-- [Mara](https://miru.plus/characters/mara-eclipse-oath.html): Manor caretaker and your aunt's old friend — in Eclipse Oath
-- [Iris](https://miru.plus/characters/iris-eclipse-oath.html): Independent apothecary and Rowan's sister — in Eclipse Oath
-- [Evelyn](https://miru.plus/characters/evelyn-eclipse-oath.html): Council inspector — in Eclipse Oath
-- [Dorian](https://miru.plus/characters/dorian-eclipse-oath.html): Kael's uncle and a powerful figure in the old order — in Eclipse Oath
+- [Kael](https://miru.plus/characters/kael-eclipse-oath.html): Leader of the Northern Wolf Pack, gradually relinquishing old power — in Eclipse Oath
+- [Rowan](https://miru.plus/characters/rowan-eclipse-oath.html): Exiled tracker, Iris's older brother — in Eclipse Oath
+- [Lucien](https://miru.plus/characters/lucien-eclipse-oath.html): Moonshadow Prophet, learning to face the unknown — in Eclipse Oath
+- [Mara](https://miru.plus/characters/mara-eclipse-oath.html): Manor Butler, an old friend of your aunt — in Eclipse Oath
+- [Iris](https://miru.plus/characters/iris-eclipse-oath.html): Independent Apothecary, Rowan's younger sister — in Eclipse Oath
+- [Evelyn](https://miru.plus/characters/evelyn-eclipse-oath.html): Council Overseer — in Eclipse Oath
+- [Dorian](https://miru.plus/characters/dorian-eclipse-oath.html): Kyle's uncle, a power player in the old order — in Eclipse Oath
 - [Kyle](https://miru.plus/characters/kyle-crown-of-midnight.html): Captain of the royal judgment knights, charged with carrying out sentences and keeping order in the royal city — in Crown of Midnight
 - [Lucian](https://miru.plus/characters/lucian-crown-of-midnight.html): The court's chief mage, a genius who studies the crown and old contracts — in Crown of Midnight
 - [Ron](https://miru.plus/characters/ron-crown-of-midnight.html): A dragon-blooded flamekeeper who wields dragonfire and is searching for his scattered kin — in Crown of Midnight
