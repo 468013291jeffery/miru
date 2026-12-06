@@ -22,6 +22,23 @@ final class MIRUBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(MIRUNative())
         #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--miru-catalog-probe") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 12) { [weak self] in
+                let script = """
+                const meta = {ready:document.readyState, cloud:typeof CL0==='undefined'?null:{on:CL0.on,checked:CL0.checked}, endpoint:typeof CLOUD_EP==='undefined'?null:CLOUD_EP, deleted:!!window.MIRU_ACCOUNT_DELETED, localWorlds:typeof allWorlds==='function'?allWorlds().length:null, offSearch:typeof off89Load, lang:typeof S==='undefined'?null:S.lang};
+                const paths=['/works?limit=200&alllang=1','/works?feed=featured&limit=200','/works?feed=creator&limit=200','/health'];
+                const catalog=await Promise.all(paths.map(async path=>{try{const r=await Promise.race([capi(path),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),15000))]);return {path,ok:r.ok,status:r.status,count:r.j.works?.length,titles:r.j.works?.map(w=>w.title),error:r.j.error}}catch(e){return {path,error:e.message}}}));
+                const raw=await Promise.all(['/api/works?limit=200&alllang=1','https://miru.plus/api/works?limit=200&alllang=1'].map(async path=>{try{const r=await fetch(path);const j=await r.json();return {path,status:r.status,count:j.works?.length}}catch(e){return {path,error:e.message}}}));
+                return JSON.stringify({meta,catalog,raw});
+                """
+                Task { @MainActor in
+                    do {
+                        let result = try await self?.webView?.callAsyncJavaScript(script, arguments: [:], in: nil, contentWorld: .page)
+                        if let text = result as? String, let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first { try text.write(to: dir.appendingPathComponent("miru-catalog-probe.json"), atomically: true, encoding: .utf8) }
+                    } catch { NSLog("MIRU_CATALOG_PROBE_ERROR: %@", String(describing:error)) }
+                }
+            }
+        }
         if ProcessInfo.processInfo.arguments.contains("--miru-smoke") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
                 let script = """

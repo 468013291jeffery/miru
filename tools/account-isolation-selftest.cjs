@@ -16,9 +16,39 @@ const initial = () => ({ lang: 'en', ob: true, lastTab: 'home', keys: 100,
 });
 function harness(fetcher, seed = initial()) {
   const storage = new Map([['miru_v2', JSON.stringify(seed)]]), handlers = [], events = [], requests = [], messages = [];
-  let quota = false;
+  let quota = false, backupQuota = false;
+  const archived = new Map();
+  let failArchive = false;
+  const indexedDB = { open() {
+    const request = {};
+    queueMicrotask(() => {
+      request.result = {
+        createObjectStore() {}, close() {},
+        transaction() {
+          const transaction = { objectStore: () => ({
+            get(key) {
+              const read = { result: archived.get(key) };
+              queueMicrotask(() => transaction.oncomplete());
+              return read;
+            },
+            put(value, key) {
+              queueMicrotask(() => {
+                if (failArchive) { transaction.error = Error('fixture archive failure'); transaction.onabort(); }
+                else { archived.set(key, value); transaction.oncomplete(); }
+              });
+              return {};
+            }
+          }) };
+          return transaction;
+        }
+      };
+      request.onsuccess();
+    });
+    return request;
+  } };
   const c = { window: { MIRU_ACCOUNT: true, MIRU_NATIVE: { platform: 'ios' }, addEventListener() {}, dispatchEvent(e) { events.push(e); } },
-    localStorage: { getItem: k => storage.get(k) ?? null, setItem(k, v) { if (quota) throw Error('fixture quota'); storage.set(k, v); }, removeItem: k => storage.delete(k), clear: () => storage.clear() },
+    indexedDB,
+    localStorage: { getItem: k => storage.get(k) ?? null, setItem(k, v) { if (quota || (backupQuota && k.startsWith('miru.account.v1.'))) { const error = Error('fixture quota'); error.name = 'QuotaExceededError'; throw error; } storage.set(k, v); }, removeItem: k => storage.delete(k), clear: () => storage.clear() },
     TTS_EP: 'https://fixture.invalid/api/tts', fetch: async (url, opt = {}) => {
       const req = { url, auth: opt.headers?.Authorization, method: opt.method || 'GET', body: opt.body ? JSON.parse(opt.body) : null };
       requests.push(req);
@@ -48,7 +78,7 @@ function harness(fetcher, seed = initial()) {
     for (const fn of handlers) await fn(e);
     await flush();
   }
-  return { c, run, storage, requests, events, messages, logout, setQuota: v => { quota = v; }, get S() { return run('S'); } };
+  return { c, run, storage, requests, events, messages, logout, setQuota: v => { quota = v; }, setBackupQuota: v => { backupQuota = v; }, setFailArchive: v => { failArchive = v; }, archived, get S() { return run('S'); } };
 }
 
 let passed = 0, failed = 0;
@@ -65,6 +95,29 @@ async function check(name, fn) { try { await fn(); passed++; console.log('PASS '
     await h.c.au70Done(account('A', { restored: true, created: false }), 'google');
     assert.equal(h.S.threads.privateA.msgs[0].txt, 'A-only-fixture');
     assert(![...h.storage.values()].some(s => s.includes('A-token') && !s.includes('"cloud"')), 'backup must omit credentials');
+  });
+  await check('iOS quota fallback signs out durably and restores unsynced progress only to its owner', async () => {
+    const h = harness();
+    h.setBackupQuota(true);
+    await h.logout();
+    assert.equal(h.S.cloud.token, undefined);
+    assert.equal(JSON.parse(h.storage.get('miru_v2')).cloud.token, undefined);
+    assert(!h.S.threads.privateA);
+    assert.equal(h.archived.size, 1);
+    assert(![...h.archived.values()].join().includes('A-token'));
+    h.setBackupQuota(false);
+    await h.c.au70Done(account('B'), 'google');
+    assert(!h.S.threads.privateA);
+    await h.c.au70Done(account('A', { restored: true, created: false }), 'google');
+    assert.equal(h.S.threads.privateA.msgs[0].txt, 'A-only-fixture');
+  });
+  await check('failure of both backup stores leaves the current login and progress intact', async () => {
+    const h = harness();
+    h.setBackupQuota(true);
+    h.setFailArchive(true);
+    await h.logout();
+    assert.equal(h.S.cloud.token, 'A-token');
+    assert(h.S.threads.privateA);
   });
   for (const status of [200, 503]) await check('existing B with ' + (status === 200 ? 'empty' : 'unreadable') + ' cloud stays isolated', async () => {
     const h = harness(req => req.url.endsWith('/state') && req.method === 'GET' ? response(status, { data: null, ver: 0 }) : null);

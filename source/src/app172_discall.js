@@ -136,7 +136,7 @@
     try {
       const out = !au70Loggedin() && !S.authChoice;
       if (out && !off()) {
-        if (document.querySelector(".ob3")) return;                 /* 引导正在显示，别被登录页盖掉 */
+        if (document.querySelector("#s-ob:not([hidden]) .ob3")) return;                 /* 引导正在显示，别被登录页盖掉 */
         if (S.reob && S.ob3 && S.ob3.at) return S0.apply(this, arguments);   /* 引导走完了，到登录这一步 */
         if (!S.reob || S.ob) { S.reob = 1; S.ob = false; delete S.ob3; try { save(); } catch (_) {} }
         renderOB(); return;
@@ -232,7 +232,7 @@
     });
     const a = m.querySelector(":scope>.acct68"), row = a && a.querySelector(":scope>.row");
     if (a && row && a.querySelector(".au70acts")) {
-      a.classList.toggle("open", !!opened.acct);
+      a.classList.toggle("open", !!opened.acct || document.body.classList.contains("me267acct"));
       let b = row.querySelector(".acc172"); if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "acc172"; row.appendChild(b); }
       const want = T(TX.manage) + (opened.acct ? " ▴" : " ▾"); if (b.textContent !== want) b.textContent = want;
     }
@@ -8540,13 +8540,13 @@
 
   /* ---------- 数据 ---------- */
   let GAMES = null, gAt = 0, CARDS = null, cAt = 0;
-  async function games() { if (GAMES && Date.now() - gAt < 300000) return GAMES; try { const r = await capi("/works?feed=game&limit=200"); GAMES = (r && r.ok && r.j.works) || GAMES || []; gAt = Date.now(); } catch (_) { GAMES = GAMES || []; } return GAMES; }
-  async function cards() { if (CARDS && Date.now() - cAt < 180000) return CARDS; try { const r = await capi("/works?feed=cards&limit=200"); CARDS = (r && r.ok && r.j.works) || CARDS || []; cAt = Date.now(); } catch (_) { CARDS = CARDS || []; } return CARDS; }
+  async function games() { if (GAMES && Date.now() - gAt < 300000) return GAMES.filter(w => !hidden95(w)); try { const r = await capi("/works?feed=game&limit=200"); GAMES = (r && r.ok && r.j.works) || GAMES || []; gAt = Date.now(); } catch (_) { GAMES = GAMES || []; } return GAMES.filter(w => !hidden95(w)); }
+  async function cards() { if (CARDS && Date.now() - cAt < 180000) return CARDS.filter(w => !hidden95(w)); try { const r = await capi("/works?feed=cards&limit=200"); CARDS = (r && r.ok && r.j.works) || CARDS || []; cAt = Date.now(); } catch (_) { CARDS = CARDS || []; } return CARDS.filter(w => !hidden95(w)); }
   const MK = () => ({ lite: T("轻量", "Lite"), deep: T("深度", "Deep"), immersive: T("沉浸", "Immersive") });
   const match = (w, q) => { if (!q) return true; q = q.toLowerCase(); return [w.title, w.hook, w.author, (w.tags || []).join(" "), w.lead && (w.lead.n && (w.lead.n.zh || w.lead.n.en || w.lead.n))].join(" ").toLowerCase().indexOf(q) >= 0; };
-  const gameCard = w => '<button class="c251c" data-cwork="' + E(w.id) + '"><div class="im"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>🎮 " + E(MK()[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author || "") + "</small></button>";
+  const gameCard = w => '<button class="c251c" data-cwork="' + E(w.id) + '" data-author95="' + E(w.author_id || "") + '"><div class="im"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + "><span>🎮 " + E(MK()[w.gamekind] || T("游戏", "Game")) + "</span></div><b>" + E(w.title) + "</b><small>" + E(w.author || "") + "</small></button>";
   const leadName = w => { const n = w.lead && w.lead.n; return (n && typeof n === "object" ? (Z() ? n.zh || n.en : n.en || n.zh) : n) || w.title; };
-  const cardCard = w => { const L = w.lead || {}, role = L.role && typeof L.role === "object" ? (Z() ? L.role.zh || L.role.en : L.role.en || L.role.zh) : (L.role || w.hook || ""); return '<button class="c251c" data-c251="' + E(w.id) + '"><div class="im"' + (w.cover || L.art ? ' style="background-image:url(\'' + E(w.cover || L.art) + '\')"' : "") + ">" + (w.fresh ? "<span>🌱 " + T("新卡", "New") + "</span>" : w.hot ? "<span>🔥 " + E(w.hot) + "</span>" : "") + "<em>" + E(String(role).slice(0, 40)) + "</em></div><b>" + E(leadName(w)) + "</b><small>" + E(w.author || "") + "</small></button>"; };
+  const cardCard = w => { const L = w.lead || {}, role = L.role && typeof L.role === "object" ? (Z() ? L.role.zh || L.role.en : L.role.en || L.role.zh) : (L.role || w.hook || ""); return '<button class="c251c" data-c251="' + E(w.id) + '" data-author95="' + E(w.author_id || "") + '"><div class="im"' + (w.cover || L.art ? ' style="background-image:url(\'' + E(w.cover || L.art) + '\')"' : "") + ">" + (w.fresh ? "<span>🌱 " + T("新卡", "New") + "</span>" : w.hot ? "<span>🔥 " + E(w.hot) + "</span>" : "") + "<em>" + E(String(role).slice(0, 40)) + "</em></div><b>" + E(leadName(w)) + "</b><small>" + E(w.author || "") + "</small></button>"; };
 
   /* ---------- ① 发现页「🎮 游戏」+ 搜索 ---------- */
   if (typeof renderDiscover === "function") {
@@ -8603,6 +8603,7 @@
   const CARDMAP = {}; /* 角色 id → 作品 id */
   async function openCard(wid) {
     let w = null; try { const r = await capi("/works?id=" + encodeURIComponent(wid)); if (r && r.ok) w = r.j.work || r.j; } catch (_) {}
+    if (w && hidden95(w)) return toastS(T("你已拉黑这位作者", "You blocked this author"));
     const p = (w && w.pack) || {}, L = ((p.meta && p.meta.leads) || [])[0];
     if (!L || typeof C === "undefined" || typeof W === "undefined") return toastS(T("这个角色暂时打不开", "Can't open this character"));
     const id = "uc_" + wid.replace(/[^a-z0-9]/gi, "").slice(-12), shell = "ucw_" + wid.replace(/[^a-z0-9]/gi, "").slice(-12);
@@ -8615,6 +8616,8 @@
       const pic = L.art || w.cover; if (pic && S.art) S.art[id] = pic;
       if (!W.some(x => x.id === shell)) W.push({ id: shell, title: bi(w.title), or: w.orient || "all", tags: [], cast: [id], c251: wid, hook: bi(w.hook || ""), stats: [w.plays || 0, w.likes || 0], status: { time: { zh: "", en: "" }, place: { zh: "", en: "" } }, lore: Array.isArray(L.lore) ? L.lore : [] });
     }
+    const world = W.find(x => x.id === shell);
+    if (world) Object.assign(world, {community: wid, authorId: w.author_id, authorName: w.author, officialSource95: w.official === true});
     CARDMAP[id] = wid;
     tr("card_open", { wid });
     try { openChar(id); } catch (_) { try { openThread(dmThread96(id).id); } catch (__) {} }

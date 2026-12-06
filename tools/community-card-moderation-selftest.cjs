@@ -1,0 +1,24 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync(require('node:path').join(__dirname,'../source/src/app172_discall.js'),'utf8');
+const start=code.indexOf('  async function openCard(wid) {');
+const end=code.indexOf('  window.addEventListener("click", e => {',start);
+const work={id:'w_test',title:'Test',author_id:'author',author:'Creator',official:false,pack:{meta:{leads:[{n:'Test'}]}}};
+const ctx=vm.createContext({C:{},W:[],S:{art:{}},CARDMAP:{},capi:async()=>({ok:true,j:work}),hidden95:w=>w.author_id==='blocked',bi:x=>({zh:x,en:x}),Z:()=>false,T:(a,b)=>b,toastS(){},tr(){},openChar(){}});
+(async()=>{
+ await vm.runInContext(code.slice(start,end)+';openCard("w_test")',ctx);
+ assert.equal(ctx.W[0].community,'w_test','character chat shell retains community source');
+ assert.equal(ctx.W[0].authorId,'author','character chat shell retains canonical author');
+ assert.equal(ctx.W[0].officialSource95,false);
+ ctx.W[0].authorId='stale';await vm.runInContext('openCard("w_test")',ctx);
+ assert.equal(ctx.W[0].authorId,'author','cached character shell refreshes canonical identity');
+ const cacheStart=code.indexOf('  async function cards() {');
+ const cacheEnd=code.indexOf('\n',cacheStart);
+ const cached={author_id:'blocked'};
+ const cacheContext=vm.createContext({CARDS:[cached,{author_id:'allowed'}],cAt:Date.now(),Date,hidden95:w=>w.author_id==='blocked'});
+ const visible=await vm.runInContext(code.slice(cacheStart,cacheEnd)+';cards()',cacheContext);
+ assert.equal(visible.length,1,'blocked author is removed even from warm character cache');
+ const before=ctx.W.length;work.author_id='blocked';work.id='w_blocked';
+ await vm.runInContext('openCard("w_blocked")',ctx);
+ assert.equal(ctx.W.length,before,'blocked characters cannot reopen through cached cards');
+ console.log('community card moderation: PASS (source identity, cached repair, blocked open)');
+})().catch(e=>{console.error(e);process.exitCode=1});

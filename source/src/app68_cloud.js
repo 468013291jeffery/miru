@@ -31,23 +31,64 @@ async function capi(path,opt){opt=opt||{};const session=opt.session||cloudSessio
 function cloudLocalKey(uid,recovery){return "miru.account.v1."+(recovery?"recovery.":"saved.")+encodeURIComponent(uid||"guest")}
 function cloudSnapshot(){const c=cloudInfo(),data=JSON.parse(JSON.stringify(S));delete data.cloud;return {data,sync:{ver:c.ver||0,dirty:c.dirty!==false,pullPending:!!c.pullPending,conflict:c.conflict,recovery:!!c.recovery},at:Date.now()}}
 function cloudStash(){const copy=cloudSnapshot();localStorage.setItem(cloudLocalKey(cloudInfo().uid),JSON.stringify(copy));return copy}
-function cloudRead(uid,recovery){const raw=localStorage.getItem(cloudLocalKey(uid,recovery));if(!raw)return null;const copy=JSON.parse(raw);if(!copy||!copy.data||typeof copy.data!=="object")throw Error("Unreadable local account copy");return copy}
+function cloudParseCopy(raw){if(!raw)return null;const copy=JSON.parse(raw);if(!copy||!copy.data||typeof copy.data!=="object")throw Error("Unreadable local account copy");return copy}
+function cloudRead(uid,recovery){return cloudParseCopy(localStorage.getItem(cloudLocalKey(uid,recovery)))}
+const CLOUD_ACCOUNT_ARCHIVE="miru-account-archive";
+function cloudUsesArchive(){return window.MIRU_NATIVE?.platform==="ios"&&typeof indexedDB!=="undefined"}
+function cloudArchive(key,value){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open(CLOUD_ACCOUNT_ARCHIVE,1);
+  open.onupgradeneeded=()=>open.result.createObjectStore("copies");
+  open.onerror=()=>reject(open.error);
+  let blocked=false;
+  open.onblocked=()=>{blocked=true;reject(Error("Account backup store is busy"))};
+  open.onsuccess=()=>{
+   const db=open.result;
+   if(blocked||window.MIRU_ACCOUNT_DELETED){db.close();reject(Error("Account backup store is unavailable"));return}
+   try{
+    const tx=db.transaction("copies",value===undefined?"readonly":"readwrite"),store=tx.objectStore("copies");
+    const request=value===undefined?store.get(key):store.put(value,key);
+    tx.oncomplete=()=>{db.close();resolve(request.result)};
+    tx.onabort=()=>{db.close();reject(tx.error||Error("Account backup transaction aborted"))};
+   }catch(error){db.close();reject(error)}
+  };
+ });
+}
+async function cloudArchivedCopy(uid){
+ if(!cloudUsesArchive()||cloudRead(uid))return null;
+ return cloudParseCopy(await cloudArchive(cloudLocalKey(uid)));
+}
 function cloudFresh(){const data=JSON.parse(JSON.stringify(DEF));data.lang=S.lang||data.lang;data.keys=0;return data}
 function cloudReplace(data,c){Object.keys(S).forEach(k=>delete S[k]);Object.keys(data).forEach(k=>{if(k!=="cloud"&&k!=="__proto__")S[k]=data[k]});S.cloud=c;cleanState()}
 function cloudChanged(){clearTimeout(CL0.timer);CL0.timer=null;CL0.busy=false;CL0.epoch++;CL0.revision=0;PENDING_SKU=null;EVQ.length=0;COMM.list=[];COMM.at=0;
  try{window.dispatchEvent(new CustomEvent("miru:account-change",{detail:{uid:cloudInfo().uid||null,epoch:CL0.epoch}}))}catch(_){} }
 function cloudStop(){if(typeof call!=="undefined"&&call&&typeof endCall==="function")endCall();if(typeof stopVoice==="function")stopVoice()}
-function cloudSelect(j){cloudStop();const old=cloudInfo(),sameUser=old.uid===j.user.id;
+function cloudSelect(j,archivedCopy){cloudStop();const old=cloudInfo(),sameUser=old.uid===j.user.id;
  const anonymous=!old.email&&(!old.provider||old.provider==="guest"),migrate=anonymous&&!!j.created&&!j.restored;
  let sync=old,data=null;
- if(!sameUser){cloudStash();const copy=cloudRead(j.user.id);sync=copy?copy.sync||{}:{};if(copy)data=copy.data;else if(!migrate)data=cloudFresh()}
+ if(!sameUser){cloudStash();const copy=cloudRead(j.user.id)||archivedCopy;sync=copy?copy.sync||{}:{};if(copy)data=copy.data;else if(!migrate)data=cloudFresh()}
  const c={ver:sync.ver||0,dirty:sameUser?old.dirty!==false:!!(sync.dirty||migrate||j.created),pullPending:!sameUser&&!j.created,conflict:sync.conflict,recovery:!!sync.recovery,
   token:j.token,uid:j.user.id,email:j.user.email,provider:j.user.provider,name:j.user.name};
  if(sameUser)c.pullPending=!!old.pullPending;
  if(data)cloudReplace(data,c);else S.cloud=c;
  if(Number.isSafeInteger(j.gems)&&j.gems>=0){S.keys=j.gems;c.known=j.gems}
  cloudChanged();save0();return {sameUser}}
-function cloudSignOut(){cloudStop();cloudStash();const data=cloudFresh();cloudReplace(data,{});S.authChoice=null;CL0.on=false;CL0.checked=false;cloudChanged();save0()}
+async function cloudSignOut(){
+ cloudStop();
+ const session=cloudSession(),revision=CL0.revision;
+ const key=cloudLocalKey(session.uid),copy=JSON.stringify(cloudSnapshot());
+ try{localStorage.setItem(key,copy)}
+ catch(error){
+  if(error.name!=="QuotaExceededError"||!cloudUsesArchive())throw error;
+  await cloudArchive(key,copy);
+  if(!cloudCurrent(session)||CL0.revision!==revision)throw Error("Progress changed while signing out");
+  // The fallback copy is committed before freeing quota or clearing credentials.
+  localStorage.removeItem(key);
+ }
+ const data=cloudFresh();data.authChoice=null;data.cloud={};
+ localStorage.setItem(KEY,JSON.stringify(data));
+ cloudReplace(data,{});CL0.on=false;CL0.checked=false;cloudChanged();
+}
 async function cloudBoot(){if(!CLOUD_EP||CL0.checked)return;CL0.checked=true;
  try{const h=await capi("/health");CL0.health=h.j;if(!h.ok||!h.j.db)return}catch(_){return}
  try{if(!cloudInfo().token){const r=await capi("/auth",{json:{op:"guest",lang:S.lang,name:(persona()||{}).name}});if(!r.ok||cloudInfo().token)return;cloudSelect(Object.assign({},r.j,{created:true}))}
@@ -128,7 +169,7 @@ function acctSheet(mode){const zh=CL()==="zh";mode=mode||"register";
   (mode==="login"?'<p class="xs faint" style="margin-top:8px">'+(zh?"登录后会用账号里的进度替换这台设备上的进度。":"Signing in replaces this device's progress with your account's.")+'</p>':'')+'</div>')}
 document.addEventListener("click",async e=>{let x;const zh=CL()==="zh";
  if(x=e.target.closest("[data-acct]")){const m=x.dataset.acct;if(m==="open")acctSheet("register");else if(m==="login")acctSheet("login");
-  else if(m==="out"){cloudPush(false);try{cloudSignOut()}catch(_){toast(zh?"无法保留本机副本，请释放存储空间后重试":"Could not keep your copy. Free device storage and retry");return}toast(zh?"已退出，进度已按账号保留在本机":"Signed out — progress is kept for your account on this device");cloudBoot();renderTab("me")}return}
+  else if(m==="out"){cloudPush(false);try{await cloudSignOut()}catch(_){toast(zh?"无法保留本机副本，请释放存储空间后重试":"Could not keep your copy. Free device storage and retry");return}toast(zh?"已退出，进度已按账号保留在本机":"Signed out — progress is kept for your account on this device");cloudBoot();renderTab("me")}return}
  if(x=e.target.closest("[data-acgo]")){const mode=x.dataset.acgo,email=($("#acEmail")||{}).value,pw=($("#acPw")||{}).value;x.disabled=true;
   try{const r=await capi("/auth",{json:{op:mode,email,password:pw,name:(persona()||{}).name}});
    if(!r.ok){toast(r.j.error==="wrong email or password"?(zh?"邮箱或密码不对":"Wrong email or password"):r.j.error==="email already registered"?(zh?"这个邮箱已经注册过，请直接登录":"That email is registered — sign in instead"):(r.j.error||"error"));x.disabled=false;return}

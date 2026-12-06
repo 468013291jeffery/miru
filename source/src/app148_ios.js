@@ -85,7 +85,7 @@
   localStorage.clear();localStorage.setItem('miru.deleteLocalPending','1');
   if(typeof UDB!=='undefined'&&UDB.db){UDB.db.close();UDB.db=null}
   if(typeof MEDIA!=='undefined'){if(MEDIA.db)MEDIA.db.close();MEDIA.db=null;MEDIA.blobs.clear();MEDIA.urls.forEach(u=>URL.revokeObjectURL(u));MEDIA.urls.clear()}
-  if(typeof indexedDB!=='undefined')for(const name of ['miru_lib','miru-media'])await new Promise((resolve,reject)=>{
+  if(typeof indexedDB!=='undefined')for(const name of ['miru_lib','miru-media',CLOUD_ACCOUNT_ARCHIVE])await new Promise((resolve,reject)=>{
    const r=indexedDB.deleteDatabase(name);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('Close other MIRU windows and retry local data deletion'));
   });
   localStorage.removeItem('miru.deleteLocalPending');location.reload();

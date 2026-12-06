@@ -8,13 +8,19 @@ installWork = async function (id) {
   if (r.status === 451) { const why = (r.j && r.j.why) || ""; if (why === "region") { toast(zh ? "这部成人作品在你所在的地区不开放" : "This adult story isn't available in your region"); return null; } if (why === "login" || (typeof au70Loggedin === "function" && !au70Loggedin())) { adultLogin76(); return null; } const ok = await adultConfirm76(); return ok ? installWork(id) : null; }
   if (!r.ok || !r.j.pack) { toast(zh ? "打不开这部作品" : "Couldn't open this story"); return null; }
   const P = r.j.pack;
+  function identify(world) {
+    world.officialSource95 = r.j.official === true;
+    world.authorId = r.j.author_id;
+    world.authorName = r.j.author;
+    return world;
+  }
   if (!P.script) {
     if (!P.world) { toast(zh ? "打不开这部作品" : "Couldn't open this story"); return null; }
-    Object.entries(P.chars || {}).forEach(([cid, c]) => { S.mine.chars[cid] = c; }); const w = P.world; w.community = id; w.mine = 0; S.mine.worlds[w.id] = w; save(); track("community_open", { id }); return w.id;
+    Object.entries(P.chars || {}).forEach(([cid, c]) => { S.mine.chars[cid] = c; }); const w = identify(P.world); w.community = id; w.mine = 0; S.mine.worlds[w.id] = w; save(); track("community_open", { id }); return w.id;
   }
   S.off76 = S.off76 || {};
   const have = S.off76[id];
-  if (have && have.ver === P.ver && have.imv === 2 && wd(have.wid)) { track("community_open", { id }); return have.wid; }
+  if (have && have.ver === P.ver && have.imv === 2 && wd(have.wid)) { identify(wd(have.wid)); save(); track("community_open", { id }); return have.wid; }
   if (have && wd(have.wid)) { try { delete S.mine.worlds[have.wid]; } catch (_) {} }
   /* 文件包 / 社区作品：素材表随 pack 一起走（pack.assets）。
      官方剧的槽位表在 art/official/<id>.json；创作者没有那份文件，所以这里直接把它挂进 OFF94.assets，
@@ -60,7 +66,7 @@ installWork = async function (id) {
   S.works = (S.works || []).filter(x => x.id !== wid);
   try { const ps = packSt(wid); ps.own = 0; } catch (_) {}
   const x0 = s => ({ en: s, zh: s });
-  w.mine = 0; w.official76 = 1; w.community = id; w.author = zh ? "MIRU 官方" : "MIRU Originals";
+  identify(w); w.mine = 0; w.official76 = 1; w.community = id; w.author = zh ? "MIRU 官方" : "MIRU Originals";
   w.or = r.j.orient || w.or; if (r.j.cover) w.cover = r.j.cover;
   if (m.title || r.j.title) w.title = x0(m.title || r.j.title);
   if (m.hook || r.j.hook) w.hook = x0(m.hook || r.j.hook);

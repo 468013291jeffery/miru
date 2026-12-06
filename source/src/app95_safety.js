@@ -9,7 +9,7 @@ const T95 = (zh, en) => ZH95() ? zh : en;
 function blk95() { S.blk95 = S.blk95 || { works: [], names: [], authors: [] }; S.blk95.authors=S.blk95.authors||[]; return S.blk95; }
 let revision95=0;
 function hidden95(w) {
-  if(!w || w.official76)return false;
+  if(!w || (w.official76 && w.officialSource95 !== false))return false;
   const b=blk95(),id=w.community||w.id,author=w.author_id||w.authorId;
   return b.works.includes(id)||!!(author&&b.authors.some(a=>a.id===author));
 }
@@ -17,10 +17,11 @@ function purge95() {
   const hidden=new Set();
   try {for(const w of COMM.list)if(hidden95(w))hidden.add(w.id);COMM.list=COMM.list.filter(w=>!hidden.has(w.id));COMM.at=0;} catch(_) {}
   // Remove already-rendered cards as well as the source lists. Private saves remain intact.
-  document.querySelectorAll('[data-cwork],[data-story]').forEach(el=>{
-    const w=el.dataset.cwork?{id:el.dataset.cwork}:wd(el.dataset.story);
+  document.querySelectorAll('[data-cwork],[data-c251],[data-story]').forEach(el=>{
+    const workId=el.dataset.cwork||el.dataset.c251;
+    const w=workId?{id:workId,author_id:el.dataset.author95}:wd(el.dataset.story);
     const cached=el.dataset.cwork&&Object.values(S.mine.worlds).find(x=>x.community===el.dataset.cwork);
-    if(hidden.has(el.dataset.cwork)||hidden95(cached||w))el.remove();
+    if(hidden.has(workId)||hidden95(cached||w))el.remove();
   });
 }
 function rememberBlock95(work,name,id,pending) {
@@ -78,7 +79,27 @@ function chatSnap95(th) {
     const t = String(m.txt || (m.parts || []).map(p => p.txt).join(" ") || "").replace(/\s+/g, " ").slice(0, 400); return t ? w + " " + t : ""; }).filter(Boolean).join("\n");
 }
 /* which community work (UGC, not a MIRU original) a world came from */
-function ugc95(w) { return w && w.community && !w.official76 ? w : null; }
+function ugc95(w) { return w && w.community && (!w.official76 || w.officialSource95 === false) ? w : null; }
+// Repair imported script provenance from the server's verified author metadata.
+async function syncCommunitySources95() {
+  const session = cloudSession();
+  if (!session.token) return;
+  const result = await capi("/works?limit=200&alllang=1", {session});
+  if (!cloudCurrent(session) || !result.ok) return;
+  const sources = new Map((result.j.works || []).map(work => [work.id, work]));
+  let changed = false;
+  for (const world of Object.values(S.mine.worlds || {})) {
+    const source = sources.get(world.community);
+    if (!source || !source.author_id) continue;
+    world.officialSource95 = source.official === true;
+    world.authorId = source.author_id;
+    world.authorName = source.author;
+    changed = true;
+  }
+  if (changed) save();
+}
+setTimeout(() => syncCommunitySources95().catch(() => {}), 1500);
+window.addEventListener("miru:account-change", () => syncCommunitySources95().catch(() => {}));
 function authorName95(w) { return (w && (w.authorName || w.author)) || T95("这位作者", "this author"); }
 
 /* ---- story page: report / block ---- */
@@ -93,7 +114,7 @@ function authorName95(w) { return (w && (w.authorName || w.author)) || T95("这�
    （注册表只在 stack 存在时才渲染），`!th` 保留为返回空串。 */
 SHEET.add("menu", "app95_safety.js", "bottom", function () {
   const th = S.threads[curT]; if (!th) return '';
-  const w = th.wid && wd(th.wid), u = ugc95(w);
+  const w = (th.wid || (th.sim && th.sim.wid)) && wd(th.wid || th.sim.wid), u = ugc95(w);
   return '<button class="opt" data-rp95c="1"><span class="ic">⚑</span><span class="grow"><b>' + T95("举报 AI 回复", "Report an AI reply") + '</b><span>' + T95("内容不当？告诉我们，24 小时内处理", "Something inappropriate? We act within 24 hours") + '</span></span></button>' +
     (u ? '<button class="opt" data-bk95w="' + esc(w.id) + '"><span class="ic">🚫</span><span class="grow"><b>' + T95("拉黑这部作品的作者", "Block this story's author") + '</b></span></button>' : '');
 });
@@ -101,7 +122,7 @@ document.addEventListener("click", e => {
   let x;
   if ((x = e.target.closest("[data-rp95w]"))) { e.preventDefault(); e.stopPropagation(); const w = wd(x.dataset.rp95w); report95("work", (w && w.community) || x.dataset.rp95w, w ? Lz(w.title) + "\n" + Lz(w.hook || "") : "", w && Lz(w.title)); return; }
   if ((x = e.target.closest("[data-bk95w]"))) { e.preventDefault(); e.stopPropagation(); const w = wd(x.dataset.bk95w); if (w && w.community) { closeSheet(); block95(w.community, authorName95(w),w.authorId); } return; }
-  if ((x = e.target.closest("[data-rp95c]"))) { e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; if (!th) return; closeSheet(); const w = th.wid && wd(th.wid);
+  if ((x = e.target.closest("[data-rp95c]"))) { e.preventDefault(); e.stopPropagation(); const th = S.threads[curT]; if (!th) return; closeSheet(); const w = (th.wid || (th.sim && th.sim.wid)) && wd(th.wid || th.sim.wid);
     setTimeout(() => report95("message", (w && w.community) || th.id, chatSnap95(th), T95("AI 回复", "AI reply")), 150); return; }
   if ((x = e.target.closest("[data-rp95a]"))) { e.preventDefault(); e.stopPropagation(); report95("asset", x.dataset.rp95a, x.dataset.n || "", x.dataset.n); return; }
 }, true);

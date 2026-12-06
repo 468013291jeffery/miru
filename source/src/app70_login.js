@@ -178,7 +178,10 @@ function au70Err(r) {
 }
 /* after any successful sign-in */
 async function au70Done(j, method) {
-  const selected = cloudSelect(j), c = cloudInfo(), session = cloudSession();
+  const before = cloudSession();
+  const archived = before.uid !== j.user.id && cloudUsesArchive() ? await cloudArchivedCopy(j.user.id) : null;
+  if (!cloudCurrent(before)) return;
+  const selected = cloudSelect(j, archived), c = cloudInfo(), session = cloudSession();
   function syncWallet() {
     if (!cloudCurrent(session)) return Promise.resolve();
     // Sign-in already returned the server balance; iOS need not wait for another read to enter.
@@ -285,7 +288,22 @@ document.addEventListener("click", async e => {
   if (k === "pw") { sheet('<div class="au70s"><h2>' + esc(au("chpw")) + '</h2><input id="au7o" type="password" autocomplete="current-password" placeholder="' + esc(au("oldpw")) + '" class="up66i"><input id="au7p" type="password" autocomplete="new-password" placeholder="' + esc(au("newpw")) + '" class="up66i"><button class="btn btn-p btn-block" data-au70card="pwgo">' + esc(au("chpw")) + '</button></div>'); return; }
   if (k === "pwgo") { const r = await capi("/auth", { json: { op: "password", old: ($("#au7o") || {}).value, password: ($("#au7p") || {}).value } }); if (r.ok) { cloudInfo().token = r.j.token; save0(); closeSheet(); toast(au("saved")); } else au70Err(r); return; }
   if (k === "outall") { const r = await capi("/auth", { json: { op: "logout_all" } }); if (r.ok) { cloudInfo().token = r.j.token; save0(); toast(au("saved")); } else au70Err(r); return; }
-  if (k === "out") { cloudPush(false).catch(() => {}); try { cloudSignOut(); } catch (_) { toast(S.lang === "zh" ? "无法保留本机副本，请释放存储空间后重试。" : "Could not keep your copy. Free device storage and retry."); return; } toast(au("out")); cloudBoot(); startApp(); return; }
+  if (k === "out") {
+    if (x.disabled) return;
+    x.disabled = true;
+    cloudPush(false).catch(() => {});
+    try { await cloudSignOut(); }
+    catch (_) {
+      x.disabled = false;
+      toast(S.lang === "zh" ? "暂时无法保存本机进度，仍保持登录。请稍后重试。" : "Could not save your local progress. You are still signed in. Please retry.");
+      return;
+    }
+    closeSheet();
+    startApp();
+    toast(au("out"));
+    cloudBoot();
+    return;
+  }
   if (k === "del") {
     if (!confirm(au("delAsk"))) return;
     const r = await capi("/auth", { json: { op: "delete" } });
