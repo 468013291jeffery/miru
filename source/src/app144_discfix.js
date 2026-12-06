@@ -5985,7 +5985,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
     const likes = '<small class="cz-m">♥ ' + (w.likes || 0) + ' · ▶ ' + (w.plays || 0) + '</small>';
     if (f === "film") return '<button class="cz-c cz-film" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><i class="cz-play">▶</i><em class="cz-tag">🎬</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
     if (f === "illus") return '<button class="cz-c cz-illus" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><em class="cz-tag">🖼</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
-    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
+    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
   }
   function chips() { return '<div class="cz-chips">' + Object.entries(F).map(([k, v]) => '<button data-czf="' + k + '" class="' + (k === cur ? "on" : "") + '">' + T(v[0], v[1]) + '</button>').join("") + '</div>'; }
   async function fill(box) {
@@ -6053,7 +6053,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
   function poster(w) { return '<button class="cr8-pos" data-cwork="' + esc(w.id) + '"><div class="cr8-pimg"' + bg(w) + '></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + '</small></button>'; }
   function tile(w) {
     const f = fmt(w), tag = { film: "🎬", illus: "🖼", lite: "📖" }[f];
-    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
+    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
     return '<button class="cr8-tile cr8-' + f + '" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + bg(w) + '><em>' + tag + '</em></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
   }
   let cf = "all";
