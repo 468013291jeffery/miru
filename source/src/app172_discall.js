@@ -10191,3 +10191,13 @@
   }
   window.MIRU_LOADING = { show: showPage, hide: hidePage, nav: navCover };
 })();
+
+/* ===== 2026-12-06 av301 · 圆头像里看不到脸 =====
+   老板：「这些头像怎么都没有人物」（创建世界选角色）。查到很多立绘是竖长图（900×1600），圆头像按正中间裁，只剩胸口和手。
+   ⇒ 头像图片改成靠上取景（脸一般在上面 1/5 处），方图不受影响。 */
+(function () {
+  if (window.__av301) return; window.__av301 = 1;
+  const st = document.createElement("style");
+  st.textContent = ".av img,img.av,.avatar img,img.avatar{object-position:50% 14%}";
+  (document.head || document.documentElement).appendChild(st);
+})();
