@@ -10104,3 +10104,40 @@
     };
   }
 })();
+
+/* ===== 2026-12-06 busy300 · 点了以后在等的时候给个转圈 =====
+   老板：创作中心很多地方点下去是一段黑屏过渡，不知道是在加载还是卡死了，要有个「等待」的标识。
+   ⇒ 点了按钮之后，如果 0.45 秒还没好、而且确实还在等（这次点击之后发出的网络请求还没回来），
+     屏幕中间出一个转圈；请求回来就自动消失。点了没反应的普通按钮（只是换个状态）不会出现。最多转 8 秒。 */
+(function () {
+  "use strict";
+  if (window.__busy300) return; window.__busy300 = 1;
+  const st = document.createElement("style");
+  st.textContent = "#busy300{position:fixed;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(14,11,20,.55);box-shadow:0 0 0 10px rgba(14,11,20,.35);z-index:2147483600;pointer-events:none;display:none}"
+    + "#busy300::after{content:'';position:absolute;inset:6px;border-radius:50%;border:3px solid rgba(255,255,255,.16);border-top-color:#e8b98a;animation:busy300s .8s linear infinite}"
+    + "#busy300.on{display:block}@keyframes busy300s{to{transform:rotate(360deg)}}";
+  document.head.appendChild(st);
+  let el = null, t0 = 0, inflight = 0, timer = 0;
+  const F0 = window.fetch;
+  window.fetch = function () {
+    const mine = t0 && Date.now() - t0 < 1500; /* 只算点下去 1.5 秒内发出的请求 */ if (mine) inflight++;
+    let p; try { p = F0.apply(this, arguments); } catch (e) { if (mine) inflight = Math.max(0, inflight - 1); throw e; }
+    if (mine) p.then(() => { inflight = Math.max(0, inflight - 1); }, () => { inflight = Math.max(0, inflight - 1); });
+    return p;
+  };
+  function tick() {
+    const now = Date.now(), age = now - t0;
+    const busy = t0 && age > 450 && age < 8000 && inflight > 0;
+    if (!el) { el = document.createElement("div"); el.id = "busy300"; document.body.appendChild(el); }
+    el.classList.toggle("on", !!busy);
+    if (!t0 || age >= 8000 || (age > 450 && !busy)) { clearInterval(timer); timer = 0; t0 = 0; inflight = 0; el.classList.remove("on"); }
+  }
+  document.addEventListener("click", e => {
+    try {
+      const t = e.target && e.target.closest && e.target.closest("button,a,[role=button],[data-tab],[data-back],[data-cz261t],[data-cz261],[data-cwork],[data-c251]");
+      if (!t || t.closest("#busy300,#s-chat,.chead,.composer")) return; /* 聊天里等 AI 回复有自己的提示，不叠转圈 */
+      t0 = Date.now(); inflight = 0;
+      if (!timer) timer = setInterval(tick, 120);
+    } catch (_) {}
+  }, true);
+})();
