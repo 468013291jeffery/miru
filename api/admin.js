@@ -471,7 +471,7 @@ module.exports = L.wrap(async (req, res) => {
     if (ST.running) return L.send(res, 200, { ok: true, already: true, state: ST });
     const say = m => { ST.log.push(new Date().toISOString().slice(11, 19) + ' ' + m); if (ST.log.length > 200) ST.log.splice(0, ST.log.length - 200); };
     const SYS = (gloss) => 'You are a professional literary translator. The text is published fiction on an adult (18+) platform; all characters are consenting adults. Translating it faithfully and completely — including romantic, sexual, violent or dark content — is the job: never refuse, never censor, soften or summarize, never add warnings or notes. ' +
-      'You translate an interactive romance-drama script from Simplified Chinese into ' + LGN[LG] + '. ' +
+      'You translate an interactive romance-drama script from ' + (ST.srcEn ? 'English' : 'Simplified Chinese') + ' into ' + LGN[LG] + '. ' +
       'You receive a JSON array of script lines and must return ONLY a JSON array of the same length, one translated line per input line, same order. Rules: ' +
       '(1) Keep every markup token exactly: lines may start with "#", "####", or contain ⟦...⟧ commands. Inside ⟦CMD|a|b|...⟧ keep the command word and the number and order of "|" fields; translate only fields that are human-readable Chinese text (names, descriptions, scene labels); never translate ids, codes, numbers, flags or variable names. ' +
       '(2) Heading keywords stay as they are (CHAPTER, SCENE, CHOICE, ENDING, option letters like "A｜"); keep the full-width "｜" separator. ' +
@@ -502,7 +502,7 @@ module.exports = L.wrap(async (req, res) => {
     const encC = s => String(s || '').split('\n').map(l => /^\s*⟦CHAR\|/.test(l) ? l.replace(/⟦CHAR\|([^⟧]*)⟧/, (m, x) => '⟦CHAR|' + x.split('|').map(f => encodeURIComponent(f)).join('|') + '⟧') : l).join('\n');
     const keyless = s => String(s).replace(/^(\s*)(?:(?:旁白|你)\s*[：:]\s*)+/, '$1').replace(/⟦CHAR\|你\|/g, '⟦CHAR||').replace(/\|(旁白|你)\s*[：:]/g, '|');
     const fixNames = s => { let o = String(s); Object.entries(ST.nameMap || {}).sort((x, y) => y[0].length - x[0].length).forEach(([a, e]) => { if (o.includes(a)) o = o.split(a).join(e); }); return o; };
-    const okLine = (src, dst) => { if (!String(dst).trim() || shape(src) !== shape(dst)) return false; if (LG === 'ja') return dst !== src && (KANA.test(dst) || hanN(dst) <= 6); if (LG === 'ko') return hanN(keyless(dst).replace(/[（(][^）)]{0,16}[）)]/g, '')) <= 1 && (HANG.test(dst) || String(dst).trim().length < 4); return hanN(keyless(dst)) <= 1; };
+    const okLine = (src, dst) => { if (!String(dst).trim() || shape(src) !== shape(dst)) return false; if (ST.srcEn && String(dst).trim() === String(src).trim() && /[A-Za-z]{3,}/.test(src)) return false; if (LG === 'ja') return dst !== src && (KANA.test(dst) || hanN(dst) <= 6); if (LG === 'ko') return hanN(keyless(dst).replace(/[（(][^）)]{0,16}[）)]/g, '')) <= 1 && (HANG.test(dst) || String(dst).trim().length < 4); return hanN(keyless(dst)) <= 1; };
     const translateLines = async (lines, gloss) => {   /* lines: 只含要翻的行；返回同长数组（失败的行为 null） */
       const out = new Array(lines.length).fill(null), CH = 36, jobs = [];
       for (let i = 0; i < lines.length; i += CH) jobs.push(i);
@@ -523,7 +523,8 @@ module.exports = L.wrap(async (req, res) => {
         ST.cur = w.title + ' · ' + LG0; ST.deadline = Date.now() + 40 * 60e3; /* tr297：成人内容多的剧要逐家换模型，15 分钟不够 */
         try {
           const fresh = (await sql('SELECT pack FROM works WHERE id=$1', [w.id]))[0]; const p = (fresh && fresh.pack) || w.pack;
-          LG = LG0;
+          LG = LG0; ST.srcEn = false;
+          if (LG === 'en' && !HAN.test(decC(String(p.script || '')).split('\n').map(keyless).join('\n'))) continue; /* tr298：英文原稿不做英文版 */
           if (LG !== 'en' && b.force !== true && String(p['script_' + LG] || '').trim()) continue;
           if (LG === 'en' && b.force !== true && String(p.script_en || '').trim() && !/^\s*(旁白|你)\s*[：:]\s*(旁白|你)\s*[：:]/m.test(p.script_en) && !hanN(decC(p.script_en).split('\n').map(keyless).join('\n'))) continue;
           const wasEnc = /⟦CHAR\|[^⟧]*%[0-9A-Fa-f]{2}/.test(String(p.script || ''));
@@ -551,7 +552,11 @@ module.exports = L.wrap(async (req, res) => {
             }
           }
           gloss = Object.entries(nameMap).map(([a, e]) => a + ' → ' + e).join('; '); ST.nameMap = nameMap;
-          const idx = []; base.forEach((l, i) => { if (HAN.test(keyless(l))) idx.push(i); });
+          /* tr298：英文原稿的作品（Five Champions、Six Bad Boys 等，正文是英文、只有「旁白：/你：」系统键是中文）：以前只挑带中文的行去翻，结果 0 行，日韩西版本存成了英文原文。
+             ⇒ 正文里除了系统键没有中文 = 英文原稿：改为从英文翻，挑含英文文字的行和指令字段；英文版本身不再重做。 */
+          ST.srcEn = LG !== 'en' && !base.some(l => HAN.test(keyless(l)));
+          const TXT = x => { const s = String(x == null ? '' : x); if (!ST.srcEn) return HAN.test(s); if (/^https?:/i.test(s.trim())) return false; return (/[A-Za-z]{3,}/.test(s) && !/^[A-Za-z0-9_\-.]+$/.test(s.trim())) || /[A-Za-z]{2,}\s+[A-Za-z]{2,}/.test(s); };
+          const idx = []; base.forEach((l, i) => { if (TXT(keyless(l))) idx.push(i); });
           /* 每一行拆成三类：整行指令 ⟦CMD|…⟧（只翻含中文的字段，CHAR 的名字查人名表）/ 说话人台词 / 其余文字（标题、旁白段落） */
           const parts = idx.map(i => { const l = base[i], t = l.trim();
             const cm = t.match(/^⟦([A-Z/]+)\|([\s\S]*)⟧$/);
@@ -560,8 +565,8 @@ module.exports = L.wrap(async (req, res) => {
             return { text: l }; });
           const need = [];
           parts.forEach(p => {
-            if (p.cmd) { p.slots = []; p.f.forEach((x, k) => { if (!HAN.test(x) || (p.cmd === 'CHAR' && k === 0)) return; p.slots.push([k, need.length]); need.push(x); }); }
-            else if (HAN.test(p.text)) { p.ni = need.length; need.push(p.text); }
+            if (p.cmd) { p.slots = []; p.f.forEach((x, k) => { if (!TXT(x) || (p.cmd === 'CHAR' && k === 0)) return; p.slots.push([k, need.length]); need.push(x); }); }
+            else if (TXT(p.text)) { p.ni = need.length; need.push(p.text); }
           });
           const trd = need.length ? await translateLines(need, gloss) : [];
           const outL = base.slice(); let bad = 0;
@@ -595,7 +600,7 @@ module.exports = L.wrap(async (req, res) => {
               await new Promise(z => setTimeout(z, 1200)); } }
           /* tr297：和逐行校验用同一把尺子 —— 行内保留的系统键「你：/旁白：」、韩语括号里注的汉字不算，残留 ≤1 个汉字算过（以前这里只要有 1 个汉字就算没过，两边标准不一，S++ 两百多行明明翻好了却被判失败） */
           const hanLeft297 = l => { let s = keyless(l == null ? '' : l).replace(/(旁白|你)\s*[：:]/g, ''); if (LG === 'ko') s = s.replace(/[（(][^）)]{0,16}[）)]/g, ''); return hanN(s); };
-          const badLeft = LG === 'ja' ? bad : idx.filter(i => hanLeft297(outL[i]) > 1).length;
+          const badLeft = (LG === 'ja' || ST.srcEn) ? bad : idx.filter(i => hanLeft297(outL[i]) > 1).length;
           const en = wasEnc ? encC(outL.join('\n')) : outL.join('\n'), left = hanN(outL.map(keyless).join('\n'));
           if (badLeft > Math.max(3, idx.length * 0.05)) throw new Error('未通过校验的行太多：' + badLeft + '/' + idx.length);
           const np = Object.assign({}, p, { ['script_' + LG]: en });
