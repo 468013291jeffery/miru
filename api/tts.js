@@ -173,8 +173,8 @@ async function rwImage(o, refs) {
   const key = await rwKey(); if (!key) throw new Error('no runware key');
   const prompt = String(o.prompt || '').slice(0, 2000);
   const task = { taskType: 'imageInference', taskUUID: require('crypto').randomUUID(), positivePrompt: prompt, width: rw64(o.w, 768), height: rw64(o.h, 1024), numberResults: 1, outputType: 'URL', outputFormat: 'JPG',
-    model: refs && refs.length ? (process.env.RUNWARE_EDIT_MODEL || 'runware:106@1') : (process.env.RUNWARE_IMG_MODEL || 'runware:100@1') };
-  if (refs && refs.length) task.referenceImages = refs.slice(0, 3);
+    model: refs && refs.length ? (process.env.RUNWARE_EDIT_MODEL || 'runware:108@20') : (process.env.RUNWARE_IMG_MODEL || 'runware:100@1') };
+  if (refs && refs.length) task.inputs = { referenceImages: refs.slice(0, 3) }; /* rw302 */
   const r = await fetch('https://api.runware.ai/v1', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify([task]), signal: AbortSignal.timeout(110000) });
   const j = await r.json().catch(() => ({}));
   const it = (j.data || []).find(x => x && x.imageURL);
