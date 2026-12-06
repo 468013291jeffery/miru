@@ -10006,12 +10006,13 @@
   "use strict";
   const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const SIMS = window.__sim295 = window.__sim295 || new Set();
+  /* 老板：用户发布的是什么就按什么打开 —— 角色卡开角色卡、模拟器开模拟器、游戏开游戏、剧本开剧本（世界书本来就走自己的入口） */
+  const SIMS = window.__sim295 = window.__sim295 || new Set(), CARDS = window.__card295 = window.__card295 || new Set();
   if (typeof capi === "function") {
     const C0 = capi;
     capi = async function () {
       const r = await C0.apply(this, arguments);
-      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (w && w.id && w.sim && !w.gamekind) SIMS.add(w.id); }); } catch (_) {}
+      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (!w || !w.id) return; if (w.sim || w.gamekind) SIMS.add(w.id); else if (w.format === "card") CARDS.add(w.id); }); } catch (_) {}
       return r;
     };
   }
@@ -10019,7 +10020,9 @@
   window.addEventListener("click", async e => {
     const t = e.target; if (!t || !t.closest) return;
     const x = t.closest("[data-cwork]"); if (!x) return;
-    const id = x.getAttribute("data-cwork"); if (!id || !(SIMS.has(id) || x.dataset.sim295 === "1")) return;
+    const id = x.getAttribute("data-cwork"); if (!id) return;
+    if (CARDS.has(id)) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); const b = document.createElement("button"); b.hidden = true; b.setAttribute("data-c251", id); document.body.appendChild(b); try { b.click(); } catch (_) {} setTimeout(() => b.remove(), 0); return; }
+    if (!(SIMS.has(id) || x.dataset.sim295 === "1")) return;
     e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     if (busy) return; busy = 1;
     try {
