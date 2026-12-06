@@ -27,7 +27,7 @@
 .header .title{font-size:16px;font-weight:600;flex:1}
 .main{padding:16px;overflow-y:auto}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:12px}
-.kpi{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #eceef1}.kpi .l{font-size:12px;color:#8a8f99}.kpi .v{font-size:24px;font-weight:700;margin-top:4px}.kpi .s{font-size:12px;color:#8a8f99;margin-top:2px}
+.kpi{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid #eceef1}.kpi.go{cursor:pointer;transition:box-shadow .15s,border-color .15s,transform .15s}.kpi.go:hover{border-color:#409eff;box-shadow:0 4px 14px rgba(64,158,255,.18);transform:translateY(-1px)}.kpi.go:hover .l::after{content:' →';color:#409eff}.kpi .l{font-size:12px;color:#8a8f99}.kpi .v{font-size:24px;font-weight:700;margin-top:4px}.kpi .s{font-size:12px;color:#8a8f99;margin-top:2px}
 .kpi.warn .v{color:#e6a23c}.kpi.alert .v{color:#f56c6c}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
 .gt{border-collapse:collapse;font-size:12.5px;min-width:100%}.gt th,.gt td{border:1px solid #eceef1;padding:5px 8px;text-align:center;white-space:nowrap}.gt th{background:#f7f8fa;font-weight:600}.gt td.na{background:#fafafa}.gt tr.avg td{font-weight:700;background:#f7f8fa}
@@ -209,22 +209,24 @@ const Dashboard = {
     }
     onMounted(load);
     const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '—';
-    return { d, c1, c2, c3, c4, c5, c6, offMap, geoRows, money, pct, fmtD, load, can };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
+    /* 2026-12-06 老板：看板上的各个卡片点了直接跳到对应页面（带上筛选条件） */
+    const jump = (r, hint) => { window.__admHint = hint ? Object.assign({ route: r }, hint) : null; location.hash = r; };
+    return { d, c1, c2, c3, c4, c5, c6, offMap, geoRows, money, pct, fmtD, load, can, jump };  /* 2026-11-24：模板里用了 can()（收入、钻石卡片按权限显示），没导出导致整页空白 */
   },
   template: `<div v-if="d">
     <div class="kpis">
-      <div class="kpi"><div class="l">总用户</div><div class="v">{{d.kpi.users}}</div><div class="s">已注册 {{d.kpi.registered}} · 封禁 {{d.kpi.banned}}</div></div>
-      <div class="kpi"><div class="l">今日新增</div><div class="v">{{d.kpi.new_today}}</div><div class="s">昨日 {{d.kpi.new_yesterday}}</div></div>
-      <div class="kpi"><div class="l">日活 DAU</div><div class="v">{{d.kpi.dau}}</div><div class="s">昨日 {{d.kpi.dau_yesterday}}</div></div>
-      <div class="kpi"><div class="l">周活 / 月活</div><div class="v">{{d.kpi.wau}} / {{d.kpi.mau}}</div></div>
-      <div class="kpi" v-if="can('orders')"><div class="l">今日收入</div><div class="v">{{money(d.kpi.revenue_today)}}</div><div class="s">30 天 {{money(d.kpi.revenue_30d)}} · {{d.kpi.orders_30d}} 单</div></div>
-      <div class="kpi" v-if="can('orders')"><div class="l">付费用户</div><div class="v">{{d.kpi.payers}}</div><div class="s">付费率 {{pct(d.kpi.payers, d.kpi.users)}}<span v-if="d.kpi.test_orders"> · 含测试单 {{d.kpi.test_orders}}</span></div></div>
-      <div class="kpi" v-if="can('orders')" :class="{warn: d.kpi.ai_cost_today * 100 > (d.kpi.revenue_today || 0) && d.kpi.ai_cost_today > 1}"><div class="l">今日 AI 成本</div><div class="v">&#36;{{(d.kpi.ai_cost_today || 0).toFixed(2)}}</div><div class="s">{{d.kpi.ai_turns_today || 0}} 轮 · 每轮 {{d.kpi.ai_turns_today ? '$' + (d.kpi.ai_cost_today / d.kpi.ai_turns_today).toFixed(5) : '—'}} · 收入/成本 {{d.kpi.ai_cost_today > 0 ? ((d.kpi.revenue_today || 0) / 100 / d.kpi.ai_cost_today).toFixed(1) + '×' : '—'}}<span v-if="d.kpi.ai_turns_today && d.kpi.ai_priced_today < d.kpi.ai_turns_today"> · {{d.kpi.ai_turns_today - d.kpi.ai_priced_today}} 轮服务方没报价</span> · 30 天 &#36;{{(d.kpi.ai_cost_30d || 0).toFixed(2)}}</div></div>
-      <div class="kpi" v-if="can('gems')"><div class="l">今日钻石消耗</div><div class="v">{{d.kpi.gems_spent_today}}</div><div class="s">用户钻石存量 {{d.kpi.gems_outstanding}}</div></div>
-      <div class="kpi"><div class="l">社区作品</div><div class="v">{{d.kpi.works_live}}</div><div class="s">已上线</div></div>
-      <div class="kpi" :class="{warn:d.kpi.works_pending}"><div class="l">待审作品</div><div class="v">{{d.kpi.works_pending}}</div></div>
-      <div class="kpi" :class="{warn:d.kpi.assets_review}"><div class="l">待审素材</div><div class="v">{{d.kpi.assets_review}}</div></div>
-      <div class="kpi" :class="{alert:d.kpi.reports_open}"><div class="l">未处理举报</div><div class="v">{{d.kpi.reports_open}}</div></div>
+      <div class="kpi go" @click="jump('users')"><div class="l">总用户</div><div class="v">{{d.kpi.users}}</div><div class="s">已注册 {{d.kpi.registered}} · 封禁 {{d.kpi.banned}}</div></div>
+      <div class="kpi go" @click="jump('users',{sort:'created'})"><div class="l">今日新增</div><div class="v">{{d.kpi.new_today}}</div><div class="s">昨日 {{d.kpi.new_yesterday}}</div></div>
+      <div class="kpi go" @click="jump('users',{sort:'last_seen'})"><div class="l">日活 DAU</div><div class="v">{{d.kpi.dau}}</div><div class="s">昨日 {{d.kpi.dau_yesterday}}</div></div>
+      <div class="kpi go" @click="jump(can('orders')?'growth':'users',{sort:'last_seen'})"><div class="l">周活 / 月活</div><div class="v">{{d.kpi.wau}} / {{d.kpi.mau}}</div></div>
+      <div class="kpi go" v-if="can('orders')" @click="jump('orders')"><div class="l">今日收入</div><div class="v">{{money(d.kpi.revenue_today)}}</div><div class="s">30 天 {{money(d.kpi.revenue_30d)}} · {{d.kpi.orders_30d}} 单</div></div>
+      <div class="kpi go" v-if="can('orders')" @click="jump('orders')"><div class="l">付费用户</div><div class="v">{{d.kpi.payers}}</div><div class="s">付费率 {{pct(d.kpi.payers, d.kpi.users)}}<span v-if="d.kpi.test_orders"> · 含测试单 {{d.kpi.test_orders}}</span></div></div>
+      <div class="kpi go" v-if="can('orders')" @click="jump('growth')" :class="{warn: d.kpi.ai_cost_today * 100 > (d.kpi.revenue_today || 0) && d.kpi.ai_cost_today > 1}"><div class="l">今日 AI 成本</div><div class="v">&#36;{{(d.kpi.ai_cost_today || 0).toFixed(2)}}</div><div class="s">{{d.kpi.ai_turns_today || 0}} 轮 · 每轮 {{d.kpi.ai_turns_today ? '$' + (d.kpi.ai_cost_today / d.kpi.ai_turns_today).toFixed(5) : '—'}} · 收入/成本 {{d.kpi.ai_cost_today > 0 ? ((d.kpi.revenue_today || 0) / 100 / d.kpi.ai_cost_today).toFixed(1) + '×' : '—'}}<span v-if="d.kpi.ai_turns_today && d.kpi.ai_priced_today < d.kpi.ai_turns_today"> · {{d.kpi.ai_turns_today - d.kpi.ai_priced_today}} 轮服务方没报价</span> · 30 天 &#36;{{(d.kpi.ai_cost_30d || 0).toFixed(2)}}</div></div>
+      <div class="kpi go" v-if="can('gems')" @click="jump('ledger')"><div class="l">今日钻石消耗</div><div class="v">{{d.kpi.gems_spent_today}}</div><div class="s">用户钻石存量 {{d.kpi.gems_outstanding}}</div></div>
+      <div class="kpi go" @click="jump('works',{status:'live'})"><div class="l">社区作品</div><div class="v">{{d.kpi.works_live}}</div><div class="s">已上线</div></div>
+      <div class="kpi go" @click="jump('works',{status:'pending'})" :class="{warn:d.kpi.works_pending}"><div class="l">待审作品</div><div class="v">{{d.kpi.works_pending}}</div></div>
+      <div class="kpi go" @click="jump('assets')" :class="{warn:d.kpi.assets_review}"><div class="l">待审素材</div><div class="v">{{d.kpi.assets_review}}</div></div>
+      <div class="kpi go" @click="jump('reports')" :class="{alert:d.kpi.reports_open}"><div class="l">未处理举报</div><div class="v">{{d.kpi.reports_open}}</div></div>
     </div>
     <div class="grid2">
       <div class="panel"><h3>新增与日活（14 天）</h3><div ref="c1" class="chart"></div></div>
@@ -249,7 +251,7 @@ const Dashboard = {
 
 const Users = {
   setup() {
-    const f = reactive({ q: '', status: '', provider: '', sort: 'created' });
+    const f = reactive({ q: '', status: '', provider: '', sort: (window.__admHint && window.__admHint.route === 'users' && window.__admHint.sort) || 'created' }); window.__admHint = null;
     const { st, load } = usePaged('users', f);
     const det = ref(null), drawer = ref(false), tab = ref('ledger');
     const play = ref(null), txN = ref(200), txBusy = ref(false);
@@ -581,7 +583,7 @@ const Creators = {
 
 const Works = {
   setup() {
-    const f = reactive({ status: 'pending', q: '', reported: '', kind: '' });
+    const f = reactive({ status: (window.__admHint && window.__admHint.route === 'works' && window.__admHint.status) || 'pending', q: '', reported: '', kind: '' }); window.__admHint = null;
     const { st, load } = usePaged('works', f);
     const det = ref(null), drawer = ref(false);
     async function open(id) { det.value = await api('work', { query: { id } }); drawer.value = true; }
