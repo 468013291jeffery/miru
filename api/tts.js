@@ -155,6 +155,41 @@ async function omni(o, res) {
    Cheapest good models on Model Studio: text-to-image z-image-turbo (prompt rewrite off · ¥0.1/image),
    edit-from-portrait wan2.5-i2i-preview as an async task (¥0.2; sync edit models need 50s+). Override with QWEN_IMG_MODEL / QWEN_EDIT_MODEL.
    Returns {mime, data(base64)} so the picture can be kept on the device (provider URLs expire after 24h). */
+
+/* ===== rw301 · 2026-12-06 生图备用通道：Qwen（DashScope）出错时自动改走 Runware =====
+   老板：拍贴机不出图、网站生图失败——查到 DashScope 的 key 失效（401 InvalidApiKey），而后台早就配了 Runware 的 key（做音乐用）。
+   ⇒ 文生图：Qwen 失败就用 Runware（RUNWARE_IMG_MODEL，默认 runware:100@1 · FLUX schnell）；
+     图生图 / 拍贴机合照：Qwen 失败就用 Runware 的 FLUX.1 Kontext [dev]（runware:106@1，referenceImages = 立绘 + 姿势示例），
+     结果放在内存里，前端照旧用 ?imgtask= 轮询（任务号以 rw. 开头）。 */
+let RW_KEY = null, RW_AT = 0;
+async function rwKey() {
+  if (process.env.RUNWARE_API_KEY) return process.env.RUNWARE_API_KEY;
+  if (RW_KEY !== null && Date.now() - RW_AT < 300e3) return RW_KEY;
+  try { const sql = await L.db(); const r = (await sql("SELECT value FROM config WHERE key='secret_runware'"))[0]; RW_KEY = r && typeof r.value === 'string' ? r.value : ''; } catch (_) { RW_KEY = ''; }
+  RW_AT = Date.now(); return RW_KEY;
+}
+const rw64 = (v, dflt) => Math.max(512, Math.min(1536, Math.round((+v || dflt) / 64) * 64));
+async function rwImage(o, refs) {
+  const key = await rwKey(); if (!key) throw new Error('no runware key');
+  const prompt = String(o.prompt || '').slice(0, 2000);
+  const task = { taskType: 'imageInference', taskUUID: require('crypto').randomUUID(), positivePrompt: prompt, width: rw64(o.w, 768), height: rw64(o.h, 1024), numberResults: 1, outputType: 'URL', outputFormat: 'JPG',
+    model: refs && refs.length ? (process.env.RUNWARE_EDIT_MODEL || 'runware:106@1') : (process.env.RUNWARE_IMG_MODEL || 'runware:100@1') };
+  if (refs && refs.length) task.referenceImages = refs.slice(0, 3);
+  const r = await fetch('https://api.runware.ai/v1', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key }, body: JSON.stringify([task]), signal: AbortSignal.timeout(110000) });
+  const j = await r.json().catch(() => ({}));
+  const it = (j.data || []).find(x => x && x.imageURL);
+  if (!it) throw new Error('runware ' + r.status + ' ' + JSON.stringify(j.errors || j.error || j).slice(0, 200));
+  const f = await fetch(it.imageURL); if (!f.ok) throw new Error('runware image fetch ' + f.status);
+  return { model: 'runware:' + task.model, mime: (f.headers.get('content-type') || 'image/jpeg').split(';')[0], data: Buffer.from(await f.arrayBuffer()).toString('base64') };
+}
+const RW_TASKS = new Map();
+function rwTask(o, refs) {
+  const id = 'rw.' + require('crypto').randomUUID().replace(/-/g, '');
+  RW_TASKS.set(id, { state: 'run', at: Date.now() });
+  rwImage(o, refs).then(x => RW_TASKS.set(id, Object.assign({ state: 'success', at: Date.now() }, x)), e => RW_TASKS.set(id, { state: 'failed', err: String(e.message || e).slice(0, 200), at: Date.now() }));
+  for (const [k, v] of RW_TASKS) if (Date.now() - v.at > 1800e3) RW_TASKS.delete(k);
+  return { task: id, model: 'runware' };
+}
 const IMG_HITS = new Map(); // light per-IP limiter: 30 images / 10 min per instance
 function imgAllowed(req) { const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x', now = Date.now();
   const a = (IMG_HITS.get(ip) || []).filter(t => now - t < 600e3); if (a.length >= 30) return false; a.push(now); IMG_HITS.set(ip, a); return true; }
@@ -162,6 +197,13 @@ function findImg(o) { if (!o || typeof o !== 'object') return null; for (const k
   if (typeof v === 'string' && /^https?:\/\//.test(v) && (k === 'image' || k === 'url' || /\.(png|jpe?g|webp)(\?|$)/i.test(v))) return v;
   if (v && typeof v === 'object') { const r = findImg(v); if (r) return r; } } return null; }
 async function genImage(o) {
+  try { return await genImageQ(o); } catch (e) {
+    if (!(await rwKey())) throw e;
+    const refs = o.image ? [await editRef(o.image)] : null;
+    try { return await rwImage(o, refs); } catch (e2) { throw new Error(String(e.message || e).slice(0, 120) + ' | ' + String(e2.message || e2).slice(0, 160)); }
+  }
+}
+async function genImageQ(o) {
   const T0 = Date.now();
   const prompt = String(o.prompt || '').slice(0, 1500); if (!prompt) throw new Error('no prompt');
   const w = Math.max(512, Math.min(2048, Math.round((+o.w || 768) / 16) * 16)), h = Math.max(512, Math.min(2048, Math.round((+o.h || 1024) / 16) * 16));
@@ -198,6 +240,13 @@ async function editRef(image) {
   return image;
 }
 async function editStart(o) {
+  try { return await editStartQ(o); } catch (e) {
+    if (!(await rwKey())) throw e;
+    const list = (Array.isArray(o.images) && o.images.length ? o.images : [o.image]).filter(Boolean).slice(0, 3);
+    return rwTask(o, await Promise.all(list.map(editRef)));
+  }
+}
+async function editStartQ(o) {
   const prompt = String(o.prompt || '').slice(0, 1500);
   const list = (Array.isArray(o.images) && o.images.length ? o.images : [o.image]).filter(Boolean).slice(0, 3);
   const images = await Promise.all(list.map(editRef));
@@ -214,6 +263,7 @@ async function editStart(o) {
   throw new Error(model + ' ' + last);
 }
 async function editPoll(tid) {
+  if (/^rw\./.test(String(tid))) { const t = RW_TASKS.get(String(tid)); if (!t) return { state: 'failed', err: 'task expired' }; if (t.state === 'success') return { state: 'success', mime: t.mime, data: t.data }; return t.state === 'failed' ? { state: 'failed', err: t.err } : { state: 'run' }; }
   const [i, id] = String(tid).split('.'); const site = qwenSites()[+i]; if (!site || !/^[\w-]{6,80}$/.test(id || '')) throw new Error('bad task');
   const r = await fetch(site.base + '/api/v1/tasks/' + id, { headers: { Authorization: 'Bearer ' + site.key } }); const j = await r.json().catch(() => ({}));
   const st = j.output && j.output.task_status;
