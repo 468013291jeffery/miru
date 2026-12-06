@@ -9654,7 +9654,7 @@
     if (wid in FMT) return FMT[wid];
     let w = await fetchWork(wid); if (!w) { await new Promise(r => setTimeout(r, 900)); w = await fetchWork(wid); }
     if (!w) return null;   /* card276 · 李逵「打开全凭运气」：网络慢时读不到作品，原来当成「不是角色卡」缓存起来，于是跳去剧本页 ⇒ 读不到就提示再点一次，不缓存 */
-    const ok = !!(w && w.pack && w.pack.meta && w.pack.meta.format === "card"); FMT[wid] = ok; return ok;
+    const ok = !!(w && w.pack && w.pack.meta && (w.pack.meta.format === "card" || w.pack.meta.studio === "card")); /* card296：服务器以前把角色卡的 format 改成了 lite，看 studio 也算 */ FMT[wid] = ok; return ok;
   }
   const bi = v => (v && typeof v === "object" ? { zh: String(v.zh || v.en || ""), en: String(v.en || v.zh || "") } : { zh: String(v || ""), en: String(v || "") });
   async function ensureLocal(wid) {
