@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_two_suns_01_1",
+    "name": "Comprobación presencial: THE FIRST WORD | Sala de reunión del proyecto",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Solo hay tres cosas sobre la larga mesa de nogal: un contrato, una pluma roja intacta y un café negro frío. Lucian llega cuatro minutos tarde.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Solo hay tres cosas sobre la larga mesa de nogal: un contrato, una pluma roja intacta y un café negro frío. Lucian llega cuatro minutos tarde."
+    }
+  },
+  {
+    "id": "g_two_suns_01_2",
+    "name": "Comprobación presencial: TWO METERS | Dos metros en el ascensor",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Termina la reunión. Cuando las puertas van a cerrarse, una mano se interpone: Lucian.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Termina la reunión. Cuando las puertas van a cerrarse, una mano se interpone: Lucian."
+    }
+  },
+  {
+    "id": "g_two_suns_02_1",
+    "name": "Comprobación presencial: THE READING | Lectura de guion",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．En la mesa larga está abierto el séptimo borrador; os sentáis en diagonal. Walt pide leer la primera escena conjunta: los personajes, a extremos de una calle larga bajo la lluvia, no hablan.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：En la mesa larga está abierto el séptimo borrador; os sentáis en diagonal. Walt pide leer la primera escena conjunta: los personajes, a extremos de una calle larga bajo la lluvia, no hablan."
+    }
+  },
+  {
+    "id": "g_two_suns_02_2",
+    "name": "Comprobación presencial: THE HALLWAY | Pasillo trasero",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Termina la reunión. Lucian se detiene al pasar.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Termina la reunión. Lucian se detiene al pasar."
+    }
+  },
+  {
+    "id": "g_two_suns_03_1",
+    "name": "Comprobación presencial: RAIN CALL | Vestuario: Preparación de la lluvia",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．En vestuario, ambos lleváis la misma gabardina negra para la lluvia. Al ajustarle la hombrera, Lucian frunce apenas el ceño: su hombro izquierdo se tensa.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：En vestuario, ambos lleváis la misma gabardina negra para la lluvia. Al ajustarle la hombrera, Lucian frunce apenas el ceño: su hombro izquierdo se tensa."
+    }
+  },
+  {
+    "id": "g_two_suns_03_2",
+    "name": "Comprobación presencial: LONG STREET | Primeras tomas en la calle lluviosa",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Walt llama a cortar en las tres primeras tomas. En la quinta, Lucian se equivoca de posición.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Walt llama a cortar en las tres primeras tomas. En la quinta, Lucian se equivoca de posición."
+    }
+  },
+  {
+    "id": "g_two_suns_04_1",
+    "name": "Comprobación presencial: STUDIO LOT | Mañana en el aparcamiento del estudio",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Aún no se ha dado cuenta de lo que significa.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Aún no se ha dado cuenta de lo que significa."
+    }
+  },
+  {
+    "id": "g_two_suns_04_2",
+    "name": "Comprobación presencial: PRODUCER CREDIT | Hoja de rodaje",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Walt revisa la hoja de rodaje. Él la mira tres segundos y levanta la vista hacia Lucian.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Walt revisa la hoja de rodaje. Él la mira tres segundos y levanta la vista hacia Lucian."
+    }
+  },
+  {
+    "id": "g_two_suns_05_1",
+    "name": "Comprobación presencial: FIVE TAKES | Las cinco primeras tomas",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．El núcleo emocional de la lluvia: dos enemigos se enfrentan en una calle larga y caminan el uno hacia el otro.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：El núcleo emocional de la lluvia: dos enemigos se enfrentan en una calle larga y caminan el uno hacia el otro."
+    }
+  },
+  {
+    "id": "g_two_suns_05_2",
+    "name": "Comprobación presencial: TAKE SIX | Sexta toma (escena central)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Claqueta: «Escena 24, toma seis». Acción. Cae la lluvia y empezáis a acercaros desde los extremos de la calle.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Claqueta: «Escena 24, toma seis». Acción. Cae la lluvia y empezáis a acercaros desde los extremos de la calle."
+    }
+  },
+  {
+    "id": "g_two_suns_06_1",
+    "name": "Comprobación presencial: WRAP PARTY | Fiesta de fin de rodaje",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Salón privado del Chateau Marmont. Fiesta de fin de rodaje.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Salón privado del Chateau Marmont. Fiesta de fin de rodaje."
+    }
+  },
+  {
+    "id": "g_two_suns_06_2",
+    "name": "Comprobación presencial: BATHROOM ENCOUNTER | Aseos",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Al salir se cruza con Lucian, que acaba de colgar y tiene expresión fría. Es por Sterling Pictures: el consejo presiona para que encabece los créditos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Al salir se cruza con Lucian, que acaba de colgar y tiene expresión fría. Es por Sterling Pictures: el consejo presiona para que encabece los créditos."
+    }
+  },
+  {
+    "id": "g_two_suns_07_1",
+    "name": "Comprobación presencial: CALLBACK | Regreso al rodaje",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Semana de nuevas tomas. Walt decidió que la sexta no necesita repetirse, pero el ambiente entre ambos ha cambiado sutilmente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Semana de nuevas tomas. Walt decidió que la sexta no necesita repetirse, pero el ambiente entre ambos ha cambiado sutilmente."
+    }
+  },
+  {
+    "id": "g_two_suns_07_2",
+    "name": "Comprobación presencial: ACCIDENT | Pequeño accidente de acción",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Ensayo de acción. Lucian palidece un segundo y vuelve enseguida a su rostro inexpresivo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Ensayo de acción. Lucian palidece un segundo y vuelve enseguida a su rostro inexpresivo."
+    }
+  },
+  {
+    "id": "g_two_suns_08_1",
+    "name": "Comprobación presencial: SCREENING | Visionado diario",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．El equipo ve las tomas diarias. Durante la sexta se hace el silencio: en pantalla grande, el medio segundo del hueco del hombro bajo la lluvia resulta aún más impactante.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：El equipo ve las tomas diarias. Durante la sexta se hace el silencio: en pantalla grande, el medio segundo del hueco del hombro bajo la lluvia resulta aún más impactante."
+    }
+  },
+  {
+    "id": "g_two_suns_08_2",
+    "name": "Comprobación presencial: 07/07 | Asientos 07/07 (se planta el guiño 12)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．La reunión interna de guion es en la sala de proyección. Lucian llega tarde; a oscuras, el único asiento vacío es el 07 al otro lado del pasillo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：La reunión interna de guion es en la sala de proyección. Lucian llega tarde; a oscuras, el único asiento vacío es el 07 al otro lado del pasillo."
+    }
+  },
+  {
+    "id": "g_two_suns_09_1",
+    "name": "Comprobación presencial: INVITATION | Mensaje de invitación",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Vibra el móvil. En el grupo de Felix todos comparten direcciones. Lucian no ha escrito.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Vibra el móvil. En el grupo de Felix todos comparten direcciones. Lucian no ha escrito."
+    }
+  },
+  {
+    "id": "g_two_suns_09_2",
+    "name": "Comprobación presencial: THE PARTY | Fiesta en casa de Walt",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Fiesta de Año Nuevo en la azotea de una villa de Malibu: gente, música, alcohol y medio Hollywood. Os miráis un segundo desde extremos de la terraza; ninguno se acerca.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Fiesta de Año Nuevo en la azotea de una villa de Malibu: gente, música, alcohol y medio Hollywood. Os miráis un segundo desde extremos de la terraza; ninguno se acerca."
+    }
+  },
+  {
+    "id": "g_two_suns_10_1",
+    "name": "Comprobación presencial: FIREWORKS | Cuenta atrás y fuegos artificiales",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Empieza la cuenta atrás. Al llegar a 1, todos aclaman y los fuegos estallan sobre el mar.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Empieza la cuenta atrás. Al llegar a 1, todos aclaman y los fuegos estallan sobre el mar."
+    }
+  },
+  {
+    "id": "g_two_suns_10_2",
+    "name": "Comprobación presencial: THE BET | Apuesta de Año Nuevo (se salda en Ch12)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Queda menos gente. Os apoyáis en la barandilla.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Queda menos gente. Os apoyáis en la barandilla."
+    }
+  },
+  {
+    "id": "g_two_suns_11_1",
+    "name": "Comprobación presencial: FIRST CUT | Proyección del primer montaje",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Proyección interna del primer montaje. Personal principal del equipo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Proyección interna del primer montaje. Personal principal del equipo."
+    }
+  },
+  {
+    "id": "g_two_suns_11_2",
+    "name": "Comprobación presencial: ON SCREEN | El beso en pantalla",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Él también. En la pantalla, los rostros están muy cerca y se oye la respiración.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Él también. En la pantalla, los rostros están muy cerca y se oye la respiración."
+    }
+  },
+  {
+    "id": "g_two_suns_12_1",
+    "name": "Comprobación presencial: PRESS LINE | Rueda de entrevistas",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Rueda de entrevistas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Rueda de entrevistas."
+    }
+  },
+  {
+    "id": "g_two_suns_12_2",
+    "name": "Comprobación presencial: ESCALATION | La pregunta insistente",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Entrevistas de la tarde. Dennis Kohl, columnista de cotilleos, pregunta directamente—\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Entrevistas de la tarde. Dennis Kohl, columnista de cotilleos, pregunta directamente—"
+    }
+  },
+  {
+    "id": "g_two_suns_13_1",
+    "name": "Comprobación presencial: RED CARPET ARRIVAL | Llegada a la alfombra roja",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Estreno mundial de Twin Suns. La alfombra roja del Dolby Theatre ocupa dos manzanas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Estreno mundial de Twin Suns. La alfombra roja del Dolby Theatre ocupa dos manzanas."
+    }
+  },
+  {
+    "id": "g_two_suns_13_2",
+    "name": "Comprobación presencial: SEAT 07/07 | Asientos del estreno (guiño 12 resuelto)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Entráis. ¿Lucian tiene el 07 a su lado?\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Entráis. ¿Lucian tiene el 07 a su lado?"
+    }
+  },
+  {
+    "id": "g_two_suns_14_1",
+    "name": "Comprobación presencial: INTERMISSION | Intermedio",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Se encienden las luces. Separáis las manos naturalmente y os levantáis.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Se encienden las luces. Separáis las manos naturalmente y os levantáis."
+    }
+  },
+  {
+    "id": "g_two_suns_14_2",
+    "name": "Comprobación presencial: BEHIND THE EAR | Toma siete: La mano junto a la oreja",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Sala de descanso del último piso. Una lámpara.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Sala de descanso del último piso. Una lámpara."
+    }
+  },
+  {
+    "id": "g_two_suns_15_1",
+    "name": "Comprobación presencial: THIRTY DAYS | Fecha límite",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Sala de productores. El contrato está abierto y la fecha marcada con fluorescente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Sala de productores. El contrato está abierto y la fecha marcada con fluorescente."
+    }
+  },
+  {
+    "id": "g_two_suns_15_2",
+    "name": "Comprobación presencial: THE LIGHT UNDER THE DOOR | Luz bajo la puerta (el único cierre de puerta de la temporada)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Sale luz cálida por la rendija. Lucian te oye llegar, despeja la entrada y pregunta cómo prefieres organizar la conversación.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Sale luz cálida por la rendija. Lucian te oye llegar, despeja la entrada y pregunta cómo prefieres organizar la conversación."
+    }
+  },
+  {
+    "id": "g_two_suns_16_1",
+    "name": "Comprobación presencial: THREE-WAY PULL | Tirones en tres direcciones",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．CORREO: A las 00:12 llega `Termination_Draft_v3.pdf`, anexo 7-04.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：CORREO: A las 00:12 llega `Termination_Draft_v3.pdf`, anexo 7-04."
+    }
+  },
+  {
+    "id": "g_two_suns_16_2",
+    "name": "Comprobación presencial: THE SECOND CHOICE | Hacerlo público o no",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Ha parado de llover en la azotea. Estáis juntos, con un móvil entre ambos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Ha parado de llover en la azotea. Estáis juntos, con un móvil entre ambos."
+    }
+  },
+  {
+    "id": "g_two_suns_17_1",
+    "name": "Comprobación presencial: ANNIVERSARY PREMIERE | Estreno un año después",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Reestreno de aniversario de Twin Suns y anuncio de la secuela. La multitud grita su nombre.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Reestreno de aniversario de Twin Suns y anuncio de la secuela. La multitud grita su nombre."
+    }
+  },
+  {
+    "id": "g_two_suns_17_2",
+    "name": "Comprobación presencial: THREE KEYS | Tres llaves",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Felix entrega una caja fuerte: tres llaves, A emblema solar / B tapa de objetivo / C dardo, para los tres finales.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Felix entrega una caja fuerte: tres llaves, A emblema solar / B tapa de objetivo / C dardo, para los tres finales."
+    }
+  },
+  {
+    "id": "g_two_suns_18_1",
+    "name": "Comprobación presencial: ENDING A · Codo con codo",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Tras la puerta A hay una enorme pared de carteles. Las luces se encienden una a una.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Tras la puerta A hay una enorme pared de carteles. Las luces se encienden una a una."
+    }
+  },
+  {
+    "id": "g_two_suns_18_2",
+    "name": "Comprobación presencial: ENDING B · Tras el objetivo",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Tras B hay un estudio sin nombre. Dos cámaras se apuntan mutuamente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Tras B hay un estudio sin nombre. Dos cámaras se apuntan mutuamente."
+    }
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "release": "miru-romance-v2",
+  "original_manuscripts": {
+    "source/the-billion-dollar-heiress/script.en-US.md": {
+      "title": "The Billion-Dollar Heiress",
+      "locale": "en-US",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 47364,
+      "sha256": "f992e26d13a0ecab7ca1a0b2f12d9c9516550ac82fb6b01f7934ad805e9a5dd5"
+    },
+    "source/everyone-wants-you/script.en-US.md": {
+      "title": "Everyone Wants You",
+      "locale": "en-US",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 45664,
+      "sha256": "a208f5857055dba5d82cbfc6083183b74dc156dcb6d66e096e6bf691d2573da8"
+    },
+    "source/love-is-illegal/script.en-US.md": {
+      "title": "Love Is Illegal",
+      "locale": "en-US",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 47090,
+      "sha256": "f9d9f1b7952b2145587ac8f31dbdf6caac4a42eb9648b955aeb4bd8343ca2a06"
+    },
+    "source/the-billion-dollar-heiress/script.es-419.md": {
+      "title": "The Billion-Dollar Heiress",
+      "locale": "es-419",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 47946,
+      "sha256": "3522afb175101f5183197560788ba4d0529c871e2fd4a2500aa00e9d53e075fc"
+    },
+    "source/everyone-wants-you/script.es-419.md": {
+      "title": "Everyone Wants You",
+      "locale": "es-419",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 45541,
+      "sha256": "3319b8c2c28da39e317456f93810b4462ae152ffd220ee93e54ff06a111b00b2"
+    },
+    "source/love-is-illegal/script.es-419.md": {
+      "title": "Love Is Illegal",
+      "locale": "es-419",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 49364,
+      "sha256": "6c13241e8599bf413ac5bcda52ca4d3e6b09286b71afe345a33b6399342f0e83"
+    },
+    "source/the-billion-dollar-heiress/script.ja-JP.md": {
+      "title": "The Billion-Dollar Heiress",
+      "locale": "ja-JP",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 52979,
+      "sha256": "4c9b3d05fe90cadf335831c5f93237eec27f5102699923ef0df6d598c3e82f1e"
+    },
+    "source/everyone-wants-you/script.ja-JP.md": {
+      "title": "Everyone Wants You",
+      "locale": "ja-JP",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 50978,
+      "sha256": "e776d0ff639b80e7589a27661f58c70ef681833fceead08c8addb47cecc04cf2"
+    },
+    "source/love-is-illegal/script.ja-JP.md": {
+      "title": "Love Is Illegal",
+      "locale": "ja-JP",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 53076,
+      "sha256": "ef7597cc433c15697fe2255565f333ef5a0bd974f5926e92cf61689f3f2e9837"
+    },
+    "source/the-billion-dollar-heiress/script.ko-KR.md": {
+      "title": "The Billion-Dollar Heiress",
+      "locale": "ko-KR",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 52622,
+      "sha256": "14d92e811d04ab9ecd01443a281dc21bc35d9c7ded2b3c9b32c492e022038202"
+    },
+    "source/everyone-wants-you/script.ko-KR.md": {
+      "title": "Everyone Wants You",
+      "locale": "ko-KR",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 51114,
+      "sha256": "f4493852717072545a4844eab684a6222f55388bd2a52d0e855ff6a2c4523c94"
+    },
+    "source/love-is-illegal/script.ko-KR.md": {
+      "title": "Love Is Illegal",
+      "locale": "ko-KR",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 53844,
+      "sha256": "2b07522f5f05b64912fdd60f53a0bc24833818960ed80ae32585ea459d36506b"
+    },
+    "source/love-is-illegal/script.zh-Hant.md": {
+      "title": "Love Is Illegal",
+      "locale": "zh-Hant",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 42179,
+      "sha256": "7dca02b5e143d8ae2507093f3c49f765708b3c4c49d673887eae454d422c5e1c"
+    },
+    "source/everyone-wants-you/script.zh-Hant.md": {
+      "title": "Everyone Wants You",
+      "locale": "zh-Hant",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 40625,
+      "sha256": "00e8cf26c10050b54063e3074be71a87a4fb183a8595e04a7fa5b7ded40c6c04"
+    },
+    "source/the-billion-dollar-heiress/script.zh-Hant.md": {
+      "title": "The Billion-Dollar Heiress",
+      "locale": "zh-Hant",
+      "chapters": 15,
+      "scenes": 45,
+      "bytes": 42559,
+      "sha256": "e4ac9640c9b835d2f35d6e8c569e9b1fbf4319df78af249b6b0d81be0a669972"
+    }
+  }
+}

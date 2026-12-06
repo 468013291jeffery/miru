@@ -70,6 +70,9 @@ parts.extend(["app171_boothai.js"])   # 2026-11-29 拍贴机 AI 合照照着示�
 parts.extend(["app172_discall.js"])   # 2026-11-29 发现页加「全部作品」排：没进 discover.json 的新剧也能找到
 parts.extend(["app163_three_stories_v22.js"])
 parts.extend(["app175_urban_games_data.js", "app175_urban_games.js", "app175_urban_secrets.js"])
+parts.extend(["app176_romance_v33_data.js", "app176_romance_v33.js"])
+
+parts.extend(["app176_seven_locales.js"])
 
 # Native services and privacy gates must precede synchronous boot.
 parts.remove("app99_boot.js")
@@ -114,8 +117,8 @@ shell=open("src/shell.html", encoding="utf8").read()
 _WWW = '<script>try{if(/^www\\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>'
 if "adsbygoogle.js?client" not in shell:
     shell = shell.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + _WWW, 1)
-    shell = shell.replace('<title>MIRU</title>', '<title>MIRU — Interactive Romance Stories & AI Character Chat</title>\n<meta name="description" content="Play interactive romance stories as yourself: talk to the characters, make choices and change the ending. Fantasy, mystery, royals, vampires and more. Free in your browser on phone or computer.">\n<meta property="og:site_name" content="MIRU">\n<meta property="og:title" content="MIRU — Interactive Romance Stories & AI Character Chat">\n<meta property="og:description" content="Play interactive romance stories as yourself: make choices and change the ending. Free on miru.plus.">\n<meta property="og:url" content="https://miru.plus/">\n<meta property="og:type" content="website">\n<meta property="og:image" content="https://miru.plus/icons/play-feature-1024x500.png">\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"MIRU","alternateName":["MIRU+","miru.plus","MIRU Stories","MIRU Interactive Romance"],"url":"https://miru.plus/","inLanguage":["en","zh","ja","ko","es"]},{"@type":"Organization","name":"MIRU","alternateName":"miru.plus","url":"https://miru.plus/","logo":"https://miru.plus/icons/icon-512.png"},{"@type":"WebApplication","name":"MIRU","url":"https://miru.plus/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser), Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Interactive romance stories and AI character chat: play as yourself, make choices and change the ending."}]}</script>\n<link rel="canonical" href="https://miru.plus/">\n<meta name="google-site-verification" content="fUdSSFltv3Rs7NRFvhCfDWzUKEUGtw982sR1SE_mSOU">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059" crossorigin="anonymous"></script>', 1)
-    shell = shell.replace('<div class="app"><div class="device" id="dev"></div></div>', '<div class="app"><div class="device" id="dev"></div></div>\n<noscript><div style="max-width:720px;margin:0 auto;padding:24px 18px;color:#F1ECF3;font:16px/1.7 sans-serif"><h1>MIRU — Interactive Romance Stories</h1><p>Play as yourself, talk with the characters and make choices that change the ending. Free in your browser on phone or computer.</p><p>MIRU 是一款互动剧应用：你用自己的名字进入故事，和剧中角色对话，在每一章做出选择，不同的选择会改变人物关系和结局。所有角色都是虚构的成年人。</p><p>MIRU is an interactive story app: play as yourself, talk with the characters and make choices that change the ending.</p><p><a href="/stories/" style="color:#F0B77E">浏览全部剧目 Stories</a> · <a href="/about.html" style="color:#F0B77E">关于 About</a> · <a href="/contact.html" style="color:#F0B77E">联系 Contact</a> · <a href="/privacy.html" style="color:#F0B77E">隐私 Privacy</a> · <a href="/terms.html" style="color:#F0B77E">条款 Terms</a></p></div></noscript>', 1)
+    shell = shell.replace('<title>MIRU</title>', '<title>MIRU – AI Roleplay, Games & Simulators</title>\n<meta name="description" content="Chat with AI characters, explore interactive stories, create AI games and simulators, and build your own worlds. Play and create with MIRU.">\n<meta property="og:site_name" content="MIRU">\n<meta property="og:title" content="MIRU – Create Any World. Live Any Life.">\n<meta property="og:description" content="AI roleplay, interactive stories, games and simulators — all in one place. Free on miru.plus.">\n<meta property="og:url" content="https://miru.plus/">\n<meta property="og:type" content="website">\n<meta property="og:image" content="https://miru.plus/icons/play-feature-1024x500.png">\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"MIRU","alternateName":["MIRU+","miru.plus","MIRU Stories","MIRU Interactive Romance","MIRU AI Roleplay"],"slogan":"Create Any World. Live Any Life.","url":"https://miru.plus/","inLanguage":["en","zh","ja","ko","es"]},{"@type":"Organization","name":"MIRU","alternateName":"miru.plus","url":"https://miru.plus/","logo":"https://miru.plus/icons/icon-512.png"},{"@type":"WebApplication","name":"MIRU","url":"https://miru.plus/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser), Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"AI roleplay, interactive stories, AI games and simulators: chat with AI characters, play stories that change with your choices, and create your own games, simulators and worlds."}]}</script>\n<link rel="canonical" href="https://miru.plus/">\n<meta name="google-site-verification" content="fUdSSFltv3Rs7NRFvhCfDWzUKEUGtw982sR1SE_mSOU">\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059" crossorigin="anonymous"></script>', 1)
+    shell = shell.replace('<div class="app"><div class="device" id="dev"></div></div>', '<div class="app"><div class="device" id="dev"></div></div>\n<noscript><div style="max-width:720px;margin:0 auto;padding:24px 18px;color:#F1ECF3;font:16px/1.7 sans-serif"><h1>Create Any World. Live Any Life.</h1><h2>AI Roleplay, Interactive Stories, Games &amp; Simulators — All in One Place.</h2><p>Chat with AI characters, explore interactive stories, create AI games and simulators, and build your own worlds. Play and create with MIRU. Free in your browser on phone or computer.</p><p>万物皆可模拟，世界由你创造。和 AI 角色互动，探索故事，创造游戏与模拟器，让你的想象成为现实。</p><p>MIRU 是一款互动剧应用：你用自己的名字进入故事，和剧中角色对话，在每一章做出选择，不同的选择会改变人物关系和结局。所有角色都是虚构的成年人。</p><p>MIRU is an interactive story app: play as yourself, talk with the characters and make choices that change the ending.</p><p><a href="/ai-roleplay.html" style="color:#F0B77E">AI Roleplay</a> · <a href="/ai-character-chat.html" style="color:#F0B77E">AI Character Chat</a> · <a href="/ai-simulator.html" style="color:#F0B77E">AI Simulator</a> · <a href="/ai-game-maker.html" style="color:#F0B77E">AI Game Maker</a> · <a href="/ai-interactive-stories.html" style="color:#F0B77E">AI Interactive Stories</a> · <a href="/ai-world-builder.html" style="color:#F0B77E">AI World Builder</a> · <a href="/ai-dating-simulator.html" style="color:#F0B77E">AI Dating Simulator</a> · <a href="/ai-otome-game.html" style="color:#F0B77E">AI Otome Game</a></p><p><a href="/stories/" style="color:#F0B77E">浏览全部剧目 Stories</a> · <a href="/about.html" style="color:#F0B77E">关于 About</a> · <a href="/contact.html" style="color:#F0B77E">联系 Contact</a> · <a href="/privacy.html" style="color:#F0B77E">隐私 Privacy</a> · <a href="/terms.html" style="color:#F0B77E">条款 Terms</a></p></div></noscript>', 1)
 
 # ---- artifact shape -------------------------------------------------------------------------
 # default: one self-contained index.html (what is committed / deployed today).
@@ -170,6 +173,9 @@ def _lazy36(text):
         full[w["id"]] = p
         ch = p.get("chapters") or []
         w["_q"] = [(c or {}).get("goal") for c in ch[:3]]
+        # pk301：小字段（视角 pov、编号、简介等）直接放在列表里——只是「看一眼」这些字段时不再触发 5.8MB 的同步下载（创作中心「本周主题」卡 9 秒的原因）
+        w["_lt"] = {k: v for k, v in p.items() if k in ("pov", "n", "love", "ready", "logline", "join", "dims")}
+        w["_ks"] = list(p.keys())
     packs_js = "window.PACK36_FULL=" + _lj.dumps(full, ensure_ascii=False, separators=(",", ":")) + ";\n"
     rev = _lh.sha256(packs_js.encode("utf-8")).hexdigest()[:10]
     L[i] = "const PACK_W=" + _lj.dumps(W, ensure_ascii=False, separators=(",", ":")) + ";"
@@ -177,19 +183,20 @@ def _lazy36(text):
               'try{var x=new XMLHttpRequest();x.open("GET","content36_packs.js?v=' + rev + '",false);x.send(null);'
               'if(x.status===200)(0,eval)(x.responseText);}catch(e){console.warn("[pk36]",e)}'
               'if(!window.PACK36_FULL)window.PACK36_FULL={};window.__pk36sync=(window.__pk36sync||0)+1;try{window.__pk36why=String(new Error().stack).slice(0,1200)}catch(_){}return window.PACK36_FULL}\n'
-              'function PK36lazy(w,key,make){var cache,real=function(){if(cache===undefined){cache=make();Object.defineProperty(w,key,{value:cache,writable:true,configurable:true,enumerable:true})}return cache};'
+              'function PK36lazy(w,key,make,lt,ks){var cache,real=function(){if(cache===undefined){cache=make();Object.defineProperty(w,key,{value:cache,writable:true,configurable:true,enumerable:true})}return cache};'
               'Object.defineProperty(w,key,{configurable:true,enumerable:true,'
               'get:function(){if(window.PACK36_FULL||key!=="pack")return real();'
-              'return new Proxy({},{get:function(t,k){var v=real();return v==null?undefined:v[k]},has:function(t,k){var v=real();return v!=null&&(k in v)},'
+              'return new Proxy({},{get:function(t,k){if(!window.PACK36_FULL&&lt&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(lt,k))return lt[k];var v=real();return v==null?undefined:v[k]},has:function(t,k){if(!window.PACK36_FULL&&ks&&typeof k==="string")return ks.indexOf(k)>=0;var v=real();return v!=null&&(k in v)},'
               'ownKeys:function(){var v=real();return v?Reflect.ownKeys(v):[]},getOwnPropertyDescriptor:function(t,k){var v=real();if(!v)return undefined;var d=Object.getOwnPropertyDescriptor(v,k);if(d)d.configurable=true;return d},'
               'set:function(t,k,val){var v=real();if(v)v[k]=val;return true}})},'
               'set:function(v){Object.defineProperty(w,key,{value:v,writable:true,configurable:true,enumerable:true})}})}\n'
               '(function(){var go=function(){if(window.PACK36_FULL)return;var s=document.createElement("script");s.src="content36_packs.js?v=' + rev + '";s.async=true;document.head.appendChild(s)};'
               'var later=function(){(window.requestIdleCallback||setTimeout)(go,{timeout:20000})};'
-              'if(document.readyState==="complete")setTimeout(later,8000);else addEventListener("load",function(){setTimeout(later,8000)})})();')
+              'var late=function(){if(document.getElementById("prox"))return setTimeout(late,60000);later()};/* 2026-12-05 content36_packs.js 约 5.8MB，开页 8 秒就预取会和页面抢网络（网速慢时专业版打不开）⇒ 推迟到 3 分钟后，专业版开着就再等 */'
+              'if(document.readyState==="complete")setTimeout(late,180000);else addEventListener("load",function(){setTimeout(late,180000)})})();')
     out = "\n".join(L)
     a = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel","pack"].forEach(k=>w[k]=p[k]);'
-    b = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel"].forEach(k=>w[k]=p[k]);PK36lazy(w,"pack",()=>PK36()[p.id]);'
+    b = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel"].forEach(k=>w[k]=p[k]);PK36lazy(w,"pack",()=>PK36()[p.id],p._lt,p._ks);'
     c = 'w.openings=[{id:"ch1",t:w.pack.chapters[0].t,beats:w.pack.chapters[0].beats}];'
     d = 'PK36lazy(w,"openings",()=>{const c0=w.pack.chapters[0];return [{id:"ch1",t:c0.t,beats:c0.beats}]});'
     e = 'if(w.quest){const c=w.pack.chapters,ttl=w.title;w.quest={turns:20,goals:[c[0].goal,c[1].goal],hidden:c[2].goal,'
@@ -308,8 +315,29 @@ def _externalize(html):
     # 改成整页加载完以后再拉（AdSense 晚 2 秒）；站点验证靠 <meta name="google-adsense-account">，不受影响。
     _ADS = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059" crossorigin="anonymous"></script>'
     if _ADS in page:
-        page = page.replace(_ADS, '<script>window.__adsDefer=1;addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059";document.head.appendChild(s)},2000)});</script>', 1)
+        page = page.replace(_ADS, '<script>window.__adsDefer=1;addEventListener("load",function(){setTimeout(function(){if(/[?&]bridge282=1/.test(location.search))return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1779576119248059";document.head.appendChild(s)},2000)});</script>', 1)
     page = re.sub(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com/[^"]+)" media="print" onload="this\.media=\'all\'"[^>]*>', lambda m: '<script>addEventListener("load",function(){var l=document.createElement("link");l.rel="stylesheet";l.referrerPolicy="no-referrer";l.href="' + m.group(1).replace("&amp;", "&") + '";document.head.appendChild(l)});</script>', page, count=1)
+    # 2026-12-06 seo296 · 老板拿 SEO 检查工具测首页：没有描述 / H1 / canonical / viewport / lang / og / JSON-LD、正文 0 字。
+    #   原因：页面没有 <html>/<head>，最前面是十几 KB 的诊断脚本和开屏样式，标题、描述这些标签排在 4~6KB 之后，
+    #   H1（noscript 里）在快 200KB 的位置 —— 只读开头一段的检查工具（以及部分抓取器）就什么都看不到。
+    #   ⇒ 补上 <html lang="en"><head>（不加 doctype：页面一直是兼容模式排版，加了会改变布局），把 meta / link / title / JSON-LD 全部提到最前面的 <head> 里，
+    #     </head><body> 后先放 noscript 里的 H1 正文，其余（诊断脚本、开屏样式、主脚本）原样跟在后面。页面外观和运行顺序不变。
+    _k = page.find('<div id="boot-splash"')
+    if _k < 0: _k = page.find('<div class="app">')
+    if _k > 0:
+        _top, _rest = page[:_k], page[_k:]
+        _head, _keep = [], []
+        for _l in _top.split("\n"):
+            if _l == '<meta charset="utf-8">': continue
+            if _l.startswith(('<meta', '<link', '<title', '<script type="application/ld+json">')) and _l.rstrip().endswith('>'): _head.append(_l)
+            else: _keep.append(_l)
+        _ns = re.search(r'<noscript><div style="max-width:720px.*?</noscript>', _rest, re.S)
+        _nsh = ""
+        if _ns:
+            _nsh = _ns.group(0); _rest = _rest[:_ns.start()] + _rest[_ns.end():]
+        page = ('<html lang="en">\n<head>\n<meta charset="utf-8">\n' + "\n".join(_head) + "\n</head>\n<body>\n"
+                + (_nsh + "\n" if _nsh else "") + "\n".join(_keep) + _rest)
+        if "</body>" not in page: page = page.rstrip("\n") + "\n</body>\n</html>\n"
     print("externalize:", name, len(js_body), "chars; page", len(page), "chars")
     return page
 open(os.path.join(ROOT, "index.lazy.html"), "w", encoding="utf8", newline="\n").write(_html_lazy)

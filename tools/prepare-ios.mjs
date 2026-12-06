@@ -11,7 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-export const REMOTE_VERSION='b11';
+export const REMOTE_VERSION='b20';
 export const REMOTE_BASE='https://miru.plus/ios-assets/'+REMOTE_VERSION+'/';
 const EXT=new Set(['.js','.css','.json','.png','.jpg','.jpeg','.webp','.svg','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm','.woff','.woff2']);
 const MEDIA=new Set(['.png','.jpg','.jpeg','.webp','.gif','.mp3','.m4a','.wav','.ogg','.mp4','.webm']);
@@ -73,8 +73,8 @@ export async function prepare(root=ROOT,dest=path.join(root,'native/www'),opts={
    if(e.isSymbolicLink())throw new Error('Symlink forbidden: '+rel);
    if(e.isDirectory())await walk(rel);
    else if(EXT.has(path.extname(e.name).toLowerCase()))await copy(rel);
-   // scripts/ 下的独立页面（如北灯小游戏 games.html）只打包外壳真正引用到的
-   else if(rel.endsWith('.html')&&pin.has(rel))await copy(rel);
+   // Published story games can be referenced by server metadata rather than the HTML shell.
+   else if(rel.endsWith('.html')&&(pin.has(rel)||rel.startsWith('art/official/')||rel.startsWith('content/official/')))await copy(rel);
   }
  }
  for(const f of FILES)await copy(f);
@@ -101,7 +101,13 @@ export async function prepare(root=ROOT,dest=path.join(root,'native/www'),opts={
  return manifest;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ // A release branch must contain current main; stale iOS branches must not silently package.
+ const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','pipe']}).trim();
+ const sourceCommit=git('rev-parse','HEAD'),mainCommit=git('rev-parse','origin/main');
+ try{git('merge-base','--is-ancestor',mainCommit,sourceCommit)}catch{throw new Error('Refusing stale source: merge current origin/main and preserve local iOS changes before packaging');}
  const m=await prepare(ROOT,undefined,{compress:!process.argv.includes('--no-compress')}),s=prepare.stats,mb=n=>(n/1e6).toFixed(1)+' MB';
+ await writeFile(path.join(ROOT,'native/www/ios-source.json'),JSON.stringify({sourceCommit,mainCommit,remoteVersion:REMOTE_VERSION},null,2)+'\n');
+ m.push('ios-source.json');m.sort();await writeFile(path.join(ROOT,'native/www/ios-resources.json'),JSON.stringify(m,null,2)+'\n');
  console.log('Packaged '+m.length+' public resources ('+mb(s.bundle)+', JPG recompression saved '+mb(s.saved)+')');
  console.log('Remote on demand: '+Object.keys(prepare.remote).length+' media files ('+mb(s.remote)+') at '+REMOTE_BASE);
 }

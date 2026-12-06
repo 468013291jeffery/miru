@@ -19,6 +19,8 @@ async function cfg(sql) {
 const okWid = w => /^[A-Za-z0-9_:.-]{1,80}$/.test(String(w || '')) ? String(w) : null;
 const ev = (sql, uid, name, props) => sql('INSERT INTO events (user_id, name, props) VALUES ($1,$2,$3::jsonb)', [uid, name, JSON.stringify(props || {})]);
 
+/* 每个充值套餐的基础钻数（和 _wallet / stripe 的 GEMS 一致；不含首充赠送） */
+const SKUG_SQL = "CASE o.sku WHEN 'gems_5' THEN 5 WHEN 'gems_16' THEN 16 WHEN 'gems_28' THEN 28 WHEN 'gems_60' THEN 60 WHEN 'gems_125' THEN 125 WHEN 'gems_330' THEN 330 WHEN 'gems_700' THEN 700 ELSE o.price_cents * 5 / 100.0 END";
 /* 公用的子查询 */
 const BINDS = `SELECT user_id, props->>'promoter' AS promoter, props->>'wid' AS wid, at AS bound_at, COALESCE((props->>'days')::int, 30) AS days FROM events WHERE name='promo_bind'`;
 const COMM = `SELECT props->>'order' AS order_id, props->>'promoter' AS promoter, user_id, props->>'wid' AS wid, (props->>'cents')::int AS price_cents, (props->>'comm')::float8 AS comm_cents, at FROM events WHERE name='promo_comm'`;
@@ -44,14 +46,16 @@ async function settle(sql, promoter) {
   const args = [c.rate]; let w = '';
   if (promoter) { args.push(promoter); w = ' AND b.promoter=$2'; }
   await sql(`INSERT INTO events (user_id, name, props, at)
-    SELECT o.user_id, 'promo_comm', jsonb_build_object('order', o.id, 'promoter', b.promoter, 'wid', b.wid, 'cents', o.price_cents, 'comm', o.price_cents * $1::float8, 'rate', $1::float8), o.at
+    SELECT o.user_id, 'promo_comm', jsonb_build_object('order', o.id, 'promoter', b.promoter, 'wid', b.wid, 'cents', o.price_cents, 'comm', o.price_cents * $1::float8, 'rate', $1::float8, 'cg', $1::float8 * (${SKUG_SQL})), o.at
     FROM orders o JOIN (${BINDS}) b ON b.user_id = o.user_id
     WHERE o.status = 'paid' AND NOT COALESCE(o.test, false) AND o.at >= b.bound_at AND o.at < b.bound_at + make_interval(days => b.days)${w}
       AND NOT EXISTS (SELECT 1 FROM events e WHERE e.name = 'promo_comm' AND e.props->>'order' = o.id)`, args);
-  const rows = await sql(`SELECT m.promoter, m.cents, COALESCE((SELECT sum(delta) FROM ledger l WHERE l.user_id = m.promoter AND l.key LIKE 'promo:%'), 0) AS gems
-    FROM (SELECT promoter, sum(comm_cents) AS cents FROM (${COMM}) x ${promoter ? 'WHERE promoter=$1' : ''} GROUP BY promoter) m`, promoter ? [promoter] : []);
+  /* 2026-12-05 老板：佣金按 10% 折算钻石 —— 被推广用户这笔充值买到多少钻（套餐本身的钻数，不含首充翻倍），推广人就得其中 10%。
+     以前按「$1 = 5 钻」折算，大套餐（$99.99 = 700）也只按 $1 = 5 算，推广人拿到的比 10% 少。老记录没有 cg 的仍按金额折算。 */
+  const rows = await sql(`SELECT m.promoter, m.cg, COALESCE((SELECT sum(delta) FROM ledger l WHERE l.user_id = m.promoter AND l.key LIKE 'promo:%'), 0) AS gems
+    FROM (SELECT promoter, sum(COALESCE((SELECT (e.props->>'cg')::float8 FROM events e WHERE e.name='promo_comm' AND e.props->>'order' = x.order_id LIMIT 1), comm_cents * $GPU / 100.0)) AS cg FROM (${COMM}) x ${promoter ? 'WHERE promoter=$1' : ''} GROUP BY promoter) m`.replace('$GPU', String(Number(c.gemsPerUsd) || 5)), promoter ? [promoter] : []);
   for (const r of rows) {
-    const due = Math.floor(Number(r.cents) * c.gemsPerUsd / 100);
+    const due = Math.floor(Number(r.cg) || 0);
     const add = due - Number(r.gems) / W.GX;   /* 账本里是 ×10 后的数 */
     if (add > 0) await W.apply(sql, r.promoter, add, 'promo', 'promo:' + r.promoter + ':' + due);
   }

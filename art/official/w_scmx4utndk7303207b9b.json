@@ -373,5 +373,2630 @@
   "char_奥黛尔": "/art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
   "char_艾琳": "/art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
   "char_奈芙": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg",
-  "vid_open": "/video/star-bell-academy-v1/trailer-939b2704dc9d.mp4"
+  "vid_open": "/video/star-bell-academy-v1/trailer-939b2704dc9d.mp4",
+  "seven_l10n": {
+    "schema": 1,
+    "work_id": "w_scmx4utndk7303207b9b",
+    "source_sha256": "f8a0115cb76730639b0d986c40c011c1fca34e9a56864729211fe31862179f4f",
+    "locales": [
+      "zh",
+      "en",
+      "ja",
+      "ko",
+      "es"
+    ],
+    "chinese_locale": "zh-Hant",
+    "metadata": {
+      "zh": {
+        "locale": "zh-Hant",
+        "app_language": "zh",
+        "work_id": "w_scmx4utndk7303207b9b",
+        "canonical_title": "星铃学院：三位灵兽选了我",
+        "title": "星鈴學院：三位靈獸選了我",
+        "hook": "你是艾拉·維恩（Ella Vane，24歲），星鈴學院的成年轉學生。認養日，高分學生搶走了所有熱門名額，低區只剩一頭拒絕接受召令的巖熊。你需要完成照護實修、參加雙冠賽，保住資助。學院公開榜看似公平，實際正在把靈裔的恢復數據換成表演分數。",
+        "premise": "你是艾拉·維恩（Ella Vane，24歲），星鈴學院的成年轉學生。認養日，高分學生搶走了所有熱門名額，低區只剩一頭拒絕接受召令的巖熊。你需要完成照護實修、參加雙冠賽，保住資助。學院公開榜看似公平，實際正在把靈裔的恢復數據換成表演分數。\n\n學院裡的“認養”是有期限、有專業監督、雙方可終止的照護安排。熊、狐、獅三位男主是本來就具備人類心智的成年靈裔。復健、診療、隊伍資質和戀愛分別處理。浪漫戲發生在成年的人形狀態，且不處在照護權力關係中。幼年靈獸僅由專業人員照護與轉運。",
+        "you": "你是24歲的成年女性精靈艾拉·維恩，星鈴學院轉學生，要完成照護實修和雙冠賽，保住助學名額。職業、學業和戀愛分別決定。",
+        "characters": [
+          {
+            "key": "char_bran",
+            "n": {
+              "zh": "布蘭",
+              "en": "布兰"
+            },
+            "g": "m",
+            "age": 32,
+            "art": "/art/official/star-bell-academy-v1/char_bran_avatar.jpg",
+            "role": {
+              "zh": "32歲，巖熊，前冠軍組防護員"
+            },
+            "looks": {
+              "zh": "灰棕巖熊與寬肩棕發男子，舊傷在左掌；容易把犧牲誤認成可靠"
+            },
+            "pitch": {
+              "zh": "32歲，巖熊，前冠軍組防護員。灰棕巖熊與寬肩棕發男子，舊傷在左掌；容易把犧牲誤認成可靠"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_lorne",
+            "n": {
+              "zh": "洛恩",
+              "en": "洛恩"
+            },
+            "g": "m",
+            "age": 27,
+            "art": "/art/official/star-bell-academy-v1/char_lorne_avatar.jpg",
+            "role": {
+              "zh": "27歲，赤尾狐，交換生"
+            },
+            "looks": {
+              "zh": "頰部白紋的紅狐與紅棕發、琥珀眼的青年；用輕佻遮掩對再次失信的恐懼"
+            },
+            "pitch": {
+              "zh": "27歲，赤尾狐，交換生。頰部白紋的紅狐與紅棕發、琥珀眼的青年；用輕佻遮掩對再次失信的恐懼"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_leon",
+            "n": {
+              "zh": "萊昂",
+              "en": "莱昂"
+            },
+            "g": "m",
+            "age": 30,
+            "art": "/art/official/star-bell-academy-v1/char_leon_avatar.jpg",
+            "role": {
+              "zh": "30歲，金鬃獅，原冠軍組隊長"
+            },
+            "looks": {
+              "zh": "有金色鬃緣的獅子與金髮成年男子，墨藍練習服；習慣承擔別人的決定"
+            },
+            "pitch": {
+              "zh": "30歲，金鬃獅，原冠軍組隊長。有金色鬃緣的獅子與金髮成年男子，墨藍練習服；習慣承擔別人的決定"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_celine",
+            "n": {
+              "zh": "瑟琳",
+              "en": "瑟琳"
+            },
+            "g": "f",
+            "age": 25,
+            "art": "/art/official/star-bell-academy-v1/char_celine_avatar.jpg",
+            "role": {
+              "zh": "25歲，速度賽強敵"
+            },
+            "looks": {
+              "zh": "銀金短髮、琺琅式禮服制服；爭資助也對萊昂有好感，願承擔舉證成本"
+            },
+            "pitch": {
+              "zh": "25歲，速度賽強敵。銀金短髮、琺琅式禮服制服；爭資助也對萊昂有好感，願承擔舉證成本"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_via",
+            "n": {
+              "zh": "薇婭",
+              "en": "薇娅"
+            },
+            "g": "f",
+            "age": 24,
+            "art": "/art/official/star-bell-academy-v1/char_via_avatar.jpg",
+            "role": {
+              "zh": "24歲，藥園與路線賽對手"
+            },
+            "looks": {
+              "zh": "黑捲髮、暖金護目鏡、剪裁工裝；強在路線推演，討厭貢獻被奪走"
+            },
+            "pitch": {
+              "zh": "24歲，藥園與路線賽對手。黑捲髮、暖金護目鏡、剪裁工裝；強在路線推演，討厭貢獻被奪走"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_odelle",
+            "n": {
+              "zh": "奧黛爾",
+              "en": "奥黛尔"
+            },
+            "g": "f",
+            "age": 49,
+            "art": "/art/official/star-bell-academy-v1/char_odelle_avatar.jpg",
+            "role": {
+              "zh": "49歲，照護教師"
+            },
+            "looks": {
+              "zh": "銀灰捲髮、學院醫護制服；能主持照護流程，不能代替學生簽名"
+            },
+            "pitch": {
+              "zh": "49歲，照護教師。銀灰捲髮、學院醫護制服；能主持照護流程，不能代替學生簽名"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_eileen",
+            "n": {
+              "zh": "艾琳",
+              "en": "艾琳"
+            },
+            "g": "f",
+            "age": 43,
+            "art": "/art/official/star-bell-academy-v1/char_eileen_avatar.jpg",
+            "role": {
+              "zh": "43歲，賽事贊助顧問"
+            },
+            "looks": {
+              "zh": "栗發低髻、精緻深藍披肩；保住資助的動機真實，為隱瞞與重啟承擔責任"
+            },
+            "pitch": {
+              "zh": "43歲，賽事贊助顧問。栗發低髻、精緻深藍披肩；保住資助的動機真實，為隱瞞與重啟承擔責任"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_neve",
+            "n": {
+              "zh": "奈芙",
+              "en": "奈芙"
+            },
+            "g": "f",
+            "age": 39,
+            "art": "/art/official/star-bell-academy-v1/char_neve_avatar.jpg",
+            "role": {
+              "zh": "39歲，靈界守鍾人"
+            },
+            "looks": {
+              "zh": "深藍捲髮、淡銀斗篷、雙岸鍾徽；負責靈界側撤離與授權，掌握自身轄域的停手權"
+            },
+            "pitch": {
+              "zh": "39歲，靈界守鍾人。深藍捲髮、淡銀斗篷、雙岸鍾徽；負責靈界側撤離與授權，掌握自身轄域的停手權"
+            },
+            "romanceable": false
+          }
+        ],
+        "endings": {
+          "bran": "布蘭用人形赴約，帶來一把他自己留下的工作鑰匙。他想約下週休息日見面，等你選地點。",
+          "lorne": "洛恩用人形在月臺等你。他把兩張票放在桌上，問你想坐下一班，還是坐在這兒多聊十分鐘。",
+          "leon": "萊昂用人形站在空看臺下。他摘下隊長徽章，問你這一回想跟他並肩走到哪裡。",
+          "open": "你們把邀約延到賽季之後，各自完成見習和比賽，保留可再次見面的聯繫方式。",
+          "solo": "你把守護獎章別上工作服，帶第一堂課的新生去重新認識認養大廳最底層的燈。"
+        }
+      },
+      "en": {
+        "title": "Star Bell Academy: Chosen by Three",
+        "hook": "You are Ella Vane, 24, an adult elf transfer student at Star Bell Academy. On care-placement day, top-scoring students take all the popular places, leaving only a stone bear in the lower section who refuses summons. You must complete care practice and compete in the Twin Crown Tournament to retain funding. The academy’s public rankings look fair, but actually convert spiritborn recovery data into performance scores.",
+        "premise": "You are Ella Vane, 24, an adult elf transfer student at Star Bell Academy. On care-placement day, top-scoring students take all the popular places, leaving only a stone bear in the lower section who refuses summons. You must complete care practice and compete in the Twin Crown Tournament to retain funding. The academy’s public rankings look fair, but actually convert spiritborn recovery data into performance scores.\n\nThe academy’s ‘adoption’ is a time-limited care arrangement under professional supervision that either party may end. The bear, fox, and lion leads are adult spiritborn who already possess human minds. Rehabilitation, treatment, team eligibility, and romance are handled separately. Romantic scenes occur in adult human form, outside any care-based power relationship. Young spirit beasts are cared for and transported only by professionals.",
+        "you": "You are Ella Vane, a 24-year-old adult female elf and transfer student at Star Bell Academy. You must complete care practice and the Twin Crown Tournament to retain financial aid. Career, studies, and romance are decided separately."
+      },
+      "ja": {
+        "title": "星鈴学院――三人の霊獣に選ばれて",
+        "hook": "あなたはエラ・ヴェイン、24歳。星鈴学院の成人エルフの転入生だ。照護の組み合わせを決める日、成績上位の学生が人気枠をすべて取り、下層には召令を拒む岩熊だけが残った。助成を保つため、照護実習と双冠戦を終えなければならない。学院の公開順位は公平に見えるが、実は霊裔の回復データを演技点へ換えている。",
+        "premise": "あなたはエラ・ヴェイン、24歳。星鈴学院の成人エルフの転入生だ。照護の組み合わせを決める日、成績上位の学生が人気枠をすべて取り、下層には召令を拒む岩熊だけが残った。助成を保つため、照護実習と双冠戦を終えなければならない。学院の公開順位は公平に見えるが、実は霊裔の回復データを演技点へ換えている。\n\n学院の『引き受け』は期限と専門家の監督があり、双方が終了できる照護の取り決めだ。熊、狐、獅子の男性主人公3人は、元から人間の心を持つ成人の霊裔。リハビリ、診療、チーム資格、恋愛は別に扱う。恋愛場面は成人の人型で、照護の権力関係にない状態で起こる。幼い霊獣の照護と移送は専門家だけが行う。",
+        "you": "あなたは24歳の成人女性エルフ、エラ・ヴェイン。星鈴学院へ転入し、助学枠を保つため照護実習と双冠戦を終える。職業、学業、恋愛は別々に決める。"
+      },
+      "ko": {
+        "title": "별방울 학원: 세 영수가 나를 선택했다",
+        "hook": "당신은 24세 성인 엘프 엘라 베인, 별방울 학원 전학생이다. 돌봄 배정일에 고득점 학생들이 인기 자리를 모두 차지해 하층에는 소환 명령을 거부하는 바위곰만 남았다. 지원금을 지키려면 돌봄 실습과 쌍관 대회를 완수해야 한다. 공개 순위는 공정해 보이지만 실제로 영계 후예 회복 자료를 공연 점수로 바꾸고 있다.",
+        "premise": "당신은 24세 성인 엘프 엘라 베인, 별방울 학원 전학생이다. 돌봄 배정일에 고득점 학생들이 인기 자리를 모두 차지해 하층에는 소환 명령을 거부하는 바위곰만 남았다. 지원금을 지키려면 돌봄 실습과 쌍관 대회를 완수해야 한다. 공개 순위는 공정해 보이지만 실제로 영계 후예 회복 자료를 공연 점수로 바꾸고 있다.\n\n학원의 ‘입양’은 기간이 정해지고 전문가 감독이 있으며 양측이 종료할 수 있는 돌봄 약정이다. 곰과 여우, 사자 남자 주인공 셋은 원래 인간의 정신을 지닌 성인 영계 후예이다. 재활과 진료, 팀 자격, 연애는 따로 다룬다. 로맨스 장면은 돌봄 권력 관계 밖의 성인 인간형 상태에서만 일어난다. 어린 영수는 전문가만 돌보고 이송한다.",
+        "you": "당신은 24세 성인 여성 엘프 엘라 베인으로 별방울 학원 전학생이다. 학비 지원 자격을 지키려면 돌봄 실습과 쌍관 대회를 마쳐야 한다. 직업과 학업, 연애는 따로 정한다."
+      },
+      "es": {
+        "title": "Academia Campana Estelar: elegida por tres espíritus",
+        "hook": "Eres Ella Vane, 24 años, elfa adulta recién trasladada a la Academia Campana Estelar. El día de asignación de cuidados, los alumnos con más puntos ocupan las plazas populares. Abajo solo queda un oso de roca que rechaza las órdenes de llamada. Debes completar prácticas de cuidados y el Torneo de la Doble Corona para conservar la ayuda. La clasificación parece justa, pero convierte datos de recuperación del linaje espiritual en puntos de actuación.",
+        "premise": "Eres Ella Vane, 24 años, elfa adulta recién trasladada a la Academia Campana Estelar. El día de asignación de cuidados, los alumnos con más puntos ocupan las plazas populares. Abajo solo queda un oso de roca que rechaza las órdenes de llamada. Debes completar prácticas de cuidados y el Torneo de la Doble Corona para conservar la ayuda. La clasificación parece justa, pero convierte datos de recuperación del linaje espiritual en puntos de actuación.\n\nLa «adopción» académica es un acuerdo temporal de cuidados, supervisado profesionalmente y revocable por ambas partes. Los protagonistas oso, zorro y león son adultos de linaje espiritual que ya poseen mente humana. Rehabilitación, atención médica, acreditación y romance se tratan aparte. Las escenas románticas ocurren en forma humana adulta y fuera de relaciones de poder derivadas del cuidado. Solo los profesionales cuidan y trasladan a las crías espirituales.",
+        "you": "Eres Ella Vane, elfa adulta de 24 años trasladada a la Academia Campana Estelar. Debes completar las prácticas y el Torneo de la Doble Corona para conservar la ayuda. Profesión, estudios y romance se deciden por separado."
+      }
+    },
+    "characters": [
+      {
+        "key": "char_bran",
+        "canonical": "布兰",
+        "names": {
+          "zh": "布兰",
+          "en": "Bran",
+          "ja": "ブラン",
+          "ko": "브란",
+          "es": "Bran"
+        },
+        "role": {
+          "en": "32, a stone bear and former defensive specialist on the championship team",
+          "ja": "32歳。岩熊で、元優勝チームの防護担当",
+          "ko": "32세. 바위곰이며 전 챔피언 팀의 방호 담당",
+          "es": "32 años; oso de roca y antiguo especialista defensivo del equipo campeón",
+          "zh": "32歲，巖熊，前冠軍組防護員"
+        },
+        "looks": {
+          "en": "A gray-brown stone bear and a broad-shouldered, brown-haired man, with an old injury in his left palm; he easily mistakes self-sacrifice for reliability",
+          "ja": "灰褐色の岩熊と、肩幅の広い茶髪の男性。左の手のひらに古傷がある。自己犠牲を頼もしさだと思い込みがち",
+          "ko": "회갈색 바위곰과 어깨가 넓은 갈색 머리 남성. 왼손바닥에 오래된 상처가 있으며, 희생을 믿음직함으로 착각하기 쉽다",
+          "es": "Un oso de roca pardo grisáceo y un hombre de cabello castaño y hombros anchos, con una vieja lesión en la palma izquierda; suele confundir el sacrificio con ser digno de confianza",
+          "zh": "灰棕巖熊與寬肩棕發男子，舊傷在左掌；容易把犧牲誤認成可靠"
+        },
+        "pitch": {
+          "en": "32, stone bear, former protective specialist on the champion team. A gray-brown stone bear and a broad-shouldered, brown-haired man, with an old injury in his left palm. He easily mistakes self-sacrifice for reliability.",
+          "ja": "32歳の岩熊、元王者チームの防護担当。灰褐色の岩熊と、肩幅の広い茶髪の男性。左の掌に古傷があり、犠牲になることを頼もしさと取り違えがち。",
+          "ko": "32세 바위곰, 전 챔피언 팀 방호 담당. 회갈색 바위곰과 어깨 넓은 갈색 머리 남자이며 왼손바닥에 옛 부상이 있다. 희생을 믿음직함으로 착각하기 쉽다.",
+          "es": "32 años, oso de roca, antiguo protector del equipo campeón. Oso gris pardo y hombre de hombros anchos y cabello castaño, con una vieja lesión en la palma izquierda. Confunde fácilmente sacrificio y fiabilidad.",
+          "zh": "32歲，巖熊，前冠軍組防護員。灰棕巖熊與寬肩棕發男子，舊傷在左掌；容易把犧牲誤認成可靠"
+        },
+        "binding_bio": {
+          "en": "A gray-brown stone bear and a broad-shouldered, brown-haired man, with an old injury in his left palm; he easily mistakes self-sacrifice for reliability",
+          "ja": "灰褐色の岩熊と、肩幅の広い茶髪の男性。左の手のひらに古傷がある。自己犠牲を頼もしさだと思い込みがち",
+          "ko": "회갈색 바위곰과 어깨가 넓은 갈색 머리 남성. 왼손바닥에 오래된 상처가 있으며, 희생을 믿음직함으로 착각하기 쉽다",
+          "es": "Un oso de roca pardo grisáceo y un hombre de cabello castaño y hombros anchos, con una vieja lesión en la palma izquierda; suele confundir el sacrificio con ser digno de confianza"
+        }
+      },
+      {
+        "key": "char_lorne",
+        "canonical": "洛恩",
+        "names": {
+          "zh": "洛恩",
+          "en": "Lorne",
+          "ja": "ローン",
+          "ko": "로른",
+          "es": "Lorne"
+        },
+        "role": {
+          "en": "27, a red-tailed fox and exchange student",
+          "ja": "27歳。赤尾の狐で、交換留学生",
+          "ko": "27세. 붉은꼬리여우이자 교환학생",
+          "es": "27 años; zorro de cola roja y estudiante de intercambio",
+          "zh": "27歲，赤尾狐，交換生"
+        },
+        "looks": {
+          "en": "A red fox with white cheek markings and a young man with auburn hair and amber eyes; he uses flippancy to hide his fear of breaking trust again",
+          "ja": "頬に白い模様がある赤狐と、赤褐色の髪に琥珀色の目をした青年。再び信頼を裏切ることへの恐れを軽口で隠す",
+          "ko": "볼에 흰 무늬가 있는 붉은 여우와 적갈색 머리에 호박색 눈을 가진 청년. 또다시 신뢰를 저버릴까 두려워 가벼운 태도로 감춘다",
+          "es": "Un zorro rojo con marcas blancas en las mejillas y un joven de cabello rojizo y ojos ámbar; se escuda en la frivolidad para ocultar el miedo a volver a quebrantar la confianza",
+          "zh": "頰部白紋的紅狐與紅棕發、琥珀眼的青年；用輕佻遮掩對再次失信的恐懼"
+        },
+        "pitch": {
+          "en": "27, red-tailed fox, exchange student. A red fox with white cheek markings and a young man with reddish-brown hair and amber eyes. Flippancy hides his fear of broken trust happening again.",
+          "ja": "27歳の赤尾狐、交換留学生。頬に白い模様のある赤狐と、赤茶髪で琥珀の目の青年。再び信頼が破られる恐れを軽薄な態度で隠す。",
+          "ko": "27세 붉은꼬리여우, 교환학생. 볼에 흰 무늬가 있는 붉은 여우와 적갈색 머리·호박색 눈의 청년. 다시 신뢰가 깨질 두려움을 가벼운 태도로 숨긴다.",
+          "es": "27 años, zorro de cola roja, estudiante de intercambio. Zorro rojo con marcas blancas en las mejillas y joven de pelo rojizo y ojos ámbar. Oculta con ligereza el miedo a otra ruptura de confianza.",
+          "zh": "27歲，赤尾狐，交換生。頰部白紋的紅狐與紅棕發、琥珀眼的青年；用輕佻遮掩對再次失信的恐懼"
+        },
+        "binding_bio": {
+          "en": "A red fox with white cheek markings and a young man with auburn hair and amber eyes; he uses flippancy to hide his fear of breaking trust again",
+          "ja": "頬に白い模様がある赤狐と、赤褐色の髪に琥珀色の目をした青年。再び信頼を裏切ることへの恐れを軽口で隠す",
+          "ko": "볼에 흰 무늬가 있는 붉은 여우와 적갈색 머리에 호박색 눈을 가진 청년. 또다시 신뢰를 저버릴까 두려워 가벼운 태도로 감춘다",
+          "es": "Un zorro rojo con marcas blancas en las mejillas y un joven de cabello rojizo y ojos ámbar; se escuda en la frivolidad para ocultar el miedo a volver a quebrantar la confianza"
+        }
+      },
+      {
+        "key": "char_leon",
+        "canonical": "莱昂",
+        "names": {
+          "zh": "莱昂",
+          "en": "Leon",
+          "ja": "レオン",
+          "ko": "레온",
+          "es": "Leon"
+        },
+        "role": {
+          "en": "30, a golden-maned lion and former championship team captain",
+          "ja": "30歳。金のたてがみを持つ獅子で、元優勝チーム主将",
+          "ko": "30세. 황금 갈기 사자이며 전 챔피언 팀 주장",
+          "es": "30 años; león de melena dorada y antiguo capitán del equipo campeón",
+          "zh": "30歲，金鬃獅，原冠軍組隊長"
+        },
+        "looks": {
+          "en": "A lion with golden fur around his mane and an adult blond man in a dark blue training uniform; he is used to taking responsibility for other people's decisions",
+          "ja": "金色のたてがみに縁取られた獅子と、濃紺の練習着を着た金髪の成人男性。他人の決断まで背負う癖がある",
+          "ko": "갈기 가장자리가 황금빛인 사자와 짙은 남색 훈련복을 입은 금발의 성인 남성. 다른 사람의 결정까지 떠맡는 데 익숙하다",
+          "es": "Un león de melena ribeteada de oro y un hombre adulto rubio con uniforme de entrenamiento azul oscuro; acostumbra asumir las decisiones ajenas",
+          "zh": "有金色鬃緣的獅子與金髮成年男子，墨藍練習服；習慣承擔別人的決定"
+        },
+        "pitch": {
+          "en": "30, golden-maned lion, former captain of the champion team. A lion with golden mane edges and an adult blond man in dark navy training clothes. He habitually takes on other people’s decisions.",
+          "ja": "30歳の金鬣獅子、元王者チーム隊長。金の鬣の縁を持つ獅子と、濃紺の練習着の金髪の成人男性。人の決断を引き受ける癖がある。",
+          "ko": "30세 황금갈기사자, 전 챔피언 팀 주장. 황금빛 갈기 테두리의 사자와 짙은 남색 훈련복을 입은 금발 성인 남자. 타인의 결정을 떠맡는 습관이 있다.",
+          "es": "30 años, león de melena dorada, antiguo capitán del equipo campeón. León con bordes dorados en la melena y hombre adulto rubio con ropa de entrenamiento azul marino. Suele asumir las decisiones ajenas.",
+          "zh": "30歲，金鬃獅，原冠軍組隊長。有金色鬃緣的獅子與金髮成年男子，墨藍練習服；習慣承擔別人的決定"
+        },
+        "binding_bio": {
+          "en": "A lion with golden fur around his mane and an adult blond man in a dark blue training uniform; he is used to taking responsibility for other people's decisions",
+          "ja": "金色のたてがみに縁取られた獅子と、濃紺の練習着を着た金髪の成人男性。他人の決断まで背負う癖がある",
+          "ko": "갈기 가장자리가 황금빛인 사자와 짙은 남색 훈련복을 입은 금발의 성인 남성. 다른 사람의 결정까지 떠맡는 데 익숙하다",
+          "es": "Un león de melena ribeteada de oro y un hombre adulto rubio con uniforme de entrenamiento azul oscuro; acostumbra asumir las decisiones ajenas"
+        }
+      },
+      {
+        "key": "char_celine",
+        "canonical": "瑟琳",
+        "names": {
+          "zh": "瑟琳",
+          "en": "Céline",
+          "ja": "セリーヌ",
+          "ko": "셀린",
+          "es": "Céline"
+        },
+        "role": {
+          "en": "25, a formidable rival in speed events",
+          "ja": "25歳。速度競技の強敵",
+          "ko": "25세. 속도 경기의 강력한 경쟁자",
+          "es": "25 años; una rival formidable en las pruebas de velocidad",
+          "zh": "25歲，速度賽強敵"
+        },
+        "looks": {
+          "en": "Short silver-blond hair and an enamel-finished ceremonial uniform; she competes for funding, has feelings for Leon, and is willing to bear the cost of proving her claims",
+          "ja": "銀金色の短髪に、琺瑯のような光沢のある礼装制服。助成金を争う一方でレオンに好意を抱き、立証に伴う負担も引き受ける",
+          "ko": "은금색 짧은 머리와 에나멜 같은 광택의 예복형 제복. 지원금을 두고 경쟁하며 레온에게 호감이 있고, 입증에 드는 대가도 감수한다",
+          "es": "Cabello corto rubio plateado y uniforme de gala con acabado esmaltado; compite por la financiación, siente algo por Leon y está dispuesta a asumir el coste de aportar pruebas",
+          "zh": "銀金短髮、琺琅式禮服制服；爭資助也對萊昂有好感，願承擔舉證成本"
+        },
+        "pitch": {
+          "en": "25, a formidable speed-event rival. Short silver-blond hair and an enamel-style formal uniform. She competes for funding and has feelings for Leon; she is willing to bear the cost of providing evidence.",
+          "ja": "25歳、速度競技の強敵。銀金の短髪、エナメル風の礼装制服。助成を争い、レオンにも好意を持つ。立証の負担を引き受ける意思がある。",
+          "ko": "25세, 속도 경기의 강적. 은금색 짧은 머리와 에나멜풍 예복 교복. 지원금을 다투고 레온에게 호감도 있으며 입증 비용을 감수할 뜻이 있다.",
+          "es": "25 años, rival fuerte en velocidad. Pelo corto rubio plateado y uniforme de gala estilo esmalte. Compite por financiación y le gusta Leon; acepta asumir el coste de aportar pruebas.",
+          "zh": "25歲，速度賽強敵。銀金短髮、琺琅式禮服制服；爭資助也對萊昂有好感，願承擔舉證成本"
+        },
+        "binding_bio": {
+          "en": "Short silver-blond hair and an enamel-finished ceremonial uniform; she competes for funding, has feelings for Leon, and is willing to bear the cost of proving her claims",
+          "ja": "銀金色の短髪に、琺瑯のような光沢のある礼装制服。助成金を争う一方でレオンに好意を抱き、立証に伴う負担も引き受ける",
+          "ko": "은금색 짧은 머리와 에나멜 같은 광택의 예복형 제복. 지원금을 두고 경쟁하며 레온에게 호감이 있고, 입증에 드는 대가도 감수한다",
+          "es": "Cabello corto rubio plateado y uniforme de gala con acabado esmaltado; compite por la financiación, siente algo por Leon y está dispuesta a asumir el coste de aportar pruebas"
+        }
+      },
+      {
+        "key": "char_via",
+        "canonical": "薇娅",
+        "names": {
+          "zh": "薇娅",
+          "en": "Via",
+          "ja": "ヴィア",
+          "ko": "비아",
+          "es": "Via"
+        },
+        "role": {
+          "en": "24, a rival in the medicinal garden and route competitions",
+          "ja": "24歳。薬草園と経路競技のライバル",
+          "ko": "24세. 약초원과 경로 경기의 경쟁자",
+          "es": "24 años; rival en el jardín medicinal y en las pruebas de rutas",
+          "zh": "24歲，藥園與路線賽對手"
+        },
+        "looks": {
+          "en": "Black curls, warm gold goggles, and tailored workwear; she excels at route planning and hates having her contributions taken from her",
+          "ja": "黒い巻き毛に暖かな金色のゴーグル、仕立てのよい作業着。経路の検討に強く、自分の貢献を奪われることを嫌う",
+          "ko": "검은 곱슬머리, 따뜻한 금빛 고글과 몸에 맞게 재단한 작업복. 경로 추론에 뛰어나며 자신의 공을 빼앗기는 것을 싫어한다",
+          "es": "Rizos negros, gafas de protección doradas y ropa de trabajo entallada; destaca en la planificación de rutas y detesta que se apropien de sus aportaciones",
+          "zh": "黑捲髮、暖金護目鏡、剪裁工裝；強在路線推演，討厭貢獻被奪走"
+        },
+        "pitch": {
+          "en": "24, rival in the herb garden and route event. Black curls, warm gold goggles, tailored workwear. Strong at route planning; she hates having her contributions taken away.",
+          "ja": "24歳、薬草園と経路競技のライバル。黒い巻き髪、暖金色のゴーグル、仕立てた作業着。経路推演が得意で、貢献を奪われることを嫌う。",
+          "ko": "24세, 약초원과 경로 경기 상대. 검은 곱슬머리와 따뜻한 금빛 고글, 재단 작업복. 경로 추론에 강하고 공로를 빼앗기는 것을 싫어한다.",
+          "es": "24 años, rival del jardín medicinal y la prueba de rutas. Rizos negros, gafas doradas y ropa de trabajo entallada. Destaca al planificar rutas y detesta que le arrebaten sus aportaciones.",
+          "zh": "24歲，藥園與路線賽對手。黑捲髮、暖金護目鏡、剪裁工裝；強在路線推演，討厭貢獻被奪走"
+        },
+        "binding_bio": {
+          "en": "Black curls, warm gold goggles, and tailored workwear; she excels at route planning and hates having her contributions taken from her",
+          "ja": "黒い巻き毛に暖かな金色のゴーグル、仕立てのよい作業着。経路の検討に強く、自分の貢献を奪われることを嫌う",
+          "ko": "검은 곱슬머리, 따뜻한 금빛 고글과 몸에 맞게 재단한 작업복. 경로 추론에 뛰어나며 자신의 공을 빼앗기는 것을 싫어한다",
+          "es": "Rizos negros, gafas de protección doradas y ropa de trabajo entallada; destaca en la planificación de rutas y detesta que se apropien de sus aportaciones"
+        }
+      },
+      {
+        "key": "char_odelle",
+        "canonical": "奥黛尔",
+        "names": {
+          "zh": "奥黛尔",
+          "en": "Odelle",
+          "ja": "オデル",
+          "ko": "오델",
+          "es": "Odelle"
+        },
+        "role": {
+          "en": "49, a care instructor",
+          "ja": "49歳。照護担当教員",
+          "ko": "49세. 돌봄 담당 교사",
+          "es": "49 años; profesora de cuidados",
+          "zh": "49歲，照護教師"
+        },
+        "looks": {
+          "en": "Silver-gray curls and the academy's medical uniform; she can oversee care procedures, but cannot sign on a student's behalf",
+          "ja": "銀灰色の巻き毛に学院の医療制服。照護手続きを取り仕切れるが、学生の代わりに署名することはできない",
+          "ko": "은회색 곱슬머리에 학원 의료진 제복을 입었다. 돌봄 절차를 주관할 수 있지만 학생을 대신해 서명할 수는 없다",
+          "es": "Rizos gris plateado y uniforme sanitario de la academia; puede supervisar los cuidados, pero no firmar en nombre del alumnado",
+          "zh": "銀灰捲髮、學院醫護制服；能主持照護流程，不能代替學生簽名"
+        },
+        "pitch": {
+          "en": "49, care teacher. Silver-gray curls and the academy medical uniform. She can oversee care procedures, but cannot sign for students.",
+          "ja": "49歳の照護教師。銀灰の巻き髪、学院の医療制服。照護手続きは進行できるが、学生の代わりに署名はできない。",
+          "ko": "49세 돌봄 교사. 은회색 곱슬머리와 학원 의료복. 돌봄 절차를 주관할 수 있으나 학생 대신 서명할 수 없다.",
+          "es": "49 años, profesora de cuidados. Rizos gris plateado y uniforme sanitario académico. Puede dirigir el procedimiento, pero no firmar por estudiantes.",
+          "zh": "49歲，照護教師。銀灰捲髮、學院醫護制服；能主持照護流程，不能代替學生簽名"
+        },
+        "binding_bio": {
+          "en": "Silver-gray curls and the academy's medical uniform; she can oversee care procedures, but cannot sign on a student's behalf",
+          "ja": "銀灰色の巻き毛に学院の医療制服。照護手続きを取り仕切れるが、学生の代わりに署名することはできない",
+          "ko": "은회색 곱슬머리에 학원 의료진 제복을 입었다. 돌봄 절차를 주관할 수 있지만 학생을 대신해 서명할 수는 없다",
+          "es": "Rizos gris plateado y uniforme sanitario de la academia; puede supervisar los cuidados, pero no firmar en nombre del alumnado"
+        }
+      },
+      {
+        "key": "char_eileen",
+        "canonical": "艾琳",
+        "names": {
+          "zh": "艾琳",
+          "en": "Eileen",
+          "ja": "アイリーン",
+          "ko": "아일린",
+          "es": "Eileen"
+        },
+        "role": {
+          "en": "43, an adviser on competition sponsorship",
+          "ja": "43歳。競技スポンサー顧問",
+          "ko": "43세. 대회 후원 자문위원",
+          "es": "43 años; asesora de patrocinio de las competiciones",
+          "zh": "43歲，賽事贊助顧問"
+        },
+        "looks": {
+          "en": "Chestnut hair in a low bun and an elegant dark blue shawl; her desire to preserve the funding is genuine, and she bears responsibility for the concealment and the restart",
+          "ja": "栗色の髪を低くまとめ、上品な濃紺のショールをまとう。助成を守りたい思いは本物だが、隠蔽と再起動への責任を負う",
+          "ko": "밤색 머리를 낮게 틀어 올리고 정교한 짙은 남색 숄을 둘렀다. 지원금을 지키려는 동기는 진심이며, 은폐와 재가동에 책임이 있다",
+          "es": "Cabello castaño recogido en un moño bajo y un elegante chal azul oscuro; su voluntad de conservar la financiación es sincera, y asume su responsabilidad por el encubrimiento y la reactivación",
+          "zh": "栗發低髻、精緻深藍披肩；保住資助的動機真實，為隱瞞與重啟承擔責任"
+        },
+        "pitch": {
+          "en": "43, competition sponsorship adviser. Chestnut hair in a low bun and a fine dark blue shawl. Her wish to preserve funding is real; she bears responsibility for concealment and restarting.",
+          "ja": "43歳、大会の協賛顧問。栗色の低いまとめ髪、上品な濃青のショール。助成を守りたい動機は本物で、隠蔽と再開には責任を負う。",
+          "ko": "43세 대회 후원 고문. 낮게 묶은 밤색 머리와 섬세한 짙은 파랑 숄. 지원금을 지키려는 동기는 진실하며 은폐와 재가동에 책임진다.",
+          "es": "43 años, asesora de patrocinio. Pelo castaño en moño bajo y fino chal azul oscuro. Su deseo de conservar los fondos es real; responde por el encubrimiento y la reactivación.",
+          "zh": "43歲，賽事贊助顧問。栗發低髻、精緻深藍披肩；保住資助的動機真實，為隱瞞與重啟承擔責任"
+        },
+        "binding_bio": {
+          "en": "Chestnut hair in a low bun and an elegant dark blue shawl; her desire to preserve the funding is genuine, and she bears responsibility for the concealment and the restart",
+          "ja": "栗色の髪を低くまとめ、上品な濃紺のショールをまとう。助成を守りたい思いは本物だが、隠蔽と再起動への責任を負う",
+          "ko": "밤색 머리를 낮게 틀어 올리고 정교한 짙은 남색 숄을 둘렀다. 지원금을 지키려는 동기는 진심이며, 은폐와 재가동에 책임이 있다",
+          "es": "Cabello castaño recogido en un moño bajo y un elegante chal azul oscuro; su voluntad de conservar la financiación es sincera, y asume su responsabilidad por el encubrimiento y la reactivación"
+        }
+      },
+      {
+        "key": "char_neve",
+        "canonical": "奈芙",
+        "names": {
+          "zh": "奈芙",
+          "en": "Neve",
+          "ja": "ネーヴ",
+          "ko": "네브",
+          "es": "Neve"
+        },
+        "role": {
+          "en": "39, a bell keeper on the spirit-world side",
+          "ja": "39歳。霊界の守鐘人",
+          "ko": "39세. 영계의 종지기",
+          "es": "39 años; guardiana de las campanas del mundo espiritual",
+          "zh": "39歲，靈界守鍾人"
+        },
+        "looks": {
+          "en": "Dark blue curls, a pale silver cloak, and the emblem of the two shores' bells; she oversees evacuation and authorization on the spirit-world side, and holds the authority to halt operations in her own jurisdiction",
+          "ja": "深い青の巻き毛、淡い銀の外套、両岸の鐘の徽章。霊界側の避難と許可を担当し、自分の管轄で作業を止める権限を持つ",
+          "ko": "짙은 푸른 곱슬머리, 연은색 망토와 양안의 종 문장. 영계 쪽의 대피와 승인을 담당하며 자신의 관할에서 중단을 명할 권한이 있다",
+          "es": "Rizos azul oscuro, capa plateada y emblema de las campanas de ambas orillas; dirige la evacuación y las autorizaciones del lado espiritual y puede detener las operaciones bajo su jurisdicción",
+          "zh": "深藍捲髮、淡銀斗篷、雙岸鍾徽；負責靈界側撤離與授權，掌握自身轄域的停手權"
+        },
+        "pitch": {
+          "en": "39, bell keeper of the spirit world. Dark blue curls, pale silver cloak, and a two-shore bell badge. She handles evacuation and authorization on the spirit-realm side and controls the right to stop in her own jurisdiction.",
+          "ja": "39歳、霊界の鐘守。濃青の巻き髪、淡銀のマント、両岸の鐘の徽章。霊界側の退避と許可を担い、自分の管轄の中止権を持つ。",
+          "ko": "39세 영계 종지기. 짙은 파랑 곱슬머리와 연은색 망토, 양안 종 배지. 영계 쪽 철수와 허가를 맡고 자신의 관할 중지권을 지닌다.",
+          "es": "39 años, guardiana de la campana espiritual. Rizos azul oscuro, capa plateada clara y emblema de campana de ambas orillas. Gestiona evacuación y autorización de su lado y conserva el derecho a detener operaciones en su jurisdicción.",
+          "zh": "39歲，靈界守鍾人。深藍捲髮、淡銀斗篷、雙岸鍾徽；負責靈界側撤離與授權，掌握自身轄域的停手權"
+        },
+        "binding_bio": {
+          "en": "Dark blue curls, a pale silver cloak, and the emblem of the two shores' bells; she oversees evacuation and authorization on the spirit-world side, and holds the authority to halt operations in her own jurisdiction",
+          "ja": "深い青の巻き毛、淡い銀の外套、両岸の鐘の徽章。霊界側の避難と許可を担当し、自分の管轄で作業を止める権限を持つ",
+          "ko": "짙은 푸른 곱슬머리, 연은색 망토와 양안의 종 문장. 영계 쪽의 대피와 승인을 담당하며 자신의 관할에서 중단을 명할 권한이 있다",
+          "es": "Rizos azul oscuro, capa plateada y emblema de las campanas de ambas orillas; dirige la evacuación y las autorizaciones del lado espiritual y puede detener las operaciones bajo su jurisdicción"
+        }
+      }
+    ],
+    "games": {
+      "g_bell_c01_s3": {
+        "names": {
+          "zh": "現場核對·認養複核臺",
+          "en": "On-site Check: Care-Placement Review Desk",
+          "ja": "現場確認：照護引き受けの再確認台",
+          "ko": "현장 확인: 돌봄 배정 재검토대",
+          "es": "Comprobación presencial: Mesa de revisión de cuidados"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．獸醫核查傷勢。布蘭看過臨時照護條件，按下同意印記。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：獸醫核查傷勢。布蘭看過臨時照護條件，按下同意印記。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The veterinarian examines the injury. After reading the temporary care terms, Bran presses his mark of consent.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The veterinarian examines the injury. After reading the temporary care terms, Bran presses his mark of consent."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．獣医が傷の状態を確認する。ブランは仮の照護条件を読み、同意の印を押した。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：獣医が傷の状態を確認する。ブランは仮の照護条件を読み、同意の印を押した。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．수의사가 부상 상태를 확인한다. 브란은 임시 돌봄 조건을 읽고 동의 인장을 찍는다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：수의사가 부상 상태를 확인한다. 브란은 임시 돌봄 조건을 읽고 동의 인장을 찍는다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La veterinaria comprueba la herida. Bran lee las condiciones provisionales de cuidados y estampa su sello de consentimiento.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La veterinaria comprueba la herida. Bran lee las condiciones provisionales de cuidados y estampa su sello de consentimiento."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．兽医核查伤势。布兰看过临时照护条件，按下同意印记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：兽医核查伤势。布兰看过临时照护条件，按下同意印记。"
+        }
+      },
+      "g_bell_c01_s1": {
+        "names": {
+          "zh": "現場核對·精靈學院認養廳",
+          "en": "On-site Check: Academy Care-Registration Hall",
+          "ja": "現場確認：学院の照護登録ホール",
+          "ko": "현장 확인: 학원 돌봄 등록관",
+          "es": "Comprobación presencial: Salón de acogida de la academia"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．你是艾拉，24歲，精靈學院的成年轉學生。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：你是艾拉，24歲，精靈學院的成年轉學生。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．You are Ella, 24, an adult transfer student at the academy.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：You are Ella, 24, an adult transfer student at the academy."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．あなたはエラ、24歳。学院に編入してきた成人の学生だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：あなたはエラ、24歳。学院に編入してきた成人の学生だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．당신은 학원에 편입한 성인 학생 엘라, 24세다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：당신은 학원에 편입한 성인 학생 엘라, 24세다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Eres Ella, tienes 24 años y eres una estudiante adulta recién trasladada a la academia.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Eres Ella, tienes 24 años y eres una estudiante adulta recién trasladada a la academia."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．你是艾拉，24岁，精灵学院的成年转学生。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：你是艾拉，24岁，精灵学院的成年转学生。"
+        }
+      },
+      "g_bell_c02_s4": {
+        "names": {
+          "zh": "現場核對·空練習廊",
+          "en": "On-site Check: Empty Practice Corridor",
+          "ja": "現場確認：誰もいない練習回廊",
+          "ko": "현장 확인: 빈 연습 복도",
+          "es": "Comprobación presencial: Pasillo de prácticas vacío"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．照護登記仍由醫師管理，雙方已各存一份。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：照護登記仍由醫師管理，雙方已各存一份。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The physician still oversees the care registration, and both parties now hold a copy.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The physician still oversees the care registration, and both parties now hold a copy."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．照護登録は引き続き医師が管理し、双方がそれぞれ一部を保管している。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：照護登録は引き続き医師が管理し、双方がそれぞれ一部を保管している。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．돌봄 등록은 여전히 의사가 관리하며, 양쪽 모두 사본을 한 부씩 보관한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：돌봄 등록은 여전히 의사가 관리하며, 양쪽 모두 사본을 한 부씩 보관한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El registro de cuidados sigue bajo supervisión médica y ambas partes conservan una copia.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El registro de cuidados sigue bajo supervisión médica y ambas partes conservan una copia."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．照护登记仍由医师管理，双方已各存一份。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：照护登记仍由医师管理，双方已各存一份。"
+        }
+      },
+      "g_bell_c02_s1": {
+        "names": {
+          "zh": "現場核對·休養舍清晨",
+          "en": "On-site Check: Morning in the Recovery Lodge",
+          "ja": "現場確認：療養舎の朝",
+          "ko": "현장 확인: 요양사의 아침",
+          "es": "Comprobación presencial: Mañana en el refugio de recuperación"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．布蘭先獲得獨立休養位，問詢安排在複查後。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：布蘭先獲得獨立休養位，問詢安排在複查後。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Bran is given a private recovery space first; questions are scheduled for after his follow-up examination.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Bran is given a private recovery space first; questions are scheduled for after his follow-up examination."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．まずブラン専用の療養場所が用意され、聞き取りは再診の後に行うことになる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：まずブラン専用の療養場所が用意され、聞き取りは再診の後に行うことになる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．브란이 먼저 독립된 요양 공간을 얻고, 질문은 재검진 뒤에 하기로 한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：브란이 먼저 독립된 요양 공간을 얻고, 질문은 재검진 뒤에 하기로 한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Bran recibe primero un espacio de recuperación propio; las preguntas quedan para después de la revisión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Bran recibe primero un espacio de recuperación propio; las preguntas quedan para después de la revisión."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．布兰先获得独立休养位，问询安排在复查后。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：布兰先获得独立休养位，问询安排在复查后。"
+        }
+      },
+      "g_bell_c03_s3": {
+        "names": {
+          "zh": "現場核對·器材分發室",
+          "en": "On-site Check: Equipment Distribution Room",
+          "ja": "現場確認：器材配布室",
+          "ko": "현장 확인: 장비 배부실",
+          "es": "Comprobación presencial: Sala de distribución de material"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．器材分發室是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：器材分發室是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place in the Equipment Distribution Room.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place in the Equipment Distribution Room."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は器材配布室だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は器材配布室だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 장비 배부실이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 장비 배부실이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en la sala de distribución de material.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en la sala de distribución de material."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．器材分发室是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：器材分发室是当前会面的地点。"
+        }
+      },
+      "g_bell_c03_s1": {
+        "names": {
+          "zh": "現場核對·鏡面藥園",
+          "en": "On-site Check: Mirror Garden of Medicinal Herbs",
+          "ja": "現場確認：鏡の薬草園",
+          "ko": "현장 확인: 거울 약초원",
+          "es": "Comprobación presencial: Jardín medicinal de los espejos"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．紅狐叼來一張更正紙條，指向真正的藥園出口。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：紅狐叼來一張更正紙條，指向真正的藥園出口。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The red fox brings a correction note in his mouth, pointing to the garden's true exit.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The red fox brings a correction note in his mouth, pointing to the garden's true exit."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．赤狐が訂正の紙片をくわえてきた。そこには薬草園の本当の出口が示されている。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：赤狐が訂正の紙片をくわえてきた。そこには薬草園の本当の出口が示されている。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．붉은 여우가 입에 물고 온 정정 쪽지가 약초원의 진짜 출구를 가리킨다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：붉은 여우가 입에 물고 온 정정 쪽지가 약초원의 진짜 출구를 가리킨다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El zorro rojo trae en la boca una nota de corrección que señala la verdadera salida del jardín.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El zorro rojo trae en la boca una nota de corrección que señala la verdadera salida del jardín."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．红狐叼来一张更正纸条，指向真正的药园出口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：红狐叼来一张更正纸条，指向真正的药园出口。"
+        }
+      },
+      "g_bell_c04_s3": {
+        "names": {
+          "zh": "現場核對·金穹空看臺",
+          "en": "On-site Check: Empty Stands beneath the Golden Dome",
+          "ja": "現場確認：金穹の空いた観客席",
+          "ko": "현장 확인: 황금 돔의 빈 관람석",
+          "es": "Comprobación presencial: Gradas vacías bajo la cúpula dorada"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．他接受一次單項聯合訓練，賽季名冊照程序另審。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：他接受一次單項聯合訓練，賽季名冊照程序另審。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．He accepts one joint training session in a single event; the season roster will be reviewed separately through the proper procedure.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：He accepts one joint training session in a single event; the season roster will be reviewed separately through the proper procedure."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．彼は一種目だけの合同練習を受け入れた。シーズン名簿の審査は、別途手続きに沿って行われる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：彼は一種目だけの合同練習を受け入れた。シーズン名簿の審査は、別途手続きに沿って行われる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．그는 단일 종목 합동 훈련 한 번을 수락한다. 시즌 명단은 절차에 따라 별도로 심사한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：그는 단일 종목 합동 훈련 한 번을 수락한다. 시즌 명단은 절차에 따라 별도로 심사한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Acepta una sesión de entrenamiento conjunto en una sola prueba; la lista de la temporada se revisará por separado según el procedimiento.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Acepta una sesión de entrenamiento conjunto en una sola prueba; la lista de la temporada se revisará por separado según el procedimiento."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．他接受一次单项联合训练，赛季名册照程序另审。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：他接受一次单项联合训练，赛季名册照程序另审。"
+        }
+      },
+      "g_bell_c04_s1": {
+        "names": {
+          "zh": "現場核對·金穹試煉場",
+          "en": "On-site Check: Golden Dome Trial Grounds",
+          "ja": "現場確認：金穹の試練場",
+          "ko": "현장 확인: 황금 돔 시련장",
+          "es": "Comprobación presencial: Campo de pruebas de la cúpula dorada"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．洛恩提供原件，薇婭記錄發放偏差。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：洛恩提供原件，薇婭記錄發放偏差。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Lorne provides the originals, while Via records the discrepancies in distribution.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Lorne provides the originals, while Via records the discrepancies in distribution."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．ローンが原本を出し、ヴィアが配布の食い違いを記録する。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：ローンが原本を出し、ヴィアが配布の食い違いを記録する。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．로른은 원본을 내놓고 비아는 배부 과정의 차이를 기록한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：로른은 원본을 내놓고 비아는 배부 과정의 차이를 기록한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Lorne aporta los originales y Via registra las discrepancias en el reparto.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Lorne aporta los originales y Via registra las discrepancias en el reparto."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．洛恩提供原件，薇娅记录发放偏差。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：洛恩提供原件，薇娅记录发放偏差。"
+        }
+      },
+      "g_bell_c05_s4": {
+        "names": {
+          "zh": "現場核對·階梯廣場",
+          "en": "On-site Check: Stepped Plaza",
+          "ja": "現場確認：階段広場",
+          "ko": "현장 확인: 계단 광장",
+          "es": "Comprobación presencial: Plaza escalonada"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．兩榜正式拆開，你的組取得資格分。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：兩榜正式拆開，你的組取得資格分。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The two rankings are formally separated, and your team earns qualifying points.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The two rankings are formally separated, and your team earns qualifying points."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．二つのランキングが正式に分離され、あなたの班は資格点を獲得した。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：二つのランキングが正式に分離され、あなたの班は資格点を獲得した。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．두 순위표가 정식으로 분리되고 당신의 조는 자격 점수를 얻는다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：두 순위표가 정식으로 분리되고 당신의 조는 자격 점수를 얻는다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Las dos clasificaciones quedan separadas oficialmente y tu equipo obtiene puntos de clasificación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Las dos clasificaciones quedan separadas oficialmente y tu equipo obtiene puntos de clasificación."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．两榜正式拆开，你的组取得资格分。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：两榜正式拆开，你的组取得资格分。"
+        }
+      },
+      "g_bell_c05_s1": {
+        "names": {
+          "zh": "現場核對·晴庭訓練區",
+          "en": "On-site Check: Suncourt Training Area",
+          "ja": "現場確認：晴庭の訓練区画",
+          "ko": "현장 확인: 맑은뜰 훈련 구역",
+          "es": "Comprobación presencial: Zona de entrenamiento del Patio Soleado"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．照護榜要求恢復與信任，觀賽榜卻只記戲劇效果。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：照護榜要求恢復與信任，觀賽榜卻只記戲劇效果。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The care rankings require recovery and trust, but the spectator rankings record only dramatic effect.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The care rankings require recovery and trust, but the spectator rankings record only dramatic effect."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．照護ランキングが求めるのは回復と信頼だが、観戦ランキングは見栄えしか記録しない。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：照護ランキングが求めるのは回復と信頼だが、観戦ランキングは見栄えしか記録しない。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．돌봄 순위는 회복과 신뢰를 요구하지만, 관전 순위에는 극적인 연출만 기록된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：돌봄 순위는 회복과 신뢰를 요구하지만, 관전 순위에는 극적인 연출만 기록된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La clasificación de cuidados exige recuperación y confianza, pero la del espectáculo solo registra el efecto dramático.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La clasificación de cuidados exige recuperación y confianza, pero la del espectáculo solo registra el efecto dramático."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．照护榜要求恢复与信任，观赛榜却只记戏剧效果。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：照护榜要求恢复与信任，观赛榜却只记戏剧效果。"
+        }
+      },
+      "g_bell_c06_s4": {
+        "names": {
+          "zh": "現場核對·登記櫃檯",
+          "en": "On-site Check: Registration Counter",
+          "ja": "現場確認：登録カウンター",
+          "ko": "현장 확인: 등록 창구",
+          "es": "Comprobación presencial: Mostrador de registro"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．兩個組獨立找到真門，複核路線通過。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：兩個組獨立找到真門，複核路線通過。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Both groups find the real door independently, and the checked route is approved.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Both groups find the real door independently, and the checked route is approved."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．両班が別々に本物の扉を見つけ、再確認した経路が承認された。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：両班が別々に本物の扉を見つけ、再確認した経路が承認された。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．두 조가 독립적으로 진짜 문을 찾아내고 검증한 경로가 통과된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：두 조가 독립적으로 진짜 문을 찾아내고 검증한 경로가 통과된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Ambos grupos encuentran por su cuenta la puerta verdadera y se aprueba la ruta verificada.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Ambos grupos encuentran por su cuenta la puerta verdadera y se aprueba la ruta verificada."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．两个组独立找到真门，复核路线通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：两个组独立找到真门，复核路线通过。"
+        }
+      },
+      "g_bell_c06_s1": {
+        "names": {
+          "zh": "現場核對·浮橋圖書塔",
+          "en": "On-site Check: Floating-Bridge Library Tower",
+          "ja": "現場確認：浮橋の図書塔",
+          "ko": "현장 확인: 부유교 도서탑",
+          "es": "Comprobación presencial: Torre de la biblioteca del puente flotante"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．觀眾仍可投人氣，資格賽只採用可查的實修指標。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：觀眾仍可投人氣，資格賽只採用可查的實修指標。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．観客の人気投票は続けられるが、予選では確認できる実習指標だけを使う。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：観客の人気投票は続けられるが、予選では確認できる実習指標だけを使う。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．관객은 계속 인기 투표를 할 수 있지만, 예선에는 검증 가능한 실습 지표만 적용된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：관객은 계속 인기 투표를 할 수 있지만, 예선에는 검증 가능한 실습 지표만 적용된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：观众仍可投人气，资格赛只采用可查的实修指标。"
+        }
+      },
+      "g_bell_c07_s3": {
+        "names": {
+          "zh": "現場核對·獨立露臺",
+          "en": "On-site Check: Private Terrace",
+          "ja": "現場確認：独立したテラス",
+          "ko": "현장 확인: 독립 테라스",
+          "es": "Comprobación presencial: Terraza independiente"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．禮儀考核只評團隊互相介紹與接待，舞伴空欄也可通過。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：禮儀考核只評團隊互相介紹與接待，舞伴空欄也可通過。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The etiquette assessment scores only the team's introductions and hospitality; leaving the dance-partner field blank is still a pass.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The etiquette assessment scores only the team's introductions and hospitality; leaving the dance-partner field blank is still a pass."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．礼儀作法の試験で評価されるのはチームの紹介と接待だけ。ダンスの相手の欄が空白でも合格できる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：礼儀作法の試験で評価されるのはチームの紹介と接待だけ。ダンスの相手の欄が空白でも合格できる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．예절 평가는 팀의 상호 소개와 접객만 평가하므로 춤 상대 칸이 비어 있어도 통과할 수 있다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：예절 평가는 팀의 상호 소개와 접객만 평가하므로 춤 상대 칸이 비어 있어도 통과할 수 있다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La evaluación de etiqueta solo puntúa las presentaciones y la acogida del equipo; se puede aprobar dejando en blanco el campo de pareja de baile.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La evaluación de etiqueta solo puntúa las presentaciones y la acogida del equipo; se puede aprobar dejando en blanco el campo de pareja de baile."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：礼仪考核只评团队互相介绍与接待，舞伴空栏也可通过。"
+        }
+      },
+      "g_bell_c07_s1": {
+        "names": {
+          "zh": "現場核對·暖燈露臺",
+          "en": "On-site Check: Warm-Lit Terrace",
+          "ja": "現場確認：暖かな灯りのテラス",
+          "ko": "현장 확인: 따뜻한 불빛의 테라스",
+          "es": "Comprobación presencial: Terraza de luz cálida"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．暖燈露臺是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：暖燈露臺是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place on the Warm-Lit Terrace.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place on the Warm-Lit Terrace."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は暖かな灯りのテラスだ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は暖かな灯りのテラスだ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 따뜻한 불빛의 테라스다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 따뜻한 불빛의 테라스다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en la terraza de luz cálida.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en la terraza de luz cálida."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．暖灯露台是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：暖灯露台是当前会面的地点。"
+        }
+      },
+      "g_bell_c08_s3": {
+        "names": {
+          "zh": "現場核對·旁聽席出口",
+          "en": "On-site Check: Exit from the Observers' Gallery",
+          "ja": "現場確認：傍聴席の出口",
+          "ko": "현장 확인: 방청석 출구",
+          "es": "Comprobación presencial: Salida de la galería del público"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．見證與原件經校方獨立核實，指控撤銷。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：見證與原件經校方獨立核實，指控撤銷。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The academy independently verifies the witnesses and originals, and the accusation is withdrawn.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The academy independently verifies the witnesses and originals, and the accusation is withdrawn."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．学院が立会人と原本を独立して確認し、告発は取り下げられた。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：学院が立会人と原本を独立して確認し、告発は取り下げられた。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．학원이 증인과 원본을 독립적으로 검증한 뒤 혐의가 철회된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：학원이 증인과 원본을 독립적으로 검증한 뒤 혐의가 철회된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La academia verifica de forma independiente los testimonios y los originales, y se retira la acusación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La academia verifica de forma independiente los testimonios y los originales, y se retira la acusación."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．见证与原件经校方独立核实，指控撤销。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：见证与原件经校方独立核实，指控撤销。"
+        }
+      },
+      "g_bell_c08_s1": {
+        "names": {
+          "zh": "現場核對·公開聽證室",
+          "en": "On-site Check: Public Hearing Room",
+          "ja": "現場確認：公開審理室",
+          "ko": "현장 확인: 공개 심리실",
+          "es": "Comprobación presencial: Sala de audiencia pública"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．扣分規則被暫存質疑，傷者隱私進入密封檔案。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：扣分規則被暫存質疑，傷者隱私進入密封檔案。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The deduction rule is formally questioned pending review; the injured person's private information goes into a sealed file.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The deduction rule is formally questioned pending review; the injured person's private information goes into a sealed file."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．減点規則への異議が審査待ちとして記録され、負傷者の個人情報は封印された資料に収められる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：減点規則への異議が審査待ちとして記録され、負傷者の個人情報は封印された資料に収められる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．감점 규정에 대한 의문이 심사 대기로 기록되고, 부상자의 사생활 정보는 봉인된 기록에 들어간다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：감점 규정에 대한 의문이 심사 대기로 기록되고, 부상자의 사생활 정보는 봉인된 기록에 들어간다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La norma de deducción queda cuestionada a la espera de revisión; la información privada del herido pasa a un expediente sellado.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La norma de deducción queda cuestionada a la espera de revisión; la información privada del herido pasa a un expediente sellado."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．扣分规则被暂存质疑，伤者隐私进入密封档案。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：扣分规则被暂存质疑，伤者隐私进入密封档案。"
+        }
+      },
+      "g_bell_c09_s4": {
+        "names": {
+          "zh": "現場核對·星池柳岸",
+          "en": "On-site Check: Willow Shore of the Star Pool",
+          "ja": "現場確認：星池の柳岸",
+          "ko": "현장 확인: 별못 버들 기슭",
+          "es": "Comprobación presencial: Orilla de sauces del estanque estelar"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．三人均已能獨立退出搭檔協議，比賽名額互不綁定。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：三人均已能獨立退出搭檔協議，比賽名額互不綁定。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．All three can now leave the partnership agreements independently, and their competition places are not tied to one another.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：All three can now leave the partnership agreements independently, and their competition places are not tied to one another."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．三人とも自分の意思で相棒の協定から離れられるようになり、競技枠も互いに結びつけられてはいない。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：三人とも自分の意思で相棒の協定から離れられるようになり、競技枠も互いに結びつけられてはいない。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．세 사람 모두 독립적으로 파트너 협약에서 탈퇴할 수 있으며 출전 자리도 서로 묶여 있지 않다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：세 사람 모두 독립적으로 파트너 협약에서 탈퇴할 수 있으며 출전 자리도 서로 묶여 있지 않다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Los tres pueden retirarse de los acuerdos por su propia voluntad y sus plazas en la competición no están vinculadas entre sí.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Los tres pueden retirarse de los acuerdos por su propia voluntad y sus plazas en la competición no están vinculadas entre sí."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．三人均已能独立退出搭档协议，比赛名额互不绑定。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：三人均已能独立退出搭档协议，比赛名额互不绑定。"
+        }
+      },
+      "g_bell_c09_s1": {
+        "names": {
+          "zh": "現場核對·野外實習橋",
+          "en": "On-site Check: Fieldwork Bridge",
+          "ja": "現場確認：野外実習の橋",
+          "ko": "현장 확인: 야외 실습 다리",
+          "es": "Comprobación presencial: Puente de prácticas de campo"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．舊誓離開選手控制台，委員會公開受理。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：舊誓離開選手控制台，委員會公開受理。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The old oath is removed from the contestants' console and formally accepted for public review by the committee.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The old oath is removed from the contestants' console and formally accepted for public review by the committee."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．古い誓約は選手の制御台から外され、委員会が公開で正式に受理した。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：古い誓約は選手の制御台から外され、委員会が公開で正式に受理した。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．옛 서약은 선수 제어대에서 분리되고 위원회가 공개적으로 정식 접수한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：옛 서약은 선수 제어대에서 분리되고 위원회가 공개적으로 정식 접수한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El antiguo juramento se retira de la consola de los participantes y el comité lo admite formalmente a revisión pública.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El antiguo juramento se retira de la consola de los participantes y el comité lo admite formalmente a revisión pública."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．旧誓离开选手控制台，委员会公开受理。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：旧誓离开选手控制台，委员会公开受理。"
+        }
+      },
+      "g_bell_c10_s3": {
+        "names": {
+          "zh": "現場核對·往屆紀念廊",
+          "en": "On-site Check: Gallery of Past Competitions",
+          "ja": "現場確認：歴代の記念回廊",
+          "ko": "현장 확인: 역대 기념 회랑",
+          "es": "Comprobación presencial: Galería conmemorativa de ediciones anteriores"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．往屆紀念廊是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：往屆紀念廊是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place in the Gallery of Past Competitions.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place in the Gallery of Past Competitions."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は歴代の記念回廊だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は歴代の記念回廊だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 역대 기념 회랑이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 역대 기념 회랑이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en la galería conmemorativa de ediciones anteriores.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en la galería conmemorativa de ediciones anteriores."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．往届纪念廊是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：往届纪念廊是当前会面的地点。"
+        }
+      },
+      "g_bell_c10_s1": {
+        "names": {
+          "zh": "現場核對·瑟琳的籌備間",
+          "en": "On-site Check: Céline's Preparation Room",
+          "ja": "現場確認：セリーヌの準備室",
+          "ko": "현장 확인: 셀린의 준비실",
+          "es": "Comprobación presencial: Sala de preparación de Céline"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．賽場公告撤銷指控，公開更正與密封原件分開。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：賽場公告撤銷指控，公開更正與密封原件分開。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The competition notice withdraws the accusation; the public correction is kept separate from the sealed originals.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The competition notice withdraws the accusation; the public correction is kept separate from the sealed originals."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．競技場の公告で告発が取り下げられ、公開の訂正と封印された原本は分けて保管される。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：競技場の公告で告発が取り下げられ、公開の訂正と封印された原本は分けて保管される。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．경기장 공고에서 혐의가 철회되고 공개 정정문과 봉인된 원본은 분리된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：경기장 공고에서 혐의가 철회되고 공개 정정문과 봉인된 원본은 분리된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El anuncio de la competición retira la acusación; la rectificación pública se mantiene separada de los originales sellados.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El anuncio de la competición retira la acusación; la rectificación pública se mantiene separada de los originales sellados."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．赛场公告撤销指控，公开更正与密封原件分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：赛场公告撤销指控，公开更正与密封原件分开。"
+        }
+      },
+      "g_bell_c11_s4": {
+        "names": {
+          "zh": "現場核對·候場間",
+          "en": "On-site Check: Waiting Room",
+          "ja": "現場確認：出番を待つ控室",
+          "ko": "현장 확인: 출전 대기실",
+          "es": "Comprobación presencial: Sala de espera"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．瑟琳領到速度項第一，你的隊憑防護得分進入總評。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：瑟琳領到速度項第一，你的隊憑防護得分進入總評。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Céline takes first place in speed; your team advances to the overall assessment through its protection score.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Céline takes first place in speed; your team advances to the overall assessment through its protection score."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．セリーヌが速度種目で一位を取り、あなたの班は防護点で総合評価へ進んだ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：セリーヌが速度種目で一位を取り、あなたの班は防護点で総合評価へ進んだ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．셀린이 속도 종목에서 일위를 차지하고, 당신의 조는 방호 점수로 종합 평가에 진출한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：셀린이 속도 종목에서 일위를 차지하고, 당신의 조는 방호 점수로 종합 평가에 진출한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Céline gana la prueba de velocidad y tu equipo pasa a la evaluación general gracias a su puntuación defensiva.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Céline gana la prueba de velocidad y tu equipo pasa a la evaluación general gracias a su puntuación defensiva."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．瑟琳领到速度项第一，你的队凭防护得分进入总评。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：瑟琳领到速度项第一，你的队凭防护得分进入总评。"
+        }
+      },
+      "g_bell_c11_s1": {
+        "names": {
+          "zh": "現場核對·銀沙競技場",
+          "en": "On-site Check: Silver Sand Arena",
+          "ja": "現場確認：銀砂の競技場",
+          "ko": "현장 확인: 은모래 경기장",
+          "es": "Comprobación presencial: Estadio de Arena Plateada"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．觀眾仍可投人氣，資格賽只採用可查的實修指標。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：觀眾仍可投人氣，資格賽只採用可查的實修指標。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．観客の人気投票は続けられるが、予選では確認できる実習指標だけを使う。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：観客の人気投票は続けられるが、予選では確認できる実習指標だけを使う。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．관객은 계속 인기 투표를 할 수 있지만, 예선에는 검증 가능한 실습 지표만 적용된다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：관객은 계속 인기 투표를 할 수 있지만, 예선에는 검증 가능한 실습 지표만 적용된다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．观众仍可投人气，资格赛只采用可查的实修指标。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：观众仍可投人气，资格赛只采用可查的实修指标。"
+        }
+      },
+      "g_bell_c12_s3": {
+        "names": {
+          "zh": "現場核對·星門值守臺",
+          "en": "On-site Check: Star Gate Duty Station",
+          "ja": "現場確認：星門の当直台",
+          "ko": "현장 확인: 별문 당직대",
+          "es": "Comprobación presencial: Puesto de guardia de la puerta estelar"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．兩隊報告一致，疏散點完成全部編號核驗。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：兩隊報告一致，疏散點完成全部編號核驗。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The two teams' reports agree, and every number is checked at the evacuation point.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The two teams' reports agree, and every number is checked at the evacuation point."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．両チームの報告は一致し、避難所で全員分の番号確認が終わった。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：両チームの報告は一致し、避難所で全員分の番号確認が終わった。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．두 팀의 보고가 일치하고 대피 지점에서 모든 번호 확인을 마친다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：두 팀의 보고가 일치하고 대피 지점에서 모든 번호 확인을 마친다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Los informes de ambos equipos coinciden y se comprueban todos los números en el punto de evacuación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Los informes de ambos equipos coinciden y se comprueban todos los números en el punto de evacuación."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．两队报告一致，疏散点完成全部编号核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：两队报告一致，疏散点完成全部编号核验。"
+        }
+      },
+      "g_bell_c12_s1": {
+        "names": {
+          "zh": "現場核對·賽場外環",
+          "en": "On-site Check: Outer Ring of the Arena",
+          "ja": "現場確認：競技場の外周",
+          "ko": "현장 확인: 경기장 외곽",
+          "es": "Comprobación presencial: Anillo exterior del estadio"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．資格分與耗損表一起提交，隊友保留決賽恢復時間。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：資格分與耗損表一起提交，隊友保留決賽恢復時間。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Qualifying points are submitted with the exhaustion report, preserving recovery time for your teammates before the final.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Qualifying points are submitted with the exhaustion report, preserving recovery time for your teammates before the final."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．資格点は消耗表と一緒に提出され、隊員たちには決勝に向けた回復時間が残される。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：資格点は消耗表と一緒に提出され、隊員たちには決勝に向けた回復時間が残される。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．자격 점수를 소모표와 함께 제출해 팀원들의 결승 회복 시간을 보장한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：자격 점수를 소모표와 함께 제출해 팀원들의 결승 회복 시간을 보장한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Los puntos de clasificación se presentan junto al informe de desgaste y se reserva tiempo de recuperación para la final.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Los puntos de clasificación se presentan junto al informe de desgaste y se reserva tiempo de recuperación para la final."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．资格分与耗损表一起提交，队友保留决赛恢复时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：资格分与耗损表一起提交，队友保留决赛恢复时间。"
+        }
+      },
+      "g_bell_c13_s3": {
+        "names": {
+          "zh": "現場核對·星池觀測樓",
+          "en": "On-site Check: Star Pool Observatory",
+          "ja": "現場確認：星池の観測楼",
+          "ko": "현장 확인: 별못 관측루",
+          "es": "Comprobación presencial: Observatorio del estanque estelar"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．星門停止讀取臨時照護印形，備用引導正常。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：星門停止讀取臨時照護印形，備用引導正常。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The star gate stops reading the temporary care marks, and the backup guidance operates normally.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The star gate stops reading the temporary care marks, and the backup guidance operates normally."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．星門は仮の照護印を読み取るのをやめ、予備の誘導も正常に作動している。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：星門は仮の照護印を読み取るのをやめ、予備の誘導も正常に作動している。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．별문이 임시 돌봄 표식의 판독을 멈추고 예비 유도는 정상 작동한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：별문이 임시 돌봄 표식의 판독을 멈추고 예비 유도는 정상 작동한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La puerta estelar deja de leer las marcas de cuidados provisionales y la guía de reserva funciona con normalidad.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La puerta estelar deja de leer las marcas de cuidados provisionales y la guía de reserva funciona con normalidad."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．星门停止读取临时照护印形，备用引导正常。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：星门停止读取临时照护印形，备用引导正常。"
+        }
+      },
+      "g_bell_c13_s1": {
+        "names": {
+          "zh": "現場核對·備用通廊",
+          "en": "On-site Check: Backup Corridor",
+          "ja": "現場確認：予備通廊",
+          "ko": "현장 확인: 예비 통로",
+          "es": "Comprobación presencial: Pasillo de reserva"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．現場名單及時交給外院，你接收隔離審籤。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：現場名單及時交給外院，你接收隔離審籤。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The onsite roster reaches the outer infirmary in time, while you receive the isolation authorization for review.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The onsite roster reaches the outer infirmary in time, while you receive the isolation authorization for review."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．現場の名簿が外院に間に合い、あなたは隔離の審査書類を受け取る。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：現場の名簿が外院に間に合い、あなたは隔離の審査書類を受け取る。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현장 명단이 외부 진료원에 제때 전달되고 당신은 격리 심사 서류를 접수한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현장 명단이 외부 진료원에 제때 전달되고 당신은 격리 심사 서류를 접수한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La lista llega a tiempo a la enfermería exterior y tú recibes la autorización de aislamiento para su revisión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La lista llega a tiempo a la enfermería exterior y tú recibes la autorización de aislamiento para su revisión."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．现场名单及时交给外院，你接收隔离审签。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：现场名单及时交给外院，你接收隔离审签。"
+        }
+      },
+      "g_bell_c14_s3": {
+        "names": {
+          "zh": "現場核對·靈界第一渡村",
+          "en": "On-site Check: First Ferry Village in the Spirit World",
+          "ja": "現場確認：霊界の第一渡し村",
+          "ko": "현장 확인: 영계 제일 나루 마을",
+          "es": "Comprobación presencial: Primer pueblo del transbordador del mundo espiritual"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．靈界第一渡村是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：靈界第一渡村是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place in the First Ferry Village in the Spirit World.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place in the First Ferry Village in the Spirit World."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は霊界の第一渡し村だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は霊界の第一渡し村だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 영계 제일 나루 마을이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 영계 제일 나루 마을이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en el primer pueblo del transbordador del mundo espiritual.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en el primer pueblo del transbordador del mundo espiritual."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．灵界第一渡村是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：灵界第一渡村是当前会面的地点。"
+        }
+      },
+      "g_bell_c14_s1": {
+        "names": {
+          "zh": "現場核對·星池背面",
+          "en": "On-site Check: Far Side of the Star Pool",
+          "ja": "現場確認：星池の向こう側",
+          "ko": "현장 확인: 별못 뒤편",
+          "es": "Comprobación presencial: Cara opuesta del estanque estelar"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．布蘭等人的停手權寫入新制度，參與者取得實際工時記錄。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：布蘭等人的停手權寫入新制度，參與者取得實際工時記錄。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Bran and the others' right to stop is written into the new system, and participants receive records of their actual work hours.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Bran and the others' right to stop is written into the new system, and participants receive records of their actual work hours."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．ブランたちの中止権が新制度に明記され、参加者には実際に働いた時間の記録が渡された。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：ブランたちの中止権が新制度に明記され、参加者には実際に働いた時間の記録が渡された。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．브란 등의 중단권이 새 제도에 명시되고 참여자들은 실제 작업 시간 기록을 받는다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：브란 등의 중단권이 새 제도에 명시되고 참여자들은 실제 작업 시간 기록을 받는다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El derecho de Bran y los demás a parar se incorpora al nuevo sistema y los participantes reciben el registro de sus horas reales de trabajo.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El derecho de Bran y los demás a parar se incorpora al nuevo sistema y los participantes reciben el registro de sus horas reales de trabajo."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．布兰等人的停手权写入新制度，参与者取得实际工时记录。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：布兰等人的停手权写入新制度，参与者取得实际工时记录。"
+        }
+      },
+      "g_bell_c15_s3": {
+        "names": {
+          "zh": "現場核對·雙界鍾架",
+          "en": "On-site Check: Bell Frame of the Two Worlds",
+          "ja": "現場確認：両界の鐘架",
+          "ko": "현장 확인: 양계 종틀",
+          "es": "Comprobación presencial: Armazón de la campana de ambos mundos"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．雙界鍾架是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：雙界鍾架是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place at the Bell Frame of the Two Worlds.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place at the Bell Frame of the Two Worlds."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は両界の鐘架だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は両界の鐘架だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 양계 종틀이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 양계 종틀이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en el armazón de la campana de ambos mundos.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en el armazón de la campana de ambos mundos."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．双界钟架是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：双界钟架是当前会面的地点。"
+        }
+      },
+      "g_bell_c15_s1": {
+        "names": {
+          "zh": "現場核對·學院返照庭",
+          "en": "On-site Check: Academy Afterglow Court",
+          "ja": "現場確認：学院の返照庭",
+          "ko": "현장 확인: 학원 반사광 뜰",
+          "es": "Comprobación presencial: Patio del Reflejo de la academia"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．學院開放臨時客房，奈芙負責本界同意與登記。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：學院開放臨時客房，奈芙負責本界同意與登記。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The academy opens temporary guest rooms; Neve handles consent and registration in her own world.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The academy opens temporary guest rooms; Neve handles consent and registration in her own world."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．学院は臨時の客室を開放し、ネーヴは自分の世界での同意と登録を担当する。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：学院は臨時の客室を開放し、ネーヴは自分の世界での同意と登録を担当する。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．학원은 임시 객실을 개방하고 네브는 자기 세계의 동의와 등록을 담당한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：학원은 임시 객실을 개방하고 네브는 자기 세계의 동의와 등록을 담당한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La academia abre habitaciones provisionales y Neve gestiona el consentimiento y el registro en su propio mundo.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La academia abre habitaciones provisionales y Neve gestiona el consentimiento y el registro en su propio mundo."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．学院开放临时客房，奈芙负责本界同意与登记。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：学院开放临时客房，奈芙负责本界同意与登记。"
+        }
+      },
+      "g_bell_c16_s3": {
+        "names": {
+          "zh": "現場核對·星鈴交界塔",
+          "en": "On-site Check: Star Bell Boundary Tower",
+          "ja": "現場確認：星鈴の境界塔",
+          "ko": "현장 확인: 별방울 경계탑",
+          "es": "Comprobación presencial: Torre fronteriza de Campana Estelar"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．星鈴交界塔是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：星鈴交界塔是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place at the Star Bell Boundary Tower.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place at the Star Bell Boundary Tower."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は星鈴の境界塔だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は星鈴の境界塔だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 별방울 경계탑이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 별방울 경계탑이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en la torre fronteriza de Campana Estelar.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en la torre fronteriza de Campana Estelar."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．星铃交界塔是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：星铃交界塔是当前会面的地点。"
+        }
+      },
+      "g_bell_c16_s1": {
+        "names": {
+          "zh": "現場核對·靈界潮岸",
+          "en": "On-site Check: Spirit-World Tidal Shore",
+          "ja": "現場確認：霊界の潮岸",
+          "ko": "현장 확인: 영계 조수 해안",
+          "es": "Comprobación presencial: Orilla de mareas del mundo espiritual"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．實際解鎖的技能進入主站，瑟琳與奈芙接替過載者。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：實際解鎖的技能進入主站，瑟琳與奈芙接替過載者。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Only skills actually unlocked are used at the main stations. Céline and Neve relieve anyone overloaded.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Only skills actually unlocked are used at the main stations. Céline and Neve relieve anyone overloaded."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．実際に解放された技能を主担当に使い、セリーヌとネーヴが過負荷の者を交代させる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：実際に解放された技能を主担当に使い、セリーヌとネーヴが過負荷の者を交代させる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．실제로 해금된 기술이 주 거점에 쓰이고 셀린과 네브가 과부하 인원을 교대한다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：실제로 해금된 기술이 주 거점에 쓰이고 셀린과 네브가 과부하 인원을 교대한다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Se usan en los puestos principales las habilidades realmente desbloqueadas; Céline y Neve relevan a quien se sobrecargue.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Se usan en los puestos principales las habilidades realmente desbloqueadas; Céline y Neve relevan a quien se sobrecargue."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．实际解锁的技能进入主站，瑟琳与奈芙接替过载者。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：实际解锁的技能进入主站，瑟琳与奈芙接替过载者。"
+        }
+      },
+      "g_bell_c17_s3": {
+        "names": {
+          "zh": "現場核對·獎後庭院",
+          "en": "On-site Check: Courtyard After the Awards",
+          "ja": "現場確認：授賞後の庭",
+          "ko": "현장 확인: 수상 후 정원",
+          "es": "Comprobación presencial: Patio después de los premios"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．獎後庭院是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：獎後庭院是當前會面的地點。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The current meeting takes place in the Courtyard After the Awards.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The current meeting takes place in the Courtyard After the Awards."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．今回の面会場所は授賞後の庭だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：今回の面会場所は授賞後の庭だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．현재 만나는 장소는 수상 후 정원이다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：현재 만나는 장소는 수상 후 정원이다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．El encuentro actual tiene lugar en el patio después de los premios.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：El encuentro actual tiene lugar en el patio después de los premios."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．奖后庭院是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：奖后庭院是当前会面的地点。"
+        }
+      },
+      "g_bell_c17_s1": {
+        "names": {
+          "zh": "現場核對·拱頂授勳臺",
+          "en": "On-site Check: Vaulted Award Dais",
+          "ja": "現場確認：ドーム下の授章台",
+          "ko": "현장 확인: 아치 천장 수훈대",
+          "es": "Comprobación presencial: Estrado de condecoraciones bajo la bóveda"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．雙界各保留一把管理鑰匙，開放與暫停都要兩岸複核。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：雙界各保留一把管理鑰匙，開放與暫停都要兩岸複核。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．Each realm keeps a management key. Both shores must review both opening and suspension.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：Each realm keeps a management key. Both shores must review both opening and suspension."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．両界は管理の鍵を1つずつ持ち、開放にも停止にも両岸の再確認が必要だ。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：両界は管理の鍵を1つずつ持ち、開放にも停止にも両岸の再確認が必要だ。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．두 세계가 관리 열쇠를 하나씩 보유하고 개방과 정지 모두 양안의 재검토를 거친다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：두 세계가 관리 열쇠를 하나씩 보유하고 개방과 정지 모두 양안의 재검토를 거친다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Cada mundo conserva una llave de gestión; ambas orillas revisan tanto la apertura como la suspensión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Cada mundo conserva una llave de gestión; ambas orillas revisan tanto la apertura como la suspensión."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．双界各保留一把管理钥匙，开放与暂停都要两岸复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：双界各保留一把管理钥匙，开放与暂停都要两岸复核。"
+        }
+      },
+      "g_bell_c18_s3": {
+        "names": {
+          "zh": "現場核對·學院門前",
+          "en": "On-site Check: Academy Entrance",
+          "ja": "現場確認：学院の門前",
+          "ko": "현장 확인: 학원 정문 앞",
+          "es": "Comprobación presencial: Entrada de la academia"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．你拿到通知書、課程鑰和留有休息日的日曆。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：你拿到通知書、課程鑰和留有休息日的日曆。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．You receive the notice, a course key, and a calendar with rest days left open.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：You receive the notice, a course key, and a calendar with rest days left open."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．通知書、授業の鍵、休みの日を残したカレンダーを受け取る。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：通知書、授業の鍵、休みの日を残したカレンダーを受け取る。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．통지서와 수업 열쇠, 휴일이 남은 달력을 받는다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：통지서와 수업 열쇠, 휴일이 남은 달력을 받는다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．Recibes la notificación, la llave del curso y un calendario que reserva días de descanso.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：Recibes la notificación, la llave del curso y un calendario que reserva días de descanso."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．你拿到通知书、课程钥和留有休息日的日历。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：你拿到通知书、课程钥和留有休息日的日历。"
+        }
+      },
+      "g_bell_c18_s1": {
+        "names": {
+          "zh": "現場核對·清晨訓練場",
+          "en": "On-site Check: Training Ground at Dawn",
+          "ja": "現場確認：早朝の訓練場",
+          "ko": "현장 확인: 이른 아침 훈련장",
+          "es": "Comprobación presencial: Campo de entrenamiento al amanecer"
+        },
+        "specs": {
+          "zh": {
+            "question": "哪一項有當前現場已展示的訊息支持？",
+            "options": "1．學院公佈輪值，三位同伴可自願參與。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+            "answer": "1：學院公佈輪值，三位同伴可自願參與。"
+          },
+          "en": {
+            "question": "Which statement is supported by information already shown at the current scene?",
+            "options": "1．The academy publishes the duty rotation. The 3 companions may participate voluntarily.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+            "answer": "1：The academy publishes the duty rotation. The 3 companions may participate voluntarily."
+          },
+          "ja": {
+            "question": "今の場面ですでに示された情報に裏づけられるのはどれですか？",
+            "options": "1．学院は当番表を公表し、3人の仲間は自発的に参加できる。\n2．調査待ちの問題はすべて解決済みで、これ以上の確認は必要ない。\n3．本章の全員が、あなたの今後のあらゆる取り決めにすでに同意している。",
+            "answer": "1：学院は当番表を公表し、3人の仲間は自発的に参加できる。"
+          },
+          "ko": {
+            "question": "현재 장면에서 이미 제시된 정보로 뒷받침되는 항목은 무엇입니까?",
+            "options": "1．학원이 순번 근무를 공개하고 세 동료는 자발적으로 참여할 수 있다.\n2．조사할 모든 문제가 이미 해결되어 더 확인할 필요가 없다.\n3．이번 장의 모든 인물이 당신의 어떤 후속 계획에도 이미 동의했다.",
+            "answer": "1：학원이 순번 근무를 공개하고 세 동료는 자발적으로 참여할 수 있다."
+          },
+          "es": {
+            "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+            "options": "1．La academia publica los turnos; los tres compañeros pueden participar voluntariamente.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+            "answer": "1：La academia publica los turnos; los tres compañeros pueden participar voluntariamente."
+          }
+        },
+        "canonical": {
+          "question": "哪一项有当前现场已展示的信息支持？",
+          "options": "1．学院公布轮值，三位同伴可自愿参与。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+          "answer": "1：学院公布轮值，三位同伴可自愿参与。"
+        }
+      }
+    },
+    "runtime": {
+      "邀约暂缓。你可以改选慢慢了解、独行，或重新说明想联系谁。": {
+        "en": "The invitation is on hold. You can choose to get to know someone gradually, walk alone, or explain again whom you want to contact.",
+        "ja": "誘いは保留です。ゆっくり知り合うか、独りで進むか、連絡したい相手を改めて示せます。",
+        "ko": "초대는 유보되었습니다. 천천히 알아가기나 홀로 가기를 고르거나 연락하고 싶은 상대를 다시 설명할 수 있습니다.",
+        "es": "La invitación queda aplazada. Puedes elegir conoceros despacio, ir sola o volver a indicar a quién quieres contactar.",
+        "zh": "邀約暫緩。你可以改選慢慢了解、獨行，或重新說明想聯繫誰。"
+      },
+      "请说清希望联系谁、暂缓，或独行；尚未表达的选择保持空白。": {
+        "en": "Please clearly say whom you want to contact, whether to wait, or whether to walk alone. Choices not yet expressed remain blank.",
+        "ja": "連絡したい相手、保留、独りの道のいずれかを明確に伝えてください。まだ表明していない選択は空白のままです。",
+        "ko": "연락할 상대, 유보 또는 홀로 가기를 명확히 말해 주세요. 표현하지 않은 선택은 빈칸으로 남습니다.",
+        "es": "Indica claramente a quién quieres contactar, si prefieres esperar o si eliges ir sola. Las opciones no expresadas siguen en blanco.",
+        "zh": "請說清希望聯繫誰、暫緩，或獨行；尚未表達的選擇保持空白。"
+      },
+      "布兰用人形赴约，带来一把他自己留下的工作钥匙。他想约下周休息日见面，等你选地点。": {
+        "en": "Bran comes to the meeting in human form, bringing a work key he kept for himself. He wants to meet on next week’s day off and waits for you to choose the place.",
+        "ja": "ブランは人型で会いに来て、自分のために残した仕事用の鍵を持参する。来週の休みに会いたいと、あなたが場所を選ぶのを待つ。",
+        "ko": "브란이 인간형으로 약속에 나와 자신이 간직한 업무 열쇠를 가져온다. 다음 주 쉬는 날 만나고 싶다며 당신이 장소를 고르길 기다린다.",
+        "es": "Bran acude en forma humana con una llave de trabajo que guardó para sí. Quiere verte el día libre de la próxima semana y espera que elijas el lugar."
+      },
+      "洛恩用人形在月台等你。他把两张票放在桌上，问你想坐下一班，还是坐在这儿多聊十分钟。": {
+        "en": "Lorne waits on the platform in human form. He lays 2 tickets on the table and asks whether you want the next departure or to sit here and talk for 10 more minutes.",
+        "ja": "ローンは人型でホームに待つ。切符を2枚机に置き、次の便に乗るか、ここでもう10分話すかと尋ねる。",
+        "ko": "로른이 인간형으로 승강장에서 기다린다. 표 두 장을 탁자에 놓고 다음 차를 탈지 여기서 10분 더 이야기할지 묻는다.",
+        "es": "Lorne espera en el andén en forma humana. Deja dos billetes en la mesa y pregunta si quieres el próximo transporte o hablar aquí diez minutos más."
+      },
+      "莱昂用人形站在空看台下。他摘下队长徽章，问你这一回想跟他并肩走到哪里。": {
+        "en": "Leon stands in human form beneath the empty stands. He removes his captain’s badge and asks where you want to walk beside him this time.",
+        "ja": "レオンは人型で空の観客席の下に立つ。隊長の徽章を外し、今度はどこまで並んで歩きたいかと尋ねる。",
+        "ko": "레온이 인간형으로 빈 관중석 아래 선다. 주장 배지를 떼고 이번에는 나란히 어디까지 걷고 싶은지 묻는다.",
+        "es": "Leon espera en forma humana bajo las gradas vacías. Se quita la insignia de capitán y pregunta adónde quieres caminar a su lado esta vez."
+      },
+      "你们把邀约延到赛季之后，各自完成见习和比赛，保留可再次见面的联系方式。": {
+        "en": "You postpone the invitation until after the season, each completing your placement and competition while keeping contact details for a future meeting.",
+        "ja": "誘いをシーズン後に延ばし、それぞれ見習いと試合を終え、再会できる連絡先を残す。",
+        "ko": "초대를 시즌 뒤로 미루고 각자 견습과 경기를 마치며 다시 만날 연락처를 남긴다.",
+        "es": "Aplazáis la cita hasta después de la temporada, completáis vuestras prácticas y pruebas y conserváis el contacto para volver a veros."
+      },
+      "你把守护奖章别上工作服，带第一堂课的新生去重新认识认养大厅最底层的灯。": {
+        "en": "You pin the guardian medal to your work clothes and take your first class of new students to rediscover the lights on the care-placement hall’s lowest level.",
+        "ja": "守護章を作業着に留め、最初の授業の新入生を連れて、照護引き受けの大広間の最下層の灯を改めて知りに行く。",
+        "ko": "수호 메달을 작업복에 달고 첫 수업 신입생들을 이끌어 돌봄 배정 홀 최하층의 등을 새로 알아간다.",
+        "es": "Prendes la medalla de guardiana en tu ropa de trabajo y llevas a tu primera clase de nuevos alumnos a redescubrir las luces del nivel inferior de la sala de asignación de cuidados."
+      },
+      "你": {
+        "zh": "你"
+      },
+      "\\n本作中文。星铃学院的三位灵裔均有成年的人类心智，浪漫互动仅限成年的人形，且不处于照护权力关系中。兽形只用于非性化的诊疗、训练与守护。": {
+        "zh": "\\n本作中文。星鈴學院的三位靈裔均有成年的人類心智，浪漫互動僅限成年的人形，且不處於照護權力關係中。獸形只用於非性化的診療、訓練與守護。"
+      },
+      "唯一可发展恋爱的角色：": {
+        "zh": "唯一可發展戀愛的角色："
+      },
+      "。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。": {
+        "zh": "。其餘角色只參與工作、友情或衝突。具體關係只依已觸發的標記；拒絕不懲罰職業或救援。不輸出代碼、製作說明和畫面提示；不反覆解釋“沒有替你決定”。正文已發生的事件優先，不提前透露真相。"
+      },
+      "\\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\\n": {
+        "zh": "\\n僅此角色可用的檔案，涉及未來章節的內容只用於避免矛盾，未揭示前不可對玩家講出：\\n"
+      },
+      "现场记录已核对，可以继续。": {
+        "zh": "現場記錄已核對，可以繼續。",
+        "en": "The scene record has been checked. You may continue.",
+        "ja": "現場の記録を確認しました。続けられます。",
+        "ko": "현장 기록을 확인했습니다. 계속할 수 있습니다.",
+        "es": "El registro de la escena está comprobado. Puedes continuar."
+      },
+      "必要线索仍保留，可以继续。": {
+        "zh": "必要線索仍保留，可以繼續。",
+        "en": "Essential clues remain available. You may continue.",
+        "ja": "必要な手掛かりは残っています。続けられます。",
+        "ko": "필수 단서는 남아 있습니다. 계속할 수 있습니다.",
+        "es": "Las pistas esenciales se conservan. Puedes continuar."
+      },
+      "确认刚才点名对象的这一次交往邀约；只同意会面，不含身体接触。": {
+        "zh": "確認剛才點名對象的這一次交往邀約；只同意會面，不含身體接觸。"
+      },
+      "我明确确认刚才点名对象与具体会面安排": {
+        "zh": "我明確確認剛才點名對象與具體會面安排"
+      },
+      "我还未决定，先保持开放慢慢了解": {
+        "zh": "我還未決定，先保持開放慢慢了解"
+      },
+      "点名": {
+        "zh": "點名"
+      },
+      "，愿意与其继续交往并安排会面": {
+        "zh": "，願意與其繼續交往並安排會面"
+      },
+      "暂缓关系，保持开放，慢慢了解": {
+        "zh": "暫緩關係，保持開放，慢慢了解"
+      },
+      "独行，独立生活，结束追求": {
+        "zh": "獨行，獨立生活，結束追求"
+      },
+      "请确认玩家点名的对象；不凭好感或先前合作推定恋爱。": {
+        "zh": "請確認玩家點名的對象；不憑好感或先前合作推定戀愛。"
+      },
+      "回复了你的邀约，愿意按彼此空闲的时间见面。你愿意确认这次安排，还是先慢慢了解？身体接触仍需当时另行同意。": {
+        "zh": "回覆了你的邀約，願意按彼此空閒的時間見面。你願意確認這次安排，還是先慢慢了解？身體接觸仍需當時另行同意。",
+        "en": " has replied to your invitation and is willing to meet when you are both free. Would you like to confirm this arrangement, or take time to get to know each other first? Physical contact still requires separate consent at the time.",
+        "ja": "から誘いへの返事が届いた。互いに空いている時間に会いたいという。この予定を確認する？ それとも、まずゆっくり知り合う？ 身体接触には、その都度別の同意が必要だ。",
+        "ko": "에게서 초대에 대한 답장이 왔습니다. 서로 시간이 될 때 만날 의사가 있습니다. 이번 약속을 확정할까요, 아니면 먼저 천천히 알아갈까요? 신체 접촉은 그때 별도로 동의해야 합니다.",
+        "es": " ha respondido a tu invitación y quiere verte cuando ambos tengáis tiempo. ¿Quieres confirmar este plan o conoceros despacio primero? El contacto físico sigue requiriendo consentimiento separado en ese momento."
+      },
+      "精灵学院认养厅": {
+        "en": "Academy Care-Registration Hall",
+        "ja": "学院の照護登録ホール",
+        "ko": "학원 돌봄 등록관",
+        "es": "Salón de acogida de la academia"
+      },
+      "岩熊休养舍": {
+        "en": "Stone Bear Recovery Lodge",
+        "ja": "岩熊の療養舎",
+        "ko": "바위곰 요양사",
+        "es": "Refugio de recuperación del oso de roca"
+      },
+      "认养复核台": {
+        "en": "Care-Registration Review Desk",
+        "ja": "照護登録の審査台",
+        "ko": "돌봄 등록 재심대",
+        "es": "Mesa de revisión de acogida"
+      },
+      "休养舍清晨": {
+        "en": "Morning in the Recovery Lodge",
+        "ja": "療養舎の朝",
+        "ko": "요양사의 아침",
+        "es": "Mañana en el refugio de recuperación"
+      },
+      "岩熊照护间": {
+        "en": "Stone Bear Care Room",
+        "ja": "岩熊の照護室",
+        "ko": "바위곰 돌봄실",
+        "es": "Sala de cuidados del oso de roca"
+      },
+      "医务室": {
+        "en": "Infirmary",
+        "ja": "医務室",
+        "ko": "의무실",
+        "es": "Enfermería"
+      },
+      "空练习廊": {
+        "en": "Empty Practice Corridor",
+        "ja": "誰もいない練習回廊",
+        "ko": "빈 연습 복도",
+        "es": "Pasillo de prácticas vacío"
+      },
+      "镜面药园": {
+        "en": "Mirror Garden of Medicinal Herbs",
+        "ja": "鏡の薬草園",
+        "ko": "거울 약초원",
+        "es": "Jardín medicinal de los espejos"
+      },
+      "药园后台": {
+        "en": "Garden Backstage Area",
+        "ja": "薬草園の裏方区画",
+        "ko": "약초원 후방 구역",
+        "es": "Zona de servicio del jardín"
+      },
+      "器材分发室": {
+        "en": "Equipment Distribution Room",
+        "ja": "器材配布室",
+        "ko": "장비 배부실",
+        "es": "Sala de distribución de material"
+      },
+      "金穹试炼场": {
+        "en": "Golden Dome Trial Grounds",
+        "ja": "金穹の試練場",
+        "ko": "황금 돔 시련장",
+        "es": "Campo de pruebas de la cúpula dorada"
+      },
+      "安全通廊": {
+        "en": "Safety Corridor",
+        "ja": "安全通廊",
+        "ko": "안전 통로",
+        "es": "Pasillo de seguridad"
+      },
+      "金穹空看台": {
+        "en": "Empty Stands beneath the Golden Dome",
+        "ja": "金穹の空いた観客席",
+        "ko": "황금 돔의 빈 관람석",
+        "es": "Gradas vacías bajo la cúpula dorada"
+      },
+      "晴庭训练区": {
+        "en": "Suncourt Training Area",
+        "ja": "晴庭の訓練区画",
+        "ko": "맑은뜰 훈련 구역",
+        "es": "Zona de entrenamiento del Patio Soleado"
+      },
+      "晴庭试盾墙": {
+        "en": "Suncourt Shield-Test Wall",
+        "ja": "晴庭の盾試験壁",
+        "ko": "맑은뜰 방패 시험 벽",
+        "es": "Muro de pruebas de escudos del Patio Soleado"
+      },
+      "训练记录台": {
+        "en": "Training Records Desk",
+        "ja": "訓練記録台",
+        "ko": "훈련 기록대",
+        "es": "Mesa de registros de entrenamiento"
+      },
+      "阶梯广场": {
+        "en": "Stepped Plaza",
+        "ja": "階段広場",
+        "ko": "계단 광장",
+        "es": "Plaza escalonada"
+      },
+      "浮桥图书塔": {
+        "en": "Floating-Bridge Library Tower",
+        "ja": "浮橋の図書塔",
+        "ko": "부유교 도서탑",
+        "es": "Torre de la biblioteca del puente flotante"
+      },
+      "图书塔听潮台": {
+        "en": "Library Tower Tide-Listening Platform",
+        "ja": "図書塔の潮音台",
+        "ko": "도서탑 물결 소리 청취대",
+        "es": "Plataforma de escucha de la marea en la torre"
+      },
+      "缓冲平台": {
+        "en": "Buffer Platform",
+        "ja": "緩衝台",
+        "ko": "완충 플랫폼",
+        "es": "Plataforma de transición"
+      },
+      "登记柜台": {
+        "en": "Registration Counter",
+        "ja": "登録カウンター",
+        "ko": "등록 창구",
+        "es": "Mostrador de registro"
+      },
+      "暖灯露台": {
+        "en": "Warm-Lit Terrace",
+        "ja": "暖かな灯りのテラス",
+        "ko": "따뜻한 불빛의 테라스",
+        "es": "Terraza de luz cálida"
+      },
+      "舞厅边门": {
+        "en": "Ballroom Side Door",
+        "ja": "舞踏室の脇扉",
+        "ko": "무도회장 옆문",
+        "es": "Puerta lateral del salón de baile"
+      },
+      "独立露台": {
+        "en": "Private Terrace",
+        "ja": "独立したテラス",
+        "ko": "독립 테라스",
+        "es": "Terraza independiente"
+      },
+      "公开听证室": {
+        "en": "Public Hearing Room",
+        "ja": "公開審理室",
+        "ko": "공개 심리실",
+        "es": "Sala de audiencia pública"
+      },
+      "见证廊": {
+        "en": "Witness Corridor",
+        "ja": "立会人の回廊",
+        "ko": "증인 복도",
+        "es": "Galería de testigos"
+      },
+      "旁听席出口": {
+        "en": "Exit from the Observers' Gallery",
+        "ja": "傍聴席の出口",
+        "ko": "방청석 출구",
+        "es": "Salida de la galería del público"
+      },
+      "野外实习桥": {
+        "en": "Fieldwork Bridge",
+        "ja": "野外実習の橋",
+        "ko": "야외 실습 다리",
+        "es": "Puente de prácticas de campo"
+      },
+      "医务复核室": {
+        "en": "Medical Review Room",
+        "ja": "医療再審査室",
+        "ko": "의료 재심실",
+        "es": "Sala de revisión médica"
+      },
+      "金狮调息场": {
+        "en": "Golden Lion Breathing Grounds",
+        "ja": "金獅子の調息場",
+        "ko": "금사자 호흡 훈련장",
+        "es": "Campo de respiración del león dorado"
+      },
+      "星池柳岸": {
+        "en": "Willow Shore of the Star Pool",
+        "ja": "星池の柳岸",
+        "ko": "별못 버들 기슭",
+        "es": "Orilla de sauces del estanque estelar"
+      },
+      "瑟琳的筹备间": {
+        "en": "Céline's Preparation Room",
+        "ja": "セリーヌの準備室",
+        "ko": "셀린의 준비실",
+        "es": "Sala de preparación de Céline"
+      },
+      "夜间档案室": {
+        "en": "Archives at Night",
+        "ja": "夜の資料室",
+        "ko": "야간 자료실",
+        "es": "Archivo nocturno"
+      },
+      "往届纪念廊": {
+        "en": "Gallery of Past Competitions",
+        "ja": "歴代の記念回廊",
+        "ko": "역대 기념 회랑",
+        "es": "Galería conmemorativa de ediciones anteriores"
+      },
+      "银沙竞技场": {
+        "en": "Silver Sand Arena",
+        "ja": "銀砂の競技場",
+        "ko": "은모래 경기장",
+        "es": "Estadio de Arena Plateada"
+      },
+      "考核后的药草温房": {
+        "en": "Herbal Greenhouse after the Assessment",
+        "ja": "試験後の薬草温室",
+        "ko": "평가 뒤의 약초 온실",
+        "es": "Invernadero de hierbas tras la evaluación"
+      },
+      "计分雨廊": {
+        "en": "Rain Corridor Score Desk",
+        "ja": "採点の雨廊",
+        "ko": "채점 빗길 회랑",
+        "es": "Galería de lluvia de puntuación"
+      },
+      "候场间": {
+        "en": "Waiting Room",
+        "ja": "出番を待つ控室",
+        "ko": "출전 대기실",
+        "es": "Sala de espera"
+      },
+      "赛场外环": {
+        "en": "Outer Ring of the Arena",
+        "ja": "競技場の外周",
+        "ko": "경기장 외곽",
+        "es": "Anillo exterior del estadio"
+      },
+      "旧塔分流层": {
+        "en": "Old Tower Diversion Level",
+        "ja": "旧塔の分流階",
+        "ko": "옛 탑 분산층",
+        "es": "Planta de desvío de la torre antigua"
+      },
+      "星门值守台": {
+        "en": "Star Gate Duty Station",
+        "ja": "星門の当直台",
+        "ko": "별문 당직대",
+        "es": "Puesto de guardia de la puerta estelar"
+      },
+      "备用通廊": {
+        "en": "Backup Corridor",
+        "ja": "予備通廊",
+        "ko": "예비 통로",
+        "es": "Pasillo de reserva"
+      },
+      "隔离授权台": {
+        "en": "Isolation Authorization Desk",
+        "ja": "隔離許可台",
+        "ko": "격리 승인대",
+        "es": "Mesa de autorización del aislamiento"
+      },
+      "星池观测楼": {
+        "en": "Star Pool Observatory",
+        "ja": "星池の観測楼",
+        "ko": "별못 관측루",
+        "es": "Observatorio del estanque estelar"
+      },
+      "星池背面": {
+        "en": "Far Side of the Star Pool",
+        "ja": "星池の向こう側",
+        "ko": "별못 뒤편",
+        "es": "Cara opuesta del estanque estelar"
+      },
+      "折光石码头": {
+        "en": "Prism-Stone Dock",
+        "ja": "屈光石の船着き場",
+        "ko": "굴절석 부두",
+        "es": "Muelle de piedra refractante"
+      },
+      "灵界第一渡村": {
+        "en": "First Ferry Village in the Spirit World",
+        "ja": "霊界の第一渡し村",
+        "ko": "영계 제일 나루 마을",
+        "es": "Primer pueblo del transbordador del mundo espiritual"
+      },
+      "学院返照庭": {
+        "en": "Academy Afterglow Court",
+        "ja": "学院の返照庭",
+        "ko": "학원 반사광 뜰",
+        "es": "Patio del Reflejo de la academia"
+      },
+      "灵界回声台": {
+        "en": "Spirit-World Echo Platform",
+        "ja": "霊界の反響台",
+        "ko": "영계 메아리대",
+        "es": "Plataforma del eco espiritual"
+      },
+      "双界钟架": {
+        "en": "Bell Frame of the Two Worlds",
+        "ja": "両界の鐘架",
+        "ko": "양계 종틀",
+        "es": "Armazón de la campana de ambos mundos"
+      },
+      "灵界潮岸": {
+        "en": "Spirit-World Tidal Shore",
+        "ja": "霊界の潮岸",
+        "ko": "영계 조수 해안",
+        "es": "Orilla de mareas del mundo espiritual"
+      },
+      "星铃学院中庭": {
+        "en": "Star Bell Academy Courtyard",
+        "ja": "星鈴学院の中庭",
+        "ko": "별방울 학원 중정",
+        "es": "Patio de la Academia Campana Estelar"
+      },
+      "星铃交界塔": {
+        "en": "Star Bell Boundary Tower",
+        "ja": "星鈴の境界塔",
+        "ko": "별방울 경계탑",
+        "es": "Torre fronteriza de Campana Estelar"
+      },
+      "拱顶授勋台": {
+        "en": "Vaulted Award Dais",
+        "ja": "ドーム下の授章台",
+        "ko": "아치 천장 수훈대",
+        "es": "Estrado de condecoraciones bajo la bóveda"
+      },
+      "资助复核台": {
+        "en": "Funding Review Desk",
+        "ja": "助成再審査台",
+        "ko": "지원금 재심사대",
+        "es": "Mesa de revisión de financiación"
+      },
+      "奖后庭院": {
+        "en": "Courtyard After the Awards",
+        "ja": "授賞後の庭",
+        "ko": "수상 후 정원",
+        "es": "Patio después de los premios"
+      },
+      "清晨训练场": {
+        "en": "Training Ground at Dawn",
+        "ja": "早朝の訓練場",
+        "ko": "이른 아침 훈련장",
+        "es": "Campo de entrenamiento al amanecer"
+      },
+      "星池回廊": {
+        "en": "Star Pool Corridor",
+        "ja": "星池の回廊",
+        "ko": "별 연못 회랑",
+        "es": "Corredor del estanque estelar"
+      },
+      "学院门前": {
+        "en": "Academy Entrance",
+        "ja": "学院の門前",
+        "ko": "학원 정문 앞",
+        "es": "Entrada de la academia"
+      }
+    },
+    "endings": {
+      "en": {
+        "A": {
+          "t": {
+            "zh": "A Chapter Ends, Your Life Continues",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "A Chapter Ends, Your Life Continues",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "A Chapter Ends, Your Life Continues",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "A Chapter Ends, Your Life Continues",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "A Chapter Ends, Your Life Continues",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        }
+      },
+      "ja": {
+        "A": {
+          "t": {
+            "zh": "一章が終わっても、あなたの人生は続く",
+            "en": "一章が終わっても、あなたの人生は続く"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "一章が終わっても、あなたの人生は続く",
+            "en": "一章が終わっても、あなたの人生は続く"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "一章が終わっても、あなたの人生は続く",
+            "en": "一章が終わっても、あなたの人生は続く"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "一章が終わっても、あなたの人生は続く",
+            "en": "一章が終わっても、あなたの人生は続く"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "一章が終わっても、あなたの人生は続く",
+            "en": "一章が終わっても、あなたの人生は続く"
+          }
+        }
+      },
+      "ko": {
+        "A": {
+          "t": {
+            "zh": "한 장이 끝나도 당신의 삶은 계속된다",
+            "en": "한 장이 끝나도 당신의 삶은 계속된다"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "한 장이 끝나도 당신의 삶은 계속된다",
+            "en": "한 장이 끝나도 당신의 삶은 계속된다"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "한 장이 끝나도 당신의 삶은 계속된다",
+            "en": "한 장이 끝나도 당신의 삶은 계속된다"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "한 장이 끝나도 당신의 삶은 계속된다",
+            "en": "한 장이 끝나도 당신의 삶은 계속된다"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "한 장이 끝나도 당신의 삶은 계속된다",
+            "en": "한 장이 끝나도 당신의 삶은 계속된다"
+          }
+        }
+      },
+      "es": {
+        "A": {
+          "t": {
+            "zh": "Un capítulo termina, tu vida continúa",
+            "en": "Un capítulo termina, tu vida continúa"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "Un capítulo termina, tu vida continúa",
+            "en": "Un capítulo termina, tu vida continúa"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "Un capítulo termina, tu vida continúa",
+            "en": "Un capítulo termina, tu vida continúa"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "Un capítulo termina, tu vida continúa",
+            "en": "Un capítulo termina, tu vida continúa"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "Un capítulo termina, tu vida continúa",
+            "en": "Un capítulo termina, tu vida continúa"
+          }
+        }
+      },
+      "zh": {
+        "A": {
+          "t": {
+            "zh": "這一程完成，未來由你繼續",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "這一程完成，未來由你繼續",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "這一程完成，未來由你繼續",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "這一程完成，未來由你繼續",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "這一程完成，未來由你繼續",
+            "en": "A Chapter Ends, Your Life Continues"
+          }
+        }
+      }
+    },
+    "runtime_prefixes": []
+  }
 }

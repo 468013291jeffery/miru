@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_two_suns_01_1",
+    "name": "On-site Check: THE FIRST WORD | Boardroom: Project Meeting",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Only 3 things lie on the long walnut conference table: a contract, an untouched red fountain pen, and a cup of cold black coffee. Lucian is 4 minutes late.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Only 3 things lie on the long walnut conference table: a contract, an untouched red fountain pen, and a cup of cold black coffee. Lucian is 4 minutes late."
+    }
+  },
+  {
+    "id": "g_two_suns_01_2",
+    "name": "On-site Check: TWO METERS | Elevator: Two Meters Apart",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The meeting ends. As the doors are closing, a hand slips in: Lucian.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The meeting ends. As the doors are closing, a hand slips in: Lucian."
+    }
+  },
+  {
+    "id": "g_two_suns_02_1",
+    "name": "On-site Check: THE READING | Table Read",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A long table, the seventh draft open before you, the 2 of you sitting diagonally opposite. Walt asks you to read your first scene together: the characters stand at opposite ends of a long street in the rain, neither speaking.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A long table, the seventh draft open before you, the 2 of you sitting diagonally opposite. Walt asks you to read your first scene together: the characters stand at opposite ends of a long street in the rain, neither speaking."
+    }
+  },
+  {
+    "id": "g_two_suns_02_2",
+    "name": "On-site Check: THE HALLWAY | Back Hallway",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The meeting ends. Lucian pauses as he passes.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The meeting ends. Lucian pauses as he passes."
+    }
+  },
+  {
+    "id": "g_two_suns_03_1",
+    "name": "On-site Check: RAIN CALL | Wardrobe: Preparing for Rain",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．In wardrobe, you both wear identical black trench coats for the rain scene. As the costume assistant adjusts Lucian’s shoulder pad, he frowns slightly: his left shoulder stiffens.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：In wardrobe, you both wear identical black trench coats for the rain scene. As the costume assistant adjusts Lucian’s shoulder pad, he frowns slightly: his left shoulder stiffens."
+    }
+  },
+  {
+    "id": "g_two_suns_03_2",
+    "name": "On-site Check: LONG STREET | Rain Set: First Take",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Walt calls cut on each of the first 3 takes. On take 5, Lucian misses his mark.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Walt calls cut on each of the first 3 takes. On take 5, Lucian misses his mark."
+    }
+  },
+  {
+    "id": "g_two_suns_04_1",
+    "name": "On-site Check: STUDIO LOT | Morning in the Parking Lot",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．He has not yet realized what this means.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：He has not yet realized what this means."
+    }
+  },
+  {
+    "id": "g_two_suns_04_2",
+    "name": "On-site Check: PRODUCER CREDIT | Call Sheet",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Walt is reviewing the call sheet. He stares at it for 3 seconds, then looks up at Lucian.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Walt is reviewing the call sheet. He stares at it for 3 seconds, then looks up at Lucian."
+    }
+  },
+  {
+    "id": "g_two_suns_05_1",
+    "name": "On-site Check: FIVE TAKES | The First 5 Takes",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The rain scene’s emotional core: 2 sworn enemies face one another down a long rain-soaked street, then walk toward each other.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The rain scene’s emotional core: 2 sworn enemies face one another down a long rain-soaked street, then walk toward each other."
+    }
+  },
+  {
+    "id": "g_two_suns_05_2",
+    "name": "On-site Check: TAKE SIX | The Sixth Take (Core Scene)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The clapperboard: ‘Scene 24, Take six.’ Action. Rain falls. You begin walking toward each other from opposite ends of the long street.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The clapperboard: ‘Scene 24, Take six.’ Action. Rain falls. You begin walking toward each other from opposite ends of the long street."
+    }
+  },
+  {
+    "id": "g_two_suns_06_1",
+    "name": "On-site Check: WRAP PARTY | Wrap Party",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A private function room at Chateau Marmont. The production’s wrap party.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A private function room at Chateau Marmont. The production’s wrap party."
+    }
+  },
+  {
+    "id": "g_two_suns_06_2",
+    "name": "On-site Check: BATHROOM ENCOUNTER | Men’s Room",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Coming out, he runs into Lucian in the corridor. Lucian has just finished a call and looks cold. It concerns Sterling Pictures: the board is pressing for him to be billed first.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Coming out, he runs into Lucian in the corridor. Lucian has just finished a call and looks cold. It concerns Sterling Pictures: the board is pressing for him to be billed first."
+    }
+  },
+  {
+    "id": "g_two_suns_07_1",
+    "name": "On-site Check: CALLBACK | Back on Set",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Reshoot week. Walt has decided Take Six needs no reshoot, but the atmosphere between you has subtly changed.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Reshoot week. Walt has decided Take Six needs no reshoot, but the atmosphere between you has subtly changed."
+    }
+  },
+  {
+    "id": "g_two_suns_07_2",
+    "name": "On-site Check: ACCIDENT | Stunt Scene: A Small Mishap",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．During stunt rehearsal, Lucian turns pale for a second, then immediately returns to an expressionless face.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：During stunt rehearsal, Lucian turns pale for a second, then immediately returns to an expressionless face."
+    }
+  },
+  {
+    "id": "g_two_suns_08_1",
+    "name": "On-site Check: SCREENING | Dailies",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The crew watch the dailies together. During Take Six, everyone falls silent: on the big screen, the half-second close-up of the hollow of a shoulder in the rain is even more striking than on set.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The crew watch the dailies together. During Take Six, everyone falls silent: on the big screen, the half-second close-up of the hollow of a shoulder in the rain is even more striking than on set."
+    }
+  },
+  {
+    "id": "g_two_suns_08_2",
+    "name": "On-site Check: 07/07 | Theater Seats 07/07 (Easter Egg 12 Planted)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．An internal script discussion takes place in the screening room. Lucian arrives late. It is dark, and the only empty seat is number 07 across the aisle.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：An internal script discussion takes place in the screening room. Lucian arrives late. It is dark, and the only empty seat is number 07 across the aisle."
+    }
+  },
+  {
+    "id": "g_two_suns_09_1",
+    "name": "On-site Check: INVITATION | Text",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The phone vibrates. Everyone in Felix’s group chat is posting addresses. Lucian has said nothing in the group.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The phone vibrates. Everyone in Felix’s group chat is posting addresses. Lucian has said nothing in the group."
+    }
+  },
+  {
+    "id": "g_two_suns_09_2",
+    "name": "On-site Check: THE PARTY | Walt’s House: New Year’s Party",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A rooftop New Year’s party at a Malibu villa: crowds, music, alcohol, half of Hollywood. Across the entire terrace, you meet each other’s gaze for 1 second. Neither approaches.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A rooftop New Year’s party at a Malibu villa: crowds, music, alcohol, half of Hollywood. Across the entire terrace, you meet each other’s gaze for 1 second. Neither approaches."
+    }
+  },
+  {
+    "id": "g_two_suns_10_1",
+    "name": "On-site Check: FIREWORKS | Countdown",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The countdown begins. At 1, the crowd cheers and fireworks burst over the sea.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The countdown begins. At 1, the crowd cheers and fireworks burst over the sea."
+    }
+  },
+  {
+    "id": "g_two_suns_10_2",
+    "name": "On-site Check: THE BET | New Year Wager (Settled in Ch12)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The crowd thins a little. You lean against the railing.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The crowd thins a little. You lean against the railing."
+    }
+  },
+  {
+    "id": "g_two_suns_11_1",
+    "name": "On-site Check: FIRST CUT | First Cut Screening",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．An internal screening of the first cut. Core production personnel.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：An internal screening of the first cut. Core production personnel."
+    }
+  },
+  {
+    "id": "g_two_suns_11_2",
+    "name": "On-site Check: ON SCREEN | The Kiss",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．He feels the same. On the big screen, the 2 faces are extremely close, their breathing audible.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：He feels the same. On the big screen, the 2 faces are extremely close, their breathing audible."
+    }
+  },
+  {
+    "id": "g_two_suns_12_1",
+    "name": "On-site Check: PRESS LINE | Press Junket",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A press junket.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A press junket."
+    }
+  },
+  {
+    "id": "g_two_suns_12_2",
+    "name": "On-site Check: ESCALATION | The Question",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．At the afternoon group interview, gossip columnist Dennis Kohl asks directly—\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：At the afternoon group interview, gossip columnist Dennis Kohl asks directly—"
+    }
+  },
+  {
+    "id": "g_two_suns_13_1",
+    "name": "On-site Check: RED CARPET ARRIVAL | Arrival",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The world premiere of Twin Suns. The red carpet outside the Dolby Theatre stretches for 2 blocks.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The world premiere of Twin Suns. The red carpet outside the Dolby Theatre stretches for 2 blocks."
+    }
+  },
+  {
+    "id": "g_two_suns_13_2",
+    "name": "On-site Check: SEAT 07/07 | Premiere Seats (Easter Egg 12 Payoff)",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Inside. Is Lucian’s seat number 07 beside him?\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Inside. Is Lucian’s seat number 07 beside him?"
+    }
+  },
+  {
+    "id": "g_two_suns_14_1",
+    "name": "On-site Check: INTERMISSION | Intermission",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The lights rise. Your hands separate naturally, and you each stand.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The lights rise. Your hands separate naturally, and you each stand."
+    }
+  },
+  {
+    "id": "g_two_suns_14_2",
+    "name": "On-site Check: BEHIND THE EAR | Take Seven: The Hand by His Ear",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The top-floor lounge. One desk lamp.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The top-floor lounge. One desk lamp."
+    }
+  },
+  {
+    "id": "g_two_suns_15_1",
+    "name": "On-site Check: THIRTY DAYS | The Deadline",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The producers’ meeting room. The contract lies open, its date circled in highlighter.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The producers’ meeting room. The contract lies open, its date circled in highlighter."
+    }
+  },
+  {
+    "id": "g_two_suns_15_2",
+    "name": "On-site Check: THE LIGHT UNDER THE DOOR | The Season’s Only Door Closing",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Warm light spills through the door gap. Hearing you arrive, Lucian steps aside to clear the entrance and asks how best to arrange this conversation.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Warm light spills through the door gap. Hearing you arrive, Lucian steps aside to clear the entrance and asks how best to arrange this conversation."
+    }
+  },
+  {
+    "id": "g_two_suns_16_1",
+    "name": "On-site Check: THREE-WAY PULL | Three-Way",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．MAIL: At 00:12, an email arrives with `Termination_Draft_v3.pdf`: addendum 7-04.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：MAIL: At 00:12, an email arrives with `Termination_Draft_v3.pdf`: addendum 7-04."
+    }
+  },
+  {
+    "id": "g_two_suns_16_2",
+    "name": "On-site Check: THE SECOND CHOICE | Public or Not",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The rain on the rooftop has stopped. You stand side by side, a phone between you.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The rain on the rooftop has stopped. You stand side by side, a phone between you."
+    }
+  },
+  {
+    "id": "g_two_suns_17_1",
+    "name": "On-site Check: ANNIVERSARY PREMIERE | A Premiere 1 Year Later",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The anniversary rerelease of Twin Suns and the sequel’s official announcement. The crowd calls his name.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The anniversary rerelease of Twin Suns and the sequel’s official announcement. The crowd calls his name."
+    }
+  },
+  {
+    "id": "g_two_suns_17_2",
+    "name": "On-site Check: THREE KEYS | Three Keys",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Felix hands over a safe: 3 keys, A sun emblem / B lens cap / C dart, corresponding to the 3 endings.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Felix hands over a safe: 3 keys, A sun emblem / B lens cap / C dart, corresponding to the 3 endings."
+    }
+  },
+  {
+    "id": "g_two_suns_18_1",
+    "name": "On-site Check: ENDING A · SIDE BY SIDE",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Behind door A is an enormous poster wall. Lights come on one by one.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Behind door A is an enormous poster wall. Lights come on one by one."
+    }
+  },
+  {
+    "id": "g_two_suns_18_2",
+    "name": "On-site Check: ENDING B · BEHIND THE LENS",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Behind door B is an unnamed studio. 2 cameras face each other.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Behind door B is an unnamed studio. 2 cameras face each other."
+    }
+  }
+]

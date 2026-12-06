@@ -25,6 +25,12 @@ function cloudSession(){const c=cloudInfo();return {uid:c.uid,token:c.token,epoc
 function cloudCurrent(s){const c=cloudInfo();return !window.MIRU_ACCOUNT_DELETED&&s.epoch===CL0.epoch&&s.info===c&&s.uid===c.uid&&s.token===c.token}
 function cloudAuth(s){const c=s||cloudInfo();return c.token?{Authorization:"Bearer "+c.token}:{}}
 async function capi(path,opt){opt=opt||{};const session=opt.session||cloudSession(),h=Object.assign({},cloudAuth(session),opt.json!==undefined?{"Content-Type":"application/json"}:{},opt.headers||{});
+ const native=window.MIRU_NATIVE;
+ if(native?.platform==="ios"&&typeof native.getAPI==="function"&&!opt.body&&opt.json===undefined&&(!opt.method||opt.method==="GET")&&/^\/(works|health)(\?|$)/.test(path)){
+  const r=await native.getAPI({path,authorization:h.Authorization||""});let j={};try{j=JSON.parse(r.body)||{}}catch(_){}
+  if(!cloudCurrent(session))return {ok:false,status:0,j:{error:"account changed"},stale:true};
+  return {ok:r.status>=200&&r.status<300,status:r.status,j};
+ }
  const r=await fetch(CLOUD_EP+path,{method:opt.method||(opt.json!==undefined?"POST":"GET"),headers:h,body:opt.json!==undefined?JSON.stringify(opt.json):opt.body,keepalive:!!opt.keepalive});
  let j=null;try{j=await r.json()}catch(_){}if(!cloudCurrent(session))return {ok:false,status:0,j:{error:"account changed"},stale:true};return {ok:r.ok,status:r.status,j:j||{}}}
 /* Account copies live outside S, so another account can never upload them. No credentials are copied. */

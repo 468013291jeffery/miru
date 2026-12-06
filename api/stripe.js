@@ -123,10 +123,17 @@ module.exports = L.wrap(async (req, res) => {
       payment_intent_data: { metadata: { uid: String(u.uid), sku } },
       payment_method_options: { wechat_pay: { client: 'web' } }   /* 2026-12-05：微信支付在 Checkout 里要声明 client=web 才会出现 */
     };
+    /* 2026-12-06 老板：大陆用户反馈找不到微信支付 —— Stripe 默认按付款人 IP 所在地决定显示哪些方式，微信 / 支付宝只给「中国」IP 显示，
+       大陆用户多半开着 VPN（IP 在美国 / 新加坡），于是只看到银行卡、Cash App。⇒ 中文界面下明确列出：银行卡（含 Apple Pay / Google Pay）+ 微信支付 + 支付宝（支付宝还在待批准，不支持时自动去掉）。 */
+    if (lang === 'zh') body.payment_method_types = { 0: 'card', 1: 'wechat_pay', 2: 'alipay' };
+    const pmErr = [];
     let r = await stripe(key, 'POST', '/checkout/sessions', body);
+    if (!r.ok) pmErr.push(String((r.j && r.j.error && r.j.error.message) || r.status).slice(0, 200));
+    if (!r.ok && body.payment_method_types && /alipay/i.test(String((r.j && r.j.error && r.j.error.message) || ''))) { body.payment_method_types = { 0: 'card', 1: 'wechat_pay' }; r = await stripe(key, 'POST', '/checkout/sessions', body); }
+    if (!r.ok && body.payment_method_types && /wechat|payment_method_types/i.test(String((r.j && r.j.error && r.j.error.message) || ''))) { delete body.payment_method_types; r = await stripe(key, 'POST', '/checkout/sessions', body); }
     if (!r.ok && /wechat/i.test(String((r.j && r.j.error && r.j.error.message) || ''))) { delete body.payment_method_options; r = await stripe(key, 'POST', '/checkout/sessions', body); }   /* 账户不支持微信时去掉这项再建一次，不影响别的付款方式 */
     if (!r.ok || !r.j.url) return L.send(res, 502, { error: 'stripe create failed', detail: String((r.j.error && r.j.error.message) || r.status).slice(0, 240) });
-    return L.send(res, 200, { url: r.j.url, id: r.j.id, test: r.j.livemode === false });
+    return L.send(res, 200, { url: r.j.url, id: r.j.id, test: r.j.livemode === false, pm: r.j.payment_method_types || null, pmErr: pmErr.length ? pmErr : undefined });
   }
 
   return L.bad(res, 'unknown op');

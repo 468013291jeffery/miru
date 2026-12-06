@@ -1,0 +1,302 @@
+[
+  {
+    "id": "g_road_c01_s3",
+    "name": "On-site Check · Old Convenience Stop",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The new tires are fitted. An interviewee's withdrawal form lies on the counter.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The new tires are fitted. An interviewee's withdrawal form lies on the counter."
+    }
+  },
+  {
+    "id": "g_road_c01_s1",
+    "name": "On-site Check · Rental Shed · California Outskirts",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. You're Ivy, 29, an independent radio host.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: You're Ivy, 29, an independent radio host."
+    }
+  },
+  {
+    "id": "g_road_c02_s3",
+    "name": "On-site Check · Old Post Office",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The old post office is the current meeting place.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The old post office is the current meeting place."
+    }
+  },
+  {
+    "id": "g_road_c02_s1",
+    "name": "On-site Check · Salt Valley Gas Station",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Sharing preserves a night's lodging money. You travel together only as far as Salt Valley.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Sharing preserves a night's lodging money. You travel together only as far as Salt Valley."
+    }
+  },
+  {
+    "id": "g_road_c03_s3",
+    "name": "On-site Check · County Fair Loading Entrance",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Staff confirm the closure is still active and stamp the route verification.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Staff confirm the closure is still active and stamp the route verification."
+    }
+  },
+  {
+    "id": "g_road_c03_s1",
+    "name": "On-site Check · Desert Bus Stop",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. He's a freelance documentary cinematographer, booked to film the county fair next.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: He's a freelance documentary cinematographer, booked to film the county fair next."
+    }
+  },
+  {
+    "id": "g_road_c04_s3",
+    "name": "On-site Check · Heated Shelter",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. He raises his palm in greeting, waiting for you to choose a toast or just a nod.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: He raises his palm in greeting, waiting for you to choose a toast or just a nod."
+    }
+  },
+  {
+    "id": "g_road_c04_s1",
+    "name": "On-site Check · County Fair Information Desk",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. He turns the lens outside. Private audio and license plates stay out of frame.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: He turns the lens outside. Private audio and license plates stay out of frame."
+    }
+  },
+  {
+    "id": "g_road_c05_s3",
+    "name": "On-site Check · Outdoor Parking Space",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The misquotation came from a promotional preview sent to local events, not your original archive.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The misquotation came from a promotional preview sent to local events, not your original archive."
+    }
+  },
+  {
+    "id": "g_road_c05_s1",
+    "name": "On-site Check · Desert Food Truck",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. He's a touring musician who repairs old audio gear. He can't sign recording releases for you.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: He's a touring musician who repairs old audio gear. He can't sign recording releases for you."
+    }
+  },
+  {
+    "id": "g_road_c06_s3",
+    "name": "On-site Check · Empty Song-Request Booth",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The organizer acknowledges the correction. Credit and anonymity requests are entered separately.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The organizer acknowledges the correction. Credit and anonymity requests are entered separately."
+    }
+  },
+  {
+    "id": "g_road_c06_s1",
+    "name": "On-site Check · River Valley Outdoor Stage",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Only timing evidence is used in the handover. Private footage stays local.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Only timing evidence is used in the handover. Private footage stays local."
+    }
+  },
+  {
+    "id": "g_road_c07_s3",
+    "name": "On-site Check · Communal Heated Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The duty officer has verified the alternative route.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The duty officer has verified the alternative route."
+    }
+  },
+  {
+    "id": "g_road_c07_s1",
+    "name": "On-site Check · Treeline Service Station",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. He is delivering rescue supplies to the pass. Your routes overlap for 40 kilometers.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: He is delivering rescue supplies to the pass. Your routes overlap for 40 kilometers."
+    }
+  },
+  {
+    "id": "g_road_c08_s3",
+    "name": "On-site Check · High-Ground Safety Point",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Passengers and supplies are counted against the approved seating plan.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Passengers and supplies are counted against the approved seating plan."
+    }
+  },
+  {
+    "id": "g_road_c08_s1",
+    "name": "On-site Check · Foggy Mountain Roadblock",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The journey is split, with time for each to leave or rest.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The journey is split, with time for each to leave or rest."
+    }
+  },
+  {
+    "id": "g_road_c09_s3",
+    "name": "On-site Check · Seawall Walking Entrance",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The public path and collection window have been verified.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The public path and collection window have been verified."
+    }
+  },
+  {
+    "id": "g_road_c09_s1",
+    "name": "On-site Check · Seawall Town Small Pier",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Julien is a coastal ferry captain. With the port closed, he must return shipped items along the route on foot.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Julien is a coastal ferry captain. With the port closed, he must return shipped items along the route on foot."
+    }
+  },
+  {
+    "id": "g_road_c10_s3",
+    "name": "On-site Check · Beneath the Empty Screen",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The dockworker confirms the audio and broadcast scope. The promoter removes the unauthorized excerpt.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The dockworker confirms the audio and broadcast scope. The promoter removes the unauthorized excerpt."
+    }
+  },
+  {
+    "id": "g_road_c10_s1",
+    "name": "On-site Check · Drive-in Entrance",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Julien walks beside you pushing the freight cart. You may ask why he returned to the ferry.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Julien walks beside you pushing the freight cart. You may ask why he returned to the ferry."
+    }
+  },
+  {
+    "id": "g_road_c11_s3",
+    "name": "On-site Check · Diner Public Terrace",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The travel roster and personal wishes are explicitly separated.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The travel roster and personal wishes are explicitly separated."
+    }
+  },
+  {
+    "id": "g_road_c11_s1",
+    "name": "On-site Check · Roadside Diner Entrance",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The correction enters the live announcement. Anonymous new content awaits permission checks.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The correction enters the live announcement. Anonymous new content awaits permission checks."
+    }
+  },
+  {
+    "id": "g_road_c12_s3",
+    "name": "On-site Check · Public Communications Station",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Approved material versions are now matched with their release forms.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Approved material versions are now matched with their release forms."
+    }
+  },
+  {
+    "id": "g_road_c12_s1",
+    "name": "On-site Check · Damp Maintenance Pull-off",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Noah delivers parts first. At the waiting point, you receive the late passenger's signed receipt.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Noah delivers parts first. At the waiting point, you receive the late passenger's signed receipt."
+    }
+  },
+  {
+    "id": "g_road_c13_s3",
+    "name": "On-site Check · Seawall Steps",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Every career direction has costs. Tomorrow the station waits for your own answer.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Every career direction has costs. Tomorrow the station waits for your own answer."
+    }
+  },
+  {
+    "id": "g_road_c13_s1",
+    "name": "On-site Check · Seaside Lay-by",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. Ada signs the withdrawal receipt. Unauthorized sections leave the program.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: Ada signs the withdrawal receipt. Unauthorized sections leave the program."
+    }
+  },
+  {
+    "id": "g_road_c14_s3",
+    "name": "On-site Check · Sea-View Walk Outside the Station",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The short broadcast is complete. The station retains an open call for the next production round.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The short broadcast is complete. The station retains an open call for the next production round."
+    }
+  },
+  {
+    "id": "g_road_c14_s1",
+    "name": "On-site Check · Radio 17 Green Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The station gets a broadcastable copy first. You bring the original to return the next day.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The station gets a broadcastable copy first. You bring the original to return the next day."
+    }
+  },
+  {
+    "id": "g_road_c15_s3",
+    "name": "On-site Check · Seawall at Dawn",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. A roadside radio begins replaying the show, softly.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: A roadside radio begins replaying the show, softly."
+    }
+  },
+  {
+    "id": "g_road_c15_s1",
+    "name": "On-site Check · Station Handover Foyer",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at this scene?",
+      "options": "1. The trial offer is filed, preserving authorship credit and outside collaboration rights.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+      "answer": "1: The trial offer is filed, preserving authorship credit and outside collaboration rights."
+    }
+  }
+]

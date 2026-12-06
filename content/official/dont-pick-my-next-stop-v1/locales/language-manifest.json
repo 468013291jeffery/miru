@@ -1,0 +1,2368 @@
+{
+  "work_id": "w_scmx4utnche0d1e07001",
+  "script_id": "sc_mx4utnche0d1e07001",
+  "slug": "dont-pick-my-next-stop-v1",
+  "metadata": {
+    "zh": {
+      "locale": "zh-Hant",
+      "app_language": "zh",
+      "work_id": "w_scmx4utnche0d1e07001",
+      "canonical_title": "下一站，别替我决定",
+      "title": "下一站，別替我決定",
+      "hook": "你是艾薇·沃德（Ivy Ward，29歲），美國獨立電臺主持人。姨媽去世後，你要把她多年採錄的社區口述史送去海邊的十七號電臺。你答應做最後一場告別直播的主持人，週日晚只有一次播出窗口。你得確認哪些聲音還能播、把誰帶上車，並回答一個更麻煩的問題：電臺關燈後，你還想做什麼？",
+      "premise": "你是艾薇·沃德（Ivy Ward，29歲），美國獨立電臺主持人。姨媽去世後，你要把她多年採錄的社區口述史送去海邊的十七號電臺。你答應做最後一場告別直播的主持人，週日晚只有一次播出窗口。你得確認哪些聲音還能播、把誰帶上車，並回答一個更麻煩的問題：電臺關燈後，你還想做什麼？\n\n故事在美國西部虛構支線發生，七天走過沙漠、鹽谷、山區和海岸。玩家決定路線、公開邊界、職業和關係。短暫同行應能結束，再次相遇由各人的工作、約好的交接點或公共活動造成。角色未經邀請不定位玩家，不在危險路段玩競速。",
+      "you": "你是29歲的美國獨立電臺主持人艾薇·沃德，負責社區錄音授權、交付與告別直播。職業、學業和戀愛分別決定。",
+      "characters": [
+        {
+          "key": "char_noah",
+          "n": {
+            "zh": "諾亞",
+            "en": "诺亚"
+          },
+          "g": "m",
+          "age": 36,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg",
+          "role": {
+            "zh": "36歲，美國人，修車師、共同養育女兒的父親"
+          },
+          "looks": {
+            "zh": "寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+          },
+          "pitch": {
+            "zh": "36歲，美國人，修車師、共同養育女兒的父親。寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "char_mateo",
+          "n": {
+            "zh": "馬特奧",
+            "en": "马特奥"
+          },
+          "g": "m",
+          "age": 30,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg",
+          "role": {
+            "zh": "30歲，墨西哥人，紀錄片攝影師"
+          },
+          "looks": {
+            "zh": "黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+          },
+          "pitch": {
+            "zh": "30歲，墨西哥人，紀錄片攝影師。黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "char_jasper",
+          "n": {
+            "zh": "賈斯珀",
+            "en": "贾斯珀"
+          },
+          "g": "m",
+          "age": 28,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
+          "role": {
+            "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修"
+          },
+          "looks": {
+            "zh": "銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+          },
+          "pitch": {
+            "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修。銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "char_silas",
+          "n": {
+            "zh": "西拉斯",
+            "en": "西拉斯"
+          },
+          "g": "m",
+          "age": 34,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
+          "role": {
+            "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員"
+          },
+          "looks": {
+            "zh": "深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+          },
+          "pitch": {
+            "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員。深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "char_julien",
+          "n": {
+            "zh": "朱利安",
+            "en": "朱利安"
+          },
+          "g": "m",
+          "age": 37,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
+          "role": {
+            "zh": "37歲，法國人，海岸渡船船長"
+          },
+          "looks": {
+            "zh": "黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+          },
+          "pitch": {
+            "zh": "37歲，法國人，海岸渡船船長。黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "char_ada",
+          "n": {
+            "zh": "艾達",
+            "en": "艾达"
+          },
+          "g": "f",
+          "age": 58,
+          "art": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg",
+          "role": {
+            "zh": "58歲，美國人，受訪者與社區檔案志願者"
+          },
+          "looks": {
+            "zh": "銀髮、紅色雨衣；保留撤回與再授權的權利"
+          },
+          "pitch": {
+            "zh": "58歲，美國人，受訪者與社區檔案志願者。銀髮、紅色雨衣；保留撤回與再授權的權利"
+          },
+          "romanceable": false
+        }
+      ],
+      "endings": {
+        "noah": "諾亞帶了兩張鹽谷球賽票，也把和女兒的既定安排先告訴你。他等你提一個你真正有空的日子。",
+        "mateo": "馬特奧在海邊把相機留在車上。你們先決定散步多久，再討論下一次工作要不要一起做。",
+        "jasper": "賈斯珀發來真正的演出日程。你們挑出一晚兩個人都不用趕場，他請你聽完最後一首。",
+        "silas": "西拉斯交完值班包，帶來兩隻茶杯。天氣允許時走海邊，天氣不好就改期，他把兩種安排都留給你看。",
+        "julien": "朱利安交完班，在防波堤外把兩杯外帶咖啡遞過來。渡船汽笛響了一次。他問你願不願意在下一次早班結束後再見。",
+        "open": "你給彼此留下一次可改期的見面，按自己的工作線出發。",
+        "solo": "你獨自駛過海堤，電臺播完最後的片尾。方向盤邊夾著你的下一期選題。"
+      }
+    },
+    "en": {
+      "title": "Don't Pick My Next Stop",
+      "hook": "You are Ivy Ward, 29, an American independent radio host. After your aunt's death, you must take her years of community oral-history recordings to seaside Radio 17. You promised to host the final farewell live show, with just 1 broadcast window on Sunday night. You must confirm which voices may still air, decide whom to take along, and answer a harder question: once the station switches off its lights, what do you want to do?",
+      "premise": "You are Ivy Ward, 29, an American independent radio host. After your aunt's death, you must take her years of community oral-history recordings to seaside Radio 17. You promised to host the final farewell live show, with just 1 broadcast window on Sunday night. You must confirm which voices may still air, decide whom to take along, and answer a harder question: once the station switches off its lights, what do you want to do?\n\nThe story takes place on fictional side roads in the American West, crossing desert, Salt Valley, mountains, and coast in 7 days. The player decides routes, public boundaries, career, and relationships. Brief companionship can end; reunions arise from each person's work, agreed handover points, or public events. Characters do not locate the player without invitation or race on dangerous roads.",
+      "you": "You're Ivy Ward, 29, an American independent radio host responsible for community recording permissions, delivery, and the farewell live show. Career, education, and romance are decided separately."
+    },
+    "ja": {
+      "title": "次の行き先を、私の代わりに決めないで",
+      "hook": "あなたはアイヴィー・ウォード、29歳のアメリカ人で独立系ラジオ司会者。叔母の死後、長年収集された地域の口述史を海辺のラジオ17へ届ける。最後の別れの生放送を司会すると約束したが、日曜夜の放送枠は1回だけ。どの声がまだ流せるか、誰を車に乗せるか確かめ、さらに難しい問いに答えなければならない。ラジオ局の灯りが消えたら、あなたは何をしたい？",
+      "premise": "あなたはアイヴィー・ウォード、29歳のアメリカ人で独立系ラジオ司会者。叔母の死後、長年収集された地域の口述史を海辺のラジオ17へ届ける。最後の別れの生放送を司会すると約束したが、日曜夜の放送枠は1回だけ。どの声がまだ流せるか、誰を車に乗せるか確かめ、さらに難しい問いに答えなければならない。ラジオ局の灯りが消えたら、あなたは何をしたい？\n\n物語はアメリカ西部の架空の脇道を舞台に、7日間で砂漠、ソルトバレー、山地、海岸を巡る。道、公開範囲、仕事、関係はプレイヤーが決める。短い同行は終えられ、再会は各自の仕事、約束した引き継ぎ場所、公共の催しで生じる。招待なしにプレイヤーの位置を探らず、危険な道で競走しない。",
+      "you": "あなたは29歳のアメリカ人ラジオ司会者アイヴィー・ウォード。地域録音の許諾、納品、最後の生放送を担う。仕事、学業、恋愛は別々に決める。"
+    },
+    "ko": {
+      "title": "다음 정거장은 대신 정하지 마",
+      "hook": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세다. 이모가 세상을 떠난 뒤 오랫동안 모은 지역 구술사를 해변 라디오 17에 보내야 한다. 마지막 고별 생방송 진행을 약속했고 일요일 밤 방송 기회는 1번뿐이다. 어떤 목소리를 방송할 수 있는지, 누구를 차에 태울지 정하고 더 어려운 질문에도 답해야 한다. 방송국 불이 꺼진 뒤 당신은 무엇을 하고 싶은가?",
+      "premise": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세다. 이모가 세상을 떠난 뒤 오랫동안 모은 지역 구술사를 해변 라디오 17에 보내야 한다. 마지막 고별 생방송 진행을 약속했고 일요일 밤 방송 기회는 1번뿐이다. 어떤 목소리를 방송할 수 있는지, 누구를 차에 태울지 정하고 더 어려운 질문에도 답해야 한다. 방송국 불이 꺼진 뒤 당신은 무엇을 하고 싶은가?\n\n이야기는 미국 서부의 가상 지선에서 펼쳐지며 7일 동안 사막, 솔트밸리, 산지와 해안을 지난다. 플레이어가 경로, 공개 경계, 직업과 관계를 결정한다. 짧은 동행은 끝날 수 있어야 하며 재회는 각자의 일, 약속한 인계 지점이나 공공 행사로 이루어진다. 초대 없이 플레이어 위치를 추적하지 않고 위험한 길에서 경주하지 않는다.",
+      "you": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세로 지역 녹음 허가, 전달, 고별 생방송을 맡는다. 직업과 학업, 연애는 별도 결정한다."
+    },
+    "es": {
+      "title": "No elijas mi próxima parada",
+      "hook": "Eres Ivy Ward, estadounidense de 29 años y presentadora de radio independiente. Tras morir tu tía, debes llevar sus años de grabaciones de historia oral comunitaria a Radio 17, junto al mar. Prometiste presentar la despedida en directo, con una sola ventana de emisión el domingo por la noche. Debes confirmar qué voces pueden emitirse, decidir a quién llevar y responder algo más difícil: cuando la emisora apague las luces, ¿qué quieres hacer?",
+      "premise": "Eres Ivy Ward, estadounidense de 29 años y presentadora de radio independiente. Tras morir tu tía, debes llevar sus años de grabaciones de historia oral comunitaria a Radio 17, junto al mar. Prometiste presentar la despedida en directo, con una sola ventana de emisión el domingo por la noche. Debes confirmar qué voces pueden emitirse, decidir a quién llevar y responder algo más difícil: cuando la emisora apague las luces, ¿qué quieres hacer?\n\nLa historia transcurre por ramales ficticios del oeste estadounidense, recorriendo desierto, Valle Salado, montañas y costa en 7 días. La jugadora decide rutas, límites públicos, carrera y relaciones. La compañía breve puede terminar; los reencuentros surgen por trabajo, puntos de entrega acordados o actos públicos. Los personajes no localizan a la jugadora sin invitación ni compiten en tramos peligrosos.",
+      "you": "Eres Ivy Ward, presentadora estadounidense independiente de 29 años, encargada de permisos, entrega y despedida en directo. Carrera, estudios y romance se deciden por separado."
+    }
+  },
+  "assets_addition": {
+    "seven_l10n": {
+      "schema": 1,
+      "work_id": "w_scmx4utnche0d1e07001",
+      "source_sha256": "88ac5e823a240b60275a3b6d2d122af2e9e193e9fb0ff8b319e71b7ef8b149ac",
+      "locales": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "es"
+      ],
+      "chinese_locale": "zh-Hant",
+      "metadata": {
+        "zh": {
+          "locale": "zh-Hant",
+          "app_language": "zh",
+          "work_id": "w_scmx4utnche0d1e07001",
+          "canonical_title": "下一站，别替我决定",
+          "title": "下一站，別替我決定",
+          "hook": "你是艾薇·沃德（Ivy Ward，29歲），美國獨立電臺主持人。姨媽去世後，你要把她多年採錄的社區口述史送去海邊的十七號電臺。你答應做最後一場告別直播的主持人，週日晚只有一次播出窗口。你得確認哪些聲音還能播、把誰帶上車，並回答一個更麻煩的問題：電臺關燈後，你還想做什麼？",
+          "premise": "你是艾薇·沃德（Ivy Ward，29歲），美國獨立電臺主持人。姨媽去世後，你要把她多年採錄的社區口述史送去海邊的十七號電臺。你答應做最後一場告別直播的主持人，週日晚只有一次播出窗口。你得確認哪些聲音還能播、把誰帶上車，並回答一個更麻煩的問題：電臺關燈後，你還想做什麼？\n\n故事在美國西部虛構支線發生，七天走過沙漠、鹽谷、山區和海岸。玩家決定路線、公開邊界、職業和關係。短暫同行應能結束，再次相遇由各人的工作、約好的交接點或公共活動造成。角色未經邀請不定位玩家，不在危險路段玩競速。",
+          "you": "你是29歲的美國獨立電臺主持人艾薇·沃德，負責社區錄音授權、交付與告別直播。職業、學業和戀愛分別決定。",
+          "characters": [
+            {
+              "key": "char_noah",
+              "n": {
+                "zh": "諾亞",
+                "en": "诺亚"
+              },
+              "g": "m",
+              "age": 36,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_noah_avatar.jpg",
+              "role": {
+                "zh": "36歲，美國人，修車師、共同養育女兒的父親"
+              },
+              "looks": {
+                "zh": "寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+              },
+              "pitch": {
+                "zh": "36歲，美國人，修車師、共同養育女兒的父親。寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+              },
+              "romanceable": true
+            },
+            {
+              "key": "char_mateo",
+              "n": {
+                "zh": "馬特奧",
+                "en": "马特奥"
+              },
+              "g": "m",
+              "age": 30,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_mateo_avatar.jpg",
+              "role": {
+                "zh": "30歲，墨西哥人，紀錄片攝影師"
+              },
+              "looks": {
+                "zh": "黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+              },
+              "pitch": {
+                "zh": "30歲，墨西哥人，紀錄片攝影師。黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+              },
+              "romanceable": true
+            },
+            {
+              "key": "char_jasper",
+              "n": {
+                "zh": "賈斯珀",
+                "en": "贾斯珀"
+              },
+              "g": "m",
+              "age": 28,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_jasper_avatar.jpg",
+              "role": {
+                "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修"
+              },
+              "looks": {
+                "zh": "銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+              },
+              "pitch": {
+                "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修。銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+              },
+              "romanceable": true
+            },
+            {
+              "key": "char_silas",
+              "n": {
+                "zh": "西拉斯",
+                "en": "西拉斯"
+              },
+              "g": "m",
+              "age": 34,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_silas_avatar.jpg",
+              "role": {
+                "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員"
+              },
+              "looks": {
+                "zh": "深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+              },
+              "pitch": {
+                "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員。深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+              },
+              "romanceable": true
+            },
+            {
+              "key": "char_julien",
+              "n": {
+                "zh": "朱利安",
+                "en": "朱利安"
+              },
+              "g": "m",
+              "age": 37,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_julien_avatar.jpg",
+              "role": {
+                "zh": "37歲，法國人，海岸渡船船長"
+              },
+              "looks": {
+                "zh": "黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+              },
+              "pitch": {
+                "zh": "37歲，法國人，海岸渡船船長。黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+              },
+              "romanceable": true
+            },
+            {
+              "key": "char_ada",
+              "n": {
+                "zh": "艾達",
+                "en": "艾达"
+              },
+              "g": "f",
+              "age": 58,
+              "art": "/art/official/dont-pick-my-next-stop-v1/char_ada_avatar.jpg",
+              "role": {
+                "zh": "58歲，美國人，受訪者與社區檔案志願者"
+              },
+              "looks": {
+                "zh": "銀髮、紅色雨衣；保留撤回與再授權的權利"
+              },
+              "pitch": {
+                "zh": "58歲，美國人，受訪者與社區檔案志願者。銀髮、紅色雨衣；保留撤回與再授權的權利"
+              },
+              "romanceable": false
+            }
+          ],
+          "endings": {
+            "noah": "諾亞帶了兩張鹽谷球賽票，也把和女兒的既定安排先告訴你。他等你提一個你真正有空的日子。",
+            "mateo": "馬特奧在海邊把相機留在車上。你們先決定散步多久，再討論下一次工作要不要一起做。",
+            "jasper": "賈斯珀發來真正的演出日程。你們挑出一晚兩個人都不用趕場，他請你聽完最後一首。",
+            "silas": "西拉斯交完值班包，帶來兩隻茶杯。天氣允許時走海邊，天氣不好就改期，他把兩種安排都留給你看。",
+            "julien": "朱利安交完班，在防波堤外把兩杯外帶咖啡遞過來。渡船汽笛響了一次。他問你願不願意在下一次早班結束後再見。",
+            "open": "你給彼此留下一次可改期的見面，按自己的工作線出發。",
+            "solo": "你獨自駛過海堤，電臺播完最後的片尾。方向盤邊夾著你的下一期選題。"
+          }
+        },
+        "en": {
+          "title": "Don't Pick My Next Stop",
+          "hook": "You are Ivy Ward, 29, an American independent radio host. After your aunt's death, you must take her years of community oral-history recordings to seaside Radio 17. You promised to host the final farewell live show, with just 1 broadcast window on Sunday night. You must confirm which voices may still air, decide whom to take along, and answer a harder question: once the station switches off its lights, what do you want to do?",
+          "premise": "You are Ivy Ward, 29, an American independent radio host. After your aunt's death, you must take her years of community oral-history recordings to seaside Radio 17. You promised to host the final farewell live show, with just 1 broadcast window on Sunday night. You must confirm which voices may still air, decide whom to take along, and answer a harder question: once the station switches off its lights, what do you want to do?\n\nThe story takes place on fictional side roads in the American West, crossing desert, Salt Valley, mountains, and coast in 7 days. The player decides routes, public boundaries, career, and relationships. Brief companionship can end; reunions arise from each person's work, agreed handover points, or public events. Characters do not locate the player without invitation or race on dangerous roads.",
+          "you": "You're Ivy Ward, 29, an American independent radio host responsible for community recording permissions, delivery, and the farewell live show. Career, education, and romance are decided separately."
+        },
+        "ja": {
+          "title": "次の行き先を、私の代わりに決めないで",
+          "hook": "あなたはアイヴィー・ウォード、29歳のアメリカ人で独立系ラジオ司会者。叔母の死後、長年収集された地域の口述史を海辺のラジオ17へ届ける。最後の別れの生放送を司会すると約束したが、日曜夜の放送枠は1回だけ。どの声がまだ流せるか、誰を車に乗せるか確かめ、さらに難しい問いに答えなければならない。ラジオ局の灯りが消えたら、あなたは何をしたい？",
+          "premise": "あなたはアイヴィー・ウォード、29歳のアメリカ人で独立系ラジオ司会者。叔母の死後、長年収集された地域の口述史を海辺のラジオ17へ届ける。最後の別れの生放送を司会すると約束したが、日曜夜の放送枠は1回だけ。どの声がまだ流せるか、誰を車に乗せるか確かめ、さらに難しい問いに答えなければならない。ラジオ局の灯りが消えたら、あなたは何をしたい？\n\n物語はアメリカ西部の架空の脇道を舞台に、7日間で砂漠、ソルトバレー、山地、海岸を巡る。道、公開範囲、仕事、関係はプレイヤーが決める。短い同行は終えられ、再会は各自の仕事、約束した引き継ぎ場所、公共の催しで生じる。招待なしにプレイヤーの位置を探らず、危険な道で競走しない。",
+          "you": "あなたは29歳のアメリカ人ラジオ司会者アイヴィー・ウォード。地域録音の許諾、納品、最後の生放送を担う。仕事、学業、恋愛は別々に決める。"
+        },
+        "ko": {
+          "title": "다음 정거장은 대신 정하지 마",
+          "hook": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세다. 이모가 세상을 떠난 뒤 오랫동안 모은 지역 구술사를 해변 라디오 17에 보내야 한다. 마지막 고별 생방송 진행을 약속했고 일요일 밤 방송 기회는 1번뿐이다. 어떤 목소리를 방송할 수 있는지, 누구를 차에 태울지 정하고 더 어려운 질문에도 답해야 한다. 방송국 불이 꺼진 뒤 당신은 무엇을 하고 싶은가?",
+          "premise": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세다. 이모가 세상을 떠난 뒤 오랫동안 모은 지역 구술사를 해변 라디오 17에 보내야 한다. 마지막 고별 생방송 진행을 약속했고 일요일 밤 방송 기회는 1번뿐이다. 어떤 목소리를 방송할 수 있는지, 누구를 차에 태울지 정하고 더 어려운 질문에도 답해야 한다. 방송국 불이 꺼진 뒤 당신은 무엇을 하고 싶은가?\n\n이야기는 미국 서부의 가상 지선에서 펼쳐지며 7일 동안 사막, 솔트밸리, 산지와 해안을 지난다. 플레이어가 경로, 공개 경계, 직업과 관계를 결정한다. 짧은 동행은 끝날 수 있어야 하며 재회는 각자의 일, 약속한 인계 지점이나 공공 행사로 이루어진다. 초대 없이 플레이어 위치를 추적하지 않고 위험한 길에서 경주하지 않는다.",
+          "you": "당신은 미국 독립 라디오 진행자 아이비 워드, 29세로 지역 녹음 허가, 전달, 고별 생방송을 맡는다. 직업과 학업, 연애는 별도 결정한다."
+        },
+        "es": {
+          "title": "No elijas mi próxima parada",
+          "hook": "Eres Ivy Ward, estadounidense de 29 años y presentadora de radio independiente. Tras morir tu tía, debes llevar sus años de grabaciones de historia oral comunitaria a Radio 17, junto al mar. Prometiste presentar la despedida en directo, con una sola ventana de emisión el domingo por la noche. Debes confirmar qué voces pueden emitirse, decidir a quién llevar y responder algo más difícil: cuando la emisora apague las luces, ¿qué quieres hacer?",
+          "premise": "Eres Ivy Ward, estadounidense de 29 años y presentadora de radio independiente. Tras morir tu tía, debes llevar sus años de grabaciones de historia oral comunitaria a Radio 17, junto al mar. Prometiste presentar la despedida en directo, con una sola ventana de emisión el domingo por la noche. Debes confirmar qué voces pueden emitirse, decidir a quién llevar y responder algo más difícil: cuando la emisora apague las luces, ¿qué quieres hacer?\n\nLa historia transcurre por ramales ficticios del oeste estadounidense, recorriendo desierto, Valle Salado, montañas y costa en 7 días. La jugadora decide rutas, límites públicos, carrera y relaciones. La compañía breve puede terminar; los reencuentros surgen por trabajo, puntos de entrega acordados o actos públicos. Los personajes no localizan a la jugadora sin invitación ni compiten en tramos peligrosos.",
+          "you": "Eres Ivy Ward, presentadora estadounidense independiente de 29 años, encargada de permisos, entrega y despedida en directo. Carrera, estudios y romance se deciden por separado."
+        }
+      },
+      "characters": [
+        {
+          "key": "char_noah",
+          "canonical": "诺亚",
+          "names": {
+            "zh": "诺亚",
+            "en": "Noah",
+            "ja": "ノア",
+            "ko": "노아",
+            "es": "Noah"
+          },
+          "role": {
+            "en": "36, American, mechanic and father co-parenting his daughter",
+            "ja": "36歳、アメリカ人。整備士で、娘を共同で育てる父親。",
+            "ko": "36세, 미국인, 정비사이자 딸을 공동 양육하는 아버지",
+            "es": "36 años, estadounidense, mecánico y padre que comparte la crianza de su hija",
+            "zh": "36歲，美國人，修車師、共同養育女兒的父親"
+          },
+          "looks": {
+            "en": "Broad shoulders, short dark-blond hair, indigo workwear; quiet and prone to doing extra for others, learning to ask first",
+            "ja": "広い肩、短いダークブロンド、藍色の作業着。口数が少なく、人のために一歩余計に動く癖がある。まず尋ねることを学ぶ。",
+            "ko": "넓은 어깨, 짧은 짙은 금발, 남색 작업복. 말수가 적고 남을 위해 한발 더 나서는 버릇이 있으며 먼저 묻는 법을 배운다.",
+            "es": "Hombros anchos, pelo rubio oscuro corto y ropa de trabajo índigo. Habla poco y suele hacer de más por otros; aprende a preguntar primero.",
+            "zh": "寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+          },
+          "pitch": {
+            "en": "36, American, mechanic and father co-parenting his daughter. Broad shoulders, short dark-blond hair, indigo workwear; quiet and prone to doing extra for others, learning to ask first",
+            "ja": "36歳、アメリカ人。整備士で、娘を共同で育てる父親。広い肩、短いダークブロンド、藍色の作業着。口数が少なく、人のために一歩余計に動く癖がある。まず尋ねることを学ぶ。",
+            "ko": "36세, 미국인, 정비사이자 딸을 공동 양육하는 아버지. 넓은 어깨, 짧은 짙은 금발, 남색 작업복. 말수가 적고 남을 위해 한발 더 나서는 버릇이 있으며 먼저 묻는 법을 배운다.",
+            "es": "36 años, estadounidense, mecánico y padre que comparte la crianza de su hija. Hombros anchos, pelo rubio oscuro corto y ropa de trabajo índigo. Habla poco y suele hacer de más por otros; aprende a preguntar primero.",
+            "zh": "36歲，美國人，修車師、共同養育女兒的父親。寬肩、深金短髮、靛藍工裝；有話少、替人多做一步的習慣，學會先問"
+          },
+          "binding_bio": {
+            "en": "Broad shoulders, short dark-blond hair, indigo workwear; quiet and prone to doing extra for others, learning to ask first",
+            "ja": "広い肩、短いダークブロンド、藍色の作業着。口数が少なく、人のために一歩余計に動く癖がある。まず尋ねることを学ぶ。",
+            "ko": "넓은 어깨, 짧은 짙은 금발, 남색 작업복. 말수가 적고 남을 위해 한발 더 나서는 버릇이 있으며 먼저 묻는 법을 배운다.",
+            "es": "Hombros anchos, pelo rubio oscuro corto y ropa de trabajo índigo. Habla poco y suele hacer de más por otros; aprende a preguntar primero."
+          }
+        },
+        {
+          "key": "char_mateo",
+          "canonical": "马特奥",
+          "names": {
+            "zh": "马特奥",
+            "en": "Mateo",
+            "ja": "マテオ",
+            "ko": "마테오",
+            "es": "Mateo"
+          },
+          "role": {
+            "en": "30, Mexican, documentary cinematographer",
+            "ja": "30歳、メキシコ人。ドキュメンタリー撮影監督。",
+            "ko": "30세, 멕시코인, 다큐멘터리 촬영감독",
+            "es": "30 años, mexicano, director de fotografía documental",
+            "zh": "30歲，墨西哥人，紀錄片攝影師"
+          },
+          "looks": {
+            "en": "Black curls, warm brown skin, old canvas jacket; seeks truthful images and will pay the price of not filming",
+            "ja": "黒い巻き毛、温かな褐色の肌、古い帆布ジャケット。真実の映像を求め、撮らない代償も引き受ける。",
+            "ko": "검은 곱슬머리, 따뜻한 갈색 피부, 낡은 캔버스 재킷. 진실한 장면을 추구하고 찍지 않는 대가도 감수한다.",
+            "es": "Rizos negros, piel morena cálida y chaqueta vieja de lona. Busca imágenes auténticas y acepta el coste de no grabar.",
+            "zh": "黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+          },
+          "pitch": {
+            "en": "30, Mexican, documentary cinematographer. Black curls, warm brown skin, old canvas jacket; seeks truthful images and will pay the price of not filming",
+            "ja": "30歳、メキシコ人。ドキュメンタリー撮影監督。黒い巻き毛、温かな褐色の肌、古い帆布ジャケット。真実の映像を求め、撮らない代償も引き受ける。",
+            "ko": "30세, 멕시코인, 다큐멘터리 촬영감독. 검은 곱슬머리, 따뜻한 갈색 피부, 낡은 캔버스 재킷. 진실한 장면을 추구하고 찍지 않는 대가도 감수한다.",
+            "es": "30 años, mexicano, director de fotografía documental. Rizos negros, piel morena cálida y chaqueta vieja de lona. Busca imágenes auténticas y acepta el coste de no grabar.",
+            "zh": "30歲，墨西哥人，紀錄片攝影師。黑捲髮、暖棕皮膚、舊帆布夾克；爭取真實鏡頭，也願意為不拍付出代價"
+          },
+          "binding_bio": {
+            "en": "Black curls, warm brown skin, old canvas jacket; seeks truthful images and will pay the price of not filming",
+            "ja": "黒い巻き毛、温かな褐色の肌、古い帆布ジャケット。真実の映像を求め、撮らない代償も引き受ける。",
+            "ko": "검은 곱슬머리, 따뜻한 갈색 피부, 낡은 캔버스 재킷. 진실한 장면을 추구하고 찍지 않는 대가도 감수한다.",
+            "es": "Rizos negros, piel morena cálida y chaqueta vieja de lona. Busca imágenes auténticas y acepta el coste de no grabar."
+          }
+        },
+        {
+          "key": "char_jasper",
+          "canonical": "贾斯珀",
+          "names": {
+            "zh": "贾斯珀",
+            "en": "Jasper",
+            "ja": "ジャスパー",
+            "ko": "재스퍼",
+            "es": "Jasper"
+          },
+          "role": {
+            "en": "28, Irish, touring bassist and audio repair technician",
+            "ja": "28歳、アイルランド人。ツアーのベーシスト兼音響修理技術者。",
+            "ko": "28세, 아일랜드인, 순회 공연 베이시스트 겸 음향 수리 기술자",
+            "es": "28 años, irlandés, bajista de gira y técnico de reparación de sonido",
+            "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修"
+          },
+          "looks": {
+            "en": "Tousled copper-brown hair, black velvet stage jacket; hides missed commitments with humor, beginning to give concrete schedules",
+            "ja": "無造作な銅褐色の髪、黒いベルベットの舞台用ジャケット。約束を破った過去を冗談で隠すが、具体的な日程を示し始める。",
+            "ko": "헝클어진 구릿빛 갈색 머리, 검은 벨벳 공연 재킷. 약속을 어긴 과거를 유머로 덮지만 구체적인 일정을 내놓기 시작한다.",
+            "es": "Pelo cobrizo despeinado y chaqueta de escenario de terciopelo negro. Oculta incumplimientos con humor y empieza a dar fechas concretas.",
+            "zh": "銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+          },
+          "pitch": {
+            "en": "28, Irish, touring bassist and audio repair technician. Tousled copper-brown hair, black velvet stage jacket; hides missed commitments with humor, beginning to give concrete schedules",
+            "ja": "28歳、アイルランド人。ツアーのベーシスト兼音響修理技術者。無造作な銅褐色の髪、黒いベルベットの舞台用ジャケット。約束を破った過去を冗談で隠すが、具体的な日程を示し始める。",
+            "ko": "28세, 아일랜드인, 순회 공연 베이시스트 겸 음향 수리 기술자. 헝클어진 구릿빛 갈색 머리, 검은 벨벳 공연 재킷. 약속을 어긴 과거를 유머로 덮지만 구체적인 일정을 내놓기 시작한다.",
+            "es": "28 años, irlandés, bajista de gira y técnico de reparación de sonido. Pelo cobrizo despeinado y chaqueta de escenario de terciopelo negro. Oculta incumplimientos con humor y empieza a dar fechas concretas.",
+            "zh": "28歲，愛爾蘭人，巡演貝斯手兼音響維修。銅棕碎髮、黑絲絨演出夾克；拿幽默遮住失約史，開始給出具體日程"
+          },
+          "binding_bio": {
+            "en": "Tousled copper-brown hair, black velvet stage jacket; hides missed commitments with humor, beginning to give concrete schedules",
+            "ja": "無造作な銅褐色の髪、黒いベルベットの舞台用ジャケット。約束を破った過去を冗談で隠すが、具体的な日程を示し始める。",
+            "ko": "헝클어진 구릿빛 갈색 머리, 검은 벨벳 공연 재킷. 약속을 어긴 과거를 유머로 덮지만 구체적인 일정을 내놓기 시작한다.",
+            "es": "Pelo cobrizo despeinado y chaqueta de escenario de terciopelo negro. Oculta incumplimientos con humor y empieza a dar fechas concretas."
+          }
+        },
+        {
+          "key": "char_silas",
+          "canonical": "西拉斯",
+          "names": {
+            "zh": "西拉斯",
+            "en": "Silas",
+            "ja": "サイラス",
+            "ko": "사일러스",
+            "es": "Silas"
+          },
+          "role": {
+            "en": "34, Canadian, volunteer mountain rescuer and forestry technician",
+            "ja": "34歳、カナダ人。山岳救助のボランティア兼林業技術者。",
+            "ko": "34세, 캐나다인, 산악 자원 구조대원 겸 임업 기술자",
+            "es": "34 años, canadiense, rescatista voluntario de montaña y técnico forestal",
+            "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員"
+          },
+          "looks": {
+            "en": "Dark brown buzz cut, olive raincoat; good at making others stop, he must learn to hand over his own shift",
+            "ja": "濃い茶色の短髪、オリーブ色のレインウェア。人を止めるのは得意だが、自分も交代することを学ぶ必要がある。",
+            "ko": "짙은 갈색 짧은 머리, 올리브색 우비. 남을 멈추게 하는 데 능하지만 자신도 교대하는 법을 배워야 한다.",
+            "es": "Pelo castaño oscuro rapado y impermeable verde oliva. Sabe hacer parar a otros, pero debe aprender a relevarse.",
+            "zh": "深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+          },
+          "pitch": {
+            "en": "34, Canadian, volunteer mountain rescuer and forestry technician. Dark brown buzz cut, olive raincoat; good at making others stop, he must learn to hand over his own shift",
+            "ja": "34歳、カナダ人。山岳救助のボランティア兼林業技術者。濃い茶色の短髪、オリーブ色のレインウェア。人を止めるのは得意だが、自分も交代することを学ぶ必要がある。",
+            "ko": "34세, 캐나다인, 산악 자원 구조대원 겸 임업 기술자. 짙은 갈색 짧은 머리, 올리브색 우비. 남을 멈추게 하는 데 능하지만 자신도 교대하는 법을 배워야 한다.",
+            "es": "34 años, canadiense, rescatista voluntario de montaña y técnico forestal. Pelo castaño oscuro rapado y impermeable verde oliva. Sabe hacer parar a otros, pero debe aprender a relevarse.",
+            "zh": "34歲，加拿大人，山地誌願救援員兼林業技術員。深褐寸發、橄欖綠防雨衣；擅長讓別人停下，自己也得學著交班"
+          },
+          "binding_bio": {
+            "en": "Dark brown buzz cut, olive raincoat; good at making others stop, he must learn to hand over his own shift",
+            "ja": "濃い茶色の短髪、オリーブ色のレインウェア。人を止めるのは得意だが、自分も交代することを学ぶ必要がある。",
+            "ko": "짙은 갈색 짧은 머리, 올리브색 우비. 남을 멈추게 하는 데 능하지만 자신도 교대하는 법을 배워야 한다.",
+            "es": "Pelo castaño oscuro rapado y impermeable verde oliva. Sabe hacer parar a otros, pero debe aprender a relevarse."
+          }
+        },
+        {
+          "key": "char_julien",
+          "canonical": "朱利安",
+          "names": {
+            "zh": "朱利安",
+            "en": "Julien",
+            "ja": "ジュリアン",
+            "ko": "줄리앵",
+            "es": "Julien"
+          },
+          "role": {
+            "en": "37, French, coastal ferry captain",
+            "ja": "37歳、フランス人。沿岸フェリーの船長。",
+            "ko": "37세, 프랑스인, 해안 여객선 선장",
+            "es": "37 años, francés, capitán de ferry costero",
+            "zh": "37歲，法國人，海岸渡船船長"
+          },
+          "looks": {
+            "en": "Black hair with a little gray, short navy windproof coat; controls life by timetables, learning to allow rescheduling and reunions",
+            "ja": "少し白髪の混じる黒髪、紺の短い防風コート。時刻表で暮らしを管理するが、予定変更や再会の余地を学ぶ。",
+            "ko": "희끗한 검은 머리, 남색 짧은 방풍 외투. 시간표로 삶을 통제하다 일정 변경과 재회의 여지를 배우게 된다.",
+            "es": "Pelo negro con algunas canas y chaqueta cortavientos azul marino. Controla la vida con horarios y aprende a dejar margen para cambios y reencuentros.",
+            "zh": "黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+          },
+          "pitch": {
+            "en": "37, French, coastal ferry captain. Black hair with a little gray, short navy windproof coat; controls life by timetables, learning to allow rescheduling and reunions",
+            "ja": "37歳、フランス人。沿岸フェリーの船長。少し白髪の混じる黒髪、紺の短い防風コート。時刻表で暮らしを管理するが、予定変更や再会の余地を学ぶ。",
+            "ko": "37세, 프랑스인, 해안 여객선 선장. 희끗한 검은 머리, 남색 짧은 방풍 외투. 시간표로 삶을 통제하다 일정 변경과 재회의 여지를 배우게 된다.",
+            "es": "37 años, francés, capitán de ferry costero. Pelo negro con algunas canas y chaqueta cortavientos azul marino. Controla la vida con horarios y aprende a dejar margen para cambios y reencuentros.",
+            "zh": "37歲，法國人，海岸渡船船長。黑髮帶少許灰、藏藍防風短外套；習慣靠班表掌控生活，學會給改期和重逢留餘地"
+          },
+          "binding_bio": {
+            "en": "Black hair with a little gray, short navy windproof coat; controls life by timetables, learning to allow rescheduling and reunions",
+            "ja": "少し白髪の混じる黒髪、紺の短い防風コート。時刻表で暮らしを管理するが、予定変更や再会の余地を学ぶ。",
+            "ko": "희끗한 검은 머리, 남색 짧은 방풍 외투. 시간표로 삶을 통제하다 일정 변경과 재회의 여지를 배우게 된다.",
+            "es": "Pelo negro con algunas canas y chaqueta cortavientos azul marino. Controla la vida con horarios y aprende a dejar margen para cambios y reencuentros."
+          }
+        },
+        {
+          "key": "char_ada",
+          "canonical": "艾达",
+          "names": {
+            "zh": "艾达",
+            "en": "Ada",
+            "ja": "エイダ",
+            "ko": "에이다",
+            "es": "Ada"
+          },
+          "role": {
+            "en": "58, American, interviewee and community archive volunteer",
+            "ja": "58歳、アメリカ人。取材対象者で地域資料のボランティア。",
+            "ko": "58세, 미국인, 인터뷰 참여자이자 지역 기록 자원봉사자",
+            "es": "58 años, estadounidense, entrevistada y voluntaria del archivo comunitario",
+            "zh": "58歲，美國人，受訪者與社區檔案志願者"
+          },
+          "looks": {
+            "en": "Silver hair, red raincoat; retains her right to withdraw and authorize again",
+            "ja": "銀髪、赤いレインコート。撤回と再許諾の権利を保つ。",
+            "ko": "은발, 붉은 우비. 철회하고 다시 허가할 권리를 가진다.",
+            "es": "Cabello plateado y chubasquero rojo. Conserva el derecho a retirar y renovar su autorización.",
+            "zh": "銀髮、紅色雨衣；保留撤回與再授權的權利"
+          },
+          "pitch": {
+            "en": "58, American, interviewee and community archive volunteer. Silver hair, red raincoat; retains her right to withdraw and authorize again",
+            "ja": "58歳、アメリカ人。取材対象者で地域資料のボランティア。銀髪、赤いレインコート。撤回と再許諾の権利を保つ。",
+            "ko": "58세, 미국인, 인터뷰 참여자이자 지역 기록 자원봉사자. 은발, 붉은 우비. 철회하고 다시 허가할 권리를 가진다.",
+            "es": "58 años, estadounidense, entrevistada y voluntaria del archivo comunitario. Cabello plateado y chubasquero rojo. Conserva el derecho a retirar y renovar su autorización.",
+            "zh": "58歲，美國人，受訪者與社區檔案志願者。銀髮、紅色雨衣；保留撤回與再授權的權利"
+          },
+          "binding_bio": {
+            "en": "Silver hair, red raincoat; retains her right to withdraw and authorize again",
+            "ja": "銀髪、赤いレインコート。撤回と再許諾の権利を保つ。",
+            "ko": "은발, 붉은 우비. 철회하고 다시 허가할 권리를 가진다.",
+            "es": "Cabello plateado y chubasquero rojo. Conserva el derecho a retirar y renovar su autorización."
+          }
+        }
+      ],
+      "games": {
+        "g_road_c01_s3": {
+          "names": {
+            "zh": "現場核對·舊便利站",
+            "en": "On-site Check · Old Convenience Stop",
+            "ja": "現場確認・古い売店",
+            "ko": "현장 확인 · 오래된 편의점 휴게소",
+            "es": "Comprobación sobre el terreno · Vieja tienda de carretera"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．新胎裝好。櫃檯上有一張受訪者寄來的撤回單。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：新胎裝好。櫃檯上有一張受訪者寄來的撤回單。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The new tires are fitted. An interviewee's withdrawal form lies on the counter.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The new tires are fitted. An interviewee's withdrawal form lies on the counter."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. タイヤ交換が済んだ。カウンターに取材協力者からの撤回届がある。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: タイヤ交換が済んだ。カウンターに取材協力者からの撤回届がある。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 새 타이어가 장착됐다. 계산대에 인터뷰 참여자가 보낸 철회서가 있다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 새 타이어가 장착됐다. 계산대에 인터뷰 참여자가 보낸 철회서가 있다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Los neumáticos están puestos. En el mostrador hay una solicitud de retirada enviada por una entrevistada.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Los neumáticos están puestos. En el mostrador hay una solicitud de retirada enviada por una entrevistada."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．新胎装好。柜台上有一张受访者寄来的撤回单。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：新胎装好。柜台上有一张受访者寄来的撤回单。"
+          }
+        },
+        "g_road_c01_s1": {
+          "names": {
+            "zh": "現場核對·租車棚·加州外緣",
+            "en": "On-site Check · Rental Shed · California Outskirts",
+            "ja": "現場確認・レンタカー小屋・カリフォルニア外縁",
+            "ko": "현장 확인 · 렌터카 창고 · 캘리포니아 외곽",
+            "es": "Comprobación sobre el terreno · Cobertizo de alquiler · Afueras de California"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．你是艾薇，29歲，獨立電臺主持人。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：你是艾薇，29歲，獨立電臺主持人。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. You're Ivy, 29, an independent radio host.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: You're Ivy, 29, an independent radio host."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. あなたはアイヴィー、29歳の独立系ラジオ司会者。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: あなたはアイヴィー、29歳の独立系ラジオ司会者。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 당신은 29세 독립 라디오 진행자 아이비다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 당신은 29세 독립 라디오 진행자 아이비다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Eres Ivy, de 29 años, presentadora de radio independiente.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Eres Ivy, de 29 años, presentadora de radio independiente."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．你是艾薇，29岁，独立电台主持人。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：你是艾薇，29岁，独立电台主持人。"
+          }
+        },
+        "g_road_c02_s3": {
+          "names": {
+            "zh": "現場核對·舊郵務所",
+            "en": "On-site Check · Old Post Office",
+            "ja": "現場確認・古い郵便局",
+            "ko": "현장 확인 · 옛 우체국",
+            "es": "Comprobación sobre el terreno · Antigua oficina postal"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．舊郵務所是當前會面的地點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：舊郵務所是當前會面的地點。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The old post office is the current meeting place.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The old post office is the current meeting place."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 古い郵便局が今の待ち合わせ場所です。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 古い郵便局が今の待ち合わせ場所です。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 옛 우체국은 현재 만나는 장소입니다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 옛 우체국은 현재 만나는 장소입니다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La antigua oficina postal es el lugar actual de encuentro.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La antigua oficina postal es el lugar actual de encuentro."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．旧邮务所是当前会面的地点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：旧邮务所是当前会面的地点。"
+          }
+        },
+        "g_road_c02_s1": {
+          "names": {
+            "zh": "現場核對·鹽谷加油站",
+            "en": "On-site Check · Salt Valley Gas Station",
+            "ja": "現場確認・ソルトバレーのガソリンスタンド",
+            "ko": "현장 확인 · 솔트밸리 주유소",
+            "es": "Comprobación sobre el terreno · Gasolinera de Valle Salado"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．分攤保住一晚住宿費，同行範圍只到鹽谷。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：分攤保住一晚住宿費，同行範圍只到鹽谷。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Sharing preserves a night's lodging money. You travel together only as far as Salt Valley.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Sharing preserves a night's lodging money. You travel together only as far as Salt Valley."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 分担で1泊分の宿代を守れる。同行はソルトバレーまで。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 分担で1泊分の宿代を守れる。同行はソルトバレーまで。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 분담으로 하룻밤 숙박비를 아낀다. 동행은 솔트밸리까지다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 분담으로 하룻밤 숙박비를 아낀다. 동행은 솔트밸리까지다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Compartir conserva el dinero de una noche. El trayecto juntos acaba en Valle Salado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Compartir conserva el dinero de una noche. El trayecto juntos acaba en Valle Salado."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．分摊保住一晚住宿费，同行范围只到盐谷。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：分摊保住一晚住宿费，同行范围只到盐谷。"
+          }
+        },
+        "g_road_c03_s3": {
+          "names": {
+            "zh": "現場核對·縣集市卸貨口",
+            "en": "On-site Check · County Fair Loading Entrance",
+            "ja": "現場確認・郡祭りの荷下ろし口",
+            "ko": "현장 확인 · 카운티 축제 하역 입구",
+            "es": "Comprobación sobre el terreno · Acceso de descarga de la feria"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．工作人員確認封路仍有效，並蓋下路線核驗章。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：工作人員確認封路仍有效，並蓋下路線核驗章。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Staff confirm the closure is still active and stamp the route verification.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Staff confirm the closure is still active and stamp the route verification."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 係員が通行止め継続を確認し、経路確認の印を押した。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 係員が通行止め継続を確認し、経路確認の印を押した。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 직원이 폐쇄 유효를 확인하고 경로 확인 도장을 찍는다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 직원이 폐쇄 유효를 확인하고 경로 확인 도장을 찍는다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. El personal confirma que sigue cerrado y sella la verificación de ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: El personal confirma que sigue cerrado y sella la verificación de ruta."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．工作人员确认封路仍有效，并盖下路线核验章。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：工作人员确认封路仍有效，并盖下路线核验章。"
+          }
+        },
+        "g_road_c03_s1": {
+          "names": {
+            "zh": "現場核對·戈壁候車站",
+            "en": "On-site Check · Desert Bus Stop",
+            "ja": "現場確認・荒野のバス停",
+            "ko": "현장 확인 · 사막 버스 정류장",
+            "es": "Comprobación sobre el terreno · Parada del desierto"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．他是自由紀錄片攝影師，下一站約好了拍縣集市。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：他是自由紀錄片攝影師，下一站約好了拍縣集市。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. He's a freelance documentary cinematographer, booked to film the county fair next.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: He's a freelance documentary cinematographer, booked to film the county fair next."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 彼はフリーのドキュメンタリー撮影者。次は郡の祭りで撮影の約束がある。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 彼はフリーのドキュメンタリー撮影者。次は郡の祭りで撮影の約束がある。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 그는 프리랜서 다큐 촬영감독이며 다음 일정은 카운티 축제 촬영이다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 그는 프리랜서 다큐 촬영감독이며 다음 일정은 카운티 축제 촬영이다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Es director de fotografía documental autónomo y tiene acordado grabar en la feria del condado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Es director de fotografía documental autónomo y tiene acordado grabar en la feria del condado."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．他是自由纪录片摄影师，下一站约好了拍县集市。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：他是自由纪录片摄影师，下一站约好了拍县集市。"
+          }
+        },
+        "g_road_c04_s3": {
+          "names": {
+            "zh": "現場核對·暖棚",
+            "en": "On-site Check · Heated Shelter",
+            "ja": "現場確認・暖房付きの仮設小屋",
+            "ko": "현장 확인 · 난방 천막",
+            "es": "Comprobación sobre el terreno · Refugio cálido"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．他舉起掌心示意問候，等你決定碰杯還是隻點頭。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：他舉起掌心示意問候，等你決定碰杯還是隻點頭。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. He raises his palm in greeting, waiting for you to choose a toast or just a nod.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: He raises his palm in greeting, waiting for you to choose a toast or just a nod."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 挨拶に掌を上げ、乾杯するかうなずくだけか、あなたが決めるのを待つ。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 挨拶に掌を上げ、乾杯するかうなずくだけか、あなたが決めるのを待つ。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 손바닥을 들어 인사하고 건배할지 고개만 끄덕일지 기다린다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 손바닥을 들어 인사하고 건배할지 고개만 끄덕일지 기다린다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Alza la mano para saludar y espera que decidas si brindar o solo asentir.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Alza la mano para saludar y espera que decidas si brindar o solo asentir."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．他举起掌心示意问候，等你决定碰杯还是只点头。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：他举起掌心示意问候，等你决定碰杯还是只点头。"
+          }
+        },
+        "g_road_c04_s1": {
+          "names": {
+            "zh": "現場核對·縣集市服務檯",
+            "en": "On-site Check · County Fair Information Desk",
+            "ja": "現場確認・郡祭りの案内所",
+            "ko": "현장 확인 · 카운티 축제 안내소",
+            "es": "Comprobación sobre el terreno · Punto de atención de la feria"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．他把鏡頭朝窗外，私人語音和車牌退出拍攝範圍。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：他把鏡頭朝窗外，私人語音和車牌退出拍攝範圍。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. He turns the lens outside. Private audio and license plates stay out of frame.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: He turns the lens outside. Private audio and license plates stay out of frame."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. レンズを窓外へ向け、私的な音声とナンバーは撮影範囲から外す。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: レンズを窓外へ向け、私的な音声とナンバーは撮影範囲から外す。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 렌즈를 창밖으로 돌리고 사적인 음성과 번호판은 촬영에서 제외한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 렌즈를 창밖으로 돌리고 사적인 음성과 번호판은 촬영에서 제외한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Orienta la cámara fuera. Los audios privados y las matrículas quedan excluidos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Orienta la cámara fuera. Los audios privados y las matrículas quedan excluidos."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．他把镜头朝窗外，私人语音和车牌退出拍摄范围。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：他把镜头朝窗外，私人语音和车牌退出拍摄范围。"
+          }
+        },
+        "g_road_c05_s3": {
+          "names": {
+            "zh": "現場核對·露天停車位",
+            "en": "On-site Check · Outdoor Parking Space",
+            "ja": "現場確認・屋外の駐車スペース",
+            "ko": "현장 확인 · 야외 주차 공간",
+            "es": "Comprobación sobre el terreno · Plaza de aparcamiento exterior"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．誤傳來自宣傳商發給地方活動的試聽片，並非你的檔案原件。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：誤傳來自宣傳商發給地方活動的試聽片，並非你的檔案原件。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The misquotation came from a promotional preview sent to local events, not your original archive.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The misquotation came from a promotional preview sent to local events, not your original archive."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 誤情報は宣伝業者が地域イベントへ送った試聴片からで、あなたの原資料ではない。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 誤情報は宣伝業者が地域イベントへ送った試聴片からで、あなたの原資料ではない。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 잘못 퍼진 내용는 홍보업자가 지역 행사에 보낸 미리 듣기에서 왔다. 당신 기록 원본이 아니다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 잘못 퍼진 내용는 홍보업자가 지역 행사에 보낸 미리 듣기에서 왔다. 당신 기록 원본이 아니다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La difusión errónea viene de una muestra promocional enviada a eventos locales, no de tu archivo original.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La difusión errónea viene de una muestra promocional enviada a eventos locales, no de tu archivo original."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．误传来自宣传商发给地方活动的试听片，并非你的档案原件。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：误传来自宣传商发给地方活动的试听片，并非你的档案原件。"
+          }
+        },
+        "g_road_c05_s1": {
+          "names": {
+            "zh": "現場核對·沙漠餐車",
+            "en": "On-site Check · Desert Food Truck",
+            "ja": "現場確認・砂漠のフードトラック",
+            "ko": "현장 확인 · 사막 푸드트럭",
+            "es": "Comprobación sobre el terreno · Camión de comida del desierto"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．他是巡演樂手，能修老音響，不能替你籤錄音授權。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：他是巡演樂手，能修老音響，不能替你籤錄音授權。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. He's a touring musician who repairs old audio gear. He can't sign recording releases for you.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: He's a touring musician who repairs old audio gear. He can't sign recording releases for you."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. ツアーの楽手で古い音響機器は直せるが、録音許諾の署名は代われない。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: ツアーの楽手で古い音響機器は直せるが、録音許諾の署名は代われない。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 그는 순회 음악가로 낡은 음향 기기는 고쳐도 녹음 허가는 대신 서명 못 한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 그는 순회 음악가로 낡은 음향 기기는 고쳐도 녹음 허가는 대신 서명 못 한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Es músico de gira y repara equipos antiguos, pero no puede firmar permisos de grabación por ti.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Es músico de gira y repara equipos antiguos, pero no puede firmar permisos de grabación por ti."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．他是巡演乐手，能修老音响，不能替你签录音授权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：他是巡演乐手，能修老音响，不能替你签录音授权。"
+          }
+        },
+        "g_road_c06_s3": {
+          "names": {
+            "zh": "現場核對·空點唱亭",
+            "en": "On-site Check · Empty Song-Request Booth",
+            "ja": "現場確認・空のリクエスト小屋",
+            "ko": "현장 확인 · 빈 신청곡 부스",
+            "es": "Comprobación sobre el terreno · Cabina vacía de peticiones"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．主辦方簽收勘誤，署名和匿名要求分別寫入表格。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：主辦方簽收勘誤，署名和匿名要求分別寫入表格。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The organizer acknowledges the correction. Credit and anonymity requests are entered separately.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The organizer acknowledges the correction. Credit and anonymity requests are entered separately."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 主催者は訂正を受領し、記名と匿名の要求を別々に書き込む。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 主催者は訂正を受領し、記名と匿名の要求を別々に書き込む。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 주최자가 정정을 수령하고 실명과 익명 요청을 각각 기록한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 주최자가 정정을 수령하고 실명과 익명 요청을 각각 기록한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La organización recibe la corrección; los créditos y peticiones de anonimato se registran aparte.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La organización recibe la corrección; los créditos y peticiones de anonimato se registran aparte."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．主办方签收勘误，署名和匿名要求分别写入表格。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：主办方签收勘误，署名和匿名要求分别写入表格。"
+          }
+        },
+        "g_road_c06_s1": {
+          "names": {
+            "zh": "現場核對·河谷露天舞臺",
+            "en": "On-site Check · River Valley Outdoor Stage",
+            "ja": "現場確認・川の谷の野外舞台",
+            "ko": "현장 확인 · 강 계곡 야외 무대",
+            "es": "Comprobación sobre el terreno · Escenario al aire libre del valle"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．交接僅採用時間證據，私人鏡頭留在本地。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：交接僅採用時間證據，私人鏡頭留在本地。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Only timing evidence is used in the handover. Private footage stays local.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Only timing evidence is used in the handover. Private footage stays local."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 引き継ぎに使うのは時刻の証拠だけ。私的映像は手元に残す。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 引き継ぎに使うのは時刻の証拠だけ。私的映像は手元に残す。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 인계에는 시간 증거만 쓰고 사적 영상은 로컬에 둔다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 인계에는 시간 증거만 쓰고 사적 영상은 로컬에 둔다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La entrega solo usa pruebas de tiempo. Las imágenes privadas quedan en local.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La entrega solo usa pruebas de tiempo. Las imágenes privadas quedan en local."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．交接仅采用时间证据，私人镜头留在本地。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：交接仅采用时间证据，私人镜头留在本地。"
+          }
+        },
+        "g_road_c07_s3": {
+          "names": {
+            "zh": "現場核對·公用暖屋",
+            "en": "On-site Check · Communal Heated Room",
+            "ja": "現場確認・共同の暖房室",
+            "ko": "현장 확인 · 공용 난방실",
+            "es": "Comprobación sobre el terreno · Sala común climatizada"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．替代路線已由值班員核驗。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：替代路線已由值班員核驗。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The duty officer has verified the alternative route.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The duty officer has verified the alternative route."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 代替路は当直者が確認済み。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 代替路は当直者が確認済み。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 당직자가 대체 경로를 확인했다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 당직자가 대체 경로를 확인했다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La persona de guardia ha verificado la ruta alternativa.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La persona de guardia ha verificado la ruta alternativa."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．替代路线已由值班员核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：替代路线已由值班员核验。"
+          }
+        },
+        "g_road_c07_s1": {
+          "names": {
+            "zh": "現場核對·林線服務站",
+            "en": "On-site Check · Treeline Service Station",
+            "ja": "現場確認・森林限界のサービス拠点",
+            "ko": "현장 확인 · 수목한계선 휴게소",
+            "es": "Comprobación sobre el terreno · Puesto de servicio del límite forestal"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．他要去山口交救援物資，你的路線與他重合四十公里。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：他要去山口交救援物資，你的路線與他重合四十公里。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. He is delivering rescue supplies to the pass. Your routes overlap for 40 kilometers.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: He is delivering rescue supplies to the pass. Your routes overlap for 40 kilometers."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 峠へ救助物資を届けに行く。あなたとは40キロ経路が重なる。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 峠へ救助物資を届けに行く。あなたとは40キロ経路が重なる。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 그는 고개로 구조 물자를 나르고 경로가 40킬로미터 겹친다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 그는 고개로 구조 물자를 나르고 경로가 40킬로미터 겹친다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Lleva suministros de rescate al puerto de montaña. Compartís 40 kilómetros de ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Lleva suministros de rescate al puerto de montaña. Compartís 40 kilómetros de ruta."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．他要去山口交救援物资，你的路线与他重合四十公里。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：他要去山口交救援物资，你的路线与他重合四十公里。"
+          }
+        },
+        "g_road_c08_s3": {
+          "names": {
+            "zh": "現場核對·高處避險點",
+            "en": "On-site Check · High-Ground Safety Point",
+            "ja": "現場確認・高台の避難地点",
+            "ko": "현장 확인 · 고지대 대피 지점",
+            "es": "Comprobación sobre el terreno · Punto seguro elevado"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．乘客和物資已經按批准車位清點。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：乘客和物資已經按批准車位清點。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Passengers and supplies are counted against the approved seating plan.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Passengers and supplies are counted against the approved seating plan."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 認可された座席割りに従い、人と物資の確認を済ませた。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 認可された座席割りに従い、人と物資の確認を済ませた。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 승인 좌석에 따라 승객과 물자 점검이 끝났다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 승인 좌석에 따라 승객과 물자 점검이 끝났다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Se han contado pasajeros y suministros según las plazas autorizadas.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Se han contado pasajeros y suministros según las plazas autorizadas."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．乘客和物资已经按批准车位清点。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：乘客和物资已经按批准车位清点。"
+          }
+        },
+        "g_road_c08_s1": {
+          "names": {
+            "zh": "現場核對·山霧路障",
+            "en": "On-site Check · Foggy Mountain Roadblock",
+            "ja": "現場確認・山霧のバリケード",
+            "ko": "현장 확인 · 산안개 도로 장벽",
+            "es": "Comprobación sobre el terreno · Barrera entre niebla de montaña"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．行程拆分並分別留有退出與休息時間。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：行程拆分並分別留有退出與休息時間。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The journey is split, with time for each to leave or rest.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The journey is split, with time for each to leave or rest."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 旅程を分け、それぞれ退出と休息の時間を設ける。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 旅程を分け、それぞれ退出と休息の時間を設ける。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 일정을 나눠 각자 이탈과 휴식 시간을 남긴다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 일정을 나눠 각자 이탈과 휴식 시간을 남긴다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. El trayecto se divide con tiempo para que cada uno se retire o descanse.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: El trayecto se divide con tiempo para que cada uno se retire o descanse."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．行程拆分并分别留有退出与休息时间。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：行程拆分并分别留有退出与休息时间。"
+          }
+        },
+        "g_road_c09_s3": {
+          "names": {
+            "zh": "現場核對·海堤步行入口",
+            "en": "On-site Check · Seawall Walking Entrance",
+            "ja": "現場確認・海堤歩道の入口",
+            "ko": "현장 확인 · 방파제 도보 입구",
+            "es": "Comprobación sobre el terreno · Entrada peatonal del dique"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．公開步道與寄存窗口已核驗。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：公開步道與寄存窗口已核驗。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The public path and collection window have been verified.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The public path and collection window have been verified."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 公開歩道と受取窓口は確認済み。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 公開歩道と受取窓口は確認済み。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 공공 산책로와 수령 창구를 확인했다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 공공 산책로와 수령 창구를 확인했다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. El sendero público y el horario de recogida están verificados.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: El sendero público y el horario de recogida están verificados."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．公开步道与寄存窗口已核验。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：公开步道与寄存窗口已核验。"
+          }
+        },
+        "g_road_c09_s1": {
+          "names": {
+            "zh": "現場核對·海堤鎮小碼頭",
+            "en": "On-site Check · Seawall Town Small Pier",
+            "ja": "現場確認・海堤の町の小埠頭",
+            "ko": "현장 확인 · 방파제 마을 작은 부두",
+            "es": "Comprobación sobre el terreno · Embarcadero del pueblo del dique"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．朱利安是海岸渡船船長。封港後，他要步行送還沿線託運物品。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：朱利安是海岸渡船船長。封港後，他要步行送還沿線託運物品。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Julien is a coastal ferry captain. With the port closed, he must return shipped items along the route on foot.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Julien is a coastal ferry captain. With the port closed, he must return shipped items along the route on foot."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. ジュリアンは沿岸フェリーの船長。港が閉じたので、沿線の託送品を歩いて返す。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: ジュリアンは沿岸フェリーの船長。港が閉じたので、沿線の託送品を歩いて返す。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 줄리앵은 해안 여객선 선장이다. 항구 폐쇄 뒤 걸어서 길가의 탁송품을 돌려줘야 한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 줄리앵은 해안 여객선 선장이다. 항구 폐쇄 뒤 걸어서 길가의 탁송품을 돌려줘야 한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Julien es capitán de ferry costero. Cerrado el puerto, debe devolver a pie los envíos de la ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Julien es capitán de ferry costero. Cerrado el puerto, debe devolver a pie los envíos de la ruta."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：朱利安是海岸渡船船长。封港后，他要步行送还沿线托运物品。"
+          }
+        },
+        "g_road_c10_s3": {
+          "names": {
+            "zh": "現場核對·空銀幕下",
+            "en": "On-site Check · Beneath the Empty Screen",
+            "ja": "現場確認・空のスクリーンの下",
+            "ko": "현장 확인 · 빈 스크린 아래",
+            "es": "Comprobación sobre el terreno · Bajo la pantalla vacía"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．碼頭工人確認錄音內容及播出範圍。宣傳商撤下未授權的節選。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：碼頭工人確認錄音內容及播出範圍。宣傳商撤下未授權的節選。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The dockworker confirms the audio and broadcast scope. The promoter removes the unauthorized excerpt.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The dockworker confirms the audio and broadcast scope. The promoter removes the unauthorized excerpt."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 港湾労働者は内容と放送範囲を確認し、宣伝業者は無許諾の抜粋を削除した。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 港湾労働者は内容と放送範囲を確認し、宣伝業者は無許諾の抜粋を削除した。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 부두 노동자가 내용과 방송 범위를 확인하고 홍보업자가 무허가 발췌를 내렸다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 부두 노동자가 내용과 방송 범위를 확인하고 홍보업자가 무허가 발췌를 내렸다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. El estibador confirma contenido y alcance; el promotor retira el extracto no autorizado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: El estibador confirma contenido y alcance; el promotor retira el extracto no autorizado."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：码头工人确认录音内容及播出范围。宣传商撤下未授权的节选。"
+          }
+        },
+        "g_road_c10_s1": {
+          "names": {
+            "zh": "現場核對·汽車影院入口",
+            "en": "On-site Check · Drive-in Entrance",
+            "ja": "現場確認・ドライブイン映画館の入口",
+            "ko": "현장 확인 · 자동차 극장 입구",
+            "es": "Comprobación sobre el terreno · Entrada del autocine"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．朱利安推託運車與你同行，沿途可聊他為何回到渡口。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：朱利安推託運車與你同行，沿途可聊他為何回到渡口。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Julien walks beside you pushing the freight cart. You may ask why he returned to the ferry.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Julien walks beside you pushing the freight cart. You may ask why he returned to the ferry."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. ジュリアンが託送カートを押して同行する。途中、渡し場へ戻った理由を聞ける。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: ジュリアンが託送カートを押して同行する。途中、渡し場へ戻った理由を聞ける。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 줄리앵이 운송 카트를 밀며 동행한다. 왜 나루터로 돌아왔는지 물어도 된다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 줄리앵이 운송 카트를 밀며 동행한다. 왜 나루터로 돌아왔는지 물어도 된다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Julien empuja el carro a tu lado. Puedes hablar de por qué volvió al ferry.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Julien empuja el carro a tu lado. Puedes hablar de por qué volvió al ferry."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．朱利安推托运车与你同行，沿途可聊他为何回到渡口。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：朱利安推托运车与你同行，沿途可聊他为何回到渡口。"
+          }
+        },
+        "g_road_c11_s3": {
+          "names": {
+            "zh": "現場核對·餐館公共露臺",
+            "en": "On-site Check · Diner Public Terrace",
+            "ja": "現場確認・食堂の公共テラス",
+            "ko": "현장 확인 · 식당 공용 테라스",
+            "es": "Comprobación sobre el terreno · Terraza pública del restaurante"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．同行清單和私人意願被明確分開。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：同行清單和私人意願被明確分開。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The travel roster and personal wishes are explicitly separated.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The travel roster and personal wishes are explicitly separated."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 同行者の一覧と個人の意思を明確に分けた。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 同行者の一覧と個人の意思を明確に分けた。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 동행 명단과 개인 의사를 명확히 나눴다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 동행 명단과 개인 의사를 명확히 나눴다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La lista de viaje y los deseos personales quedan claramente separados.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La lista de viaje y los deseos personales quedan claramente separados."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．同行清单和私人意愿被明确分开。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：同行清单和私人意愿被明确分开。"
+          }
+        },
+        "g_road_c11_s1": {
+          "names": {
+            "zh": "現場核對·公路餐館門口",
+            "en": "On-site Check · Roadside Diner Entrance",
+            "ja": "現場確認・ロードサイド食堂の入口",
+            "ko": "현장 확인 · 도로변 식당 입구",
+            "es": "Comprobación sobre el terreno · Entrada del restaurante de carretera"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．勘誤進入現場廣播，匿名新內容待授權複核。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：勘誤進入現場廣播，匿名新內容待授權複核。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The correction enters the live announcement. Anonymous new content awaits permission checks.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The correction enters the live announcement. Anonymous new content awaits permission checks."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 訂正を会場放送に入れ、匿名の新規内容は許諾確認を待つ。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 訂正を会場放送に入れ、匿名の新規内容は許諾確認を待つ。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 정정이 현장 방송에 반영되고 새 익명 내용은 허가 확인을 기다린다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 정정이 현장 방송에 반영되고 새 익명 내용은 허가 확인을 기다린다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La corrección entra en la megafonía. El nuevo contenido anónimo espera verificar permisos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La corrección entra en la megafonía. El nuevo contenido anónimo espera verificar permisos."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．勘误进入现场广播，匿名新内容待授权复核。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：勘误进入现场广播，匿名新内容待授权复核。"
+          }
+        },
+        "g_road_c12_s3": {
+          "names": {
+            "zh": "現場核對·公共通訊站",
+            "en": "On-site Check · Public Communications Station",
+            "ja": "現場確認・公共通信所",
+            "ko": "현장 확인 · 공공 통신소",
+            "es": "Comprobación sobre el terreno · Puesto público de comunicaciones"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．獲准播出的素材版號與授權書已經對應。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：獲准播出的素材版號與授權書已經對應。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Approved material versions are now matched with their release forms.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Approved material versions are now matched with their release forms."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 放送を認めた素材の版番号と許諾書が対応づけられた。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 放送を認めた素材の版番号と許諾書が対応づけられた。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 허가된 방송 자료 버전과 허가서를 대조했다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 허가된 방송 자료 버전과 허가서를 대조했다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Las versiones autorizadas ya corresponden a sus permisos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Las versiones autorizadas ya corresponden a sus permisos."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．获准播出的素材版号与授权书已经对应。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：获准播出的素材版号与授权书已经对应。"
+          }
+        },
+        "g_road_c12_s1": {
+          "names": {
+            "zh": "現場核對·潮溼的維修停靠區",
+            "en": "On-site Check · Damp Maintenance Pull-off",
+            "ja": "現場確認・湿った整備待避所",
+            "ko": "현장 확인 · 젖은 정비 정차 구역",
+            "es": "Comprobación sobre el terreno · Apartadero de mantenimiento húmedo"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．諾亞先送配件，你在留守點拿到遲到乘客的簽收憑證。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：諾亞先送配件，你在留守點拿到遲到乘客的簽收憑證。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Noah delivers parts first. At the waiting point, you receive the late passenger's signed receipt.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Noah delivers parts first. At the waiting point, you receive the late passenger's signed receipt."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. ノアは先に部品を届ける。あなたは留守拠点で遅着客の受領証を得る。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: ノアは先に部品を届ける。あなたは留守拠点で遅着客の受領証を得る。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 노아는 부품을 먼저 보내고 당신은 잔류 지점에서 늦은 승객의 수령증을 받는다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 노아는 부품을 먼저 보내고 당신은 잔류 지점에서 늦은 승객의 수령증을 받는다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Noah lleva las piezas primero; tú recibes en el puesto el comprobante del pasajero retrasado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Noah lleva las piezas primero; tú recibes en el puesto el comprobante del pasajero retrasado."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：诺亚先送配件，你在留守点拿到迟到乘客的签收凭证。"
+          }
+        },
+        "g_road_c13_s3": {
+          "names": {
+            "zh": "現場核對·海堤臺階",
+            "en": "On-site Check · Seawall Steps",
+            "ja": "現場確認・海堤の階段",
+            "ko": "현장 확인 · 방파제 계단",
+            "es": "Comprobación sobre el terreno · Escaleras del dique"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．職業意向各有代價，電臺明天會等你親口作答。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：職業意向各有代價，電臺明天會等你親口作答。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Every career direction has costs. Tomorrow the station waits for your own answer.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Every career direction has costs. Tomorrow the station waits for your own answer."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. どの仕事の選択にも代償がある。明日、ラジオ局はあなた自身の答えを待つ。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: どの仕事の選択にも代償がある。明日、ラジオ局はあなた自身の答えを待つ。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 직업 선택에는 각자 대가가 있다. 방송국은 내일 직접 답하기를 기다린다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 직업 선택에는 각자 대가가 있다. 방송국은 내일 직접 답하기를 기다린다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Cada opción profesional tiene costes. Mañana la emisora espera tu respuesta personal.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Cada opción profesional tiene costes. Mañana la emisora espera tu respuesta personal."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．职业意向各有代价，电台明天会等你亲口作答。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：职业意向各有代价，电台明天会等你亲口作答。"
+          }
+        },
+        "g_road_c13_s1": {
+          "names": {
+            "zh": "現場核對·海邊停車帶",
+            "en": "On-site Check · Seaside Lay-by",
+            "ja": "現場確認・海辺の待避帯",
+            "ko": "현장 확인 · 해변 정차 구역",
+            "es": "Comprobación sobre el terreno · Apartadero junto al mar"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．艾達簽下撤回回執，未獲授權的部分從節目單剔除。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：艾達簽下撤回回執，未獲授權的部分從節目單剔除。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. Ada signs the withdrawal receipt. Unauthorized sections leave the program.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: Ada signs the withdrawal receipt. Unauthorized sections leave the program."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. エイダは撤回の受領書に署名し、未許諾部分は番組から外す。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: エイダは撤回の受領書に署名し、未許諾部分は番組から外す。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 에이다가 철회 수령증에 서명하고 미허가 부분은 편성에서 빠진다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 에이다가 철회 수령증에 서명하고 미허가 부분은 편성에서 빠진다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Ada firma el recibo de retirada. Se excluyen del programa las partes no autorizadas.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Ada firma el recibo de retirada. Se excluyen del programa las partes no autorizadas."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．艾达签下撤回回执，未获授权的部分从节目单剔除。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：艾达签下撤回回执，未获授权的部分从节目单剔除。"
+          }
+        },
+        "g_road_c14_s3": {
+          "names": {
+            "zh": "現場核對·電臺外的觀海人行道",
+            "en": "On-site Check · Sea-View Walk Outside the Station",
+            "ja": "現場確認・ラジオ局の外の海を望む歩道",
+            "ko": "현장 확인 · 방송국 밖 바다 전망 보도",
+            "es": "Comprobación sobre el terreno · Paseo con vistas al mar ante la emisora"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．短時段播出完成，電臺保留下一輪公開製作招募。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：短時段播出完成，電臺保留下一輪公開製作招募。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The short broadcast is complete. The station retains an open call for the next production round.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The short broadcast is complete. The station retains an open call for the next production round."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 短い放送が終わり、ラジオ局は次の公開制作募集を残している。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 短い放送が終わり、ラジオ局は次の公開制作募集を残している。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 짧은 방송이 끝났고 방송국은 다음 공개 제작 모집을 유지한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 짧은 방송이 끝났고 방송국은 다음 공개 제작 모집을 유지한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La emisión breve termina. La emisora mantiene la próxima convocatoria pública de producción.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La emisión breve termina. La emisora mantiene la próxima convocatoria pública de producción."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．短时段播出完成，电台保留下一轮公开制作招募。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：短时段播出完成，电台保留下一轮公开制作招募。"
+          }
+        },
+        "g_road_c14_s1": {
+          "names": {
+            "zh": "現場核對·十七號候播室",
+            "en": "On-site Check · Radio 17 Green Room",
+            "ja": "現場確認・ラジオ17の控室",
+            "ko": "현장 확인 · 라디오 17 대기실",
+            "es": "Comprobación sobre el terreno · Sala de espera de Radio 17"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．電臺先收到可播副本，原件由你帶至次日返還。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：電臺先收到可播副本，原件由你帶至次日返還。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The station gets a broadcastable copy first. You bring the original to return the next day.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The station gets a broadcastable copy first. You bring the original to return the next day."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. ラジオ局は先に放送可能な複製を受け取る。原本はあなたが翌日返しに運ぶ。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: ラジオ局は先に放送可能な複製を受け取る。原本はあなたが翌日返しに運ぶ。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 방송국이 먼저 방송 가능한 사본을 받고 원본은 당신이 다음 날 반환한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 방송국이 먼저 방송 가능한 사본을 받고 원본은 당신이 다음 날 반환한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La emisora recibe primero la copia emitible; tú llevas el original para devolverlo al día siguiente.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La emisora recibe primero la copia emitible; tú llevas el original para devolverlo al día siguiente."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．电台先收到可播副本，原件由你带至次日返还。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：电台先收到可播副本，原件由你带至次日返还。"
+          }
+        },
+        "g_road_c15_s3": {
+          "names": {
+            "zh": "現場核對·清晨海堤",
+            "en": "On-site Check · Seawall at Dawn",
+            "ja": "現場確認・早朝の海堤",
+            "ko": "현장 확인 · 새벽 방파제",
+            "es": "Comprobación sobre el terreno · Dique al amanecer"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．路邊電臺開始重播節目，音量很輕。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：路邊電臺開始重播節目，音量很輕。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. A roadside radio begins replaying the show, softly.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: A roadside radio begins replaying the show, softly."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 道端のラジオが小さな音で番組を再放送し始める。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 道端のラジオが小さな音で番組を再放送し始める。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 길가 라디오가 작게 프로그램을 재방송한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 길가 라디오가 작게 프로그램을 재방송한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. Una radio del camino empieza a repetir el programa, muy bajo.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: Una radio del camino empieza a repetir el programa, muy bajo."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．路边电台开始重播节目，音量很轻。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：路边电台开始重播节目，音量很轻。"
+          }
+        },
+        "g_road_c15_s1": {
+          "names": {
+            "zh": "現場核對·電臺交接門廳",
+            "en": "On-site Check · Station Handover Foyer",
+            "ja": "現場確認・ラジオ局の受渡しホール",
+            "ko": "현장 확인 · 방송국 인계 현관",
+            "es": "Comprobación sobre el terreno · Vestíbulo de entregas de la emisora"
+          },
+          "specs": {
+            "zh": {
+              "question": "哪一項有當前現場已展示的訊息支持？",
+              "options": "1．試用邀約入檔，保留作者署名和外部合作權。\n2．所有待查問題都已經解決，無需繼續核實。\n3．本章所有人物已經同意你的任何後續安排。",
+              "answer": "1：試用邀約入檔，保留作者署名和外部合作權。"
+            },
+            "en": {
+              "question": "Which statement is supported by information already shown at this scene?",
+              "options": "1. The trial offer is filed, preserving authorship credit and outside collaboration rights.\n2. All outstanding questions have been resolved; no further verification is needed.\n3. Everyone in this chapter has already agreed to any future arrangements you make.",
+              "answer": "1: The trial offer is filed, preserving authorship credit and outside collaboration rights."
+            },
+            "ja": {
+              "question": "今この場で示された情報に裏づけられるのはどれ？",
+              "options": "1. 試用の誘いを記録し、作者名義と外部協働の権利を保つ。\n2. 未解決の疑問はすべて解決し、これ以上の確認は不要です。\n3. この章の全員は、あなたの今後のどんな手配にもすでに同意しています。",
+              "answer": "1: 試用の誘いを記録し、作者名義と外部協働の権利を保つ。"
+            },
+            "ko": {
+              "question": "현재 현장에 나온 정보가 뒷받침하는 것은?",
+              "options": "1. 수습 제안을 기록하고 저자 명의와 외부 협업권을 유지한다.\n2. 모든 미해결 문제가 해결되어 더 확인할 필요가 없습니다.\n3. 이번 장의 모든 인물은 당신의 모든 후속 계획에 이미 동의했습니다.",
+              "answer": "1: 수습 제안을 기록하고 저자 명의와 외부 협업권을 유지한다."
+            },
+            "es": {
+              "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+              "options": "1. La oferta de prueba queda registrada y conserva autoría y derecho a colaborar fuera.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+              "answer": "1: La oferta de prueba queda registrada y conserva autoría y derecho a colaborar fuera."
+            }
+          },
+          "canonical": {
+            "question": "哪一项有当前现场已展示的信息支持？",
+            "options": "1．试用邀约入档，保留作者署名和外部合作权。\n2．所有待查问题都已经解决，无需继续核实。\n3．本章所有人物已经同意你的任何后续安排。",
+            "answer": "1：试用邀约入档，保留作者署名和外部合作权。"
+          }
+        }
+      },
+      "runtime": {
+        "邀约暂缓。你可以改选慢慢了解、独行，或重新说明想联系谁。": {
+          "en": "Invitation deferred. You may choose to get acquainted slowly, travel alone, or clarify whom you'd like to contact.",
+          "ja": "誘いは保留されました。ゆっくり知り合う、独りで進む、または連絡したい相手を改めて伝えられます。",
+          "ko": "초대는 보류됐습니다. 천천히 알아가기, 혼자 가기 또는 연락할 사람을 다시 말할 수 있어요.",
+          "es": "Invitación aplazada. Puedes elegir conoceros poco a poco, ir sola o aclarar a quién quieres contactar.",
+          "zh": "邀約暫緩。你可以改選慢慢了解、獨行，或重新說明想聯繫誰。"
+        },
+        "请说清希望联系谁、暂缓，或独行；尚未表达的选择保持空白。": {
+          "en": "State whom you'd like to contact, defer, or travel alone. Unexpressed choices remain blank.",
+          "ja": "誰に連絡したいか、保留か、独りかを明確にしてください。未表明の選択は空欄のままです。",
+          "ko": "연락할 사람, 보류 또는 혼자 가기를 분명히 말하세요. 표현하지 않은 선택은 비워 둡니다.",
+          "es": "Aclara a quién quieres contactar, si prefieres esperar o ir sola. Lo no expresado queda en blanco.",
+          "zh": "請說清希望聯繫誰、暫緩，或獨行；尚未表達的選擇保持空白。"
+        },
+        "诺亚带了两张盐谷球赛票，也把和女儿的既定安排先告诉你。他等你提一个你真正有空的日子。": {
+          "en": "Noah brings 2 Salt Valley game tickets and tells you his existing plans with his daughter first. He waits for you to suggest a day you're truly free.",
+          "ja": "ノアはソルトバレーの球技観戦券を2枚持ち、娘との既定の予定を先に伝える。あなたが本当に空いている日を提案するのを待つ。",
+          "ko": "노아는 솔트밸리 경기 표 2장을 가져와 딸과의 기존 일정부터 알린다. 정말 시간 되는 날을 말하기를 기다린다.",
+          "es": "Noah trae 2 entradas para un partido en Valle Salado y te cuenta primero sus planes con su hija. Espera que propongas un día realmente libre."
+        },
+        "马特奥在海边把相机留在车上。你们先决定散步多久，再讨论下一次工作要不要一起做。": {
+          "en": "At the seaside, Mateo leaves the camera in the car. First you decide how long to walk, then discuss whether to work together next time.",
+          "ja": "海辺でマテオはカメラを車に置く。まず散歩の長さを決め、それから次の仕事を一緒にするか話す。",
+          "ko": "마테오는 해변에서 카메라를 차에 둔다. 먼저 산책 시간을 정하고 다음 일을 같이 할지 논의한다.",
+          "es": "Mateo deja la cámara en el coche junto al mar. Primero decidís cuánto pasear y luego si colaborar en el próximo trabajo."
+        },
+        "贾斯珀发来真正的演出日程。你们挑出一晚两个人都不用赶场，他请你听完最后一首。": {
+          "en": "Jasper sends his real performance schedule. You find an evening with no rush for either of you; he invites you to stay through the last song.",
+          "ja": "ジャスパーが本当の公演日程を送る。2人とも急がない夜を選び、最後の曲まで聴いてと誘う。",
+          "ko": "재스퍼가 실제 공연 일정을 보낸다. 둘 다 서두르지 않을 밤을 고르고 마지막 곡까지 들어 달라고 한다.",
+          "es": "Jasper envía su horario real. Elegís una noche sin prisas y te invita a escuchar hasta la última canción."
+        },
+        "西拉斯交完值班包，带来两只茶杯。天气允许时走海边，天气不好就改期，他把两种安排都留给你看。": {
+          "en": "After handing over his duty pack, Silas brings 2 teacups. Coast walk if weather allows, reschedule if not. He shows you both plans.",
+          "ja": "サイラスは勤務用バッグを引き継ぎ、茶碗を2つ持ってくる。晴れれば海辺、悪天候なら延期。両方の予定を見せる。",
+          "ko": "사일러스는 근무 가방을 인계하고 찻잔 2개를 가져온다. 날씨 좋으면 해변, 나쁘면 연기. 두 계획 모두 보여 준다.",
+          "es": "Silas entrega su equipo de turno y trae 2 tazas. Paseo costero si el tiempo permite; si no, otra fecha. Te muestra ambas opciones."
+        },
+        "朱利安交完班，在防波堤外把两杯外带咖啡递过来。渡船汽笛响了一次。他问你愿不愿意在下一次早班结束后再见。": {
+          "en": "After his shift, Julien offers 2 takeaway coffees outside the breakwater. The ferry horn sounds once. He asks if you'd meet again after his next early shift.",
+          "ja": "交代を終えたジュリアンが防波堤の外でテイクアウトのコーヒーを2杯渡す。汽笛が1度鳴る。次の早番の後、また会いたいか尋ねる。",
+          "ko": "교대를 마친 줄리앵이 방파제 밖에서 테이크아웃 커피 2잔을 건넨다. 여객선 기적이 한 번 울리고 다음 아침 근무 뒤 다시 만날지 묻는다.",
+          "es": "Tras el turno, Julien ofrece 2 cafés para llevar fuera del rompeolas. Suena una vez la sirena. Pregunta si quieres verlo después de su próximo turno temprano."
+        },
+        "你给彼此留下一次可改期的见面，按自己的工作线出发。": {
+          "en": "You leave each other a meeting that may be rescheduled, then follow your own work path.",
+          "ja": "日程変更できる再会を互いに残し、自分の仕事の道へ出発する。",
+          "ko": "서로 변경 가능한 만남을 남기고 자기 일의 길로 출발한다.",
+          "es": "Os dejáis una cita que puede cambiar de fecha y sigues tu propio rumbo profesional."
+        },
+        "你独自驶过海堤，电台播完最后的片尾。方向盘边夹着你的下一期选题。": {
+          "en": "You drive alone past the seawall. The radio finishes its last outro. Your next story idea is clipped beside the steering wheel.",
+          "ja": "独りで海堤を走り、ラジオは最後のエンディングを終える。ハンドルの脇には次の企画が挟まっている。",
+          "ko": "혼자 방파제를 달린다. 라디오는 마지막 엔딩을 마치고 운전대 옆에는 다음 취재 주제가 꽂혔다.",
+          "es": "Cruzas sola el dique. La radio termina el último cierre. Junto al volante está sujeta la idea de tu próximo programa."
+        },
+        "你": {
+          "zh": "你"
+        },
+        "\\n本作中文。星铃学院的三位灵裔均有成年的人类心智，浪漫互动仅限成年的人形，且不处于照护权力关系中。兽形只用于非性化的诊疗、训练与守护。": {
+          "zh": "\\n本作中文。星鈴學院的三位靈裔均有成年的人類心智，浪漫互動僅限成年的人形，且不處於照護權力關係中。獸形只用於非性化的診療、訓練與守護。"
+        },
+        "唯一可发展恋爱的角色：": {
+          "zh": "唯一可發展戀愛的角色："
+        },
+        "。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。": {
+          "zh": "。其餘角色只參與工作、友情或衝突。具體關係只依已觸發的標記；拒絕不懲罰職業或救援。不輸出代碼、製作說明和畫面提示；不反覆解釋“沒有替你決定”。正文已發生的事件優先，不提前透露真相。"
+        },
+        "\\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\\n": {
+          "zh": "\\n僅此角色可用的檔案，涉及未來章節的內容只用於避免矛盾，未揭示前不可對玩家講出：\\n"
+        },
+        "现场记录已核对，可以继续。": {
+          "zh": "現場記錄已核對，可以繼續。",
+          "en": "The scene record has been checked. You may continue.",
+          "ja": "現場の記録を確認しました。続けられます。",
+          "ko": "현장 기록을 확인했습니다. 계속할 수 있습니다.",
+          "es": "El registro de la escena está comprobado. Puedes continuar."
+        },
+        "必要线索仍保留，可以继续。": {
+          "zh": "必要線索仍保留，可以繼續。",
+          "en": "Essential clues remain available. You may continue.",
+          "ja": "必要な手掛かりは残っています。続けられます。",
+          "ko": "필수 단서는 남아 있습니다. 계속할 수 있습니다.",
+          "es": "Las pistas esenciales se conservan. Puedes continuar."
+        },
+        "确认刚才点名对象的这一次交往邀约；只同意会面，不含身体接触。": {
+          "zh": "確認剛才點名對象的這一次交往邀約；只同意會面，不含身體接觸。"
+        },
+        "我明确确认刚才点名对象与具体会面安排": {
+          "zh": "我明確確認剛才點名對象與具體會面安排"
+        },
+        "我还未决定，先保持开放慢慢了解": {
+          "zh": "我還未決定，先保持開放慢慢了解"
+        },
+        "点名": {
+          "zh": "點名"
+        },
+        "，愿意与其继续交往并安排会面": {
+          "zh": "，願意與其繼續交往並安排會面"
+        },
+        "暂缓关系，保持开放，慢慢了解": {
+          "zh": "暫緩關係，保持開放，慢慢了解"
+        },
+        "独行，独立生活，结束追求": {
+          "zh": "獨行，獨立生活，結束追求"
+        },
+        "请确认玩家点名的对象；不凭好感或先前合作推定恋爱。": {
+          "zh": "請確認玩家點名的對象；不憑好感或先前合作推定戀愛。"
+        },
+        "回复了你的邀约，愿意按彼此空闲的时间见面。你愿意确认这次安排，还是先慢慢了解？身体接触仍需当时另行同意。": {
+          "zh": "回覆了你的邀約，願意按彼此空閒的時間見面。你願意確認這次安排，還是先慢慢了解？身體接觸仍需當時另行同意。",
+          "en": " has replied to your invitation and is willing to meet when you are both free. Would you like to confirm this arrangement, or take time to get to know each other first? Physical contact still requires separate consent at the time.",
+          "ja": "から誘いへの返事が届いた。互いに空いている時間に会いたいという。この予定を確認する？ それとも、まずゆっくり知り合う？ 身体接触には、その都度別の同意が必要だ。",
+          "ko": "에게서 초대에 대한 답장이 왔습니다. 서로 시간이 될 때 만날 의사가 있습니다. 이번 약속을 확정할까요, 아니면 먼저 천천히 알아갈까요? 신체 접촉은 그때 별도로 동의해야 합니다.",
+          "es": " ha respondido a tu invitación y quiere verte cuando ambos tengáis tiempo. ¿Quieres confirmar este plan o conoceros despacio primero? El contacto físico sigue requiriendo consentimiento separado en ese momento."
+        },
+        "租车棚·加州外缘": {
+          "en": "Rental Shed · California Outskirts",
+          "ja": "レンタカー小屋・カリフォルニア外縁",
+          "ko": "렌터카 창고 · 캘리포니아 외곽",
+          "es": "Cobertizo de alquiler · Afueras de California"
+        },
+        "维修坑": {
+          "en": "Service Pit",
+          "ja": "整備ピット",
+          "ko": "정비 피트",
+          "es": "Foso de taller"
+        },
+        "旧便利站": {
+          "en": "Old Convenience Stop",
+          "ja": "古い売店",
+          "ko": "오래된 편의점 휴게소",
+          "es": "Vieja tienda de carretera"
+        },
+        "盐谷加油站": {
+          "en": "Salt Valley Gas Station",
+          "ja": "ソルトバレーのガソリンスタンド",
+          "ko": "솔트밸리 주유소",
+          "es": "Gasolinera de Valle Salado"
+        },
+        "露天球场": {
+          "en": "Outdoor Court",
+          "ja": "屋外コート",
+          "ko": "야외 운동장",
+          "es": "Cancha al aire libre"
+        },
+        "旧邮务所": {
+          "en": "Old Post Office",
+          "ja": "古い郵便局",
+          "ko": "옛 우체국",
+          "es": "Antigua oficina postal"
+        },
+        "戈壁候车站": {
+          "en": "Desert Bus Stop",
+          "ja": "荒野のバス停",
+          "ko": "사막 버스 정류장",
+          "es": "Parada del desierto"
+        },
+        "风暴公告栏": {
+          "en": "Storm Noticeboard",
+          "ja": "嵐の掲示板",
+          "ko": "폭풍 게시판",
+          "es": "Tablón de avisos de tormenta"
+        },
+        "县集市卸货口": {
+          "en": "County Fair Loading Entrance",
+          "ja": "郡祭りの荷下ろし口",
+          "ko": "카운티 축제 하역 입구",
+          "es": "Acceso de descarga de la feria"
+        },
+        "县集市服务台": {
+          "en": "County Fair Information Desk",
+          "ja": "郡祭りの案内所",
+          "ko": "카운티 축제 안내소",
+          "es": "Punto de atención de la feria"
+        },
+        "体育馆转运点": {
+          "en": "Gym Transfer Point",
+          "ja": "体育館の移送拠点",
+          "ko": "체육관 이송 지점",
+          "es": "Punto de traslado del gimnasio"
+        },
+        "暖棚": {
+          "en": "Heated Shelter",
+          "ja": "暖房付きの仮設小屋",
+          "ko": "난방 천막",
+          "es": "Refugio cálido"
+        },
+        "沙漠餐车": {
+          "en": "Desert Food Truck",
+          "ja": "砂漠のフードトラック",
+          "ko": "사막 푸드트럭",
+          "es": "Camión de comida del desierto"
+        },
+        "汽车旅馆洗衣房": {
+          "en": "Motel Laundry Room",
+          "ja": "モーテルのランドリー",
+          "ko": "모텔 세탁실",
+          "es": "Lavandería del motel"
+        },
+        "露天停车位": {
+          "en": "Outdoor Parking Space",
+          "ja": "屋外の駐車スペース",
+          "ko": "야외 주차 공간",
+          "es": "Plaza de aparcamiento exterior"
+        },
+        "河谷露天舞台": {
+          "en": "River Valley Outdoor Stage",
+          "ja": "川の谷の野外舞台",
+          "ko": "강 계곡 야외 무대",
+          "es": "Escenario al aire libre del valle"
+        },
+        "主办方侧台": {
+          "en": "Organizer's Side Stage",
+          "ja": "主催者側の舞台袖",
+          "ko": "주최자 측 무대 옆",
+          "es": "Lateral del escenario de organización"
+        },
+        "空点唱亭": {
+          "en": "Empty Song-Request Booth",
+          "ja": "空のリクエスト小屋",
+          "ko": "빈 신청곡 부스",
+          "es": "Cabina vacía de peticiones"
+        },
+        "林线服务站": {
+          "en": "Treeline Service Station",
+          "ja": "森林限界のサービス拠点",
+          "ko": "수목한계선 휴게소",
+          "es": "Puesto de servicio del límite forestal"
+        },
+        "山路停车带": {
+          "en": "Mountain Road Lay-by",
+          "ja": "山道の待避帯",
+          "ko": "산길 정차 구역",
+          "es": "Apartadero de montaña"
+        },
+        "公用暖屋": {
+          "en": "Communal Heated Room",
+          "ja": "共同の暖房室",
+          "ko": "공용 난방실",
+          "es": "Sala común climatizada"
+        },
+        "山雾路障": {
+          "en": "Foggy Mountain Roadblock",
+          "ja": "山霧のバリケード",
+          "ko": "산안개 도로 장벽",
+          "es": "Barrera entre niebla de montaña"
+        },
+        "公路疏散柜台": {
+          "en": "Road Evacuation Desk",
+          "ja": "道路の避難受付",
+          "ko": "도로 대피 창구",
+          "es": "Mesa de evacuación de carretera"
+        },
+        "高处避险点": {
+          "en": "High-Ground Safety Point",
+          "ja": "高台の避難地点",
+          "ko": "고지대 대피 지점",
+          "es": "Punto seguro elevado"
+        },
+        "海堤镇小码头": {
+          "en": "Seawall Town Small Pier",
+          "ja": "海堤の町の小埠頭",
+          "ko": "방파제 마을 작은 부두",
+          "es": "Embarcadero del pueblo del dique"
+        },
+        "码头空餐馆": {
+          "en": "Empty Pier Restaurant",
+          "ja": "埠頭の空の食堂",
+          "ko": "부두 빈 식당",
+          "es": "Restaurante vacío del muelle"
+        },
+        "海堤步行入口": {
+          "en": "Seawall Walking Entrance",
+          "ja": "海堤歩道の入口",
+          "ko": "방파제 도보 입구",
+          "es": "Entrada peatonal del dique"
+        },
+        "汽车影院入口": {
+          "en": "Drive-in Entrance",
+          "ja": "ドライブイン映画館の入口",
+          "ko": "자동차 극장 입구",
+          "es": "Entrada del autocine"
+        },
+        "放映室": {
+          "en": "Projection Room",
+          "ja": "映写室",
+          "ko": "영사실",
+          "es": "Cabina de proyección"
+        },
+        "空银幕下": {
+          "en": "Beneath the Empty Screen",
+          "ja": "空のスクリーンの下",
+          "ko": "빈 스크린 아래",
+          "es": "Bajo la pantalla vacía"
+        },
+        "公路餐馆门口": {
+          "en": "Roadside Diner Entrance",
+          "ja": "ロードサイド食堂の入口",
+          "ko": "도로변 식당 입구",
+          "es": "Entrada del restaurante de carretera"
+        },
+        "角落长桌": {
+          "en": "Long Corner Table",
+          "ja": "隅の長机",
+          "ko": "구석 긴 탁자",
+          "es": "Mesa larga del rincón"
+        },
+        "餐馆公共露台": {
+          "en": "Diner Public Terrace",
+          "ja": "食堂の公共テラス",
+          "ko": "식당 공용 테라스",
+          "es": "Terraza pública del restaurante"
+        },
+        "潮湿的维修停靠区": {
+          "en": "Damp Maintenance Pull-off",
+          "ja": "湿った整備待避所",
+          "ko": "젖은 정비 정차 구역",
+          "es": "Apartadero de mantenimiento húmedo"
+        },
+        "山脊服务区": {
+          "en": "Ridge Service Area",
+          "ja": "稜線のサービスエリア",
+          "ko": "능선 휴게소",
+          "es": "Área de servicio de la cresta"
+        },
+        "公共通讯站": {
+          "en": "Public Communications Station",
+          "ja": "公共通信所",
+          "ko": "공공 통신소",
+          "es": "Puesto público de comunicaciones"
+        },
+        "海边停车带": {
+          "en": "Seaside Lay-by",
+          "ja": "海辺の待避帯",
+          "ko": "해변 정차 구역",
+          "es": "Apartadero junto al mar"
+        },
+        "电台制作间": {
+          "en": "Radio Production Room",
+          "ja": "ラジオ制作室",
+          "ko": "라디오 제작실",
+          "es": "Sala de producción de radio"
+        },
+        "海堤台阶": {
+          "en": "Seawall Steps",
+          "ja": "海堤の階段",
+          "ko": "방파제 계단",
+          "es": "Escaleras del dique"
+        },
+        "十七号候播室": {
+          "en": "Radio 17 Green Room",
+          "ja": "ラジオ17の控室",
+          "ko": "라디오 17 대기실",
+          "es": "Sala de espera de Radio 17"
+        },
+        "旧电台直播间": {
+          "en": "Old Radio Live Studio",
+          "ja": "古いラジオの生放送室",
+          "ko": "옛 방송국 생방송실",
+          "es": "Estudio en directo de la vieja emisora"
+        },
+        "电台外的观海人行道": {
+          "en": "Sea-View Walk Outside the Station",
+          "ja": "ラジオ局の外の海を望む歩道",
+          "ko": "방송국 밖 바다 전망 보도",
+          "es": "Paseo con vistas al mar ante la emisora"
+        },
+        "电台交接门厅": {
+          "en": "Station Handover Foyer",
+          "ja": "ラジオ局の受渡しホール",
+          "ko": "방송국 인계 현관",
+          "es": "Vestíbulo de entregas de la emisora"
+        },
+        "海岸交叉口": {
+          "en": "Coastal Crossroads",
+          "ja": "海岸の交差点",
+          "ko": "해안 교차로",
+          "es": "Cruce costero"
+        },
+        "清晨海堤": {
+          "en": "Seawall at Dawn",
+          "ja": "早朝の海堤",
+          "ko": "새벽 방파제",
+          "es": "Dique al amanecer"
+        }
+      },
+      "endings": {
+        "en": {
+          "A": {
+            "t": {
+              "zh": "This Journey Ends; Your Future Continues",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "This Journey Ends; Your Future Continues",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "This Journey Ends; Your Future Continues",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "This Journey Ends; Your Future Continues",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "This Journey Ends; Your Future Continues",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          }
+        },
+        "ja": {
+          "A": {
+            "t": {
+              "zh": "この旅は終わり、未来はあなたが続ける",
+              "en": "1つの章が終わり、人生は続く"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "この旅は終わり、未来はあなたが続ける",
+              "en": "1つの章が終わり、人生は続く"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "この旅は終わり、未来はあなたが続ける",
+              "en": "1つの章が終わり、人生は続く"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "この旅は終わり、未来はあなたが続ける",
+              "en": "1つの章が終わり、人生は続く"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "この旅は終わり、未来はあなたが続ける",
+              "en": "1つの章が終わり、人生は続く"
+            }
+          }
+        },
+        "ko": {
+          "A": {
+            "t": {
+              "zh": "이 여정은 끝나고 미래는 당신이 이어 간다",
+              "en": "한 장이 끝나도 삶은 계속된다"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "이 여정은 끝나고 미래는 당신이 이어 간다",
+              "en": "한 장이 끝나도 삶은 계속된다"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "이 여정은 끝나고 미래는 당신이 이어 간다",
+              "en": "한 장이 끝나도 삶은 계속된다"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "이 여정은 끝나고 미래는 당신이 이어 간다",
+              "en": "한 장이 끝나도 삶은 계속된다"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "이 여정은 끝나고 미래는 당신이 이어 간다",
+              "en": "한 장이 끝나도 삶은 계속된다"
+            }
+          }
+        },
+        "es": {
+          "A": {
+            "t": {
+              "zh": "Termina este viaje; tú sigues tu futuro",
+              "en": "Termina un capítulo, tu vida continúa"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "Termina este viaje; tú sigues tu futuro",
+              "en": "Termina un capítulo, tu vida continúa"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "Termina este viaje; tú sigues tu futuro",
+              "en": "Termina un capítulo, tu vida continúa"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "Termina este viaje; tú sigues tu futuro",
+              "en": "Termina un capítulo, tu vida continúa"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "Termina este viaje; tú sigues tu futuro",
+              "en": "Termina un capítulo, tu vida continúa"
+            }
+          }
+        },
+        "zh": {
+          "A": {
+            "t": {
+              "zh": "這一程完成，未來由你繼續",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "這一程完成，未來由你繼續",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "這一程完成，未來由你繼續",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "這一程完成，未來由你繼續",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "這一程完成，未來由你繼續",
+              "en": "A Chapter Ends, Your Life Continues"
+            }
+          }
+        }
+      },
+      "runtime_prefixes": []
+    }
+  },
+  "video_url_unchanged": "/video/dont-pick-my-next-stop-v1/trailer-9b2cdd647522.mp4"
+}

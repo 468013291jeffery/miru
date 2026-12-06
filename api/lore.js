@@ -110,6 +110,8 @@ module.exports = L.wrap(async (req, res) => {
     return L.bad(res, 'unknown request');
   }
 
+  /* 2026-12-06 老板：发现页的世界书没配图 ⇒ 后台管理员（系统配置权限）可以给任何一本（含官方扩展包）换封面 */
+  if (req.method === 'POST') { const b0 = L.jsonBody(req) || {}; if (b0.op === 'admin_cover') { const A = await L.whoAdmin(req); if (!A || !L.can(A.role, 'config')) return L.send(res, 403, { error: 'admin only' }); const r = await getBook(sql, S(b0.id, 80)); if (!r) return L.bad(res, 'no book', 404); const cv = clean({ cover: b0.cover }).cover; if (!cv) return L.bad(res, 'bad cover'); await sql("UPDATE events SET props = jsonb_set(props, '{cover}', to_jsonb($2::text)) WHERE key=$1", ['lorebook:' + r.p.id, cv]); return L.send(res, 200, { ok: true, len: cv.length }); } }
   const u = await L.needActive(req, res); if (!u) return;
   const b = L.jsonBody(req) || {}; const id = S(b.id || (b.book && b.book.id), 80);
   const own = async () => { const r = await getBook(sql, id); return r && r.p.author === u.uid ? r : null; };

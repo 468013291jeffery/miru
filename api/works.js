@@ -31,7 +31,8 @@ function autoMeta(w) {
     const games = (all.match(/⟦MG\||\\?"mg\\?"|\\?"game\\?"/g) || []).length;
     const format = vid >= 1 && img >= Math.max(10, ch * 3) ? 'film' : img >= Math.max(6, ch * 2) ? 'illus' : 'lite';
     pk.meta.media = { img, vid, ch, games };
-    pk.meta.format = format;
+    /* 2026-12-06 card296：角色卡 / 模拟器发布时自带 format（card / sim），以前这里一律按图片数量改成 lite —— 角色卡全部进不了「社区角色」，点开还被当成剧本。作者自带的 card / sim 保留 */
+    if (!['card', 'sim'].includes(pk.meta.format) && pk.meta.studio !== 'card') pk.meta.format = format; else if (pk.meta.studio === 'card') pk.meta.format = 'card';
   } catch (_) {}
   const raw = JSON.stringify(pk).slice(0, 60000), text = [w.title, w.hook, raw.replace(/data:[^"]{50,}/g, '')].join(' ');
   /* 标签 */
@@ -90,7 +91,7 @@ module.exports = L.wrap(async (req, res) => {
     if (q.candidates) {
       /* 后台登录（admin.html 的令牌）或服务器 ADMIN_KEY 都可以 */
       if (!L.isAdmin(req) && !(typeof L.whoAdmin === 'function' && await L.whoAdmin(req))) return L.bad(res, 'admin only', 403);
-      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, qa, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'qa'->'score' AS qscore FROM works WHERE status='live' AND author<>'miru' ORDER BY (likes*3+plays) DESC LIMIT 300");
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, qa, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'qa'->'score' AS qscore FROM works WHERE status='live' AND author<>'miru' ORDER BY (likes*3+plays) DESC LIMIT 300");
       const rated = r.filter(w => w.plays >= 20).map(w => w.likes / Math.max(1, w.plays));
       const avgRate = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
       const minPlays = Number(q.min_plays) || 200;
@@ -109,7 +110,7 @@ module.exports = L.wrap(async (req, res) => {
       
       let aid = String(q.author).slice(0, 80);
       if (aid === 'me') { const v = L.who(req); if (!v) return L.bad(res, 'login required', 401); aid = v.uid; }
-      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
       let prof = null;
       try { prof = (await sql('SELECT name, avatar, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (_) { try { prof = (await sql('SELECT name, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (__) {} }
       const F = await FW.src(sql); const fol = await sql(`SELECT (SELECT count(*)::int FROM ${F} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${F} f WHERE f.user_id=$1) AS following`, [aid]);
@@ -136,8 +137,10 @@ module.exports = L.wrap(async (req, res) => {
     if (q.before) { args.push(new Date(Number(q.before)).toISOString()); where += ` AND created_at < $${args.length}`; }
     if (q.feed === 'featured') where += ' AND featured';
     /* 创作者专区（2026-11-26）：只看用户作品；可按呈现形式筛选 */
-    if (q.feed === 'creator') where += " AND author<>'miru'";
-    if (q.feed === 'creator_featured') where += " AND featured AND author<>'miru'";
+    /* 2026-12-06 sim295：用户发布的模拟器不进「创作者专区」（那里是剧本），单独在发现页最下面「🎲 模拟器」一行 */
+    if (q.feed === 'creator') where += " AND author<>'miru' AND COALESCE(pack->'sim'->>'kind','')<>'sim'";
+    if (q.feed === 'creator_featured') where += " AND featured AND author<>'miru' AND COALESCE(pack->'sim'->>'kind','')<>'sim'";
+    if (q.feed === 'sim') where += " AND pack->'sim'->>'kind'='sim' AND pack->'sim'->>'gk' IS NULL";
     if (['film', 'illus', 'lite'].includes(String(q.format || ''))) { args.push(String(q.format)); where += ` AND COALESCE(pack->'meta'->>'format','lite')=$${args.length}`; }
     const viewer = L.who(req);
     if (viewer) { args.push(viewer.uid); where += ` AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE b.user_id=$${args.length} AND b.author_id=works.author)`; }
@@ -145,8 +148,8 @@ module.exports = L.wrap(async (req, res) => {
     if (q.feed === 'newbie') where += " AND author<>'miru' AND created_at > now() - interval '60 days'";
     /* 2026-12-02 game249：发现页「🎮 游戏」一行 = 游戏创作发布的作品 */
     if (q.feed === 'game') where += " AND pack->'sim'->>'gk' IS NOT NULL";
-    if (q.feed === 'cards') where += " AND pack->'meta'->>'format'='card'";
-    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, pack->'meta'->'format' AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind, reports, CASE WHEN pack->'meta'->>'format'='card' THEN pack->'meta'->'leads'->0 END AS lead FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    if (q.feed === 'cards') where += " AND (pack->'meta'->>'format'='card' OR pack->'meta'->>'studio'='card')";
+    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind, reports, CASE WHEN pack->'meta'->>'format'='card' OR pack->'meta'->>'studio'='card' THEN pack->'meta'->'leads'->0 END AS lead FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
     /* 创作者等级（level247）：作品卡带作者等级；「🌱 新人新作」= Lv2 起的作者最近 60 天的新作 */
     try { const LV = (await require('./_level').all(sql)).levels; r.forEach(x => { const l = LV[x.author]; if (l) x.author_lv = l.lv; }); } catch (_) {}
     if (q.feed === 'newbie') return L.send(res, 200, { works: r.filter(x => (x.author_lv || 1) >= 2).map(pub) });
@@ -203,7 +206,9 @@ module.exports = L.wrap(async (req, res) => {
     const raw = JSON.stringify(w.pack || null);
     const MAXPACK = (Number(cfg.max_pack_kb) || 1500) * 1024;
     if (raw.length > MAXPACK) return L.bad(res, 'story too large (' + Math.round(raw.length / 1024) + 'KB, limit ' + Math.round(MAXPACK / 1024) + 'KB)', 413);
-    const safety = L.safety([w.title, w.hook, w.pack]);
+    /* 2026-12-06 老板的模拟器私密发布被「blocked by safety review」挡住：露骨词检查扫的是整包文字（含界面代码、提示词），容易误伤。
+       ⇒ 「仅自己可见」的私密发布只查未成年人底线，不查露骨词表（别人看不到）；公开发布照旧全查，取消私密再发布时会重新检查。 */
+    const safety = L.safety([w.title, w.hook, w.pack]).filter(x => !/^explicit/.test(x));   /* 2026-12-06 老板：公开发布也不查露骨词了（公开作品仍走人工审核）；未成年人 + 恋爱这条底线保留，私密、公开都挡 */
     if (safety.length) return L.send(res, 422, { error: 'blocked by safety review', reasons: safety });
     /* 回执里写清：剧本结构、素材覆盖率、还缺哪些槽位、哪些文件没被引用。
        缺素材不挡发布（作者可以后补，运行时也会跳过），但必须让作者和审核看见。 */
@@ -219,7 +224,8 @@ module.exports = L.wrap(async (req, res) => {
     const priv = b.private === true || w.private === true;
     const status = (prev[0] && ['rejected', 'takedown'].includes(prev[0].status)) ? 'pending' : priv ? 'private' : (s.err.length || cfg.community_auto_live === false) ? 'pending' : 'live';
     const me = await sql('SELECT name, email FROM users WHERE id=$1', [u.uid]);
-    const author = (b.authorName || (me[0] && (me[0].name || (me[0].email || '').split('@')[0])) || 'creator').slice(0, 40);
+    /* 2026-12-06 作者名以账号里的创作者名字为准（作者中心可以改）；没设过才用客户端带来的名字 */
+    const author = ((me[0] && me[0].name) || b.authorName || (me[0] && (me[0].email || '').split('@')[0]) || 'creator').slice(0, 40);
     const id = w.id && /^w_[a-z0-9]+$/.test(w.id) ? w.id : L.newId('w_');
     const own = await sql('SELECT author FROM works WHERE id=$1', [id]);
     if (own[0] && own[0].author !== u.uid) return L.bad(res, 'not your work', 403);

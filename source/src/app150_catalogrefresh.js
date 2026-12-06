@@ -40,7 +40,7 @@
       // Reconcile cards inside the existing scroller. Replacing the whole feed
       // resets its snap position and interrupts a trailer that is already playing.
       const feed=before,existing=new Map([...feed.querySelectorAll('.fcard.off94')].map(c=>[c.dataset.off94,c]));
-      const pin=feed.querySelector('.home-showcase.off94')?.dataset.off94 || OFF94_SHOWCASE;
+      const pin=(typeof SHOW300==='function'&&SHOW300(list)?.id) || feed.querySelector('.home-showcase.off94')?.dataset.off94 || OFF94_SHOWCASE; /* show300：最新带视频的那部放第一 */
       const first=list.find(w=>w.id===pin),ordered=first?[first,...list.filter(w=>w.id!==pin)]:list;
       const wanted=new Set();let cursor=feed.firstChild;
       for(const w of ordered) {

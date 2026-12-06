@@ -1,0 +1,354 @@
+[
+  {
+    "id": "g_toward_you_with_earth_v1_c16_1",
+    "name": "On-Site Check · Warm Lights before the Destination",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The content of the final meeting awaits your own spoken decision.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The content of the final meeting awaits your own spoken decision."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c16_2",
+    "name": "On-Site Check · Earth Keeps Moving Forward",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．And you have time to decide where you will go.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：And you have time to decide where you will go."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c15_1",
+    "name": "On-Site Check · Private Meeting Arrangement Desk",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．No one will record your silence as consent.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：No one will record your silence as consent."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c15_2",
+    "name": "On-Site Check · Public Transit Platform",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Your wish to end pursuit is accepted; no one rewrites it as playing hard to get.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Your wish to end pursuit is accepted; no one rewrites it as playing hard to get."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c14_1",
+    "name": "On-Site Check · Independent Observation Station",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．This region can resynchronize to the new reference, but still needs continuous stable observation.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：This region can resynchronize to the new reference, but still needs continuous stable observation."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c14_2",
+    "name": "On-Site Check · Main Control Cabin Observation Window",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Earth has not immediately reached a new sun, but people have time to keep going again.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Earth has not immediately reached a new sun, but people have time to keep going again."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c13_1",
+    "name": "On-Site Check · Evacuation Convoy Reception Point",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Dual-channel signatures and evacuation acknowledgments are all complete; formal execution conditions are met.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Dual-channel signatures and evacuation acknowledgments are all complete; formal execution conditions are met."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c13_2",
+    "name": "On-Site Check · Safety Control Cabin",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Zhou Lan does not urge you to give a morale-boosting speech, leaving only time for a final question.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Zhou Lan does not urge you to give a morale-boosting speech, leaving only time for a final question."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c12_1",
+    "name": "On-Site Check · Final Evacuation Verification Point",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The test area qualifies for loading only after 2 independent signatures arrive.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The test area qualifies for loading only after 2 independent signatures arrive."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c12_2",
+    "name": "On-Site Check · Rehearsal Control Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Preparation time remains before the official window; role recitations or tool checks can be done again.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Preparation time remains before the official window; role recitations or tool checks can be done again."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c11_1",
+    "name": "On-Site Check · Public Viewing Window in the Heated Cabin",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．No stars are visible outside, only snow lit by distant engines.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：No stars are visible outside, only snow lit by distant engines."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c11_2",
+    "name": "On-Site Check · Outside Your Personal Rest Cabin",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The door locks from inside; everyone must knock and wait for an answer.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The door locks from inside; everyone must knock and wait for an answer."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c10_1",
+    "name": "On-Site Check · Transport Station Heated Shelter",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The nearby hot-water dispenser steams white; a shift-change bell sounds in the distance.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The nearby hot-water dispenser steams white; a shift-change bell sounds in the distance."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c10_2",
+    "name": "On-Site Check · Relay Station Supply Receiving Cabin",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Next, equipment status must be verified, or a full-team handover organized first.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Next, equipment status must be verified, or a full-team handover organized first."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c09_1",
+    "name": "On-Site Check · Artificial Dawn Walkway",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He does not describe public lighting as a miracle prepared just for you.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He does not describe public lighting as a miracle prepared just for you."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c09_2",
+    "name": "On-Site Check · Underground City Dispatch Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The master schedule waits for you to explain dispatch grounds and disclose risks not yet removed.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The master schedule waits for you to explain dispatch grounds and disclose risks not yet removed."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c08_1",
+    "name": "On-Site Check · Control Zone Rest Corridor",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Other duty engineering teams will take over monitoring for the next 2 hours.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Other duty engineering teams will take over monitoring for the next 2 hours."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c08_2",
+    "name": "On-Site Check · Joint Technical Meeting",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The meeting waits for you to propose a rollout order and fallback limits.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The meeting waits for you to propose a rollout order and fallback limits."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c07_1",
+    "name": "On-Site Check · Bypass Wiring Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The local island is stable within approved bounds, but still cannot be rolled out directly worldwide.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The local island is stable within approved bounds, but still cannot be rolled out directly worldwide."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c07_2",
+    "name": "On-Site Check · Control Shaft Exit",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He leaves a passage you can take alone, without reaching out to stop you.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He leaves a passage you can take alone, without reaching out to stop you."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c06_1",
+    "name": "On-Site Check · Test Authorization Verification Desk",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Both the on-site camera port and low-voltage detection port can confirm the switch position.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Both the on-site camera port and low-voltage detection port can confirm the switch position."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c06_2",
+    "name": "On-Site Check · Control Shaft Entrance",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Bypass communications and an external operating station are both available, but your role must be decided.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Bypass communications and an external operating station are both available, but your role must be decided."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c05_1",
+    "name": "On-Site Check · Control Zone Evidence Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The 2 covers on the desk read named technical statement and protected audit respectively.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The 2 covers on the desk read named technical statement and protected audit respectively."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c05_2",
+    "name": "On-Site Check · Control Zone Glass Corridor",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Both remain where they are, waiting for you to arrange handover and your own time.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Both remain where they are, waiting for you to arrange handover and your own time."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c04_1",
+    "name": "On-Site Check · Station Evacuation Ramp",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Medical, road, and load records reach your terminal simultaneously.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Medical, road, and load records reach your terminal simultaneously."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c04_2",
+    "name": "On-Site Check · Mobile Medical Cabin",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He sits beside you with an empty space wide enough for you to stand freely.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He sits beside you with an empty space wide enough for you to stand freely."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c03_1",
+    "name": "On-Site Check · Transport Vehicle Cab",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The radio urges the convoy to speed up; the bend ahead is still in a speed-restricted zone.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The radio urges the convoy to speed up; the bend ahead is still in a speed-restricted zone."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c03_2",
+    "name": "On-Site Check · Outer Edge of the Old Measurement Station",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．2 regular knocks come from inside the cabin door.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：2 regular knocks come from inside the cabin door."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c02_1",
+    "name": "On-Site Check · Garage-Side Test Station",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The test bench retains a protective load, allowing fallback verification before touching an engine.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The test bench retains a protective load, allowing fallback verification before touching an engine."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c02_2",
+    "name": "On-Site Check · Joint Duty Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Your signature field is still blank; the team waits for you to say whether anything needs adding.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Your signature field is still blank; the team waits for you to say whether anything needs adding."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c01_1",
+    "name": "On-Site Check · Underground Transport Garage",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Evidence from outside the control network finally corroborates the old report.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Evidence from outside the control network finally corroborates the old report."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c01_2",
+    "name": "On-Site Check · Control Zone Departure Gate",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The old station's automatic distress light comes on in the map beyond the gate.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The old station's automatic distress light comes on in the map beyond the gate."
+    }
+  }
+]

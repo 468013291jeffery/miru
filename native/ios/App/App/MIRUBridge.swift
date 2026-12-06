@@ -28,14 +28,14 @@ final class MIRUBridgeViewController: CAPBridgeViewController {
                 const meta = {ready:document.readyState, cloud:typeof CL0==='undefined'?null:{on:CL0.on,checked:CL0.checked}, endpoint:typeof CLOUD_EP==='undefined'?null:CLOUD_EP, deleted:!!window.MIRU_ACCOUNT_DELETED, localWorlds:typeof allWorlds==='function'?allWorlds().length:null, offSearch:typeof off89Load, lang:typeof S==='undefined'?null:S.lang};
                 const paths=['/works?limit=200&alllang=1','/works?feed=featured&limit=200','/works?feed=creator&limit=200','/health'];
                 const catalog=await Promise.all(paths.map(async path=>{try{const r=await Promise.race([capi(path),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),15000))]);return {path,ok:r.ok,status:r.status,count:r.j.works?.length,titles:r.j.works?.map(w=>w.title),error:r.j.error}}catch(e){return {path,error:e.message}}}));
-                const raw=await Promise.all(['/api/works?limit=200&alllang=1','https://miru.plus/api/works?limit=200&alllang=1'].map(async path=>{try{const r=await fetch(path);const j=await r.json();return {path,status:r.status,count:j.works?.length}}catch(e){return {path,error:e.message}}}));
+                const raw=await Promise.all(['/api/works?limit=200&alllang=1','https://miru.plus/api/works?limit=200&alllang=1'].map(async path=>{try{const r=await Promise.race([fetch(path),new Promise((_,reject)=>setTimeout(()=>reject(Error('raw timeout')),12000))]);const j=await r.json();return {path,status:r.status,count:j.works?.length}}catch(e){return {path,error:e.message}}}));
                 return JSON.stringify({meta,catalog,raw});
                 """
                 Task { @MainActor in
                     do {
                         let result = try await self?.webView?.callAsyncJavaScript(script, arguments: [:], in: nil, contentWorld: .page)
                         if let text = result as? String, let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first { try text.write(to: dir.appendingPathComponent("miru-catalog-probe.json"), atomically: true, encoding: .utf8) }
-                    } catch { NSLog("MIRU_CATALOG_PROBE_ERROR: %@", String(describing:error)) }
+                    } catch { if let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first { try? String(describing:error).write(to: dir.appendingPathComponent("miru-catalog-probe-error.txt"), atomically: true, encoding: .utf8) } }
                 }
             }
         }
@@ -129,7 +129,39 @@ private final class MIRUVoiceRecordingDelegate: NSObject, AVAudioRecorderDelegat
 public final class MIRUNative: CAPPlugin, CAPBridgedPlugin, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     public let identifier = "MIRUNative"
     public let jsName = "MIRUNative"
-    public let pluginMethods: [CAPPluginMethod] = ["configuration", "products", "purchase", "pendingTransactions", "finish", "signInWithApple", "signInWithGoogle", "showRewardedAd", "privacyOptions", "requestMicrophonePermission", "startVoiceRecording", "stopVoiceRecording", "cancelVoiceRecording"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
+    public let pluginMethods: [CAPPluginMethod] = ["configuration", "getAPI", "products", "purchase", "pendingTransactions", "finish", "signInWithApple", "signInWithGoogle", "showRewardedAd", "privacyOptions", "requestMicrophonePermission", "startVoiceRecording", "stopVoiceRecording", "cancelVoiceRecording"].map { CAPPluginMethod(name: $0, returnType: CAPPluginReturnPromise) }
+    private let catalogSession: URLSession = {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 15
+        config.timeoutIntervalForResource = 20
+        config.httpMaximumConnectionsPerHost = 4
+        config.httpShouldSetCookies = false
+        config.urlCache = nil
+        return URLSession(configuration: config)
+    }()
+    @objc func getAPI(_ call: CAPPluginCall) {
+        guard let path = call.getString("path"),
+              let url = URL(string: "https://miru.plus/api" + path),
+              url.scheme == "https", url.host == "miru.plus",
+              ["/api/works", "/api/health"].contains(url.path) else {
+            call.reject("Unsupported catalog endpoint", "BAD_PATH")
+            return
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.setValue("ios", forHTTPHeaderField: "X-Miru-Client")
+        if let authorization = call.getString("authorization"), !authorization.isEmpty {
+            request.setValue(authorization, forHTTPHeaderField: "Authorization")
+        }
+        catalogSession.dataTask(with: request) { data, response, error in
+            guard error == nil, let response = response as? HTTPURLResponse,
+                  let data = data, let body = String(data: data, encoding: .utf8) else {
+                call.reject("Catalog connection failed. Please retry.", "CATALOG_NETWORK", error)
+                return
+            }
+            call.resolve(["status": response.statusCode, "body": body])
+        }.resume()
+    }
     var appleCall: CAPPluginCall?
     var appleController: ASAuthorizationController?
     var updatesTask: Task<Void, Never>?

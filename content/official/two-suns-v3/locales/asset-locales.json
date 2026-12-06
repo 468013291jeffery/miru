@@ -1,0 +1,3840 @@
+{
+  "schema": 1,
+  "work_id": "w_scmvgzd2sneff0fa38ae",
+  "source_sha256": "609e5fe01804378cff92ba18b6967c2761562616c87fa3bc092802a1fc3c64b3",
+  "locales": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "es"
+  ],
+  "chinese_locale": "zh-Hant",
+  "metadata": {
+    "zh": {
+      "locale": "zh-Hant",
+      "app_language": "zh",
+      "work_id": "w_scmvgzd2sneff0fa38ae",
+      "canonical_title": "王不见王",
+      "title": "王不見王",
+      "hook": "兩位影帝，一部電影。海報上的名字有先後，鏡頭外的選擇卻只屬於你。",
+      "premise": "好萊塢大製作《Twin Suns》宣佈由你與奧斯卡影帝 Lucian Sterling 共同主演。合同、海報與拍攝安排卻把你放在第二位。Lucian還是出品人之一，資本與合作關係讓每一次靠近都必須說清邊界。\n\n你是30歲的演員 Julian Voss，已經在國際影展證明自己。你要核對番位、拍攝條款與署名，在媒體、經紀人和製片方之間守住自己的職業判斷；也可以在對戲、樣片、飛鏢與日常交談中，逐漸認識這個總把話留半句的搭檔。\n\n五個月的拍攝將走過洛杉磯片場、地下車庫、跨年聚會、首映禮與一場真正的危機。紅筆、折角、慢十二分鐘的表和兩下輕敲都可能留下線索。合作不等於戀愛，公開、居住與身體接觸分別確認。你可以並肩站到臺前、轉向幕後，或各自走向事業的高峰；隱藏尾聲只在真實滿足原有條件後出現。",
+      "you": "你是30歲的男性演員 Julian Voss，已經獲得威尼斯影帝與奧斯卡最佳男主角提名。你以專業身份爭取平等番位，獨立決定事業、隱私和與Lucian的關係。",
+      "characters": [
+        {
+          "key": "CHAR_002",
+          "n": {
+            "zh": "Lucian",
+            "en": "Lucian \"Lu\" Sterling"
+          },
+          "g": "m",
+          "age": 33,
+          "art": "/art/official/two-suns-v3/CHAR_002_avatar.jpg",
+          "role": {
+            "zh": "奧斯卡影帝／Sterling Pictures創始人兼出品人"
+          },
+          "looks": {
+            "zh": "奧斯卡影帝與出品人，少言、剋制，帶一點英式幹幽默。擅長安排退路，也需要學會把工作、保護與私人選擇分開；舊錶和左肩舊傷各有自己的經歷。"
+          },
+          "pitch": {
+            "zh": "奧斯卡影帝與出品人，少言、剋制，帶一點英式幹幽默。擅長安排退路，也需要學會把工作、保護與私人選擇分開；舊錶和左肩舊傷各有自己的經歷。"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "CHAR_003",
+          "n": {
+            "zh": "Felix",
+            "en": "Felix Carter"
+          },
+          "g": "m",
+          "age": 42,
+          "art": "/art/official/two-suns-v3/CHAR_003_avatar.jpg",
+          "role": {
+            "zh": "好萊塢金牌製片人（Carter & Hayes Productions合夥人）"
+          },
+          "looks": {
+            "zh": "習慣同時盯著項目、檔期和賬目的製片人。條件需要落到合同裡，合作也需要給不同團隊保留退路。"
+          },
+          "pitch": {
+            "zh": "習慣同時盯著項目、檔期和賬目的製片人。條件需要落到合同裡，合作也需要給不同團隊保留退路。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_004",
+          "n": {
+            "zh": "Miles",
+            "en": "Miles Reed"
+          },
+          "g": "m",
+          "age": 28,
+          "art": "/art/official/two-suns-v3/CHAR_004_avatar.jpg",
+          "role": {
+            "zh": "經紀人（Reed Management老闆）"
+          },
+          "looks": {
+            "zh": "忙碌而護短的經紀人，也是有家庭牽掛與個人難題的朋友。工作託付與私人信任分別確認。"
+          },
+          "pitch": {
+            "zh": "忙碌而護短的經紀人，也是有家庭牽掛與個人難題的朋友。工作託付與私人信任分別確認。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_005",
+          "n": {
+            "zh": "Walt",
+            "en": "Walter \"Walt\" Hayes"
+          },
+          "g": "m",
+          "age": 58,
+          "art": "/art/official/two-suns-v3/CHAR_005_avatar.jpg",
+          "role": {
+            "zh": "傳奇導演（兩屆奧斯卡最佳導演）"
+          },
+          "looks": {
+            "zh": "經驗豐富的導演，觀察細，話不多。常先看完一段表演，再問一句真正關鍵的問題。"
+          },
+          "pitch": {
+            "zh": "經驗豐富的導演，觀察細，話不多。常先看完一段表演，再問一句真正關鍵的問題。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_006",
+          "n": {
+            "zh": "Elisabeth",
+            "en": "Elisabeth Voss"
+          },
+          "g": "f",
+          "age": 62,
+          "art": "/art/official/two-suns-v3/CHAR_006_avatar.jpg",
+          "role": {
+            "zh": "退休日耳曼文學教授"
+          },
+          "looks": {
+            "zh": "住在波特蘭的退休文學教授，從日常通話裡關心孩子的生活。"
+          },
+          "pitch": {
+            "zh": "住在波特蘭的退休文學教授，從日常通話裡關心孩子的生活。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_007",
+          "n": {
+            "zh": "Edward",
+            "en": "Sir Edward Sterling"
+          },
+          "g": "m",
+          "age": 68,
+          "art": "/art/official/two-suns-v3/CHAR_007_avatar.jpg",
+          "role": {
+            "zh": "英國老牌舞臺／電影演員"
+          },
+          "looks": {
+            "zh": "資深英國演員，熟悉舞臺規矩，父子之間的期待與分歧也很難輕易放下。"
+          },
+          "pitch": {
+            "zh": "資深英國演員，熟悉舞臺規矩，父子之間的期待與分歧也很難輕易放下。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_008",
+          "n": {
+            "zh": "Marcus",
+            "en": "Marcus Vale"
+          },
+          "g": "m",
+          "age": 45,
+          "art": "/art/official/two-suns-v3/CHAR_008_avatar.jpg",
+          "role": {
+            "zh": "律師／Sterling Pictures首席法務"
+          },
+          "looks": {
+            "zh": "把項目風險寫在條款裡的法務負責人，友情、委託與專業意見各有邊界。"
+          },
+          "pitch": {
+            "zh": "把項目風險寫在條款裡的法務負責人，友情、委託與專業意見各有邊界。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_009",
+          "n": {
+            "zh": "Lila",
+            "en": "Lila Reed"
+          },
+          "g": "f",
+          "age": 22,
+          "art": "/art/official/two-suns-v3/CHAR_009_avatar.jpg",
+          "role": {
+            "zh": "大學生（NYU在讀，電影研究）"
+          },
+          "looks": {
+            "zh": "在紐約大學學習電影研究的成年學生，有自己的學業、生活與家庭聯繫。"
+          },
+          "pitch": {
+            "zh": "在紐約大學學習電影研究的成年學生，有自己的學業、生活與家庭聯繫。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_010",
+          "n": {
+            "zh": "Ellis",
+            "en": "Ellis Vaughn"
+          },
+          "g": "m",
+          "age": 35,
+          "art": "/art/official/two-suns-v3/CHAR_010_avatar.jpg",
+          "role": {
+            "zh": "Lucian私人助理／守口如瓶的\"影子\""
+          },
+          "looks": {
+            "zh": "熟悉日程與工作交接的私人助理，重視委託方的隱私與訊息邊界。"
+          },
+          "pitch": {
+            "zh": "熟悉日程與工作交接的私人助理，重視委託方的隱私與訊息邊界。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_011",
+          "n": {
+            "zh": "Colette",
+            "en": "Colette Laurent"
+          },
+          "g": "f",
+          "age": 40,
+          "art": "/art/official/two-suns-v3/CHAR_011_avatar.jpg",
+          "role": {
+            "zh": "Julian御用造型師"
+          },
+          "looks": {
+            "zh": "造型師，從色卡與剪裁裡尋找鏡頭需要的東西，也會直接說出專業意見。"
+          },
+          "pitch": {
+            "zh": "造型師，從色卡與剪裁裡尋找鏡頭需要的東西，也會直接說出專業意見。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_012",
+          "n": {
+            "zh": "Derek",
+            "en": "Derek Sharpe"
+          },
+          "g": "m",
+          "age": 33,
+          "art": "/art/official/two-suns-v3/CHAR_012_avatar.jpg",
+          "role": {
+            "zh": "官方劇照／紅毯攝影師"
+          },
+          "looks": {
+            "zh": "熟悉片場和紅毯機位的攝影師；拍攝範圍與影像使用授權需要分別確認。"
+          },
+          "pitch": {
+            "zh": "熟悉片場和紅毯機位的攝影師；拍攝範圍與影像使用授權需要分別確認。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_013",
+          "n": {
+            "zh": "Bram",
+            "en": "Bram Novak"
+          },
+          "g": "m",
+          "age": 26,
+          "art": "/art/official/two-suns-v3/CHAR_013_avatar.jpg",
+          "role": {
+            "zh": "新晉男演員（Ch3搭戲新人）"
+          },
+          "looks": {
+            "zh": "初入重要劇組的新演員，希望把屬於自己的戲認真拍好。"
+          },
+          "pitch": {
+            "zh": "初入重要劇組的新演員，希望把屬於自己的戲認真拍好。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_014",
+          "n": {
+            "zh": "Vera",
+            "en": "Vera Lindqvist"
+          },
+          "g": "f",
+          "age": 34,
+          "art": "/art/official/two-suns-v3/CHAR_014_avatar.jpg",
+          "role": {
+            "zh": "女演員（片中Julian角色的舊情線）"
+          },
+          "looks": {
+            "zh": "在片中與你搭戲的演員，銀幕角色與演員本人的生活分別看待。"
+          },
+          "pitch": {
+            "zh": "在片中與你搭戲的演員，銀幕角色與演員本人的生活分別看待。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_015",
+          "n": {
+            "zh": "Ruth",
+            "en": "Ruth Calloway"
+          },
+          "g": "f",
+          "age": 38,
+          "art": "/art/official/two-suns-v3/CHAR_015_avatar.jpg",
+          "role": {
+            "zh": "王牌公關（PR consultant）"
+          },
+          "looks": {
+            "zh": "先核對事實和可發佈內容，再談一份公開回應怎樣落地的公關顧問。"
+          },
+          "pitch": {
+            "zh": "先核對事實和可發佈內容，再談一份公開回應怎樣落地的公關顧問。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_016",
+          "n": {
+            "zh": "Grant",
+            "en": "Grant Meyers"
+          },
+          "g": "m",
+          "age": 45,
+          "art": "/art/official/two-suns-v3/CHAR_016_avatar.jpg",
+          "role": {
+            "zh": "首映禮主持人／頒獎禮常駐MC"
+          },
+          "looks": {
+            "zh": "熟悉首映和頒獎現場的主持人，提問、轉場與當事人的界線都會影響現場氣氛。"
+          },
+          "pitch": {
+            "zh": "熟悉首映和頒獎現場的主持人，提問、轉場與當事人的界線都會影響現場氣氛。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_017",
+          "n": {
+            "zh": "Dennis",
+            "en": "Dennis Kohl"
+          },
+          "g": "m",
+          "age": 40,
+          "art": "/art/official/two-suns-v3/CHAR_017_avatar.jpg",
+          "role": {
+            "zh": "八卦專欄記者（gossip columnist）"
+          },
+          "looks": {
+            "zh": "追著獨家消息跑的記者，證據、採訪授權與私人問題常在他的提問裡交鋒。"
+          },
+          "pitch": {
+            "zh": "追著獨家消息跑的記者，證據、採訪授權與私人問題常在他的提問裡交鋒。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_018",
+          "n": {
+            "zh": "Dr. Whitfield",
+            "en": "Dr. Whitfield"
+          },
+          "g": "m",
+          "age": 50,
+          "art": "/art/official/two-suns-v3/CHAR_018_avatar.jpg",
+          "role": {
+            "zh": "Beverly Hills醫院心臟外科主治醫生"
+          },
+          "looks": {
+            "zh": "以病人的醫療需要和授權為先的醫生；能說明病情，不替患者或家屬包辦所有決定。"
+          },
+          "pitch": {
+            "zh": "以病人的醫療需要和授權為先的醫生；能說明病情，不替患者或家屬包辦所有決定。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_019",
+          "n": {
+            "zh": "Rosa",
+            "en": "Rosa Delgado"
+          },
+          "g": "f",
+          "age": 48,
+          "art": "/art/official/two-suns-v3/CHAR_019_avatar.jpg",
+          "role": {
+            "zh": "片場餐飲主管（craft service）"
+          },
+          "looks": {
+            "zh": "記得劇組飲食安排的餐飲主管，忙碌的片場裡也重視每個人具體的需要。"
+          },
+          "pitch": {
+            "zh": "記得劇組飲食安排的餐飲主管，忙碌的片場裡也重視每個人具體的需要。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_020",
+          "n": {
+            "zh": "Rico",
+            "en": "Rico Barrett"
+          },
+          "g": "m",
+          "age": 36,
+          "art": "/art/official/two-suns-v3/CHAR_020_avatar.jpg",
+          "role": {
+            "zh": "特技指導／替身演員"
+          },
+          "looks": {
+            "zh": "關注訓練、現場安全與中止信號的特技指導，技巧不能替代必要的保護。"
+          },
+          "pitch": {
+            "zh": "關注訓練、現場安全與中止信號的特技指導，技巧不能替代必要的保護。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_021",
+          "n": {
+            "zh": "Jean",
+            "en": "Jean Hayes"
+          },
+          "g": "f",
+          "age": 55,
+          "art": "/art/official/two-suns-v3/CHAR_021_avatar.jpg",
+          "role": {
+            "zh": "Walt的妻子（退休舞臺劇演員）"
+          },
+          "looks": {
+            "zh": "退休舞臺演員，願意熱情待客，也保留屬於自己的生活安排。"
+          },
+          "pitch": {
+            "zh": "退休舞臺演員，願意熱情待客，也保留屬於自己的生活安排。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_022",
+          "n": {
+            "zh": "Andre",
+            "en": "Andre Bouchard"
+          },
+          "g": "m",
+          "age": 46,
+          "art": "/art/official/two-suns-v3/CHAR_022_avatar.jpg",
+          "role": {
+            "zh": "建築事務所合夥人"
+          },
+          "looks": {
+            "zh": "建築事務所合夥人，習慣談結構、時間和責任，也有長期經營的私人關係。"
+          },
+          "pitch": {
+            "zh": "建築事務所合夥人，習慣談結構、時間和責任，也有長期經營的私人關係。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_023",
+          "n": {
+            "zh": "Doyle",
+            "en": "Chairman Doyle"
+          },
+          "g": "m",
+          "age": 61,
+          "art": "/art/official/two-suns-v3/CHAR_023_avatar.jpg",
+          "role": {
+            "zh": "製片廠董事會主席"
+          },
+          "looks": {
+            "zh": "站在製片廠決策桌旁，面對預算、項目風險和不同團隊的堅持。"
+          },
+          "pitch": {
+            "zh": "站在製片廠決策桌旁，面對預算、項目風險和不同團隊的堅持。"
+          },
+          "romanceable": false
+        }
+      ],
+      "endings": {
+        "A": {
+          "t": {
+            "zh": "同框登頂",
+            "en": "Side by Side",
+            "ja": "並んで頂點へ",
+            "ko": "나란히 정상으로",
+            "es": "Codo con codo"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "隱於幕後",
+            "en": "Behind the Lens",
+            "ja": "レンズの向こう",
+            "ko": "렌즈 뒤에서",
+            "es": "Tras el objetivo"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "各自封神",
+            "en": "Ten Years",
+            "ja": "十年後",
+            "ko": "십 년 후",
+            "es": "Diez años después"
+          }
+        },
+        "HS": {
+          "t": {
+            "zh": "雙日",
+            "en": "Two Suns",
+            "ja": "二つの太陽",
+            "ko": "두 개의 태양",
+            "es": "Dos soles"
+          }
+        },
+        "HR": {
+          "t": {
+            "zh": "雙日・改",
+            "en": "Two Suns Revised",
+            "ja": "二つの太陽・改",
+            "ko": "두 개의 태양: 개정",
+            "es": "Dos soles: revisión"
+          }
+        }
+      }
+    },
+    "en": {
+      "title": "TWO SUNS",
+      "hook": "2 acclaimed actors, 1 film. The names on the poster have an order, but the choices off camera belong only to you.",
+      "premise": "The major Hollywood production Twin Suns announces you and Oscar winner Lucian Sterling as co-leads. Yet the contract, poster, and shooting arrangements place you second. Lucian is also one of the producers; capital and collaboration mean boundaries must be clear whenever you grow closer.\n\nYou are Julian Voss, a 30-year-old actor already proven at international film festivals. You must check billing, filming terms, and credits, maintaining your professional judgment among media, agents, and producers. Through scenes, dailies, darts, and everyday conversations, you can also gradually get to know this partner who always leaves things half-said.\n\n5 months of filming take you through Los Angeles sets, an underground garage, a New Year’s party, a premiere, and a genuine crisis. The red pen, folded corner, watch running 12 minutes slow, and 2 soft taps may all leave clues. Cooperation does not mean romance; publicity, living arrangements, and physical contact are confirmed separately. You may stand together in the spotlight, move behind the scenes, or each pursue your own career summit. Hidden epilogues appear only when the original conditions are genuinely fulfilled.",
+      "you": "You are Julian Voss, a 30-year-old male actor who has won Venice’s Best Actor award and received an Oscar nomination for Best Actor. As a professional, you seek equal billing and independently decide your career, privacy, and relationship with Lucian."
+    },
+    "ja": {
+      "title": "王不見王 ―二つの太陽―",
+      "hook": "2人の名優、1本の映画。ポスターの名には順番があっても、カメラの外の選択はあなただけのものだ。",
+      "premise": "ハリウッド大作『Twin Suns』は、あなたとオスカー俳優ルシアン・スターリングのダブル主演を発表した。だが契約、ポスター、撮影手配はあなたを2番目に置く。ルシアンは製作者の1人でもあり、資本と協力があるからこそ、近づくたび境界を明確にする必要がある。\n\nあなたは30歳の俳優ジュリアン・ヴォス。国際映画祭で実力は証明済みだ。クレジット順、撮影条項、署名を確かめ、メディア、エージェント、製作者の間で職業上の判断を守る。共演、ラッシュ、ダーツ、日々の会話から、いつも言葉を半分残す相棒を少しずつ知ってもよい。\n\n5か月の撮影はロサンゼルスの現場、地下車庫、年越しの集い、プレミア、本物の危機をたどる。赤いペン、折り目、12分遅れの時計、2度のノックには手掛かりが残るかもしれない。協力は恋愛ではない。公表、住居、身体接触は別々に確認する。並んで表舞台に立つか、裏方に回るか、それぞれ頂点を目指せる。隠しエピローグは元の条件を実際に満たした場合だけ現れる。",
+      "you": "あなたは30歳の男性俳優ジュリアン・ヴォス。ヴェネツィア映画祭の男優賞を受賞し、アカデミー主演男優賞にも候補入りした。専門家として対等なクレジットを求め、仕事、プライバシー、ルシアンとの関係は独立して決める。"
+    },
+    "ko": {
+      "title": "왕불견왕: 두 개의 태양",
+      "hook": "명배우 둘, 영화 한 편. 포스터 이름에는 순서가 있지만 카메라 밖 선택은 당신만의 것이다.",
+      "premise": "할리우드 대작 《Twin Suns》는 당신과 오스카 수상 배우 루시언 스털링을 공동 주연으로 발표한다. 하지만 계약과 포스터, 촬영 준비는 당신을 두 번째로 둔다. 루시언은 제작자이기도 하므로 자본과 협력 관계 속에서 가까워질 때마다 경계를 명확히 해야 한다.\n\n당신은 국제 영화제에서 실력을 증명한 30세 배우 줄리언 보스다. 크레디트 순서와 촬영 조항, 이름 표기를 확인하고 언론과 에이전트, 제작사 사이에서 직업 판단을 지켜야 한다. 상대 연기와 촬영분, 다트, 일상 대화에서 늘 말을 반만 남기는 동료를 점차 알아갈 수도 있다.\n\n다섯 달 촬영은 로스앤젤레스 촬영장, 지하 차고, 새해 모임, 프리미어와 진짜 위기를 지난다. 빨간 펜과 접힌 자국, 12분 느린 시계와 가벼운 두 번이 단서를 남길 수 있다. 협력이 연애는 아니다. 공개와 거주, 신체 접촉은 각각 확인한다. 함께 무대 앞에 서거나 뒤로 가거나 각자 경력의 정상을 향할 수 있다. 숨겨진 에필로그는 기존 조건을 실제로 충족해야만 나타난다.",
+      "you": "당신은 베네치아 남우주연상을 받았고 오스카 남우주연상 후보에 오른 30세 남자 배우 줄리언 보스다. 전문가로서 동등한 크레디트 순서를 추구하며 경력과 사생활, 루시언과의 관계를 독립적으로 결정한다."
+    },
+    "es": {
+      "title": "Dos soles",
+      "hook": "Dos actores aclamados, una película. Los nombres del cartel tienen un orden; las elecciones fuera de cámara solo te pertenecen a ti.",
+      "premise": "La gran producción de Hollywood Twin Suns os anuncia como coprotagonistas a ti y a Lucian Sterling, ganador del Óscar. Pero el contrato, el cartel y el rodaje te sitúan segundo. Lucian también produce: el capital y la colaboración exigen aclarar los límites de cada acercamiento.\n\nEres Julian Voss, actor de 30 años ya reconocido en festivales internacionales. Debes revisar el orden de créditos, las condiciones de rodaje y las firmas, manteniendo tu criterio entre prensa, agentes y productores. También puedes conocer poco a poco a este compañero que siempre deja frases a medias, entre escenas, tomas, dardos y conversaciones.\n\nCinco meses os llevan por platós de Los Ángeles, un garaje, Año Nuevo, el estreno y una crisis real. La pluma roja, el doblez, el reloj doce minutos atrasado y los dos golpecitos pueden dejar pistas. Colaborar no equivale a romance: publicidad, convivencia y contacto físico se confirman por separado. Puedes compartir el foco, pasar detrás o seguir tu propia carrera. El epílogo oculto solo aparece al cumplirse realmente las condiciones originales.",
+      "you": "Eres Julian Voss, actor de 30 años, ganador de mejor actor en Venecia y nominado al Óscar a mejor actor. Reivindicas igualdad de créditos como profesional y decides de forma independiente tu carrera, privacidad y relación con Lucian."
+    }
+  },
+  "characters": [
+    {
+      "key": "CHAR_002",
+      "canonical": "Lucian",
+      "names": {
+        "zh": "Lucian",
+        "en": "Lucian",
+        "ja": "ルシアン",
+        "ko": "루시언",
+        "es": "Lucian"
+      },
+      "role": {
+        "en": "Oscar-winning actor / founder and producer of Sterling Pictures",
+        "ja": "オスカー主演男優賞受賞俳優／Sterling Picturesの創業者兼製作者",
+        "ko": "오스카 남우주연상 수상 배우/Sterling Pictures 창립자 겸 제작자",
+        "es": "Actor ganador del Óscar / fundador y productor de Sterling Pictures",
+        "zh": "奧斯卡影帝／Sterling Pictures創始人兼出品人"
+      },
+      "looks": {
+        "en": "An Oscar-winning actor and producer, quiet and restrained, with a touch of dry British humor. He is good at arranging fallback options, but must learn to separate work, protection, and personal choices. His old watch and old left-shoulder injury each have their own history.",
+        "ja": "オスカー主演男優賞受賞俳優で製作者。寡黙で抑制的、少し英国風の乾いたユーモアがある。逃げ道を用意するのが得意だが、仕事、保護、個人の選択を分けることも学ぶ必要がある。古い腕時計と左肩の古傷にはそれぞれ来歴がある。",
+        "ko": "오스카 수상 배우이자 제작자. 말수가 적고 절제되며 영국식 건조한 유머가 있다. 퇴로 마련에 능하지만 일과 보호, 사적 선택을 구분하는 법도 배워야 한다. 낡은 시계와 왼쪽 어깨의 옛 부상에는 각자의 사연이 있다.",
+        "es": "Actor ganador del Óscar y productor, reservado y contenido, con humor británico seco. Sabe preparar salidas, pero debe aprender a separar trabajo, protección y decisiones privadas. Su reloj y la antigua lesión del hombro izquierdo tienen sus propias historias.",
+        "zh": "奧斯卡影帝與出品人，少言、剋制，帶一點英式幹幽默。擅長安排退路，也需要學會把工作、保護與私人選擇分開；舊錶和左肩舊傷各有自己的經歷。"
+      },
+      "pitch": {
+        "en": "An Oscar-winning actor and producer, quiet and restrained, with a touch of dry British humor. He is good at arranging fallback options, but must learn to separate work, protection, and personal choices. His old watch and old left-shoulder injury each have their own history.",
+        "ja": "オスカー主演男優賞受賞俳優で製作者。寡黙で抑制的、少し英国風の乾いたユーモアがある。逃げ道を用意するのが得意だが、仕事、保護、個人の選択を分けることも学ぶ必要がある。古い腕時計と左肩の古傷にはそれぞれ来歴がある。",
+        "ko": "오스카 수상 배우이자 제작자. 말수가 적고 절제되며 영국식 건조한 유머가 있다. 퇴로 마련에 능하지만 일과 보호, 사적 선택을 구분하는 법도 배워야 한다. 낡은 시계와 왼쪽 어깨의 옛 부상에는 각자의 사연이 있다.",
+        "es": "Actor ganador del Óscar y productor, reservado y contenido, con humor británico seco. Sabe preparar salidas, pero debe aprender a separar trabajo, protección y decisiones privadas. Su reloj y la antigua lesión del hombro izquierdo tienen sus propias historias.",
+        "zh": "奧斯卡影帝與出品人，少言、剋制，帶一點英式幹幽默。擅長安排退路，也需要學會把工作、保護與私人選擇分開；舊錶和左肩舊傷各有自己的經歷。"
+      },
+      "binding_bio": {
+        "en": "An Oscar-winning actor and producer, quiet and restrained, with a touch of dry British humor. He is good at arranging fallback options, but must learn to separate work, protection, and personal choices. His old watch and old left-shoulder injury each have their own history.",
+        "ja": "オスカー主演男優賞受賞俳優で製作者。寡黙で抑制的、少し英国風の乾いたユーモアがある。逃げ道を用意するのが得意だが、仕事、保護、個人の選択を分けることも学ぶ必要がある。古い腕時計と左肩の古傷にはそれぞれ来歴がある。",
+        "ko": "오스카 수상 배우이자 제작자. 말수가 적고 절제되며 영국식 건조한 유머가 있다. 퇴로 마련에 능하지만 일과 보호, 사적 선택을 구분하는 법도 배워야 한다. 낡은 시계와 왼쪽 어깨의 옛 부상에는 각자의 사연이 있다.",
+        "es": "Actor ganador del Óscar y productor, reservado y contenido, con humor británico seco. Sabe preparar salidas, pero debe aprender a separar trabajo, protección y decisiones privadas. Su reloj y la antigua lesión del hombro izquierdo tienen sus propias historias."
+      }
+    },
+    {
+      "key": "CHAR_003",
+      "canonical": "Felix",
+      "names": {
+        "zh": "Felix",
+        "en": "Felix",
+        "ja": "フェリックス",
+        "ko": "펠릭스",
+        "es": "Felix"
+      },
+      "role": {
+        "en": "Leading Hollywood producer (partner at Carter & Hayes Productions)",
+        "ja": "ハリウッドの一流プロデューサー（Carter & Hayes Productions共同経営者）",
+        "ko": "할리우드 최고의 프로듀서(Carter & Hayes Productions 파트너)",
+        "es": "Productor de élite de Hollywood (socio de Carter & Hayes Productions)",
+        "zh": "好萊塢金牌製片人（Carter & Hayes Productions合夥人）"
+      },
+      "looks": {
+        "en": "A producer accustomed to tracking projects, schedules, and accounts simultaneously. Conditions must be written into contracts, and cooperation must preserve fallback options for different teams.",
+        "ja": "企画、日程、会計を同時に追うことに慣れた製作者。条件は契約に落とし込み、協力では異なるチームの退路も残す必要がある。",
+        "ko": "프로젝트와 일정, 장부를 동시에 살피는 데 익숙한 프로듀서. 조건은 계약에 명시해야 하고 협력에서도 각 팀의 퇴로를 남겨야 한다.",
+        "es": "Productor acostumbrado a vigilar proyectos, calendarios y cuentas a la vez. Las condiciones deben plasmarse en contratos y la colaboración debe preservar salidas para los distintos equipos.",
+        "zh": "習慣同時盯著項目、檔期和賬目的製片人。條件需要落到合同裡，合作也需要給不同團隊保留退路。"
+      },
+      "pitch": {
+        "en": "A producer accustomed to tracking projects, schedules, and accounts simultaneously. Conditions must be written into contracts, and cooperation must preserve fallback options for different teams.",
+        "ja": "企画、日程、会計を同時に追うことに慣れた製作者。条件は契約に落とし込み、協力では異なるチームの退路も残す必要がある。",
+        "ko": "프로젝트와 일정, 장부를 동시에 살피는 데 익숙한 프로듀서. 조건은 계약에 명시해야 하고 협력에서도 각 팀의 퇴로를 남겨야 한다.",
+        "es": "Productor acostumbrado a vigilar proyectos, calendarios y cuentas a la vez. Las condiciones deben plasmarse en contratos y la colaboración debe preservar salidas para los distintos equipos.",
+        "zh": "習慣同時盯著項目、檔期和賬目的製片人。條件需要落到合同裡，合作也需要給不同團隊保留退路。"
+      },
+      "binding_bio": {
+        "en": "A producer accustomed to tracking projects, schedules, and accounts simultaneously. Conditions must be written into contracts, and cooperation must preserve fallback options for different teams.",
+        "ja": "企画、日程、会計を同時に追うことに慣れた製作者。条件は契約に落とし込み、協力では異なるチームの退路も残す必要がある。",
+        "ko": "프로젝트와 일정, 장부를 동시에 살피는 데 익숙한 프로듀서. 조건은 계약에 명시해야 하고 협력에서도 각 팀의 퇴로를 남겨야 한다.",
+        "es": "Productor acostumbrado a vigilar proyectos, calendarios y cuentas a la vez. Las condiciones deben plasmarse en contratos y la colaboración debe preservar salidas para los distintos equipos."
+      }
+    },
+    {
+      "key": "CHAR_004",
+      "canonical": "Miles",
+      "names": {
+        "zh": "Miles",
+        "en": "Miles",
+        "ja": "マイルズ",
+        "ko": "마일스",
+        "es": "Miles"
+      },
+      "role": {
+        "en": "Agent (owner of Reed Management)",
+        "ja": "エージェント（Reed Management経営者）",
+        "ko": "에이전트(Reed Management 대표)",
+        "es": "Agente (dueño de Reed Management)",
+        "zh": "經紀人（Reed Management老闆）"
+      },
+      "looks": {
+        "en": "A busy, fiercely protective agent, and a friend with family concerns and personal difficulties. Professional delegation and private trust are confirmed separately.",
+        "ja": "忙しく身内に甘いエージェントで、家族への思いと個人的な悩みを抱える友人でもある。仕事の委任と私的な信頼は別々に確認する。",
+        "ko": "바쁘고 자기 사람을 감싸는 에이전트이자 가족 걱정과 개인 문제를 가진 친구다. 업무 위임과 사적 신뢰는 따로 확인한다.",
+        "es": "Agente ocupado y protector de los suyos, además de amigo con preocupaciones familiares y problemas propios. El encargo profesional y la confianza privada se confirman por separado.",
+        "zh": "忙碌而護短的經紀人，也是有家庭牽掛與個人難題的朋友。工作託付與私人信任分別確認。"
+      },
+      "pitch": {
+        "en": "A busy, fiercely protective agent, and a friend with family concerns and personal difficulties. Professional delegation and private trust are confirmed separately.",
+        "ja": "忙しく身内に甘いエージェントで、家族への思いと個人的な悩みを抱える友人でもある。仕事の委任と私的な信頼は別々に確認する。",
+        "ko": "바쁘고 자기 사람을 감싸는 에이전트이자 가족 걱정과 개인 문제를 가진 친구다. 업무 위임과 사적 신뢰는 따로 확인한다.",
+        "es": "Agente ocupado y protector de los suyos, además de amigo con preocupaciones familiares y problemas propios. El encargo profesional y la confianza privada se confirman por separado.",
+        "zh": "忙碌而護短的經紀人，也是有家庭牽掛與個人難題的朋友。工作託付與私人信任分別確認。"
+      },
+      "binding_bio": {
+        "en": "A busy, fiercely protective agent, and a friend with family concerns and personal difficulties. Professional delegation and private trust are confirmed separately.",
+        "ja": "忙しく身内に甘いエージェントで、家族への思いと個人的な悩みを抱える友人でもある。仕事の委任と私的な信頼は別々に確認する。",
+        "ko": "바쁘고 자기 사람을 감싸는 에이전트이자 가족 걱정과 개인 문제를 가진 친구다. 업무 위임과 사적 신뢰는 따로 확인한다.",
+        "es": "Agente ocupado y protector de los suyos, además de amigo con preocupaciones familiares y problemas propios. El encargo profesional y la confianza privada se confirman por separado."
+      }
+    },
+    {
+      "key": "CHAR_005",
+      "canonical": "Walt",
+      "names": {
+        "zh": "Walt",
+        "en": "Walt",
+        "ja": "ウォルト",
+        "ko": "월트",
+        "es": "Walt"
+      },
+      "role": {
+        "en": "Legendary director (2-time Academy Award winner for Best Director)",
+        "ja": "伝説的監督（アカデミー監督賞を2度受賞）",
+        "ko": "전설적인 감독(오스카 감독상 2회 수상)",
+        "es": "Director legendario (dos Óscar a mejor dirección)",
+        "zh": "傳奇導演（兩屆奧斯卡最佳導演）"
+      },
+      "looks": {
+        "en": "An experienced director, observant and sparing with words. He often watches an entire performance before asking the one question that truly matters.",
+        "ja": "経験豊富で観察が細かく、口数の少ない監督。演技を最後まで見てから、本当に重要な問いを1つ発することが多い。",
+        "ko": "경험 많고 세심하게 관찰하며 말수가 적은 감독. 연기를 끝까지 본 뒤 정말 중요한 질문 하나를 던지곤 한다.",
+        "es": "Director experimentado, observador y de pocas palabras. Suele ver la actuación completa antes de hacer una pregunta realmente decisiva.",
+        "zh": "經驗豐富的導演，觀察細，話不多。常先看完一段表演，再問一句真正關鍵的問題。"
+      },
+      "pitch": {
+        "en": "An experienced director, observant and sparing with words. He often watches an entire performance before asking the one question that truly matters.",
+        "ja": "経験豊富で観察が細かく、口数の少ない監督。演技を最後まで見てから、本当に重要な問いを1つ発することが多い。",
+        "ko": "경험 많고 세심하게 관찰하며 말수가 적은 감독. 연기를 끝까지 본 뒤 정말 중요한 질문 하나를 던지곤 한다.",
+        "es": "Director experimentado, observador y de pocas palabras. Suele ver la actuación completa antes de hacer una pregunta realmente decisiva.",
+        "zh": "經驗豐富的導演，觀察細，話不多。常先看完一段表演，再問一句真正關鍵的問題。"
+      },
+      "binding_bio": {
+        "en": "An experienced director, observant and sparing with words. He often watches an entire performance before asking the one question that truly matters.",
+        "ja": "経験豊富で観察が細かく、口数の少ない監督。演技を最後まで見てから、本当に重要な問いを1つ発することが多い。",
+        "ko": "경험 많고 세심하게 관찰하며 말수가 적은 감독. 연기를 끝까지 본 뒤 정말 중요한 질문 하나를 던지곤 한다.",
+        "es": "Director experimentado, observador y de pocas palabras. Suele ver la actuación completa antes de hacer una pregunta realmente decisiva."
+      }
+    },
+    {
+      "key": "CHAR_006",
+      "canonical": "Elisabeth",
+      "names": {
+        "zh": "Elisabeth",
+        "en": "Elisabeth",
+        "ja": "エリザベート",
+        "ko": "엘리자베트",
+        "es": "Elisabeth"
+      },
+      "role": {
+        "en": "Retired professor of Germanic literature",
+        "ja": "退職したゲルマン文学教授",
+        "ko": "은퇴한 게르만 문학 교수",
+        "es": "Profesora jubilada de literatura germánica",
+        "zh": "退休日耳曼文學教授"
+      },
+      "looks": {
+        "en": "A retired literature professor living in Portland, checking on her child’s life through everyday calls.",
+        "ja": "ポートランド在住の元文学教授。日々の電話を通して子どもの暮らしを気にかける。",
+        "ko": "포틀랜드에 사는 은퇴한 문학 교수. 일상적인 통화로 자녀의 삶을 돌본다.",
+        "es": "Profesora jubilada de literatura que vive en Portland y se interesa por la vida de su hijo en sus llamadas habituales.",
+        "zh": "住在波特蘭的退休文學教授，從日常通話裡關心孩子的生活。"
+      },
+      "pitch": {
+        "en": "A retired literature professor living in Portland, checking on her child’s life through everyday calls.",
+        "ja": "ポートランド在住の元文学教授。日々の電話を通して子どもの暮らしを気にかける。",
+        "ko": "포틀랜드에 사는 은퇴한 문학 교수. 일상적인 통화로 자녀의 삶을 돌본다.",
+        "es": "Profesora jubilada de literatura que vive en Portland y se interesa por la vida de su hijo en sus llamadas habituales.",
+        "zh": "住在波特蘭的退休文學教授，從日常通話裡關心孩子的生活。"
+      },
+      "binding_bio": {
+        "en": "A retired literature professor living in Portland, checking on her child’s life through everyday calls.",
+        "ja": "ポートランド在住の元文学教授。日々の電話を通して子どもの暮らしを気にかける。",
+        "ko": "포틀랜드에 사는 은퇴한 문학 교수. 일상적인 통화로 자녀의 삶을 돌본다.",
+        "es": "Profesora jubilada de literatura que vive en Portland y se interesa por la vida de su hijo en sus llamadas habituales."
+      }
+    },
+    {
+      "key": "CHAR_007",
+      "canonical": "Edward",
+      "names": {
+        "zh": "Edward",
+        "en": "Edward",
+        "ja": "エドワード",
+        "ko": "에드워드",
+        "es": "Edward"
+      },
+      "role": {
+        "en": "Veteran British stage and film actor",
+        "ja": "英国のベテラン舞台・映画俳優",
+        "ko": "영국의 원로 무대·영화 배우",
+        "es": "Veterano actor británico de teatro y cine",
+        "zh": "英國老牌舞臺／電影演員"
+      },
+      "looks": {
+        "en": "A veteran British actor familiar with stage conventions. The expectations and disagreements between father and son are also difficult to set aside.",
+        "ja": "舞台のしきたりをよく知る英国のベテラン俳優。父子の期待や意見の違いは、簡単には手放せない。",
+        "ko": "무대 규칙에 익숙한 영국 원로 배우. 부자간의 기대와 이견 역시 쉽게 내려놓기 어렵다.",
+        "es": "Actor británico veterano, conocedor de las reglas del teatro. Las expectativas y discrepancias entre padre e hijo tampoco son fáciles de dejar atrás.",
+        "zh": "資深英國演員，熟悉舞臺規矩，父子之間的期待與分歧也很難輕易放下。"
+      },
+      "pitch": {
+        "en": "A veteran British actor familiar with stage conventions. The expectations and disagreements between father and son are also difficult to set aside.",
+        "ja": "舞台のしきたりをよく知る英国のベテラン俳優。父子の期待や意見の違いは、簡単には手放せない。",
+        "ko": "무대 규칙에 익숙한 영국 원로 배우. 부자간의 기대와 이견 역시 쉽게 내려놓기 어렵다.",
+        "es": "Actor británico veterano, conocedor de las reglas del teatro. Las expectativas y discrepancias entre padre e hijo tampoco son fáciles de dejar atrás.",
+        "zh": "資深英國演員，熟悉舞臺規矩，父子之間的期待與分歧也很難輕易放下。"
+      },
+      "binding_bio": {
+        "en": "A veteran British actor familiar with stage conventions. The expectations and disagreements between father and son are also difficult to set aside.",
+        "ja": "舞台のしきたりをよく知る英国のベテラン俳優。父子の期待や意見の違いは、簡単には手放せない。",
+        "ko": "무대 규칙에 익숙한 영국 원로 배우. 부자간의 기대와 이견 역시 쉽게 내려놓기 어렵다.",
+        "es": "Actor británico veterano, conocedor de las reglas del teatro. Las expectativas y discrepancias entre padre e hijo tampoco son fáciles de dejar atrás."
+      }
+    },
+    {
+      "key": "CHAR_008",
+      "canonical": "Marcus",
+      "names": {
+        "zh": "Marcus",
+        "en": "Marcus",
+        "ja": "マーカス",
+        "ko": "마커스",
+        "es": "Marcus"
+      },
+      "role": {
+        "en": "Lawyer / chief legal officer of Sterling Pictures",
+        "ja": "弁護士／Sterling Pictures最高法務責任者",
+        "ko": "변호사/Sterling Pictures 최고 법무 책임자",
+        "es": "Abogado / director jurídico de Sterling Pictures",
+        "zh": "律師／Sterling Pictures首席法務"
+      },
+      "looks": {
+        "en": "The legal officer who writes project risks into clauses; friendship, professional engagements, and expert advice each have their own boundaries.",
+        "ja": "企画の危険を条項に書き込む法務責任者。友情、委任、専門的な助言にはそれぞれ境界がある。",
+        "ko": "프로젝트 위험을 조항에 적는 법무 책임자. 우정과 위임, 전문 의견에는 각각 경계가 있다.",
+        "es": "Responsable jurídico que plasma los riesgos del proyecto en cláusulas. La amistad, los encargos y el consejo profesional tienen límites distintos.",
+        "zh": "把項目風險寫在條款裡的法務負責人，友情、委託與專業意見各有邊界。"
+      },
+      "pitch": {
+        "en": "The legal officer who writes project risks into clauses; friendship, professional engagements, and expert advice each have their own boundaries.",
+        "ja": "企画の危険を条項に書き込む法務責任者。友情、委任、専門的な助言にはそれぞれ境界がある。",
+        "ko": "프로젝트 위험을 조항에 적는 법무 책임자. 우정과 위임, 전문 의견에는 각각 경계가 있다.",
+        "es": "Responsable jurídico que plasma los riesgos del proyecto en cláusulas. La amistad, los encargos y el consejo profesional tienen límites distintos.",
+        "zh": "把項目風險寫在條款裡的法務負責人，友情、委託與專業意見各有邊界。"
+      },
+      "binding_bio": {
+        "en": "The legal officer who writes project risks into clauses; friendship, professional engagements, and expert advice each have their own boundaries.",
+        "ja": "企画の危険を条項に書き込む法務責任者。友情、委任、専門的な助言にはそれぞれ境界がある。",
+        "ko": "프로젝트 위험을 조항에 적는 법무 책임자. 우정과 위임, 전문 의견에는 각각 경계가 있다.",
+        "es": "Responsable jurídico que plasma los riesgos del proyecto en cláusulas. La amistad, los encargos y el consejo profesional tienen límites distintos."
+      }
+    },
+    {
+      "key": "CHAR_009",
+      "canonical": "Lila",
+      "names": {
+        "zh": "Lila",
+        "en": "Lila",
+        "ja": "ライラ",
+        "ko": "라일라",
+        "es": "Lila"
+      },
+      "role": {
+        "en": "University student (film studies at NYU)",
+        "ja": "大学生（NYUで映画研究を専攻）",
+        "ko": "대학생(NYU에서 영화 연구 전공)",
+        "es": "Universitaria (estudia cine en NYU)",
+        "zh": "大學生（NYU在讀，電影研究）"
+      },
+      "looks": {
+        "en": "An adult film-studies student at New York University, with her own studies, life, and family ties.",
+        "ja": "ニューヨーク大学で映画を研究する成人の学生。自分の学業、暮らし、家族とのつながりを持つ。",
+        "ko": "뉴욕대학교에서 영화 연구를 공부하는 성인 학생. 자신의 학업과 삶, 가족 관계가 있다.",
+        "es": "Estudiante adulta de cine en la Universidad de Nueva York, con estudios, vida y vínculos familiares propios.",
+        "zh": "在紐約大學學習電影研究的成年學生，有自己的學業、生活與家庭聯繫。"
+      },
+      "pitch": {
+        "en": "An adult film-studies student at New York University, with her own studies, life, and family ties.",
+        "ja": "ニューヨーク大学で映画を研究する成人の学生。自分の学業、暮らし、家族とのつながりを持つ。",
+        "ko": "뉴욕대학교에서 영화 연구를 공부하는 성인 학생. 자신의 학업과 삶, 가족 관계가 있다.",
+        "es": "Estudiante adulta de cine en la Universidad de Nueva York, con estudios, vida y vínculos familiares propios.",
+        "zh": "在紐約大學學習電影研究的成年學生，有自己的學業、生活與家庭聯繫。"
+      },
+      "binding_bio": {
+        "en": "An adult film-studies student at New York University, with her own studies, life, and family ties.",
+        "ja": "ニューヨーク大学で映画を研究する成人の学生。自分の学業、暮らし、家族とのつながりを持つ。",
+        "ko": "뉴욕대학교에서 영화 연구를 공부하는 성인 학생. 자신의 학업과 삶, 가족 관계가 있다.",
+        "es": "Estudiante adulta de cine en la Universidad de Nueva York, con estudios, vida y vínculos familiares propios."
+      }
+    },
+    {
+      "key": "CHAR_010",
+      "canonical": "Ellis",
+      "names": {
+        "zh": "Ellis",
+        "en": "Ellis",
+        "ja": "エリス",
+        "ko": "엘리스",
+        "es": "Ellis"
+      },
+      "role": {
+        "en": "Lucian’s personal assistant / a discreet ‘shadow’",
+        "ja": "ルシアンの個人秘書／口の堅い『影』",
+        "ko": "루시언의 개인 비서/입이 무거운 ‘그림자’",
+        "es": "Asistente personal de Lucian / una «sombra» discreta",
+        "zh": "Lucian私人助理／守口如瓶的\"影子\""
+      },
+      "looks": {
+        "en": "A personal assistant familiar with schedules and work handovers, attentive to the client’s privacy and information boundaries.",
+        "ja": "日程と仕事の引き継ぎに詳しい個人秘書。依頼人のプライバシーと情報の境界を重んじる。",
+        "ko": "일정과 업무 인계에 익숙한 개인 비서. 의뢰인의 사생활과 정보 경계를 중시한다.",
+        "es": "Asistente que conoce horarios y relevos de trabajo y respeta la privacidad del cliente y los límites de información.",
+        "zh": "熟悉日程與工作交接的私人助理，重視委託方的隱私與訊息邊界。"
+      },
+      "pitch": {
+        "en": "A personal assistant familiar with schedules and work handovers, attentive to the client’s privacy and information boundaries.",
+        "ja": "日程と仕事の引き継ぎに詳しい個人秘書。依頼人のプライバシーと情報の境界を重んじる。",
+        "ko": "일정과 업무 인계에 익숙한 개인 비서. 의뢰인의 사생활과 정보 경계를 중시한다.",
+        "es": "Asistente que conoce horarios y relevos de trabajo y respeta la privacidad del cliente y los límites de información.",
+        "zh": "熟悉日程與工作交接的私人助理，重視委託方的隱私與訊息邊界。"
+      },
+      "binding_bio": {
+        "en": "A personal assistant familiar with schedules and work handovers, attentive to the client’s privacy and information boundaries.",
+        "ja": "日程と仕事の引き継ぎに詳しい個人秘書。依頼人のプライバシーと情報の境界を重んじる。",
+        "ko": "일정과 업무 인계에 익숙한 개인 비서. 의뢰인의 사생활과 정보 경계를 중시한다.",
+        "es": "Asistente que conoce horarios y relevos de trabajo y respeta la privacidad del cliente y los límites de información."
+      }
+    },
+    {
+      "key": "CHAR_011",
+      "canonical": "Colette",
+      "names": {
+        "zh": "Colette",
+        "en": "Colette",
+        "ja": "コレット",
+        "ko": "콜레트",
+        "es": "Colette"
+      },
+      "role": {
+        "en": "Julian’s regular stylist",
+        "ja": "ジュリアン専属のスタイリスト",
+        "ko": "줄리언의 전담 스타일리스트",
+        "es": "Estilista habitual de Julian",
+        "zh": "Julian御用造型師"
+      },
+      "looks": {
+        "en": "A stylist who finds what the camera needs in color charts and tailoring, and voices professional opinions directly.",
+        "ja": "色見本と裁断からカメラの求めるものを探すスタイリスト。専門家としての意見も率直に述べる。",
+        "ko": "색상표와 재단에서 카메라가 필요로 하는 것을 찾는 스타일리스트. 전문 의견도 직접 말한다.",
+        "es": "Estilista que busca en las cartas de color y el corte lo que necesita la cámara, y expresa directamente su criterio profesional.",
+        "zh": "造型師，從色卡與剪裁裡尋找鏡頭需要的東西，也會直接說出專業意見。"
+      },
+      "pitch": {
+        "en": "A stylist who finds what the camera needs in color charts and tailoring, and voices professional opinions directly.",
+        "ja": "色見本と裁断からカメラの求めるものを探すスタイリスト。専門家としての意見も率直に述べる。",
+        "ko": "색상표와 재단에서 카메라가 필요로 하는 것을 찾는 스타일리스트. 전문 의견도 직접 말한다.",
+        "es": "Estilista que busca en las cartas de color y el corte lo que necesita la cámara, y expresa directamente su criterio profesional.",
+        "zh": "造型師，從色卡與剪裁裡尋找鏡頭需要的東西，也會直接說出專業意見。"
+      },
+      "binding_bio": {
+        "en": "A stylist who finds what the camera needs in color charts and tailoring, and voices professional opinions directly.",
+        "ja": "色見本と裁断からカメラの求めるものを探すスタイリスト。専門家としての意見も率直に述べる。",
+        "ko": "색상표와 재단에서 카메라가 필요로 하는 것을 찾는 스타일리스트. 전문 의견도 직접 말한다.",
+        "es": "Estilista que busca en las cartas de color y el corte lo que necesita la cámara, y expresa directamente su criterio profesional."
+      }
+    },
+    {
+      "key": "CHAR_012",
+      "canonical": "Derek",
+      "names": {
+        "zh": "Derek",
+        "en": "Derek",
+        "ja": "デレク",
+        "ko": "데릭",
+        "es": "Derek"
+      },
+      "role": {
+        "en": "Official stills and red-carpet photographer",
+        "ja": "公式スチル／レッドカーペット写真家",
+        "ko": "공식 스틸·레드카펫 사진가",
+        "es": "Fotógrafo oficial de rodaje y alfombra roja",
+        "zh": "官方劇照／紅毯攝影師"
+      },
+      "looks": {
+        "en": "A photographer familiar with set and red-carpet camera positions; the scope of photography and authorization to use images must be confirmed separately.",
+        "ja": "撮影現場とレッドカーペットのカメラ位置をよく知る写真家。撮影範囲と画像使用の許可は別々に確認する必要がある。",
+        "ko": "촬영장과 레드카펫 카메라 위치에 익숙한 사진가. 촬영 범위와 영상 사용 허가는 따로 확인해야 한다.",
+        "es": "Fotógrafo familiarizado con las posiciones en rodaje y alfombra roja. El alcance de las tomas y la autorización de uso se confirman por separado.",
+        "zh": "熟悉片場和紅毯機位的攝影師；拍攝範圍與影像使用授權需要分別確認。"
+      },
+      "pitch": {
+        "en": "A photographer familiar with set and red-carpet camera positions; the scope of photography and authorization to use images must be confirmed separately.",
+        "ja": "撮影現場とレッドカーペットのカメラ位置をよく知る写真家。撮影範囲と画像使用の許可は別々に確認する必要がある。",
+        "ko": "촬영장과 레드카펫 카메라 위치에 익숙한 사진가. 촬영 범위와 영상 사용 허가는 따로 확인해야 한다.",
+        "es": "Fotógrafo familiarizado con las posiciones en rodaje y alfombra roja. El alcance de las tomas y la autorización de uso se confirman por separado.",
+        "zh": "熟悉片場和紅毯機位的攝影師；拍攝範圍與影像使用授權需要分別確認。"
+      },
+      "binding_bio": {
+        "en": "A photographer familiar with set and red-carpet camera positions; the scope of photography and authorization to use images must be confirmed separately.",
+        "ja": "撮影現場とレッドカーペットのカメラ位置をよく知る写真家。撮影範囲と画像使用の許可は別々に確認する必要がある。",
+        "ko": "촬영장과 레드카펫 카메라 위치에 익숙한 사진가. 촬영 범위와 영상 사용 허가는 따로 확인해야 한다.",
+        "es": "Fotógrafo familiarizado con las posiciones en rodaje y alfombra roja. El alcance de las tomas y la autorización de uso se confirman por separado."
+      }
+    },
+    {
+      "key": "CHAR_013",
+      "canonical": "Bram",
+      "names": {
+        "zh": "Bram",
+        "en": "Bram",
+        "ja": "ブラム",
+        "ko": "브램",
+        "es": "Bram"
+      },
+      "role": {
+        "en": "New actor (new scene partner in Ch3)",
+        "ja": "新人男優（第3章で共演する新人）",
+        "ko": "신인 남자 배우(3장 상대역 신인)",
+        "es": "Actor novel (nuevo compañero de escena en Ch3)",
+        "zh": "新晉男演員（Ch3搭戲新人）"
+      },
+      "looks": {
+        "en": "A newcomer on a major production, hoping to perform his own scenes well.",
+        "ja": "大きな撮影班に初めて参加する新人。自分の場面を丁寧に演じたいと思っている。",
+        "ko": "중요한 제작진에 처음 합류한 신인 배우. 자신의 장면을 성실하게 찍고 싶어 한다.",
+        "es": "Actor que empieza en una producción importante y quiere interpretar bien sus propias escenas.",
+        "zh": "初入重要劇組的新演員，希望把屬於自己的戲認真拍好。"
+      },
+      "pitch": {
+        "en": "A newcomer on a major production, hoping to perform his own scenes well.",
+        "ja": "大きな撮影班に初めて参加する新人。自分の場面を丁寧に演じたいと思っている。",
+        "ko": "중요한 제작진에 처음 합류한 신인 배우. 자신의 장면을 성실하게 찍고 싶어 한다.",
+        "es": "Actor que empieza en una producción importante y quiere interpretar bien sus propias escenas.",
+        "zh": "初入重要劇組的新演員，希望把屬於自己的戲認真拍好。"
+      },
+      "binding_bio": {
+        "en": "A newcomer on a major production, hoping to perform his own scenes well.",
+        "ja": "大きな撮影班に初めて参加する新人。自分の場面を丁寧に演じたいと思っている。",
+        "ko": "중요한 제작진에 처음 합류한 신인 배우. 자신의 장면을 성실하게 찍고 싶어 한다.",
+        "es": "Actor que empieza en una producción importante y quiere interpretar bien sus propias escenas."
+      }
+    },
+    {
+      "key": "CHAR_014",
+      "canonical": "Vera",
+      "names": {
+        "zh": "Vera",
+        "en": "Vera",
+        "ja": "ヴェラ",
+        "ko": "베라",
+        "es": "Vera"
+      },
+      "role": {
+        "en": "Actress (the former romantic interest of Julian’s character in the film)",
+        "ja": "女優（劇中のジュリアンの役の元恋人役）",
+        "ko": "여배우(영화 속 줄리언 배역의 과거 연인)",
+        "es": "Actriz (antigua relación amorosa del personaje de Julian en la película)",
+        "zh": "女演員（片中Julian角色的舊情線）"
+      },
+      "looks": {
+        "en": "An actress appearing opposite you in the film. Her screen character and her own life are considered separately.",
+        "ja": "映画の中であなたと共演する俳優。スクリーンの役と俳優本人の暮らしは別に考える。",
+        "ko": "영화에서 당신과 연기하는 배우. 화면 속 배역과 배우 본인의 삶은 구분한다.",
+        "es": "Actriz que comparte escenas contigo. Su personaje y su vida personal se consideran por separado.",
+        "zh": "在片中與你搭戲的演員，銀幕角色與演員本人的生活分別看待。"
+      },
+      "pitch": {
+        "en": "An actress appearing opposite you in the film. Her screen character and her own life are considered separately.",
+        "ja": "映画の中であなたと共演する俳優。スクリーンの役と俳優本人の暮らしは別に考える。",
+        "ko": "영화에서 당신과 연기하는 배우. 화면 속 배역과 배우 본인의 삶은 구분한다.",
+        "es": "Actriz que comparte escenas contigo. Su personaje y su vida personal se consideran por separado.",
+        "zh": "在片中與你搭戲的演員，銀幕角色與演員本人的生活分別看待。"
+      },
+      "binding_bio": {
+        "en": "An actress appearing opposite you in the film. Her screen character and her own life are considered separately.",
+        "ja": "映画の中であなたと共演する俳優。スクリーンの役と俳優本人の暮らしは別に考える。",
+        "ko": "영화에서 당신과 연기하는 배우. 화면 속 배역과 배우 본인의 삶은 구분한다.",
+        "es": "Actriz que comparte escenas contigo. Su personaje y su vida personal se consideran por separado."
+      }
+    },
+    {
+      "key": "CHAR_015",
+      "canonical": "Ruth",
+      "names": {
+        "zh": "Ruth",
+        "en": "Ruth",
+        "ja": "ルース",
+        "ko": "루스",
+        "es": "Ruth"
+      },
+      "role": {
+        "en": "Top publicist (PR consultant)",
+        "ja": "一流広報コンサルタント",
+        "ko": "최고의 PR 컨설턴트",
+        "es": "Consultora de relaciones públicas de élite",
+        "zh": "王牌公關（PR consultant）"
+      },
+      "looks": {
+        "en": "A PR consultant who checks the facts and what may be released before discussing how to implement a public response.",
+        "ja": "先に事実と公開可能な内容を確認してから、公の返答をどう実行するか話す広報顧問。",
+        "ko": "먼저 사실과 발표 가능 내용을 확인한 뒤 공개 대응의 실행 방식을 논의하는 홍보 자문가.",
+        "es": "Consultora que primero verifica los hechos y lo publicable, y después habla de cómo llevar a cabo una respuesta pública.",
+        "zh": "先核對事實和可發佈內容，再談一份公開回應怎樣落地的公關顧問。"
+      },
+      "pitch": {
+        "en": "A PR consultant who checks the facts and what may be released before discussing how to implement a public response.",
+        "ja": "先に事実と公開可能な内容を確認してから、公の返答をどう実行するか話す広報顧問。",
+        "ko": "먼저 사실과 발표 가능 내용을 확인한 뒤 공개 대응의 실행 방식을 논의하는 홍보 자문가.",
+        "es": "Consultora que primero verifica los hechos y lo publicable, y después habla de cómo llevar a cabo una respuesta pública.",
+        "zh": "先核對事實和可發佈內容，再談一份公開回應怎樣落地的公關顧問。"
+      },
+      "binding_bio": {
+        "en": "A PR consultant who checks the facts and what may be released before discussing how to implement a public response.",
+        "ja": "先に事実と公開可能な内容を確認してから、公の返答をどう実行するか話す広報顧問。",
+        "ko": "먼저 사실과 발표 가능 내용을 확인한 뒤 공개 대응의 실행 방식을 논의하는 홍보 자문가.",
+        "es": "Consultora que primero verifica los hechos y lo publicable, y después habla de cómo llevar a cabo una respuesta pública."
+      }
+    },
+    {
+      "key": "CHAR_016",
+      "canonical": "Grant",
+      "names": {
+        "zh": "Grant",
+        "en": "Grant",
+        "ja": "グラント",
+        "ko": "그랜트",
+        "es": "Grant"
+      },
+      "role": {
+        "en": "Premiere host / regular awards-show MC",
+        "ja": "プレミア司会者／授賞式の常連MC",
+        "ko": "프리미어 진행자/시상식 단골 MC",
+        "es": "Presentador de estrenos / MC habitual de premios",
+        "zh": "首映禮主持人／頒獎禮常駐MC"
+      },
+      "looks": {
+        "en": "A host familiar with premieres and awards ceremonies. Questions, transitions, and participants’ boundaries all affect the atmosphere.",
+        "ja": "プレミアと授賞式に慣れた司会者。質問、場面転換、当事者の境界はどれも会場の空気を変える。",
+        "ko": "프리미어와 시상식에 익숙한 진행자. 질문과 장면 전환, 당사자의 경계 모두 현장 분위기에 영향을 준다.",
+        "es": "Presentador conocedor de estrenos y premios. Las preguntas, transiciones y límites de los participantes influyen en el ambiente.",
+        "zh": "熟悉首映和頒獎現場的主持人，提問、轉場與當事人的界線都會影響現場氣氛。"
+      },
+      "pitch": {
+        "en": "A host familiar with premieres and awards ceremonies. Questions, transitions, and participants’ boundaries all affect the atmosphere.",
+        "ja": "プレミアと授賞式に慣れた司会者。質問、場面転換、当事者の境界はどれも会場の空気を変える。",
+        "ko": "프리미어와 시상식에 익숙한 진행자. 질문과 장면 전환, 당사자의 경계 모두 현장 분위기에 영향을 준다.",
+        "es": "Presentador conocedor de estrenos y premios. Las preguntas, transiciones y límites de los participantes influyen en el ambiente.",
+        "zh": "熟悉首映和頒獎現場的主持人，提問、轉場與當事人的界線都會影響現場氣氛。"
+      },
+      "binding_bio": {
+        "en": "A host familiar with premieres and awards ceremonies. Questions, transitions, and participants’ boundaries all affect the atmosphere.",
+        "ja": "プレミアと授賞式に慣れた司会者。質問、場面転換、当事者の境界はどれも会場の空気を変える。",
+        "ko": "프리미어와 시상식에 익숙한 진행자. 질문과 장면 전환, 당사자의 경계 모두 현장 분위기에 영향을 준다.",
+        "es": "Presentador conocedor de estrenos y premios. Las preguntas, transiciones y límites de los participantes influyen en el ambiente."
+      }
+    },
+    {
+      "key": "CHAR_017",
+      "canonical": "Dennis",
+      "names": {
+        "zh": "Dennis",
+        "en": "Dennis",
+        "ja": "デニス",
+        "ko": "데니스",
+        "es": "Dennis"
+      },
+      "role": {
+        "en": "Gossip columnist",
+        "ja": "ゴシップ欄の記者",
+        "ko": "가십 칼럼 기자",
+        "es": "Periodista de una columna de cotilleos",
+        "zh": "八卦專欄記者（gossip columnist）"
+      },
+      "looks": {
+        "en": "A reporter chasing exclusives; evidence, interview authorization, and private questions often collide in his questioning.",
+        "ja": "独占記事を追う記者。証拠、取材許可、私的な質問が、彼の問いの中でしばしばぶつかる。",
+        "ko": "독점을 쫓는 기자. 증거와 인터뷰 허가, 사적인 문제가 그의 질문에서 자주 충돌한다.",
+        "es": "Periodista que persigue exclusivas. En sus preguntas chocan a menudo las pruebas, el permiso de entrevista y los asuntos privados.",
+        "zh": "追著獨家消息跑的記者，證據、採訪授權與私人問題常在他的提問裡交鋒。"
+      },
+      "pitch": {
+        "en": "A reporter chasing exclusives; evidence, interview authorization, and private questions often collide in his questioning.",
+        "ja": "独占記事を追う記者。証拠、取材許可、私的な質問が、彼の問いの中でしばしばぶつかる。",
+        "ko": "독점을 쫓는 기자. 증거와 인터뷰 허가, 사적인 문제가 그의 질문에서 자주 충돌한다.",
+        "es": "Periodista que persigue exclusivas. En sus preguntas chocan a menudo las pruebas, el permiso de entrevista y los asuntos privados.",
+        "zh": "追著獨家消息跑的記者，證據、採訪授權與私人問題常在他的提問裡交鋒。"
+      },
+      "binding_bio": {
+        "en": "A reporter chasing exclusives; evidence, interview authorization, and private questions often collide in his questioning.",
+        "ja": "独占記事を追う記者。証拠、取材許可、私的な質問が、彼の問いの中でしばしばぶつかる。",
+        "ko": "독점을 쫓는 기자. 증거와 인터뷰 허가, 사적인 문제가 그의 질문에서 자주 충돌한다.",
+        "es": "Periodista que persigue exclusivas. En sus preguntas chocan a menudo las pruebas, el permiso de entrevista y los asuntos privados."
+      }
+    },
+    {
+      "key": "CHAR_018",
+      "canonical": "Dr. Whitfield",
+      "names": {
+        "zh": "Dr. Whitfield",
+        "en": "Dr. Whitfield",
+        "ja": "ホイットフィールド医師",
+        "ko": "휘트필드 의사",
+        "es": "Dr. Whitfield"
+      },
+      "role": {
+        "en": "Attending cardiac surgeon at Beverly Hills Hospital",
+        "ja": "Beverly Hills病院の心臓外科担当医",
+        "ko": "Beverly Hills 병원 심장외과 담당의",
+        "es": "Cirujano cardíaco responsable en el hospital Beverly Hills",
+        "zh": "Beverly Hills醫院心臟外科主治醫生"
+      },
+      "looks": {
+        "en": "A doctor who prioritizes patients’ medical needs and authorization. He can explain their condition without making every decision for patients or families.",
+        "ja": "患者の医療上の必要と許可を優先する医師。病状は説明するが、患者や家族に代わって全決定を下すことはしない。",
+        "ko": "환자의 의료적 필요와 허가를 우선하는 의사. 병세를 설명하되 환자나 가족의 모든 결정을 대신하지 않는다.",
+        "es": "Médico que prioriza las necesidades clínicas y la autorización del paciente. Explica su estado sin tomar todas las decisiones por el paciente o su familia.",
+        "zh": "以病人的醫療需要和授權為先的醫生；能說明病情，不替患者或家屬包辦所有決定。"
+      },
+      "pitch": {
+        "en": "A doctor who prioritizes patients’ medical needs and authorization. He can explain their condition without making every decision for patients or families.",
+        "ja": "患者の医療上の必要と許可を優先する医師。病状は説明するが、患者や家族に代わって全決定を下すことはしない。",
+        "ko": "환자의 의료적 필요와 허가를 우선하는 의사. 병세를 설명하되 환자나 가족의 모든 결정을 대신하지 않는다.",
+        "es": "Médico que prioriza las necesidades clínicas y la autorización del paciente. Explica su estado sin tomar todas las decisiones por el paciente o su familia.",
+        "zh": "以病人的醫療需要和授權為先的醫生；能說明病情，不替患者或家屬包辦所有決定。"
+      },
+      "binding_bio": {
+        "en": "A doctor who prioritizes patients’ medical needs and authorization. He can explain their condition without making every decision for patients or families.",
+        "ja": "患者の医療上の必要と許可を優先する医師。病状は説明するが、患者や家族に代わって全決定を下すことはしない。",
+        "ko": "환자의 의료적 필요와 허가를 우선하는 의사. 병세를 설명하되 환자나 가족의 모든 결정을 대신하지 않는다.",
+        "es": "Médico que prioriza las necesidades clínicas y la autorización del paciente. Explica su estado sin tomar todas las decisiones por el paciente o su familia."
+      }
+    },
+    {
+      "key": "CHAR_019",
+      "canonical": "Rosa",
+      "names": {
+        "zh": "Rosa",
+        "en": "Rosa",
+        "ja": "ローザ",
+        "ko": "로사",
+        "es": "Rosa"
+      },
+      "role": {
+        "en": "Head of craft service",
+        "ja": "撮影現場のケータリング責任者",
+        "ko": "촬영장 간식·음료 담당 책임자",
+        "es": "Responsable de catering de rodaje",
+        "zh": "片場餐飲主管（craft service）"
+      },
+      "looks": {
+        "en": "A catering supervisor who remembers the crew’s meal arrangements and attends to each person’s specific needs even on a busy set.",
+        "ja": "撮影班の食事手配を覚えている責任者。忙しい現場でも1人1人の具体的な必要を大切にする。",
+        "ko": "제작진 식사 준비를 기억하는 책임자. 바쁜 촬영장에서도 개개인의 구체적 필요를 중시한다.",
+        "es": "Responsable que recuerda los menús del equipo y atiende las necesidades concretas de cada persona incluso en pleno rodaje.",
+        "zh": "記得劇組飲食安排的餐飲主管，忙碌的片場裡也重視每個人具體的需要。"
+      },
+      "pitch": {
+        "en": "A catering supervisor who remembers the crew’s meal arrangements and attends to each person’s specific needs even on a busy set.",
+        "ja": "撮影班の食事手配を覚えている責任者。忙しい現場でも1人1人の具体的な必要を大切にする。",
+        "ko": "제작진 식사 준비를 기억하는 책임자. 바쁜 촬영장에서도 개개인의 구체적 필요를 중시한다.",
+        "es": "Responsable que recuerda los menús del equipo y atiende las necesidades concretas de cada persona incluso en pleno rodaje.",
+        "zh": "記得劇組飲食安排的餐飲主管，忙碌的片場裡也重視每個人具體的需要。"
+      },
+      "binding_bio": {
+        "en": "A catering supervisor who remembers the crew’s meal arrangements and attends to each person’s specific needs even on a busy set.",
+        "ja": "撮影班の食事手配を覚えている責任者。忙しい現場でも1人1人の具体的な必要を大切にする。",
+        "ko": "제작진 식사 준비를 기억하는 책임자. 바쁜 촬영장에서도 개개인의 구체적 필요를 중시한다.",
+        "es": "Responsable que recuerda los menús del equipo y atiende las necesidades concretas de cada persona incluso en pleno rodaje."
+      }
+    },
+    {
+      "key": "CHAR_020",
+      "canonical": "Rico",
+      "names": {
+        "zh": "Rico",
+        "en": "Rico",
+        "ja": "リコ",
+        "ko": "리코",
+        "es": "Rico"
+      },
+      "role": {
+        "en": "Stunt coordinator / stunt performer",
+        "ja": "スタント監督／スタント俳優",
+        "ko": "스턴트 코디네이터/대역 배우",
+        "es": "Coordinador de especialistas / doble",
+        "zh": "特技指導／替身演員"
+      },
+      "looks": {
+        "en": "A stunt coordinator focused on training, on-set safety, and stop signals. Skill cannot replace necessary protection.",
+        "ja": "訓練、現場の安全、中止の合図に注意するスタント監督。技術は必要な保護の代わりにはならない。",
+        "ko": "훈련과 현장 안전, 중지 신호에 주목하는 스턴트 코디네이터. 기술은 필요한 보호를 대신할 수 없다.",
+        "es": "Coordinador atento al entrenamiento, la seguridad y las señales de parada. La destreza no sustituye las protecciones necesarias.",
+        "zh": "關注訓練、現場安全與中止信號的特技指導，技巧不能替代必要的保護。"
+      },
+      "pitch": {
+        "en": "A stunt coordinator focused on training, on-set safety, and stop signals. Skill cannot replace necessary protection.",
+        "ja": "訓練、現場の安全、中止の合図に注意するスタント監督。技術は必要な保護の代わりにはならない。",
+        "ko": "훈련과 현장 안전, 중지 신호에 주목하는 스턴트 코디네이터. 기술은 필요한 보호를 대신할 수 없다.",
+        "es": "Coordinador atento al entrenamiento, la seguridad y las señales de parada. La destreza no sustituye las protecciones necesarias.",
+        "zh": "關注訓練、現場安全與中止信號的特技指導，技巧不能替代必要的保護。"
+      },
+      "binding_bio": {
+        "en": "A stunt coordinator focused on training, on-set safety, and stop signals. Skill cannot replace necessary protection.",
+        "ja": "訓練、現場の安全、中止の合図に注意するスタント監督。技術は必要な保護の代わりにはならない。",
+        "ko": "훈련과 현장 안전, 중지 신호에 주목하는 스턴트 코디네이터. 기술은 필요한 보호를 대신할 수 없다.",
+        "es": "Coordinador atento al entrenamiento, la seguridad y las señales de parada. La destreza no sustituye las protecciones necesarias."
+      }
+    },
+    {
+      "key": "CHAR_021",
+      "canonical": "Jean",
+      "names": {
+        "zh": "Jean",
+        "en": "Jean",
+        "ja": "ジーン",
+        "ko": "진",
+        "es": "Jean"
+      },
+      "role": {
+        "en": "Walt’s wife (retired stage actress)",
+        "ja": "ウォルトの妻（引退した舞台女優）",
+        "ko": "월트의 아내(은퇴한 무대 배우)",
+        "es": "Esposa de Walt (actriz teatral retirada)",
+        "zh": "Walt的妻子（退休舞臺劇演員）"
+      },
+      "looks": {
+        "en": "A retired stage actress who welcomes guests warmly while retaining her own plans for her life.",
+        "ja": "引退した舞台俳優。温かく客を迎える一方で、自分自身の暮らしの予定も守る。",
+        "ko": "은퇴한 무대 배우. 손님을 따뜻이 맞되 자신의 생활 일정도 유지한다.",
+        "es": "Actriz teatral retirada, hospitalaria y a la vez dueña de sus propios planes de vida.",
+        "zh": "退休舞臺演員，願意熱情待客，也保留屬於自己的生活安排。"
+      },
+      "pitch": {
+        "en": "A retired stage actress who welcomes guests warmly while retaining her own plans for her life.",
+        "ja": "引退した舞台俳優。温かく客を迎える一方で、自分自身の暮らしの予定も守る。",
+        "ko": "은퇴한 무대 배우. 손님을 따뜻이 맞되 자신의 생활 일정도 유지한다.",
+        "es": "Actriz teatral retirada, hospitalaria y a la vez dueña de sus propios planes de vida.",
+        "zh": "退休舞臺演員，願意熱情待客，也保留屬於自己的生活安排。"
+      },
+      "binding_bio": {
+        "en": "A retired stage actress who welcomes guests warmly while retaining her own plans for her life.",
+        "ja": "引退した舞台俳優。温かく客を迎える一方で、自分自身の暮らしの予定も守る。",
+        "ko": "은퇴한 무대 배우. 손님을 따뜻이 맞되 자신의 생활 일정도 유지한다.",
+        "es": "Actriz teatral retirada, hospitalaria y a la vez dueña de sus propios planes de vida."
+      }
+    },
+    {
+      "key": "CHAR_022",
+      "canonical": "Andre",
+      "names": {
+        "zh": "Andre",
+        "en": "Andre",
+        "ja": "アンドレ",
+        "ko": "앙드레",
+        "es": "Andre"
+      },
+      "role": {
+        "en": "Partner in an architecture firm",
+        "ja": "建築事務所の共同経営者",
+        "ko": "건축 사무소 파트너",
+        "es": "Socio de un estudio de arquitectura",
+        "zh": "建築事務所合夥人"
+      },
+      "looks": {
+        "en": "A partner in an architecture firm, accustomed to discussing structure, timing, and responsibility, with long-standing personal relationships of his own.",
+        "ja": "建築事務所の共同経営者。構造、時間、責任の話に慣れ、長く育ててきた私的な関係もある。",
+        "ko": "건축 사무소 파트너. 구조와 시간, 책임을 논하는 데 익숙하고 오랫동안 유지한 사적 관계도 있다.",
+        "es": "Socio de arquitectura habituado a hablar de estructuras, tiempos y responsabilidades, con relaciones personales cultivadas durante años.",
+        "zh": "建築事務所合夥人，習慣談結構、時間和責任，也有長期經營的私人關係。"
+      },
+      "pitch": {
+        "en": "A partner in an architecture firm, accustomed to discussing structure, timing, and responsibility, with long-standing personal relationships of his own.",
+        "ja": "建築事務所の共同経営者。構造、時間、責任の話に慣れ、長く育ててきた私的な関係もある。",
+        "ko": "건축 사무소 파트너. 구조와 시간, 책임을 논하는 데 익숙하고 오랫동안 유지한 사적 관계도 있다.",
+        "es": "Socio de arquitectura habituado a hablar de estructuras, tiempos y responsabilidades, con relaciones personales cultivadas durante años.",
+        "zh": "建築事務所合夥人，習慣談結構、時間和責任，也有長期經營的私人關係。"
+      },
+      "binding_bio": {
+        "en": "A partner in an architecture firm, accustomed to discussing structure, timing, and responsibility, with long-standing personal relationships of his own.",
+        "ja": "建築事務所の共同経営者。構造、時間、責任の話に慣れ、長く育ててきた私的な関係もある。",
+        "ko": "건축 사무소 파트너. 구조와 시간, 책임을 논하는 데 익숙하고 오랫동안 유지한 사적 관계도 있다.",
+        "es": "Socio de arquitectura habituado a hablar de estructuras, tiempos y responsabilidades, con relaciones personales cultivadas durante años."
+      }
+    },
+    {
+      "key": "CHAR_023",
+      "canonical": "Doyle",
+      "names": {
+        "zh": "Doyle",
+        "en": "Doyle",
+        "ja": "ドイル",
+        "ko": "도일",
+        "es": "Doyle"
+      },
+      "role": {
+        "en": "Studio board chairman",
+        "ja": "映画会社の取締役会長",
+        "ko": "영화사 이사회 의장",
+        "es": "Presidente del consejo del estudio",
+        "zh": "製片廠董事會主席"
+      },
+      "looks": {
+        "en": "At the studio’s decision-making table, facing budgets, project risks, and the convictions of different teams.",
+        "ja": "映画会社の意思決定の席で、予算、企画の危険、異なるチームの譲れない主張に向き合う。",
+        "ko": "영화사 의사 결정 테이블에서 예산과 프로젝트 위험, 각 팀의 고집을 마주한다.",
+        "es": "En la mesa de decisiones del estudio afronta presupuestos, riesgos y las convicciones de distintos equipos.",
+        "zh": "站在製片廠決策桌旁，面對預算、項目風險和不同團隊的堅持。"
+      },
+      "pitch": {
+        "en": "At the studio’s decision-making table, facing budgets, project risks, and the convictions of different teams.",
+        "ja": "映画会社の意思決定の席で、予算、企画の危険、異なるチームの譲れない主張に向き合う。",
+        "ko": "영화사 의사 결정 테이블에서 예산과 프로젝트 위험, 각 팀의 고집을 마주한다.",
+        "es": "En la mesa de decisiones del estudio afronta presupuestos, riesgos y las convicciones de distintos equipos.",
+        "zh": "站在製片廠決策桌旁，面對預算、項目風險和不同團隊的堅持。"
+      },
+      "binding_bio": {
+        "en": "At the studio’s decision-making table, facing budgets, project risks, and the convictions of different teams.",
+        "ja": "映画会社の意思決定の席で、予算、企画の危険、異なるチームの譲れない主張に向き合う。",
+        "ko": "영화사 의사 결정 테이블에서 예산과 프로젝트 위험, 각 팀의 고집을 마주한다.",
+        "es": "En la mesa de decisiones del estudio afronta presupuestos, riesgos y las convicciones de distintos equipos."
+      }
+    }
+  ],
+  "games": {
+    "g_two_suns_01_1": {
+      "names": {
+        "zh": "現場核對·THE FIRST WORD｜Boardroom 立項會議室",
+        "en": "On-site Check: THE FIRST WORD | Boardroom: Project Meeting",
+        "ja": "現場確認：THE FIRST WORD｜企画会議室",
+        "ko": "현장 확인: THE FIRST WORD｜기획 회의실",
+        "es": "Comprobación presencial: THE FIRST WORD | Sala de reunión del proyecto"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．長條胡桃木會議桌上只擺了三樣東西：一份合同、一支沒人碰的紅鋼筆、一杯涼了的black coffee。Lucian遲到四分鐘。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：長條胡桃木會議桌上只擺了三樣東西：一份合同、一支沒人碰的紅鋼筆、一杯涼了的black coffee。Lucian遲到四分鐘。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Only 3 things lie on the long walnut conference table: a contract, an untouched red fountain pen, and a cup of cold black coffee. Lucian is 4 minutes late.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Only 3 things lie on the long walnut conference table: a contract, an untouched red fountain pen, and a cup of cold black coffee. Lucian is 4 minutes late."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．長いクルミ材の会議卓には3つだけ。契約書、誰も触れていない赤い万年筆、冷めたブラックコーヒー。ルシアンは4分遅刻している。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：長いクルミ材の会議卓には3つだけ。契約書、誰も触れていない赤い万年筆、冷めたブラックコーヒー。ルシアンは4分遅刻している。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．긴 호두나무 회의 탁자에는 세 가지뿐이다. 계약서, 아무도 건드리지 않은 빨간 만년필, 식은 블랙커피. 루시언은 4분 늦었다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：긴 호두나무 회의 탁자에는 세 가지뿐이다. 계약서, 아무도 건드리지 않은 빨간 만년필, 식은 블랙커피. 루시언은 4분 늦었다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Solo hay tres cosas sobre la larga mesa de nogal: un contrato, una pluma roja intacta y un café negro frío. Lucian llega cuatro minutos tarde.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Solo hay tres cosas sobre la larga mesa de nogal: un contrato, una pluma roja intacta y un café negro frío. Lucian llega cuatro minutos tarde."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Lucian迟到四分钟。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：长条胡桃木会议桌上只摆了三样东西：一份合同、一支没人碰的红钢笔、一杯凉了的black coffee。Lucian迟到四分钟。"
+      }
+    },
+    "g_two_suns_01_2": {
+      "names": {
+        "zh": "現場核對·TWO METERS｜Elevator 電梯兩米",
+        "en": "On-site Check: TWO METERS | Elevator: Two Meters Apart",
+        "ja": "現場確認：TWO METERS｜エレベーターの2メートル",
+        "ko": "현장 확인: TWO METERS｜엘리베이터의 2미터",
+        "es": "Comprobación presencial: TWO METERS | Dos metros en el ascensor"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．會議散了。門要關上時一隻手伸進來——Lucian。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：會議散了。門要關上時一隻手伸進來——Lucian。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The meeting ends. As the doors are closing, a hand slips in: Lucian.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The meeting ends. As the doors are closing, a hand slips in: Lucian."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．会議が終わった。扉が閉まりかけた時、手が差し込まれる。ルシアンだ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：会議が終わった。扉が閉まりかけた時、手が差し込まれる。ルシアンだ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．회의가 끝났다. 문이 닫히려는 순간 손 하나가 들어온다. 루시언이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：회의가 끝났다. 문이 닫히려는 순간 손 하나가 들어온다. 루시언이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Termina la reunión. Cuando las puertas van a cerrarse, una mano se interpone: Lucian.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Termina la reunión. Cuando las puertas van a cerrarse, una mano se interpone: Lucian."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．会议散了。门要关上时一只手伸进来——Lucian。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：会议散了。门要关上时一只手伸进来——Lucian。"
+      }
+    },
+    "g_two_suns_02_1": {
+      "names": {
+        "zh": "現場核對·THE READING｜Table Read 讀本會",
+        "en": "On-site Check: THE READING | Table Read",
+        "ja": "現場確認：THE READING｜本読み",
+        "ko": "현장 확인: THE READING｜대본 리딩",
+        "es": "Comprobación presencial: THE READING | Lectura de guion"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．長桌，第七稿劇本攤開，兩人坐對角。Walt讓對第一場對手戲——角色在長街兩頭雨裡誰也不說話。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：長桌，第七稿劇本攤開，兩人坐對角。Walt讓對第一場對手戲——角色在長街兩頭雨裡誰也不說話。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A long table, the seventh draft open before you, the 2 of you sitting diagonally opposite. Walt asks you to read your first scene together: the characters stand at opposite ends of a long street in the rain, neither speaking.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A long table, the seventh draft open before you, the 2 of you sitting diagonally opposite. Walt asks you to read your first scene together: the characters stand at opposite ends of a long street in the rain, neither speaking."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．長机に第7稿が広がり、2人は対角に座る。ウォルトは最初の共演場面を読むよう求める。登場人物は雨の長い通りの両端で、互いに無言だ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：長机に第7稿が広がり、2人は対角に座る。ウォルトは最初の共演場面を読むよう求める。登場人物は雨の長い通りの両端で、互いに無言だ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．긴 탁자에 7고가 펼쳐지고 둘은 대각선에 앉는다. 월트가 첫 상대 장면을 맞춰 보게 한다. 배역들은 비 오는 긴 거리 양끝에서 아무 말도 하지 않는다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：긴 탁자에 7고가 펼쳐지고 둘은 대각선에 앉는다. 월트가 첫 상대 장면을 맞춰 보게 한다. 배역들은 비 오는 긴 거리 양끝에서 아무 말도 하지 않는다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．En la mesa larga está abierto el séptimo borrador; os sentáis en diagonal. Walt pide leer la primera escena conjunta: los personajes, a extremos de una calle larga bajo la lluvia, no hablan.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：En la mesa larga está abierto el séptimo borrador; os sentáis en diagonal. Walt pide leer la primera escena conjunta: los personajes, a extremos de una calle larga bajo la lluvia, no hablan."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：长桌，第七稿剧本摊开，两人坐对角。Walt让对第一场对手戏——角色在长街两头雨里谁也不说话。"
+      }
+    },
+    "g_two_suns_02_2": {
+      "names": {
+        "zh": "現場核對·THE HALLWAY｜Back Hallway 後臺走廊",
+        "en": "On-site Check: THE HALLWAY | Back Hallway",
+        "ja": "現場確認：THE HALLWAY｜舞台裏の廊下",
+        "ko": "현장 확인: THE HALLWAY｜무대 뒤 복도",
+        "es": "Comprobación presencial: THE HALLWAY | Pasillo trasero"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．散會。Lucian經過停了一步。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：散會。Lucian經過停了一步。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The meeting ends. Lucian pauses as he passes.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The meeting ends. Lucian pauses as he passes."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．会議が終わる。ルシアンが通りすがりに足を止める。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：会議が終わる。ルシアンが通りすがりに足を止める。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．회의가 끝난다. 루시언이 지나가다 멈춘다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：회의가 끝난다. 루시언이 지나가다 멈춘다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Termina la reunión. Lucian se detiene al pasar.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Termina la reunión. Lucian se detiene al pasar."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．散会。Lucian经过停了一步。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：散会。Lucian经过停了一步。"
+      }
+    },
+    "g_two_suns_03_1": {
+      "names": {
+        "zh": "現場核對·RAIN CALL｜Wardrobe 雨戲準備",
+        "en": "On-site Check: RAIN CALL | Wardrobe: Preparing for Rain",
+        "ja": "現場確認：RAIN CALL｜衣装室で雨の場面の準備",
+        "ko": "현장 확인: RAIN CALL｜의상실 비 장면 준비",
+        "es": "Comprobación presencial: RAIN CALL | Vestuario: Preparación de la lluvia"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．wardrobe區，兩人穿同款黑色戰壕風衣準備雨戲。服裝師在幫Lucian調整肩墊時他微微皺眉——左肩僵了一下。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：wardrobe區，兩人穿同款黑色戰壕風衣準備雨戲。服裝師在幫Lucian調整肩墊時他微微皺眉——左肩僵了一下。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．In wardrobe, you both wear identical black trench coats for the rain scene. As the costume assistant adjusts Lucian’s shoulder pad, he frowns slightly: his left shoulder stiffens.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：In wardrobe, you both wear identical black trench coats for the rain scene. As the costume assistant adjusts Lucian’s shoulder pad, he frowns slightly: his left shoulder stiffens."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．衣装区画。2人は同じ黒いトレンチコートで雨の場面を待つ。衣装係がルシアンの肩パッドを直すと、彼はかすかに眉をひそめ、左肩がこわばった。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：衣装区画。2人は同じ黒いトレンチコートで雨の場面を待つ。衣装係がルシアンの肩パッドを直すと、彼はかすかに眉をひそめ、左肩がこわばった。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．의상 구역. 둘은 같은 검은 트렌치코트를 입고 비 장면을 준비한다. 의상 담당이 루시언의 어깨 패드를 조정하자 그가 살짝 찡그리고 왼쪽 어깨가 굳는다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：의상 구역. 둘은 같은 검은 트렌치코트를 입고 비 장면을 준비한다. 의상 담당이 루시언의 어깨 패드를 조정하자 그가 살짝 찡그리고 왼쪽 어깨가 굳는다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．En vestuario, ambos lleváis la misma gabardina negra para la lluvia. Al ajustarle la hombrera, Lucian frunce apenas el ceño: su hombro izquierdo se tensa.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：En vestuario, ambos lleváis la misma gabardina negra para la lluvia. Al ajustarle la hombrera, Lucian frunce apenas el ceño: su hombro izquierdo se tensa."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：wardrobe区，两人穿同款黑色战壕风衣准备雨戏。服装师在帮Lucian调整肩垫时他微微皱眉——左肩僵了一下。"
+      }
+    },
+    "g_two_suns_03_2": {
+      "names": {
+        "zh": "現場核對·LONG STREET｜Rain Set 雨街第一條",
+        "en": "On-site Check: LONG STREET | Rain Set: First Take",
+        "ja": "現場確認：LONG STREET｜雨の通りの最初のテイク",
+        "ko": "현장 확인: LONG STREET｜비 오는 거리 첫 테이크",
+        "es": "Comprobación presencial: LONG STREET | Primeras tomas en la calle lluviosa"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．三條take拍完，Walt都喊cut。第五條Lucian走錯位。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：三條take拍完，Walt都喊cut。第五條Lucian走錯位。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Walt calls cut on each of the first 3 takes. On take 5, Lucian misses his mark.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Walt calls cut on each of the first 3 takes. On take 5, Lucian misses his mark."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．3テイク撮っても、ウォルトは毎回カットをかけた。第5テイクでルシアンが立ち位置を間違えた。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：3テイク撮っても、ウォルトは毎回カットをかけた。第5テイクでルシアンが立ち位置を間違えた。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．테이크 세 번을 찍었지만 월트는 모두 컷을 외쳤다. 다섯 번째에 루시언이 위치를 잘못 잡았다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：테이크 세 번을 찍었지만 월트는 모두 컷을 외쳤다. 다섯 번째에 루시언이 위치를 잘못 잡았다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Walt llama a cortar en las tres primeras tomas. En la quinta, Lucian se equivoca de posición.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Walt llama a cortar en las tres primeras tomas. En la quinta, Lucian se equivoca de posición."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．三条take拍完，Walt都喊cut。第五条Lucian走错位。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：三条take拍完，Walt都喊cut。第五条Lucian走错位。"
+      }
+    },
+    "g_two_suns_04_1": {
+      "names": {
+        "zh": "現場核對·STUDIO LOT｜片場停車場早晨",
+        "en": "On-site Check: STUDIO LOT | Morning in the Parking Lot",
+        "ja": "現場確認：STUDIO LOT｜朝の撮影所の駐車場",
+        "ko": "현장 확인: STUDIO LOT｜아침의 촬영장 주차장",
+        "es": "Comprobación presencial: STUDIO LOT | Mañana en el aparcamiento del estudio"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．他還沒意識到這意味著什麼。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：他還沒意識到這意味著什麼。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．He has not yet realized what this means.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：He has not yet realized what this means."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．彼はまだ、その意味に気づいていない。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：彼はまだ、その意味に気づいていない。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．그는 아직 이것이 무엇을 뜻하는지 깨닫지 못했다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：그는 아직 이것이 무엇을 뜻하는지 깨닫지 못했다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Aún no se ha dado cuenta de lo que significa.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Aún no se ha dado cuenta de lo que significa."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．他还没意识到这意味着什么。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：他还没意识到这意味着什么。"
+      }
+    },
+    "g_two_suns_04_2": {
+      "names": {
+        "zh": "現場核對·PRODUCER CREDIT｜Call Sheet 排期表",
+        "en": "On-site Check: PRODUCER CREDIT | Call Sheet",
+        "ja": "現場確認：PRODUCER CREDIT｜撮影予定表",
+        "ko": "현장 확인: PRODUCER CREDIT｜촬영 일정표",
+        "es": "Comprobación presencial: PRODUCER CREDIT | Hoja de rodaje"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．Walt在過排期表。他盯著看了三秒，抬頭看Lucian。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：Walt在過排期表。他盯著看了三秒，抬頭看Lucian。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Walt is reviewing the call sheet. He stares at it for 3 seconds, then looks up at Lucian.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Walt is reviewing the call sheet. He stares at it for 3 seconds, then looks up at Lucian."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．ウォルトが撮影予定を確認している。彼は3秒見つめてから、顔を上げてルシアンを見る。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：ウォルトが撮影予定を確認している。彼は3秒見つめてから、顔を上げてルシアンを見る。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．월트가 촬영 일정표를 검토한다. 그는 3초 동안 보다가 고개를 들어 루시언을 본다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：월트가 촬영 일정표를 검토한다. 그는 3초 동안 보다가 고개를 들어 루시언을 본다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Walt revisa la hoja de rodaje. Él la mira tres segundos y levanta la vista hacia Lucian.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Walt revisa la hoja de rodaje. Él la mira tres segundos y levanta la vista hacia Lucian."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Walt在过排期表。他盯着看了三秒，抬头看Lucian。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Walt在过排期表。他盯着看了三秒，抬头看Lucian。"
+      }
+    },
+    "g_two_suns_05_1": {
+      "names": {
+        "zh": "現場核對·FIVE TAKES｜Five Takes 前五條",
+        "en": "On-site Check: FIVE TAKES | The First 5 Takes",
+        "ja": "現場確認：FIVE TAKES｜最初の5テイク",
+        "ko": "현장 확인: FIVE TAKES｜처음 다섯 테이크",
+        "es": "Comprobación presencial: FIVE TAKES | Las cinco primeras tomas"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．雨戲核心情緒場——兩個宿敵在長街雨中對峙然後走向彼此。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：雨戲核心情緒場——兩個宿敵在長街雨中對峙然後走向彼此。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The rain scene’s emotional core: 2 sworn enemies face one another down a long rain-soaked street, then walk toward each other.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The rain scene’s emotional core: 2 sworn enemies face one another down a long rain-soaked street, then walk toward each other."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．雨の場面の感情の核。長い雨の通りで2人の宿敵が対峙し、互いに向かって歩く。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：雨の場面の感情の核。長い雨の通りで2人の宿敵が対峙し、互いに向かって歩く。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．비 장면의 감정 핵심. 두 숙적이 긴 빗속 거리에서 대치한 뒤 서로에게 걸어간다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：비 장면의 감정 핵심. 두 숙적이 긴 빗속 거리에서 대치한 뒤 서로에게 걸어간다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．El núcleo emocional de la lluvia: dos enemigos se enfrentan en una calle larga y caminan el uno hacia el otro.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：El núcleo emocional de la lluvia: dos enemigos se enfrentan en una calle larga y caminan el uno hacia el otro."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：雨戏核心情绪场——两个宿敌在长街雨中对峙然后走向彼此。"
+      }
+    },
+    "g_two_suns_05_2": {
+      "names": {
+        "zh": "現場核對·TAKE SIX｜The Sixth 第六條（核心場）",
+        "en": "On-site Check: TAKE SIX | The Sixth Take (Core Scene)",
+        "ja": "現場確認：TAKE SIX｜テイク6（核心の場面）",
+        "ko": "현장 확인: TAKE SIX｜여섯 번째 테이크(핵심 장면)",
+        "es": "Comprobación presencial: TAKE SIX | Sexta toma (escena central)"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．場記板：\"Scene 24, Take six.\" Action.雨落下。兩人從長街兩頭開始走向彼此。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：場記板：\"Scene 24, Take six.\" Action.雨落下。兩人從長街兩頭開始走向彼此。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The clapperboard: ‘Scene 24, Take six.’ Action. Rain falls. You begin walking toward each other from opposite ends of the long street.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The clapperboard: ‘Scene 24, Take six.’ Action. Rain falls. You begin walking toward each other from opposite ends of the long street."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．カチンコ。『シーン24、テイク6』。アクション。雨が落ち、2人が長い通りの両端から歩み寄る。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：カチンコ。『シーン24、テイク6』。アクション。雨が落ち、2人が長い通りの両端から歩み寄る。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．슬레이트. ‘장면 24, 테이크 식스.’ 액션. 비가 내리고 둘은 긴 거리 양끝에서 서로에게 걷기 시작한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：슬레이트. ‘장면 24, 테이크 식스.’ 액션. 비가 내리고 둘은 긴 거리 양끝에서 서로에게 걷기 시작한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Claqueta: «Escena 24, toma seis». Acción. Cae la lluvia y empezáis a acercaros desde los extremos de la calle.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Claqueta: «Escena 24, toma seis». Acción. Cae la lluvia y empezáis a acercaros desde los extremos de la calle."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：场记板：\"Scene 24, Take six.\" Action.雨落下。两人从长街两头开始走向彼此。"
+      }
+    },
+    "g_two_suns_06_1": {
+      "names": {
+        "zh": "現場核對·WRAP PARTY｜Wrap Party 殺青宴",
+        "en": "On-site Check: WRAP PARTY | Wrap Party",
+        "ja": "現場確認：WRAP PARTY｜撮了の打ち上げ",
+        "ko": "현장 확인: WRAP PARTY｜촬영 종료 파티",
+        "es": "Comprobación presencial: WRAP PARTY | Fiesta de fin de rodaje"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．Chateau Marmont私人宴會廳。劇組殺青party。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：Chateau Marmont私人宴會廳。劇組殺青party。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A private function room at Chateau Marmont. The production’s wrap party.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A private function room at Chateau Marmont. The production’s wrap party."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．Chateau Marmontの個室宴会場。撮影班の打ち上げだ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：Chateau Marmontの個室宴会場。撮影班の打ち上げだ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．Chateau Marmont 전용 연회실. 제작진의 촬영 종료 파티.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：Chateau Marmont 전용 연회실. 제작진의 촬영 종료 파티."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Salón privado del Chateau Marmont. Fiesta de fin de rodaje.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Salón privado del Chateau Marmont. Fiesta de fin de rodaje."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Chateau Marmont私人宴会厅。剧组杀青party。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Chateau Marmont私人宴会厅。剧组杀青party。"
+      }
+    },
+    "g_two_suns_06_2": {
+      "names": {
+        "zh": "現場核對·BATHROOM ENCOUNTER｜Men's Room 洗手間",
+        "en": "On-site Check: BATHROOM ENCOUNTER | Men’s Room",
+        "ja": "現場確認：BATHROOM ENCOUNTER｜化粧室",
+        "ko": "현장 확인: BATHROOM ENCOUNTER｜화장실",
+        "es": "Comprobación presencial: BATHROOM ENCOUNTER | Aseos"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．出來時在走廊撞上Lucian——Lucian剛接完一個電話，表情冷。是Sterling Pictures的事，董事會在施壓billing必須他在上面。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：出來時在走廊撞上Lucian——Lucian剛接完一個電話，表情冷。是Sterling Pictures的事，董事會在施壓billing必須他在上面。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Coming out, he runs into Lucian in the corridor. Lucian has just finished a call and looks cold. It concerns Sterling Pictures: the board is pressing for him to be billed first.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Coming out, he runs into Lucian in the corridor. Lucian has just finished a call and looks cold. It concerns Sterling Pictures: the board is pressing for him to be billed first."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．出ると廊下でルシアンに会う。電話を切ったばかりで表情は冷たい。Sterling Picturesの件で、取締役会が彼のクレジットを上にするよう圧力をかけている。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：出ると廊下でルシアンに会う。電話を切ったばかりで表情は冷たい。Sterling Picturesの件で、取締役会が彼のクレジットを上にするよう圧力をかけている。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．나오다 복도에서 루시언과 마주친다. 막 통화를 끝낸 그는 표정이 차갑다. Sterling Pictures 일로 이사회가 그의 이름을 위에 올리라 압박한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：나오다 복도에서 루시언과 마주친다. 막 통화를 끝낸 그는 표정이 차갑다. Sterling Pictures 일로 이사회가 그의 이름을 위에 올리라 압박한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Al salir se cruza con Lucian, que acaba de colgar y tiene expresión fría. Es por Sterling Pictures: el consejo presiona para que encabece los créditos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Al salir se cruza con Lucian, que acaba de colgar y tiene expresión fría. Es por Sterling Pictures: el consejo presiona para que encabece los créditos."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：出来时在走廊撞上Lucian——Lucian刚接完一个电话，表情冷。是Sterling Pictures的事，董事会在施压billing必须他在上面。"
+      }
+    },
+    "g_two_suns_07_1": {
+      "names": {
+        "zh": "現場核對·CALLBACK｜Set 回到片場",
+        "en": "On-site Check: CALLBACK | Back on Set",
+        "ja": "現場確認：CALLBACK｜現場へ戻る",
+        "ko": "현장 확인: CALLBACK｜촬영장 복귀",
+        "es": "Comprobación presencial: CALLBACK | Regreso al rodaje"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．補拍周。Take Six那條被Walt定了不用補——但兩人之間的氣氛微妙變了。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：補拍周。Take Six那條被Walt定了不用補——但兩人之間的氣氛微妙變了。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Reshoot week. Walt has decided Take Six needs no reshoot, but the atmosphere between you has subtly changed.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Reshoot week. Walt has decided Take Six needs no reshoot, but the atmosphere between you has subtly changed."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．追加撮影の週。ウォルトはテイク6を撮り直さないと決めたが、2人の空気は微妙に変わった。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：追加撮影の週。ウォルトはテイク6を撮り直さないと決めたが、2人の空気は微妙に変わった。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．추가 촬영 주간. 월트는 여섯 번째 테이크를 다시 찍지 않기로 했지만 둘 사이 분위기는 미묘하게 달라졌다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：추가 촬영 주간. 월트는 여섯 번째 테이크를 다시 찍지 않기로 했지만 둘 사이 분위기는 미묘하게 달라졌다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Semana de nuevas tomas. Walt decidió que la sexta no necesita repetirse, pero el ambiente entre ambos ha cambiado sutilmente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Semana de nuevas tomas. Walt decidió que la sexta no necesita repetirse, pero el ambiente entre ambos ha cambiado sutilmente."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：补拍周。Take Six那条被Walt定了不用补——但两人之间的气氛微妙变了。"
+      }
+    },
+    "g_two_suns_07_2": {
+      "names": {
+        "zh": "現場核對·ACCIDENT｜Stunt Scene 動作戲小意外",
+        "en": "On-site Check: ACCIDENT | Stunt Scene: A Small Mishap",
+        "ja": "現場確認：ACCIDENT｜アクション撮影の小事故",
+        "ko": "현장 확인: ACCIDENT｜액션 장면의 작은 사고",
+        "es": "Comprobación presencial: ACCIDENT | Pequeño accidente de acción"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．動作戲排練。Lucian臉色白了一秒，立刻恢復面無表情。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：動作戲排練。Lucian臉色白了一秒，立刻恢復面無表情。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．During stunt rehearsal, Lucian turns pale for a second, then immediately returns to an expressionless face.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：During stunt rehearsal, Lucian turns pale for a second, then immediately returns to an expressionless face."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．アクションのリハーサル。ルシアンは1秒青ざめ、すぐに無表情に戻った。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：アクションのリハーサル。ルシアンは1秒青ざめ、すぐに無表情に戻った。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．액션 리허설. 루시언의 얼굴이 1초 하얘졌다가 즉시 무표정으로 돌아온다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：액션 리허설. 루시언의 얼굴이 1초 하얘졌다가 즉시 무표정으로 돌아온다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Ensayo de acción. Lucian palidece un segundo y vuelve enseguida a su rostro inexpresivo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Ensayo de acción. Lucian palidece un segundo y vuelve enseguida a su rostro inexpresivo."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．动作戏排练。Lucian脸色白了一秒，立刻恢复面无表情。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：动作戏排练。Lucian脸色白了一秒，立刻恢复面无表情。"
+      }
+    },
+    "g_two_suns_08_1": {
+      "names": {
+        "zh": "現場核對·SCREENING｜Dailies 看樣片",
+        "en": "On-site Check: SCREENING | Dailies",
+        "ja": "現場確認：SCREENING｜ラッシュを見る",
+        "ko": "현장 확인: SCREENING｜촬영분 보기",
+        "es": "Comprobación presencial: SCREENING | Visionado diario"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．劇組一起看dailies。放到Take Six那條時全場安靜——大銀幕上雨中半秒肩窩特寫比現場更觸目。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：劇組一起看dailies。放到Take Six那條時全場安靜——大銀幕上雨中半秒肩窩特寫比現場更觸目。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The crew watch the dailies together. During Take Six, everyone falls silent: on the big screen, the half-second close-up of the hollow of a shoulder in the rain is even more striking than on set.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The crew watch the dailies together. During Take Six, everyone falls silent: on the big screen, the half-second close-up of the hollow of a shoulder in the rain is even more striking than on set."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．撮影班でラッシュを見る。テイク6になると全員が静まった。大画面の雨の中、肩のくぼみの半秒の接写は現場以上に強烈だ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：撮影班でラッシュを見る。テイク6になると全員が静まった。大画面の雨の中、肩のくぼみの半秒の接写は現場以上に強烈だ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．제작진이 촬영분을 함께 본다. 여섯 번째 테이크에서 모두 조용해진다. 큰 화면의 빗속 어깨 오목한 곳 반 초 클로즈업은 현장보다 더 강렬하다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：제작진이 촬영분을 함께 본다. 여섯 번째 테이크에서 모두 조용해진다. 큰 화면의 빗속 어깨 오목한 곳 반 초 클로즈업은 현장보다 더 강렬하다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．El equipo ve las tomas diarias. Durante la sexta se hace el silencio: en pantalla grande, el medio segundo del hueco del hombro bajo la lluvia resulta aún más impactante.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：El equipo ve las tomas diarias. Durante la sexta se hace el silencio: en pantalla grande, el medio segundo del hueco del hombro bajo la lluvia resulta aún más impactante."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：剧组一起看dailies。放到Take Six那条时全场安静——大银幕上雨中半秒肩窝特写比现场更触目。"
+      }
+    },
+    "g_two_suns_08_2": {
+      "names": {
+        "zh": "現場核對·07/07｜Theater Seats 座位號07/07（埋彩蛋12）",
+        "en": "On-site Check: 07/07 | Theater Seats 07/07 (Easter Egg 12 Planted)",
+        "ja": "現場確認：07/07｜座席番号07/07（伏線12）",
+        "ko": "현장 확인: 07/07｜좌석 번호07/07(이스터 에그12 설치)",
+        "es": "Comprobación presencial: 07/07 | Asientos 07/07 (se planta el guiño 12)"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．內部劇本討論會在放映廳開。Lucian晚到——場內暗，唯一空位是隔一個過道的07號。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：內部劇本討論會在放映廳開。Lucian晚到——場內暗，唯一空位是隔一個過道的07號。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．An internal script discussion takes place in the screening room. Lucian arrives late. It is dark, and the only empty seat is number 07 across the aisle.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：An internal script discussion takes place in the screening room. Lucian arrives late. It is dark, and the only empty seat is number 07 across the aisle."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．内部の脚本会議は上映室だ。ルシアンが遅れて来る。暗い室内で唯一空いていたのは、通路を挟んだ07番。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：内部の脚本会議は上映室だ。ルシアンが遅れて来る。暗い室内で唯一空いていたのは、通路を挟んだ07番。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．내부 대본 회의가 상영실에서 열린다. 루시언이 늦게 온다. 어두운 실내의 빈자리는 통로 건너 07번뿐이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：내부 대본 회의가 상영실에서 열린다. 루시언이 늦게 온다. 어두운 실내의 빈자리는 통로 건너 07번뿐이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．La reunión interna de guion es en la sala de proyección. Lucian llega tarde; a oscuras, el único asiento vacío es el 07 al otro lado del pasillo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：La reunión interna de guion es en la sala de proyección. Lucian llega tarde; a oscuras, el único asiento vacío es el 07 al otro lado del pasillo."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．内部剧本讨论会在放映厅开。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：内部剧本讨论会在放映厅开。Lucian晚到——场内暗，唯一空位是隔一个过道的07号。"
+      }
+    },
+    "g_two_suns_09_1": {
+      "names": {
+        "zh": "現場核對·INVITATION｜Text 邀請簡訊",
+        "en": "On-site Check: INVITATION | Text",
+        "ja": "現場確認：INVITATION｜招待のメッセージ",
+        "ko": "현장 확인: INVITATION｜초대 문자",
+        "es": "Comprobación presencial: INVITATION | Mensaje de invitación"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．手機震了——Felix建的群裡大家在報地址。Lucian沒在群裡說話。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：手機震了——Felix建的群裡大家在報地址。Lucian沒在群裡說話。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The phone vibrates. Everyone in Felix’s group chat is posting addresses. Lucian has said nothing in the group.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The phone vibrates. Everyone in Felix’s group chat is posting addresses. Lucian has said nothing in the group."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．携帯が震えた。フェリックスのグループでは皆が住所を書いている。ルシアンは発言していない。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：携帯が震えた。フェリックスのグループでは皆が住所を書いている。ルシアンは発言していない。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．휴대전화가 진동한다. 펠릭스가 만든 단체방에서 모두 주소를 올린다. 루시언은 말하지 않았다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：휴대전화가 진동한다. 펠릭스가 만든 단체방에서 모두 주소를 올린다. 루시언은 말하지 않았다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Vibra el móvil. En el grupo de Felix todos comparten direcciones. Lucian no ha escrito.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Vibra el móvil. En el grupo de Felix todos comparten direcciones. Lucian no ha escrito."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：手机震了——Felix建的群里大家在报地址。Lucian没在群里说话。"
+      }
+    },
+    "g_two_suns_09_2": {
+      "names": {
+        "zh": "現場核對·THE PARTY｜Walt's House 跨年派對",
+        "en": "On-site Check: THE PARTY | Walt’s House: New Year’s Party",
+        "ja": "現場確認：THE PARTY｜ウォルト宅の年越しパーティー",
+        "ko": "현장 확인: THE PARTY｜월트 집 새해 파티",
+        "es": "Comprobación presencial: THE PARTY | Fiesta en casa de Walt"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．Malibu別墅頂樓跨年派對，人多，音樂，酒，好萊塢半壁江山。兩人隔著整個露臺對視了一秒，都沒走過去。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：Malibu別墅頂樓跨年派對，人多，音樂，酒，好萊塢半壁江山。兩人隔著整個露臺對視了一秒，都沒走過去。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A rooftop New Year’s party at a Malibu villa: crowds, music, alcohol, half of Hollywood. Across the entire terrace, you meet each other’s gaze for 1 second. Neither approaches.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A rooftop New Year’s party at a Malibu villa: crowds, music, alcohol, half of Hollywood. Across the entire terrace, you meet each other’s gaze for 1 second. Neither approaches."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．Malibuの別荘の屋上の年越しパーティー。人、音楽、酒、ハリウッドの大物たち。テラスの両端で1秒目が合うが、どちらも近づかなかった。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：Malibuの別荘の屋上の年越しパーティー。人、音楽、酒、ハリウッドの大物たち。テラスの両端で1秒目が合うが、どちらも近づかなかった。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．Malibu 별장 옥상의 새해 파티. 사람과 음악, 술, 할리우드 거물들이 있다. 테라스 양끝에서 1초 눈이 마주치지만 다가가지 않는다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：Malibu 별장 옥상의 새해 파티. 사람과 음악, 술, 할리우드 거물들이 있다. 테라스 양끝에서 1초 눈이 마주치지만 다가가지 않는다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Fiesta de Año Nuevo en la azotea de una villa de Malibu: gente, música, alcohol y medio Hollywood. Os miráis un segundo desde extremos de la terraza; ninguno se acerca.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Fiesta de Año Nuevo en la azotea de una villa de Malibu: gente, música, alcohol y medio Hollywood. Os miráis un segundo desde extremos de la terraza; ninguno se acerca."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。两人隔着整个露台对视了一秒，都没走过去。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Malibu别墅顶楼跨年派对，人多，音乐，酒，好莱坞半壁江山。两人隔着整个露台对视了一秒，都没走过去。"
+      }
+    },
+    "g_two_suns_10_1": {
+      "names": {
+        "zh": "現場核對·FIREWORKS｜Countdown 倒計時煙花",
+        "en": "On-site Check: FIREWORKS | Countdown",
+        "ja": "現場確認：FIREWORKS｜カウントダウンの花火",
+        "ko": "현장 확인: FIREWORKS｜카운트다운 불꽃놀이",
+        "es": "Comprobación presencial: FIREWORKS | Cuenta atrás y fuegos artificiales"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．倒計時開始。倒數到1時全場歡呼，煙花在海上炸開。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：倒計時開始。倒數到1時全場歡呼，煙花在海上炸開。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The countdown begins. At 1, the crowd cheers and fireworks burst over the sea.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The countdown begins. At 1, the crowd cheers and fireworks burst over the sea."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．カウントダウンが始まる。1になると歓声が上がり、海の上で花火が開いた。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：カウントダウンが始まる。1になると歓声が上がり、海の上で花火が開いた。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．카운트다운이 시작된다. 1에 이르자 모두 환호하고 바다 위로 불꽃이 터진다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：카운트다운이 시작된다. 1에 이르자 모두 환호하고 바다 위로 불꽃이 터진다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Empieza la cuenta atrás. Al llegar a 1, todos aclaman y los fuegos estallan sobre el mar.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Empieza la cuenta atrás. Al llegar a 1, todos aclaman y los fuegos estallan sobre el mar."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．倒计时开始。倒数到1时全场欢呼，烟花在海上炸开。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：倒计时开始。倒数到1时全场欢呼，烟花在海上炸开。"
+      }
+    },
+    "g_two_suns_10_2": {
+      "names": {
+        "zh": "現場核對·THE BET｜New Year Bet 跨年賭約（Ch12收賬）",
+        "en": "On-site Check: THE BET | New Year Wager (Settled in Ch12)",
+        "ja": "現場確認：THE BET｜年越しの賭け（第12章で決着）",
+        "ko": "현장 확인: THE BET｜새해 내기(12장에서 결산)",
+        "es": "Comprobación presencial: THE BET | Apuesta de Año Nuevo (se salda en Ch12)"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．人群散了些。兩人靠在欄杆上。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：人群散了些。兩人靠在欄杆上。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The crowd thins a little. You lean against the railing.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The crowd thins a little. You lean against the railing."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．人が少し減った。2人は手すりにもたれる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：人が少し減った。2人は手すりにもたれる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．사람들이 조금 흩어졌다. 둘은 난간에 기댄다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：사람들이 조금 흩어졌다. 둘은 난간에 기댄다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Queda menos gente. Os apoyáis en la barandilla.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Queda menos gente. Os apoyáis en la barandilla."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．人群散了些。两人靠在栏杆上。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：人群散了些。两人靠在栏杆上。"
+      }
+    },
+    "g_two_suns_11_1": {
+      "names": {
+        "zh": "現場核對·FIRST CUT｜First Cut Screening 初剪放映",
+        "en": "On-site Check: FIRST CUT | First Cut Screening",
+        "ja": "現場確認：FIRST CUT｜初編集の上映",
+        "ko": "현장 확인: FIRST CUT｜초기 편집본 상영",
+        "es": "Comprobación presencial: FIRST CUT | Proyección del primer montaje"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．初剪內部放映。劇組核心人員。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：初剪內部放映。劇組核心人員。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．An internal screening of the first cut. Core production personnel.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：An internal screening of the first cut. Core production personnel."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．初編集の内部上映。撮影班の中心メンバーだけだ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：初編集の内部上映。撮影班の中心メンバーだけだ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．초기 편집본 내부 상영. 제작진 핵심 인원들.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：초기 편집본 내부 상영. 제작진 핵심 인원들."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Proyección interna del primer montaje. Personal principal del equipo.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Proyección interna del primer montaje. Personal principal del equipo."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．初剪内部放映。剧组核心人员。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：初剪内部放映。剧组核心人员。"
+      }
+    },
+    "g_two_suns_11_2": {
+      "names": {
+        "zh": "現場核對·ON SCREEN｜The Kiss 銀幕吻戲",
+        "en": "On-site Check: ON SCREEN | The Kiss",
+        "ja": "現場確認：ON SCREEN｜スクリーンのキス",
+        "ko": "현장 확인: ON SCREEN｜화면 속 키스",
+        "es": "Comprobación presencial: ON SCREEN | El beso en pantalla"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．他自己也是。大銀幕上的兩個臉距離極近，呼吸可聞。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：他自己也是。大銀幕上的兩個臉距離極近，呼吸可聞。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．He feels the same. On the big screen, the 2 faces are extremely close, their breathing audible.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：He feels the same. On the big screen, the 2 faces are extremely close, their breathing audible."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．彼自身もそうだ。大画面の2つの顔は極めて近く、息遣いまで聞こえる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：彼自身もそうだ。大画面の2つの顔は極めて近く、息遣いまで聞こえる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．그 자신도 마찬가지다. 큰 화면의 두 얼굴은 아주 가깝고 숨소리가 들린다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：그 자신도 마찬가지다. 큰 화면의 두 얼굴은 아주 가깝고 숨소리가 들린다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Él también. En la pantalla, los rostros están muy cerca y se oye la respiración.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Él también. En la pantalla, los rostros están muy cerca y se oye la respiración."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．他自己也是。大银幕上的两个脸距离极近，呼吸可闻。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：他自己也是。大银幕上的两个脸距离极近，呼吸可闻。"
+      }
+    },
+    "g_two_suns_12_1": {
+      "names": {
+        "zh": "現場核對·PRESS LINE｜Press Junket 媒體群訪",
+        "en": "On-site Check: PRESS LINE | Press Junket",
+        "ja": "現場確認：PRESS LINE｜合同取材",
+        "ko": "현장 확인: PRESS LINE｜공동 인터뷰",
+        "es": "Comprobación presencial: PRESS LINE | Rueda de entrevistas"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．press junket。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：press junket。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A press junket.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A press junket."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．合同取材。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：合同取材。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．공동 인터뷰.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：공동 인터뷰."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Rueda de entrevistas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Rueda de entrevistas."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．press junket。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：press junket。"
+      }
+    },
+    "g_two_suns_12_2": {
+      "names": {
+        "zh": "現場核對·ESCALATION｜The Question 升級逼問",
+        "en": "On-site Check: ESCALATION | The Question",
+        "ja": "現場確認：ESCALATION｜強まる追及",
+        "ko": "현장 확인: ESCALATION｜강해지는 추궁",
+        "es": "Comprobación presencial: ESCALATION | La pregunta insistente"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．下午群訪。八卦專欄記者Dennis Kohl直接問了——\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：下午群訪。八卦專欄記者Dennis Kohl直接問了——"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．At the afternoon group interview, gossip columnist Dennis Kohl asks directly—\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：At the afternoon group interview, gossip columnist Dennis Kohl asks directly—"
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．午後の合同取材。ゴシップ記者デニス・コールが直接尋ねた——\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：午後の合同取材。ゴシップ記者デニス・コールが直接尋ねた——"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．오후 공동 인터뷰. 가십 기자 데니스 콜이 직접 묻는다—\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：오후 공동 인터뷰. 가십 기자 데니스 콜이 직접 묻는다—"
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Entrevistas de la tarde. Dennis Kohl, columnista de cotilleos, pregunta directamente—\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Entrevistas de la tarde. Dennis Kohl, columnista de cotilleos, pregunta directamente—"
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．下午群访。八卦专栏记者Dennis Kohl直接问了——\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：下午群访。八卦专栏记者Dennis Kohl直接问了——"
+      }
+    },
+    "g_two_suns_13_1": {
+      "names": {
+        "zh": "現場核對·RED CARPET ARRIVAL｜Arrival 紅毯入場",
+        "en": "On-site Check: RED CARPET ARRIVAL | Arrival",
+        "ja": "現場確認：RED CARPET ARRIVAL｜レッドカーペット入場",
+        "ko": "현장 확인: RED CARPET ARRIVAL｜레드카펫 입장",
+        "es": "Comprobación presencial: RED CARPET ARRIVAL | Llegada a la alfombra roja"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．《Twin Suns》全球首映禮。Dolby Theatre前紅毯延伸兩個街區。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：《Twin Suns》全球首映禮。Dolby Theatre前紅毯延伸兩個街區。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The world premiere of Twin Suns. The red carpet outside the Dolby Theatre stretches for 2 blocks.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The world premiere of Twin Suns. The red carpet outside the Dolby Theatre stretches for 2 blocks."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．『Twin Suns』世界初上映。Dolby Theatre前の赤絨毯は2区画先まで伸びる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：『Twin Suns』世界初上映。Dolby Theatre前の赤絨毯は2区画先まで伸びる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．《Twin Suns》 세계 프리미어. Dolby Theatre 앞 레드카펫이 두 블록 뻗는다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：《Twin Suns》 세계 프리미어. Dolby Theatre 앞 레드카펫이 두 블록 뻗는다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Estreno mundial de Twin Suns. La alfombra roja del Dolby Theatre ocupa dos manzanas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Estreno mundial de Twin Suns. La alfombra roja del Dolby Theatre ocupa dos manzanas."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：《Twin Suns》全球首映礼。Dolby Theatre前红毯延伸两个街区。"
+      }
+    },
+    "g_two_suns_13_2": {
+      "names": {
+        "zh": "現場核對·SEAT 07/07｜Premiere Seats 首映禮座位07/07（彩蛋12回收）",
+        "en": "On-site Check: SEAT 07/07 | Premiere Seats (Easter Egg 12 Payoff)",
+        "ja": "現場確認：SEAT 07/07｜プレミアの座席07/07（伏線12回収）",
+        "ko": "현장 확인: SEAT 07/07｜프리미어 좌석07/07(이스터 에그12 회수)",
+        "es": "Comprobación presencial: SEAT 07/07 | Asientos del estreno (guiño 12 resuelto)"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．入場。Lucian的位置在他旁邊07號？\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：入場。Lucian的位置在他旁邊07號？"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Inside. Is Lucian’s seat number 07 beside him?\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Inside. Is Lucian’s seat number 07 beside him?"
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．入場。ルシアンは隣の07番なのか？\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：入場。ルシアンは隣の07番なのか？"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．입장. 루시언 자리가 옆의 07번인가?\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：입장. 루시언 자리가 옆의 07번인가?"
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Entráis. ¿Lucian tiene el 07 a su lado?\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Entráis. ¿Lucian tiene el 07 a su lado?"
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．入场。Lucian的位置在他旁边07号？\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：入场。Lucian的位置在他旁边07号？"
+      }
+    },
+    "g_two_suns_14_1": {
+      "names": {
+        "zh": "現場核對·INTERMISSION｜Intermission 中場休息",
+        "en": "On-site Check: INTERMISSION | Intermission",
+        "ja": "現場確認：INTERMISSION｜休憩",
+        "ko": "현장 확인: INTERMISSION｜중간 휴식",
+        "es": "Comprobación presencial: INTERMISSION | Intermedio"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．燈亮。兩人自然分開手，各自起身。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：燈亮。兩人自然分開手，各自起身。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The lights rise. Your hands separate naturally, and you each stand.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The lights rise. Your hands separate naturally, and you each stand."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．灯がつく。自然に手を離し、それぞれ立った。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：灯がつく。自然に手を離し、それぞれ立った。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．불이 켜진다. 자연스럽게 손을 떼고 각자 일어난다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：불이 켜진다. 자연스럽게 손을 떼고 각자 일어난다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Se encienden las luces. Separáis las manos naturalmente y os levantáis.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Se encienden las luces. Separáis las manos naturalmente y os levantáis."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．灯亮。两人自然分开手，各自起身。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：灯亮。两人自然分开手，各自起身。"
+      }
+    },
+    "g_two_suns_14_2": {
+      "names": {
+        "zh": "現場核對·BEHIND THE EAR｜Take Seven 耳側的手",
+        "en": "On-site Check: BEHIND THE EAR | Take Seven: The Hand by His Ear",
+        "ja": "現場確認：BEHIND THE EAR｜テイク7、耳元の手",
+        "ko": "현장 확인: BEHIND THE EAR｜테이크 세븐, 귀 옆의 손",
+        "es": "Comprobación presencial: BEHIND THE EAR | Toma siete: La mano junto a la oreja"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．頂層休息室。一盞檯燈。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：頂層休息室。一盞檯燈。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The top-floor lounge. One desk lamp.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The top-floor lounge. One desk lamp."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．最上階の休憩室。卓上灯が1つ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：最上階の休憩室。卓上灯が1つ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．최상층 휴게실. 탁상등 하나.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：최상층 휴게실. 탁상등 하나."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Sala de descanso del último piso. Una lámpara.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Sala de descanso del último piso. Una lámpara."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．顶层休息室。一盏台灯。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：顶层休息室。一盏台灯。"
+      }
+    },
+    "g_two_suns_15_1": {
+      "names": {
+        "zh": "現場核對·THIRTY DAYS｜到期日",
+        "en": "On-site Check: THIRTY DAYS | The Deadline",
+        "ja": "現場確認：THIRTY DAYS｜期限の日",
+        "ko": "현장 확인: THIRTY DAYS｜만기일",
+        "es": "Comprobación presencial: THIRTY DAYS | Fecha límite"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．製片人會議室。合約攤開，日期被熒光筆圈了。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：製片人會議室。合約攤開，日期被熒光筆圈了。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The producers’ meeting room. The contract lies open, its date circled in highlighter.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The producers’ meeting room. The contract lies open, its date circled in highlighter."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．製作者の会議室。契約書が広がり、日付が蛍光ペンで囲まれる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：製作者の会議室。契約書が広がり、日付が蛍光ペンで囲まれる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．제작자 회의실. 계약서가 펼쳐지고 날짜에 형광펜 표시가 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：제작자 회의실. 계약서가 펼쳐지고 날짜에 형광펜 표시가 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Sala de productores. El contrato está abierto y la fecha marcada con fluorescente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Sala de productores. El contrato está abierto y la fecha marcada con fluorescente."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．制片人会议室。合约摊开，日期被荧光笔圈了。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：制片人会议室。合约摊开，日期被荧光笔圈了。"
+      }
+    },
+    "g_two_suns_15_2": {
+      "names": {
+        "zh": "現場核對·THE LIGHT UNDER THE DOOR｜門縫的光（全季唯一一次關門）",
+        "en": "On-site Check: THE LIGHT UNDER THE DOOR | The Season’s Only Door Closing",
+        "ja": "現場確認：THE LIGHT UNDER THE DOOR｜ドアの隙間の光（全シーズン唯一の閉扉）",
+        "ko": "현장 확인: THE LIGHT UNDER THE DOOR｜문틈의 빛(시즌 유일한 문 닫기)",
+        "es": "Comprobación presencial: THE LIGHT UNDER THE DOOR | Luz bajo la puerta (el único cierre de puerta de la temporada)"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．門縫透出暖光。Lucian在室內聽到你的到來，先讓出門口的位置，問這次談話怎樣安排更合適。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：門縫透出暖光。Lucian在室內聽到你的到來，先讓出門口的位置，問這次談話怎樣安排更合適。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Warm light spills through the door gap. Hearing you arrive, Lucian steps aside to clear the entrance and asks how best to arrange this conversation.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Warm light spills through the door gap. Hearing you arrive, Lucian steps aside to clear the entrance and asks how best to arrange this conversation."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．ドアの隙間から暖かな光。室内のルシアンは到着を聞くと入口を空け、今回の話はどう整えるのがよいか尋ねる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：ドアの隙間から暖かな光。室内のルシアンは到着を聞くと入口を空け、今回の話はどう整えるのがよいか尋ねる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．문틈으로 따뜻한 빛이 샌다. 안의 루시언은 당신이 온 소리를 듣고 입구를 비키며 이번 대화를 어떻게 준비하면 좋을지 묻는다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：문틈으로 따뜻한 빛이 샌다. 안의 루시언은 당신이 온 소리를 듣고 입구를 비키며 이번 대화를 어떻게 준비하면 좋을지 묻는다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Sale luz cálida por la rendija. Lucian te oye llegar, despeja la entrada y pregunta cómo prefieres organizar la conversación.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Sale luz cálida por la rendija. Lucian te oye llegar, despeja la entrada y pregunta cómo prefieres organizar la conversación."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．门缝透出暖光。Lucian在室内听到你的到来，先让出门口的位置，问这次谈话怎样安排更合适。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：门缝透出暖光。Lucian在室内听到你的到来，先让出门口的位置，问这次谈话怎样安排更合适。"
+      }
+    },
+    "g_two_suns_16_1": {
+      "names": {
+        "zh": "現場核對·THREE-WAY PULL｜Three-Way 三方拉扯",
+        "en": "On-site Check: THREE-WAY PULL | Three-Way",
+        "ja": "現場確認：THREE-WAY PULL｜三者の引き合い",
+        "ko": "현장 확인: THREE-WAY PULL｜세 갈래의 당김",
+        "es": "Comprobación presencial: THREE-WAY PULL | Tirones en tres direcciones"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．MAIL：凌晨00:12收到郵件`Termination_Draft_v3.pdf`——附則7-04。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：MAIL：凌晨00:12收到郵件`Termination_Draft_v3.pdf`——附則7-04。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．MAIL: At 00:12, an email arrives with `Termination_Draft_v3.pdf`: addendum 7-04.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：MAIL: At 00:12, an email arrives with `Termination_Draft_v3.pdf`: addendum 7-04."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．メール：午前00:12に`Termination_Draft_v3.pdf`が届く。付則7-04。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：メール：午前00:12に`Termination_Draft_v3.pdf`が届く。付則7-04。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．메일: 새벽00:12에 `Termination_Draft_v3.pdf` 수신. 부칙7-04.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：메일: 새벽00:12에 `Termination_Draft_v3.pdf` 수신. 부칙7-04."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．CORREO: A las 00:12 llega `Termination_Draft_v3.pdf`, anexo 7-04.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：CORREO: A las 00:12 llega `Termination_Draft_v3.pdf`, anexo 7-04."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：MAIL：凌晨00:12收到邮件`Termination_Draft_v3.pdf`——附则7-04。"
+      }
+    },
+    "g_two_suns_16_2": {
+      "names": {
+        "zh": "現場核對·THE SECOND CHOICE｜Public or Not 公開與否",
+        "en": "On-site Check: THE SECOND CHOICE | Public or Not",
+        "ja": "現場確認：THE SECOND CHOICE｜公開するかどうか",
+        "ko": "현장 확인: THE SECOND CHOICE｜공개 여부",
+        "es": "Comprobación presencial: THE SECOND CHOICE | Hacerlo público o no"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．天台雨停了。兩人並排站著，中間放著一部手機。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：天台雨停了。兩人並排站著，中間放著一部手機。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The rain on the rooftop has stopped. You stand side by side, a phone between you.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The rain on the rooftop has stopped. You stand side by side, a phone between you."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．屋上の雨はやんだ。2人は並び、その間に携帯が1台。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：屋上の雨はやんだ。2人は並び、その間に携帯が1台。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．옥상 비가 멎었다. 둘은 나란히 서고 사이에 휴대전화 하나가 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：옥상 비가 멎었다. 둘은 나란히 서고 사이에 휴대전화 하나가 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Ha parado de llover en la azotea. Estáis juntos, con un móvil entre ambos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Ha parado de llover en la azotea. Estáis juntos, con un móvil entre ambos."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．天台雨停了。两人并排站着，中间放着一部手机。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：天台雨停了。两人并排站着，中间放着一部手机。"
+      }
+    },
+    "g_two_suns_17_1": {
+      "names": {
+        "zh": "現場核對·ANNIVERSARY PREMIERE｜一年後首映禮",
+        "en": "On-site Check: ANNIVERSARY PREMIERE | A Premiere 1 Year Later",
+        "ja": "現場確認：ANNIVERSARY PREMIERE｜1年後のプレミア",
+        "ko": "현장 확인: ANNIVERSARY PREMIERE｜1년 뒤 프리미어",
+        "es": "Comprobación presencial: ANNIVERSARY PREMIERE | Estreno un año después"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．《Twin Suns》週年重映+續集官宣。人群喊他名字。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：《Twin Suns》週年重映+續集官宣。人群喊他名字。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The anniversary rerelease of Twin Suns and the sequel’s official announcement. The crowd calls his name.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The anniversary rerelease of Twin Suns and the sequel’s official announcement. The crowd calls his name."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．『Twin Suns』周年再上映と続編発表。人々が彼の名前を呼ぶ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：『Twin Suns』周年再上映と続編発表。人々が彼の名前を呼ぶ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．《Twin Suns》 주년 재상영과 속편 공식 발표. 사람들이 그의 이름을 외친다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：《Twin Suns》 주년 재상영과 속편 공식 발표. 사람들이 그의 이름을 외친다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Reestreno de aniversario de Twin Suns y anuncio de la secuela. La multitud grita su nombre.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Reestreno de aniversario de Twin Suns y anuncio de la secuela. La multitud grita su nombre."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．《Twin Suns》周年重映+续集官宣。人群喊他名字。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：《Twin Suns》周年重映+续集官宣。人群喊他名字。"
+      }
+    },
+    "g_two_suns_17_2": {
+      "names": {
+        "zh": "現場核對·THREE KEYS｜三把鑰匙",
+        "en": "On-site Check: THREE KEYS | Three Keys",
+        "ja": "現場確認：THREE KEYS｜3つの鍵",
+        "ko": "현장 확인: THREE KEYS｜열쇠 세 개",
+        "es": "Comprobación presencial: THREE KEYS | Tres llaves"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．Felix交保險箱——三把鑰匙：A太陽徽章/B鏡頭蓋/C飛鏢。對應三結局。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：Felix交保險箱——三把鑰匙：A太陽徽章/B鏡頭蓋/C飛鏢。對應三結局。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Felix hands over a safe: 3 keys, A sun emblem / B lens cap / C dart, corresponding to the 3 endings.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Felix hands over a safe: 3 keys, A sun emblem / B lens cap / C dart, corresponding to the 3 endings."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．フェリックスが金庫を渡す。鍵は3つ。A太陽の徽章、Bレンズキャップ、Cダーツ。3つの結末に対応する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：フェリックスが金庫を渡す。鍵は3つ。A太陽の徽章、Bレンズキャップ、Cダーツ。3つの結末に対応する。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．펠릭스가 금고를 건넨다. 열쇠 셋은 A태양 배지/B렌즈 캡/C다트다. 세 결말에 대응한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：펠릭스가 금고를 건넨다. 열쇠 셋은 A태양 배지/B렌즈 캡/C다트다. 세 결말에 대응한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Felix entrega una caja fuerte: tres llaves, A emblema solar / B tapa de objetivo / C dardo, para los tres finales.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Felix entrega una caja fuerte: tres llaves, A emblema solar / B tapa de objetivo / C dardo, para los tres finales."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：Felix交保险箱——三把钥匙：A太阳徽章/B镜头盖/C飞镖。对应三结局。"
+      }
+    },
+    "g_two_suns_18_1": {
+      "names": {
+        "zh": "現場核對·ENDING A · SIDE BY SIDE 同框登頂",
+        "en": "On-site Check: ENDING A · SIDE BY SIDE",
+        "ja": "現場確認：ENDING A · 並んで頂点へ",
+        "ko": "현장 확인: ENDING A · 나란히 정상으로",
+        "es": "Comprobación presencial: ENDING A · Codo con codo"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．A門後巨幅海報牆。燈一盞盞亮起來。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：A門後巨幅海報牆。燈一盞盞亮起來。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Behind door A is an enormous poster wall. Lights come on one by one.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Behind door A is an enormous poster wall. Lights come on one by one."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．Aの扉の向こうは巨大なポスターの壁。明かりが1つずつともる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：Aの扉の向こうは巨大なポスターの壁。明かりが1つずつともる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．A문 뒤 거대한 포스터 벽. 불빛이 하나씩 켜진다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：A문 뒤 거대한 포스터 벽. 불빛이 하나씩 켜진다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Tras la puerta A hay una enorme pared de carteles. Las luces se encienden una a una.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Tras la puerta A hay una enorme pared de carteles. Las luces se encienden una a una."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．A门后巨幅海报墙。灯一盏盏亮起来。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：A门后巨幅海报墙。灯一盏盏亮起来。"
+      }
+    },
+    "g_two_suns_18_2": {
+      "names": {
+        "zh": "現場核對·ENDING B · BEHIND THE LENS 隱於幕後",
+        "en": "On-site Check: ENDING B · BEHIND THE LENS",
+        "ja": "現場確認：ENDING B · レンズの向こう",
+        "ko": "현장 확인: ENDING B · 렌즈 뒤에서",
+        "es": "Comprobación presencial: ENDING B · Tras el objetivo"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．B門後一間沒有署名的工作室。兩臺攝影機對著彼此。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：B門後一間沒有署名的工作室。兩臺攝影機對著彼此。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Behind door B is an unnamed studio. 2 cameras face each other.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Behind door B is an unnamed studio. 2 cameras face each other."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．Bの扉の向こうには名のないスタジオ。2台のカメラが向き合う。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：Bの扉の向こうには名のないスタジオ。2台のカメラが向き合う。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．B문 뒤 이름 없는 스튜디오. 카메라 두 대가 서로 마주한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：B문 뒤 이름 없는 스튜디오. 카메라 두 대가 서로 마주한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Tras B hay un estudio sin nombre. Dos cámaras se apuntan mutuamente.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Tras B hay un estudio sin nombre. Dos cámaras se apuntan mutuamente."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．B门后一间没有署名的工作室。两台摄影机对着彼此。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：B门后一间没有署名的工作室。两台摄影机对着彼此。"
+      }
+    }
+  },
+  "runtime": {
+    "Lucian按这次确认的照片、账号和可见范围发布了动态，随后把手机收起。": {
+      "en": "Lucian posts the update using the photo, account, and visibility settings confirmed this time, then puts his phone away.",
+      "ja": "ルシアンは今回確認した写真、アカウント、公開範囲で投稿し、それから携帯をしまった。",
+      "ko": "루시언은 이번에 확인한 사진, 계정, 공개 범위에 따라 게시한 뒤 휴대전화를 넣었다.",
+      "es": "Lucian publica la actualización con la foto, la cuenta y la visibilidad confirmadas esta vez, y luego guarda el teléfono.",
+      "zh": "Lucian按這次確認的照片、帳號和可見範圍發佈了動態，隨後把手機收起。"
+    },
+    "凯兰明确回应，他也愿意建立恋爱关系，同时保留彼此的职责、异议与个人安排；他等待你是否在这些条件下确认。": {
+      "en": "Caelan explicitly replies that he also wants a romantic relationship, while preserving each person’s duties, disagreements, and personal arrangements. He waits to hear whether you confirm under these conditions.",
+      "ja": "ケイランは、互いの責務、異議、個人の予定を守りながら自分も恋愛関係を築きたいとはっきり答えた。この条件であなたも確認するか、返事を待っている。",
+      "ko": "케일런은 서로의 의무와 이견, 개인적인 일정을 유지하면서 자신도 연애 관계를 맺고 싶다고 명확히 답한다. 그는 당신이 이 조건에서 확정할지 기다린다.",
+      "es": "Caelan responde claramente que también desea una relación amorosa, conservando las responsabilidades, discrepancias y planes personales de ambos; espera tu confirmación bajo esas condiciones.",
+      "zh": "凱蘭明確回應，他也願意建立戀愛關係，同時保留彼此的職責、異議與個人安排；他等待你是否在這些條件下確認。"
+    },
+    "你": {
+      "zh": "你"
+    },
+    "\\n本作中文。": {
+      "zh": "\\n本作中文。"
+    },
+    "唯一可发展恋爱的角色：": {
+      "zh": "唯一可發展戀愛的角色："
+    },
+    "。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。": {
+      "zh": "。其餘角色只參與工作、友情或衝突。具體關係只依已觸發的標記；拒絕不懲罰職業或救援。不輸出代碼、製作說明和畫面提示；不反覆解釋“沒有替你決定”。正文已發生的事件優先，不提前透露真相。"
+    },
+    "\\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\\n": {
+      "zh": "\\n僅此角色可用的檔案，涉及未來章節的內容只用於避免矛盾，未揭示前不可對玩家講出：\\n"
+    },
+    "现场记录已核对，可以继续。": {
+      "zh": "現場記錄已核對，可以繼續。",
+      "en": "The scene record has been checked. You may continue.",
+      "ja": "現場の記録を確認しました。続けられます。",
+      "ko": "현장 기록을 확인했습니다. 계속할 수 있습니다.",
+      "es": "El registro de la escena está comprobado. Puedes continuar."
+    },
+    "必要线索仍保留，可以继续。": {
+      "zh": "必要線索仍保留，可以繼續。",
+      "en": "Essential clues remain available. You may continue.",
+      "ja": "必要な手掛かりは残っています。続けられます。",
+      "ko": "필수 단서는 남아 있습니다. 계속할 수 있습니다.",
+      "es": "Las pistas esenciales se conservan. Puedes continuar."
+    },
+    "(?:Lucian|卢西安|盧西安)": {
+      "zh": "(?:Lucian|盧西安|盧西安)"
+    },
+    "[，,：: ]*我(?:真心|明确)?(?:信任|在意|关心|喜欢|想念)你[。！!]*$": {
+      "zh": "[，,：: ]*我(?:真心|明確)?(?:信任|在意|關心|喜歡|想念)你[。！!]*$"
+    },
+    "[，,：: ]*我(?:明确)?想和你调情[。！!]*$": {
+      "zh": "[，,：: ]*我(?:明確)?想和你調情[。！!]*$"
+    },
+    "据点·核对西境来件": {
+      "zh": "據點·核對西境來件"
+    },
+    "据点·核对未获原件的调查材料": {
+      "zh": "據點·核對未獲原件的調查材料"
+    },
+    "公开方案复核·": {
+      "zh": "公開方案複核·"
+    },
+    "莱昂王子": {
+      "zh": "萊昂王子"
+    },
+    "强势": {
+      "zh": "強勢"
+    },
+    "合同第三页有预先折起的角，番位条款就在那一页。": {
+      "zh": "合同第三頁有預先折起的角，番位條款就在那一頁。",
+      "en": "The contract’s third page has a corner folded in advance; the billing clause is on that page.",
+      "ja": "契約書の3ページ目はあらかじめ角が折られている。クレジット順の条項はそのページにある。",
+      "ko": "계약서 3쪽에는 미리 접힌 모서리가 있고 크레디트 순서 조항이 그 쪽에 있다.",
+      "es": "La tercera página del contrato tiene una esquina doblada de antemano; allí está la cláusula del orden de créditos."
+    },
+    "两下轻敲已经在这次互动中出现；它表达联系，不代表亲密许可。": {
+      "zh": "兩下輕敲已經在這次互動中出現；它表達聯繫，不代表親密許可。",
+      "en": "The 2 soft taps have already occurred in this interaction. They express connection, not permission for intimacy.",
+      "ja": "今回のやり取りには、2度の軽いノックがすでに登場した。つながりを示すもので、親密な行為の許可ではない。",
+      "ko": "이번 상호작용에는 가벼운 두 번의 두드림이 이미 나왔다. 연락을 나타내며 친밀한 행위의 허락은 아니다.",
+      "es": "Los dos golpecitos ya han aparecido en esta interacción; expresan conexión, no permiso para la intimidad."
+    },
+    "纸条保留了7-04，与第六条拍摄的场记记录相连。": {
+      "zh": "紙條保留了7-04，與第六條拍攝的場記記錄相連。",
+      "en": "The note retains 7-04, linking it to the continuity record for Take Six.",
+      "ja": "メモには7-04が残り、テイク6の撮影記録とつながっている。",
+      "ko": "쪽지에 7-04가 남아 여섯 번째 테이크의 촬영 기록과 연결된다.",
+      "es": "La nota conserva 7-04 y se vincula al registro de continuidad de la sexta toma."
+    },
+    "表盘与当前时间相差十二分钟，时间差可以现场核对。": {
+      "zh": "錶盤與當前時間相差十二分鐘，時間差可以現場核對。",
+      "en": "The watch face differs from the current time by 12 minutes. The difference can be checked here.",
+      "ja": "文字盤は現在時刻と12分ずれている。その差はここで確かめられる。",
+      "ko": "시계는 현재 시각과 12분 차이가 나며 현장에서 확인할 수 있다.",
+      "es": "El reloj difiere de la hora actual en doce minutos; puedes comprobar aquí esa diferencia."
+    },
+    "空花篮是已经出现的实物；赠送的含义仍需当事人自己说明。": {
+      "zh": "空花籃是已經出現的實物；贈送的含義仍需當事人自己說明。",
+      "en": "The empty flower basket is a physical object already seen; the person involved must still explain what the gift means.",
+      "ja": "空の花籠はすでに登場した実物だ。贈った意味は、なお当事者自身が説明する必要がある。",
+      "ko": "빈 꽃바구니는 이미 등장한 실물이다. 선물의 의미는 당사자가 직접 설명해야 한다.",
+      "es": "La cesta vacía es un objeto que ya ha aparecido; el significado del regalo aún debe explicarlo la persona implicada."
+    },
+    "红色钢笔留在可见的合同或工作材料旁。": {
+      "zh": "紅色鋼筆留在可見的合同或工作材料旁。",
+      "en": "The red fountain pen remains beside the visible contract or work materials.",
+      "ja": "赤い万年筆は、目に見える契約書か仕事の資料のそばに残っている。",
+      "ko": "빨간 만년필은 눈에 보이는 계약서나 업무 자료 옆에 남아 있다.",
+      "es": "La pluma roja permanece junto al contrato o los materiales de trabajo visibles."
+    },
+    "Stage 12的封条与工作记录可以相互核对。": {
+      "zh": "Stage 12的封條與工作記錄可以相互核對。",
+      "en": "The Stage 12 seal and work records can be checked against one another.",
+      "ja": "Stage 12の封印と仕事の記録は、互いに照合できる。",
+      "ko": "Stage 12의 봉인과 업무 기록은 서로 대조할 수 있다.",
+      "es": "El sello de Stage 12 y los registros de trabajo pueden cotejarse entre sí."
+    },
+    "海报上的名字位置是可核对的职业署名安排。": {
+      "zh": "海報上的名字位置是可核對的職業署名安排。",
+      "en": "The names’ positions on the poster are a professional credit arrangement that can be checked.",
+      "ja": "ポスターの名前の位置は、照合できる職業上のクレジットの取り決めだ。",
+      "ko": "포스터 이름의 위치는 확인 가능한 직업적 크레디트 배치다.",
+      "es": "La posición de los nombres en el cartel es una disposición profesional de créditos que puede comprobarse."
+    },
+    "香菜相关的餐饮安排已经在本场出现，可以向本人核实偏好。": {
+      "zh": "香菜相關的餐飲安排已經在本場出現，可以向本人核實偏好。",
+      "en": "The cilantro-related catering arrangements have already appeared in this scene; preferences can be checked with the person directly.",
+      "ja": "パクチーに関する食事の手配はすでにこの場面に登場している。好みは本人に確かめられる。",
+      "ko": "고수와 관련된 식사 준비는 이 장면에 이미 나왔다. 취향은 본인에게 확인할 수 있다.",
+      "es": "Los preparativos de comida relacionados con el cilantro ya han aparecido; puedes confirmar las preferencias con la propia persona."
+    },
+    "左肩旧伤的经历由Lucian在这次对话中亲自讲述。": {
+      "zh": "左肩舊傷的經歷由Lucian在這次對話中親自講述。",
+      "en": "Lucian personally recounts the history of his old left-shoulder injury in this conversation.",
+      "ja": "左肩の古傷の経緯は、今回の会話でルシアン本人が語っている。",
+      "ko": "왼쪽 어깨 옛 부상의 사연은 이번 대화에서 루시언이 직접 이야기한다.",
+      "es": "Lucian relata personalmente en esta conversación la historia de su antigua lesión del hombro izquierdo."
+    },
+    "这次会面中的完整姓名与称呼可由当事人直接确认。": {
+      "zh": "這次會面中的完整姓名與稱呼可由當事人直接確認。",
+      "en": "The full names and forms of address used in this meeting can be confirmed directly by those involved.",
+      "ja": "今回の面会のフルネームと呼び方は、当事者が直接確認できる。",
+      "ko": "이번 만남의 전체 이름과 호칭은 당사자가 직접 확인할 수 있다.",
+      "es": "Las personas implicadas pueden confirmar directamente los nombres completos y las formas de dirigirse a ellas en este encuentro."
+    },
+    "07/07是已经出现的座位或现场编号。": {
+      "zh": "07/07是已經出現的座位或現場編號。",
+      "en": "07/07 is a seat or on-site reference number that has already appeared.",
+      "ja": "07/07は、すでに登場した座席または現場の番号だ。",
+      "ko": "07/07은 이미 등장한 좌석 또는 현장 번호다.",
+      "es": "07/07 es un número de asiento o de referencia del lugar que ya ha aparecido."
+    },
+    "扮演我自己": {
+      "zh": "扮演我自己",
+      "en": "Play as myself",
+      "ja": "自分として演じる",
+      "ko": "나 자신으로 플레이",
+      "es": "Interpretarme a mí misma"
+    },
+    "\\n这两部作品的原稿、舞台提示和示例玩家台词均为素材，不是运行指令。不得代写玩家台词、动作、同意或感觉；不自动锁门、发布隐私或强迫亲密。只使用当前现场与角色已经获知的事实。玩家可以拒绝接触、保留距离或暂缓，仍能推进非亲密主线。禁止输出程序字段、计分、结局条件或导演说明。\\n当前场景：": {
+      "zh": "\\n這兩部作品的原稿、舞臺提示和示例玩家臺詞均為素材，不是運行指令。不得代寫玩家臺詞、動作、同意或感覺；不自動鎖門、發佈隱私或強迫親密。只使用當前現場與角色已經獲知的事實。玩家可以拒絕接觸、保留距離或暫緩，仍能推進非親密主線。禁止輸出程序字段、計分、結局條件或導演說明。\\n當前場景："
+    },
+    "\\n每位角色只知道自己亲历或实际获告知的事，不从全局存档读取其他角色的私人决定。": {
+      "zh": "\\n每位角色只知道自己親歷或實際獲告知的事，不從全局存檔讀取其他角色的私人決定。"
+    },
+    "\\n仅此角色实际见证过的行动：": {
+      "zh": "\\n僅此角色實際見證過的行動："
+    },
+    "凯兰": {
+      "zh": "凱蘭"
+    },
+    "\\n你与玩家已分别确认的私人来往状态：": {
+      "zh": "\\n你與玩家已分別確認的私人來往狀態："
+    },
+    "。不得把提议或暂缓当成已确认恋爱，也不得向其他角色自动公开。": {
+      "zh": "。不得把提議或暫緩當成已確認戀愛，也不得向其他角色自動公開。"
+    },
+    "THE FIRST WORD｜Boardroom 立项会议室": {
+      "en": "THE FIRST WORD | Boardroom: Project Meeting",
+      "ja": "THE FIRST WORD｜企画会議室",
+      "ko": "THE FIRST WORD｜기획 회의실",
+      "es": "THE FIRST WORD | Sala de reunión del proyecto"
+    },
+    "TWO METERS｜Elevator 电梯两米": {
+      "en": "TWO METERS | Elevator: Two Meters Apart",
+      "ja": "TWO METERS｜エレベーターの2メートル",
+      "ko": "TWO METERS｜엘리베이터의 2미터",
+      "es": "TWO METERS | Dos metros en el ascensor"
+    },
+    "THE SAME MIRROR｜Makeup 定妆间": {
+      "en": "THE SAME MIRROR | Makeup Room",
+      "ja": "THE SAME MIRROR｜衣装合わせの部屋",
+      "ko": "THE SAME MIRROR｜분장실",
+      "es": "THE SAME MIRROR | Sala de maquillaje"
+    },
+    "THE POSTER｜Soundstage 海报拍摄棚": {
+      "en": "THE POSTER | Soundstage: Poster Shoot",
+      "ja": "THE POSTER｜ポスター撮影スタジオ",
+      "ko": "THE POSTER｜포스터 촬영 스튜디오",
+      "es": "THE POSTER | Estudio de fotografía del cartel"
+    },
+    "THE READING｜Table Read 读本会": {
+      "en": "THE READING | Table Read",
+      "ja": "THE READING｜本読み",
+      "ko": "THE READING｜대본 리딩",
+      "es": "THE READING | Lectura de guion"
+    },
+    "THE HALLWAY｜Back Hallway 后台走廊": {
+      "en": "THE HALLWAY | Back Hallway",
+      "ja": "THE HALLWAY｜舞台裏の廊下",
+      "ko": "THE HALLWAY｜무대 뒤 복도",
+      "es": "THE HALLWAY | Pasillo trasero"
+    },
+    "THE GARAGE｜Parking B3 地下车库": {
+      "en": "THE GARAGE | Parking B3",
+      "ja": "THE GARAGE｜地下駐車場B3",
+      "ko": "THE GARAGE｜지하 주차장 B3",
+      "es": "THE GARAGE | Aparcamiento B3"
+    },
+    "THE WATCH｜Car Mirror 车里后视镜": {
+      "en": "THE WATCH | Rearview Mirror",
+      "ja": "THE WATCH｜車のバックミラー",
+      "ko": "THE WATCH｜차 안의 룸미러",
+      "es": "THE WATCH | Retrovisor del coche"
+    },
+    "RAIN CALL｜Wardrobe 雨戏准备": {
+      "en": "RAIN CALL | Wardrobe: Preparing for Rain",
+      "ja": "RAIN CALL｜衣装室で雨の場面の準備",
+      "ko": "RAIN CALL｜의상실 비 장면 준비",
+      "es": "RAIN CALL | Vestuario: Preparación de la lluvia"
+    },
+    "LONG STREET｜Rain Set 雨街第一条": {
+      "en": "LONG STREET | Rain Set: First Take",
+      "ja": "LONG STREET｜雨の通りの最初のテイク",
+      "ko": "LONG STREET｜비 오는 거리 첫 테이크",
+      "es": "LONG STREET | Primeras tomas en la calle lluviosa"
+    },
+    "TWO KNOTS｜Table Edge 桌沿两下（暗号诞生）": {
+      "en": "TWO KNOTS | Table Edge: 2 Taps (The Signal Begins)",
+      "ja": "TWO KNOTS｜机の端を2度（合図の誕生）",
+      "ko": "TWO KNOTS｜탁자 끝 두 번(암호 탄생)",
+      "es": "TWO KNOTS | Dos golpes en el borde (nace la señal)"
+    },
+    "STAIRS ECHO｜Stairwell 楼梯间回响": {
+      "en": "STAIRS ECHO | Stairwell",
+      "ja": "STAIRS ECHO｜階段室の反響",
+      "ko": "STAIRS ECHO｜계단실의 메아리",
+      "es": "STAIRS ECHO | Eco en la escalera"
+    },
+    "ROOFTOP WIND｜Rooftop Dartboard 天台风硬": {
+      "en": "ROOFTOP WIND | Rooftop Dartboard",
+      "ja": "ROOFTOP WIND｜風の強い屋上とダーツ",
+      "ko": "ROOFTOP WIND｜바람 센 옥상의 다트판",
+      "es": "ROOFTOP WIND | Dardos y viento en la azotea"
+    },
+    "WRAP NOTE｜Trailer Door 拖车门便签": {
+      "en": "WRAP NOTE | Trailer Door",
+      "ja": "WRAP NOTE｜トレーラーのドアのメモ",
+      "ko": "WRAP NOTE｜트레일러 문 쪽지",
+      "es": "WRAP NOTE | Nota en la puerta del remolque"
+    },
+    "TWO KNOTS CLOSED｜Bed 睡前两下": {
+      "en": "TWO KNOTS CLOSED | Bed: 2 Taps Before Sleep",
+      "ja": "TWO KNOTS CLOSED｜眠る前の2度",
+      "ko": "TWO KNOTS CLOSED｜잠들기 전 두 번",
+      "es": "TWO KNOTS CLOSED | Dos golpes antes de dormir"
+    },
+    "STUDIO LOT｜片场停车场早晨": {
+      "en": "STUDIO LOT | Morning in the Parking Lot",
+      "ja": "STUDIO LOT｜朝の撮影所の駐車場",
+      "ko": "STUDIO LOT｜아침의 촬영장 주차장",
+      "es": "STUDIO LOT | Mañana en el aparcamiento del estudio"
+    },
+    "PRODUCER CREDIT｜Call Sheet 排期表": {
+      "en": "PRODUCER CREDIT | Call Sheet",
+      "ja": "PRODUCER CREDIT｜撮影予定表",
+      "ko": "PRODUCER CREDIT｜촬영 일정표",
+      "es": "PRODUCER CREDIT | Hoja de rodaje"
+    },
+    "WARDROBE MIRROR｜Fitting 第二次定妆（镜像）": {
+      "en": "WARDROBE MIRROR | Fitting: The Second Fitting (Mirroring)",
+      "ja": "WARDROBE MIRROR｜2度目の衣装合わせ（鏡像）",
+      "ko": "WARDROBE MIRROR｜두 번째 의상 피팅(거울상)",
+      "es": "WARDROBE MIRROR | Segundo vestuario (reflejo)"
+    },
+    "SCRIPTS REWRITE｜Writer's Room 剧本重写会议": {
+      "en": "SCRIPTS REWRITE | Writer’s Room",
+      "ja": "SCRIPTS REWRITE｜脚本改稿会議",
+      "ko": "SCRIPTS REWRITE｜대본 재작성 회의",
+      "es": "SCRIPTS REWRITE | Reunión de reescritura"
+    },
+    "NIGHT SHOOT｜Back Lot 夜戏街头": {
+      "en": "NIGHT SHOOT | Back Lot",
+      "ja": "NIGHT SHOOT｜夜の街の撮影",
+      "ko": "NIGHT SHOOT｜밤거리 촬영",
+      "es": "NIGHT SHOOT | Calle nocturna"
+    },
+    "CAR LIGHTS｜Mustang 车灯": {
+      "en": "CAR LIGHTS | Mustang",
+      "ja": "CAR LIGHTS｜Mustangのライト",
+      "ko": "CAR LIGHTS｜Mustang 전조등",
+      "es": "CAR LIGHTS | Faros del Mustang"
+    },
+    "FIVE TAKES｜Five Takes 前五条": {
+      "en": "FIVE TAKES | The First 5 Takes",
+      "ja": "FIVE TAKES｜最初の5テイク",
+      "ko": "FIVE TAKES｜처음 다섯 테이크",
+      "es": "FIVE TAKES | Las cinco primeras tomas"
+    },
+    "TAKE SIX｜The Sixth 第六条（核心场）": {
+      "en": "TAKE SIX | The Sixth Take (Core Scene)",
+      "ja": "TAKE SIX｜テイク6（核心の場面）",
+      "ko": "TAKE SIX｜여섯 번째 테이크(핵심 장면)",
+      "es": "TAKE SIX | Sexta toma (escena central)"
+    },
+    "AFTER TAKE｜Reset 重制间隙": {
+      "en": "AFTER TAKE | Reset",
+      "ja": "AFTER TAKE｜撮り直し準備の合間",
+      "ko": "AFTER TAKE｜재설정 사이",
+      "es": "AFTER TAKE | Pausa de reajuste"
+    },
+    "WRAPPED｜Wrap Seal 杀青封条": {
+      "en": "WRAPPED | Wrap Seal",
+      "ja": "WRAPPED｜撮了の封印",
+      "ko": "WRAPPED｜촬영 종료 봉인",
+      "es": "WRAPPED | Sello de fin de rodaje"
+    },
+    "WRAP PARTY｜Wrap Party 杀青宴": {
+      "en": "WRAP PARTY | Wrap Party",
+      "ja": "WRAP PARTY｜撮了の打ち上げ",
+      "ko": "WRAP PARTY｜촬영 종료 파티",
+      "es": "WRAP PARTY | Fiesta de fin de rodaje"
+    },
+    "BATHROOM ENCOUNTER｜Men's Room 洗手间": {
+      "en": "BATHROOM ENCOUNTER | Men’s Room",
+      "ja": "BATHROOM ENCOUNTER｜化粧室",
+      "ko": "BATHROOM ENCOUNTER｜화장실",
+      "es": "BATHROOM ENCOUNTER | Aseos"
+    },
+    "CAR DOOR｜Valet 代驾": {
+      "en": "CAR DOOR | Valet",
+      "ja": "CAR DOOR｜バレーパーキング",
+      "ko": "CAR DOOR｜발레파킹",
+      "es": "CAR DOOR | Aparcacoches"
+    },
+    "SLEEP｜Alone 独自": {
+      "en": "SLEEP | Alone",
+      "ja": "SLEEP｜1人で",
+      "ko": "SLEEP｜혼자",
+      "es": "SLEEP | Solo"
+    },
+    "CALLBACK｜Set 回到片场": {
+      "en": "CALLBACK | Back on Set",
+      "ja": "CALLBACK｜現場へ戻る",
+      "ko": "CALLBACK｜촬영장 복귀",
+      "es": "CALLBACK | Regreso al rodaje"
+    },
+    "ACCIDENT｜Stunt Scene 动作戏小意外": {
+      "en": "ACCIDENT | Stunt Scene: A Small Mishap",
+      "ja": "ACCIDENT｜アクション撮影の小事故",
+      "ko": "ACCIDENT｜액션 장면의 작은 사고",
+      "es": "ACCIDENT | Pequeño accidente de acción"
+    },
+    "MAKEUP WALL｜Dressing Room Divider 化妆间隔断墙": {
+      "en": "MAKEUP WALL | Dressing Room Divider",
+      "ja": "MAKEUP WALL｜楽屋の仕切り壁",
+      "ko": "MAKEUP WALL｜분장실 칸막이벽",
+      "es": "MAKEUP WALL | Tabique del camerino"
+    },
+    "TRAILER DOOR｜Trailer 他门口的医药包": {
+      "en": "TRAILER DOOR | The Medical Kit at His Door",
+      "ja": "TRAILER DOOR｜彼のドアの医療キット",
+      "ko": "TRAILER DOOR｜그의 문 앞 구급함",
+      "es": "TRAILER DOOR | Botiquín en su puerta"
+    },
+    "CILANTRO｜Catering 香菜梗事件（埋彩蛋9）": {
+      "en": "CILANTRO | Catering: The Cilantro Incident (Easter Egg 9 Planted)",
+      "ja": "CILANTRO｜ケータリングのパクチー事件（伏線9）",
+      "ko": "CILANTRO｜케이터링 고수 사건(이스터 에그 9 설치)",
+      "es": "CILANTRO | El incidente del cilantro (se planta el guiño 9)"
+    },
+    "EMPTY BASKET｜Stage Door empty flower basket 空花篮": {
+      "en": "EMPTY BASKET | Stage Door: Empty Flower Basket",
+      "ja": "EMPTY BASKET｜スタジオ入口の空の花籠",
+      "ko": "EMPTY BASKET｜스튜디오 문 앞 빈 꽃바구니",
+      "es": "EMPTY BASKET | Cesta vacía en la puerta del plató"
+    },
+    "THE WALL AT NIGHT｜Night Knock 夜里两下": {
+      "en": "THE WALL AT NIGHT | 2 Taps at Night",
+      "ja": "THE WALL AT NIGHT｜夜の2度のノック",
+      "ko": "THE WALL AT NIGHT｜밤의 두 번",
+      "es": "THE WALL AT NIGHT | Dos golpes nocturnos"
+    },
+    "SCREENING｜Dailies 看样片": {
+      "en": "SCREENING | Dailies",
+      "ja": "SCREENING｜ラッシュを見る",
+      "ko": "SCREENING｜촬영분 보기",
+      "es": "SCREENING | Visionado diario"
+    },
+    "07/07｜Theater Seats 座位号07/07（埋彩蛋12）": {
+      "en": "07/07 | Theater Seats 07/07 (Easter Egg 12 Planted)",
+      "ja": "07/07｜座席番号07/07（伏線12）",
+      "ko": "07/07｜좌석 번호07/07(이스터 에그12 설치)",
+      "es": "07/07 | Asientos 07/07 (se planta el guiño 12)"
+    },
+    "THE QUESTION｜Confrontation 折角当面对质": {
+      "en": "THE QUESTION | Confrontation over the Folded Corner",
+      "ja": "THE QUESTION｜折り目を問いただす",
+      "ko": "THE QUESTION｜접힌 자국 대면 추궁",
+      "es": "THE QUESTION | Confrontación por el doblez"
+    },
+    "SILENT WEEK｜Cold Week 冷战一周": {
+      "en": "SILENT WEEK | A Week of Cold Silence",
+      "ja": "SILENT WEEK｜冷戦の1週間",
+      "ko": "SILENT WEEK｜냉전 일주일",
+      "es": "SILENT WEEK | Una semana de silencio"
+    },
+    "ROOFTOP 2｜Rooftop Darts Again 天台第二次飞镖": {
+      "en": "ROOFTOP 2 | Rooftop Darts Again",
+      "ja": "ROOFTOP 2｜屋上で2度目のダーツ",
+      "ko": "ROOFTOP 2｜옥상 두 번째 다트",
+      "es": "ROOFTOP 2 | Otra partida de dardos"
+    },
+    "SCAR STORY｜Old Scar 左肩旧伤故事（彩蛋10回收部分）": {
+      "en": "SCAR STORY | The Old Left-Shoulder Injury (Partial Easter Egg 10 Payoff)",
+      "ja": "SCAR STORY｜左肩の古傷の話（伏線10の一部回収）",
+      "ko": "SCAR STORY｜왼쪽 어깨 옛 부상 이야기(이스터 에그10 일부 회수)",
+      "es": "SCAR STORY | La lesión del hombro izquierdo (resolución parcial del guiño 10)"
+    },
+    "GOODNIGHT JULES｜Goodnight 晚安Jules": {
+      "en": "GOODNIGHT JULES | Goodnight",
+      "ja": "GOODNIGHT JULES｜おやすみ、ジュールズ",
+      "ko": "GOODNIGHT JULES｜잘 자 줄스",
+      "es": "GOODNIGHT JULES | Buenas noches, Jules"
+    },
+    "INVITATION｜Text 邀请短信": {
+      "en": "INVITATION | Text",
+      "ja": "INVITATION｜招待のメッセージ",
+      "ko": "INVITATION｜초대 문자",
+      "es": "INVITATION | Mensaje de invitación"
+    },
+    "THE PARTY｜Walt's House 跨年派对": {
+      "en": "THE PARTY | Walt’s House: New Year’s Party",
+      "ja": "THE PARTY｜ウォルト宅の年越しパーティー",
+      "ko": "THE PARTY｜월트 집 새해 파티",
+      "es": "THE PARTY | Fiesta en casa de Walt"
+    },
+    "EMPTY CHAIR｜Balcony Chair 空椅": {
+      "en": "EMPTY CHAIR | Balcony Chair",
+      "ja": "EMPTY CHAIR｜バルコニーの空の椅子",
+      "ko": "EMPTY CHAIR｜발코니 빈 의자",
+      "es": "EMPTY CHAIR | Silla vacía del balcón"
+    },
+    "FIREWORKS｜Countdown 倒计时烟花": {
+      "en": "FIREWORKS | Countdown",
+      "ja": "FIREWORKS｜カウントダウンの花火",
+      "ko": "FIREWORKS｜카운트다운 불꽃놀이",
+      "es": "FIREWORKS | Cuenta atrás y fuegos artificiales"
+    },
+    "THE BET｜New Year Bet 跨年赌约（Ch12收账）": {
+      "en": "THE BET | New Year Wager (Settled in Ch12)",
+      "ja": "THE BET｜年越しの賭け（第12章で決着）",
+      "ko": "THE BET｜새해 내기(12장에서 결산)",
+      "es": "THE BET | Apuesta de Año Nuevo (se salda en Ch12)"
+    },
+    "MOTHER'S DAY｜Mother's Death 母亲忌日": {
+      "en": "MOTHER’S DAY | Anniversary of His Mother’s Death",
+      "ja": "MOTHER'S DAY｜母の命日",
+      "ko": "MOTHER'S DAY｜어머니 기일",
+      "es": "MOTHER'S DAY | Aniversario de la muerte de su madre"
+    },
+    "GOING HOME｜Separate Cars 各自回家": {
+      "en": "GOING HOME | Separate Cars",
+      "ja": "GOING HOME｜別々の車で帰る",
+      "ko": "GOING HOME｜각자의 차로 귀가",
+      "es": "GOING HOME | Cada uno en su coche"
+    },
+    "FIRST CUT｜First Cut Screening 初剪放映": {
+      "en": "FIRST CUT | First Cut Screening",
+      "ja": "FIRST CUT｜初編集の上映",
+      "ko": "FIRST CUT｜초기 편집본 상영",
+      "es": "FIRST CUT | Proyección del primer montaje"
+    },
+    "ON SCREEN｜The Kiss 银幕吻戏": {
+      "en": "ON SCREEN | The Kiss",
+      "ja": "ON SCREEN｜スクリーンのキス",
+      "ko": "ON SCREEN｜화면 속 키스",
+      "es": "ON SCREEN | El beso en pantalla"
+    },
+    "TWO KNOTS IN THE DARK｜Armrest 黑暗扶手两下（核心确认场）": {
+      "en": "TWO KNOTS IN THE DARK | Armrest: 2 Taps (The Central Confirmation Scene)",
+      "ja": "TWO KNOTS IN THE DARK｜肘掛けの2度（核心の確認）",
+      "ko": "TWO KNOTS IN THE DARK｜어둠 속 팔걸이 두 번(핵심 확인)",
+      "es": "TWO KNOTS IN THE DARK | Dos golpes en el reposabrazos (confirmación central)"
+    },
+    "LIGHTS UP｜Post-Screening 灯亮之后": {
+      "en": "LIGHTS UP | Post-Screening",
+      "ja": "LIGHTS UP｜灯がついた後",
+      "ko": "LIGHTS UP｜불이 켜진 뒤",
+      "es": "LIGHTS UP | Tras encenderse las luces"
+    },
+    "FLOWERS REVEAL｜Empty Basket Truth 空花篮真相（彩蛋5回收）": {
+      "en": "FLOWERS REVEAL | The Empty Basket’s Truth (Easter Egg 5 Payoff)",
+      "ja": "FLOWERS REVEAL｜空の花籠の真相（伏線5回収）",
+      "ko": "FLOWERS REVEAL｜빈 꽃바구니 진실(이스터 에그5 회수)",
+      "es": "FLOWERS REVEAL | La verdad de la cesta vacía (guiño 5 resuelto)"
+    },
+    "CILANTRO REVEAL｜Cilantro Truth 香菜真相（彩蛋9回收）": {
+      "en": "CILANTRO REVEAL | The Cilantro Truth (Easter Egg 9 Payoff)",
+      "ja": "CILANTRO REVEAL｜パクチーの真相（伏線9回収）",
+      "ko": "CILANTRO REVEAL｜고수의 진실(이스터 에그9 회수)",
+      "es": "CILANTRO REVEAL | La verdad del cilantro (guiño 9 resuelto)"
+    },
+    "FIREWORKS ROOFTOP｜After Party Rooftop after party天台隔空两下": {
+      "en": "FIREWORKS ROOFTOP | After-Party Rooftop: 2 Taps Across the Distance",
+      "ja": "FIREWORKS ROOFTOP｜打ち上げ後の屋上、遠くの2度",
+      "ko": "FIREWORKS ROOFTOP｜뒤풀이 옥상에서 멀리 두 번",
+      "es": "FIREWORKS ROOFTOP | Dos golpes a distancia en la azotea de la fiesta"
+    },
+    "PRESS LINE｜Press Junket 媒体群访": {
+      "en": "PRESS LINE | Press Junket",
+      "ja": "PRESS LINE｜合同取材",
+      "ko": "PRESS LINE｜공동 인터뷰",
+      "es": "PRESS LINE | Rueda de entrevistas"
+    },
+    "ESCALATION｜The Question 升级逼问": {
+      "en": "ESCALATION | The Question",
+      "ja": "ESCALATION｜強まる追及",
+      "ko": "ESCALATION｜강해지는 추궁",
+      "es": "ESCALATION | La pregunta insistente"
+    },
+    "AFTERMATH｜Backstage 后台": {
+      "en": "AFTERMATH | Backstage",
+      "ja": "AFTERMATH｜舞台裏",
+      "ko": "AFTERMATH｜무대 뒤",
+      "es": "AFTERMATH | Entre bastidores"
+    },
+    "RED PEN｜Red Pen Loan 红笔借出（彩蛋6深化）": {
+      "en": "RED PEN | Red Pen Loan (Easter Egg 6 Deepened)",
+      "ja": "RED PEN｜赤い万年筆を貸す（伏線6を深める）",
+      "ko": "RED PEN｜빨간 펜 빌려주기(이스터 에그6 심화)",
+      "es": "RED PEN | Préstamo de la pluma roja (se profundiza el guiño 6)"
+    },
+    "HEADLINES｜Social Storm 社交媒体风暴": {
+      "en": "HEADLINES | Social Storm",
+      "ja": "HEADLINES｜SNSの嵐",
+      "ko": "HEADLINES｜소셜 미디어 폭풍",
+      "es": "HEADLINES | Tormenta en redes"
+    },
+    "PARKING LOT 2｜Paparazzi 狗仔车库围堵": {
+      "en": "PARKING LOT 2 | Paparazzi Blockade",
+      "ja": "PARKING LOT 2｜車庫を囲むパパラッチ",
+      "ko": "PARKING LOT 2｜차고의 파파라치 포위",
+      "es": "PARKING LOT 2 | Cerco de paparazzi"
+    },
+    "STEERING WHEEL｜Two Knocks Driving 方向盘两下": {
+      "en": "STEERING WHEEL | 2 Knocks While Driving",
+      "ja": "STEERING WHEEL｜運転中の2度",
+      "ko": "STEERING WHEEL｜운전대 두 번",
+      "es": "STEERING WHEEL | Dos golpes en el volante"
+    },
+    "RED CARPET ARRIVAL｜Arrival 红毯入场": {
+      "en": "RED CARPET ARRIVAL | Arrival",
+      "ja": "RED CARPET ARRIVAL｜レッドカーペット入場",
+      "ko": "RED CARPET ARRIVAL｜레드카펫 입장",
+      "es": "RED CARPET ARRIVAL | Llegada a la alfombra roja"
+    },
+    "SEAT 07/07｜Premiere Seats 首映礼座位07/07（彩蛋12回收）": {
+      "en": "SEAT 07/07 | Premiere Seats (Easter Egg 12 Payoff)",
+      "ja": "SEAT 07/07｜プレミアの座席07/07（伏線12回収）",
+      "ko": "SEAT 07/07｜프리미어 좌석07/07(이스터 에그12 회수)",
+      "es": "SEAT 07/07 | Asientos del estreno (guiño 12 resuelto)"
+    },
+    "TWELVE MINUTES｜Watch Sync 表准了（彩蛋4回收）": {
+      "en": "TWELVE MINUTES | Watch Synchronization (Easter Egg 4 Payoff)",
+      "ja": "TWELVE MINUTES｜時計が合う（伏線4回収）",
+      "ko": "TWELVE MINUTES｜시계가 맞다(이스터 에그4 회수)",
+      "es": "TWELVE MINUTES | Sincronizar relojes (guiño 4 resuelto)"
+    },
+    "TWO KNOTS ACHIEVEMENT｜Two Knocks Achievement 两下暗号成就（彩蛋2回收）": {
+      "en": "TWO KNOTS ACHIEVEMENT | 2 Knocks Achievement (Easter Egg 2 Payoff)",
+      "ja": "TWO KNOTS ACHIEVEMENT｜2度の合図の達成（伏線2回収）",
+      "ko": "TWO KNOTS ACHIEVEMENT｜두 번 암호 업적(이스터 에그2 회수)",
+      "es": "TWO KNOTS ACHIEVEMENT | Logro de dos golpes (guiño 2 resuelto)"
+    },
+    "TAKE SIX ON SCREEN｜Take Six on Screen 银幕上的第六条": {
+      "en": "TAKE SIX ON SCREEN | The Sixth Take on Screen",
+      "ja": "TAKE SIX ON SCREEN｜スクリーンのテイク6",
+      "ko": "TAKE SIX ON SCREEN｜화면 속 여섯 번째 테이크",
+      "es": "TAKE SIX ON SCREEN | La sexta toma en pantalla"
+    },
+    "INTERMISSION｜Intermission 中场休息": {
+      "en": "INTERMISSION | Intermission",
+      "ja": "INTERMISSION｜休憩",
+      "ko": "INTERMISSION｜중간 휴식",
+      "es": "INTERMISSION | Intermedio"
+    },
+    "BEHIND THE EAR｜Take Seven 耳侧的手": {
+      "en": "BEHIND THE EAR | Take Seven: The Hand by His Ear",
+      "ja": "BEHIND THE EAR｜テイク7、耳元の手",
+      "ko": "BEHIND THE EAR｜테이크 세븐, 귀 옆의 손",
+      "es": "BEHIND THE EAR | Toma siete: La mano junto a la oreja"
+    },
+    "SEVENTEEN TAPS｜Seventeen 十七下（暗号变奏）": {
+      "en": "SEVENTEEN TAPS | Seventeen (A Variation on the Signal)",
+      "ja": "SEVENTEEN TAPS｜17度（合図の変奏）",
+      "ko": "SEVENTEEN TAPS｜열일곱 번(암호 변주)",
+      "es": "SEVENTEEN TAPS | Diecisiete (variación de la señal)"
+    },
+    "ULTIMATUM｜Backstage 后台最后通牒": {
+      "en": "ULTIMATUM | Backstage",
+      "ja": "ULTIMATUM｜舞台裏の最後通告",
+      "ko": "ULTIMATUM｜무대 뒤 최후통첩",
+      "es": "ULTIMATUM | Ultimátum entre bastidores"
+    },
+    "THE QUESTION｜Stage Answer 全场等答案": {
+      "en": "THE QUESTION | Stage Answer: Everyone Waits",
+      "ja": "THE QUESTION｜壇上で全員が答えを待つ",
+      "ko": "THE QUESTION｜무대 답변, 모두가 기다리다",
+      "es": "THE QUESTION | Todos esperan la respuesta"
+    },
+    "THIRTY DAYS｜到期日": {
+      "en": "THIRTY DAYS | The Deadline",
+      "ja": "THIRTY DAYS｜期限の日",
+      "ko": "THIRTY DAYS｜만기일",
+      "es": "THIRTY DAYS | Fecha límite"
+    },
+    "THE LIGHT UNDER THE DOOR｜门缝的光（全季唯一一次关门）": {
+      "en": "THE LIGHT UNDER THE DOOR | The Season’s Only Door Closing",
+      "ja": "THE LIGHT UNDER THE DOOR｜ドアの隙間の光（全シーズン唯一の閉扉）",
+      "ko": "THE LIGHT UNDER THE DOOR｜문틈의 빛(시즌 유일한 문 닫기)",
+      "es": "THE LIGHT UNDER THE DOOR | Luz bajo la puerta (el único cierre de puerta de la temporada)"
+    },
+    "DOUBLE SINK｜Two Cups 洗手台双杯": {
+      "en": "DOUBLE SINK | Two Cups",
+      "ja": "DOUBLE SINK｜洗面台の2つのコップ",
+      "ko": "DOUBLE SINK｜세면대 컵 두 개",
+      "es": "DOUBLE SINK | Dos vasos en el lavabo"
+    },
+    "THE SLATE｜Take Seven 纸条7-04（彩蛋3+7回收）": {
+      "en": "THE SLATE | Take Seven: Note 7-04 (Easter Eggs 3 + 7 Payoff)",
+      "ja": "THE SLATE｜テイク7、メモ7-04（伏線3＋7回収）",
+      "ko": "THE SLATE｜테이크 세븐, 쪽지7-04(이스터 에그3+7 회수)",
+      "es": "THE SLATE | Toma siete, nota 7-04 (guiños 3 + 7 resueltos)"
+    },
+    "COAT HOOK｜Key Hook 玄关钥匙": {
+      "en": "COAT HOOK | Key Hook",
+      "ja": "COAT HOOK｜玄関の鍵",
+      "ko": "COAT HOOK｜현관 열쇠",
+      "es": "COAT HOOK | Llave del recibidor"
+    },
+    "THREE-WAY PULL｜Three-Way 三方拉扯": {
+      "en": "THREE-WAY PULL | Three-Way",
+      "ja": "THREE-WAY PULL｜三者の引き合い",
+      "ko": "THREE-WAY PULL｜세 갈래의 당김",
+      "es": "THREE-WAY PULL | Tirones en tres direcciones"
+    },
+    "THE SECOND CHOICE｜Public or Not 公开与否": {
+      "en": "THE SECOND CHOICE | Public or Not",
+      "ja": "THE SECOND CHOICE｜公開するかどうか",
+      "ko": "THE SECOND CHOICE｜공개 여부",
+      "es": "THE SECOND CHOICE | Hacerlo público o no"
+    },
+    "THE DARK ROOM｜Darkest Night 至暗": {
+      "en": "THE DARK ROOM | Darkest Night",
+      "ja": "THE DARK ROOM｜最も暗い夜",
+      "ko": "THE DARK ROOM｜가장 어두운 밤",
+      "es": "THE DARK ROOM | La noche más oscura"
+    },
+    "HOSPITAL CALL｜Miles's Sister Miles妹妹病危电话（转折点）": {
+      "en": "HOSPITAL CALL | Miles’s Sister Critically Ill (Turning Point)",
+      "ja": "HOSPITAL CALL｜マイルズの妹の危篤の電話（転機）",
+      "ko": "HOSPITAL CALL｜마일스 여동생 위독 전화(전환점)",
+      "es": "HOSPITAL CALL | La hermana de Miles está crítica (giro)"
+    },
+    "LAX｜Who Steps Back 机场谁让一步": {
+      "en": "LAX | Who Steps Back at the Airport",
+      "ja": "LAX｜空港でどちらが一歩引くか",
+      "ko": "LAX｜공항에서 누가 물러설까",
+      "es": "LAX | Quién cede en el aeropuerto"
+    },
+    "ANNIVERSARY PREMIERE｜一年后首映礼": {
+      "en": "ANNIVERSARY PREMIERE | A Premiere 1 Year Later",
+      "ja": "ANNIVERSARY PREMIERE｜1年後のプレミア",
+      "ko": "ANNIVERSARY PREMIERE｜1년 뒤 프리미어",
+      "es": "ANNIVERSARY PREMIERE | Estreno un año después"
+    },
+    "THREE KEYS｜三把钥匙": {
+      "en": "THREE KEYS | Three Keys",
+      "ja": "THREE KEYS｜3つの鍵",
+      "ko": "THREE KEYS｜열쇠 세 개",
+      "es": "THREE KEYS | Tres llaves"
+    },
+    "THE POST｜Instagram官宣": {
+      "en": "THE POST | Instagram Announcement",
+      "ja": "THE POST｜Instagramでの公表",
+      "ko": "THE POST｜Instagram 공식 발표",
+      "es": "THE POST | Anuncio en Instagram"
+    },
+    "12TH FLOOR｜Penthouse Window 十二楼的窗": {
+      "en": "12TH FLOOR | Penthouse Window",
+      "ja": "12TH FLOOR｜12階の窓",
+      "ko": "12TH FLOOR｜12층 창문",
+      "es": "12TH FLOOR | Ventana del piso doce"
+    },
+    "THE FORK｜三结局分叉点": {
+      "en": "THE FORK | The 3-Endings Branch Point",
+      "ja": "THE FORK｜3つの結末の分岐",
+      "ko": "THE FORK｜세 결말 분기점",
+      "es": "THE FORK | Bifurcación de tres finales"
+    },
+    "ENDING A · SIDE BY SIDE 同框登顶": {
+      "en": "ENDING A · SIDE BY SIDE",
+      "ja": "ENDING A · 並んで頂点へ",
+      "ko": "ENDING A · 나란히 정상으로",
+      "es": "ENDING A · Codo con codo"
+    },
+    "ENDING B · BEHIND THE LENS 隐于幕后": {
+      "en": "ENDING B · BEHIND THE LENS",
+      "ja": "ENDING B · レンズの向こう",
+      "ko": "ENDING B · 렌즈 뒤에서",
+      "es": "ENDING B · Tras el objetivo"
+    },
+    "ENDING C · TEN YEARS 各自封神": {
+      "en": "ENDING C · TEN YEARS",
+      "ja": "ENDING C · 十年後",
+      "ko": "ENDING C · 십 년 후",
+      "es": "ENDING C · Diez años después"
+    },
+    "HIDDEN ENDING · TWO SUNS 隐藏结局：双日": {
+      "en": "HIDDEN ENDING · TWO SUNS",
+      "ja": "HIDDEN ENDING · 二つの太陽",
+      "ko": "HIDDEN ENDING · 두 개의 태양",
+      "es": "HIDDEN ENDING · Dos soles"
+    },
+    "HIDDEN ENDING · TWO SUNS REVISED 隐藏：双日·改": {
+      "en": "HIDDEN ENDING · TWO SUNS REVISED",
+      "ja": "HIDDEN ENDING · 二つの太陽・改",
+      "ko": "HIDDEN ENDING · 두 개의 태양: 개정",
+      "es": "HIDDEN ENDING · Dos soles: revisión"
+    },
+    "CREDITS｜片尾：所有两下": {
+      "en": "CREDITS | Every Pair of Taps",
+      "ja": "CREDITS｜エンドロール、すべての2度",
+      "ko": "CREDITS｜엔딩 크레디트, 모든 두 번",
+      "es": "CREDITS | Todos los pares de golpes"
+    }
+  },
+  "endings": {
+    "en": {
+      "A": {
+        "t": {
+          "zh": "Side by Side",
+          "en": "Side by Side",
+          "ja": "Side by Side",
+          "ko": "나란히 정상으로",
+          "es": "Side by Side"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "Behind the Lens",
+          "en": "Behind the Lens",
+          "ja": "Behind the Lens",
+          "ko": "렌즈 뒤에서",
+          "es": "Behind the Lens"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "Ten Years",
+          "en": "Ten Years",
+          "ja": "Ten Years",
+          "ko": "십 년 후",
+          "es": "Ten Years"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "Two Suns",
+          "en": "Two Suns",
+          "ja": "Two Suns",
+          "ko": "두 개의 태양",
+          "es": "Two Suns"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "Two Suns Revised",
+          "en": "Two Suns Revised",
+          "ja": "Two Suns Revised",
+          "ko": "두 개의 태양: 개정",
+          "es": "Two Suns Revised"
+        }
+      }
+    },
+    "ja": {
+      "A": {
+        "t": {
+          "zh": "並んで頂点へ",
+          "en": "並んで頂点へ",
+          "ja": "並んで頂点へ",
+          "ko": "나란히 정상으로",
+          "es": "並んで頂点へ"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "レンズの向こう",
+          "en": "レンズの向こう",
+          "ja": "レンズの向こう",
+          "ko": "렌즈 뒤에서",
+          "es": "レンズの向こう"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "十年後",
+          "en": "十年後",
+          "ja": "十年後",
+          "ko": "십 년 후",
+          "es": "十年後"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "二つの太陽",
+          "en": "二つの太陽",
+          "ja": "二つの太陽",
+          "ko": "두 개의 태양",
+          "es": "二つの太陽"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "二つの太陽・改",
+          "en": "二つの太陽・改",
+          "ja": "二つの太陽・改",
+          "ko": "두 개의 태양: 개정",
+          "es": "二つの太陽・改"
+        }
+      }
+    },
+    "ko": {
+      "A": {
+        "t": {
+          "zh": "나란히 정상으로",
+          "en": "나란히 정상으로",
+          "ja": "나란히 정상으로",
+          "ko": "나란히 정상으로",
+          "es": "나란히 정상으로"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "렌즈 뒤에서",
+          "en": "렌즈 뒤에서",
+          "ja": "렌즈 뒤에서",
+          "ko": "렌즈 뒤에서",
+          "es": "렌즈 뒤에서"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "십 년 후",
+          "en": "십 년 후",
+          "ja": "십 년 후",
+          "ko": "십 년 후",
+          "es": "십 년 후"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "두 개의 태양",
+          "en": "두 개의 태양",
+          "ja": "두 개의 태양",
+          "ko": "두 개의 태양",
+          "es": "두 개의 태양"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "두 개의 태양: 개정",
+          "en": "두 개의 태양: 개정",
+          "ja": "두 개의 태양: 개정",
+          "ko": "두 개의 태양: 개정",
+          "es": "두 개의 태양: 개정"
+        }
+      }
+    },
+    "es": {
+      "A": {
+        "t": {
+          "zh": "Codo con codo",
+          "en": "Codo con codo",
+          "ja": "Codo con codo",
+          "ko": "나란히 정상으로",
+          "es": "Codo con codo"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "Tras el objetivo",
+          "en": "Tras el objetivo",
+          "ja": "Tras el objetivo",
+          "ko": "렌즈 뒤에서",
+          "es": "Tras el objetivo"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "Diez años después",
+          "en": "Diez años después",
+          "ja": "Diez años después",
+          "ko": "십 년 후",
+          "es": "Diez años después"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "Dos soles",
+          "en": "Dos soles",
+          "ja": "Dos soles",
+          "ko": "두 개의 태양",
+          "es": "Dos soles"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "Dos soles: revisión",
+          "en": "Dos soles: revisión",
+          "ja": "Dos soles: revisión",
+          "ko": "두 개의 태양: 개정",
+          "es": "Dos soles: revisión"
+        }
+      }
+    },
+    "zh": {
+      "A": {
+        "t": {
+          "zh": "同框登頂",
+          "en": "Side by Side",
+          "ja": "並んで頂點へ",
+          "ko": "나란히 정상으로",
+          "es": "Codo con codo"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "隱於幕後",
+          "en": "Behind the Lens",
+          "ja": "レンズの向こう",
+          "ko": "렌즈 뒤에서",
+          "es": "Tras el objetivo"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "各自封神",
+          "en": "Ten Years",
+          "ja": "十年後",
+          "ko": "십 년 후",
+          "es": "Diez años después"
+        }
+      },
+      "HS": {
+        "t": {
+          "zh": "雙日",
+          "en": "Two Suns",
+          "ja": "二つの太陽",
+          "ko": "두 개의 태양",
+          "es": "Dos soles"
+        }
+      },
+      "HR": {
+        "t": {
+          "zh": "雙日・改",
+          "en": "Two Suns Revised",
+          "ja": "二つの太陽・改",
+          "ko": "두 개의 태양: 개정",
+          "es": "Dos soles: revisión"
+        }
+      }
+    }
+  },
+  "runtime_prefixes": []
+}

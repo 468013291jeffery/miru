@@ -2202,7 +2202,10 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
   function chap(th) { try { const w = wd(th.wid); return w && w.pack && w.pack.chapters && w.pack.chapters[(+th.pk.ch || 1) - 1]; } catch (_) { return null; } }
   function goals(th) {
     const c = th && th.pk && chap(th); if (!c) return [];
-    const raw = (c.done163Locales && c.done163Locales[CL() === "zh" ? "zh" : "en"]) || c.done163 || c.done || [];
+    const localeWorld = wd(th.wid);
+    const fullLocale = localeWorld && typeof OFF94 !== "undefined" && OFF94.assets[localeWorld.community]?.seven_l10n?.schema === 1;
+    const goalLocale = fullLocale ? CL() : (CL() === "zh" ? "zh" : "en");
+    const raw = (c.done163Locales && c.done163Locales[goalLocale]) || c.done163 || c.done || [];
     return (Array.isArray(raw) ? raw : []).map(d => (typeof d === "string" ? parseDone(d) : d && d.type ? { type: String(d.type).toLowerCase(), val: d.val || d.value || "", name: d.name || "", push: d.push || "" } : null)).filter(d => d && d.val).slice(0, 3);
   }
   function st(th) {
@@ -2455,7 +2458,9 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
     } catch (e) { console.warn("[leads165]", e); }
   }
   /* 2026-11-21 性能：同 app126 —— 不等整页 load（会被连不上的谷歌内嵌页拖 40 秒），脚本跑完 2.5 秒后就开始，只跑一次。 */
-  let started = false; const start = () => { if (started) return; started = true; setTimeout(run, 2500); };
+  /* 2026-12-05 电脑上网速慢时整站卡、专业版打不开：这里一打开页面 2.5 秒就去逐个下载三十多部官方剧的完整剧本包（几 MB），和页面抢网络。
+     人物卡登记不急 ⇒ 改成 60 秒后再跑；那时专业版开着就再往后推。 */
+  let started = false; const later = () => { if (document.getElementById("prox")) { setTimeout(later, 30000); return; } run(); }; const start = () => { if (started) return; started = true; setTimeout(later, 60000); };
   if (document.readyState !== "loading") start(); else { document.addEventListener("DOMContentLoaded", start); window.addEventListener("load", start); }
 })();
 
@@ -4881,7 +4886,7 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
       const cb = el.querySelector("#og190"), y = el.querySelector("#ogY190");
       cb.onchange = () => { y.disabled = !cb.checked; y.style.opacity = cb.checked ? "1" : ".5"; };
       const tf = el.querySelector("#ogF190");
-      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (zh() ? "zh" : "en"); tf.style.display = "flex"; };
+      el.querySelector("#ogT190").onclick = e => { e.preventDefault(); e.stopPropagation(); tf.querySelector("iframe").src = "/creator-terms.html#" + (function () { try { const l = String(CL() || ""); return ["en", "zh", "ja", "ko", "es"].indexOf(l) >= 0 ? l : "en"; } catch (_) { return zh() ? "zh" : "en"; } })();   /* 协议五种语言，按当前界面语言打开 */ tf.style.display = "flex"; };
       el.querySelector("#ogX190").onclick = () => { tf.style.display = "none"; };
       el.querySelector("#ogN190").onclick = () => { el.remove(); resolve(false); };
       y.onclick = () => { if (!cb.checked) return; el.remove(); resolve(true); };
@@ -5893,8 +5898,21 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
    现在打开作品时按完整定义登记。 */
 (function () {
   "use strict";
+  /* pro282：作为专业版后台连接页打开时（/?bridge282=1，看不见），不画界面、不放视频和音乐、不做预加载，只提供钻石 / AI / 发布接口 */
+  if (/[?&]bridge282=1/.test(location.search)) { try { const st = document.createElement("style"); st.textContent = "body>*{display:none!important}"; document.head.appendChild(st); const mk = () => { if (!document.getElementById("prox")) { const d = document.createElement("div"); d.id = "prox"; d.style.display = "none"; document.body.appendChild(d); } }; /* perf292 实测（老板电脑）：专业版页面打开 3 秒后心跳就停了 —— 正是这个后台页在同一个标签里把整个主站跑起来的时候（首页、80 多部剧的素材、视频、广告，内存 226MB）。
+       ⇒ 后台页不再启动主站界面：不画首页 / 引导页（startApp、renderOB 变成空函数），只留下数据、钻石、AI、发布这些接口。 */
+    try { startApp = function () {}; } catch (_) {} try { renderOB = function () {}; } catch (_) {} try { renderMain = function () {}; } catch (_) {} try { renderTab = function () {}; } catch (_) {}
+    if (document.body) mk(); else addEventListener("DOMContentLoaded", mk); setInterval(() => { mk(); document.querySelectorAll("audio,video").forEach(m => { try { m.muted = true; m.pause(); } catch (_) {} }); }, 1000); } catch (_) {} }
   window.openStudioPro = function () {
     if (document.getElementById("prox")) return; (window.__bc||function(){})("orig:start");
+    /* pro282：电脑网页版直接在当前标签页打开专业版（嵌在主站里会卡死）；专业版自己在后台连主站。想恢复嵌入：localStorage.miru_pro_embed="1" */
+    try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) {
+      /* 2026-12-06 老板：点专业版后原页面停住一两秒没反应，用户不知道在加载 ⇒ 点下去立刻盖一层「正在打开专业版」的加载页，等它画出来再存档、跳转 */
+      try { if (!document.getElementById("pro294")) { const zh = typeof CL !== "function" || CL() === "zh"; const L = document.createElement("div"); L.id = "pro294"; L.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:radial-gradient(800px 500px at 50% 30%,rgba(122,99,201,.25),transparent 70%),#0e0b14;color:#F6F0F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:15px/1.6 system-ui,sans-serif"; L.innerHTML = '<style>@keyframes pro294s{to{transform:rotate(360deg)}}@keyframes pro294b{0%{width:8%}60%{width:72%}100%{width:92%}}</style><div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#e8b98a;animation:pro294s .8s linear infinite"></div><b style="font-size:19px;letter-spacing:.04em">MIRU Studio Pro</b><span style="opacity:.65">' + (zh ? "正在打开专业版编辑器，第一次打开大约需要几秒…" : "Opening Studio Pro — this takes a few seconds the first time…") + '</span><div style="width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;background:linear-gradient(90deg,#e8b98a,#e87ea1);animation:pro294b 4s ease-out forwards"></i></div>'; document.body.appendChild(L); addEventListener("pageshow", () => { const x = document.getElementById("pro294"); if (x) x.remove(); }, { once: true }); /* 从专业版按「返回」回来时浏览器可能直接恢复旧页面，把加载层拿掉 */ } } catch (_) {}
+      const go = () => { (window.__bc||function(){})("nav:save"); /* p295：要离开主站了，老剧整包（content36_packs.js 约 5.8MB）不再需要；先放一个空表，离开前的存档 / 收尾代码碰到老剧的 pack 也不会再发同步请求去下这 5.8MB（网速慢时会把整页卡住十几秒） */ try { if (!window.PACK36_FULL) window.PACK36_FULL = {}; } catch (_) {} try { save(); } catch (_) {} try { if (window.SAVE && SAVE.flush) SAVE.flush(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
+      requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 30)));
+      return;
+    } } catch (_) {}
     /* 2026-12-04 电脑网页版：专业版改在新标签页打开（老板的电脑上嵌在主站里打开会整页卡死，单独打开正常）。新标签页是点击时就先开好的（见 app172 pro268） */
     try { const w = window.__proWin; window.__proWin = null; if (w && !w.closed) { w.location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; try { w.focus(); } catch (_) {} try { toast(CL() === "zh" ? "专业版已在新标签页打开" : "Studio Pro opened in a new tab"); } catch (_) {} return; } } catch (_) {}
     const d = document.createElement("div"); d.id = "prox";
@@ -6013,7 +6031,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
     const likes = '<small class="cz-m">♥ ' + (w.likes || 0) + ' · ▶ ' + (w.plays || 0) + '</small>';
     if (f === "film") return '<button class="cz-c cz-film" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><i class="cz-play">▶</i><em class="cz-tag">🎬</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
     if (f === "illus") return '<button class="cz-c cz-illus" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><em class="cz-tag">🖼</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
-    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
+    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
   }
   function chips() { return '<div class="cz-chips">' + Object.entries(F).map(([k, v]) => '<button data-czf="' + k + '" class="' + (k === cur ? "on" : "") + '">' + T(v[0], v[1]) + '</button>').join("") + '</div>'; }
   async function fill(box) {
@@ -6081,7 +6099,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
   function poster(w) { return '<button class="cr8-pos" data-cwork="' + esc(w.id) + '"><div class="cr8-pimg"' + bg(w) + '></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + '</small></button>'; }
   function tile(w) {
     const f = fmt(w), tag = { film: "🎬", illus: "🖼", lite: "📖" }[f];
-    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
+    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
     return '<button class="cr8-tile cr8-' + f + '" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + bg(w) + '><em>' + tag + '</em></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
   }
   let cf = "all";

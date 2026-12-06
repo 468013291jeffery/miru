@@ -32,7 +32,12 @@
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
-  let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  /* 2026-12-06 老板：拍贴机打开后示例图要等好久才出来 ⇒ 示例图包（booth.json）全站共用一份请求，并且打开 App 十来秒后空闲时就先下好；
+     图出来之前格子里放一层流动的占位光，不再是一块空白。 */
+  /* 2026-12-06 bt300：网络慢时第一次没取到（或服务器回了错误），以前这份「空结果」被一直缓存，示例图永远出不来 ⇒ 没取到就清掉，下次重取 */
+  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).then(j => { if (!j) window.__boothPicsP = null; return j; }).catch(() => { window.__boothPicsP = null; return null; }));
+  try { setTimeout(() => { const go = () => { try { pics(); } catch (_) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 }); else go(); }, 12000); } catch (_) {}
+  try { const st = document.createElement("style"); st.textContent = "@keyframes b7shim{0%{background-position:-200% 0}100%{background-position:200% 0}}#s-booth .b7grid i:not([style*=background-image]),#s-booth .btprev .b7sk{background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 70%)!important;background-size:200% 100%!important;animation:b7shim 1.2s linear infinite}"; document.head.appendChild(st); } catch (_) {}
   const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
   let G = null, Q = "";
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
@@ -63,7 +68,7 @@
       '<section class="b7s"><h3>' + T(TX.fr) + '</h3><p class="b7sub">' + T(TX.frS) + '</p><div class="btgrid b7fr">' +
       BFR.map((f, i) => '<button data-btf="' + i + '"><div class="btprev" id="btp' + i + '"><span class="b7sk"></span></div><b>' + esc2(f.n) + "</b></button>").join("") + "</div></section></div>");
     show("s-booth");
-    const P = await pics(); if (my !== seq) return;
+    let P = await pics(); for (let k = 0; !P && k < 4 && my === seq; k++) { await new Promise(z => setTimeout(z, 1500 * (k + 1))); P = await pics(); } if (my !== seq) return; /* bt300：取不到就隔一会儿再取，最多 4 次 */
     const S4 = P ? [1, 2, 3, 4].map(i => P[set() + "_" + i]) : null;
     const g = document.getElementById("b7g");
     if (g && S4) g.querySelectorAll("i").forEach((el, i) => { el.style.backgroundImage = "url(" + S4[i] + ")"; });

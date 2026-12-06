@@ -1,0 +1,257 @@
+{
+  "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cover.jpg",
+  "char_你": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/player.jpg",
+  "char_Adrian": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/adrian_vale.jpg",
+  "char_Julian": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/julian_cross.jpg",
+  "char_Dante": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/dante_moretti.jpg",
+  "char_Noah": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/noah_bennett.jpg",
+  "opening_video": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+  "vid_open": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+  "home_video": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/trailer/Heiress_10s_EN.mp4",
+  "bg_c01s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s01.jpg",
+  "heiress_sfx_paper": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_paper.wav",
+  "heiress_bgm_ledger": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_ledger.mp3",
+  "bg_c01s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s02.jpg",
+  "bg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c01s03.jpg",
+  "heiress_fx_recorder": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_recorder.png",
+  "heiress_sfx_recorder": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_recorder.wav",
+  "bg_c02s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s01.jpg",
+  "bg_c02s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s02.jpg",
+  "bg_c02s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c02s03.jpg",
+  "heiress_fx_ink": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_ink.png",
+  "bg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s01.jpg",
+  "heiress_bgm_cityglass": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_cityglass.mp3",
+  "bg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s02.jpg",
+  "heiress_sfx_coin": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_coin.wav",
+  "bg_c03s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c03s03.jpg",
+  "bg_c04s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s01.jpg",
+  "bg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s02.jpg",
+  "bg_c04s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c04s03.jpg",
+  "heiress_fx_pendant": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_pendant.png",
+  "bg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s01.jpg",
+  "heiress_bgm_gala": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/bgm/heiress_bgm_gala.mp3",
+  "bg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s02.jpg",
+  "cg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c05s02.jpg",
+  "heiress_fx_motes": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_motes.png",
+  "heiress_sfx_heel": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_heel.wav",
+  "bg_c05s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c05s03.jpg",
+  "bg_c06s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s01.jpg",
+  "heiress_fx_rain": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/fx/heiress_fx_rain.png",
+  "heiress_sfx_rain": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_rain.wav",
+  "bg_c06s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s02.jpg",
+  "bg_c06s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c06s03.jpg",
+  "bg_c07s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s01.jpg",
+  "bg_c07s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s02.jpg",
+  "bg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c07s03.jpg",
+  "bg_c08s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s01.jpg",
+  "bg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s02.jpg",
+  "cg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c08s02.jpg",
+  "heiress_sfx_seal": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/sfx/heiress_sfx_seal.wav",
+  "bg_c08s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c08s03.jpg",
+  "bg_c09s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s01.jpg",
+  "bg_c09s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s02.jpg",
+  "bg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c09s03.jpg",
+  "bg_c10s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s01.jpg",
+  "bg_c10s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s02.jpg",
+  "bg_c10s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c10s03.jpg",
+  "bg_c11s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s01.jpg",
+  "bg_c11s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s02.jpg",
+  "bg_c11s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c11s03.jpg",
+  "bg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s01.jpg",
+  "cg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c12s01.jpg",
+  "bg_c12s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s02.jpg",
+  "bg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c12s03.jpg",
+  "bg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s01.jpg",
+  "cg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c13s01.jpg",
+  "bg_c13s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s02.jpg",
+  "bg_c13s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c13s03.jpg",
+  "bg_c14s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s01.jpg",
+  "bg_c14s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s02.jpg",
+  "bg_c14s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c14s03.jpg",
+  "bg_c15s01": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s01.jpg",
+  "bg_c15s02": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s02.jpg",
+  "bg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/bg/bg_c15s03.jpg",
+  "cg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/cg/bg_c15s03.jpg",
+  "leads": [
+    "Adrian",
+    "Julian",
+    "Dante",
+    "Noah"
+  ],
+  "rv33": {
+    "slug": "the-billion-dollar-heiress",
+    "schema": 1
+  },
+  "char_Victoria": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/victoria.jpg",
+  "char_Robert": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/robert.jpg",
+  "char_Eleanor": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/eleanor.jpg",
+  "char_Maya": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/maya.jpg",
+  "char_Morgan": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/art/portraits/morgan_vale.jpg",
+  "scene_present": {
+    "bg_c01s01": [
+      "Adrian"
+    ],
+    "bg_c01s02": [
+      "Adrian",
+      "Julian",
+      "Victoria"
+    ],
+    "bg_c01s03": [
+      "Adrian",
+      "Dante"
+    ],
+    "bg_c02s01": [
+      "Adrian",
+      "Robert"
+    ],
+    "bg_c02s02": [
+      "Eleanor"
+    ],
+    "bg_c02s03": [
+      "Robert",
+      "Eleanor"
+    ],
+    "bg_c03s01": [
+      "Julian"
+    ],
+    "bg_c03s02": [
+      "Julian",
+      "Robert"
+    ],
+    "bg_c03s03": [
+      "Julian"
+    ],
+    "bg_c04s01": [
+      "Noah",
+      "Maya"
+    ],
+    "bg_c04s02": [
+      "Noah"
+    ],
+    "bg_c04s03": [
+      "Noah",
+      "Maya"
+    ],
+    "bg_c05s01": [
+      "Eleanor"
+    ],
+    "bg_c05s02": [
+      "Adrian",
+      "Julian",
+      "Noah"
+    ],
+    "bg_c05s03": [
+      "Dante",
+      "Maya"
+    ],
+    "bg_c06s01": [
+      "Dante"
+    ],
+    "bg_c06s02": [
+      "Dante",
+      "Maya"
+    ],
+    "bg_c06s03": [
+      "Dante"
+    ],
+    "bg_c07s01": [
+      "Adrian",
+      "Eleanor"
+    ],
+    "bg_c07s02": [
+      "Adrian"
+    ],
+    "bg_c07s03": [
+      "Adrian"
+    ],
+    "bg_c08s01": [
+      "Julian",
+      "Noah",
+      "Victoria"
+    ],
+    "bg_c08s02": [
+      "Adrian",
+      "Victoria"
+    ],
+    "bg_c08s03": [
+      "Adrian",
+      "Maya"
+    ],
+    "bg_c09s01": [
+      "Julian",
+      "Maya"
+    ],
+    "bg_c09s02": [
+      "Julian",
+      "Robert"
+    ],
+    "bg_c09s03": [
+      "Julian"
+    ],
+    "bg_c10s01": [
+      "Noah"
+    ],
+    "bg_c10s02": [
+      "Dante"
+    ],
+    "bg_c10s03": [
+      "Eleanor"
+    ],
+    "bg_c11s01": [
+      "Robert",
+      "Maya"
+    ],
+    "bg_c11s02": [
+      "Adrian"
+    ],
+    "bg_c11s03": [
+      "Adrian",
+      "Eleanor"
+    ],
+    "bg_c12s01": [
+      "Victoria",
+      "Robert"
+    ],
+    "bg_c12s02": [
+      "Morgan"
+    ],
+    "bg_c12s03": [
+      "Robert",
+      "Eleanor"
+    ],
+    "bg_c13s01": [
+      "Robert",
+      "Eleanor"
+    ],
+    "bg_c13s02": [
+      "Noah",
+      "Maya"
+    ],
+    "bg_c13s03": [
+      "Victoria",
+      "Robert"
+    ],
+    "bg_c14s01": [
+      "Victoria",
+      "Robert"
+    ],
+    "bg_c14s02": [
+      "Dante",
+      "Noah"
+    ],
+    "bg_c14s03": [
+      "Eleanor"
+    ],
+    "bg_c15s01": [
+      "Victoria",
+      "Robert"
+    ],
+    "bg_c15s02": [
+      "Dante",
+      "Eleanor"
+    ],
+    "bg_c15s03": [
+      "Eleanor"
+    ]
+  }
+}

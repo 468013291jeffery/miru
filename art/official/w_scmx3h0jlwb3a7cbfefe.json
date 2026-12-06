@@ -398,5 +398,2586 @@
       }
     }
   },
-  "vid_open": "/video/toward-you-with-earth-v1/trailer-99a516c34f77.mp4"
+  "vid_open": "/video/toward-you-with-earth-v1/trailer-99a516c34f77.mp4",
+  "seven_l10n": {
+    "schema": 1,
+    "work_id": "w_scmx3h0jlwb3a7cbfefe",
+    "source_sha256": "1c0b352932006e53602961a6c71c25885150f4167682271d1eab6e68a24d0a8f",
+    "locales": [
+      "zh",
+      "en",
+      "ja",
+      "ko",
+      "es"
+    ],
+    "chinese_locale": "zh-Hant",
+    "metadata": {
+      "zh": {
+        "locale": "zh-Hant",
+        "app_language": "zh",
+        "work_id": "w_scmx3h0jlwb3a7cbfefe",
+        "canonical_title": "带着地球，奔向你",
+        "title": "帶著地球，奔向你",
+        "hook": "太陽正在走向毀滅。人類沒有獨自逃離，而是為地球裝上行星發動機，帶著故鄉一起尋找新的恆星。如今，大多數人的天空是地下城的穹頂；地表只剩嚴寒、冰原，以及照亮黑夜的藍色尾焰。",
+        "premise": "太陽正在走向毀滅。人類沒有獨自逃離，而是為地球裝上行星發動機，帶著故鄉一起尋找新的恆星。如今，大多數人的天空是地下城的穹頂；地表只剩嚴寒、冰原，以及照亮黑夜的藍色尾焰。\n\n你叫克萊爾·貝內特（Claire Bennett），二十九歲，美國女性，聯合政府行星發動機網路的系統工程師。你研究的，是數千座龐大機器如何在同一顆星球上協同工作。你不是被臨時選中的救世主：你有資格、有經驗，也有一份曾被延期複核的異常報告。\n\n這天清晨，北方發動機群出現了不該存在的整齊波形。每一座發動機都宣稱自己運轉正常，地球的真實受力卻正在偏離計算結果。一份錯誤數據開始被更多控制站當成正確答案；若下一輪全球同步照常進行，局部故障將變成無法承受的姿態偏差。\n\n你必須帶隊找到獨立證據，救出受困人員，獲得有邊界的試驗權限，並與各地工程團隊一起切斷錯誤同步。你需要審視的不只是算法：誰願意承認錯誤，誰能在風險面前保護別人，誰尊重你的決定，誰願意認真經營災難之後的日常，都將影響你與三位同行者的關係。\n\n一個把你的決定寫進救援預案，一個願意推翻自己最漂亮的模型，還有一個在冰原盡頭為你留著副駕駛。世界不能停下來等你戀愛。但你希望，它能活到你有時間回答他們的那一天。",
+        "you": "你是29歲的美國女性克萊爾·貝內特，聯合政府行星發動機網路系統工程師，具備地表作業資質。你負責提出判斷和決定自己的關係、職業與親密邊界。",
+        "characters": [
+          {
+            "key": "char_lu",
+            "n": {
+              "zh": "埃裡克",
+              "en": "埃里克"
+            },
+            "g": "m",
+            "age": 34,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_lu.jpg",
+            "role": {
+              "zh": "男主角01；挪威籍；埃裡克·索爾貝格 Erik Solberg；地表救援隊長"
+            },
+            "looks": {
+              "zh": "深金棕短髮，灰藍眼，左眉淺疤，187cm寬肩，短胡茬；石墨黑與暗橙救援服，手背第4章後有敷料"
+            },
+            "pitch": {
+              "zh": "34歲，挪威籍，地表聯合救援分隊隊長。187cm，深金棕色短髮、灰藍色眼睛，左眉一道淺舊疤，短胡茬，寬肩結實，安靜而有壓迫感的英俊。石墨黑防護服配暗橙救援識別色；艙內深灰貼身功能上衣，鬆開領口但不在極寒中裸露。視覺魅力來自剋制、可靠和真實行動，不用不合情境的露膚。\n\n成長經歷：來自挪威背景的地下城家庭，母親做災害通信保障，父親維護公共運輸設施。參加聯合救援後長期帶領多國混編小隊，曾負責極寒地表搜救；隊長資格來自訓練與現場履歷，不來自國籍。日常會認真修補舊物，私人表達比工作指令笨拙，熟悉之後才顯出乾巴幽默。\n\n能力：災害現場判斷、索道與絞盤救援、人員編組、撤離路徑。邊界：不擅長算法證明，必須聽取專業參數。慾望：讓所有人有機會回來，也允許自己想要一個具體的人。恐懼：把私人牽掛變成控制別人的藉口。\n\n曾失去一位堅持留守的副隊長，因此開局對單人暴露任務過度保守。第七章他擅自收起你的外勤鑰匙，必須承認這是越界，歸還權限，並建立同等適用的雙人安全制度。不能用“我是為你好”跳過修復。\n\n追求方式：記住你的工時和飲食習慣；先問是否需要陪伴；認真邀請一次下班後的散步。他會有慾望和嫉妒，但不限制你與別人合作。臺詞短、具體，偶有乾巴幽默。例：“我能把路清出來。走不走，由你定。”\n\n關係成長：救援搭檔→爭執與修復→承認牽掛→共同安排未來。拒絕後仍履行職責，不受罰、不黑化，不靠受傷逼你答應。"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_pei",
+            "n": {
+              "zh": "朱利安",
+              "en": "朱利安"
+            },
+            "g": "m",
+            "age": 32,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_pei.jpg",
+            "role": {
+              "zh": "男主角02；英國籍；朱利安·默瑟 Julian Mercer；協同控制首席科學家"
+            },
+            "looks": {
+              "zh": "深棕微卷短髮，灰綠色眼，細框眼鏡，184cm清瘦；海軍藍制服，舊機械錶"
+            },
+            "pitch": {
+              "zh": "32歲，英國籍，協同控制研究組首席科學家，與女主為不同團隊的同級專業負責人。184cm，清瘦挺拔，深棕色微卷短髮、灰綠色眼睛，細金屬框眼鏡，乾淨鋒利的面部線條。海軍藍技術制服、捲起的襯衫袖口，腕上舊機械錶；外出完整防護裝備。\n\n成長經歷：在英國背景的地下城接受公共教育，靠獎學金與工程項目進入跨國研究網路，並非貴族或世襲精英。家人經營公共食堂，他早年兼做裝置維修，因此並不輕視體力勞動。長期在競爭性研究環境中工作，讓他過於依賴可量化的好成績；他必須學會承認未知，也學會在沒有證明價值時接受關心。\n\n能力：控制理論、誤差傳播、全球調度仿真。邊界：模型依賴輸入，不能拿理論覆蓋現場事實。慾望：被一個能看穿他的人理解，也學會不把親密變成答辯。恐懼：承認系統有錯會讓一生的工作失去意義。\n\n他參與過共享參考源架構的簽字審核。起初把你的異常當作局部儀器問題；證據出現後必須簽署自己的責任，而不是用“被人騙了”自我免責。並非他親自壓下三個月前的報告，但他當時支持延期，沒有充分追問。\n\n追求方式：把最脆弱的推導給你看，認真記下你的反駁，給你留一個可以不聊工作的夜晚。會試探性幽默，不總是冷臉。例：“我準備了三種開場白。你看起來像會把它們都否掉。”\n\n關係成長：理念交鋒→共同複核→責任坦白→不靠成績獲得愛。接受慢熱和拒絕，不能把資源審批與戀愛掛鉤。"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_jiang",
+            "n": {
+              "zh": "拉斐爾",
+              "en": "拉斐尔"
+            },
+            "g": "m",
+            "age": 28,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_jiang.jpg",
+            "role": {
+              "zh": "男主角03；巴西籍；拉斐爾·科斯塔 Rafael Costa；重載駕駛員與機電技師"
+            },
+            "looks": {
+              "zh": "棕色皮膚，深棕捲髮，琥珀棕眼，淺酒窩，186cm；褪色深棕工裝，虎口舊燙痕"
+            },
+            "pitch": {
+              "zh": "28歲，巴西籍，持證重載運輸駕駛員兼地表機電維修技師，受僱於公共運輸協作隊；不是軍官或富家少爺。186cm，棕色皮膚、琥珀棕色眼睛、略亂的深棕捲髮，笑時有淺酒窩，右手虎口舊燙痕，肩背有勞動形成的力量感。褪色深棕工裝夾克、黑色功能背心與維修腰帶，設計講究剪裁和磨損細節；出艙必須穿完整防護服。\n\n成長經歷：來自巴西背景的地下城維修社區，由母親與外祖父共同撫養，曾與妹妹一起照管社區舊放映裝置。通過學徒訓練取得駕駛和機電資質，後主動報名跨區域運輸協作。熟悉雙語影片和修復器材，善於用具體故事解釋機械故障；幽默與親近感來自他的生活方式，不等於永遠開朗或沒有脾氣。\n\n能力：重載車輛、冰面路線判斷、機械旁路修復與現場資源協調。邊界：沒有魔法駕駛技術，不在透明薄冰上飆車，不違法開車救情緒。慾望：不再被當成只會逗笑的後勤人員，希望與你有平等的未來。恐懼：只有一直有用，別人才能留下。\n\n曾為送達物資隱瞞過車輛故障。第十章主動報告本次剎車異常，寧可失去任務席位也不隱瞞，成長必須有成本。他不是靠魯莽換女主心動的人。\n\n追求方式：認真聽你講別人嫌無聊的專業問題，帶你看地下城的人造黎明，直白表達喜歡，也允許你不回應。例：“我承認我想跟你多待會兒。但這不是你加班的理由。”\n\n關係成長：熟悉生活→發現他的專業判斷→承擔代價→允許自己被照顧。幽默不拿受害者、女性能力或他人拒絕開玩笑。"
+            },
+            "romanceable": true
+          },
+          {
+            "key": "char_zhou",
+            "n": {
+              "zh": "周嵐",
+              "en": "周岚"
+            },
+            "g": "f",
+            "age": 43,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_zhou.jpg",
+            "role": {
+              "zh": "控制區值班主任"
+            },
+            "looks": {
+              "zh": "短髮，深藍制服，沉穩利落"
+            },
+            "pitch": {
+              "zh": "控制區值班主任。短髮，深藍制服，沉穩利落"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_xu",
+            "n": {
+              "zh": "許禾",
+              "en": "许禾"
+            },
+            "g": "f",
+            "age": 35,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_xu.jpg",
+            "role": {
+              "zh": "醫療與轉運負責人；女性朋友"
+            },
+            "looks": {
+              "zh": "捲髮束起，白橙醫療識別服"
+            },
+            "pitch": {
+              "zh": "醫療與轉運負責人；女性朋友。捲髮束起，白橙醫療識別服"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_han",
+            "n": {
+              "zh": "韓啟明",
+              "en": "韩启明"
+            },
+            "g": "m",
+            "age": 52,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_han.jpg",
+            "role": {
+              "zh": "老工程師"
+            },
+            "looks": {
+              "zh": "灰髮，厚實工裝，舊工具盒"
+            },
+            "pitch": {
+              "zh": "老工程師。灰髮，厚實工裝，舊工具盒"
+            },
+            "romanceable": false
+          },
+          {
+            "key": "char_mila",
+            "n": {
+              "zh": "米拉",
+              "en": "米拉"
+            },
+            "g": "f",
+            "age": 38,
+            "art": "/art/official/toward-you-with-earth-v1/avatars/char_mila.jpg",
+            "role": {
+              "zh": "軌道觀測工程師；遠程協作"
+            },
+            "looks": {
+              "zh": "棕發，藍灰艙內服，只通過通信畫面出現在地面場景"
+            },
+            "pitch": {
+              "zh": "軌道觀測工程師；遠程協作。棕發，藍灰艙內服，只通過通信畫面出現在地面場景"
+            },
+            "romanceable": false
+          }
+        ],
+        "endings": {
+          "A": {
+            "t": {
+              "zh": "故事告一段落，生活繼續",
+              "en": "The Story Continues in Life"
+            }
+          },
+          "B": {
+            "t": {
+              "zh": "故事告一段落，生活繼續",
+              "en": "The Story Continues in Life"
+            }
+          },
+          "C": {
+            "t": {
+              "zh": "故事告一段落，生活繼續",
+              "en": "The Story Continues in Life"
+            }
+          },
+          "D": {
+            "t": {
+              "zh": "故事告一段落，生活繼續",
+              "en": "The Story Continues in Life"
+            }
+          },
+          "E": {
+            "t": {
+              "zh": "故事告一段落，生活繼續",
+              "en": "The Story Continues in Life"
+            }
+          }
+        }
+      },
+      "en": {
+        "title": "Toward You, with Earth",
+        "hook": "The sun is heading toward destruction. Rather than flee alone, humanity fitted Earth with planetary engines, taking its home along in search of a new star. Now most people's sky is the dome of an underground city; the surface holds only bitter cold, icefields, and blue exhaust lighting the night.",
+        "premise": "The sun is heading toward destruction. Rather than flee alone, humanity fitted Earth with planetary engines, taking its home along in search of a new star. Now most people's sky is the dome of an underground city; the surface holds only bitter cold, icefields, and blue exhaust lighting the night.\n\nYour name is Claire Bennett, a 29-year-old American woman and systems engineer for the United Government's planetary engine network. You study how thousands of enormous machines work together on the same planet. You are no hastily chosen savior: you have qualifications, experience, and an anomaly report whose review was once postponed.\n\nThis morning, northern engine groups display neatly aligned waveforms that should not exist. Every engine claims to function normally, yet Earth's actual forces are diverging from calculations. More control stations start treating a wrong datum as the right answer; if the next global synchronization proceeds as scheduled, a local failure will become an unbearable attitude deviation.\n\nYou must lead a team to find independent evidence, rescue trapped people, obtain bounded testing authorization, and cut erroneous synchronization with engineering teams worldwide. Algorithms are not all you must examine: who admits mistakes, who protects others facing risk, who respects your decisions, and who will seriously build everyday life after catastrophe will all shape your relationships with 3 companions.\n\n1 writes your decisions into rescue plans, 1 is willing to overturn his most beautiful model, and 1 keeps the passenger seat for you at the icefield's end. The world cannot stop and wait for you to fall in love. But you hope it survives until the day you have time to answer them.",
+        "you": "You are Claire Bennett, a 29-year-old American woman, systems engineer for the United Government's planetary engine network, qualified for surface operations. You are responsible for forming judgments and deciding your own relationship, career, and intimacy boundaries."
+      },
+      "ja": {
+        "title": "地球を連れて、あなたへ",
+        "hook": "太陽は滅びへ向かっている。人類は自分たちだけで逃げず、地球に惑星エンジンを取り付け、故郷と共に新たな恒星を探した。今、多くの人の空は地下都市のドームだ。地表に残るのは酷寒と氷原、そして夜を照らす青い噴射光だけ。",
+        "premise": "太陽は滅びへ向かっている。人類は自分たちだけで逃げず、地球に惑星エンジンを取り付け、故郷と共に新たな恒星を探した。今、多くの人の空は地下都市のドームだ。地表に残るのは酷寒と氷原、そして夜を照らす青い噴射光だけ。\n\nあなたはクレア・ベネット（Claire Bennett）、29歳の米国人女性。連合政府の惑星エンジン網で働くシステムエンジニアだ。研究するのは、数千の巨大機械が同じ惑星で協調する方法。急に選ばれた救世主ではない。資格も経験もあり、再審査を延期された異常報告もある。\n\n今朝、北方のエンジン群に、あるはずのない整った波形が現れた。全エンジンが正常を主張するのに、地球にかかる実際の力は計算値からずれ始めている。誤ったデータが、次々と制御所で正答にされていく。次の世界同期が予定どおり行われれば、局所障害は耐えきれない姿勢ずれへ変わる。\n\nあなたは隊を率いて独立証拠を探し、人を救い、境界のある試験許可を得て、各地の技術班と誤同期を切らなければならない。見るべきはアルゴリズムだけではない。誰が誤りを認め、危険の前で他人を守り、あなたの決定を尊重し、災害後の日常を真剣に築くか。それも3人の同行者との関係に影響する。\n\n1人はあなたの決断を救助計画へ書き、1人は最も美しい自分の模型を覆し、もう1人は氷原の果てに助手席を残す。世界は恋愛のために止まれない。けれどあなたは、彼らに答える時間ができる日まで、生きていてほしいと願う。",
+        "you": "あなたはクレア・ベネット、29歳の米国人女性。連合政府惑星エンジン網のシステムエンジニアで、地表作業資格を持つ。判断を示し、関係、職業、親密さの境界を自分で決める。"
+      },
+      "ko": {
+        "title": "지구와 함께, 너에게로",
+        "hook": "태양은 멸망을 향하고 있다. 인류는 혼자 도망치지 않고 지구에 행성 엔진을 달아 고향과 함께 새 항성을 찾는다. 이제 대부분의 하늘은 지하 도시의 돔이다. 지표에는 혹한, 빙원, 밤을 밝히는 푸른 분사광만 남았다.",
+        "premise": "태양은 멸망을 향하고 있다. 인류는 혼자 도망치지 않고 지구에 행성 엔진을 달아 고향과 함께 새 항성을 찾는다. 이제 대부분의 하늘은 지하 도시의 돔이다. 지표에는 혹한, 빙원, 밤을 밝히는 푸른 분사광만 남았다.\n\n당신은 클레어 베넷(Claire Bennett), 29세 미국 여성으로 연합 정부 행성 엔진망의 시스템 엔지니어다. 수천 대의 거대한 기계가 한 행성에서 협력하는 방법을 연구한다. 임시로 뽑힌 구세주가 아니다. 자격도 경험도, 재검토가 연기된 이상 보고서도 있다.\n\n이날 아침 북쪽 엔진군에 존재해선 안 될 반듯한 파형이 나타났다. 모든 엔진은 정상이라고 하지만 지구의 실제 힘은 계산에서 벗어난다. 더 많은 제어소가 잘못된 데이터를 정답으로 쓰기 시작한다. 다음 전 세계 동기화가 예정대로 진행되면 국소 고장은 감당할 수 없는 자세 편차가 된다.\n\n팀을 이끌고 독립 증거를 찾아 갇힌 사람을 구조하고 경계 있는 시험 권한을 얻어 각지 엔지니어팀과 잘못된 동기화를 끊어야 한다. 알고리즘만 살피는 게 아니다. 누가 잘못을 인정하고 위험 앞에서 남을 보호하며 당신 결정을 존중하고 재난 뒤 일상을 진지하게 꾸릴지도 동행인 3명과의 관계에 영향을 준다.\n\n1명은 당신 결정을 구조 계획에 적고 1명은 가장 아름다운 자기 모형을 뒤집으며 또 1명은 빙원 끝에 조수석을 남긴다. 세상은 당신 연애를 기다리며 멈출 수 없다. 하지만 당신은 그들에게 답할 시간이 생기는 날까지 살아 있기를 바란다.",
+        "you": "당신은 29세 미국 여성 클레어 베넷으로 연합 정부 행성 엔진망 시스템 엔지니어이며 지표 작업 자격이 있다. 판단을 제시하고 관계·직업·친밀함의 경계를 스스로 정한다."
+      },
+      "es": {
+        "title": "Hacia ti, con la Tierra",
+        "hook": "El sol avanza hacia su destrucción. La humanidad no huyó sola: instaló motores planetarios en la Tierra para buscar otra estrella junto a su hogar. Ahora el cielo de casi todos es el domo subterráneo; arriba solo quedan frío extremo, hielo y escapes azules que iluminan la noche.",
+        "premise": "El sol avanza hacia su destrucción. La humanidad no huyó sola: instaló motores planetarios en la Tierra para buscar otra estrella junto a su hogar. Ahora el cielo de casi todos es el domo subterráneo; arriba solo quedan frío extremo, hielo y escapes azules que iluminan la noche.\n\nTe llamas Claire Bennett, estadounidense de 29 años, ingeniera de sistemas de la red de motores planetarios del Gobierno Unido. Estudias cómo cooperan miles de máquinas enormes en un mismo planeta. No eres una salvadora improvisada: tienes formación, experiencia y un informe de anomalías cuya revisión fue aplazada.\n\nEsta mañana, los motores del norte muestran ondas demasiado ordenadas que no deberían existir. Todos dicen funcionar bien, pero las fuerzas reales de la Tierra divergen del cálculo. Más estaciones aceptan un dato erróneo como respuesta correcta; si continúa la próxima sincronización mundial, el fallo local será una desviación de orientación insoportable.\n\nDebes liderar la búsqueda de pruebas independientes, rescatar atrapados, conseguir permisos de prueba limitados y cortar la sincronización errónea con equipos de todo el mundo. No solo examinas algoritmos: quién admite errores, protege a otros, respeta tus decisiones y construye en serio la vida posterior también afectará a tu relación con 3 compañeros.\n\n1 escribe tus decisiones en el rescate, 1 está dispuesto a refutar su modelo más hermoso y otro guarda el asiento de copiloto al final del hielo. El mundo no puede pararse a esperar tu amor. Pero deseas que sobreviva hasta que tengas tiempo de responderles.",
+        "you": "Eres Claire Bennett, estadounidense de 29 años, ingeniera de sistemas de la red planetaria del Gobierno Unido, cualificada para trabajar en superficie. Tú juzgas y decides tus relaciones, carrera y límites de intimidad."
+      }
+    },
+    "characters": [
+      {
+        "key": "char_lu",
+        "canonical": "埃里克",
+        "names": {
+          "zh": "埃里克",
+          "en": "Erik",
+          "ja": "エーリク",
+          "ko": "에리크",
+          "es": "Erik"
+        },
+        "role": {
+          "en": "Male lead 01; Norwegian; Erik Solberg; surface rescue captain",
+          "ja": "男性主人公01。ノルウェー国籍。エーリク・ソルベルグ Erik Solberg。地表救助隊長",
+          "ko": "남주인공 01. 노르웨이 국적. 에리크 솔베르그 Erik Solberg. 지표 구조대장",
+          "es": "Protagonista masculino 01; noruego; Erik Solberg; capitán de rescate en superficie",
+          "zh": "男主角01；挪威籍；埃裡克·索爾貝格 Erik Solberg；地表救援隊長"
+        },
+        "looks": {
+          "en": "Short dark golden-brown hair, gray-blue eyes, faint scar on left eyebrow, broad-shouldered at 187cm, short stubble; graphite-black and dark orange rescue suit, dressing on the back of his hand after chapter 4",
+          "ja": "濃い金茶色の短髪、灰青色の目、左眉の薄い傷、187cmの広い肩、短い無精ひげ。黒鉛色と暗いオレンジの救助服。第4章以降は手の甲に被覆材",
+          "ko": "짙은 금갈색 짧은 머리, 회청색 눈, 왼쪽 눈썹의 옅은 흉터, 187cm의 넓은 어깨, 짧은 수염. 흑연색과 짙은 주황 구조복. 4장 이후 손등에 드레싱",
+          "es": "Pelo corto castaño dorado oscuro, ojos gris azulados, cicatriz leve en la ceja izquierda, hombros anchos, 187cm, barba incipiente; traje de rescate negro grafito y naranja oscuro, apósito en la mano tras el capítulo 4",
+          "zh": "深金棕短髮，灰藍眼，左眉淺疤，187cm寬肩，短胡茬；石墨黑與暗橙救援服，手背第4章後有敷料"
+        },
+        "pitch": {
+          "en": "34, Norwegian, captain of a joint surface rescue squad. 187cm, short dark golden-brown hair, gray-blue eyes, a faint old scar on his left eyebrow, short stubble, broad and solid shoulders; quietly imposing good looks. Graphite-black protective suit with dark orange rescue identification; fitted dark gray functional top in cabins, collar loosened but no exposed skin in extreme cold. His visual appeal comes from restraint, reliability, and real action, not contextually inappropriate exposure.\n\nBackground: From an underground-city family of Norwegian background; his mother supported disaster communications, his father maintained public transport facilities. Since joining joint rescue, he has long led mixed-nationality teams and conducted extreme-cold surface searches; his captaincy comes from training and field experience, not nationality. He carefully mends old things in everyday life; private expression is clumsier than work orders, and his dry humor emerges only with familiarity.\n\nAbilities: Disaster-site assessment, ropeway and winch rescue, personnel organization, evacuation routes. Limits: Not skilled in algorithmic proofs; must heed professional parameters. Desire: Give everyone a chance to return, while allowing himself to want 1 particular person. Fear: Turning private attachment into an excuse to control others.\n\nHe once lost a deputy captain who insisted on staying behind, making him excessively conservative about solo exposure at the outset. In chapter 7 he takes your fieldwork key without permission; he must admit the overreach, return authority, and establish an equally applicable 2-person safety rule. “It's for your own good” cannot bypass repair.\n\nCourtship: Remember your work hours and eating habits; ask first whether you need company; sincerely invite you on 1 after-work walk. He feels desire and jealousy but does not limit your cooperation with others. Short, concrete lines, occasionally dryly humorous. Example: “I can clear the road. Whether you take it is your decision.”\n\nRelationship growth: Rescue partners → conflict and repair → admitting attachment → arranging a shared future. He keeps performing his duties after rejection, without punishment or turning malicious, and does not use injuries to force agreement.",
+          "ja": "34歳、ノルウェー国籍。地表合同救助分隊長。187cm、濃い金茶色の短髪、灰青色の目、左眉の薄い古傷、短い無精ひげ。肩幅が広く頑健で、静かな威圧感のある美貌。黒鉛色の防護服に暗橙の救助識別色。室内では体に沿う濃灰の機能服で襟を緩めるが、酷寒で肌は出さない。魅力は抑制、頼もしさ、実際の行動で表し、状況に合わない露出はしない。\n\n生い立ち：ノルウェー系地下都市の家庭出身。母は災害通信の保障、父は公共交通設備の保守を担った。合同救助に入り、多国籍混成隊を長く率いて酷寒の地表捜索も担当。隊長資格は国籍ではなく訓練と実務歴による。日常では古い物を丁寧に直し、私的な表現は指示より不器用。親しくなって初めて乾いたユーモアを見せる。\n\n能力：災害現場判断、索道・ウインチ救助、人員編成、避難経路。限界：アルゴリズムの証明は不得意で、専門の数値に従う必要がある。望み：全員に帰る機会を与え、自分が特定の1人を望むことも認める。恐れ：私的な心配を他人支配の言い訳にすること。\n\n残留を主張した副隊長を失った経験から、序盤は単独曝露任務に過剰に慎重。第7章であなたの現場作業キーを勝手に預かる。越境を認め、権限を返し、全員に等しく適用する2人安全制度を作らなければならない。「君のため」で是正を飛ばしてはいけない。\n\n求愛：勤務時間と食習慣を覚え、付き添いが要るか先に尋ね、退勤後の散歩に1度真剣に誘う。欲望や嫉妬はあるが、他者との協力を制限しない。台詞は短く具体的で、ときどき乾いた冗談。例：「道は空けられる。歩くかどうかは君が決める」\n\n関係の成長：救助仲間→争いと修復→心配の自覚→未来の共同計画。拒絶後も職務を果たし、罰を与えず、悪役化せず、負傷で同意を迫らない。",
+          "ko": "34세, 노르웨이 국적, 지표 합동 구조 분대장. 187cm, 짙은 금갈색 짧은 머리, 회청색 눈, 왼쪽 눈썹의 옅은 옛 흉터, 짧은 수염, 넓고 건장한 어깨. 조용하지만 압도감 있는 외모. 흑연색 방호복에 짙은 주황 구조 식별색. 실내에서는 몸에 맞는 짙은 회색 기능성 상의의 깃을 풀지만 혹한에서 노출하지 않는다. 매력은 절제·신뢰·실제 행동에서 나오며 상황에 맞지 않는 노출은 없다.\n\n성장 배경: 노르웨이계 지하 도시 가정 출신. 어머니는 재난 통신 지원, 아버지는 공공 교통 설비 보수를 했다. 합동 구조대에서 오랫동안 다국적 혼성팀을 이끌고 혹한 지표 수색을 맡았다. 대장 자격은 국적이 아닌 훈련과 현장 경력에서 온다. 일상에서 낡은 것을 꼼꼼히 고치며 사적 표현은 업무 지시보다 서툴고 친해져야 건조한 유머가 드러난다.\n\n능력: 재난 현장 판단, 삭도·윈치 구조, 인원 편성, 대피 경로. 한계: 알고리즘 증명은 서툴러 전문 수치를 들어야 한다. 욕구: 모두가 돌아올 기회를 얻고 자신도 특정한 1명을 원해도 되기를 바란다. 두려움: 사적 걱정을 남을 통제하는 핑계로 만드는 것.\n\n잔류를 고집한 부대장을 잃어 초반에는 단독 노출 임무에 지나치게 보수적이다. 7장에서 당신의 현장 키를 임의로 거둔다. 경계 침해를 인정하고 권한을 돌려주며 똑같이 적용되는 2인 안전 제도를 세워야 한다. ‘당신을 위해서’로 시정을 건너뛰지 못한다.\n\n구애: 근무 시간과 식습관을 기억하고 먼저 동행이 필요한지 물으며 퇴근 뒤 산책에 1번 진지하게 초대한다. 욕망과 질투가 있지만 타인과의 협력을 제한하지 않는다. 짧고 구체적인 대사에 가끔 건조한 농담. 예: “길은 치울 수 있어요. 갈지는 당신이 정해요.”\n\n관계 성장: 구조 파트너→다툼과 회복→애착 인정→함께 미래 계획. 거절 뒤에도 직무를 다하며 벌을 주거나 악해지지 않고 부상으로 승낙을 강요하지 않는다.",
+          "es": "34 años, noruego, capitán de una unidad conjunta de rescate de superficie. 187cm, pelo corto castaño dorado oscuro, ojos gris azulados, cicatriz antigua leve en la ceja izquierda, barba corta, hombros anchos y cuerpo sólido; atractivo callado e imponente. Traje protector grafito con identificación naranja oscura; dentro, camiseta técnica gris ajustada y cuello suelto, sin desnudarlo en frío extremo. Su atractivo nace de contención, fiabilidad y acciones reales, sin exposición inadecuada.\n\nOrigen: Familia subterránea de ascendencia noruega; madre dedicada a comunicaciones de desastre y padre al mantenimiento del transporte público. Lidera desde hace años equipos multinacionales y búsquedas en frío extremo. Su mando viene de formación y experiencia, no nacionalidad. Repara objetos viejos con esmero; es más torpe en lo privado que dando órdenes y muestra humor seco al ganar confianza.\n\nCapacidades: Evaluación de desastres, rescate con cables y cabrestante, organización y evacuación. Límite: No domina demostraciones algorítmicas y debe escuchar parámetros expertos. Deseo: Que todos vuelvan y permitirse querer a 1 persona concreta. Temor: Usar el apego privado para controlar.\n\nPerdió a un subcapitán que insistió en quedarse y comienza demasiado conservador con misiones individuales expuestas. En el capítulo 7 retiene tu llave sin permiso: debe reconocer la transgresión, devolver autoridad y establecer una norma de 2 personas igual para todos. «Es por tu bien» no evita la reparación.\n\nCortejo: Recuerda horarios y comida, pregunta si necesitas compañía e invita sinceramente 1 vez a pasear tras trabajar. Siente deseo y celos sin limitar tu colaboración. Frases breves, concretas y algún humor seco. Ejemplo: «Puedo despejar el camino. Recorrerlo lo decides tú».\n\nEvolución: Compañeros de rescate → discusión y reparación → admitir apego → planear futuro juntos. Cumple tras el rechazo, sin castigar, volverse malvado ni usar heridas para obligarte a aceptar.",
+          "zh": "34歲，挪威籍，地表聯合救援分隊隊長。187cm，深金棕色短髮、灰藍色眼睛，左眉一道淺舊疤，短胡茬，寬肩結實，安靜而有壓迫感的英俊。石墨黑防護服配暗橙救援識別色；艙內深灰貼身功能上衣，鬆開領口但不在極寒中裸露。視覺魅力來自剋制、可靠和真實行動，不用不合情境的露膚。\n\n成長經歷：來自挪威背景的地下城家庭，母親做災害通信保障，父親維護公共運輸設施。參加聯合救援後長期帶領多國混編小隊，曾負責極寒地表搜救；隊長資格來自訓練與現場履歷，不來自國籍。日常會認真修補舊物，私人表達比工作指令笨拙，熟悉之後才顯出乾巴幽默。\n\n能力：災害現場判斷、索道與絞盤救援、人員編組、撤離路徑。邊界：不擅長算法證明，必須聽取專業參數。慾望：讓所有人有機會回來，也允許自己想要一個具體的人。恐懼：把私人牽掛變成控制別人的藉口。\n\n曾失去一位堅持留守的副隊長，因此開局對單人暴露任務過度保守。第七章他擅自收起你的外勤鑰匙，必須承認這是越界，歸還權限，並建立同等適用的雙人安全制度。不能用“我是為你好”跳過修復。\n\n追求方式：記住你的工時和飲食習慣；先問是否需要陪伴；認真邀請一次下班後的散步。他會有慾望和嫉妒，但不限制你與別人合作。臺詞短、具體，偶有乾巴幽默。例：“我能把路清出來。走不走，由你定。”\n\n關係成長：救援搭檔→爭執與修復→承認牽掛→共同安排未來。拒絕後仍履行職責，不受罰、不黑化，不靠受傷逼你答應。"
+        },
+        "binding_bio": {
+          "en": "Short dark golden-brown hair, gray-blue eyes, faint scar on left eyebrow, broad-shouldered at 187cm, short stubble; graphite-black and dark orange rescue suit, dressing on the back of his hand after chapter 4",
+          "ja": "濃い金茶色の短髪、灰青色の目、左眉の薄い傷、187cmの広い肩、短い無精ひげ。黒鉛色と暗いオレンジの救助服。第4章以降は手の甲に被覆材",
+          "ko": "짙은 금갈색 짧은 머리, 회청색 눈, 왼쪽 눈썹의 옅은 흉터, 187cm의 넓은 어깨, 짧은 수염. 흑연색과 짙은 주황 구조복. 4장 이후 손등에 드레싱",
+          "es": "Pelo corto castaño dorado oscuro, ojos gris azulados, cicatriz leve en la ceja izquierda, hombros anchos, 187cm, barba incipiente; traje de rescate negro grafito y naranja oscuro, apósito en la mano tras el capítulo 4"
+        }
+      },
+      {
+        "key": "char_pei",
+        "canonical": "朱利安",
+        "names": {
+          "zh": "朱利安",
+          "en": "Julian",
+          "ja": "ジュリアン",
+          "ko": "줄리언",
+          "es": "Julian"
+        },
+        "role": {
+          "en": "Male lead 02; British; Julian Mercer; chief scientist for coordinated control",
+          "ja": "男性主人公02。英国籍。ジュリアン・マーサー Julian Mercer。協調制御の主任科学者",
+          "ko": "남주인공 02. 영국 국적. 줄리언 머서 Julian Mercer. 협조 제어 수석 과학자",
+          "es": "Protagonista masculino 02; británico; Julian Mercer; científico jefe de control coordinado",
+          "zh": "男主角02；英國籍；朱利安·默瑟 Julian Mercer；協同控制首席科學家"
+        },
+        "looks": {
+          "en": "Short slightly curly dark brown hair, gray-green eyes, thin-rimmed glasses, slender at 184cm; navy uniform, old mechanical watch",
+          "ja": "少し巻いた濃茶の短髪、灰緑色の目、細縁眼鏡、184cmの細身。紺の制服、古い機械式時計",
+          "ko": "살짝 곱슬인 짙은 갈색 짧은 머리, 회녹색 눈, 얇은 테 안경, 184cm의 마른 체격. 남색 제복, 낡은 기계식 시계",
+          "es": "Pelo corto castaño oscuro algo rizado, ojos gris verdosos, gafas de montura fina, delgado, 184cm; uniforme azul marino, reloj mecánico antiguo",
+          "zh": "深棕微卷短髮，灰綠色眼，細框眼鏡，184cm清瘦；海軍藍制服，舊機械錶"
+        },
+        "pitch": {
+          "en": "32, British, chief scientist of the coordinated control research group, a professional lead equal in rank to the heroine in a different team. 184cm, lean and upright, slightly curly short dark brown hair, gray-green eyes, thin metal-framed glasses, clean sharp facial lines. Navy technical uniform, rolled shirt cuffs, old mechanical wristwatch; full protective gear outdoors.\n\nBackground: Received public education in an underground city of British background, entering a multinational research network through scholarships and engineering projects; neither aristocrat nor hereditary elite. His family runs a public canteen; he also repaired equipment early on, so he does not disdain physical labor. Long work in competitive research has made him overly reliant on measurable good results; he must learn to admit unknowns and accept care without proving his worth.\n\nAbilities: Control theory, error propagation, global dispatch simulations. Limits: Models depend on inputs and cannot override on-site facts with theory. Desire: Be understood by someone who sees through him, and learn not to turn intimacy into a thesis defense. Fear: Admitting system error will make his life's work meaningless.\n\nHe participated in the signed review of the shared-reference architecture. At first he treats your anomaly as a local instrument problem; once evidence appears, he must sign for his own responsibility instead of excusing himself as “deceived.” He did not personally suppress the report 3 months ago, but supported postponement and failed to probe sufficiently.\n\nCourtship: Show you his most vulnerable derivations, carefully record your objections, leave you an evening when you need not discuss work. Tentative humor, not an unchanging cold expression. Example: “I prepared 3 opening lines. You look like you'd reject all of them.”\n\nRelationship growth: Clashing ideas → joint review → honest responsibility → receiving love without relying on achievement. Accept slow development and rejection; resource approval must never be tied to romance.",
+          "ja": "32歳、英国籍。協調制御研究班の主任科学者で、女性主人公とは別チームの同格専門責任者。184cm、細身で背筋が伸び、濃茶の少し巻いた短髪、灰緑の目、細い金属縁眼鏡、清潔で鋭い顔立ち。紺の技術制服、巻いたシャツ袖、古い機械腕時計。屋外では完全防護。\n\n生い立ち：英国系地下都市の公教育を受け、奨学金と工学事業で国際研究網へ進んだ。貴族や世襲エリートではない。家族は公共食堂を営み、若い頃は機器修理もしたため肉体労働を軽視しない。競争的研究で長く働き、定量的好成績に頼りすぎる。未知を認め、価値を証明していない時にも気遣いを受け入れることを学ぶ必要がある。\n\n能力：制御理論、誤差伝播、世界配車シミュレーション。限界：模型は入力依存で、理論で現場事実を覆えない。望み：自分を見抜く人に理解され、親密さを口頭試問にしないこと。恐れ：システムの誤りを認めたら、生涯の仕事が無意味になること。\n\n共通基準源の構造審査に署名参加した。初めはあなたの異常を局所機器の問題と捉えるが、証拠後は自分の責任へ署名し、「騙された」で免責してはいけない。3か月前の報告を自ら抑えたわけではないが、延期を支持し、問い詰めが足りなかった。\n\n求愛：弱い導出を見せ、反論を丁寧に記録し、仕事を話さなくてよい夜を残す。試すような冗談もあり、常に冷たい顔ではない。例：「切り出しを3つ用意した。君は全部却下しそうだね」\n\n関係の成長：考えの衝突→共同確認→責任の告白→成績によらず愛を受ける。ゆっくりした進展と拒絶を受け入れ、資源承認と恋愛を結びつけない。",
+          "ko": "32세, 영국 국적, 협조 제어 연구팀 수석 과학자. 여주인공과 다른 팀의 동급 전문 책임자. 184cm, 마르고 곧은 체격, 짙은 갈색의 약간 곱슬인 짧은 머리, 회녹색 눈, 얇은 금속테 안경, 깔끔하고 날카로운 얼굴. 남색 기술 제복, 걷은 셔츠 소매, 낡은 기계식 손목시계. 외출 시 완전 방호 장비.\n\n성장 배경: 영국계 지하 도시의 공교육을 받고 장학금·공학 사업으로 다국적 연구망에 들어왔다. 귀족이나 세습 엘리트가 아니다. 가족은 공공 식당을 운영하고 어릴 때 장비 수리도 해 육체노동을 경시하지 않는다. 경쟁 연구 환경에서 오래 일해 수치화된 좋은 성과에 과도하게 의존한다. 미지를 인정하고 가치를 증명하지 않아도 배려받는 법을 배워야 한다.\n\n능력: 제어 이론, 오차 전파, 전 세계 배차 모의. 한계: 모형은 입력에 의존하며 이론으로 현장 사실을 덮을 수 없다. 욕구: 자신을 꿰뚫는 사람에게 이해받고 친밀함을 논문 심사로 만들지 않기. 두려움: 시스템 오류를 인정하면 평생의 일이 무의미해질까 두렵다.\n\n공유 기준원 구조의 서명 심사에 참여했다. 처음에는 당신의 이상을 국소 계기 문제로 보지만 증거가 나오면 자신의 책임에 서명해야 하며 ‘속았다’로 면책할 수 없다. 3개월 전 보고를 직접 묵살한 것은 아니지만 연기를 지지하고 충분히 묻지 않았다.\n\n구애: 가장 취약한 유도를 보여 주고 반론을 꼼꼼히 적으며 일 얘기 없는 밤을 남겨 준다. 조심스러운 유머도 있고 항상 냉정한 얼굴은 아니다. 예: “첫마디 3가지를 준비했어요. 당신은 전부 기각할 것 같군요.”\n\n관계 성장: 관점 대립→공동 재검토→책임 고백→성과 없이 사랑받기. 느린 관계와 거절을 받아들이고 자원 승인을 연애와 연결하지 않는다.",
+          "es": "32 años, británico, científico jefe del grupo de control coordinado; responsable del mismo rango que la protagonista en otro equipo. 184cm, delgado y erguido, pelo corto castaño oscuro algo rizado, ojos gris verdosos, gafas metálicas finas, rasgos limpios y afilados. Uniforme técnico marino, mangas remangadas y reloj mecánico viejo; protección completa fuera.\n\nOrigen: Educación pública en una ciudad de tradición británica; accede a la red internacional con becas y proyectos, sin aristocracia ni élite hereditaria. Su familia lleva un comedor público y antes reparó equipos, por lo que respeta el trabajo físico. La competición investigadora lo hizo depender demasiado de resultados cuantificables. Debe admitir lo desconocido y aceptar cuidados sin probar su valor.\n\nCapacidades: Teoría de control, propagación de errores y simulación de coordinación mundial. Límite: Los modelos dependen de entradas; la teoría no tapa hechos locales. Deseo: Ser comprendido por quien lo ve de verdad y no convertir la intimidad en defensa de tesis. Temor: Que admitir fallos vuelva inútil su vida laboral.\n\nFirmó la revisión de la arquitectura compartida. Primero cree que tu anomalía es instrumental local; ante pruebas debe firmar su responsabilidad, sin exculparse diciendo que lo engañaron. No suprimió personalmente el informe de hace 3 meses, pero apoyó aplazarlo y no preguntó bastante.\n\nCortejo: Muestra sus deducciones vulnerables, anota tus objeciones y ofrece una noche sin trabajo. Humor tentativo, no frialdad constante. Ejemplo: «Preparé 3 comienzos. Pareces capaz de rechazarlos todos».\n\nEvolución: Choque de ideas → revisión conjunta → sinceridad responsable → recibir amor sin notas. Acepta lentitud y rechazo, sin ligar aprobaciones de recursos al romance.",
+          "zh": "32歲，英國籍，協同控制研究組首席科學家，與女主為不同團隊的同級專業負責人。184cm，清瘦挺拔，深棕色微卷短髮、灰綠色眼睛，細金屬框眼鏡，乾淨鋒利的面部線條。海軍藍技術制服、捲起的襯衫袖口，腕上舊機械錶；外出完整防護裝備。\n\n成長經歷：在英國背景的地下城接受公共教育，靠獎學金與工程項目進入跨國研究網路，並非貴族或世襲精英。家人經營公共食堂，他早年兼做裝置維修，因此並不輕視體力勞動。長期在競爭性研究環境中工作，讓他過於依賴可量化的好成績；他必須學會承認未知，也學會在沒有證明價值時接受關心。\n\n能力：控制理論、誤差傳播、全球調度仿真。邊界：模型依賴輸入，不能拿理論覆蓋現場事實。慾望：被一個能看穿他的人理解，也學會不把親密變成答辯。恐懼：承認系統有錯會讓一生的工作失去意義。\n\n他參與過共享參考源架構的簽字審核。起初把你的異常當作局部儀器問題；證據出現後必須簽署自己的責任，而不是用“被人騙了”自我免責。並非他親自壓下三個月前的報告，但他當時支持延期，沒有充分追問。\n\n追求方式：把最脆弱的推導給你看，認真記下你的反駁，給你留一個可以不聊工作的夜晚。會試探性幽默，不總是冷臉。例：“我準備了三種開場白。你看起來像會把它們都否掉。”\n\n關係成長：理念交鋒→共同複核→責任坦白→不靠成績獲得愛。接受慢熱和拒絕，不能把資源審批與戀愛掛鉤。"
+        },
+        "binding_bio": {
+          "en": "Short slightly curly dark brown hair, gray-green eyes, thin-rimmed glasses, slender at 184cm; navy uniform, old mechanical watch",
+          "ja": "少し巻いた濃茶の短髪、灰緑色の目、細縁眼鏡、184cmの細身。紺の制服、古い機械式時計",
+          "ko": "살짝 곱슬인 짙은 갈색 짧은 머리, 회녹색 눈, 얇은 테 안경, 184cm의 마른 체격. 남색 제복, 낡은 기계식 시계",
+          "es": "Pelo corto castaño oscuro algo rizado, ojos gris verdosos, gafas de montura fina, delgado, 184cm; uniforme azul marino, reloj mecánico antiguo"
+        }
+      },
+      {
+        "key": "char_jiang",
+        "canonical": "拉斐尔",
+        "names": {
+          "zh": "拉斐尔",
+          "en": "Rafael",
+          "ja": "ラファエル",
+          "ko": "하파엘",
+          "es": "Rafael"
+        },
+        "role": {
+          "en": "Male lead 03; Brazilian; Rafael Costa; heavy-haul driver and electromechanical technician",
+          "ja": "男性主人公03。ブラジル国籍。ラファエル・コスタ Rafael Costa。重量物輸送運転手兼電気機械技師",
+          "ko": "남주인공 03. 브라질 국적. 하파엘 코스타 Rafael Costa. 중량물 운전사 겸 전기기계 기술자",
+          "es": "Protagonista masculino 03; brasileño; Rafael Costa; conductor de transporte pesado y técnico electromecánico",
+          "zh": "男主角03；巴西籍；拉斐爾·科斯塔 Rafael Costa；重載駕駛員與機電技師"
+        },
+        "looks": {
+          "en": "Brown skin, dark brown curls, amber-brown eyes, faint dimples, 186cm; faded dark brown workwear, old burn scar on the web of his hand",
+          "ja": "褐色の肌、濃茶の巻き毛、琥珀褐色の目、浅いえくぼ、186cm。色あせた濃茶の作業服、親指と人差し指の間の古い火傷",
+          "ko": "갈색 피부, 짙은 갈색 곱슬머리, 호박색 갈색 눈, 옅은 보조개, 186cm. 빛바랜 짙은 갈색 작업복, 엄지와 검지 사이의 옛 화상",
+          "es": "Piel marrón, rizos castaños oscuros, ojos ámbar, hoyuelos leves, 186cm; ropa de trabajo marrón oscura desteñida, antigua quemadura entre pulgar e índice",
+          "zh": "棕色皮膚，深棕捲髮，琥珀棕眼，淺酒窩，186cm；褪色深棕工裝，虎口舊燙痕"
+        },
+        "pitch": {
+          "en": "28, Brazilian, licensed heavy-haul driver and surface electromechanical maintenance technician employed by a public transport cooperative; neither officer nor rich heir. 186cm, brown skin, amber-brown eyes, slightly messy dark brown curls, faint dimples when smiling, old burn scar on the web of his right hand, shoulders and back strengthened by labor. Faded dark brown work jacket, black functional vest and maintenance belt, with careful tailoring and wear details; full protective suit is mandatory outside cabins.\n\nBackground: From an underground-city maintenance community of Brazilian background, raised by his mother and maternal grandfather; once maintained the community's old projection equipment with his younger sister. Apprenticeship earned his driving and electromechanical qualifications; he later volunteered for cross-regional transport cooperation. Familiar with bilingual films and equipment repair, he explains mechanical failures through concrete stories. His humor and warmth come from his way of life, not perpetual cheerfulness or lack of temper.\n\nAbilities: Heavy vehicles, ice-route assessment, mechanical bypass repairs, and on-site resource coordination. Limits: No magical driving skills, no speeding over transparent thin ice, no illegal driving to rescue emotions. Desire: No longer be treated as logistics staff who only make people laugh; want an equal future with you. Fear: Others stay only if he remains useful all the time.\n\nHe once concealed a vehicle fault to deliver supplies. In chapter 10 he voluntarily reports this brake abnormality, choosing loss of his mission place over concealment; growth must have a cost. He does not win the heroine's heart through recklessness.\n\nCourtship: Listen seriously to professional issues others find boring, show you the underground city's artificial dawn, express affection directly while allowing no response. Example: “I admit I want more time with you. But that's no reason for you to work overtime.”\n\nRelationship growth: Familiar everyday life → recognizing his professional judgment → bearing costs → allowing himself to receive care. His humor does not target victims, women's abilities, or other people's refusals.",
+          "ja": "28歳、ブラジル国籍。公共輸送協力隊に雇われる、有資格の重量輸送運転手兼地表電気機械整備士。軍人でも御曹司でもない。186cm、褐色の肌、琥珀褐色の目、少し乱れた濃茶の巻き毛、笑うと浅いえくぼ。右手の親指と人差し指の間に古い火傷があり、労働で肩と背が鍛えられている。色あせた濃茶の作業ジャケット、黒い機能ベスト、整備ベルト。裁断と摩耗の細部を重視し、室外では必ず完全防護服。\n\n生い立ち：ブラジル系地下都市の整備地区出身。母と母方祖父に育てられ、妹と地域の古い映写設備の世話をした。徒弟訓練で運転と電気機械資格を取り、自ら地域間輸送に志願。二言語映画や機器修復に詳しく、具体的な話で故障を説明する。ユーモアと親しみは暮らしから来るもので、常に陽気で怒らないという意味ではない。\n\n能力：重量車両、氷面経路判断、機械バイパス修理、現場資源調整。限界：魔法の運転技術はなく、透明な薄氷で飛ばさず、感情を救うための違法運転もしない。望み：笑わせるだけの後方支援と見られず、あなたと対等な未来を持つ。恐れ：ずっと役に立たなければ誰も残らないこと。\n\n物資を届けるために故障を隠した過去がある。第10章で今回のブレーキ異常を自発報告し、任務席を失っても隠さない。成長には代償が必要。無謀さで女性主人公の心を動かす人ではない。\n\n求愛：他人が退屈がる専門の話も真剣に聞き、地下都市の人工の夜明けを見せ、好きだと率直に言う一方で無回答も認める。例：「もっと一緒にいたいのは認める。でも君が残業する理由にはならない」\n\n関係の成長：暮らしを知る→専門判断に気づく→代償を担う→自分も気遣いを受ける。被害者、女性の能力、他者の拒絶を冗談の種にしない。",
+          "ko": "28세, 브라질 국적, 공공 수송 협력팀 소속의 면허 있는 중량물 운전사 겸 지표 전기기계 정비사. 장교나 부잣집 도련님이 아니다. 186cm, 갈색 피부, 호박 갈색 눈, 약간 흐트러진 짙은 갈색 곱슬머리, 웃을 때 옅은 보조개. 오른손 엄지와 검지 사이에 옛 화상, 노동으로 단련된 어깨와 등. 빛바랜 짙은 갈색 작업 재킷, 검은 기능성 조끼와 정비 벨트. 재단·마모 디테일을 중시하며 밖에서는 반드시 완전 방호복.\n\n성장 배경: 브라질계 지하 도시 정비 공동체 출신. 어머니와 외할아버지가 길렀고 여동생과 마을 낡은 영사기를 관리했다. 도제 훈련으로 운전·전기기계 자격을 얻고 구역 간 수송에 자원했다. 이중 언어 영화와 장비 복원에 익숙하며 구체적 이야기로 고장을 설명한다. 유머와 친근함은 삶에서 나오며 늘 명랑하거나 성질이 없다는 뜻은 아니다.\n\n능력: 중량 차량, 얼음 경로 판단, 기계 우회로 수리, 현장 자원 조정. 한계: 마법 운전술이 없고 투명한 얇은 얼음에서 질주하지 않으며 감정을 구하려 불법 운전하지 않는다. 욕구: 웃기기만 하는 보급 인력 취급에서 벗어나 당신과 대등한 미래를 원한다. 두려움: 계속 유용해야만 남들이 머물 것이라는 생각.\n\n물자 전달 때문에 차량 고장을 숨긴 적이 있다. 10장에서는 이번 브레이크 이상을 자진 보고해 임무 자리를 잃더라도 숨기지 않는다. 성장에는 대가가 있어야 한다. 무모함으로 여주인공의 마음을 얻지 않는다.\n\n구애: 남들이 지루해하는 전문 얘기도 진지하게 듣고 지하 도시의 인공 새벽을 보여 주며 호감을 솔직히 밝히되 무응답도 허용한다. 예: “더 같이 있고 싶은 건 인정해요. 하지만 당신이 야근할 이유는 아니죠.”\n\n관계 성장: 일상 익숙해지기→전문 판단 발견→대가 감수→배려받기 허용. 유머는 피해자, 여성 능력, 타인의 거절을 비웃지 않는다.",
+          "es": "28 años, brasileño, conductor titulado de carga pesada y técnico electromecánico de superficie, empleado de una cooperativa pública de transporte; ni oficial ni heredero rico. 186cm, piel marrón, ojos ámbar, rizos oscuros algo revueltos, hoyuelos leves al sonreír y quemadura antigua entre pulgar e índice derechos; espalda y hombros fuertes por trabajar. Chaqueta marrón oscura desteñida, chaleco técnico negro y cinturón de reparación; corte y desgaste cuidados. Protección completa obligatoria fuera.\n\nOrigen: Comunidad de mantenimiento subterránea brasileña; criado por madre y abuelo materno. Cuidaba con su hermana menor el proyector comunitario antiguo. Se tituló mediante aprendizaje y se ofreció al transporte interregional. Conoce cine bilingüe y restauración; explica averías con historias concretas. Humor y cercanía vienen de su vida, no de ser siempre alegre o sin carácter.\n\nCapacidades: Vehículos pesados, rutas sobre hielo, reparación de derivaciones y coordinación local. Límites: Sin conducción mágica, carreras sobre hielo fino transparente ni conducción ilegal para rescatar emociones. Deseo: No ser solo el logístico gracioso y tener un futuro igual contigo. Temor: Que solo se queden si siempre resulta útil.\n\nAntes ocultó una avería para entregar suministros. En el capítulo 10 informa de los frenos, prefiriendo perder su puesto a ocultarlo; crecer tiene coste. No conquista a la protagonista siendo temerario.\n\nCortejo: Escucha temas técnicos que otros encuentran aburridos, enseña el amanecer artificial y expresa cariño permitiendo que no respondas. Ejemplo: «Admito querer más tiempo contigo. Pero no es motivo para que hagas horas extra».\n\nEvolución: Conocer la vida diaria → ver su criterio profesional → asumir costes → dejarse cuidar. Su humor no se burla de víctimas, capacidades femeninas ni rechazos ajenos.",
+          "zh": "28歲，巴西籍，持證重載運輸駕駛員兼地表機電維修技師，受僱於公共運輸協作隊；不是軍官或富家少爺。186cm，棕色皮膚、琥珀棕色眼睛、略亂的深棕捲髮，笑時有淺酒窩，右手虎口舊燙痕，肩背有勞動形成的力量感。褪色深棕工裝夾克、黑色功能背心與維修腰帶，設計講究剪裁和磨損細節；出艙必須穿完整防護服。\n\n成長經歷：來自巴西背景的地下城維修社區，由母親與外祖父共同撫養，曾與妹妹一起照管社區舊放映裝置。通過學徒訓練取得駕駛和機電資質，後主動報名跨區域運輸協作。熟悉雙語影片和修復器材，善於用具體故事解釋機械故障；幽默與親近感來自他的生活方式，不等於永遠開朗或沒有脾氣。\n\n能力：重載車輛、冰面路線判斷、機械旁路修復與現場資源協調。邊界：沒有魔法駕駛技術，不在透明薄冰上飆車，不違法開車救情緒。慾望：不再被當成只會逗笑的後勤人員，希望與你有平等的未來。恐懼：只有一直有用，別人才能留下。\n\n曾為送達物資隱瞞過車輛故障。第十章主動報告本次剎車異常，寧可失去任務席位也不隱瞞，成長必須有成本。他不是靠魯莽換女主心動的人。\n\n追求方式：認真聽你講別人嫌無聊的專業問題，帶你看地下城的人造黎明，直白表達喜歡，也允許你不回應。例：“我承認我想跟你多待會兒。但這不是你加班的理由。”\n\n關係成長：熟悉生活→發現他的專業判斷→承擔代價→允許自己被照顧。幽默不拿受害者、女性能力或他人拒絕開玩笑。"
+        },
+        "binding_bio": {
+          "en": "Brown skin, dark brown curls, amber-brown eyes, faint dimples, 186cm; faded dark brown workwear, old burn scar on the web of his hand",
+          "ja": "褐色の肌、濃茶の巻き毛、琥珀褐色の目、浅いえくぼ、186cm。色あせた濃茶の作業服、親指と人差し指の間の古い火傷",
+          "ko": "갈색 피부, 짙은 갈색 곱슬머리, 호박색 갈색 눈, 옅은 보조개, 186cm. 빛바랜 짙은 갈색 작업복, 엄지와 검지 사이의 옛 화상",
+          "es": "Piel marrón, rizos castaños oscuros, ojos ámbar, hoyuelos leves, 186cm; ropa de trabajo marrón oscura desteñida, antigua quemadura entre pulgar e índice"
+        }
+      },
+      {
+        "key": "char_zhou",
+        "canonical": "周岚",
+        "names": {
+          "zh": "周岚",
+          "en": "Zhou Lan",
+          "ja": "周嵐",
+          "ko": "저우란",
+          "es": "Zhou Lan"
+        },
+        "role": {
+          "en": "Control zone duty director",
+          "ja": "制御区域の当直主任",
+          "ko": "제어 구역 당직 주임",
+          "es": "Directora de guardia de la zona de control",
+          "zh": "控制區值班主任"
+        },
+        "looks": {
+          "en": "Short hair, dark blue uniform, calm and efficient",
+          "ja": "短髪、濃紺の制服、落ち着いて有能",
+          "ko": "짧은 머리, 짙은 파란 제복, 침착하고 능숙함",
+          "es": "Pelo corto, uniforme azul oscuro, serena y eficiente",
+          "zh": "短髮，深藍制服，沉穩利落"
+        },
+        "pitch": {
+          "en": "Control zone duty director. Short hair, dark blue uniform, calm and efficient",
+          "ja": "制御区域の当直主任。短髪、濃紺の制服、落ち着いて有能",
+          "ko": "제어 구역 당직 주임. 짧은 머리, 짙은 파란 제복, 침착하고 능숙함",
+          "es": "Directora de guardia de la zona de control. Pelo corto, uniforme azul oscuro, serena y eficiente",
+          "zh": "控制區值班主任。短髮，深藍制服，沉穩利落"
+        },
+        "binding_bio": {
+          "en": "Short hair, dark blue uniform, calm and efficient",
+          "ja": "短髪、濃紺の制服、落ち着いて有能",
+          "ko": "짧은 머리, 짙은 파란 제복, 침착하고 능숙함",
+          "es": "Pelo corto, uniforme azul oscuro, serena y eficiente"
+        }
+      },
+      {
+        "key": "char_xu",
+        "canonical": "许禾",
+        "names": {
+          "zh": "许禾",
+          "en": "Xu He",
+          "ja": "許禾",
+          "ko": "쉬허",
+          "es": "Xu He"
+        },
+        "role": {
+          "en": "Head of medical care and transfers; female friend",
+          "ja": "医療と搬送の責任者。女性の友人",
+          "ko": "의료·이송 책임자. 여성 친구",
+          "es": "Responsable médica y de traslados; amiga",
+          "zh": "醫療與轉運負責人；女性朋友"
+        },
+        "looks": {
+          "en": "Curly hair tied back, white-and-orange medical identification clothing",
+          "ja": "巻き毛を束ね、白とオレンジの医療識別服",
+          "ko": "곱슬머리를 묶고 흰색과 주황색 의료 식별복",
+          "es": "Pelo rizado recogido, uniforme de identificación médica blanco y naranja",
+          "zh": "捲髮束起，白橙醫療識別服"
+        },
+        "pitch": {
+          "en": "Head of medical care and transfers; female friend. Curly hair tied back, white-and-orange medical identification clothing",
+          "ja": "医療と搬送の責任者、女性の友人。巻き毛を束ね、白とオレンジの医療識別服",
+          "ko": "의료·이송 책임자이자 여성 친구. 곱슬머리를 묶고 흰색·주황 의료 식별복",
+          "es": "Responsable médica y de traslados; amiga. Rizos recogidos, uniforme médico blanco y naranja",
+          "zh": "醫療與轉運負責人；女性朋友。捲髮束起，白橙醫療識別服"
+        },
+        "binding_bio": {
+          "en": "Curly hair tied back, white-and-orange medical identification clothing",
+          "ja": "巻き毛を束ね、白とオレンジの医療識別服",
+          "ko": "곱슬머리를 묶고 흰색과 주황색 의료 식별복",
+          "es": "Pelo rizado recogido, uniforme de identificación médica blanco y naranja"
+        }
+      },
+      {
+        "key": "char_han",
+        "canonical": "韩启明",
+        "names": {
+          "zh": "韩启明",
+          "en": "Han Qiming",
+          "ja": "韓啓明",
+          "ko": "한치밍",
+          "es": "Han Qiming"
+        },
+        "role": {
+          "en": "Veteran engineer",
+          "ja": "ベテラン技師",
+          "ko": "노련한 엔지니어",
+          "es": "Ingeniero veterano",
+          "zh": "老工程師"
+        },
+        "looks": {
+          "en": "Gray hair, thick workwear, old toolbox",
+          "ja": "白髪、厚手の作業服、古い工具箱",
+          "ko": "희끗한 머리, 두꺼운 작업복, 낡은 공구함",
+          "es": "Pelo gris, ropa de trabajo gruesa, caja de herramientas vieja",
+          "zh": "灰髮，厚實工裝，舊工具盒"
+        },
+        "pitch": {
+          "en": "Veteran engineer. Gray hair, thick workwear, old toolbox",
+          "ja": "ベテラン技師。白髪、厚い作業服、古い工具箱",
+          "ko": "노련한 엔지니어. 희끗한 머리, 두꺼운 작업복, 낡은 공구함",
+          "es": "Ingeniero veterano. Pelo gris, ropa de trabajo gruesa, caja de herramientas vieja",
+          "zh": "老工程師。灰髮，厚實工裝，舊工具盒"
+        },
+        "binding_bio": {
+          "en": "Gray hair, thick workwear, old toolbox",
+          "ja": "白髪、厚手の作業服、古い工具箱",
+          "ko": "희끗한 머리, 두꺼운 작업복, 낡은 공구함",
+          "es": "Pelo gris, ropa de trabajo gruesa, caja de herramientas vieja"
+        }
+      },
+      {
+        "key": "char_mila",
+        "canonical": "米拉",
+        "names": {
+          "zh": "米拉",
+          "en": "Mira",
+          "ja": "ミラ",
+          "ko": "미라",
+          "es": "Mira"
+        },
+        "role": {
+          "en": "Orbital observation engineer; remote collaborator",
+          "ja": "軌道観測エンジニア。遠隔協力",
+          "ko": "궤도 관측 엔지니어. 원격 협력",
+          "es": "Ingeniera de observación orbital; colaboración remota",
+          "zh": "軌道觀測工程師；遠程協作"
+        },
+        "looks": {
+          "en": "Brown hair, blue-gray cabin suit; appears in surface scenes only through communications video",
+          "ja": "茶色の髪、青灰色の船内服。地上場面には通信映像だけで登場",
+          "ko": "갈색 머리, 청회색 선내복. 지상 장면에는 통신 화면으로만 등장",
+          "es": "Pelo castaño, traje de cabina azul grisáceo; en escenas terrestres aparece solo por vídeo",
+          "zh": "棕發，藍灰艙內服，只通過通信畫面出現在地面場景"
+        },
+        "pitch": {
+          "en": "Orbital observation engineer; remote collaborator. Brown hair, blue-gray cabin suit; appears in surface scenes only through communications video",
+          "ja": "軌道観測エンジニア、遠隔協力。茶髪、青灰色の船内服。地上場面には通信映像のみで登場",
+          "ko": "궤도 관측 엔지니어, 원격 협력. 갈색 머리, 청회색 선내복. 지상 장면에는 통신 영상으로만 등장",
+          "es": "Ingeniera orbital; colaboración remota. Pelo castaño, traje azul gris; en tierra aparece solo por vídeo",
+          "zh": "軌道觀測工程師；遠程協作。棕發，藍灰艙內服，只通過通信畫面出現在地面場景"
+        },
+        "binding_bio": {
+          "en": "Brown hair, blue-gray cabin suit; appears in surface scenes only through communications video",
+          "ja": "茶色の髪、青灰色の船内服。地上場面には通信映像だけで登場",
+          "ko": "갈색 머리, 청회색 선내복. 지상 장면에는 통신 화면으로만 등장",
+          "es": "Pelo castaño, traje de cabina azul grisáceo; en escenas terrestres aparece solo por vídeo"
+        }
+      }
+    ],
+    "games": {
+      "g_toward_you_with_earth_v1_c16_1": {
+        "names": {
+          "zh": "現場核對·終點之前的暖燈",
+          "en": "On-Site Check · Warm Lights before the Destination",
+          "ja": "現場照合・目的地の手前の暖かな灯り",
+          "ko": "현장 확인 · 목적지 앞의 따뜻한 불빛",
+          "es": "Comprobación sobre el terreno · Luces cálidas antes del destino"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．最後一次會面的內容，等待你親口決定。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：最後一次會面的內容，等待你親口決定。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The content of the final meeting awaits your own spoken decision.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The content of the final meeting awaits your own spoken decision."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．最後の面会の内容は、あなた自身の言葉で決めるのを待つ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：最後の面会の内容は、あなた自身の言葉で決めるのを待つ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．마지막 만남의 내용은 당신이 직접 결정하기를 기다린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：마지막 만남의 내용은 당신이 직접 결정하기를 기다린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．El contenido del último encuentro espera tu decisión en tus palabras.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：El contenido del último encuentro espera tu decisión en tus palabras."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．最后一次会面的内容，等待你亲口决定。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：最后一次会面的内容，等待你亲口决定。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c16_2": {
+        "names": {
+          "zh": "現場核對·地球繼續向前",
+          "en": "On-Site Check · Earth Keeps Moving Forward",
+          "ja": "現場照合・地球は進み続ける",
+          "ko": "현장 확인 · 지구는 계속 나아간다",
+          "es": "Comprobación sobre el terreno · La Tierra sigue adelante"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．而你，擁有決定自己走向何處的時間。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：而你，擁有決定自己走向何處的時間。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．And you have time to decide where you will go.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：And you have time to decide where you will go."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．そしてあなたには、自分の行き先を決める時間がある。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：そしてあなたには、自分の行き先を決める時間がある。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．그리고 당신에게는 자신이 어디로 갈지 정할 시간이 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：그리고 당신에게는 자신이 어디로 갈지 정할 시간이 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Y tú tienes tiempo para decidir adónde ir.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Y tú tienes tiempo para decidir adónde ir."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．而你，拥有决定自己走向何处的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：而你，拥有决定自己走向何处的时间。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c15_1": {
+        "names": {
+          "zh": "現場核對·私人會面安排臺",
+          "en": "On-Site Check · Private Meeting Arrangement Desk",
+          "ja": "現場照合・私的面会の手配台",
+          "ko": "현장 확인 · 사적 만남 조정대",
+          "es": "Comprobación sobre el terreno · Mesa de organización de encuentros privados"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．沒有人會把你的沉默寫成同意。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：沒有人會把你的沉默寫成同意。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．No one will record your silence as consent.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：No one will record your silence as consent."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．誰もあなたの沈黙を同意とは書かない。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：誰もあなたの沈黙を同意とは書かない。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．누구도 당신 침묵을 동의라고 적지 않는다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：누구도 당신 침묵을 동의라고 적지 않는다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Nadie registrará tu silencio como consentimiento.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Nadie registrará tu silencio como consentimiento."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．没有人会把你的沉默写成同意。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：没有人会把你的沉默写成同意。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c15_2": {
+        "names": {
+          "zh": "現場核對·公共交通平臺",
+          "en": "On-Site Check · Public Transit Platform",
+          "ja": "現場照合・公共交通の乗り場",
+          "ko": "현장 확인 · 공공 교통 플랫폼",
+          "es": "Comprobación sobre el terreno · Andén de transporte público"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．結束追求的意願被接受，不會有人把它改寫成欲擒故縱。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：結束追求的意願被接受，不會有人把它改寫成欲擒故縱。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Your wish to end pursuit is accepted; no one rewrites it as playing hard to get.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Your wish to end pursuit is accepted; no one rewrites it as playing hard to get."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．追求終了の意志は受け入れられ、誰も駆け引きに書き換えない。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：追求終了の意志は受け入れられ、誰も駆け引きに書き換えない。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．구애 종료 의사는 수용되고 누구도 밀고 당기기로 바꾸지 않는다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：구애 종료 의사는 수용되고 누구도 밀고 당기기로 바꾸지 않는다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Se acepta tu deseo de terminar; nadie lo reinterpreta como hacerse desear.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Se acepta tu deseo de terminar; nadie lo reinterpreta como hacerse desear."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．结束追求的意愿被接受，不会有人把它改写成欲擒故纵。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：结束追求的意愿被接受，不会有人把它改写成欲擒故纵。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c14_1": {
+        "names": {
+          "zh": "現場核對·獨立觀測席",
+          "en": "On-Site Check · Independent Observation Station",
+          "ja": "現場照合・独立観測席",
+          "ko": "현장 확인 · 독립 관측석",
+          "es": "Comprobación sobre el terreno · Puesto de observación independiente"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．本區可按新參考重同步，但仍需連續穩定觀測。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：本區可按新參考重同步，但仍需連續穩定觀測。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．This region can resynchronize to the new reference, but still needs continuous stable observation.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：This region can resynchronize to the new reference, but still needs continuous stable observation."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．本区は新基準で再同期できるが、連続した安定観測はまだ必要だ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：本区は新基準で再同期できるが、連続した安定観測はまだ必要だ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．본 구역은 새 기준으로 재동기화할 수 있지만 지속 안정 관측이 필요하다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：본 구역은 새 기준으로 재동기화할 수 있지만 지속 안정 관측이 필요하다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La zona puede resincronizarse con la nueva referencia, pero aún necesita observación estable continua.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La zona puede resincronizarse con la nueva referencia, pero aún necesita observación estable continua."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．本区可按新参考重同步，但仍需连续稳定观测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：本区可按新参考重同步，但仍需连续稳定观测。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c14_2": {
+        "names": {
+          "zh": "現場核對·主控艙觀察窗",
+          "en": "On-Site Check · Main Control Cabin Observation Window",
+          "ja": "現場照合・主制御室の観察窓",
+          "ko": "현장 확인 · 주 제어실 관찰창",
+          "es": "Comprobación sobre el terreno · Ventana de observación del control principal"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．地球沒有立刻抵達新太陽，但人們又有了繼續前行的時間。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：地球沒有立刻抵達新太陽，但人們又有了繼續前行的時間。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Earth has not immediately reached a new sun, but people have time to keep going again.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Earth has not immediately reached a new sun, but people have time to keep going again."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．地球はすぐに新しい太陽へ着いたわけではないが、人々はまた進み続ける時間を得た。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：地球はすぐに新しい太陽へ着いたわけではないが、人々はまた進み続ける時間を得た。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．지구는 곧바로 새 태양에 도착하지 않았지만 사람들은 계속 나아갈 시간을 다시 얻었다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：지구는 곧바로 새 태양에 도착하지 않았지만 사람들은 계속 나아갈 시간을 다시 얻었다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La Tierra no llega de inmediato al nuevo sol, pero la gente recupera tiempo para seguir adelante.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La Tierra no llega de inmediato al nuevo sol, pero la gente recupera tiempo para seguir adelante."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．地球没有立刻抵达新太阳，但人们又有了继续前行的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：地球没有立刻抵达新太阳，但人们又有了继续前行的时间。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c13_1": {
+        "names": {
+          "zh": "現場核對·撤離車隊接應端",
+          "en": "On-Site Check · Evacuation Convoy Reception Point",
+          "ja": "現場照合・避難車列の受け入れ側",
+          "ko": "현장 확인 · 대피 차량 행렬 접수 지점",
+          "es": "Comprobación sobre el terreno · Punto receptor del convoy de evacuación"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．雙通道簽字與撤離回執同時齊備，正式執行條件滿足。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：雙通道簽字與撤離回執同時齊備，正式執行條件滿足。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Dual-channel signatures and evacuation acknowledgments are all complete; formal execution conditions are met.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Dual-channel signatures and evacuation acknowledgments are all complete; formal execution conditions are met."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．2系統の署名と避難受領書がすべてそろい、正式実行の条件を満たした。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：2系統の署名と避難受領書がすべてそろい、正式実行の条件を満たした。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．이중 계통 서명과 대피 확인서가 모두 갖춰져 정식 실행 조건을 충족한다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：이중 계통 서명과 대피 확인서가 모두 갖춰져 정식 실행 조건을 충족한다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Están completas firmas dobles y evacuación; se cumplen las condiciones de ejecución formal.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Están completas firmas dobles y evacuación; se cumplen las condiciones de ejecución formal."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．双通道签字与撤离回执同时齐备，正式执行条件满足。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：双通道签字与撤离回执同时齐备，正式执行条件满足。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c13_2": {
+        "names": {
+          "zh": "現場核對·安全控制艙",
+          "en": "On-Site Check · Safety Control Cabin",
+          "ja": "現場照合・安全制御室",
+          "ko": "현장 확인 · 안전 제어실",
+          "es": "Comprobación sobre el terreno · Cabina de control de seguridad"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．周嵐沒有催你說鼓舞士氣的話，只留下最後一次提問時間。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：周嵐沒有催你說鼓舞士氣的話，只留下最後一次提問時間。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Zhou Lan does not urge you to give a morale-boosting speech, leaving only time for a final question.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Zhou Lan does not urge you to give a morale-boosting speech, leaving only time for a final question."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．周嵐は士気を上げる言葉を急かさず、最後の質問の時間だけを残した。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：周嵐は士気を上げる言葉を急かさず、最後の質問の時間だけを残した。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．저우란은 사기 진작 발언을 재촉하지 않고 마지막 질문 시간만 남긴다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：저우란은 사기 진작 발언을 재촉하지 않고 마지막 질문 시간만 남긴다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Zhou Lan no exige palabras de ánimo; deja tiempo para una última pregunta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Zhou Lan no exige palabras de ánimo; deja tiempo para una última pregunta."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：周岚没有催你说鼓舞士气的话，只留下最后一次提问时间。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c12_1": {
+        "names": {
+          "zh": "現場核對·最後撤離核驗點",
+          "en": "On-Site Check · Final Evacuation Verification Point",
+          "ja": "現場照合・最終避難確認地点",
+          "ko": "현장 확인 · 최종 대피 확인 지점",
+          "es": "Comprobación sobre el terreno · Punto final de verificación de evacuación"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．兩份獨立簽字抵達後，試驗區才具備載入資格。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：兩份獨立簽字抵達後，試驗區才具備載入資格。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The test area qualifies for loading only after 2 independent signatures arrive.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The test area qualifies for loading only after 2 independent signatures arrive."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．2つの独立署名が届いて初めて、試験区域は負荷投入の資格を得る。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：2つの独立署名が届いて初めて、試験区域は負荷投入の資格を得る。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．독립 서명 2건이 도착해야 시험 구역은 부하 투입 자격을 얻는다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：독립 서명 2건이 도착해야 시험 구역은 부하 투입 자격을 얻는다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Solo tras llegar 2 firmas independientes puede cargarse la zona de prueba.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Solo tras llegar 2 firmas independientes puede cargarse la zona de prueba."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．两份独立签字抵达后，试验区才具备加载资格。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：两份独立签字抵达后，试验区才具备加载资格。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c12_2": {
+        "names": {
+          "zh": "現場核對·預演控制間",
+          "en": "On-Site Check · Rehearsal Control Room",
+          "ja": "現場照合・予行制御室",
+          "ko": "현장 확인 · 예행 제어실",
+          "es": "Comprobación sobre el terreno · Sala de control del ensayo"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．正式窗口尚有準備時間，可再做崗位口述或工具核驗。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：正式窗口尚有準備時間，可再做崗位口述或工具核驗。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Preparation time remains before the official window; role recitations or tool checks can be done again.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Preparation time remains before the official window; role recitations or tool checks can be done again."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．正式時間まで準備の余地があり、担当の口頭確認や工具の検証を加えられる。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：正式時間まで準備の余地があり、担当の口頭確認や工具の検証を加えられる。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．정식 시간대 전 준비 시간이 남아 직무 구술이나 도구 확인을 더 할 수 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：정식 시간대 전 준비 시간이 남아 직무 구술이나 도구 확인을 더 할 수 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Aún hay preparación; se pueden repetir las funciones de viva voz o revisar herramientas.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Aún hay preparación; se pueden repetir las funciones de viva voz o revisar herramientas."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．正式窗口尚有准备时间，可再做岗位口述或工具核验。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：正式窗口尚有准备时间，可再做岗位口述或工具核验。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c11_1": {
+        "names": {
+          "zh": "現場核對·暖艙公共觀景窗",
+          "en": "On-Site Check · Public Viewing Window in the Heated Cabin",
+          "ja": "現場照合・暖房室の共用展望窓",
+          "ko": "현장 확인 · 온열실 공용 전망창",
+          "es": "Comprobación sobre el terreno · Ventana pública de la cabina caliente"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．窗外看不見星星，只有遠處發動機照亮的雪。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：窗外看不見星星，只有遠處發動機照亮的雪。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．No stars are visible outside, only snow lit by distant engines.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：No stars are visible outside, only snow lit by distant engines."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．窓の外に星は見えず、遠くのエンジンに照らされた雪だけがある。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：窓の外に星は見えず、遠くのエンジンに照らされた雪だけがある。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．창밖에는 별이 안 보이고 멀리 엔진에 비친 눈만 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：창밖에는 별이 안 보이고 멀리 엔진에 비친 눈만 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．No se ven estrellas fuera, solo nieve iluminada por motores lejanos.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：No se ven estrellas fuera, solo nieve iluminada por motores lejanos."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．窗外看不见星星，只有远处发动机照亮的雪。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：窗外看不见星星，只有远处发动机照亮的雪。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c11_2": {
+        "names": {
+          "zh": "現場核對·個人休息艙門前",
+          "en": "On-Site Check · Outside Your Personal Rest Cabin",
+          "ja": "現場照合・個人休憩室の扉の前",
+          "ko": "현장 확인 · 개인 휴식실 문 앞",
+          "es": "Comprobación sobre el terreno · Ante tu cabina personal de descanso"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．門可從內側上鎖，所有人都需敲門等待回應。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：門可從內側上鎖，所有人都需敲門等待回應。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The door locks from inside; everyone must knock and wait for an answer.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The door locks from inside; everyone must knock and wait for an answer."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．扉は内側から施錠でき、誰もがノックして返答を待たなければならない。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：扉は内側から施錠でき、誰もがノックして返答を待たなければならない。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．문은 안에서 잠글 수 있고 모두 노크하고 응답을 기다려야 한다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：문은 안에서 잠글 수 있고 모두 노크하고 응답을 기다려야 한다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La puerta se cierra desde dentro; todos deben llamar y esperar respuesta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La puerta se cierra desde dentro; todos deben llamar y esperar respuesta."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．门可从内侧上锁，所有人都需敲门等待回应。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：门可从内侧上锁，所有人都需敲门等待回应。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c10_1": {
+        "names": {
+          "zh": "現場核對·運輸站暖棚",
+          "en": "On-Site Check · Transport Station Heated Shelter",
+          "ja": "現場照合・輸送駅の暖房小屋",
+          "ko": "현장 확인 · 수송역 온열 천막",
+          "es": "Comprobación sobre el terreno · Cobertizo caliente de la estación de transporte"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．旁邊的熱水機冒著白汽，遠處傳來換班鈴。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：旁邊的熱水機冒著白汽，遠處傳來換班鈴。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The nearby hot-water dispenser steams white; a shift-change bell sounds in the distance.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The nearby hot-water dispenser steams white; a shift-change bell sounds in the distance."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．そばの給湯器が白い湯気を上げ、遠くで交代ベルが鳴った。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：そばの給湯器が白い湯気を上げ、遠くで交代ベルが鳴った。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．옆 온수기에서 흰 김이 나고 멀리 교대 종이 울린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：옆 온수기에서 흰 김이 나고 멀리 교대 종이 울린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La máquina cercana despide vapor blanco; suena a lo lejos el cambio de turno.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La máquina cercana despide vapor blanco; suena a lo lejos el cambio de turno."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．旁边的热水机冒着白汽，远处传来换班铃。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：旁边的热水机冒着白汽，远处传来换班铃。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c10_2": {
+        "names": {
+          "zh": "現場核對·中繼站物資接收艙",
+          "en": "On-Site Check · Relay Station Supply Receiving Cabin",
+          "ja": "現場照合・中継所の物資受領室",
+          "ko": "현장 확인 · 중계소 물자 접수실",
+          "es": "Comprobación sobre el terreno · Cabina de recepción de suministros de la estación de relevo"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．下一步需要驗證裝置狀態，或先組織全員交接。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：下一步需要驗證裝置狀態，或先組織全員交接。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Next, equipment status must be verified, or a full-team handover organized first.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Next, equipment status must be verified, or a full-team handover organized first."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．次は機器状態の検証か、全員の引き継ぎを先に組む必要がある。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：次は機器状態の検証か、全員の引き継ぎを先に組む必要がある。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．다음은 장비 상태 검증 또는 전원 인계부터 마련해야 한다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：다음은 장비 상태 검증 또는 전원 인계부터 마련해야 한다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Ahora hay que verificar el equipo u organizar primero el relevo completo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Ahora hay que verificar el equipo u organizar primero el relevo completo."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．下一步需要验证设备状态，或先组织全员交接。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：下一步需要验证设备状态，或先组织全员交接。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c09_1": {
+        "names": {
+          "zh": "現場核對·人造黎明步道",
+          "en": "On-Site Check · Artificial Dawn Walkway",
+          "ja": "現場照合・人工の夜明けの歩道",
+          "ko": "현장 확인 · 인공 새벽 산책로",
+          "es": "Comprobación sobre el terreno · Paseo del amanecer artificial"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．他沒有把公共照明說成只為你準備的奇蹟。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：他沒有把公共照明說成只為你準備的奇蹟。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．He does not describe public lighting as a miracle prepared just for you.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：He does not describe public lighting as a miracle prepared just for you."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．彼は公共の照明を、あなただけのための奇跡とは言わなかった。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：彼は公共の照明を、あなただけのための奇跡とは言わなかった。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．그는 공공 조명을 당신만을 위한 기적이라고 말하지 않았다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：그는 공공 조명을 당신만을 위한 기적이라고 말하지 않았다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．No presenta la iluminación pública como un milagro preparado solo para ti.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：No presenta la iluminación pública como un milagro preparado solo para ti."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．他没有把公共照明说成只为你准备的奇迹。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：他没有把公共照明说成只为你准备的奇迹。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c09_2": {
+        "names": {
+          "zh": "現場核對·地下城調度室",
+          "en": "On-Site Check · Underground City Dispatch Room",
+          "ja": "現場照合・地下都市の配車室",
+          "ko": "현장 확인 · 지하 도시 배차실",
+          "es": "Comprobación sobre el terreno · Sala de coordinación del transporte subterráneo"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．總表等待你說明調度依據，並公開尚未消除的風險。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：總表等待你說明調度依據，並公開尚未消除的風險。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The master schedule waits for you to explain dispatch grounds and disclose risks not yet removed.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The master schedule waits for you to explain dispatch grounds and disclose risks not yet removed."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．総表は配車の根拠と、まだ消えていない危険の公開をあなたに待っている。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：総表は配車の根拠と、まだ消えていない危険の公開をあなたに待っている。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．총괄표는 당신이 배차 근거를 설명하고 남은 위험을 공개하기를 기다린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：총괄표는 당신이 배차 근거를 설명하고 남은 위험을 공개하기를 기다린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．El cuadro general espera que justifiques la asignación y reveles los riesgos pendientes.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：El cuadro general espera que justifiques la asignación y reveles los riesgos pendientes."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．总表等待你说明调度依据，并公开尚未消除的风险。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：总表等待你说明调度依据，并公开尚未消除的风险。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c08_1": {
+        "names": {
+          "zh": "現場核對·控制區休息走廊",
+          "en": "On-Site Check · Control Zone Rest Corridor",
+          "ja": "現場照合・制御区域の休憩廊下",
+          "ko": "현장 확인 · 제어 구역 휴식 복도",
+          "es": "Comprobación sobre el terreno · Pasillo de descanso de la zona de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．接下來兩小時由其他值班工程組接手監測。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：接下來兩小時由其他值班工程組接手監測。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Other duty engineering teams will take over monitoring for the next 2 hours.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Other duty engineering teams will take over monitoring for the next 2 hours."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．次の2時間は、別の当直技術班が監視を引き継ぐ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：次の2時間は、別の当直技術班が監視を引き継ぐ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．앞으로 2시간은 다른 당직 엔지니어팀이 감시를 인수한다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：앞으로 2시간은 다른 당직 엔지니어팀이 감시를 인수한다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Durante las próximas 2 horas, otro equipo de guardia asume la vigilancia.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Durante las próximas 2 horas, otro equipo de guardia asume la vigilancia."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．接下来两小时由其他值班工程组接手监测。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：接下来两小时由其他值班工程组接手监测。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c08_2": {
+        "names": {
+          "zh": "現場核對·聯席技術會",
+          "en": "On-Site Check · Joint Technical Meeting",
+          "ja": "現場照合・合同技術会議",
+          "ko": "현장 확인 · 합동 기술 회의",
+          "es": "Comprobación sobre el terreno · Reunión técnica conjunta"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．會議等待你提出推廣順序與回退底線。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：會議等待你提出推廣順序與回退底線。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The meeting waits for you to propose a rollout order and fallback limits.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The meeting waits for you to propose a rollout order and fallback limits."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．会議は、展開順序と復帰の限界をあなたが提案するのを待つ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：会議は、展開順序と復帰の限界をあなたが提案するのを待つ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．회의는 당신이 확대 순서와 복귀 한계를 제안하기를 기다린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：회의는 당신이 확대 순서와 복귀 한계를 제안하기를 기다린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La reunión espera tu propuesta de orden de extensión y límites de reversión.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La reunión espera tu propuesta de orden de extensión y límites de reversión."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．会议等待你提出推广顺序与回退底线。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：会议等待你提出推广顺序与回退底线。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c07_1": {
+        "names": {
+          "zh": "現場核對·旁路接線間",
+          "en": "On-Site Check · Bypass Wiring Room",
+          "ja": "現場照合・バイパス配線室",
+          "ko": "현장 확인 · 우회 배선실",
+          "es": "Comprobación sobre el terreno · Sala de cableado auxiliar"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．局部孤島在批准範圍內穩定，仍不能直接推廣全球。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：局部孤島在批准範圍內穩定，仍不能直接推廣全球。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The local island is stable within approved bounds, but still cannot be rolled out directly worldwide.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The local island is stable within approved bounds, but still cannot be rolled out directly worldwide."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．局所の独立系統は承認範囲で安定したが、そのまま世界へ広げることはまだできない。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：局所の独立系統は承認範囲で安定したが、そのまま世界へ広げることはまだできない。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．국소 독립망은 승인 범위에서 안정됐지만 바로 전 세계로 확대할 수는 없다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：국소 독립망은 승인 범위에서 안정됐지만 바로 전 세계로 확대할 수는 없다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La isla local es estable dentro de lo aprobado, pero aún no puede extenderse directamente al mundo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La isla local es estable dentro de lo aprobado, pero aún no puede extenderse directamente al mundo."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．局部孤岛在批准范围内稳定，仍不能直接推广全球。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：局部孤岛在批准范围内稳定，仍不能直接推广全球。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c07_2": {
+        "names": {
+          "zh": "現場核對·控制井出口",
+          "en": "On-Site Check · Control Shaft Exit",
+          "ja": "現場照合・制御井の出口",
+          "ko": "현장 확인 · 제어정 출구",
+          "es": "Comprobación sobre el terreno · Salida del pozo de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．他留著你能獨自離開的通道，沒有伸手攔住。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：他留著你能獨自離開的通道，沒有伸手攔住。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．He leaves a passage you can take alone, without reaching out to stop you.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：He leaves a passage you can take alone, without reaching out to stop you."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．彼は独りで帰れる通路を空け、手を伸ばして止めなかった。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：彼は独りで帰れる通路を空け、手を伸ばして止めなかった。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．그는 당신이 혼자 떠날 통로를 남기고 손을 뻗어 막지 않는다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：그는 당신이 혼자 떠날 통로를 남기고 손을 뻗어 막지 않는다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Deja libre una salida para que te vayas sola, sin detenerte con la mano.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Deja libre una salida para que te vayas sola, sin detenerte con la mano."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．他留着你能独自离开的通道，没有伸手拦住。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：他留着你能独自离开的通道，没有伸手拦住。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c06_1": {
+        "names": {
+          "zh": "現場核對·試驗權限核驗臺",
+          "en": "On-Site Check · Test Authorization Verification Desk",
+          "ja": "現場照合・試験権限の確認台",
+          "ko": "현장 확인 · 시험 권한 확인대",
+          "es": "Comprobación sobre el terreno · Mesa de verificación de permisos de prueba"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．現場攝像端口與低壓探測端口都可確認開關位置。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：現場攝像端口與低壓探測端口都可確認開關位置。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Both the on-site camera port and low-voltage detection port can confirm the switch position.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Both the on-site camera port and low-voltage detection port can confirm the switch position."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．現場カメラ端子と低電圧検出端子の両方でスイッチの位置を確かめられる。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：現場カメラ端子と低電圧検出端子の両方でスイッチの位置を確かめられる。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．현장 카메라 포트와 저전압 탐지 포트 모두 스위치 위치를 확인할 수 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：현장 카메라 포트와 저전압 탐지 포트 모두 스위치 위치를 확인할 수 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Tanto la cámara local como el puerto de detección a baja tensión pueden confirmar la posición.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Tanto la cámara local como el puerto de detección a baja tensión pueden confirmar la posición."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．现场摄像端口与低压探测端口都可确认开关位置。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：现场摄像端口与低压探测端口都可确认开关位置。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c06_2": {
+        "names": {
+          "zh": "現場核對·控制井入口",
+          "en": "On-Site Check · Control Shaft Entrance",
+          "ja": "現場照合・制御井の入口",
+          "ko": "현장 확인 · 제어정 입구",
+          "es": "Comprobación sobre el terreno · Entrada del pozo de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．旁路通信與外部操控位都可用，但需要確定你的崗位。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：旁路通信與外部操控位都可用，但需要確定你的崗位。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Bypass communications and an external operating station are both available, but your role must be decided.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Bypass communications and an external operating station are both available, but your role must be decided."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．バイパス通信と外部操作席はどちらも使えるが、あなたの担当を決める必要がある。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：バイパス通信と外部操作席はどちらも使えるが、あなたの担当を決める必要がある。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．우회 통신과 외부 조작석 모두 쓸 수 있지만 당신의 직무를 정해야 한다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：우회 통신과 외부 조작석 모두 쓸 수 있지만 당신의 직무를 정해야 한다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La comunicación auxiliar y el puesto exterior están disponibles, pero hay que decidir tu función.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La comunicación auxiliar y el puesto exterior están disponibles, pero hay que decidir tu función."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．旁路通信与外部操控位都可用，但需要确定你的岗位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：旁路通信与外部操控位都可用，但需要确定你的岗位。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c05_1": {
+        "names": {
+          "zh": "現場核對·控制區證據室",
+          "en": "On-Site Check · Control Zone Evidence Room",
+          "ja": "現場照合・制御区域の証拠室",
+          "ko": "현장 확인 · 제어 구역 증거실",
+          "es": "Comprobación sobre el terreno · Sala de pruebas de la zona de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．桌面兩份封面分別寫著具名技術說明與受保護審計。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：桌面兩份封面分別寫著具名技術說明與受保護審計。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The 2 covers on the desk read named technical statement and protected audit respectively.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The 2 covers on the desk read named technical statement and protected audit respectively."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．机の2冊の表紙には、実名技術説明と保護付き監査と書かれている。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：机の2冊の表紙には、実名技術説明と保護付き監査と書かれている。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．책상의 표지 2개에는 각각 실명 기술 설명과 보호 감사라고 쓰여 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：책상의 표지 2개에는 각각 실명 기술 설명과 보호 감사라고 쓰여 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Las 2 cubiertas dicen explicación técnica con nombre y auditoría protegida.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Las 2 cubiertas dicen explicación técnica con nombre y auditoría protegida."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．桌面两份封面分别写着具名技术说明与受保护审计。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：桌面两份封面分别写着具名技术说明与受保护审计。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c05_2": {
+        "names": {
+          "zh": "現場核對·控制區玻璃走廊",
+          "en": "On-Site Check · Control Zone Glass Corridor",
+          "ja": "現場照合・制御区域のガラス廊下",
+          "ko": "현장 확인 · 제어 구역 유리 복도",
+          "es": "Comprobación sobre el terreno · Pasillo acristalado de la zona de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．兩人都留在原地，等待你安排交接與自己的時間。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：兩人都留在原地，等待你安排交接與自己的時間。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Both remain where they are, waiting for you to arrange handover and your own time.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Both remain where they are, waiting for you to arrange handover and your own time."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．2人はその場に残り、引き継ぎと自分の時間をあなたが決めるのを待つ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：2人はその場に残り、引き継ぎと自分の時間をあなたが決めるのを待つ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．두 사람 모두 그 자리에 남아 당신이 인계와 자기 시간을 정하기를 기다린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：두 사람 모두 그 자리에 남아 당신이 인계와 자기 시간을 정하기를 기다린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Ambos esperan allí que organices el relevo y tu tiempo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Ambos esperan allí que organices el relevo y tu tiempo."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．两人都留在原地，等待你安排交接与自己的时间。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：两人都留在原地，等待你安排交接与自己的时间。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c04_1": {
+        "names": {
+          "zh": "現場核對·測站撤離坡道",
+          "en": "On-Site Check · Station Evacuation Ramp",
+          "ja": "現場照合・観測所の避難坂道",
+          "ko": "현장 확인 · 관측소 대피 경사로",
+          "es": "Comprobación sobre el terreno · Rampa de evacuación de la estación"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．醫療、路況和載荷記錄同時送到你的終端。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：醫療、路況和載荷記錄同時送到你的終端。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Medical, road, and load records reach your terminal simultaneously.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Medical, road, and load records reach your terminal simultaneously."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．医療、路面、荷重の記録が同時にあなたの端末へ届いた。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：医療、路面、荷重の記録が同時にあなたの端末へ届いた。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．의료, 도로, 하중 기록이 동시에 당신 단말기로 온다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：의료, 도로, 하중 기록이 동시에 당신 단말기로 온다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Los registros médicos, viales y de carga llegan juntos a tu terminal.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Los registros médicos, viales y de carga llegan juntos a tu terminal."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．医疗、路况和载荷记录同时送到你的终端。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：医疗、路况和载荷记录同时送到你的终端。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c04_2": {
+        "names": {
+          "zh": "現場核對·移動醫療艙",
+          "en": "On-Site Check · Mobile Medical Cabin",
+          "ja": "現場照合・移動医療室",
+          "ko": "현장 확인 · 이동 의료실",
+          "es": "Comprobación sobre el terreno · Cabina médica móvil"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．他在你旁邊坐下，隔著一個足夠你自由起身的空位。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：他在你旁邊坐下，隔著一個足夠你自由起身的空位。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．He sits beside you with an empty space wide enough for you to stand freely.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：He sits beside you with an empty space wide enough for you to stand freely."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．彼は自由に立ち上がれるだけの空席を挟み、あなたの隣に座った。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：彼は自由に立ち上がれるだけの空席を挟み、あなたの隣に座った。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．그가 당신이 자유롭게 일어날 수 있는 빈자리 1개를 사이에 두고 옆에 앉는다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：그가 당신이 자유롭게 일어날 수 있는 빈자리 1개를 사이에 두고 옆에 앉는다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Se sienta a tu lado dejando un hueco suficiente para que te levantes libremente.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Se sienta a tu lado dejando un hueco suficiente para que te levantes libremente."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．他在你旁边坐下，隔着一个足够你自由起身的空位。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：他在你旁边坐下，隔着一个足够你自由起身的空位。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c03_1": {
+        "names": {
+          "zh": "現場核對·運輸車駕駛艙",
+          "en": "On-Site Check · Transport Vehicle Cab",
+          "ja": "現場照合・輸送車の運転席",
+          "ko": "현장 확인 · 수송차 운전실",
+          "es": "Comprobación sobre el terreno · Cabina del vehículo de transporte"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．廣播催促車隊提速，前方彎道仍在限速區。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：廣播催促車隊提速，前方彎道仍在限速區。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The radio urges the convoy to speed up; the bend ahead is still in a speed-restricted zone.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The radio urges the convoy to speed up; the bend ahead is still in a speed-restricted zone."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．放送は車列を急がせたが、前方の曲がり角はまだ速度制限区間だ。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：放送は車列を急がせたが、前方の曲がり角はまだ速度制限区間だ。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．방송은 차량 행렬에 속도를 높이라 재촉하지만 앞 커브는 여전히 속도 제한 구역이다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：방송은 차량 행렬에 속도를 높이라 재촉하지만 앞 커브는 여전히 속도 제한 구역이다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La radio urge a acelerar; la curva de delante sigue en zona limitada.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La radio urge a acelerar; la curva de delante sigue en zona limitada."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．广播催促车队提速，前方弯道仍在限速区。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：广播催促车队提速，前方弯道仍在限速区。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c03_2": {
+        "names": {
+          "zh": "現場核對·舊測站外緣",
+          "en": "On-Site Check · Outer Edge of the Old Measurement Station",
+          "ja": "現場照合・旧観測所の外縁",
+          "ko": "현장 확인 · 옛 관측소 외곽",
+          "es": "Comprobación sobre el terreno · Periferia de la estación antigua"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．艙門內傳來兩次有規律的敲擊。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：艙門內傳來兩次有規律的敲擊。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．2 regular knocks come from inside the cabin door.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：2 regular knocks come from inside the cabin door."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．扉の内側から、規則正しいノックが2回聞こえた。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：扉の内側から、規則正しいノックが2回聞こえた。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．문 안에서 규칙적인 두드림이 2번 들린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：문 안에서 규칙적인 두드림이 2번 들린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Desde dentro llegan 2 golpes regulares.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Desde dentro llegan 2 golpes regulares."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．舱门内传来两次有规律的敲击。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：舱门内传来两次有规律的敲击。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c02_1": {
+        "names": {
+          "zh": "現場核對·車庫側試驗位",
+          "en": "On-Site Check · Garage-Side Test Station",
+          "ja": "現場照合・車庫脇の試験場",
+          "ko": "현장 확인 · 차고 옆 시험 구역",
+          "es": "Comprobación sobre el terreno · Puesto de pruebas junto al garaje"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．測試臺留有保護負載，能在接觸發動機前驗證回退。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：測試臺留有保護負載，能在接觸發動機前驗證回退。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The test bench retains a protective load, allowing fallback verification before touching an engine.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The test bench retains a protective load, allowing fallback verification before touching an engine."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．試験台に保護負荷が残され、エンジンに触る前に復帰を確かめられる。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：試験台に保護負荷が残され、エンジンに触る前に復帰を確かめられる。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．시험대에는 보호 부하가 있어 엔진을 건드리기 전 복귀를 검증할 수 있다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：시험대에는 보호 부하가 있어 엔진을 건드리기 전 복귀를 검증할 수 있다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．El banco conserva una carga protectora para probar la reversión antes de tocar motores.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：El banco conserva una carga protectora para probar la reversión antes de tocar motores."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．测试台留有保护负载，能在接触发动机前验证回退。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：测试台留有保护负载，能在接触发动机前验证回退。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c02_2": {
+        "names": {
+          "zh": "現場核對·聯合值勤室",
+          "en": "On-Site Check · Joint Duty Room",
+          "ja": "現場照合・合同当直室",
+          "ko": "현장 확인 · 합동 당직실",
+          "es": "Comprobación sobre el terreno · Sala de guardia conjunta"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．你的簽字欄還空著，隊伍在等你說明是否需要補項。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：你的簽字欄還空著，隊伍在等你說明是否需要補項。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Your signature field is still blank; the team waits for you to say whether anything needs adding.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Your signature field is still blank; the team waits for you to say whether anything needs adding."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．あなたの署名欄はまだ空白で、チームは追加が必要か説明を待っている。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：あなたの署名欄はまだ空白で、チームは追加が必要か説明を待っている。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．당신의 서명란은 아직 비어 있고 팀은 추가 항목이 필요한지 설명을 기다린다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：당신의 서명란은 아직 비어 있고 팀은 추가 항목이 필요한지 설명을 기다린다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Tu firma sigue en blanco; el equipo espera que digas si falta añadir algo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Tu firma sigue en blanco; el equipo espera que digas si falta añadir algo."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．你的签字栏还空着，队伍在等你说明是否需要补项。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：你的签字栏还空着，队伍在等你说明是否需要补项。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c01_1": {
+        "names": {
+          "zh": "現場核對·地下運輸車庫",
+          "en": "On-Site Check · Underground Transport Garage",
+          "ja": "現場照合・地下輸送車庫",
+          "ko": "현장 확인 · 지하 수송 차고",
+          "es": "Comprobación sobre el terreno · Garaje de transporte subterráneo"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．一份來自控制網之外的證據，終於與舊報告相互印證。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：一份來自控制網之外的證據，終於與舊報告相互印證。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．Evidence from outside the control network finally corroborates the old report.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：Evidence from outside the control network finally corroborates the old report."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．制御網の外からの証拠が、ようやく以前の報告を裏づけた。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：制御網の外からの証拠が、ようやく以前の報告を裏づけた。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．제어망 밖에서 온 증거가 마침내 옛 보고와 서로 입증된다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：제어망 밖에서 온 증거가 마침내 옛 보고와 서로 입증된다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．Una prueba externa a la red de control corrobora por fin el informe antiguo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：Una prueba externa a la red de control corrobora por fin el informe antiguo."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．一份来自控制网之外的证据，终于与旧报告相互印证。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：一份来自控制网之外的证据，终于与旧报告相互印证。"
+        }
+      },
+      "g_toward_you_with_earth_v1_c01_2": {
+        "names": {
+          "zh": "現場核對·控制區出發閘門",
+          "en": "On-Site Check · Control Zone Departure Gate",
+          "ja": "現場照合・制御区域の出発ゲート",
+          "ko": "현장 확인 · 제어 구역 출발 게이트",
+          "es": "Comprobación sobre el terreno · Puerta de salida de la zona de control"
+        },
+        "specs": {
+          "zh": {
+            "title": "現場證據核對",
+            "question": "根據剛才現場訊息，哪項描述有已展示的依據？",
+            "options": "1．舊測站的自動求援燈，在閘門外的地圖上亮起。\n2．所有風險已經排除，不再需要任何後續核驗。\n3．僅憑一個人的判斷，就足以替代所有現場記錄。",
+            "answer": "1：舊測站的自動求援燈，在閘門外的地圖上亮起。"
+          },
+          "en": {
+            "title": "On-Site Evidence Check",
+            "question": "Based on the information just shown on site, which description has demonstrated support?",
+            "options": "1．The old station's automatic distress light comes on in the map beyond the gate.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+            "answer": "1：The old station's automatic distress light comes on in the map beyond the gate."
+          },
+          "ja": {
+            "title": "現場証拠の照合",
+            "question": "今の現場情報によれば、示された根拠のある説明はどれ？",
+            "options": "1．ゲートの外の地図で、旧観測所の自動救難灯が点いた。\n2．すべてのリスクは解消されており、今後の検証は一切不要だ。\n3．1人の判断だけで、すべての現場記録を置き換えられる。",
+            "answer": "1：ゲートの外の地図で、旧観測所の自動救難灯が点いた。"
+          },
+          "ko": {
+            "title": "현장 증거 확인",
+            "question": "방금 현장 정보에 따르면 제시된 근거가 있는 설명은 무엇인가요?",
+            "options": "1．게이트 밖 지도에 옛 관측소 자동 구조 요청등이 켜진다.\n2．모든 위험이 제거되어 더 이상의 후속 검증은 필요 없다.\n3．단 1명의 판단만으로 모든 현장 기록을 대체할 수 있다.",
+            "answer": "1：게이트 밖 지도에 옛 관측소 자동 구조 요청등이 켜진다."
+          },
+          "es": {
+            "title": "Comprobación de pruebas sobre el terreno",
+            "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+            "options": "1．La luz de socorro automática de la estación antigua se enciende en el mapa junto a la puerta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+            "answer": "1：La luz de socorro automática de la estación antigua se enciende en el mapa junto a la puerta."
+          }
+        },
+        "canonical": {
+          "title": "现场证据核对",
+          "question": "根据刚才现场信息，哪项描述有已展示的依据？",
+          "options": "1．旧测站的自动求援灯，在闸门外的地图上亮起。\n2．所有风险已经排除，不再需要任何后续核验。\n3．仅凭一个人的判断，就足以替代所有现场记录。",
+          "answer": "1：旧测站的自动求援灯，在闸门外的地图上亮起。"
+        }
+      }
+    },
+    "runtime": {
+      "你": {
+        "zh": "你"
+      },
+      "\\n本作中文。": {
+        "zh": "\\n本作中文。"
+      },
+      "唯一可发展恋爱的角色：": {
+        "zh": "唯一可發展戀愛的角色："
+      },
+      "。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。": {
+        "zh": "。其餘角色只參與工作、友情或衝突。具體關係只依已觸發的標記；拒絕不懲罰職業或救援。不輸出代碼、製作說明和畫面提示；不反覆解釋“沒有替你決定”。正文已發生的事件優先，不提前透露真相。"
+      },
+      "\\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\\n": {
+        "zh": "\\n僅此角色可用的檔案，涉及未來章節的內容只用於避免矛盾，未揭示前不可對玩家講出：\\n"
+      },
+      "现场记录已核对，可以继续。": {
+        "zh": "現場記錄已核對，可以繼續。",
+        "en": "The scene record has been checked. You may continue.",
+        "ja": "現場の記録を確認しました。続けられます。",
+        "ko": "현장 기록을 확인했습니다. 계속할 수 있습니다.",
+        "es": "El registro de la escena está comprobado. Puedes continuar."
+      },
+      "必要线索仍保留，可以继续。": {
+        "zh": "必要線索仍保留，可以繼續。",
+        "en": "Essential clues remain available. You may continue.",
+        "ja": "必要な手掛かりは残っています。続けられます。",
+        "ko": "필수 단서는 남아 있습니다. 계속할 수 있습니다.",
+        "es": "Las pistas esenciales se conservan. Puedes continuar."
+      },
+      "控制大厅": {
+        "en": "Control Hall",
+        "ja": "制御ホール",
+        "ko": "제어 홀",
+        "es": "Salón de control"
+      },
+      "地表值勤联络间": {
+        "en": "Surface Duty Liaison Room",
+        "ja": "地表当直連絡室",
+        "ko": "지표 당직 연락실",
+        "es": "Sala de enlace de guardia de superficie"
+      },
+      "地下运输车库": {
+        "en": "Underground Transport Garage",
+        "ja": "地下輸送車庫",
+        "ko": "지하 수송 차고",
+        "es": "Garaje de transporte subterráneo"
+      },
+      "控制区出发闸门": {
+        "en": "Control Zone Departure Gate",
+        "ja": "制御区域の出発ゲート",
+        "ko": "제어 구역 출발 게이트",
+        "es": "Puerta de salida de la zona de control"
+      },
+      "出发前装备舱": {
+        "en": "Pre-Departure Equipment Cabin",
+        "ja": "出発前の装備室",
+        "ko": "출발 전 장비실",
+        "es": "Cabina de equipo previa a la salida"
+      },
+      "移动分析舱": {
+        "en": "Mobile Analysis Cabin",
+        "ja": "移動分析室",
+        "ko": "이동 분석실",
+        "es": "Cabina móvil de análisis"
+      },
+      "车库侧试验位": {
+        "en": "Garage-Side Test Station",
+        "ja": "車庫脇の試験場",
+        "ko": "차고 옆 시험 구역",
+        "es": "Puesto de pruebas junto al garaje"
+      },
+      "联合值勤室": {
+        "en": "Joint Duty Room",
+        "ja": "合同当直室",
+        "ko": "합동 당직실",
+        "es": "Sala de guardia conjunta"
+      },
+      "地表升降平台": {
+        "en": "Surface Lift Platform",
+        "ja": "地表昇降台",
+        "ko": "지표 승강 플랫폼",
+        "es": "Plataforma elevadora de superficie"
+      },
+      "冰原检查点": {
+        "en": "Icefield Checkpoint",
+        "ja": "氷原の検問所",
+        "ko": "빙원 검문소",
+        "es": "Puesto de control del campo de hielo"
+      },
+      "运输车驾驶舱": {
+        "en": "Transport Vehicle Cab",
+        "ja": "輸送車の運転席",
+        "ko": "수송차 운전실",
+        "es": "Cabina del vehículo de transporte"
+      },
+      "旧测站外缘": {
+        "en": "Outer Edge of the Old Measurement Station",
+        "ja": "旧観測所の外縁",
+        "ko": "옛 관측소 외곽",
+        "es": "Periferia de la estación antigua"
+      },
+      "旧测站气闸": {
+        "en": "Old Station Airlock",
+        "ja": "旧観測所エアロック",
+        "ko": "옛 관측소 에어록",
+        "es": "Esclusa de la estación antigua"
+      },
+      "测站记录间": {
+        "en": "Station Records Room",
+        "ja": "観測所の記録室",
+        "ko": "관측소 기록실",
+        "es": "Sala de registros de la estación"
+      },
+      "测站撤离坡道": {
+        "en": "Station Evacuation Ramp",
+        "ja": "観測所の避難坂道",
+        "ko": "관측소 대피 경사로",
+        "es": "Rampa de evacuación de la estación"
+      },
+      "移动医疗舱": {
+        "en": "Mobile Medical Cabin",
+        "ja": "移動医療室",
+        "ko": "이동 의료실",
+        "es": "Cabina médica móvil"
+      },
+      "临时分析间": {
+        "en": "Temporary Analysis Room",
+        "ja": "臨時分析室",
+        "ko": "임시 분석실",
+        "es": "Sala provisional de análisis"
+      },
+      "地下城转运站": {
+        "en": "Underground City Transfer Station",
+        "ja": "地下都市の搬送駅",
+        "ko": "지하 도시 이송역",
+        "es": "Estación de traslado subterránea"
+      },
+      "控制区证据室": {
+        "en": "Control Zone Evidence Room",
+        "ja": "制御区域の証拠室",
+        "ko": "제어 구역 증거실",
+        "es": "Sala de pruebas de la zona de control"
+      },
+      "控制区玻璃走廊": {
+        "en": "Control Zone Glass Corridor",
+        "ja": "制御区域のガラス廊下",
+        "ko": "제어 구역 유리 복도",
+        "es": "Pasillo acristalado de la zona de control"
+      },
+      "区域听证室": {
+        "en": "Regional Hearing Room",
+        "ja": "地域聴聞室",
+        "ko": "지역 청문실",
+        "es": "Sala de audiencia regional"
+      },
+      "分流口值班室": {
+        "en": "Diversion Junction Duty Room",
+        "ja": "分流口の当直室",
+        "ko": "분류구 당직실",
+        "es": "Sala de guardia del desvío"
+      },
+      "试验权限核验台": {
+        "en": "Test Authorization Verification Desk",
+        "ja": "試験権限の確認台",
+        "ko": "시험 권한 확인대",
+        "es": "Mesa de verificación de permisos de prueba"
+      },
+      "控制井入口": {
+        "en": "Control Shaft Entrance",
+        "ja": "制御井の入口",
+        "ko": "제어정 입구",
+        "es": "Entrada del pozo de control"
+      },
+      "控制井暖舱": {
+        "en": "Control Shaft Heated Cabin",
+        "ja": "制御井の暖房室",
+        "ko": "제어정 온열실",
+        "es": "Cabina caliente del pozo de control"
+      },
+      "控制井保护负载台": {
+        "en": "Control Shaft Protective Load Bench",
+        "ja": "制御井の保護負荷台",
+        "ko": "제어정 보호 부하대",
+        "es": "Banco de carga protectora del pozo de control"
+      },
+      "旁路接线间": {
+        "en": "Bypass Wiring Room",
+        "ja": "バイパス配線室",
+        "ko": "우회 배선실",
+        "es": "Sala de cableado auxiliar"
+      },
+      "控制井出口": {
+        "en": "Control Shaft Exit",
+        "ja": "制御井の出口",
+        "ko": "제어정 출구",
+        "es": "Salida del pozo de control"
+      },
+      "区域复核大厅": {
+        "en": "Regional Review Hall",
+        "ja": "地域再確認ホール",
+        "ko": "지역 재검토 홀",
+        "es": "Salón regional de revisión"
+      },
+      "安静复盘室": {
+        "en": "Quiet Debrief Room",
+        "ja": "静かな振り返り室",
+        "ko": "조용한 회고실",
+        "es": "Sala tranquila de revisión"
+      },
+      "控制区休息走廊": {
+        "en": "Control Zone Rest Corridor",
+        "ja": "制御区域の休憩廊下",
+        "ko": "제어 구역 휴식 복도",
+        "es": "Pasillo de descanso de la zona de control"
+      },
+      "联席技术会": {
+        "en": "Joint Technical Meeting",
+        "ja": "合同技術会議",
+        "ko": "합동 기술 회의",
+        "es": "Reunión técnica conjunta"
+      },
+      "地下城居住环": {
+        "en": "Underground City Residential Ring",
+        "ja": "地下都市の居住環",
+        "ko": "지하 도시 주거환",
+        "es": "Anillo residencial subterráneo"
+      },
+      "医疗转运登记台": {
+        "en": "Medical Transfer Registration Desk",
+        "ja": "医療搬送受付台",
+        "ko": "의료 이송 등록대",
+        "es": "Mesa de registro de traslados médicos"
+      },
+      "人造黎明步道": {
+        "en": "Artificial Dawn Walkway",
+        "ja": "人工の夜明けの歩道",
+        "ko": "인공 새벽 산책로",
+        "es": "Paseo del amanecer artificial"
+      },
+      "地下城调度室": {
+        "en": "Underground City Dispatch Room",
+        "ja": "地下都市の配車室",
+        "ko": "지하 도시 배차실",
+        "es": "Sala de coordinación del transporte subterráneo"
+      },
+      "重载车检修沟": {
+        "en": "Heavy Vehicle Maintenance Pit",
+        "ja": "重量車両の整備ピット",
+        "ko": "중량 차량 정비 구덩이",
+        "es": "Foso de mantenimiento de vehículos pesados"
+      },
+      "运输调度台": {
+        "en": "Transport Dispatch Desk",
+        "ja": "輸送配車台",
+        "ko": "수송 배차대",
+        "es": "Mesa de coordinación de transporte"
+      },
+      "运输站暖棚": {
+        "en": "Transport Station Heated Shelter",
+        "ja": "輸送駅の暖房小屋",
+        "ko": "수송역 온열 천막",
+        "es": "Cobertizo caliente de la estación de transporte"
+      },
+      "中继站物资接收舱": {
+        "en": "Relay Station Supply Receiving Cabin",
+        "ja": "中継所の物資受領室",
+        "ko": "중계소 물자 접수실",
+        "es": "Cabina de recepción de suministros de la estación de relevo"
+      },
+      "救援休息区外廊": {
+        "en": "Outer Corridor of the Rescue Rest Area",
+        "ja": "救助休憩区域の外廊下",
+        "ko": "구조 휴게 구역 바깥 복도",
+        "es": "Corredor exterior del área de descanso de rescate"
+      },
+      "休息区小餐桌": {
+        "en": "Small Dining Table in the Rest Area",
+        "ja": "休憩所の小さな食卓",
+        "ko": "휴게실 작은 식탁",
+        "es": "Mesa pequeña del área de descanso"
+      },
+      "暖舱公共观景窗": {
+        "en": "Public Viewing Window in the Heated Cabin",
+        "ja": "暖房室の共用展望窓",
+        "ko": "온열실 공용 전망창",
+        "es": "Ventana pública de la cabina caliente"
+      },
+      "个人休息舱门前": {
+        "en": "Outside Your Personal Rest Cabin",
+        "ja": "個人休憩室の扉の前",
+        "ko": "개인 휴식실 문 앞",
+        "es": "Ante tu cabina personal de descanso"
+      },
+      "跨区联调厅": {
+        "en": "Cross-Regional Joint Commissioning Hall",
+        "ja": "地域間合同調整ホール",
+        "ko": "구역 간 합동 조정실",
+        "es": "Salón de coordinación interregional"
+      },
+      "现场岗位分配室": {
+        "en": "On-Site Role Assignment Room",
+        "ja": "現場担当割当室",
+        "ko": "현장 직무 배정실",
+        "es": "Sala de asignación de funciones locales"
+      },
+      "最后撤离核验点": {
+        "en": "Final Evacuation Verification Point",
+        "ja": "最終避難確認地点",
+        "ko": "최종 대피 확인 지점",
+        "es": "Punto final de verificación de evacuación"
+      },
+      "预演控制间": {
+        "en": "Rehearsal Control Room",
+        "ja": "予行制御室",
+        "ko": "예행 제어실",
+        "es": "Sala de control del ensayo"
+      },
+      "控制井隔离台": {
+        "en": "Control Shaft Isolation Bench",
+        "ja": "制御井の隔離台",
+        "ko": "제어정 격리대",
+        "es": "Banco de aislamiento del pozo de control"
+      },
+      "中继站独立基准台": {
+        "en": "Relay Station Independent Baseline Bench",
+        "ja": "中継所の独立基準台",
+        "ko": "중계소 독립 기준대",
+        "es": "Banco de referencia independiente del relevo"
+      },
+      "双现场远程交换席": {
+        "en": "Dual-Site Remote Exchange Station",
+        "ja": "両現場の遠隔交換席",
+        "ko": "양 현장 원격 교환석",
+        "es": "Puesto de intercambio remoto entre ambos lugares"
+      },
+      "撤离车队接应端": {
+        "en": "Evacuation Convoy Reception Point",
+        "ja": "避難車列の受け入れ側",
+        "ko": "대피 차량 행렬 접수 지점",
+        "es": "Punto receptor del convoy de evacuación"
+      },
+      "安全控制舱": {
+        "en": "Safety Control Cabin",
+        "ja": "安全制御室",
+        "ko": "안전 제어실",
+        "es": "Cabina de control de seguridad"
+      },
+      "区域主控舱": {
+        "en": "Regional Main Control Cabin",
+        "ja": "地域主制御室",
+        "ko": "지역 주 제어실",
+        "es": "Cabina regional de control principal"
+      },
+      "旁路联控台": {
+        "en": "Bypass Joint Control Console",
+        "ja": "バイパス合同制御卓",
+        "ko": "우회 공동 제어대",
+        "es": "Consola conjunta de la derivación"
+      },
+      "独立观测席": {
+        "en": "Independent Observation Station",
+        "ja": "独立観測席",
+        "ko": "독립 관측석",
+        "es": "Puesto de observación independiente"
+      },
+      "主控舱观察窗": {
+        "en": "Main Control Cabin Observation Window",
+        "ja": "主制御室の観察窓",
+        "ko": "주 제어실 관찰창",
+        "es": "Ventana de observación del control principal"
+      },
+      "事故复盘听证室": {
+        "en": "Accident Review Hearing Room",
+        "ja": "事故振り返り聴聞室",
+        "ko": "사고 회고 청문실",
+        "es": "Sala de audiencia de revisión del accidente"
+      },
+      "地下城公共花园": {
+        "en": "Underground City Public Garden",
+        "ja": "地下都市の公共庭園",
+        "ko": "지하 도시 공공 정원",
+        "es": "Jardín público subterráneo"
+      },
+      "私人会面安排台": {
+        "en": "Private Meeting Arrangement Desk",
+        "ja": "私的面会の手配台",
+        "ko": "사적 만남 조정대",
+        "es": "Mesa de organización de encuentros privados"
+      },
+      "公共交通平台": {
+        "en": "Public Transit Platform",
+        "ja": "公共交通の乗り場",
+        "ko": "공공 교통 플랫폼",
+        "es": "Andén de transporte público"
+      },
+      "恢复后的值勤大厅": {
+        "en": "Restored Duty Hall",
+        "ja": "復旧後の当直ホール",
+        "ko": "복구된 당직실",
+        "es": "Salón de guardia tras la recuperación"
+      },
+      "地下城晚间街道": {
+        "en": "Underground City Evening Street",
+        "ja": "地下都市の夜の通り",
+        "ko": "지하 도시 저녁 거리",
+        "es": "Calle nocturna de la ciudad subterránea"
+      },
+      "终点之前的暖灯": {
+        "en": "Warm Lights before the Destination",
+        "ja": "目的地の手前の暖かな灯り",
+        "ko": "목적지 앞의 따뜻한 불빛",
+        "es": "Luces cálidas antes del destino"
+      },
+      "地球继续向前": {
+        "en": "Earth Keeps Moving Forward",
+        "ja": "地球は進み続ける",
+        "ko": "지구는 계속 나아간다",
+        "es": "La Tierra sigue adelante"
+      }
+    },
+    "endings": {
+      "en": {
+        "A": {
+          "t": {
+            "zh": "The story pauses; life goes on",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "The story pauses; life goes on",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "The story pauses; life goes on",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "The story pauses; life goes on",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "The story pauses; life goes on",
+            "en": "The Story Continues in Life"
+          }
+        }
+      },
+      "ja": {
+        "A": {
+          "t": {
+            "zh": "物語はひと区切り、暮らしは続く",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "物語はひと区切り、暮らしは続く",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "物語はひと区切り、暮らしは続く",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "物語はひと区切り、暮らしは続く",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "物語はひと区切り、暮らしは続く",
+            "en": "The Story Continues in Life"
+          }
+        }
+      },
+      "ko": {
+        "A": {
+          "t": {
+            "zh": "이야기는 일단락되고 삶은 계속된다",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "이야기는 일단락되고 삶은 계속된다",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "이야기는 일단락되고 삶은 계속된다",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "이야기는 일단락되고 삶은 계속된다",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "이야기는 일단락되고 삶은 계속된다",
+            "en": "The Story Continues in Life"
+          }
+        }
+      },
+      "es": {
+        "A": {
+          "t": {
+            "zh": "La historia hace una pausa; la vida continúa",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "La historia hace una pausa; la vida continúa",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "La historia hace una pausa; la vida continúa",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "La historia hace una pausa; la vida continúa",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "La historia hace una pausa; la vida continúa",
+            "en": "The Story Continues in Life"
+          }
+        }
+      },
+      "zh": {
+        "A": {
+          "t": {
+            "zh": "故事告一段落，生活繼續",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "故事告一段落，生活繼續",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "故事告一段落，生活繼續",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "D": {
+          "t": {
+            "zh": "故事告一段落，生活繼續",
+            "en": "The Story Continues in Life"
+          }
+        },
+        "E": {
+          "t": {
+            "zh": "故事告一段落，生活繼續",
+            "en": "The Story Continues in Life"
+          }
+        }
+      }
+    },
+    "runtime_prefixes": []
+  }
 }

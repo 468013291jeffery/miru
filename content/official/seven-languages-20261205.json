@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "languages": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "es"
+  ],
+  "chinese_locale": "zh-Hant",
+  "translation_method": "task-internal human-reviewed assistants; no external translation service",
+  "works": [
+    {
+      "slug": "crown-last-oath-v1",
+      "work_id": "w_scmvgzcvbef7c6a40707",
+      "script_id": "sc_mvgzcvbef7c6a40707",
+      "source_sha256": "9da7baabf9327ceb692b5b4ea81c2c843f80f6ff4b142b0d5c59fe47aa33f555",
+      "url": "/video/crown-last-oath-v1/trailer-2226a764d43c.mp4"
+    },
+    {
+      "slug": "two-suns-v3",
+      "work_id": "w_scmvgzd2sneff0fa38ae",
+      "script_id": "sc_mvgzd2sneff0fa38ae",
+      "source_sha256": "609e5fe01804378cff92ba18b6967c2761562616c87fa3bc092802a1fc3c64b3",
+      "url": "/video/two-suns-v3/trailer-0300202688b4.mp4"
+    },
+    {
+      "slug": "save-world-then-dinner-v1",
+      "work_id": "w_scmx3h0jks03c2e42344",
+      "script_id": "sc_mx3h0jks03c2e42344",
+      "source_sha256": "8ab905cb3e6701b7b990da2301ac880eb4b317cf53a6344f79fb01177ae895aa",
+      "url": "/video/save-world-then-dinner-v1/trailer-3a66a5be8347.mp4"
+    },
+    {
+      "slug": "toward-you-with-earth-v1",
+      "work_id": "w_scmx3h0jlwb3a7cbfefe",
+      "script_id": "sc_mx3h0jlwb3a7cbfefe",
+      "source_sha256": "1c0b352932006e53602961a6c71c25885150f4167682271d1eab6e68a24d0a8f",
+      "url": "/video/toward-you-with-earth-v1/trailer-99a516c34f77.mp4"
+    },
+    {
+      "slug": "night-list-v4",
+      "work_id": "w_scmwxs3naq1ce5fa7bc1",
+      "script_id": "sc_mwxs3naq1ce5fa7bc1",
+      "source_sha256": "4b36362aeff217bcdc7f93ee61edaba365eabad0e3d5daadf875bc4d3242c76e",
+      "url": "/video/night-list-v4/trailer-b6412273c86b.mp4"
+    },
+    {
+      "slug": "star-bell-academy-v1",
+      "work_id": "w_scmx4utndk7303207b9b",
+      "script_id": "sc_mx4utndk7303207b9b",
+      "source_sha256": "f8a0115cb76730639b0d986c40c011c1fca34e9a56864729211fe31862179f4f",
+      "url": "/video/star-bell-academy-v1/trailer-939b2704dc9d.mp4"
+    },
+    {
+      "slug": "dont-pick-my-next-stop-v1",
+      "work_id": "w_scmx4utnche0d1e07001",
+      "script_id": "sc_mx4utnche0d1e07001",
+      "source_sha256": "88ac5e823a240b60275a3b6d2d122af2e9e193e9fb0ff8b319e71b7ef8b149ac",
+      "url": "/video/dont-pick-my-next-stop-v1/trailer-9b2cdd647522.mp4"
+    }
+  ]
+}

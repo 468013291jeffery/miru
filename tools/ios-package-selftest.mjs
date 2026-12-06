@@ -23,13 +23,14 @@ try{
  await writeFile(path.join(root,'art/official/w1/scene01.png'),'scene');await writeFile(path.join(root,'art/official/w1/cover.png'),'cover');
  await writeFile(path.join(root,'art/official/w1/hero.png'),'hero');await writeFile(path.join(root,'art/official/w1.json'),'{"poster":"art/official/w1/scene01.png"}');
  await writeFile(path.join(root,'art/official/w1/voice.mp3'),'voice');await writeFile(path.join(root,'art/official/w1/data.json'),'{}');
+ await mkdir(path.join(root,'art/official/w1/games'));await writeFile(path.join(root,'art/official/w1/games/entry.html'),'<p>published story game</p>');
  await writeFile(path.join(root,'scripts/game/games.html'),'<p>game</p>');await writeFile(path.join(root,'scripts/game/draft.html'),'draft');
  await writeFile(path.join(root,'video/big.mp4'),Buffer.alloc(1600000));await writeFile(path.join(root,'video/loop.mp4'),'tiny');
  await writeFile(path.join(root,'content/official/story/assets/audio/bgm.wav'),'story-bgm');
  const c=await prepare(root),remote=JSON.parse(await readFile(path.join(root,'native/www/ios-remote.json'),'utf8'));
- assert.equal(remote.base,'https://miru.plus/ios-assets/b11/');
+ assert.equal(remote.base,'https://miru.plus/ios-assets/b20/');
  assert.deepEqual(Object.keys(remote.files).sort(),['art/official/w1/voice.mp3','content/official/story/assets/audio/bgm.wav','video/big.mp4']);
- for(const x of ['art/official/w1/cover.png','art/official/w1/hero.png','art/official/w1/scene01.png','art/official/w1/data.json','scripts/game/games.html','video/loop.mp4'])assert(c.includes(x),x);
+ for(const x of ['art/official/w1/cover.png','art/official/w1/hero.png','art/official/w1/scene01.png','art/official/w1/data.json','scripts/game/games.html','art/official/w1/games/entry.html','video/loop.mp4'])assert(c.includes(x),x);
  assert(!c.includes('scripts/game/draft.html'));assert(!Object.keys(remote.files).some(x=>/\.(js|json|html|css)$/.test(x)));
  assert.deepEqual(remote.files['art/official/w1/voice.mp3'],[5,createHash('sha256').update('voice').digest('hex')]);
  await writeFile(path.join(root,'index.html'),'<script src="config.js"></script><script>const primary="app.123456789abc.js"</script>');

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_bell_c01_s3",
+    "name": "On-site Check: Care-Placement Review Desk",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The veterinarian examines the injury. After reading the temporary care terms, Bran presses his mark of consent.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The veterinarian examines the injury. After reading the temporary care terms, Bran presses his mark of consent."
+    }
+  },
+  {
+    "id": "g_bell_c01_s1",
+    "name": "On-site Check: Academy Care-Registration Hall",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．You are Ella, 24, an adult transfer student at the academy.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：You are Ella, 24, an adult transfer student at the academy."
+    }
+  },
+  {
+    "id": "g_bell_c02_s4",
+    "name": "On-site Check: Empty Practice Corridor",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The physician still oversees the care registration, and both parties now hold a copy.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The physician still oversees the care registration, and both parties now hold a copy."
+    }
+  },
+  {
+    "id": "g_bell_c02_s1",
+    "name": "On-site Check: Morning in the Recovery Lodge",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Bran is given a private recovery space first; questions are scheduled for after his follow-up examination.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Bran is given a private recovery space first; questions are scheduled for after his follow-up examination."
+    }
+  },
+  {
+    "id": "g_bell_c03_s3",
+    "name": "On-site Check: Equipment Distribution Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place in the Equipment Distribution Room.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place in the Equipment Distribution Room."
+    }
+  },
+  {
+    "id": "g_bell_c03_s1",
+    "name": "On-site Check: Mirror Garden of Medicinal Herbs",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The red fox brings a correction note in his mouth, pointing to the garden's true exit.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The red fox brings a correction note in his mouth, pointing to the garden's true exit."
+    }
+  },
+  {
+    "id": "g_bell_c04_s3",
+    "name": "On-site Check: Empty Stands beneath the Golden Dome",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．He accepts one joint training session in a single event; the season roster will be reviewed separately through the proper procedure.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：He accepts one joint training session in a single event; the season roster will be reviewed separately through the proper procedure."
+    }
+  },
+  {
+    "id": "g_bell_c04_s1",
+    "name": "On-site Check: Golden Dome Trial Grounds",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Lorne provides the originals, while Via records the discrepancies in distribution.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Lorne provides the originals, while Via records the discrepancies in distribution."
+    }
+  },
+  {
+    "id": "g_bell_c05_s4",
+    "name": "On-site Check: Stepped Plaza",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The two rankings are formally separated, and your team earns qualifying points.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The two rankings are formally separated, and your team earns qualifying points."
+    }
+  },
+  {
+    "id": "g_bell_c05_s1",
+    "name": "On-site Check: Suncourt Training Area",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The care rankings require recovery and trust, but the spectator rankings record only dramatic effect.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The care rankings require recovery and trust, but the spectator rankings record only dramatic effect."
+    }
+  },
+  {
+    "id": "g_bell_c06_s4",
+    "name": "On-site Check: Registration Counter",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Both groups find the real door independently, and the checked route is approved.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Both groups find the real door independently, and the checked route is approved."
+    }
+  },
+  {
+    "id": "g_bell_c06_s1",
+    "name": "On-site Check: Floating-Bridge Library Tower",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics."
+    }
+  },
+  {
+    "id": "g_bell_c07_s3",
+    "name": "On-site Check: Private Terrace",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The etiquette assessment scores only the team's introductions and hospitality; leaving the dance-partner field blank is still a pass.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The etiquette assessment scores only the team's introductions and hospitality; leaving the dance-partner field blank is still a pass."
+    }
+  },
+  {
+    "id": "g_bell_c07_s1",
+    "name": "On-site Check: Warm-Lit Terrace",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place on the Warm-Lit Terrace.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place on the Warm-Lit Terrace."
+    }
+  },
+  {
+    "id": "g_bell_c08_s3",
+    "name": "On-site Check: Exit from the Observers' Gallery",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The academy independently verifies the witnesses and originals, and the accusation is withdrawn.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The academy independently verifies the witnesses and originals, and the accusation is withdrawn."
+    }
+  },
+  {
+    "id": "g_bell_c08_s1",
+    "name": "On-site Check: Public Hearing Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The deduction rule is formally questioned pending review; the injured person's private information goes into a sealed file.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The deduction rule is formally questioned pending review; the injured person's private information goes into a sealed file."
+    }
+  },
+  {
+    "id": "g_bell_c09_s4",
+    "name": "On-site Check: Willow Shore of the Star Pool",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．All three can now leave the partnership agreements independently, and their competition places are not tied to one another.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：All three can now leave the partnership agreements independently, and their competition places are not tied to one another."
+    }
+  },
+  {
+    "id": "g_bell_c09_s1",
+    "name": "On-site Check: Fieldwork Bridge",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The old oath is removed from the contestants' console and formally accepted for public review by the committee.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The old oath is removed from the contestants' console and formally accepted for public review by the committee."
+    }
+  },
+  {
+    "id": "g_bell_c10_s3",
+    "name": "On-site Check: Gallery of Past Competitions",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place in the Gallery of Past Competitions.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place in the Gallery of Past Competitions."
+    }
+  },
+  {
+    "id": "g_bell_c10_s1",
+    "name": "On-site Check: Céline's Preparation Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The competition notice withdraws the accusation; the public correction is kept separate from the sealed originals.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The competition notice withdraws the accusation; the public correction is kept separate from the sealed originals."
+    }
+  },
+  {
+    "id": "g_bell_c11_s4",
+    "name": "On-site Check: Waiting Room",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Céline takes first place in speed; your team advances to the overall assessment through its protection score.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Céline takes first place in speed; your team advances to the overall assessment through its protection score."
+    }
+  },
+  {
+    "id": "g_bell_c11_s1",
+    "name": "On-site Check: Silver Sand Arena",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Spectators may still vote for popularity, while qualifiers use only verifiable practicum metrics."
+    }
+  },
+  {
+    "id": "g_bell_c12_s3",
+    "name": "On-site Check: Star Gate Duty Station",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The two teams' reports agree, and every number is checked at the evacuation point.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The two teams' reports agree, and every number is checked at the evacuation point."
+    }
+  },
+  {
+    "id": "g_bell_c12_s1",
+    "name": "On-site Check: Outer Ring of the Arena",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Qualifying points are submitted with the exhaustion report, preserving recovery time for your teammates before the final.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Qualifying points are submitted with the exhaustion report, preserving recovery time for your teammates before the final."
+    }
+  },
+  {
+    "id": "g_bell_c13_s3",
+    "name": "On-site Check: Star Pool Observatory",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The star gate stops reading the temporary care marks, and the backup guidance operates normally.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The star gate stops reading the temporary care marks, and the backup guidance operates normally."
+    }
+  },
+  {
+    "id": "g_bell_c13_s1",
+    "name": "On-site Check: Backup Corridor",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The onsite roster reaches the outer infirmary in time, while you receive the isolation authorization for review.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The onsite roster reaches the outer infirmary in time, while you receive the isolation authorization for review."
+    }
+  },
+  {
+    "id": "g_bell_c14_s3",
+    "name": "On-site Check: First Ferry Village in the Spirit World",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place in the First Ferry Village in the Spirit World.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place in the First Ferry Village in the Spirit World."
+    }
+  },
+  {
+    "id": "g_bell_c14_s1",
+    "name": "On-site Check: Far Side of the Star Pool",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Bran and the others' right to stop is written into the new system, and participants receive records of their actual work hours.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Bran and the others' right to stop is written into the new system, and participants receive records of their actual work hours."
+    }
+  },
+  {
+    "id": "g_bell_c15_s3",
+    "name": "On-site Check: Bell Frame of the Two Worlds",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place at the Bell Frame of the Two Worlds.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place at the Bell Frame of the Two Worlds."
+    }
+  },
+  {
+    "id": "g_bell_c15_s1",
+    "name": "On-site Check: Academy Afterglow Court",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The academy opens temporary guest rooms; Neve handles consent and registration in her own world.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The academy opens temporary guest rooms; Neve handles consent and registration in her own world."
+    }
+  },
+  {
+    "id": "g_bell_c16_s3",
+    "name": "On-site Check: Star Bell Boundary Tower",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place at the Star Bell Boundary Tower.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place at the Star Bell Boundary Tower."
+    }
+  },
+  {
+    "id": "g_bell_c16_s1",
+    "name": "On-site Check: Spirit-World Tidal Shore",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Only skills actually unlocked are used at the main stations. Céline and Neve relieve anyone overloaded.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Only skills actually unlocked are used at the main stations. Céline and Neve relieve anyone overloaded."
+    }
+  },
+  {
+    "id": "g_bell_c17_s3",
+    "name": "On-site Check: Courtyard After the Awards",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The current meeting takes place in the Courtyard After the Awards.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The current meeting takes place in the Courtyard After the Awards."
+    }
+  },
+  {
+    "id": "g_bell_c17_s1",
+    "name": "On-site Check: Vaulted Award Dais",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．Each realm keeps a management key. Both shores must review both opening and suspension.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：Each realm keeps a management key. Both shores must review both opening and suspension."
+    }
+  },
+  {
+    "id": "g_bell_c18_s3",
+    "name": "On-site Check: Academy Entrance",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．You receive the notice, a course key, and a calendar with rest days left open.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：You receive the notice, a course key, and a calendar with rest days left open."
+    }
+  },
+  {
+    "id": "g_bell_c18_s1",
+    "name": "On-site Check: Training Ground at Dawn",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "Which statement is supported by information already shown at the current scene?",
+      "options": "1．The academy publishes the duty rotation. The 3 companions may participate voluntarily.\n2．All questions awaiting investigation have already been resolved; no further verification is needed.\n3．Every character in this chapter has already agreed to any subsequent arrangements you make.",
+      "answer": "1：The academy publishes the duty rotation. The 3 companions may participate voluntarily."
+    }
+  }
+]

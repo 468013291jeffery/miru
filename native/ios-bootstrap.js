@@ -7,7 +7,7 @@
  if(localStorage.getItem('miru.deleteLocalPending'))window.MIRU_ACCOUNT_DELETED=true;
  const plugin=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.MIRUNative;
  if(!plugin)throw new Error('MIRU native bridge unavailable');
- const methods=['configuration','products','purchase','pendingTransactions','finish','signInWithApple','signInWithGoogle','showRewardedAd','privacyOptions','requestMicrophonePermission','startVoiceRecording','stopVoiceRecording','cancelVoiceRecording'];
+ const methods=['configuration','getAPI','products','purchase','pendingTransactions','finish','signInWithApple','signInWithGoogle','showRewardedAd','privacyOptions','requestMicrophonePermission','startVoiceRecording','stopVoiceRecording','cancelVoiceRecording'];
  const native={platform:'ios'};
  methods.forEach(function(name){native[name]=function(args){return plugin[name](args||{});};});
  native.addListener=function(name,fn){return plugin.addListener(name,fn);};

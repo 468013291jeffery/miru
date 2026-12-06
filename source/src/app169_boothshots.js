@@ -5,8 +5,8 @@
   "use strict";
   if (typeof boothOpen !== "function") return;
   const CAP = ["come closer", "stolen kiss", "eyes on me", "all yours tonight"];
-  let PICS = null;
-  const load = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  /* 2026-12-06 和 app170 共用同一份示例图请求（window.__boothPicsP），不重复下载 */
+  const load = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
   async function strip() {
     const card = document.querySelector("#s-booth .bt166ai"); if (!card || card.querySelector(".bt169")) return;
     const P = await load(); if (!P || card.querySelector(".bt169")) return;

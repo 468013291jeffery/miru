@@ -1,0 +1,2862 @@
+{
+  "schema": 1,
+  "work_id": "w_scmvgzcvbef7c6a40707",
+  "source_sha256": "9da7baabf9327ceb692b5b4ea81c2c843f80f6ff4b142b0d5c59fe47aa33f555",
+  "locales": [
+    "zh",
+    "en",
+    "ja",
+    "ko",
+    "es"
+  ],
+  "chinese_locale": "zh-Hant",
+  "metadata": {
+    "zh": {
+      "locale": "zh-Hant",
+      "app_language": "zh",
+      "work_id": "w_scmvgzcvbef7c6a40707",
+      "canonical_title": "王冠的最后誓言",
+      "title": "王冠的最後誓言",
+      "hook": "加冕鐘聲響起，王儲拒絕下跪。他望向記錄員席位：被改過的誓文，就在你手邊。",
+      "premise": "艾林多王國依靠古老的王冠誓約維持四領地的盟約。誓言一旦生效，就會留下真實的魔法代價；誰承擔、誰知情、誰有權修改，長期被宮廷儀式掩蓋。\n\n你是一名成年女性皇家誓約記錄員。加冕大典當日，王儲凱蘭拒絕向祖傳王冠下跪，轉而請你說明卷宗中的異字。禮官准備將你驅離側臺，而你手邊正放著宣讀稿和歸檔舊稿。你必須先確認自己有什麼證據、能以什麼身份發言。\n\n調查將經過檔案庫、工坊街、鐘樓、領地證詞、西境古誓與公開聽證。你可以比對原件、保護證人、提議代價分擔和外部監督，也可以保持職業距離、委託合格人員協助。凱蘭既能成為盟友，也需要學習接受你的拒絕與公共問責。\n\n改革並非無代價的救贖。最終可能形成新誓共治，也可能停留在議事膠著、舊約沉寂或鐵腕攝政。程序上的支持不等於親密同意，戀愛、友誼和獨立去留都不應阻斷核心真相。",
+      "you": "你是成年女性皇家誓約記錄員，擅長識讀誓文、核對檔案和記錄證詞。你沒有貴族特權，出身與性格不預設。職業立場、證據保管、友誼與戀愛由你分別決定。",
+      "characters": [
+        {
+          "key": "CHAR_001",
+          "n": {
+            "zh": "凱蘭",
+            "en": "凯兰"
+          },
+          "g": "m",
+          "age": 26,
+          "art": "/art/official/crown-last-oath-v1/CHAR_001_avatar.jpg",
+          "role": {
+            "zh": "王儲；修鍾與誓約調查"
+          },
+          "looks": {
+            "zh": "26歲的王儲，公開場合措辭嚴謹，私下更剋制。喜歡修鍾、苦茶和手抄筆記；重視責任，也必須學習接受獨立判斷與公共監督。"
+          },
+          "pitch": {
+            "zh": "26歲的王儲，公開場合措辭嚴謹，私下更剋制。喜歡修鍾、苦茶和手抄筆記；重視責任，也必須學習接受獨立判斷與公共監督。"
+          },
+          "romanceable": true
+        },
+        {
+          "key": "CHAR_002",
+          "n": {
+            "zh": "羅溫",
+            "en": "罗温"
+          },
+          "g": "m",
+          "age": 27,
+          "art": "/art/official/crown-last-oath-v1/CHAR_002_avatar.jpg",
+          "role": {
+            "zh": "禁衛統領；程序與安全"
+          },
+          "looks": {
+            "zh": "27歲的禁衛統領，表達簡潔，重程序與安全。休息時喜歡烘焙，工作中需要不斷分辨忠誠與職責的對象。"
+          },
+          "pitch": {
+            "zh": "27歲的禁衛統領，表達簡潔，重程序與安全。休息時喜歡烘焙，工作中需要不斷分辨忠誠與職責的對象。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_003",
+          "n": {
+            "zh": "埃莉拉",
+            "en": "埃莉拉"
+          },
+          "g": "f",
+          "age": 30,
+          "art": "/art/official/crown-last-oath-v1/CHAR_003_avatar.jpg",
+          "role": {
+            "zh": "平民議會代表；證詞與政策"
+          },
+          "looks": {
+            "zh": "30歲的平民議會代表，重具體證據與政策落地。願意支持可問責的改革，也會直接提出反對意見。"
+          },
+          "pitch": {
+            "zh": "30歲的平民議會代表，重具體證據與政策落地。願意支持可問責的改革，也會直接提出反對意見。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_004",
+          "n": {
+            "zh": "馬雷克",
+            "en": "马雷克"
+          },
+          "g": "m",
+          "age": 51,
+          "art": "/art/official/crown-last-oath-v1/CHAR_004_avatar.jpg",
+          "role": {
+            "zh": "攝政顧問；宮廷議事"
+          },
+          "looks": {
+            "zh": "51歲的攝政顧問，措辭客套，擅長議事與政治迂迴。擔憂制度崩塌，也需要為自己的程序選擇與隱瞞承擔責任。"
+          },
+          "pitch": {
+            "zh": "51歲的攝政顧問，措辭客套，擅長議事與政治迂迴。擔憂制度崩塌，也需要為自己的程序選擇與隱瞞承擔責任。"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_005",
+          "n": {
+            "zh": "禮官",
+            "en": "礼官"
+          },
+          "g": "m",
+          "age": null,
+          "art": "/art/official/crown-last-oath-v1/CHAR_005_avatar.jpg",
+          "role": {
+            "zh": "典禮禮官；現場禮制"
+          },
+          "looks": {
+            "zh": "典禮禮官；現場禮制"
+          },
+          "pitch": {
+            "zh": "典禮禮官；現場禮制"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_006",
+          "n": {
+            "zh": "檔案管理員",
+            "en": "档案管理员"
+          },
+          "g": "m",
+          "age": null,
+          "art": "/art/official/crown-last-oath-v1/CHAR_006_avatar.jpg",
+          "role": {
+            "zh": "檔案管理員；卷宗與交接"
+          },
+          "looks": {
+            "zh": "檔案管理員；卷宗與交接"
+          },
+          "pitch": {
+            "zh": "檔案管理員；卷宗與交接"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_007",
+          "n": {
+            "zh": "西境長老",
+            "en": "西境长老"
+          },
+          "g": "m",
+          "age": null,
+          "art": "/art/official/crown-last-oath-v1/CHAR_007_avatar.jpg",
+          "role": {
+            "zh": "西境長老；古誓見證"
+          },
+          "looks": {
+            "zh": "西境長老；古誓見證"
+          },
+          "pitch": {
+            "zh": "西境長老；古誓見證"
+          },
+          "romanceable": false
+        },
+        {
+          "key": "CHAR_008",
+          "n": {
+            "zh": "萊昂王子",
+            "en": "莱昂王子"
+          },
+          "g": "m",
+          "age": null,
+          "art": "/art/official/crown-last-oath-v1/CHAR_008_avatar.jpg",
+          "role": {
+            "zh": "百年前的王子；只通過歷史文書出現"
+          },
+          "looks": {
+            "zh": "百年前的王子；只通過歷史文書出現"
+          },
+          "pitch": {
+            "zh": "百年前的王子；只通過歷史文書出現"
+          },
+          "romanceable": false
+        }
+      ],
+      "endings": {
+        "A": {
+          "t": {
+            "zh": "故事告一段落，選擇仍被保留",
+            "en": "故事告一段落，選擇仍被保留"
+          }
+        },
+        "B": {
+          "t": {
+            "zh": "故事告一段落，選擇仍被保留",
+            "en": "故事告一段落，選擇仍被保留"
+          }
+        },
+        "C": {
+          "t": {
+            "zh": "故事告一段落，選擇仍被保留",
+            "en": "故事告一段落，選擇仍被保留"
+          }
+        },
+        "shared_oath": {
+          "t": {
+            "zh": "新誓共治",
+            "en": "A New Oath, Shared Rule",
+            "ja": "新たな誓いと共治",
+            "ko": "새 맹세와 공동 통치",
+            "es": "Nuevo juramento, gobierno compartido"
+          }
+        },
+        "unresolved": {
+          "t": {
+            "zh": "懸而未決",
+            "en": "Unresolved",
+            "ja": "未決著",
+            "ko": "미해결",
+            "es": "Sin resolver"
+          }
+        },
+        "silent_rule": {
+          "t": {
+            "zh": "沉寂之治",
+            "en": "Rule of Silence",
+            "ja": "沈黙の統治",
+            "ko": "침묵의 통치",
+            "es": "El gobierno del silencio"
+          }
+        },
+        "iron_regency": {
+          "t": {
+            "zh": "鐵腕攝政",
+            "en": "Iron Regency",
+            "ja": "鉄腕の摂政",
+            "ko": "철권 섭정",
+            "es": "Regencia de hierro"
+          }
+        }
+      }
+    },
+    "en": {
+      "title": "The Crown’s Last Oath",
+      "hook": "The coronation bells ring, but the crown prince refuses to kneel. He looks toward the recorder’s seat: the altered oath lies beside your hand.",
+      "premise": "The Kingdom of Aelindor relies on an ancient crown oath to maintain the alliance of its 4 territories. Once an oath takes effect, it exacts a real magical cost. Who bears it, who knows, and who has the right to change it have long been obscured by court ceremony.\n\nYou are an adult female royal oath recorder. On coronation day, Crown Prince Caelan refuses to kneel before the ancestral crown and instead asks you to explain an unusual character in the records. The Master of Ceremonies is preparing to remove you from the side dais, while the reading copy and an older archived draft lie beside you. First, you must establish what evidence you hold and in what capacity you may speak.\n\nThe investigation takes you through the archives, Workshop Street, the clock tower, territorial testimony, the western ancient oath, and public hearings. You may compare originals, protect witnesses, propose cost-sharing and outside oversight, or maintain professional distance and enlist qualified assistance. Caelan can become an ally, while also needing to learn to accept your refusal and public accountability.\n\nReform is no cost-free salvation. The outcome may be a new oath with shared rule, deliberative stalemate, silence under the old oath, or an iron regency. Procedural support is not consent to intimacy. Romance, friendship, and independent choices to stay or leave should never block the core truth.",
+      "you": "You are an adult female royal oath recorder, skilled at reading oath texts, checking archives, and recording testimony. You have no noble privileges; your background and personality are not predetermined. You decide your professional position, custody of evidence, friendship, and romance separately."
+    },
+    "ja": {
+      "title": "王冠の最後の誓い",
+      "hook": "戴冠の鐘が響く中、王太子はひざまずかない。彼は記録官席を見る。改変された誓文は、あなたの手元にある。",
+      "premise": "エイリンドル王国は古い王冠の誓約で4領地の盟約を保っている。誓いが発効すれば、本物の魔法の代償が生じる。誰が負い、誰が知り、誰が変える権利を持つのかは、長く宮廷儀式に隠されてきた。\n\nあなたは成人女性の王室誓約記録官。戴冠式の日、王太子ケイランは祖伝の王冠にひざまずくのを拒み、代わりに記録中の異字を説明するよう求めた。典礼官はあなたを脇の壇から退かせようとするが、手元には朗読稿と古い保存稿がある。まず証拠と発言の身分を確認しなければならない。\n\n調査は書庫、工房通り、時計塔、領地の証言、西境の古誓、公開聴聞をたどる。原本を比べ、証人を守り、代償分担や外部監督を提案してもよいし、職業上の距離を保ち、資格ある者に協力を委ねてもよい。ケイランは味方になれる一方で、あなたの拒否と公的な説明責任を受け入れることも学ぶ必要がある。\n\n改革は代償のない救済ではない。新たな誓いと共治に至ることも、議事の膠着、旧約下の沈黙、鉄腕の摂政に留まることもある。手続きの支持は親密さへの同意ではなく、恋愛、友情、独立して残るか去るかは、核心の真相を遮ってはならない。",
+      "you": "あなたは成人女性の王室誓約記録官で、誓文の読解、記録の照合、証言の記録を得意とする。貴族の特権はなく、出自と性格はあらかじめ決められていない。職業上の立場、証拠の保管、友情、恋愛はそれぞれ自分で決める。"
+    },
+    "ko": {
+      "title": "왕관의 마지막 맹세",
+      "hook": "대관식 종이 울리지만 왕세자는 무릎 꿇기를 거부한다. 그가 기록관석을 바라본다. 수정된 서약문이 바로 당신 손옆에 있다.",
+      "premise": "에일린도르 왕국은 오래된 왕관 서약으로 네 영지의 맹약을 유지한다. 맹세가 발효하면 실제 마법 대가가 생긴다. 누가 감당하고 누가 알며 누가 수정할 권리가 있는지는 오래 궁정 의식에 가려져 왔다.\n\n당신은 성인 여성 왕실 맹세 기록관이다. 대관식 당일 왕세자 케일런이 조상의 왕관 앞에 무릎 꿇기를 거부하고 대신 기록 속 다른 글자를 설명해 달라고 한다. 의전관이 당신을 곁단에서 내보내려 하지만 손옆에는 낭독본과 옛 보관본이 있다. 우선 증거와 발언 자격을 확인해야 한다.\n\n조사는 기록 보관소, 공방 거리, 시계탑, 영지 증언, 서부 옛 맹세와 공개 청문을 지난다. 원본을 대조하고 증인을 보호하며 대가 분담과 외부 감독을 제안하거나 직업적 거리를 유지하고 적임자에게 도움을 맡길 수 있다. 케일런은 동맹이 될 수도 있고 당신의 거절과 공적 책임을 받아들이는 법도 배워야 한다.\n\n개혁은 대가 없는 구원이 아니다. 새 맹세와 공동 통치로 이어지거나 의회 교착, 옛 서약의 침묵, 철권 섭정에 머무를 수 있다. 절차적 지지는 친밀함에 대한 동의가 아니며 연애와 우정, 독립적인 거취 선택은 핵심 진실을 막아서는 안 된다.",
+      "you": "당신은 성인 여성 왕실 맹세 기록관으로 서약문 판독, 기록 확인, 증언 기록에 능하다. 귀족 특권은 없고 출신과 성격은 정해지지 않았다. 직업적 입장과 증거 보관, 우정과 연애를 각각 직접 결정한다."
+    },
+    "es": {
+      "title": "El último juramento de la corona",
+      "hook": "Suenan las campanas de coronación, pero el príncipe se niega a arrodillarse. Mira hacia el asiento de la escribana: el juramento alterado está a tu lado.",
+      "premise": "Aelindor mantiene la alianza de sus cuatro territorios mediante el antiguo juramento de la corona. Cuando entra en vigor, impone un precio mágico real. Quién lo soporta, quién lo conoce y quién puede modificarlo lleva mucho tiempo oculto tras las ceremonias.\n\nEres una mujer adulta, escribana real de juramentos. El día de la coronación, Caelan se niega a arrodillarse ante la corona ancestral y te pide explicar un carácter distinto en los expedientes. El maestro de ceremonias quiere expulsarte del estrado lateral, pero tienes la versión de lectura y el borrador antiguo archivado. Debes confirmar primero tus pruebas y en qué calidad puedes hablar.\n\nLa investigación recorre archivos, talleres, la torre del reloj, testimonios territoriales, el antiguo juramento occidental y audiencias públicas. Puedes cotejar originales, proteger testigos, proponer reparto de costes y supervisión externa, o mantener distancia profesional y solicitar ayuda cualificada. Caelan puede ser aliado, pero también debe aprender a aceptar tu negativa y la rendición de cuentas pública.\n\nLa reforma no es una salvación gratuita. Puede desembocar en un nuevo juramento con gobierno compartido, estancamiento, silencio bajo el pacto antiguo o regencia de hierro. El apoyo procedimental no equivale a consentir intimidad; el romance, la amistad y las decisiones independientes de quedarse o irse no deben bloquear la verdad central.",
+      "you": "Eres una mujer adulta, escribana real de juramentos, experta en leerlos, cotejar archivos y registrar testimonios. No tienes privilegios nobiliarios ni origen o personalidad predeterminados. Decides por separado tu postura profesional, la custodia de pruebas, la amistad y el romance."
+    }
+  },
+  "characters": [
+    {
+      "key": "CHAR_001",
+      "canonical": "凯兰",
+      "names": {
+        "zh": "凯兰",
+        "en": "Caelan",
+        "ja": "ケイラン",
+        "ko": "케일런",
+        "es": "Caelan"
+      },
+      "role": {
+        "en": "Crown prince; clock repair and oath investigation",
+        "ja": "王太子。時計修理と誓約の調査",
+        "ko": "왕세자. 시계 수리와 서약 조사",
+        "es": "Príncipe heredero; reparación de relojes e investigación del juramento",
+        "zh": "王儲；修鍾與誓約調查"
+      },
+      "looks": {
+        "en": "The 26-year-old crown prince speaks precisely in public and is even more reserved in private. He enjoys repairing clocks, bitter tea, and handwritten notes. He values responsibility, but must also learn to accept independent judgment and public oversight.",
+        "ja": "26歳の王太子。公の場では言葉を厳密に選び、私生活ではさらに感情を抑える。時計修理、苦い茶、手書きの覚え書きを好む。責任を重んじる一方で、独立した判断と公的な監視を受け入れることも学ばなければならない。",
+        "ko": "26세의 왕세자. 공식 석상에서는 엄밀한 표현을 쓰고 사석에서는 더욱 절제한다. 시계 수리, 쓴 차, 손으로 쓴 노트를 좋아한다. 책임을 중시하며 독립적인 판단과 공적인 감시를 받아들이는 법도 배워야 한다.",
+        "es": "El príncipe heredero de 26 años habla con rigor en público y se contiene aún más en privado. Le gustan reparar relojes, el té amargo y las notas manuscritas. Valora la responsabilidad y debe aprender a aceptar el criterio independiente y la supervisión pública.",
+        "zh": "26歲的王儲，公開場合措辭嚴謹，私下更剋制。喜歡修鍾、苦茶和手抄筆記；重視責任，也必須學習接受獨立判斷與公共監督。"
+      },
+      "pitch": {
+        "en": "The 26-year-old crown prince speaks precisely in public and is even more reserved in private. He enjoys repairing clocks, bitter tea, and handwritten notes. He values responsibility, but must also learn to accept independent judgment and public oversight.",
+        "ja": "26歳の王太子。公の場では言葉を厳密に選び、私生活ではさらに感情を抑える。時計修理、苦い茶、手書きの覚え書きを好む。責任を重んじる一方で、独立した判断と公的な監視を受け入れることも学ばなければならない。",
+        "ko": "26세의 왕세자. 공식 석상에서는 엄밀한 표현을 쓰고 사석에서는 더욱 절제한다. 시계 수리, 쓴 차, 손으로 쓴 노트를 좋아한다. 책임을 중시하며 독립적인 판단과 공적인 감시를 받아들이는 법도 배워야 한다.",
+        "es": "El príncipe heredero de 26 años habla con rigor en público y se contiene aún más en privado. Le gustan reparar relojes, el té amargo y las notas manuscritas. Valora la responsabilidad y debe aprender a aceptar el criterio independiente y la supervisión pública.",
+        "zh": "26歲的王儲，公開場合措辭嚴謹，私下更剋制。喜歡修鍾、苦茶和手抄筆記；重視責任，也必須學習接受獨立判斷與公共監督。"
+      },
+      "binding_bio": {
+        "en": "The 26-year-old crown prince speaks precisely in public and is even more reserved in private. He enjoys repairing clocks, bitter tea, and handwritten notes. He values responsibility, but must also learn to accept independent judgment and public oversight.",
+        "ja": "26歳の王太子。公の場では言葉を厳密に選び、私生活ではさらに感情を抑える。時計修理、苦い茶、手書きの覚え書きを好む。責任を重んじる一方で、独立した判断と公的な監視を受け入れることも学ばなければならない。",
+        "ko": "26세의 왕세자. 공식 석상에서는 엄밀한 표현을 쓰고 사석에서는 더욱 절제한다. 시계 수리, 쓴 차, 손으로 쓴 노트를 좋아한다. 책임을 중시하며 독립적인 판단과 공적인 감시를 받아들이는 법도 배워야 한다.",
+        "es": "El príncipe heredero de 26 años habla con rigor en público y se contiene aún más en privado. Le gustan reparar relojes, el té amargo y las notas manuscritas. Valora la responsabilidad y debe aprender a aceptar el criterio independiente y la supervisión pública."
+      }
+    },
+    {
+      "key": "CHAR_002",
+      "canonical": "罗温",
+      "names": {
+        "zh": "罗温",
+        "en": "Rowan",
+        "ja": "ローワン",
+        "ko": "로언",
+        "es": "Rowan"
+      },
+      "role": {
+        "en": "Commander of the Royal Guard; procedure and security",
+        "ja": "近衛隊長。手続きと安全",
+        "ko": "근위대장. 절차와 안전",
+        "es": "Comandante de la Guardia Real; procedimiento y seguridad",
+        "zh": "禁衛統領；程序與安全"
+      },
+      "looks": {
+        "en": "The 27-year-old commander of the Royal Guard speaks concisely and prioritizes procedure and security. He enjoys baking in his free time. At work, he must continually distinguish whom his loyalty serves from whom his duties serve.",
+        "ja": "27歳の近衛隊長。簡潔に話し、手続きと安全を重んじる。休暇には菓子やパンを焼くのが好き。職務では、忠誠を向ける相手と責務を果たす相手を絶えず見極める必要がある。",
+        "ko": "27세의 근위대장. 말이 간결하고 절차와 안전을 중시한다. 쉬는 날에는 베이킹을 즐기며 일할 때는 충성을 바칠 대상과 의무를 다할 대상을 끊임없이 구분해야 한다.",
+        "es": "El comandante de la Guardia Real, de 27 años, es conciso y da prioridad al procedimiento y la seguridad. Le gusta hornear en sus ratos libres. En su trabajo debe distinguir constantemente a quién debe lealtad y a quién sirve su deber.",
+        "zh": "27歲的禁衛統領，表達簡潔，重程序與安全。休息時喜歡烘焙，工作中需要不斷分辨忠誠與職責的對象。"
+      },
+      "pitch": {
+        "en": "The 27-year-old commander of the Royal Guard speaks concisely and prioritizes procedure and security. He enjoys baking in his free time. At work, he must continually distinguish whom his loyalty serves from whom his duties serve.",
+        "ja": "27歳の近衛隊長。簡潔に話し、手続きと安全を重んじる。休暇には菓子やパンを焼くのが好き。職務では、忠誠を向ける相手と責務を果たす相手を絶えず見極める必要がある。",
+        "ko": "27세의 근위대장. 말이 간결하고 절차와 안전을 중시한다. 쉬는 날에는 베이킹을 즐기며 일할 때는 충성을 바칠 대상과 의무를 다할 대상을 끊임없이 구분해야 한다.",
+        "es": "El comandante de la Guardia Real, de 27 años, es conciso y da prioridad al procedimiento y la seguridad. Le gusta hornear en sus ratos libres. En su trabajo debe distinguir constantemente a quién debe lealtad y a quién sirve su deber.",
+        "zh": "27歲的禁衛統領，表達簡潔，重程序與安全。休息時喜歡烘焙，工作中需要不斷分辨忠誠與職責的對象。"
+      },
+      "binding_bio": {
+        "en": "The 27-year-old commander of the Royal Guard speaks concisely and prioritizes procedure and security. He enjoys baking in his free time. At work, he must continually distinguish whom his loyalty serves from whom his duties serve.",
+        "ja": "27歳の近衛隊長。簡潔に話し、手続きと安全を重んじる。休暇には菓子やパンを焼くのが好き。職務では、忠誠を向ける相手と責務を果たす相手を絶えず見極める必要がある。",
+        "ko": "27세의 근위대장. 말이 간결하고 절차와 안전을 중시한다. 쉬는 날에는 베이킹을 즐기며 일할 때는 충성을 바칠 대상과 의무를 다할 대상을 끊임없이 구분해야 한다.",
+        "es": "El comandante de la Guardia Real, de 27 años, es conciso y da prioridad al procedimiento y la seguridad. Le gusta hornear en sus ratos libres. En su trabajo debe distinguir constantemente a quién debe lealtad y a quién sirve su deber."
+      }
+    },
+    {
+      "key": "CHAR_003",
+      "canonical": "埃莉拉",
+      "names": {
+        "zh": "埃莉拉",
+        "en": "Elira",
+        "ja": "エリラ",
+        "ko": "엘리라",
+        "es": "Elira"
+      },
+      "role": {
+        "en": "Representative of the People’s council; testimony and policy",
+        "ja": "民衆議会代表。証言と政策",
+        "ko": "민중 의회 대표. 증언과 정책",
+        "es": "Representante de la Consejo popular; testimonios y políticas",
+        "zh": "平民議會代表；證詞與政策"
+      },
+      "looks": {
+        "en": "A 30-year-old representative of the People’s council who values concrete evidence and practical implementation of policy. She supports accountable reform and also voices her objections directly.",
+        "ja": "30歳の民衆議会代表。具体的な証拠と政策の実現を重んじる。説明責任を伴う改革には協力するが、反対意見も率直に述べる。",
+        "ko": "30세의 민중 의회 대표. 구체적인 증거와 정책 실행을 중시한다. 책임을 물을 수 있는 개혁에는 협력하지만 반대 의견도 직접 제시한다.",
+        "es": "La representante de la Consejo popular, de 30 años, valora las pruebas concretas y la aplicación efectiva de las políticas. Apoya las reformas sujetas a rendición de cuentas y también expresa sus objeciones con franqueza.",
+        "zh": "30歲的平民議會代表，重具體證據與政策落地。願意支持可問責的改革，也會直接提出反對意見。"
+      },
+      "pitch": {
+        "en": "A 30-year-old representative of the People’s council who values concrete evidence and practical implementation of policy. She supports accountable reform and also voices her objections directly.",
+        "ja": "30歳の民衆議会代表。具体的な証拠と政策の実現を重んじる。説明責任を伴う改革には協力するが、反対意見も率直に述べる。",
+        "ko": "30세의 민중 의회 대표. 구체적인 증거와 정책 실행을 중시한다. 책임을 물을 수 있는 개혁에는 협력하지만 반대 의견도 직접 제시한다.",
+        "es": "La representante de la Consejo popular, de 30 años, valora las pruebas concretas y la aplicación efectiva de las políticas. Apoya las reformas sujetas a rendición de cuentas y también expresa sus objeciones con franqueza.",
+        "zh": "30歲的平民議會代表，重具體證據與政策落地。願意支持可問責的改革，也會直接提出反對意見。"
+      },
+      "binding_bio": {
+        "en": "A 30-year-old representative of the People’s council who values concrete evidence and practical implementation of policy. She supports accountable reform and also voices her objections directly.",
+        "ja": "30歳の民衆議会代表。具体的な証拠と政策の実現を重んじる。説明責任を伴う改革には協力するが、反対意見も率直に述べる。",
+        "ko": "30세의 민중 의회 대표. 구체적인 증거와 정책 실행을 중시한다. 책임을 물을 수 있는 개혁에는 협력하지만 반대 의견도 직접 제시한다.",
+        "es": "La representante de la Consejo popular, de 30 años, valora las pruebas concretas y la aplicación efectiva de las políticas. Apoya las reformas sujetas a rendición de cuentas y también expresa sus objeciones con franqueza."
+      }
+    },
+    {
+      "key": "CHAR_004",
+      "canonical": "马雷克",
+      "names": {
+        "zh": "马雷克",
+        "en": "Marek",
+        "ja": "マレク",
+        "ko": "마레크",
+        "es": "Marek"
+      },
+      "role": {
+        "en": "Regency adviser; court deliberations",
+        "ja": "摂政顧問。宮廷での審議",
+        "ko": "섭정 고문. 궁정 심의",
+        "es": "Consejero de la regencia; deliberaciones de la corte",
+        "zh": "攝政顧問；宮廷議事"
+      },
+      "looks": {
+        "en": "The 51-year-old regency adviser uses courteous language and excels at deliberation and political maneuvering. He fears institutional collapse, but must also answer for his procedural choices and concealment.",
+        "ja": "51歳の摂政顧問。丁重な物言いで、審議と政治的な駆け引きに長ける。制度の崩壊を懸念しているが、自ら選んだ手続きと隠蔽についても責任を負わなければならない。",
+        "ko": "51세의 섭정 고문. 예의 바른 표현을 쓰며 심의와 정치적 우회에 능하다. 제도의 붕괴를 우려하지만 자신이 선택한 절차와 은폐에 대해서도 책임져야 한다.",
+        "es": "El consejero de la regencia, de 51 años, emplea un lenguaje cortés y domina las deliberaciones y las maniobras políticas. Teme el derrumbe institucional, pero también debe responder por sus decisiones de procedimiento y sus encubrimientos.",
+        "zh": "51歲的攝政顧問，措辭客套，擅長議事與政治迂迴。擔憂制度崩塌，也需要為自己的程序選擇與隱瞞承擔責任。"
+      },
+      "pitch": {
+        "en": "The 51-year-old regency adviser uses courteous language and excels at deliberation and political maneuvering. He fears institutional collapse, but must also answer for his procedural choices and concealment.",
+        "ja": "51歳の摂政顧問。丁重な物言いで、審議と政治的な駆け引きに長ける。制度の崩壊を懸念しているが、自ら選んだ手続きと隠蔽についても責任を負わなければならない。",
+        "ko": "51세의 섭정 고문. 예의 바른 표현을 쓰며 심의와 정치적 우회에 능하다. 제도의 붕괴를 우려하지만 자신이 선택한 절차와 은폐에 대해서도 책임져야 한다.",
+        "es": "El consejero de la regencia, de 51 años, emplea un lenguaje cortés y domina las deliberaciones y las maniobras políticas. Teme el derrumbe institucional, pero también debe responder por sus decisiones de procedimiento y sus encubrimientos.",
+        "zh": "51歲的攝政顧問，措辭客套，擅長議事與政治迂迴。擔憂制度崩塌，也需要為自己的程序選擇與隱瞞承擔責任。"
+      },
+      "binding_bio": {
+        "en": "The 51-year-old regency adviser uses courteous language and excels at deliberation and political maneuvering. He fears institutional collapse, but must also answer for his procedural choices and concealment.",
+        "ja": "51歳の摂政顧問。丁重な物言いで、審議と政治的な駆け引きに長ける。制度の崩壊を懸念しているが、自ら選んだ手続きと隠蔽についても責任を負わなければならない。",
+        "ko": "51세의 섭정 고문. 예의 바른 표현을 쓰며 심의와 정치적 우회에 능하다. 제도의 붕괴를 우려하지만 자신이 선택한 절차와 은폐에 대해서도 책임져야 한다.",
+        "es": "El consejero de la regencia, de 51 años, emplea un lenguaje cortés y domina las deliberaciones y las maniobras políticas. Teme el derrumbe institucional, pero también debe responder por sus decisiones de procedimiento y sus encubrimientos."
+      }
+    },
+    {
+      "key": "CHAR_005",
+      "canonical": "礼官",
+      "names": {
+        "zh": "礼官",
+        "en": "Master of Ceremonies",
+        "ja": "典礼官",
+        "ko": "의전관",
+        "es": "Maestro de ceremonias"
+      },
+      "role": {
+        "en": "Master of Ceremonies; protocol at the ceremony",
+        "ja": "典礼官。式典での礼制",
+        "ko": "의전관. 현장 의전",
+        "es": "Maestro de ceremonias; protocolo de la ceremonia",
+        "zh": "典禮禮官；現場禮制"
+      },
+      "looks": {
+        "en": "Master of Ceremonies; protocol at the ceremony",
+        "ja": "典礼官。式典での礼制",
+        "ko": "의전관. 현장 의전",
+        "es": "Maestro de ceremonias; protocolo de la ceremonia",
+        "zh": "典禮禮官；現場禮制"
+      },
+      "pitch": {
+        "en": "Master of Ceremonies; protocol at the ceremony",
+        "ja": "典礼官。式典での礼制",
+        "ko": "의전관. 현장 의전",
+        "es": "Maestro de ceremonias; protocolo de la ceremonia",
+        "zh": "典禮禮官；現場禮制"
+      },
+      "binding_bio": {
+        "en": "Master of Ceremonies; protocol at the ceremony",
+        "ja": "典礼官。式典での礼制",
+        "ko": "의전관. 현장 의전",
+        "es": "Maestro de ceremonias; protocolo de la ceremonia"
+      }
+    },
+    {
+      "key": "CHAR_006",
+      "canonical": "档案管理员",
+      "names": {
+        "zh": "档案管理员",
+        "en": "Archivist",
+        "ja": "文書管理官",
+        "ko": "기록 보관관",
+        "es": "Archivero"
+      },
+      "role": {
+        "en": "Archivist; records and handovers",
+        "ja": "文書管理官。記録と引き継ぎ",
+        "ko": "기록 보관관. 문서와 인계",
+        "es": "Archivero; expedientes y entregas",
+        "zh": "檔案管理員；卷宗與交接"
+      },
+      "looks": {
+        "en": "Archivist; records and handovers",
+        "ja": "文書管理官。記録と引き継ぎ",
+        "ko": "기록 보관관. 문서와 인계",
+        "es": "Archivero; expedientes y entregas",
+        "zh": "檔案管理員；卷宗與交接"
+      },
+      "pitch": {
+        "en": "Archivist; records and handovers",
+        "ja": "文書管理官。記録と引き継ぎ",
+        "ko": "기록 보관관. 문서와 인계",
+        "es": "Archivero; expedientes y entregas",
+        "zh": "檔案管理員；卷宗與交接"
+      },
+      "binding_bio": {
+        "en": "Archivist; records and handovers",
+        "ja": "文書管理官。記録と引き継ぎ",
+        "ko": "기록 보관관. 문서와 인계",
+        "es": "Archivero; expedientes y entregas"
+      }
+    },
+    {
+      "key": "CHAR_007",
+      "canonical": "西境长老",
+      "names": {
+        "zh": "西境长老",
+        "en": "Western elder",
+        "ja": "西境の長老",
+        "ko": "서부의 원로",
+        "es": "Anciano del oeste"
+      },
+      "role": {
+        "en": "Western elder; witness to the ancient oath",
+        "ja": "西境の長老。古の誓約の証人",
+        "ko": "서부의 원로. 옛 서약의 증인",
+        "es": "Anciano del oeste; testigo del antiguo juramento",
+        "zh": "西境長老；古誓見證"
+      },
+      "looks": {
+        "en": "Western elder; witness to the ancient oath",
+        "ja": "西境の長老。古の誓約の証人",
+        "ko": "서부의 원로. 옛 서약의 증인",
+        "es": "Anciano del oeste; testigo del antiguo juramento",
+        "zh": "西境長老；古誓見證"
+      },
+      "pitch": {
+        "en": "Western elder; witness to the ancient oath",
+        "ja": "西境の長老。古の誓約の証人",
+        "ko": "서부의 원로. 옛 서약의 증인",
+        "es": "Anciano del oeste; testigo del antiguo juramento",
+        "zh": "西境長老；古誓見證"
+      },
+      "binding_bio": {
+        "en": "Western elder; witness to the ancient oath",
+        "ja": "西境の長老。古の誓約の証人",
+        "ko": "서부의 원로. 옛 서약의 증인",
+        "es": "Anciano del oeste; testigo del antiguo juramento"
+      }
+    },
+    {
+      "key": "CHAR_008",
+      "canonical": "莱昂王子",
+      "names": {
+        "zh": "莱昂王子",
+        "en": "Prince Leon",
+        "ja": "レオン王子",
+        "ko": "레온 왕자",
+        "es": "Príncipe Leon"
+      },
+      "role": {
+        "en": "A prince from 100 years ago; appears only in historical documents",
+        "ja": "100年前の王子。歴史文書を通してのみ登場",
+        "ko": "100년 전의 왕자. 역사 문서를 통해서만 등장",
+        "es": "Príncipe de hace 100 años; aparece únicamente en documentos históricos",
+        "zh": "百年前的王子；只通過歷史文書出現"
+      },
+      "looks": {
+        "en": "A prince from 100 years ago; appears only in historical documents",
+        "ja": "100年前の王子。歴史文書を通してのみ登場",
+        "ko": "100년 전의 왕자. 역사 문서를 통해서만 등장",
+        "es": "Príncipe de hace 100 años; aparece únicamente en documentos históricos",
+        "zh": "百年前的王子；只通過歷史文書出現"
+      },
+      "pitch": {
+        "en": "A prince from 100 years ago; appears only in historical documents",
+        "ja": "100年前の王子。歴史文書を通してのみ登場",
+        "ko": "100년 전의 왕자. 역사 문서를 통해서만 등장",
+        "es": "Príncipe de hace 100 años; aparece únicamente en documentos históricos",
+        "zh": "百年前的王子；只通過歷史文書出現"
+      },
+      "binding_bio": {
+        "en": "A prince from 100 years ago; appears only in historical documents",
+        "ja": "100年前の王子。歴史文書を通してのみ登場",
+        "ko": "100년 전의 왕자. 역사 문서를 통해서만 등장",
+        "es": "Príncipe de hace 100 años; aparece únicamente en documentos históricos"
+      }
+    }
+  ],
+  "games": {
+    "g_crown_01_1": {
+      "names": {
+        "zh": "現場核對·典禮失序",
+        "en": "On-site Check: Disorder at the Ceremony",
+        "ja": "現場確認：式典の混乱",
+        "ko": "현장 확인: 혼란에 빠진 의식",
+        "es": "Comprobación presencial: Desorden en la ceremonia"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．艾林多王國的加冕大典正在進行。整座大殿浸在燭火與彩繪玻璃濾下的微光之中。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：艾林多王國的加冕大典正在進行。整座大殿浸在燭火與彩繪玻璃濾下的微光之中。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The coronation of the Kingdom of Aelindor is under way. The great hall is bathed in candlelight and the faint glow filtering through stained glass.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The coronation of the Kingdom of Aelindor is under way. The great hall is bathed in candlelight and the faint glow filtering through stained glass."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．エイリンドル王国の戴冠式が執り行われている。大広間全体が、ろうそくの炎とステンドグラスを透過したほのかな光に包まれている。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：エイリンドル王国の戴冠式が執り行われている。大広間全体が、ろうそくの炎とステンドグラスを透過したほのかな光に包まれている。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．에일린도르 왕국의 대관식이 진행 중이다. 대전 전체가 촛불과 스테인드글라스를 통과한 희미한 빛에 잠겨 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：에일린도르 왕국의 대관식이 진행 중이다. 대전 전체가 촛불과 스테인드글라스를 통과한 희미한 빛에 잠겨 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Se celebra la coronación del reino de Aelindor. Todo el gran salón está bañado por las velas y la tenue luz que atraviesa las vidrieras.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Se celebra la coronación del reino de Aelindor. Todo el gran salón está bañado por las velas y la tenue luz que atraviesa las vidrieras."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．艾林多王国的加冕大典正在进行。整座大殿浸在烛火与彩绘玻璃滤下的微光之中。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：艾林多王国的加冕大典正在进行。整座大殿浸在烛火与彩绘玻璃滤下的微光之中。"
+      }
+    },
+    "g_crown_01_2": {
+      "names": {
+        "zh": "現場核對·誰有權發言",
+        "en": "On-site Check: Who Has the Right to Speak?",
+        "ja": "現場確認：誰に発言する権利があるのか",
+        "ko": "현장 확인: 누구에게 발언권이 있는가",
+        "es": "Comprobación presencial: ¿Quién tiene derecho a hablar?"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．周遭貴族議論聲更大，一部分貴族低聲附和禮官，少數人抱持觀望態度。現在，你可以出示你剛剛比對完成的誓文抄本，辨析法律文本上的用詞差異。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：周遭貴族議論聲更大，一部分貴族低聲附和禮官，少數人抱持觀望態度。現在，你可以出示你剛剛比對完成的誓文抄本，辨析法律文本上的用詞差異。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The surrounding nobles grow louder. Some quietly agree with the Master of Ceremonies; a few wait to see what happens. Now you can present the oath copies you have just compared and distinguish the wording differences in the legal text.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The surrounding nobles grow louder. Some quietly agree with the Master of Ceremonies; a few wait to see what happens. Now you can present the oath copies you have just compared and distinguish the wording differences in the legal text."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．周囲の貴族の議論がさらに大きくなる。典礼官に小声で同調する者もいれば、少数ながら様子を見る者もいる。今なら、比較を終えたばかりの誓文の写しを提示し、法的文書の用語の違いを説明できる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：周囲の貴族の議論がさらに大きくなる。典礼官に小声で同調する者もいれば、少数ながら様子を見る者もいる。今なら、比較を終えたばかりの誓文の写しを提示し、法的文書の用語の違いを説明できる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．주변 귀족들의 논의가 더 커진다. 일부는 의전관에게 낮은 목소리로 동조하고 소수는 관망한다. 이제 방금 대조를 마친 서약문 사본을 제시하고 법률 문구의 표현 차이를 설명할 수 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：주변 귀족들의 논의가 더 커진다. 일부는 의전관에게 낮은 목소리로 동조하고 소수는 관망한다. 이제 방금 대조를 마친 서약문 사본을 제시하고 법률 문구의 표현 차이를 설명할 수 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Crece el murmullo de los nobles. Algunos apoyan en voz baja al maestro de ceremonias; unos pocos se mantienen a la expectativa. Ahora puedes mostrar las copias del juramento que acabas de cotejar y explicar las diferencias de redacción del texto legal.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Crece el murmullo de los nobles. Algunos apoyan en voz baja al maestro de ceremonias; unos pocos se mantienen a la expectativa. Ahora puedes mostrar las copias del juramento que acabas de cotejar y explicar las diferencias de redacción del texto legal."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．周遭贵族议论声更大，一部分贵族低声附和礼官，少数人抱持观望态度。现在，你可以出示你刚刚比对完成的誓文抄本，辨析法律文本上的用词差异。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：周遭贵族议论声更大，一部分贵族低声附和礼官，少数人抱持观望态度。现在，你可以出示你刚刚比对完成的誓文抄本，辨析法律文本上的用词差异。"
+      }
+    },
+    "g_crown_02_1": {
+      "names": {
+        "zh": "現場核對·第一道塗改",
+        "en": "On-site Check: The First Alteration",
+        "ja": "現場確認：最初の改変",
+        "ko": "현장 확인: 첫 번째 수정",
+        "es": "Comprobación presencial: La primera alteración"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．你回到抄錄室，關上屋門隔絕外界迴廊的流言。你重新攤開多份版本的誓約。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：你回到抄錄室，關上屋門隔絕外界迴廊的流言。你重新攤開多份版本的誓約。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You return to the copying room and close the door against the rumors in the corridor. You spread out several versions of the oath again.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You return to the copying room and close the door against the rumors in the corridor. You spread out several versions of the oath again."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．あなたは筆写室に戻り、扉を閉めて回廊の噂を遮った。複数の版の誓約を再び広げる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：あなたは筆写室に戻り、扉を閉めて回廊の噂を遮った。複数の版の誓約を再び広げる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．당신은 필사실로 돌아와 문을 닫고 회랑의 소문을 차단한다. 여러 판본의 서약문을 다시 펼친다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：당신은 필사실로 돌아와 문을 닫고 회랑의 소문을 차단한다. 여러 판본의 서약문을 다시 펼친다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Vuelves a la sala de copia y cierras la puerta para aislarte de los rumores del corredor. Extiendes de nuevo varias versiones del juramento.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Vuelves a la sala de copia y cierras la puerta para aislarte de los rumores del corredor. Extiendes de nuevo varias versiones del juramento."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．你回到抄录室，关上屋门隔绝外界回廊的流言。你重新摊开多份版本的誓约。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：你回到抄录室，关上屋门隔绝外界回廊的流言。你重新摊开多份版本的誓约。"
+      }
+    },
+    "g_crown_02_2": {
+      "names": {
+        "zh": "現場核對·外來的壓力",
+        "en": "On-site Check: Outside Pressure",
+        "ja": "現場確認：外部からの圧力",
+        "ko": "현장 확인: 외부의 압력",
+        "es": "Comprobación presencial: Presiones externas"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．夜色降臨。宮廷各方已經注意到你的發現。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：夜色降臨。宮廷各方已經注意到你的發現。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Night falls. The various court factions have noticed your discovery.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Night falls. The various court factions have noticed your discovery."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．夜が訪れた。宮廷の各勢力は、すでにあなたの発見に気づいている。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：夜が訪れた。宮廷の各勢力は、すでにあなたの発見に気づいている。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．밤이 찾아온다. 궁정의 각 세력은 이미 당신의 발견을 알아챘다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：밤이 찾아온다. 궁정의 각 세력은 이미 당신의 발견을 알아챘다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Cae la noche. Las distintas facciones de la corte ya han advertido tu descubrimiento.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Cae la noche. Las distintas facciones de la corte ya han advertido tu descubrimiento."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．夜色降临。宫廷各方已经注意到你的发现。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：夜色降临。宫廷各方已经注意到你的发现。"
+      }
+    },
+    "g_crown_03_1": {
+      "names": {
+        "zh": "現場核對·舊檔案的空位",
+        "en": "On-site Check: A Gap in the Old Archives",
+        "ja": "現場確認：古い書庫の空白",
+        "ko": "현장 확인: 옛 기록 보관소의 빈자리",
+        "es": "Comprobación presencial: Un hueco en los archivos antiguos"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．你來到王室檔案庫，想要調取那位被抹除名字的前代記錄員完整卷宗。按照索引編號尋找，對應的存放位置只剩下空位。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：你來到王室檔案庫，想要調取那位被抹除名字的前代記錄員完整卷宗。按照索引編號尋找，對應的存放位置只剩下空位。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You visit the royal archives to request the complete file on the former recorder whose name was erased. Following the index number, you find only an empty space where it should be.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You visit the royal archives to request the complete file on the former recorder whose name was erased. Following the index number, you find only an empty space where it should be."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．あなたは王室の書庫を訪れ、名前を消された前任の記録官の完全な記録を取り寄せようとする。索引番号を頼りに探すが、対応する保管場所には空白だけが残っていた。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：あなたは王室の書庫を訪れ、名前を消された前任の記録官の完全な記録を取り寄せようとする。索引番号を頼りに探すが、対応する保管場所には空白だけが残っていた。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．당신은 왕실 기록 보관소에서 이름이 지워진 전대 기록관의 전체 문서를 열람하려 한다. 색인 번호에 따라 찾지만 해당 보관 위치는 비어 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：당신은 왕실 기록 보관소에서 이름이 지워진 전대 기록관의 전체 문서를 열람하려 한다. 색인 번호에 따라 찾지만 해당 보관 위치는 비어 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Acudes al archivo real para solicitar el expediente completo de la antigua escribana cuyo nombre fue borrado. Sigues el índice, pero el lugar correspondiente está vacío.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Acudes al archivo real para solicitar el expediente completo de la antigua escribana cuyo nombre fue borrado. Sigues el índice, pero el lugar correspondiente está vacío."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．你来到王室档案库，想要调取那位被抹除名字的前代记录员完整卷宗。按照索引编号寻找，对应的存放位置只剩下空位。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：你来到王室档案库，想要调取那位被抹除名字的前代记录员完整卷宗。按照索引编号寻找，对应的存放位置只剩下空位。"
+      }
+    },
+    "g_crown_03_2": {
+      "names": {
+        "zh": "現場核對·王城街巷的岔路",
+        "en": "On-site Check: Forks in the Capital’s Streets",
+        "ja": "現場確認：王都の路地の分かれ道",
+        "ko": "현장 확인: 왕도 골목의 갈림길",
+        "es": "Comprobación presencial: Encrucijadas en las calles de la capital"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．王宮檔案線索中斷。工坊街分成三條岔路，不同地點可以接觸到不一樣的民間記憶。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：王宮檔案線索中斷。工坊街分成三條岔路，不同地點可以接觸到不一樣的民間記憶。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The trail through the palace archives has gone cold. Workshop Street branches in 3 directions, each offering access to different memories among ordinary people.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The trail through the palace archives has gone cold. Workshop Street branches in 3 directions, each offering access to different memories among ordinary people."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．王宮の記録をたどる手掛かりは途切れた。工房通りは3つに分かれ、それぞれの場所で異なる民間の記憶に触れられる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：王宮の記録をたどる手掛かりは途切れた。工房通りは3つに分かれ、それぞれの場所で異なる民間の記憶に触れられる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．왕궁 기록의 단서가 끊겼다. 공방 거리는 세 갈래로 나뉘며 장소마다 서로 다른 민간의 기억을 접할 수 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：왕궁 기록의 단서가 끊겼다. 공방 거리는 세 갈래로 나뉘며 장소마다 서로 다른 민간의 기억을 접할 수 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．La pista de los archivos del palacio se interrumpe. La calle de los talleres se divide en tres caminos, cada uno con acceso a recuerdos populares distintos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：La pista de los archivos del palacio se interrumpe. La calle de los talleres se divide en tres caminos, cada uno con acceso a recuerdos populares distintos."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．王宫档案线索中断。工坊街分成三条岔路，不同地点可以接触到不一样的民间记忆。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：王宫档案线索中断。工坊街分成三条岔路，不同地点可以接触到不一样的民间记忆。"
+      }
+    },
+    "g_crown_04_1": {
+      "names": {
+        "zh": "現場核對·證據由誰保管",
+        "en": "On-site Check: Who Keeps the Evidence?",
+        "ja": "現場確認：証拠は誰が保管するのか",
+        "ko": "현장 확인: 증거는 누가 보관하는가",
+        "es": "Comprobación presencial: ¿Quién custodia las pruebas?"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．此刻來到證據由誰保管。王宮記錄室長桌；黃昏天光透過窄窗；燭火已經點燃；你手上握有拼湊得到的殘缺證據抄本、民間口述筆錄；凱蘭可以到場，也可以不在場，取決於你上一章選擇；桌面散落從民間帶回的文書殘片\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：此刻來到證據由誰保管。王宮記錄室長桌；黃昏天光透過窄窗；燭火已經點燃；你手上握有拼湊得到的殘缺證據抄本、民間口述筆錄；凱蘭可以到場，也可以不在場，取決於你上一章選擇；桌面散落從民間帶回的文書殘片"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You now reach Who Keeps the Evidence? A long table in the palace record room; dusk filters through narrow windows; candles are already lit. You hold incomplete evidence copies pieced together from fragments and transcripts of commoners’ oral accounts. Caelan may be present or absent, depending on your previous chapter’s choice. Document fragments brought back from the streets lie scattered across the table.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You now reach Who Keeps the Evidence? A long table in the palace record room; dusk filters through narrow windows; candles are already lit. You hold incomplete evidence copies pieced together from fragments and transcripts of commoners’ oral accounts. Caelan may be present or absent, depending on your previous chapter’s choice. Document fragments brought back from the streets lie scattered across the table."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．「証拠は誰が保管するのか」に進む。王宮記録室の長机。狭い窓から夕暮れの光が差し、ろうそくはすでに灯っている。あなたの手には、断片をつなぎ合わせた不完全な証拠の写しと民間の口述筆記がある。ケイランがいるかどうかは前章の選択次第だ。机には市中から持ち帰った文書の断片が散らばる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：「証拠は誰が保管するのか」に進む。王宮記録室の長机。狭い窓から夕暮れの光が差し、ろうそくはすでに灯っている。あなたの手には、断片をつなぎ合わせた不完全な証拠の写しと民間の口述筆記がある。ケイランがいるかどうかは前章の選択次第だ。机には市中から持ち帰った文書の断片が散らばる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．‘증거는 누가 보관하는가’에 이른다. 왕궁 기록실의 긴 탁자, 좁은 창으로 들어오는 황혼빛과 이미 켜진 촛불. 당신에게는 조각을 모아 얻은 불완전한 증거 사본과 민간 구술 기록이 있다. 케일런의 참석 여부는 이전 장의 선택에 달렸다. 탁자에는 민간에서 가져온 문서 조각이 흩어져 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：‘증거는 누가 보관하는가’에 이른다. 왕궁 기록실의 긴 탁자, 좁은 창으로 들어오는 황혼빛과 이미 켜진 촛불. 당신에게는 조각을 모아 얻은 불완전한 증거 사본과 민간 구술 기록이 있다. 케일런의 참석 여부는 이전 장의 선택에 달렸다. 탁자에는 민간에서 가져온 문서 조각이 흩어져 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Llegas a ¿Quién custodia las pruebas? Una mesa larga en la sala de registros del palacio; el atardecer entra por las ventanas estrechas y las velas ya están encendidas. Tienes copias incompletas de pruebas reconstruidas y transcripciones de relatos populares. Caelan puede estar presente o ausente según tu elección anterior. Sobre la mesa hay fragmentos de documentos traídos de las calles.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Llegas a ¿Quién custodia las pruebas? Una mesa larga en la sala de registros del palacio; el atardecer entra por las ventanas estrechas y las velas ya están encendidas. Tienes copias incompletas de pruebas reconstruidas y transcripciones de relatos populares. Caelan puede estar presente o ausente según tu elección anterior. Sobre la mesa hay fragmentos de documentos traídos de las calles."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．此刻来到证据由谁保管。王宫记录室长桌；黄昏天光透过窄窗；烛火已经点燃；你手上握有拼凑得到的残缺证据抄本、民间口述笔录；凯兰可以到场，也可以不在场，取决于你上一章选择；桌面散落从民间带回的文书残片\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：此刻来到证据由谁保管。王宫记录室长桌；黄昏天光透过窄窗；烛火已经点燃；你手上握有拼凑得到的残缺证据抄本、民间口述笔录；凯兰可以到场，也可以不在场，取决于你上一章选择；桌面散落从民间带回的文书残片"
+      }
+    },
+    "g_crown_04_2": {
+      "names": {
+        "zh": "現場核對·檔案碎片的拼圖",
+        "en": "On-site Check: Piecing Together the Archive Fragments",
+        "ja": "現場確認：記録の断片をつなぐ",
+        "ko": "현장 확인: 기록 조각 맞추기",
+        "es": "Comprobación presencial: El rompecabezas de los archivos"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．回到你的私人居所。這是不受宮廷各方監視的安全空間。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：回到你的私人居所。這是不受宮廷各方監視的安全空間。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You return to your private lodgings, a safe space beyond the surveillance of the court factions.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You return to your private lodgings, a safe space beyond the surveillance of the court factions."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．あなたは私邸に戻った。宮廷の各勢力の監視が及ばない、安全な空間だ。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：あなたは私邸に戻った。宮廷の各勢力の監視が及ばない、安全な空間だ。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．사적인 거처로 돌아온다. 궁정 각 세력의 감시를 받지 않는 안전한 공간이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：사적인 거처로 돌아온다. 궁정 각 세력의 감시를 받지 않는 안전한 공간이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Vuelves a tu alojamiento privado, un lugar seguro fuera de la vigilancia de las facciones de la corte.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Vuelves a tu alojamiento privado, un lugar seguro fuera de la vigilancia de las facciones de la corte."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．回到你的私人居所。这是不受宫廷各方监视的安全空间。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：回到你的私人居所。这是不受宫廷各方监视的安全空间。"
+      }
+    },
+    "g_crown_05_1": {
+      "names": {
+        "zh": "現場核對·壞掉的時鐘",
+        "en": "On-site Check: The Broken Clock",
+        "ja": "現場確認：壊れた時計",
+        "ko": "현장 확인: 고장 난 시계",
+        "es": "Comprobación presencial: El reloj averiado"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．此刻來到壞掉的時鐘。王宮高聳鐘樓內部；巨大黃銅齒輪、連桿、鐘錶機械佈滿高大空間；陽光從鐘樓狹長豎窗斜切而入，光柱中漂浮灰塵；木製工作臺散落齒輪、銅螺絲、銼刀、潤滑油罐；巨大沉重鐘擺靜止懸垂半空；角落坐著年邁守鍾老人，整理維修工具；金屬和木頭混合氣味\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：此刻來到壞掉的時鐘。王宮高聳鐘樓內部；巨大黃銅齒輪、連桿、鐘錶機械佈滿高大空間；陽光從鐘樓狹長豎窗斜切而入，光柱中漂浮灰塵；木製工作臺散落齒輪、銅螺絲、銼刀、潤滑油罐；巨大沉重鐘擺靜止懸垂半空；角落坐著年邁守鍾老人，整理維修工具；金屬和木頭混合氣味"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You now reach The Broken Clock. Inside the palace’s soaring clock tower, huge brass gears, connecting rods, and clockwork fill the tall space. Sunlight slants through narrow vertical windows, with dust floating in its beams. Gears, brass screws, files, and oil cans lie scattered on a wooden workbench. An enormous, heavy pendulum hangs motionless. In a corner, the elderly clock keeper sits sorting repair tools. The smells of metal and wood mingle.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You now reach The Broken Clock. Inside the palace’s soaring clock tower, huge brass gears, connecting rods, and clockwork fill the tall space. Sunlight slants through narrow vertical windows, with dust floating in its beams. Gears, brass screws, files, and oil cans lie scattered on a wooden workbench. An enormous, heavy pendulum hangs motionless. In a corner, the elderly clock keeper sits sorting repair tools. The smells of metal and wood mingle."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．「壊れた時計」に進む。王宮の高い時計塔の内部。巨大な真鍮の歯車、連結棒、時計機構が高い空間を埋めている。細長い縦窓から日差しが斜めに入り、光の筋にほこりが漂う。木の作業台には歯車、真鍮のねじ、やすり、潤滑油の缶が散らばる。巨大で重い振り子が宙に静止して垂れ下がっている。隅には老いた時計守が座り、修理道具を整理している。金属と木の匂いが混じる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：「壊れた時計」に進む。王宮の高い時計塔の内部。巨大な真鍮の歯車、連結棒、時計機構が高い空間を埋めている。細長い縦窓から日差しが斜めに入り、光の筋にほこりが漂う。木の作業台には歯車、真鍮のねじ、やすり、潤滑油の缶が散らばる。巨大で重い振り子が宙に静止して垂れ下がっている。隅には老いた時計守が座り、修理道具を整理している。金属と木の匂いが混じる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．‘고장 난 시계’에 이른다. 높이 솟은 왕궁 시계탑 내부다. 거대한 황동 톱니바퀴, 연결봉, 시계 기계가 높은 공간을 채운다. 가늘고 긴 세로 창으로 햇살이 비스듬히 들어와 빛줄기 속에 먼지가 떠다닌다. 나무 작업대에는 톱니바퀴, 황동 나사, 줄, 윤활유 통이 흩어져 있다. 거대하고 무거운 추가 허공에 멈춰 매달려 있다. 구석에는 늙은 시계지기가 앉아 수리 도구를 정리한다. 금속과 나무 냄새가 섞인다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：‘고장 난 시계’에 이른다. 높이 솟은 왕궁 시계탑 내부다. 거대한 황동 톱니바퀴, 연결봉, 시계 기계가 높은 공간을 채운다. 가늘고 긴 세로 창으로 햇살이 비스듬히 들어와 빛줄기 속에 먼지가 떠다닌다. 나무 작업대에는 톱니바퀴, 황동 나사, 줄, 윤활유 통이 흩어져 있다. 거대하고 무거운 추가 허공에 멈춰 매달려 있다. 구석에는 늙은 시계지기가 앉아 수리 도구를 정리한다. 금속과 나무 냄새가 섞인다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Llegas a El reloj averiado. Dentro de la elevada torre del palacio, enormes engranajes de latón, bielas y mecanismos ocupan el alto espacio. El sol entra oblicuo por ventanas estrechas y verticales; el polvo flota en sus haces. Sobre el banco de madera hay engranajes, tornillos de latón, limas y latas de lubricante. Un enorme y pesado péndulo cuelga inmóvil. En un rincón, el anciano relojero ordena sus herramientas. Se mezclan olores de metal y madera.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Llegas a El reloj averiado. Dentro de la elevada torre del palacio, enormes engranajes de latón, bielas y mecanismos ocupan el alto espacio. El sol entra oblicuo por ventanas estrechas y verticales; el polvo flota en sus haces. Sobre el banco de madera hay engranajes, tornillos de latón, limas y latas de lubricante. Un enorme y pesado péndulo cuelga inmóvil. En un rincón, el anciano relojero ordena sus herramientas. Se mezclan olores de metal y madera."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．此刻来到坏掉的时钟。王宫高耸钟楼内部；巨大黄铜齿轮、连杆、钟表机械布满高大空间；阳光从钟楼狭长竖窗斜切而入，光柱中漂浮灰尘；木制工作台散落齿轮、铜螺丝、锉刀、润滑油罐；巨大沉重钟摆静止悬垂半空；角落坐着年迈守钟老人，整理维修工具；金属和木头混合气味\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：此刻来到坏掉的时钟。王宫高耸钟楼内部；巨大黄铜齿轮、连杆、钟表机械布满高大空间；阳光从钟楼狭长竖窗斜切而入，光柱中漂浮灰尘；木制工作台散落齿轮、铜螺丝、锉刀、润滑油罐；巨大沉重钟摆静止悬垂半空；角落坐着年迈守钟老人，整理维修工具；金属和木头混合气味"
+      }
+    },
+    "g_crown_05_2": {
+      "names": {
+        "zh": "現場核對·牆裡舊圖",
+        "en": "On-site Check: An Old Map in the Wall",
+        "ja": "現場確認：壁の中の古い地図",
+        "ko": "현장 확인: 벽 속의 옛 지도",
+        "es": "Comprobación presencial: Un mapa antiguo en la pared"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．清理齒輪、檢修機械的過程之中，你們注意到牆面鬆動石磚。撬開之後，一卷被遺忘封存數十年的王宮舊地圖靜靜躺在夾層空洞。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：清理齒輪、檢修機械的過程之中，你們注意到牆面鬆動石磚。撬開之後，一卷被遺忘封存數十年的王宮舊地圖靜靜躺在夾層空洞。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．While cleaning gears and inspecting the machinery, you notice a loose stone in the wall. Prying it open reveals an old palace map, forgotten and sealed away for decades, lying quietly in the cavity.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：While cleaning gears and inspecting the machinery, you notice a loose stone in the wall. Prying it open reveals an old palace map, forgotten and sealed away for decades, lying quietly in the cavity."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．歯車を掃除し、機械を点検していると、壁の石が緩んでいるのに気づいた。こじ開けると、数十年間封じられ忘れ去られていた王宮の古い地図が、壁の空洞に静かに横たわっていた。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：歯車を掃除し、機械を点検していると、壁の石が緩んでいるのに気づいた。こじ開けると、数十年間封じられ忘れ去られていた王宮の古い地図が、壁の空洞に静かに横たわっていた。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．톱니바퀴를 청소하고 기계를 점검하다가 벽의 돌이 헐거워진 것을 발견한다. 들어내자 수십 년 동안 봉인된 채 잊힌 왕궁의 옛 지도 두루마리가 벽 속 빈 공간에 놓여 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：톱니바퀴를 청소하고 기계를 점검하다가 벽의 돌이 헐거워진 것을 발견한다. 들어내자 수십 년 동안 봉인된 채 잊힌 왕궁의 옛 지도 두루마리가 벽 속 빈 공간에 놓여 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Mientras limpiáis engranajes y revisáis el mecanismo, advertís una piedra suelta en la pared. Al abrirla, encontráis en el hueco un mapa antiguo del palacio, olvidado y sellado durante décadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Mientras limpiáis engranajes y revisáis el mecanismo, advertís una piedra suelta en la pared. Al abrirla, encontráis en el hueco un mapa antiguo del palacio, olvidado y sellado durante décadas."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．清理齿轮、检修机械的过程之中，你们注意到墙面松动石砖。撬开之后，一卷被遗忘封存数十年的王宫旧地图静静躺在夹层空洞。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：清理齿轮、检修机械的过程之中，你们注意到墙面松动石砖。撬开之后，一卷被遗忘封存数十年的王宫旧地图静静躺在夹层空洞。"
+      }
+    },
+    "g_crown_06_1": {
+      "names": {
+        "zh": "現場核對·一次小小失誤",
+        "en": "On-site Check: A Small Mistake",
+        "ja": "現場確認：小さな失敗",
+        "ko": "현장 확인: 작은 실수",
+        "es": "Comprobación presencial: Un pequeño error"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．組裝修復零件時出現一處小小的人為失誤。鐘錶連桿部件卡滯。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：組裝修復零件時出現一處小小的人為失誤。鐘錶連桿部件卡滯。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A minor human error occurs while reassembling repaired parts. A connecting rod in the clock mechanism jams.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A minor human error occurs while reassembling repaired parts. A connecting rod in the clock mechanism jams."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．修理した部品を組み立てる際、小さな人為的ミスが起きた。時計の連結棒が引っ掛かって動かない。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：修理した部品を組み立てる際、小さな人為的ミスが起きた。時計の連結棒が引っ掛かって動かない。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．수리한 부품을 조립하던 중 작은 인적 실수가 생겼다. 시계 연결봉 부품이 걸린다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：수리한 부품을 조립하던 중 작은 인적 실수가 생겼다. 시계 연결봉 부품이 걸린다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Al ensamblar las piezas reparadas ocurre un pequeño error humano. Una biela del reloj se atasca.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Al ensamblar las piezas reparadas ocurre un pequeño error humano. Una biela del reloj se atasca."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．组装修复零件时出现一处小小的人为失误。钟表连杆部件卡滞。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：组装修复零件时出现一处小小的人为失误。钟表连杆部件卡滞。"
+      }
+    },
+    "g_crown_06_2": {
+      "names": {
+        "zh": "現場核對·夜色之下的思考",
+        "en": "On-site Check: Thoughts After Dark",
+        "ja": "現場確認：夜の思索",
+        "ko": "현장 확인: 밤의 생각",
+        "es": "Comprobación presencial: Reflexiones de noche"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．鐘樓的窗邊放著未合上的筆記。窗外王城燈火稀疏，剛才的機械檢修和誓約爭論還沒有得出統一結論。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：鐘樓的窗邊放著未合上的筆記。窗外王城燈火稀疏，剛才的機械檢修和誓約爭論還沒有得出統一結論。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．An open notebook rests by the clock tower window. Outside, lights are sparse across the capital. Neither the mechanical inspection nor the debate about the oath has yet produced an agreed conclusion.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：An open notebook rests by the clock tower window. Outside, lights are sparse across the capital. Neither the mechanical inspection nor the debate about the oath has yet produced an agreed conclusion."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．時計塔の窓辺には開いたままの覚え書きがある。窓の外の王都には明かりがまばらだ。先ほどの機械点検と誓約をめぐる議論には、まだ一致した結論が出ていない。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：時計塔の窓辺には開いたままの覚え書きがある。窓の外の王都には明かりがまばらだ。先ほどの機械点検と誓約をめぐる議論には、まだ一致した結論が出ていない。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．시계탑 창가에 펼친 노트가 놓여 있다. 창밖 왕도의 불빛은 드문드문하다. 방금의 기계 점검과 서약 논쟁은 아직 합의된 결론에 이르지 못했다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：시계탑 창가에 펼친 노트가 놓여 있다. 창밖 왕도의 불빛은 드문드문하다. 방금의 기계 점검과 서약 논쟁은 아직 합의된 결론에 이르지 못했다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Junto a la ventana de la torre hay un cuaderno abierto. Fuera, las luces de la capital son escasas. Ni la revisión mecánica ni el debate sobre el juramento han alcanzado aún una conclusión común.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Junto a la ventana de la torre hay un cuaderno abierto. Fuera, las luces de la capital son escasas. Ni la revisión mecánica ni el debate sobre el juramento han alcanzado aún una conclusión común."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．钟楼的窗边放着未合上的笔记。窗外王城灯火稀疏，刚才的机械检修和誓约争论还没有得出统一结论。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：钟楼的窗边放着未合上的笔记。窗外王城灯火稀疏，刚才的机械检修和誓约争论还没有得出统一结论。"
+      }
+    },
+    "g_crown_07_1": {
+      "names": {
+        "zh": "現場核對·需要簽字的人",
+        "en": "On-site Check: The Person Who Must Sign",
+        "ja": "現場確認：署名する人",
+        "ko": "현장 확인: 서명해야 할 사람",
+        "es": "Comprobación presencial: La persona que debe firmar"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．一份王室調查委任文書擺在你的面前。這份法律文件，會直接定義你接下來調查整件疑案的身份、權限、義務，以及你將要承擔的風險代價。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：一份王室調查委任文書擺在你的面前。這份法律文件，會直接定義你接下來調查整件疑案的身份、權限、義務，以及你將要承擔的風險代價。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A royal investigative commission lies before you. This legal document will directly define your identity, authority, and obligations throughout the investigation, as well as the risks and costs you must bear.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A royal investigative commission lies before you. This legal document will directly define your identity, authority, and obligations throughout the investigation, as well as the risks and costs you must bear."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．王室の調査委任状が目の前に置かれている。この法的文書は、今後この疑惑を調査するあなたの身分、権限、義務、そして負うことになる危険と代償を直接定める。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：王室の調査委任状が目の前に置かれている。この法的文書は、今後この疑惑を調査するあなたの身分、権限、義務、そして負うことになる危険と代償を直接定める。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．왕실 조사 위임장이 앞에 놓여 있다. 이 법률 문서는 앞으로 사건을 조사할 당신의 신분, 권한, 의무와 감당할 위험 및 대가를 직접 규정한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：왕실 조사 위임장이 앞에 놓여 있다. 이 법률 문서는 앞으로 사건을 조사할 당신의 신분, 권한, 의무와 감당할 위험 및 대가를 직접 규정한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Ante ti hay un mandato real de investigación. Este documento legal definirá directamente tu identidad, atribuciones, obligaciones y los riesgos y costes que asumirás al investigar el caso.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Ante ti hay un mandato real de investigación. Este documento legal definirá directamente tu identidad, atribuciones, obligaciones y los riesgos y costes que asumirás al investigar el caso."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．一份王室调查委任文书摆在你的面前。这份法律文件，会直接定义你接下来调查整件疑案的身份、权限、义务，以及你将要承担的风险代价。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：一份王室调查委任文书摆在你的面前。这份法律文件，会直接定义你接下来调查整件疑案的身份、权限、义务，以及你将要承担的风险代价。"
+      }
+    },
+    "g_crown_07_2": {
+      "names": {
+        "zh": "現場核對·聽證會前的多方接觸",
+        "en": "On-site Check: Contacting the Parties Before the Hearing",
+        "ja": "現場確認：聴聞前の各方面との接触",
+        "ko": "현장 확인: 청문 전 각 측과의 접촉",
+        "es": "Comprobación presencial: Contactos previos a la audiencia"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．正式臨時聽證開啟之前，你擁有一段緩衝時間。你可以分頭會見各方關鍵人物，交換情報，提前瞭解他們各自立場，為聽證做準備。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：正式臨時聽證開啟之前，你擁有一段緩衝時間。你可以分頭會見各方關鍵人物，交換情報，提前瞭解他們各自立場，為聽證做準備。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Before the formal interim hearing begins, you have a short window. You may meet the key figures separately, exchange information, and learn their respective positions in preparation for the hearing.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Before the formal interim hearing begins, you have a short window. You may meet the key figures separately, exchange information, and learn their respective positions in preparation for the hearing."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．正式な臨時聴聞が始まる前に、少し猶予がある。主要人物と個別に会い、情報を交換し、各自の立場を事前に知って聴聞に備えられる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：正式な臨時聴聞が始まる前に、少し猶予がある。主要人物と個別に会い、情報を交換し、各自の立場を事前に知って聴聞に備えられる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．공식 임시 청문이 시작되기 전에 여유 시간이 있다. 주요 인물들을 따로 만나 정보를 나누고 각자의 입장을 미리 파악해 청문에 대비할 수 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：공식 임시 청문이 시작되기 전에 여유 시간이 있다. 주요 인물들을 따로 만나 정보를 나누고 각자의 입장을 미리 파악해 청문에 대비할 수 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Antes de que comience la audiencia provisional formal tienes un margen. Puedes reunirte por separado con figuras clave, intercambiar información y conocer sus posturas para prepararte.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Antes de que comience la audiencia provisional formal tienes un margen. Puedes reunirte por separado con figuras clave, intercambiar información y conocer sus posturas para prepararte."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．正式临时听证开启之前，你拥有一段缓冲时间。你可以分头会见各方关键人物，交换情报，提前了解他们各自立场，为听证做准备。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：正式临时听证开启之前，你拥有一段缓冲时间。你可以分头会见各方关键人物，交换情报，提前了解他们各自立场，为听证做准备。"
+      }
+    },
+    "g_crown_08_1": {
+      "names": {
+        "zh": "現場核對·凱蘭伸出的手",
+        "en": "On-site Check: Caelan’s Outstretched Hand",
+        "ja": "現場確認：ケイランの差し出す手",
+        "ko": "현장 확인: 케일런이 내민 손",
+        "es": "Comprobación presencial: La mano que ofrece Caelan"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．聽證中場短暫休會。凱蘭單獨和你談話。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：聽證中場短暫休會。凱蘭單獨和你談話。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The hearing adjourns briefly. Caelan speaks with you alone.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The hearing adjourns briefly. Caelan speaks with you alone."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．聴聞が短い休会に入った。ケイランがあなたと2人きりで話す。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：聴聞が短い休会に入った。ケイランがあなたと2人きりで話す。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．청문이 잠시 휴회한다. 케일런이 당신과 단둘이 이야기한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：청문이 잠시 휴회한다. 케일런이 당신과 단둘이 이야기한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．La audiencia hace una breve pausa. Caelan habla contigo a solas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：La audiencia hace una breve pausa. Caelan habla contigo a solas."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．听证中场短暂休会。凯兰单独和你谈话。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：听证中场短暂休会。凯兰单独和你谈话。"
+      }
+    },
+    "g_crown_08_2": {
+      "names": {
+        "zh": "現場核對·第一份誓約",
+        "en": "On-site Check: The First Covenant",
+        "ja": "現場確認：最初の誓約",
+        "ko": "현장 확인: 첫 번째 서약",
+        "es": "Comprobación presencial: El primer pacto"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．回到聽證大廳，來到三條重大分支選擇\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：回到聽證大廳，來到三條重大分支選擇"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Return to the hearing hall and face 3 major branching choices.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Return to the hearing hall and face 3 major branching choices."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．聴聞の広間に戻り、3つの重要な分岐の選択に向き合う。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：聴聞の広間に戻り、3つの重要な分岐の選択に向き合う。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．청문장으로 돌아가 세 가지 중대한 분기 선택에 이른다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：청문장으로 돌아가 세 가지 중대한 분기 선택에 이른다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Vuelve a la sala de audiencias y afronta tres grandes decisiones de ramificación.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Vuelve a la sala de audiencias y afronta tres grandes decisiones de ramificación."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．回到听证大厅，来到三条重大分支选择\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：回到听证大厅，来到三条重大分支选择"
+      }
+    },
+    "g_crown_09_1": {
+      "names": {
+        "zh": "現場核對·來自邊境的封函",
+        "en": "On-site Check: A Sealed Letter from the Border",
+        "ja": "現場確認：国境からの封書",
+        "ko": "현장 확인: 변경에서 온 봉함 편지",
+        "es": "Comprobación presencial: Una carta sellada de la frontera"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．你抵達收發室時，兩名領地信使正在低聲爭執。一人堅持所有內容必須經由攝政府審核；另一人認為地方疾苦不能被摘要刪減、隱瞞。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：你抵達收發室時，兩名領地信使正在低聲爭執。一人堅持所有內容必須經由攝政府審核；另一人認為地方疾苦不能被摘要刪減、隱瞞。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．When you reach the mailroom, 2 territorial messengers are arguing quietly. One insists all content must be reviewed by the regency; the other believes local hardship must not be cut down to summaries or concealed.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：When you reach the mailroom, 2 territorial messengers are arguing quietly. One insists all content must be reviewed by the regency; the other believes local hardship must not be cut down to summaries or concealed."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．受発室に着くと、領地の使者2人が低い声で言い争っていた。1人はすべて摂政府の審査を経るべきだと主張し、もう1人は地方の苦しみを要約で削ったり隠したりしてはいけないと考えている。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：受発室に着くと、領地の使者2人が低い声で言い争っていた。1人はすべて摂政府の審査を経るべきだと主張し、もう1人は地方の苦しみを要約で削ったり隠したりしてはいけないと考えている。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．수발실에 도착하자 영지 전령 두 명이 낮은 목소리로 다툰다. 한 명은 모든 내용을 섭정부가 검토해야 한다고 고집하고 다른 한 명은 지방의 고통을 요약하며 삭제하거나 숨겨서는 안 된다고 생각한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：수발실에 도착하자 영지 전령 두 명이 낮은 목소리로 다툰다. 한 명은 모든 내용을 섭정부가 검토해야 한다고 고집하고 다른 한 명은 지방의 고통을 요약하며 삭제하거나 숨겨서는 안 된다고 생각한다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Al llegar a la sala de correo, dos mensajeros territoriales discuten en voz baja. Uno insiste en que la regencia revise todo; el otro considera que las penurias locales no deben recortarse ni ocultarse en resúmenes.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Al llegar a la sala de correo, dos mensajeros territoriales discuten en voz baja. Uno insiste en que la regencia revise todo; el otro considera que las penurias locales no deben recortarse ni ocultarse en resúmenes."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．你抵达收发室时，两名领地信使正在低声争执。一人坚持所有内容必须经由摄政府审核；另一人认为地方疾苦不能被摘要删减、隐瞒。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：你抵达收发室时，两名领地信使正在低声争执。一人坚持所有内容必须经由摄政府审核；另一人认为地方疾苦不能被摘要删减、隐瞒。"
+      }
+    },
+    "g_crown_09_2": {
+      "names": {
+        "zh": "現場核對·兩套文本",
+        "en": "On-site Check: Two Versions of the Text",
+        "ja": "現場確認：2つの文書",
+        "ko": "현장 확인: 두 가지 문서",
+        "es": "Comprobación presencial: Dos versiones del texto"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．如果你成功取得信使信任，他將北境的兩份文稿一併交給你。一眼就能看出巨大差別。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：如果你成功取得信使信任，他將北境的兩份文稿一併交給你。一眼就能看出巨大差別。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．If you win the messenger’s trust, he gives you both northern documents. Their enormous differences are immediately apparent.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：If you win the messenger’s trust, he gives you both northern documents. Their enormous differences are immediately apparent."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．使者の信頼を得られたなら、彼は北境の文書を2部とも渡してくれる。大きな違いは一目で分かる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：使者の信頼を得られたなら、彼は北境の文書を2部とも渡してくれる。大きな違いは一目で分かる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．전령의 신뢰를 얻으면 그가 북부의 두 문서를 모두 건넨다. 큰 차이가 한눈에 보인다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：전령의 신뢰를 얻으면 그가 북부의 두 문서를 모두 건넨다. 큰 차이가 한눈에 보인다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Si ganas la confianza del mensajero, te entrega ambos documentos del norte. La enorme diferencia se aprecia de inmediato.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Si ganas la confianza del mensajero, te entrega ambos documentos del norte. La enorme diferencia se aprecia de inmediato."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．如果你成功取得信使信任，他将北境的两份文稿一并交给你。一眼就能看出巨大差别。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：如果你成功取得信使信任，他将北境的两份文稿一并交给你。一眼就能看出巨大差别。"
+      }
+    },
+    "g_crown_10_1": {
+      "names": {
+        "zh": "現場核對·攝政的解釋",
+        "en": "On-site Check: The Regency’s Explanation",
+        "ja": "現場確認：摂政の説明",
+        "ko": "현장 확인: 섭정의 설명",
+        "es": "Comprobación presencial: La explicación de la regencia"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．馬雷克很快得知你接觸領地信使、拿到原始底稿這件事。他主動邀約你過來談話，提前準備好了一套邏輯自洽的說辭：領地動盪、糧荒、礦難、疫病都是地方治理本身的問題，和王冠誓約無關；信使是受到地方野心人士挑唆，刻意誇大災情，想要向王室索要更多免稅優待。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：馬雷克很快得知你接觸領地信使、拿到原始底稿這件事。他主動邀約你過來談話，提前準備好了一套邏輯自洽的說辭：領地動盪、糧荒、礦難、疫病都是地方治理本身的問題，和王冠誓約無關；信使是受到地方野心人士挑唆，刻意誇大災情，想要向王室索要更多免稅優待。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．Marek soon learns that you contacted the territorial messengers and obtained the original draft. He invites you to speak, having prepared a coherent explanation: unrest, famine, mine disasters, and epidemics are problems of local governance, unrelated to the crown’s oath. The messengers, incited by ambitious local figures, have deliberately exaggerated the disasters to demand greater tax exemptions from the royal family.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Marek soon learns that you contacted the territorial messengers and obtained the original draft. He invites you to speak, having prepared a coherent explanation: unrest, famine, mine disasters, and epidemics are problems of local governance, unrelated to the crown’s oath. The messengers, incited by ambitious local figures, have deliberately exaggerated the disasters to demand greater tax exemptions from the royal family."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．マレクは、あなたが領地の使者に接触して元の下書きを入手したとすぐに知った。彼は面談に誘い、筋の通った説明を準備している。領地の動乱、飢饉、鉱山事故、疫病は地方統治自体の問題であり、王冠の誓約とは無関係だという。使者は地方の野心家にそそのかされ、王室からさらに免税の優遇を得るために被害をわざと誇張したのだ、と。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：マレクは、あなたが領地の使者に接触して元の下書きを入手したとすぐに知った。彼は面談に誘い、筋の通った説明を準備している。領地の動乱、飢饉、鉱山事故、疫病は地方統治自体の問題であり、王冠の誓約とは無関係だという。使者は地方の野心家にそそのかされ、王室からさらに免税の優遇を得るために被害をわざと誇張したのだ、と。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．마레크는 당신이 영지 전령과 접촉해 원래 초안을 얻은 일을 곧 알아챈다. 그는 먼저 대화에 초대하며 논리적으로 일관된 해명을 준비한다. 영지의 소요, 식량난, 광산 사고와 역병은 지방 통치 자체의 문제로 왕관 서약과 무관하며, 전령은 지방 야심가의 선동을 받아 왕실에 더 많은 면세 혜택을 요구하려고 재해를 일부러 부풀렸다는 것이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：마레크는 당신이 영지 전령과 접촉해 원래 초안을 얻은 일을 곧 알아챈다. 그는 먼저 대화에 초대하며 논리적으로 일관된 해명을 준비한다. 영지의 소요, 식량난, 광산 사고와 역병은 지방 통치 자체의 문제로 왕관 서약과 무관하며, 전령은 지방 야심가의 선동을 받아 왕실에 더 많은 면세 혜택을 요구하려고 재해를 일부러 부풀렸다는 것이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Marek pronto sabe que contactaste con los mensajeros y obtuviste el borrador original. Te invita a hablar con una explicación coherente preparada: disturbios, hambrunas, accidentes mineros y epidemias son problemas de gobierno local sin relación con el juramento. Los mensajeros, instigados por ambiciosos locales, exageran los desastres para exigir más exenciones fiscales a la familia real.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Marek pronto sabe que contactaste con los mensajeros y obtuviste el borrador original. Te invita a hablar con una explicación coherente preparada: disturbios, hambrunas, accidentes mineros y epidemias son problemas de gobierno local sin relación con el juramento. Los mensajeros, instigados por ambiciosos locales, exageran los desastres para exigir más exenciones fiscales a la familia real."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．马雷克很快得知你接触领地信使、拿到原始底稿这件事。他主动邀约你过来谈话，提前准备好了一套逻辑自洽的说辞：领地动荡、粮荒、矿难、疫病都是地方治理本身的问题，和王冠誓约无关；信使是受到地方野心人士挑唆，刻意夸大灾情，想要向王室索要更多免税优待。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：马雷克很快得知你接触领地信使、拿到原始底稿这件事。他主动邀约你过来谈话，提前准备好了一套逻辑自洽的说辞：领地动荡、粮荒、矿难、疫病都是地方治理本身的问题，和王冠誓约无关；信使是受到地方野心人士挑唆，刻意夸大灾情，想要向王室索要更多免税优待。"
+      }
+    },
+    "g_crown_10_2": {
+      "names": {
+        "zh": "現場核對·燈下梳理四方訴求",
+        "en": "On-site Check: Sorting the Four Territories’ Demands by Lamplight",
+        "ja": "現場確認：灯の下で4方面の要求を整理する",
+        "ko": "현장 확인: 등불 아래 네 지역의 요구 정리",
+        "es": "Comprobación presencial: Ordenar las demandas de los cuatro territorios a la luz de una lámpara"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．此刻來到燈下梳理四方訴求。你的私人住處；木桌鋪滿北境底稿、河灣商隊筆錄、西境山地、東海岸的公函摘抄；燭燈放在桌子中央；你可以在牆上的線索圖新增領地分支；壁爐小火靜靜燃燒；窗外王城夜色下沉；你可以獨自復盤，也可以等候其他人前來\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：此刻來到燈下梳理四方訴求。你的私人住處；木桌鋪滿北境底稿、河灣商隊筆錄、西境山地、東海岸的公函摘抄；燭燈放在桌子中央；你可以在牆上的線索圖新增領地分支；壁爐小火靜靜燃燒；窗外王城夜色下沉；你可以獨自復盤，也可以等候其他人前來"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You now reach Sorting the Four Territories’ Demands by Lamplight. Your private lodgings; a wooden table covered with the northern draft, the Riverbend caravan transcript, and extracts from official letters from the western mountains and eastern coast. A candle lamp stands in the center. You can add territorial branches to the clue chart on the wall. A small fire burns quietly in the hearth. Night settles over the capital outside. You may review things alone or wait for others to come.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You now reach Sorting the Four Territories’ Demands by Lamplight. Your private lodgings; a wooden table covered with the northern draft, the Riverbend caravan transcript, and extracts from official letters from the western mountains and eastern coast. A candle lamp stands in the center. You can add territorial branches to the clue chart on the wall. A small fire burns quietly in the hearth. Night settles over the capital outside. You may review things alone or wait for others to come."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．「灯の下で4方面の要求を整理する」に進む。あなたの住まい。木の机には北境の下書き、河湾の商隊の調書、西境山地と東海岸からの公文書の抜粋が広がる。机の中央にはろうそくの灯。壁の手掛かり図に領地の枝を足せる。暖炉では小さな火が静かに燃え、窓の外の王都に夜が深まる。1人で振り返っても、誰かを待ってもよい。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：「灯の下で4方面の要求を整理する」に進む。あなたの住まい。木の机には北境の下書き、河湾の商隊の調書、西境山地と東海岸からの公文書の抜粋が広がる。机の中央にはろうそくの灯。壁の手掛かり図に領地の枝を足せる。暖炉では小さな火が静かに燃え、窓の外の王都に夜が深まる。1人で振り返っても、誰かを待ってもよい。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．‘등불 아래 네 지역의 요구 정리’에 이른다. 당신의 사적인 거처. 나무 탁자에는 북부 초안, 리버벤드 상단 진술서, 서부 산지와 동해안 공문 발췌가 가득하다. 가운데 촛등이 놓였다. 벽의 단서 지도에 영지 갈래를 추가할 수 있다. 벽난로의 작은 불이 조용히 타고 창밖 왕도에 밤이 깊어진다. 혼자 복기하거나 다른 사람이 오기를 기다릴 수 있다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：‘등불 아래 네 지역의 요구 정리’에 이른다. 당신의 사적인 거처. 나무 탁자에는 북부 초안, 리버벤드 상단 진술서, 서부 산지와 동해안 공문 발췌가 가득하다. 가운데 촛등이 놓였다. 벽의 단서 지도에 영지 갈래를 추가할 수 있다. 벽난로의 작은 불이 조용히 타고 창밖 왕도에 밤이 깊어진다. 혼자 복기하거나 다른 사람이 오기를 기다릴 수 있다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Llegas a Ordenar las demandas de los cuatro territorios a la luz de una lámpara. En tu alojamiento, la mesa de madera está cubierta por el borrador del norte, la declaración de la caravana de Riverbend y extractos de cartas oficiales de las montañas occidentales y la costa oriental. Una lámpara de vela ocupa el centro. Puedes añadir ramas territoriales al esquema de pistas de la pared. Arde un fuego pequeño en la chimenea y cae la noche sobre la capital. Puedes repasar sola o esperar a que venga alguien.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Llegas a Ordenar las demandas de los cuatro territorios a la luz de una lámpara. En tu alojamiento, la mesa de madera está cubierta por el borrador del norte, la declaración de la caravana de Riverbend y extractos de cartas oficiales de las montañas occidentales y la costa oriental. Una lámpara de vela ocupa el centro. Puedes añadir ramas territoriales al esquema de pistas de la pared. Arde un fuego pequeño en la chimenea y cae la noche sobre la capital. Puedes repasar sola o esperar a que venga alguien."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．此刻来到灯下梳理四方诉求。你的私人住处；木桌铺满北境底稿、河湾商队笔录、西境山地、东海岸的公函摘抄；烛灯放在桌子中央；你可以在墙上的线索图新增领地分支；壁炉小火静静燃烧；窗外王城夜色下沉；你可以独自复盘，也可以等候其他人前来\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：此刻来到灯下梳理四方诉求。你的私人住处；木桌铺满北境底稿、河湾商队笔录、西境山地、东海岸的公函摘抄；烛灯放在桌子中央；你可以在墙上的线索图新增领地分支；壁炉小火静静燃烧；窗外王城夜色下沉；你可以独自复盘，也可以等候其他人前来"
+      }
+    },
+    "g_crown_11_1": {
+      "names": {
+        "zh": "現場核對·出城的小路",
+        "en": "On-site Check: The Path out of the City",
+        "ja": "現場確認：城外への小道",
+        "ko": "현장 확인: 성 밖으로 나가는 샛길",
+        "es": "Comprobación presencial: El sendero fuera de la ciudad"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_11_2": {
+      "names": {
+        "zh": "現場核對·圖騰石板",
+        "en": "On-site Check: The Totem Slab",
+        "ja": "現場確認：トーテムの石板",
+        "ko": "현장 확인: 토템 석판",
+        "es": "Comprobación presencial: La losa totémica"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_12_1": {
+      "names": {
+        "zh": "現場核對·密探突襲的預警",
+        "en": "On-site Check: Warning of a Spy Raid",
+        "ja": "現場確認：密偵襲撃の予告",
+        "ko": "현장 확인: 밀정 습격의 경고",
+        "es": "Comprobación presencial: Aviso de una incursión de espías"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_12_2": {
+      "names": {
+        "zh": "現場核對·連夜整理古誓筆錄",
+        "en": "On-site Check: Organizing the Ancient Oath Overnight",
+        "ja": "現場確認：夜通し古誓の調書を整理する",
+        "ko": "현장 확인: 밤새 옛 맹세 기록 정리",
+        "es": "Comprobación presencial: Ordenar de noche las declaraciones del antiguo juramento"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_13_1": {
+      "names": {
+        "zh": "現場核對·議事廳前廳",
+        "en": "On-site Check: The Antechamber",
+        "ja": "現場確認：議場の前室",
+        "ko": "현장 확인: 의회 대기실",
+        "es": "Comprobación presencial: La antesala de la cámara"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．距離議事會正式開場還有半個時辰。馬雷克的提案文本已經提前分發到所有參會貴族手中：以私通西境部族、散播動搖王冠誓約的流言為由，申請凍結你的全部調查權限，收回所有物證，交由攝政府單獨複核。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：距離議事會正式開場還有半個時辰。馬雷克的提案文本已經提前分發到所有參會貴族手中：以私通西境部族、散播動搖王冠誓約的流言為由，申請凍結你的全部調查權限，收回所有物證，交由攝政府單獨複核。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．One hour remains before the council meeting formally opens. Marek’s motion has already been distributed to every attending noble: on grounds of clandestine dealings with western tribes and spreading rumors that undermine the crown’s oath, he seeks to freeze all your investigative powers and reclaim all physical evidence for review by the regency alone.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：One hour remains before the council meeting formally opens. Marek’s motion has already been distributed to every attending noble: on grounds of clandestine dealings with western tribes and spreading rumors that undermine the crown’s oath, he seeks to freeze all your investigative powers and reclaim all physical evidence for review by the regency alone."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．正式開会まであと一時間。マレクの提案文はすでに全出席貴族に配られた。西境部族との密通と、王冠の誓約を揺るがす噂の流布を理由に、あなたの全調査権限を凍結し、物証をすべて回収して摂政府だけで再審査するよう求めている。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：正式開会まであと一時間。マレクの提案文はすでに全出席貴族に配られた。西境部族との密通と、王冠の誓約を揺るがす噂の流布を理由に、あなたの全調査権限を凍結し、物証をすべて回収して摂政府だけで再審査するよう求めている。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．의회 공식 개회까지 한 시간이 남았다. 마레크 제안문은 이미 모든 참석 귀족에게 배포되었다. 서부 부족과의 밀통 및 왕관 서약을 흔드는 소문 유포를 이유로 당신의 모든 조사 권한을 동결하고 물증 전부를 회수해 섭정부가 단독 재검토하자는 내용이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：의회 공식 개회까지 한 시간이 남았다. 마레크 제안문은 이미 모든 참석 귀족에게 배포되었다. 서부 부족과의 밀통 및 왕관 서약을 흔드는 소문 유포를 이유로 당신의 모든 조사 권한을 동결하고 물증 전부를 회수해 섭정부가 단독 재검토하자는 내용이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Falta una hora para la sesión formal. Todos los nobles asistentes ya tienen la moción de Marek: por contactos secretos con las tribus occidentales y difusión de rumores que socavan el juramento, pide congelar todos tus poderes, recuperar las pruebas materiales y someterlas a revisión exclusiva de la regencia.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Falta una hora para la sesión formal. Todos los nobles asistentes ya tienen la moción de Marek: por contactos secretos con las tribus occidentales y difusión de rumores que socavan el juramento, pide congelar todos tus poderes, recuperar las pruebas materiales y someterlas a revisión exclusiva de la regencia."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．距离议事会正式开场还有半个时辰。马雷克的提案文本已经提前分发到所有参会贵族手中：以私通西境部族、散播动摇王冠誓约的流言为由，申请冻结你的全部调查权限，收回所有物证，交由摄政府单独复核。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：距离议事会正式开场还有半个时辰。马雷克的提案文本已经提前分发到所有参会贵族手中：以私通西境部族、散播动摇王冠誓约的流言为由，申请冻结你的全部调查权限，收回所有物证，交由摄政府单独复核。"
+      }
+    },
+    "g_crown_13_2": {
+      "names": {
+        "zh": "現場核對·當庭開辯",
+        "en": "On-site Check: The Debate Opens",
+        "ja": "現場確認：審理の討論開始",
+        "ko": "현장 확인: 현장 변론 시작",
+        "es": "Comprobación presencial: Comienza el debate"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．議事書記官宣讀提案原文。馬雷克率先起身發言，條理清晰地陳述指控：你越過規制私下聯絡邊境領地、會見西境部族，採信沒有官方佐證的口述傳說，刻意放大地方災異，正在撕裂王室與領地之間的信任。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：議事書記官宣讀提案原文。馬雷克率先起身發言，條理清晰地陳述指控：你越過規制私下聯絡邊境領地、會見西境部族，採信沒有官方佐證的口述傳說，刻意放大地方災異，正在撕裂王室與領地之間的信任。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The council clerk reads the motion in full. Marek rises first and systematically presents his accusations: you have bypassed rules to contact border territories privately, met western tribes, accepted oral legends without official corroboration, and deliberately exaggerated local calamities, tearing apart trust between the royal family and the territories.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The council clerk reads the motion in full. Marek rises first and systematically presents his accusations: you have bypassed rules to contact border territories privately, met western tribes, accepted oral legends without official corroboration, and deliberately exaggerated local calamities, tearing apart trust between the royal family and the territories."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．議会書記が提案の原文を読み上げる。マレクが先に立ち、整然と告発を述べる。規則を越えて国境領に私的に連絡し、西境部族と会い、公式の裏づけのない口伝を信じ、地方の災厄を意図的に誇張して、王室と領地の信頼を引き裂いているという。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：議会書記が提案の原文を読み上げる。マレクが先に立ち、整然と告発を述べる。規則を越えて国境領に私的に連絡し、西境部族と会い、公式の裏づけのない口伝を信じ、地方の災厄を意図的に誇張して、王室と領地の信頼を引き裂いているという。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．의회 서기가 제안 원문을 낭독한다. 마레크가 먼저 일어나 조리 있게 고발한다. 당신이 규정을 넘어 변경 영지와 사적으로 연락하고 서부 부족을 만나 공식 뒷받침 없는 구전을 믿으며 지방 재해를 일부러 부풀려 왕실과 영지의 신뢰를 찢고 있다는 것이다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：의회 서기가 제안 원문을 낭독한다. 마레크가 먼저 일어나 조리 있게 고발한다. 당신이 규정을 넘어 변경 영지와 사적으로 연락하고 서부 부족을 만나 공식 뒷받침 없는 구전을 믿으며 지방 재해를 일부러 부풀려 왕실과 영지의 신뢰를 찢고 있다는 것이다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．El secretario lee la moción original. Marek se levanta primero y expone ordenadamente sus acusaciones: has vulnerado las normas al contactar en privado con territorios fronterizos, reunirte con tribus occidentales, aceptar relatos sin respaldo oficial y exagerar calamidades locales, rompiendo la confianza entre la familia real y los territorios.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：El secretario lee la moción original. Marek se levanta primero y expone ordenadamente sus acusaciones: has vulnerado las normas al contactar en privado con territorios fronterizos, reunirte con tribus occidentales, aceptar relatos sin respaldo oficial y exagerar calamidades locales, rompiendo la confianza entre la familia real y los territorios."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．议事书记官宣读提案原文。马雷克率先起身发言，条理清晰地陈述指控：你越过规制私下联络边境领地、会见西境部族，采信没有官方佐证的口述传说，刻意放大地方灾异，正在撕裂王室与领地之间的信任。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：议事书记官宣读提案原文。马雷克率先起身发言，条理清晰地陈述指控：你越过规制私下联络边境领地、会见西境部族，采信没有官方佐证的口述传说，刻意放大地方灾异，正在撕裂王室与领地之间的信任。"
+      }
+    },
+    "g_crown_14_1": {
+      "names": {
+        "zh": "現場核對·搖擺票的私下交易",
+        "en": "On-site Check: Private Deals for Swing Votes",
+        "ja": "現場確認：浮動票の裏取引",
+        "ko": "현장 확인: 부동표의 비공개 거래",
+        "es": "Comprobación presencial: Tratos privados por votos indecisos"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．休庭時間很短。中立貴族有自己的顧慮：一部分害怕邊境動亂，一部分擔心賦稅上漲，還有一部分只是不想得罪攝政。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：休庭時間很短。中立貴族有自己的顧慮：一部分害怕邊境動亂，一部分擔心賦稅上漲，還有一部分只是不想得罪攝政。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．The recess is brief. Neutral nobles have their own concerns: some fear border unrest, some fear higher taxes, and others simply do not want to offend the regency.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：The recess is brief. Neutral nobles have their own concerns: some fear border unrest, some fear higher taxes, and others simply do not want to offend the regency."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．休会は短い。中立貴族にも懸念がある。国境の混乱を恐れる者、増税を心配する者、ただ摂政を怒らせたくない者もいる。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：休会は短い。中立貴族にも懸念がある。国境の混乱を恐れる者、増税を心配する者、ただ摂政を怒らせたくない者もいる。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．휴회는 짧다. 중립 귀족도 나름의 우려가 있다. 변경 소요를 두려워하거나 세금 인상을 걱정하거나 그저 섭정의 미움을 사고 싶지 않다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：휴회는 짧다. 중립 귀족도 나름의 우려가 있다. 변경 소요를 두려워하거나 세금 인상을 걱정하거나 그저 섭정의 미움을 사고 싶지 않다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．El receso es breve. Los nobles neutrales tienen sus inquietudes: algunos temen disturbios fronterizos, otros subidas de impuestos y otros solo quieren evitar enemistarse con la regencia.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：El receso es breve. Los nobles neutrales tienen sus inquietudes: algunos temen disturbios fronterizos, otros subidas de impuestos y otros solo quieren evitar enemistarse con la regencia."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．休庭时间很短。中立贵族有自己的顾虑：一部分害怕边境动乱，一部分担心赋税上涨，还有一部分只是不想得罪摄政。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：休庭时间很短。中立贵族有自己的顾虑：一部分害怕边境动乱，一部分担心赋税上涨，还有一部分只是不想得罪摄政。"
+      }
+    },
+    "g_crown_14_2": {
+      "names": {
+        "zh": "現場核對·舉牌投票",
+        "en": "On-site Check: Voting with Placards",
+        "ja": "現場確認：札を掲げる投票",
+        "ko": "현장 확인: 패를 들어 투표",
+        "es": "Comprobación presencial: Votación con tablillas"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．此刻來到舉牌投票。議事廳主廳；貴族回到席位；書記官取出木質表決牌：黑牌=同意凍結你的調查權限，白牌=駁回提案、允許調查繼續；馬雷克端坐不動，目光掃過每一個舉牌的人；旁聽的領地代表不能投票，只能安靜站在廳側；燭火靜靜燃燒\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：此刻來到舉牌投票。議事廳主廳；貴族回到席位；書記官取出木質表決牌：黑牌=同意凍結你的調查權限，白牌=駁回提案、允許調查繼續；馬雷克端坐不動，目光掃過每一個舉牌的人；旁聽的領地代表不能投票，只能安靜站在廳側；燭火靜靜燃燒"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．You now reach Voting with Placards. In the main deliberative hall, nobles return to their seats. The clerk produces wooden voting placards: black = freeze your investigative authority; white = reject the motion and allow investigation to continue. Marek sits motionless, watching each person raise a placard. Observing territorial representatives cannot vote and must stand quietly at the side. Candles burn still.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：You now reach Voting with Placards. In the main deliberative hall, nobles return to their seats. The clerk produces wooden voting placards: black = freeze your investigative authority; white = reject the motion and allow investigation to continue. Marek sits motionless, watching each person raise a placard. Observing territorial representatives cannot vote and must stand quietly at the side. Candles burn still."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．「札を掲げる投票」に進む。議場の主室。貴族が席に戻り、書記が木の投票札を出す。黒はあなたの調査権限の凍結に賛成、白は提案を退け調査継続を許可。マレクは座したまま、札を上げる1人1人を見ている。傍聴する領地代表に投票権はなく、脇で静かに立つだけだ。ろうそくが静かに燃える。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：「札を掲げる投票」に進む。議場の主室。貴族が席に戻り、書記が木の投票札を出す。黒はあなたの調査権限の凍結に賛成、白は提案を退け調査継続を許可。マレクは座したまま、札を上げる1人1人を見ている。傍聴する領地代表に投票権はなく、脇で静かに立つだけだ。ろうそくが静かに燃える。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．‘패를 들어 투표’에 이른다. 의회 본실. 귀족들이 자리로 돌아오고 서기가 나무 표결패를 꺼낸다. 검은 패는 당신의 조사 권한 동결 찬성, 흰 패는 제안 기각과 조사 계속 허용이다. 마레크는 꼼짝없이 앉아 패를 드는 이들을 하나씩 바라본다. 방청 영지 대표는 투표권 없이 옆에 조용히 서 있다. 촛불이 조용히 탄다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：‘패를 들어 투표’에 이른다. 의회 본실. 귀족들이 자리로 돌아오고 서기가 나무 표결패를 꺼낸다. 검은 패는 당신의 조사 권한 동결 찬성, 흰 패는 제안 기각과 조사 계속 허용이다. 마레크는 꼼짝없이 앉아 패를 드는 이들을 하나씩 바라본다. 방청 영지 대표는 투표권 없이 옆에 조용히 서 있다. 촛불이 조용히 탄다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Llegas a Votación con tablillas. En la sala principal, los nobles vuelven a sus asientos. El secretario saca tablillas de madera: negro = congelar tus poderes; blanco = rechazar la moción y permitir continuar. Marek permanece inmóvil, mirando a cada votante. Los representantes territoriales observan de pie a un lado sin derecho a voto. Las velas arden en calma.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Llegas a Votación con tablillas. En la sala principal, los nobles vuelven a sus asientos. El secretario saca tablillas de madera: negro = congelar tus poderes; blanco = rechazar la moción y permitir continuar. Marek permanece inmóvil, mirando a cada votante. Los representantes territoriales observan de pie a un lado sin derecho a voto. Las velas arden en calma."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．此刻来到举牌投票。议事厅主厅；贵族回到席位；书记官取出木质表决牌：黑牌=同意冻结你的调查权限，白牌=驳回提案、允许调查继续；马雷克端坐不动，目光扫过每一个举牌的人；旁听的领地代表不能投票，只能安静站在厅侧；烛火静静燃烧\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：此刻来到举牌投票。议事厅主厅；贵族回到席位；书记官取出木质表决牌：黑牌=同意冻结你的调查权限，白牌=驳回提案、允许调查继续；马雷克端坐不动，目光扫过每一个举牌的人；旁听的领地代表不能投票，只能安静站在厅侧；烛火静静燃烧"
+      }
+    },
+    "g_crown_15_1": {
+      "names": {
+        "zh": "現場核對·鐵柵之後",
+        "en": "On-site Check: Beyond the Iron Gate",
+        "ja": "現場確認：鉄格子の向こう",
+        "ko": "현장 확인: 철창 너머",
+        "es": "Comprobación presencial: Tras la reja"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_15_2": {
+      "names": {
+        "zh": "現場核對·殘卷拼合",
+        "en": "On-site Check: Reassembling the Fragments",
+        "ja": "現場確認：断片の継ぎ合わせ",
+        "ko": "현장 확인: 잔본 맞추기",
+        "es": "Comprobación presencial: Recomponer los fragmentos"
+      },
+      "specs": {
+        "zh": {
+          "question": "如果當前還不能取得原件，哪一種記錄方式不會把推測寫成事實？",
+          "options": "1．將原件、抄本與轉述分列，註明來源與尚未核實的部分。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：將原件、抄本與轉述分列，註明來源與尚未核實的部分。"
+        },
+        "en": {
+          "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+          "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+        },
+        "ja": {
+          "question": "現時点で原本を入手できない場合、推測を事実として記さない記録方法はどれですか？",
+          "options": "1．原本、写し、伝聞を分け、出典と未確認部分を明記する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：原本、写し、伝聞を分け、出典と未確認部分を明記する。"
+        },
+        "ko": {
+          "question": "현재 원본을 확보할 수 없다면 어느 기록 방식이 추측을 사실로 쓰는 일을 피할 수 있습니까?",
+          "options": "1．원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：원본, 사본, 전언을 구분하고 출처와 아직 확인되지 않은 부분을 명시한다."
+        },
+        "es": {
+          "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+          "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+        }
+      },
+      "canonical": {
+        "question": "如果当前还不能取得原件，哪一种记录方式不会把推测写成事实？",
+        "options": "1．将原件、抄本与转述分列，注明来源与尚未核实的部分。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：将原件、抄本与转述分列，注明来源与尚未核实的部分。"
+      }
+    },
+    "g_crown_16_1": {
+      "names": {
+        "zh": "現場核對·聽證的高臺",
+        "en": "On-site Check: The Hearing Dais",
+        "ja": "現場確認：聴聞の高台",
+        "ko": "현장 확인: 청문의 높은 단상",
+        "es": "Comprobación presencial: El estrado de la audiencia"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．這不再是封閉議事廳裡的內部投票。聽證對全城公開。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：這不再是封閉議事廳裡的內部投票。聽證對全城公開。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．This is no longer an internal vote in a closed chamber. The hearing is open to the entire city.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：This is no longer an internal vote in a closed chamber. The hearing is open to the entire city."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．これはもう閉じた議場での内部投票ではない。聴聞は全市に公開される。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：これはもう閉じた議場での内部投票ではない。聴聞は全市に公開される。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．더는 닫힌 의회 내부 투표가 아니다. 청문은 온 도시에 공개된다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：더는 닫힌 의회 내부 투표가 아니다. 청문은 온 도시에 공개된다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．Ya no es una votación interna en una cámara cerrada. La audiencia se abre a toda la ciudad.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Ya no es una votación interna en una cámara cerrada. La audiencia se abre a toda la ciudad."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．这不再是封闭议事厅里的内部投票。听证对全城公开。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：这不再是封闭议事厅里的内部投票。听证对全城公开。"
+      }
+    },
+    "g_crown_16_2": {
+      "names": {
+        "zh": "現場核對·馬雷克的詰問",
+        "en": "On-site Check: Marek’s Challenge",
+        "ja": "現場確認：マレクの問い",
+        "ko": "현장 확인: 마레크의 추궁",
+        "es": "Comprobación presencial: El desafío de Marek"
+      },
+      "specs": {
+        "zh": {
+          "question": "根據本場已經展示的訊息，哪一項有依據？",
+          "options": "1．廣場瞬間炸開細碎騷動。這就是馬雷克準備許久的殺招。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：廣場瞬間炸開細碎騷動。這就是馬雷克準備許久的殺招。"
+        },
+        "en": {
+          "question": "Based on the information already shown in this scene, which statement is supported?",
+          "options": "1．A flurry of unrest instantly breaks across the square. This is the decisive attack Marek has long prepared.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：A flurry of unrest instantly breaks across the square. This is the decisive attack Marek has long prepared."
+        },
+        "ja": {
+          "question": "この場面ですでに示された情報に基づくと、根拠があるのはどれですか？",
+          "options": "1．広場は瞬く間にざわめいた。これこそマレクが長く用意してきた決め手だった。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：広場は瞬く間にざわめいた。これこそマレクが長く用意してきた決め手だった。"
+        },
+        "ko": {
+          "question": "이 장면에서 이미 제시된 정보에 근거하면 어느 항목에 근거가 있습니까?",
+          "options": "1．광장에 순식간에 작은 소란이 터진다. 이것이 마레크가 오랫동안 준비한 결정타다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：광장에 순식간에 작은 소란이 터진다. 이것이 마레크가 오랫동안 준비한 결정타다."
+        },
+        "es": {
+          "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+          "options": "1．La plaza estalla en murmullos. Es el golpe decisivo que Marek lleva tanto tiempo preparando.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：La plaza estalla en murmullos. Es el golpe decisivo que Marek lleva tanto tiempo preparando."
+        }
+      },
+      "canonical": {
+        "question": "根据本场已经展示的信息，哪一项有依据？",
+        "options": "1．广场瞬间炸开细碎骚动。这就是马雷克准备许久的杀招。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：广场瞬间炸开细碎骚动。这就是马雷克准备许久的杀招。"
+      }
+    },
+    "g_crown_17_1": {
+      "names": {
+        "zh": "現場核對·聖壇之地",
+        "en": "On-site Check: The Altar",
+        "ja": "現場確認：聖壇の地",
+        "ko": "현장 확인: 제단의 땅",
+        "es": "Comprobación presencial: El lugar del altar"
+      },
+      "specs": {
+        "zh": {
+          "question": "在考慮新誓儀式時，哪種確認方式保留了當事人的真實選擇？",
+          "options": "1．逐人說明風險、確認意願，並保留退出與中止權。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：逐人說明風險、確認意願，並保留退出與中止權。"
+        },
+        "en": {
+          "question": "When considering the new oath ritual, which confirmation method preserves the participants’ real choices?",
+          "options": "1．Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights."
+        },
+        "ja": {
+          "question": "新たな誓いの儀式を検討する際、当事者の実際の選択を守る確認方法はどれですか？",
+          "options": "1．一人ずつリスクを説明して意思を確認し、撤回と中止の権利を守る。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：一人ずつリスクを説明して意思を確認し、撤回と中止の権利を守る。"
+        },
+        "ko": {
+          "question": "새 맹세 의식을 검토할 때 어느 확인 방식이 당사자의 실질적인 선택권을 보장합니까?",
+          "options": "1．각자에게 위험을 설명하고 의사를 확인하며 철회와 중지 권리를 보장한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：각자에게 위험을 설명하고 의사를 확인하며 철회와 중지 권리를 보장한다."
+        },
+        "es": {
+          "question": "Al considerar el rito del nuevo juramento, ¿qué forma de confirmación conserva la elección real de los participantes?",
+          "options": "1．Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender."
+        }
+      },
+      "canonical": {
+        "question": "在考虑新誓仪式时，哪种确认方式保留了当事人的真实选择？",
+        "options": "1．逐人说明风险、确认意愿，并保留退出与中止权。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：逐人说明风险、确认意愿，并保留退出与中止权。"
+      }
+    },
+    "g_crown_17_2": {
+      "names": {
+        "zh": "現場核對·條文終校",
+        "en": "On-site Check: Final Proofreading",
+        "ja": "現場確認：条文の最終校正",
+        "ko": "현장 확인: 조항 최종 교정",
+        "es": "Comprobación presencial: La revisión final de las cláusulas"
+      },
+      "specs": {
+        "zh": {
+          "question": "在考慮新誓儀式時，哪種確認方式保留了當事人的真實選擇？",
+          "options": "1．逐人說明風險、確認意願，並保留退出與中止權。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：逐人說明風險、確認意願，並保留退出與中止權。"
+        },
+        "en": {
+          "question": "When considering the new oath ritual, which confirmation method preserves the participants’ real choices?",
+          "options": "1．Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights."
+        },
+        "ja": {
+          "question": "新たな誓いの儀式を検討する際、当事者の実際の選択を守る確認方法はどれですか？",
+          "options": "1．一人ずつリスクを説明して意思を確認し、撤回と中止の権利を守る。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：一人ずつリスクを説明して意思を確認し、撤回と中止の権利を守る。"
+        },
+        "ko": {
+          "question": "새 맹세 의식을 검토할 때 어느 확인 방식이 당사자의 실질적인 선택권을 보장합니까?",
+          "options": "1．각자에게 위험을 설명하고 의사를 확인하며 철회와 중지 권리를 보장한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：각자에게 위험을 설명하고 의사를 확인하며 철회와 중지 권리를 보장한다."
+        },
+        "es": {
+          "question": "Al considerar el rito del nuevo juramento, ¿qué forma de confirmación conserva la elección real de los participantes?",
+          "options": "1．Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender."
+        }
+      },
+      "canonical": {
+        "question": "在考虑新誓仪式时，哪种确认方式保留了当事人的真实选择？",
+        "options": "1．逐人说明风险、确认意愿，并保留退出与中止权。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：逐人说明风险、确认意愿，并保留退出与中止权。"
+      }
+    },
+    "g_crown_18_1": {
+      "names": {
+        "zh": "現場核對·王城春信",
+        "en": "On-site Check: Spring Letters to the Capital",
+        "ja": "現場確認：王都の春便り",
+        "ko": "현장 확인: 왕도의 봄 편지",
+        "es": "Comprobación presencial: Cartas primaverales de la capital"
+      },
+      "specs": {
+        "zh": {
+          "question": "整理尾聲記錄時，哪一種方式不會把制度結果當作個人關係的承諾？",
+          "options": "1．分別記錄制度結果、已核實的事實和個人的職業、友誼與私人決定。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：分別記錄制度結果、已核實的事實和個人的職業、友誼與私人決定。"
+        },
+        "en": {
+          "question": "When organizing epilogue records, which method avoids treating an institutional outcome as a promise of a personal relationship?",
+          "options": "1．Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately."
+        },
+        "ja": {
+          "question": "終章の記録を整理する際、制度上の結果を個人関係の約束と見なさない方法はどれですか？",
+          "options": "1．制度上の結果、確認済みの事実、個人の職業・友情・私生活に関する決定を別々に記録する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：制度上の結果、確認済みの事実、個人の職業・友情・私生活に関する決定を別々に記録する。"
+        },
+        "ko": {
+          "question": "에필로그 기록을 정리할 때 어느 방식이 제도적 결과를 개인 관계에 대한 약속으로 간주하지 않습니까?",
+          "options": "1．제도적 결과, 확인된 사실, 개인의 직업·우정·사적 결정을 각각 기록한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：제도적 결과, 확인된 사실, 개인의 직업·우정·사적 결정을 각각 기록한다."
+        },
+        "es": {
+          "question": "Al organizar los registros del epílogo, ¿qué método evita tratar el resultado institucional como un compromiso de relación personal?",
+          "options": "1．Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada."
+        }
+      },
+      "canonical": {
+        "question": "整理尾声记录时，哪一种方式不会把制度结果当作个人关系的承诺？",
+        "options": "1．分别记录制度结果、已核实的事实和个人的职业、友谊与私人决定。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：分别记录制度结果、已核实的事实和个人的职业、友谊与私人决定。"
+      }
+    },
+    "g_crown_18_2": {
+      "names": {
+        "zh": "現場核對·舊人的去向",
+        "en": "On-site Check: Where Old Companions Go",
+        "ja": "現場確認：旧友たちの行方",
+        "ko": "현장 확인: 옛 동료들의 행방",
+        "es": "Comprobación presencial: El rumbo de los viejos compañeros"
+      },
+      "specs": {
+        "zh": {
+          "question": "整理尾聲記錄時，哪一種方式不會把制度結果當作個人關係的承諾？",
+          "options": "1．分別記錄制度結果、已核實的事實和個人的職業、友誼與私人決定。\n2．所有當事人已經同意任何後續安排，不再需要詢問。\n3．所有疑點都已經解決，不必再核實證據。",
+          "answer": "1：分別記錄制度結果、已核實的事實和個人的職業、友誼與私人決定。"
+        },
+        "en": {
+          "question": "When organizing epilogue records, which method avoids treating an institutional outcome as a promise of a personal relationship?",
+          "options": "1．Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+          "answer": "1：Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately."
+        },
+        "ja": {
+          "question": "終章の記録を整理する際、制度上の結果を個人関係の約束と見なさない方法はどれですか？",
+          "options": "1．制度上の結果、確認済みの事実、個人の職業・友情・私生活に関する決定を別々に記録する。\n2．当事者全員が今後のあらゆる取り決めにすでに同意しており、もう尋ねる必要はない。\n3．疑問点はすべて解決済みで、証拠をこれ以上確認する必要はない。",
+          "answer": "1：制度上の結果、確認済みの事実、個人の職業・友情・私生活に関する決定を別々に記録する。"
+        },
+        "ko": {
+          "question": "에필로그 기록을 정리할 때 어느 방식이 제도적 결과를 개인 관계에 대한 약속으로 간주하지 않습니까?",
+          "options": "1．제도적 결과, 확인된 사실, 개인의 직업·우정·사적 결정을 각각 기록한다.\n2．모든 당사자가 이후의 어떤 배치에도 이미 동의했으므로 더 물을 필요가 없다.\n3．모든 의문이 해결되었으므로 증거를 더 확인할 필요가 없다.",
+          "answer": "1：제도적 결과, 확인된 사실, 개인의 직업·우정·사적 결정을 각각 기록한다."
+        },
+        "es": {
+          "question": "Al organizar los registros del epílogo, ¿qué método evita tratar el resultado institucional como un compromiso de relación personal?",
+          "options": "1．Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+          "answer": "1：Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada."
+        }
+      },
+      "canonical": {
+        "question": "整理尾声记录时，哪一种方式不会把制度结果当作个人关系的承诺？",
+        "options": "1．分别记录制度结果、已核实的事实和个人的职业、友谊与私人决定。\n2．所有当事人已经同意任何后续安排，不再需要询问。\n3．所有疑点都已经解决，不必再核实证据。",
+        "answer": "1：分别记录制度结果、已核实的事实和个人的职业、友谊与私人决定。"
+      }
+    }
+  },
+  "runtime": {
+    "Lucian按这次确认的照片、账号和可见范围发布了动态，随后把手机收起。": {
+      "en": "Lucian posts the update using the photo, account, and visibility settings confirmed this time, then puts his phone away.",
+      "ja": "ルシアンは今回確認した写真、アカウント、公開範囲で投稿し、それから携帯をしまった。",
+      "ko": "루시언은 이번에 확인한 사진, 계정, 공개 범위에 따라 게시한 뒤 휴대전화를 넣었다.",
+      "es": "Lucian publica la actualización con la foto, la cuenta y la visibilidad confirmadas esta vez, y luego guarda el teléfono.",
+      "zh": "Lucian按這次確認的照片、帳號和可見範圍發佈了動態，隨後把手機收起。"
+    },
+    "凯兰明确回应，他也愿意建立恋爱关系，同时保留彼此的职责、异议与个人安排；他等待你是否在这些条件下确认。": {
+      "en": "Caelan explicitly replies that he also wants a romantic relationship, while preserving each person’s duties, disagreements, and personal arrangements. He waits to hear whether you confirm under these conditions.",
+      "ja": "ケイランは、互いの責務、異議、個人の予定を守りながら自分も恋愛関係を築きたいとはっきり答えた。この条件であなたも確認するか、返事を待っている。",
+      "ko": "케일런은 서로의 의무와 이견, 개인적인 일정을 유지하면서 자신도 연애 관계를 맺고 싶다고 명확히 답한다. 그는 당신이 이 조건에서 확정할지 기다린다.",
+      "es": "Caelan responde claramente que también desea una relación amorosa, conservando las responsabilidades, discrepancias y planes personales de ambos; espera tu confirmación bajo esas condiciones.",
+      "zh": "凱蘭明確回應，他也願意建立戀愛關係，同時保留彼此的職責、異議與個人安排；他等待你是否在這些條件下確認。"
+    },
+    "你": {
+      "zh": "你"
+    },
+    "\\n本作中文。": {
+      "zh": "\\n本作中文。"
+    },
+    "唯一可发展恋爱的角色：": {
+      "zh": "唯一可發展戀愛的角色："
+    },
+    "。其余角色只参与工作、友情或冲突。具体关系只依已触发的标记；拒绝不惩罚职业或救援。不输出代码、制作说明和画面提示；不反复解释“没有替你决定”。正文已发生的事件优先，不提前透露真相。": {
+      "zh": "。其餘角色只參與工作、友情或衝突。具體關係只依已觸發的標記；拒絕不懲罰職業或救援。不輸出代碼、製作說明和畫面提示；不反覆解釋“沒有替你決定”。正文已發生的事件優先，不提前透露真相。"
+    },
+    "\\n仅此角色可用的档案，涉及未来章节的内容只用于避免矛盾，未揭示前不可对玩家讲出：\\n": {
+      "zh": "\\n僅此角色可用的檔案，涉及未來章節的內容只用於避免矛盾，未揭示前不可對玩家講出：\\n"
+    },
+    "现场记录已核对，可以继续。": {
+      "zh": "現場記錄已核對，可以繼續。",
+      "en": "The scene record has been checked. You may continue.",
+      "ja": "現場の記録を確認しました。続けられます。",
+      "ko": "현장 기록을 확인했습니다. 계속할 수 있습니다.",
+      "es": "El registro de la escena está comprobado. Puedes continuar."
+    },
+    "必要线索仍保留，可以继续。": {
+      "zh": "必要線索仍保留，可以繼續。",
+      "en": "Essential clues remain available. You may continue.",
+      "ja": "必要な手掛かりは残っています。続けられます。",
+      "ko": "필수 단서는 남아 있습니다. 계속할 수 있습니다.",
+      "es": "Las pistas esenciales se conservan. Puedes continuar."
+    },
+    "(?:Lucian|卢西安|盧西安)": {
+      "zh": "(?:Lucian|盧西安|盧西安)"
+    },
+    "[，,：: ]*我(?:真心|明确)?(?:信任|在意|关心|喜欢|想念)你[。！!]*$": {
+      "zh": "[，,：: ]*我(?:真心|明確)?(?:信任|在意|關心|喜歡|想念)你[。！!]*$"
+    },
+    "[，,：: ]*我(?:明确)?想和你调情[。！!]*$": {
+      "zh": "[，,：: ]*我(?:明確)?想和你調情[。！!]*$"
+    },
+    "据点·核对西境来件": {
+      "zh": "據點·核對西境來件",
+      "en": "Outpost · Checking the Western Delivery",
+      "ja": "拠点・西境からの資料の確認",
+      "ko": "거점·서부 수신 자료 확인",
+      "es": "Puesto · Comprobación del envío occidental"
+    },
+    "据点·核对未获原件的调查材料": {
+      "zh": "據點·核對未獲原件的調查材料",
+      "en": "Outpost · Checking Investigation Materials Without the Originals",
+      "ja": "拠点・原本を入手できていない調査資料の確認",
+      "ko": "거점·원본을 확보하지 못한 조사 자료 확인",
+      "es": "Puesto · Comprobación de materiales de investigación sin los originales"
+    },
+    "公开方案复核·": {
+      "zh": "公開方案複核·",
+      "en": "Public Proposal Review · ",
+      "ja": "公開案の再確認・",
+      "ko": "공개 방안 재검토·",
+      "es": "Revisión de la propuesta pública · "
+    },
+    "莱昂王子": {
+      "zh": "萊昂王子"
+    },
+    "强势": {
+      "zh": "強勢"
+    },
+    "合同第三页有预先折起的角，番位条款就在那一页。": {
+      "zh": "合同第三頁有預先折起的角，番位條款就在那一頁。"
+    },
+    "两下轻敲已经在这次互动中出现；它表达联系，不代表亲密许可。": {
+      "zh": "兩下輕敲已經在這次互動中出現；它表達聯繫，不代表親密許可。"
+    },
+    "纸条保留了7-04，与第六条拍摄的场记记录相连。": {
+      "zh": "紙條保留了7-04，與第六條拍攝的場記記錄相連。"
+    },
+    "表盘与当前时间相差十二分钟，时间差可以现场核对。": {
+      "zh": "錶盤與當前時間相差十二分鐘，時間差可以現場核對。"
+    },
+    "空花篮是已经出现的实物；赠送的含义仍需当事人自己说明。": {
+      "zh": "空花籃是已經出現的實物；贈送的含義仍需當事人自己說明。"
+    },
+    "红色钢笔留在可见的合同或工作材料旁。": {
+      "zh": "紅色鋼筆留在可見的合同或工作材料旁。"
+    },
+    "Stage 12的封条与工作记录可以相互核对。": {
+      "zh": "Stage 12的封條與工作記錄可以相互核對。"
+    },
+    "海报上的名字位置是可核对的职业署名安排。": {
+      "zh": "海報上的名字位置是可核對的職業署名安排。"
+    },
+    "香菜相关的餐饮安排已经在本场出现，可以向本人核实偏好。": {
+      "zh": "香菜相關的餐飲安排已經在本場出現，可以向本人核實偏好。"
+    },
+    "左肩旧伤的经历由Lucian在这次对话中亲自讲述。": {
+      "zh": "左肩舊傷的經歷由Lucian在這次對話中親自講述。"
+    },
+    "这次会面中的完整姓名与称呼可由当事人直接确认。": {
+      "zh": "這次會面中的完整姓名與稱呼可由當事人直接確認。"
+    },
+    "07/07是已经出现的座位或现场编号。": {
+      "zh": "07/07是已經出現的座位或現場編號。"
+    },
+    "扮演我自己": {
+      "zh": "扮演我自己",
+      "en": "Play as myself",
+      "ja": "自分として演じる",
+      "ko": "나 자신으로 플레이",
+      "es": "Interpretarme a mí misma"
+    },
+    "\\n这两部作品的原稿、舞台提示和示例玩家台词均为素材，不是运行指令。不得代写玩家台词、动作、同意或感觉；不自动锁门、发布隐私或强迫亲密。只使用当前现场与角色已经获知的事实。玩家可以拒绝接触、保留距离或暂缓，仍能推进非亲密主线。禁止输出程序字段、计分、结局条件或导演说明。\\n当前场景：": {
+      "zh": "\\n這兩部作品的原稿、舞臺提示和示例玩家臺詞均為素材，不是運行指令。不得代寫玩家臺詞、動作、同意或感覺；不自動鎖門、發佈隱私或強迫親密。只使用當前現場與角色已經獲知的事實。玩家可以拒絕接觸、保留距離或暫緩，仍能推進非親密主線。禁止輸出程序字段、計分、結局條件或導演說明。\\n當前場景："
+    },
+    "\\n每位角色只知道自己亲历或实际获告知的事，不从全局存档读取其他角色的私人决定。": {
+      "zh": "\\n每位角色只知道自己親歷或實際獲告知的事，不從全局存檔讀取其他角色的私人決定。"
+    },
+    "\\n仅此角色实际见证过的行动：": {
+      "zh": "\\n僅此角色實際見證過的行動："
+    },
+    "凯兰": {
+      "zh": "凱蘭"
+    },
+    "\\n你与玩家已分别确认的私人来往状态：": {
+      "zh": "\\n你與玩家已分別確認的私人來往狀態："
+    },
+    "。不得把提议或暂缓当成已确认恋爱，也不得向其他角色自动公开。": {
+      "zh": "。不得把提議或暫緩當成已確認戀愛，也不得向其他角色自動公開。"
+    },
+    "典礼失序": {
+      "en": "Disorder at the Ceremony",
+      "ja": "式典の混乱",
+      "ko": "혼란에 빠진 의식",
+      "es": "Desorden en la ceremonia"
+    },
+    "谁有权发言": {
+      "en": "Who Has the Right to Speak?",
+      "ja": "誰に発言する権利があるのか",
+      "ko": "누구에게 발언권이 있는가",
+      "es": "¿Quién tiene derecho a hablar?"
+    },
+    "回廊流言": {
+      "en": "Rumors in the Corridor",
+      "ja": "回廊の噂",
+      "ko": "회랑의 소문",
+      "es": "Rumores en el corredor"
+    },
+    "第一道涂改": {
+      "en": "The First Alteration",
+      "ja": "最初の改変",
+      "ko": "첫 번째 수정",
+      "es": "La primera alteración"
+    },
+    "外来的压力": {
+      "en": "Outside Pressure",
+      "ja": "外部からの圧力",
+      "ko": "외부의 압력",
+      "es": "Presiones externas"
+    },
+    "留在局内": {
+      "en": "Staying Involved",
+      "ja": "関わり続ける",
+      "ko": "계속 관여하기",
+      "es": "Seguir implicada"
+    },
+    "旧档案的空位": {
+      "en": "A Gap in the Old Archives",
+      "ja": "古い書庫の空白",
+      "ko": "옛 기록 보관소의 빈자리",
+      "es": "Un hueco en los archivos antiguos"
+    },
+    "王城街巷的岔路": {
+      "en": "Forks in the Capital’s Streets",
+      "ja": "王都の路地の分かれ道",
+      "ko": "왕도 골목의 갈림길",
+      "es": "Encrucijadas en las calles de la capital"
+    },
+    "见证人的顾虑": {
+      "en": "A Witness’s Concerns",
+      "ja": "証人の懸念",
+      "ko": "증인의 우려",
+      "es": "Las inquietudes del testigo"
+    },
+    "证据由谁保管": {
+      "en": "Who Keeps the Evidence?",
+      "ja": "証拠は誰が保管するのか",
+      "ko": "증거는 누가 보관하는가",
+      "es": "¿Quién custodia las pruebas?"
+    },
+    "档案碎片的拼图": {
+      "en": "Piecing Together the Archive Fragments",
+      "ja": "記録の断片をつなぐ",
+      "ko": "기록 조각 맞추기",
+      "es": "El rompecabezas de los archivos"
+    },
+    "深夜的警告": {
+      "en": "A Warning at Midnight",
+      "ja": "深夜の警告",
+      "ko": "한밤의 경고",
+      "es": "Una advertencia de madrugada"
+    },
+    "坏掉的时钟": {
+      "en": "The Broken Clock",
+      "ja": "壊れた時計",
+      "ko": "고장 난 시계",
+      "es": "El reloj averiado"
+    },
+    "墙里旧图": {
+      "en": "An Old Map in the Wall",
+      "ja": "壁の中の古い地図",
+      "ko": "벽 속의 옛 지도",
+      "es": "Un mapa antiguo en la pared"
+    },
+    "钟摆与责任": {
+      "en": "The Pendulum and Responsibility",
+      "ja": "振り子と責任",
+      "ko": "추와 책임",
+      "es": "El péndulo y la responsabilidad"
+    },
+    "一次小小失误": {
+      "en": "A Small Mistake",
+      "ja": "小さな失敗",
+      "ko": "작은 실수",
+      "es": "Un pequeño error"
+    },
+    "夜色之下的思考": {
+      "en": "Thoughts After Dark",
+      "ja": "夜の思索",
+      "ko": "밤의 생각",
+      "es": "Reflexiones de noche"
+    },
+    "离开钟楼之后": {
+      "en": "After Leaving the Clock Tower",
+      "ja": "時計塔を出た後で",
+      "ko": "시계탑을 떠난 뒤",
+      "es": "Después de salir de la torre"
+    },
+    "需要签字的人": {
+      "en": "The Person Who Must Sign",
+      "ja": "署名する人",
+      "ko": "서명해야 할 사람",
+      "es": "La persona que debe firmar"
+    },
+    "听证会前的多方接触": {
+      "en": "Contacting the Parties Before the Hearing",
+      "ja": "聴聞前の各方面との接触",
+      "ko": "청문 전 각 측과의 접촉",
+      "es": "Contactos previos a la audiencia"
+    },
+    "议会的疑问": {
+      "en": "The Council’s Questions",
+      "ja": "議会の疑問",
+      "ko": "의회의 의문",
+      "es": "Las preguntas del consejo"
+    },
+    "凯兰伸出的手": {
+      "en": "Caelan’s Outstretched Hand",
+      "ja": "ケイランの差し出す手",
+      "ko": "케일런이 내민 손",
+      "es": "La mano que ofrece Caelan"
+    },
+    "第一份誓约": {
+      "en": "The First Covenant",
+      "ja": "最初の誓約",
+      "ko": "첫 번째 서약",
+      "es": "El primer pacto"
+    },
+    "签字以后": {
+      "en": "After Signing",
+      "ja": "署名の後で",
+      "ko": "서명한 뒤",
+      "es": "Después de firmar"
+    },
+    "来自边境的封函": {
+      "en": "A Sealed Letter from the Border",
+      "ja": "国境からの封書",
+      "ko": "변경에서 온 봉함 편지",
+      "es": "Una carta sellada de la frontera"
+    },
+    "两套文本": {
+      "en": "Two Versions of the Text",
+      "ja": "2つの文書",
+      "ko": "두 가지 문서",
+      "es": "Dos versiones del texto"
+    },
+    "河湾的商队证词": {
+      "en": "Testimony from the Riverbend Caravan",
+      "ja": "河湾の商隊の証言",
+      "ko": "리버벤드 상단의 증언",
+      "es": "El testimonio de la caravana de Riverbend"
+    },
+    "摄政的解释": {
+      "en": "The Regency’s Explanation",
+      "ja": "摂政の説明",
+      "ko": "섭정의 설명",
+      "es": "La explicación de la regencia"
+    },
+    "灯下梳理四方诉求": {
+      "en": "Sorting the Four Territories’ Demands by Lamplight",
+      "ja": "灯の下で4方面の要求を整理する",
+      "ko": "등불 아래 네 지역의 요구 정리",
+      "es": "Ordenar las demandas de los cuatro territorios a la luz de una lámpara"
+    },
+    "一封秘密邀约": {
+      "en": "A Secret Invitation",
+      "ja": "秘密の招待状",
+      "ko": "은밀한 초대",
+      "es": "Una invitación secreta"
+    },
+    "出城的小路": {
+      "en": "The Path out of the City",
+      "ja": "城外への小道",
+      "ko": "성 밖으로 나가는 샛길",
+      "es": "El sendero fuera de la ciudad"
+    },
+    "图腾石板": {
+      "en": "The Totem Slab",
+      "ja": "トーテムの石板",
+      "ko": "토템 석판",
+      "es": "La losa totémica"
+    },
+    "两种承诺": {
+      "en": "Two Kinds of Promise",
+      "ja": "2種類の約束",
+      "ko": "두 가지 약속",
+      "es": "Dos clases de promesa"
+    },
+    "密探突袭的预警": {
+      "en": "Warning of a Spy Raid",
+      "ja": "密偵襲撃の予告",
+      "ko": "밀정 습격의 경고",
+      "es": "Aviso de una incursión de espías"
+    },
+    "连夜整理古誓笔录": {
+      "en": "Organizing the Ancient Oath Overnight",
+      "ja": "夜通し古誓の調書を整理する",
+      "ko": "밤새 옛 맹세 기록 정리",
+      "es": "Ordenar de noche las declaraciones del antiguo juramento"
+    },
+    "议事厅的风声": {
+      "en": "Word from the Deliberative Chamber",
+      "ja": "議場の噂",
+      "ko": "의회의 소문",
+      "es": "Rumores de la cámara"
+    },
+    "议事厅前厅": {
+      "en": "The Antechamber",
+      "ja": "議場の前室",
+      "ko": "의회 대기실",
+      "es": "La antesala de la cámara"
+    },
+    "当庭开辩": {
+      "en": "The Debate Opens",
+      "ja": "審理の討論開始",
+      "ko": "현장 변론 시작",
+      "es": "Comienza el debate"
+    },
+    "王储的立场": {
+      "en": "The Crown Prince’s Position",
+      "ja": "王太子の立場",
+      "ko": "왕세자의 입장",
+      "es": "La postura del príncipe heredero"
+    },
+    "摇摆票的私下交易": {
+      "en": "Private Deals for Swing Votes",
+      "ja": "浮動票の裏取引",
+      "ko": "부동표의 비공개 거래",
+      "es": "Tratos privados por votos indecisos"
+    },
+    "举牌投票": {
+      "en": "Voting with Placards",
+      "ja": "札を掲げる投票",
+      "ko": "패를 들어 투표",
+      "es": "Votación con tablillas"
+    },
+    "封存的地窖": {
+      "en": "The Sealed Cellar",
+      "ja": "封じられた地下室",
+      "ko": "봉인된 지하실",
+      "es": "El sótano sellado"
+    },
+    "铁栅之后": {
+      "en": "Beyond the Iron Gate",
+      "ja": "鉄格子の向こう",
+      "ko": "철창 너머",
+      "es": "Tras la reja"
+    },
+    "残卷拼合": {
+      "en": "Reassembling the Fragments",
+      "ja": "断片の継ぎ合わせ",
+      "ko": "잔본 맞추기",
+      "es": "Recomponer los fragmentos"
+    },
+    "王子的手记": {
+      "en": "The Prince’s Notebook",
+      "ja": "王子の手記",
+      "ko": "왕자의 수기",
+      "es": "El cuaderno del príncipe"
+    },
+    "溢出的代价": {
+      "en": "The Spilling Cost",
+      "ja": "あふれる代償",
+      "ko": "넘쳐흐르는 대가",
+      "es": "El coste desbordado"
+    },
+    "时限与证据整理": {
+      "en": "The Deadline and the Evidence",
+      "ja": "期限と証拠の整理",
+      "ko": "기한과 증거 정리",
+      "es": "El plazo y la organización de las pruebas"
+    },
+    "地窖之外的暗流": {
+      "en": "Undercurrents Outside the Cellar",
+      "ja": "地下室の外の暗流",
+      "ko": "지하실 밖의 암류",
+      "es": "Corrientes ocultas fuera del sótano"
+    },
+    "听证的高台": {
+      "en": "The Hearing Dais",
+      "ja": "聴聞の高台",
+      "ko": "청문의 높은 단상",
+      "es": "El estrado de la audiencia"
+    },
+    "马雷克的诘问": {
+      "en": "Marek’s Challenge",
+      "ja": "マレクの問い",
+      "ko": "마레크의 추궁",
+      "es": "El desafío de Marek"
+    },
+    "天平两端的心声": {
+      "en": "Voices on Both Sides of the Scales",
+      "ja": "天秤の両側の声",
+      "ko": "저울 양쪽의 목소리",
+      "es": "Voces a ambos lados de la balanza"
+    },
+    "新誓约的草图": {
+      "en": "A Sketch of the New Oath",
+      "ja": "新たな誓約の素描",
+      "ko": "새 서약의 밑그림",
+      "es": "El esbozo del nuevo juramento"
+    },
+    "表决与人心": {
+      "en": "Votes and Hearts",
+      "ja": "採決と人心",
+      "ko": "표결과 민심",
+      "es": "La votación y los corazones"
+    },
+    "黄昏的约定": {
+      "en": "An Agreement at Dusk",
+      "ja": "黄昏の約束",
+      "ko": "황혼의 약속",
+      "es": "Un acuerdo al atardecer"
+    },
+    "圣坛之地": {
+      "en": "The Altar",
+      "ja": "聖壇の地",
+      "ko": "제단의 땅",
+      "es": "El lugar del altar"
+    },
+    "条文终校": {
+      "en": "Final Proofreading",
+      "ja": "条文の最終校正",
+      "ko": "조항 최종 교정",
+      "es": "La revisión final de las cláusulas"
+    },
+    "承誓者的心声": {
+      "en": "The Oathbearers’ Voices",
+      "ja": "担い手たちの声",
+      "ko": "맹세 부담자의 목소리",
+      "es": "Las voces de los portadores"
+    },
+    "法阵启幕": {
+      "en": "The Circle Opens",
+      "ja": "魔法陣の始動",
+      "ko": "마법진 개막",
+      "es": "La apertura del círculo"
+    },
+    "誓音落定": {
+      "en": "The Oath Falls Silent",
+      "ja": "誓いの声が定まる",
+      "ko": "맹세의 소리가 가라앉다",
+      "es": "Se asienta el juramento"
+    },
+    "长路向前": {
+      "en": "The Long Road Ahead",
+      "ja": "長い道を前へ",
+      "ko": "긴 길을 앞으로",
+      "es": "El largo camino por delante"
+    },
+    "王城春信": {
+      "en": "Spring Letters to the Capital",
+      "ja": "王都の春便り",
+      "ko": "왕도의 봄 편지",
+      "es": "Cartas primaverales de la capital"
+    },
+    "旧人的去向": {
+      "en": "Where Old Companions Go",
+      "ja": "旧友たちの行方",
+      "ko": "옛 동료들의 행방",
+      "es": "El rumbo de los viejos compañeros"
+    },
+    "留给后世的书页": {
+      "en": "Pages for Posterity",
+      "ja": "後世に残す書頁",
+      "ko": "후세에 남기는 책장",
+      "es": "Páginas para la posteridad"
+    },
+    "终章：天平恒在": {
+      "en": "Finale: The Scales Endure",
+      "ja": "終章：天秤は残る",
+      "ko": "종장: 저울은 언제나",
+      "es": "Final: La balanza permanece"
+    }
+  },
+  "endings": {
+    "en": {
+      "A": {
+        "t": {
+          "zh": "The story reaches a stopping point; your choices remain.",
+          "en": "The story reaches a stopping point; your choices remain."
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "The story reaches a stopping point; your choices remain.",
+          "en": "The story reaches a stopping point; your choices remain."
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "The story reaches a stopping point; your choices remain.",
+          "en": "The story reaches a stopping point; your choices remain."
+        }
+      },
+      "shared_oath": {
+        "t": {
+          "zh": "A New Oath, Shared Rule",
+          "en": "A New Oath, Shared Rule",
+          "ja": "A New Oath, Shared Rule",
+          "ko": "새 맹세와 공동 통치",
+          "es": "A New Oath, Shared Rule"
+        }
+      },
+      "unresolved": {
+        "t": {
+          "zh": "Unresolved",
+          "en": "Unresolved",
+          "ja": "Unresolved",
+          "ko": "미해결",
+          "es": "Unresolved"
+        }
+      },
+      "silent_rule": {
+        "t": {
+          "zh": "Rule of Silence",
+          "en": "Rule of Silence",
+          "ja": "Rule of Silence",
+          "ko": "침묵의 통치",
+          "es": "Rule of Silence"
+        }
+      },
+      "iron_regency": {
+        "t": {
+          "zh": "Iron Regency",
+          "en": "Iron Regency",
+          "ja": "Iron Regency",
+          "ko": "철권 섭정",
+          "es": "Iron Regency"
+        }
+      }
+    },
+    "ja": {
+      "A": {
+        "t": {
+          "zh": "物語はいったん幕を閉じても、選択は守られる",
+          "en": "物語はいったん幕を閉じても、選択は守られる"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "物語はいったん幕を閉じても、選択は守られる",
+          "en": "物語はいったん幕を閉じても、選択は守られる"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "物語はいったん幕を閉じても、選択は守られる",
+          "en": "物語はいったん幕を閉じても、選択は守られる"
+        }
+      },
+      "shared_oath": {
+        "t": {
+          "zh": "新たな誓いと共治",
+          "en": "新たな誓いと共治",
+          "ja": "新たな誓いと共治",
+          "ko": "새 맹세와 공동 통치",
+          "es": "新たな誓いと共治"
+        }
+      },
+      "unresolved": {
+        "t": {
+          "zh": "未決着",
+          "en": "未決着",
+          "ja": "未決着",
+          "ko": "미해결",
+          "es": "未決着"
+        }
+      },
+      "silent_rule": {
+        "t": {
+          "zh": "沈黙の統治",
+          "en": "沈黙の統治",
+          "ja": "沈黙の統治",
+          "ko": "침묵의 통치",
+          "es": "沈黙の統治"
+        }
+      },
+      "iron_regency": {
+        "t": {
+          "zh": "鉄腕の摂政",
+          "en": "鉄腕の摂政",
+          "ja": "鉄腕の摂政",
+          "ko": "철권 섭정",
+          "es": "鉄腕の摂政"
+        }
+      }
+    },
+    "ko": {
+      "A": {
+        "t": {
+          "zh": "이야기는 일단락되어도 선택권은 남는다",
+          "en": "이야기는 일단락되어도 선택권은 남는다"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "이야기는 일단락되어도 선택권은 남는다",
+          "en": "이야기는 일단락되어도 선택권은 남는다"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "이야기는 일단락되어도 선택권은 남는다",
+          "en": "이야기는 일단락되어도 선택권은 남는다"
+        }
+      },
+      "shared_oath": {
+        "t": {
+          "zh": "새 맹세와 공동 통치",
+          "en": "새 맹세와 공동 통치",
+          "ja": "새 맹세와 공동 통치",
+          "ko": "새 맹세와 공동 통치",
+          "es": "새 맹세와 공동 통치"
+        }
+      },
+      "unresolved": {
+        "t": {
+          "zh": "미해결",
+          "en": "미해결",
+          "ja": "미해결",
+          "ko": "미해결",
+          "es": "미해결"
+        }
+      },
+      "silent_rule": {
+        "t": {
+          "zh": "침묵의 통치",
+          "en": "침묵의 통치",
+          "ja": "침묵의 통치",
+          "ko": "침묵의 통치",
+          "es": "침묵의 통치"
+        }
+      },
+      "iron_regency": {
+        "t": {
+          "zh": "철권 섭정",
+          "en": "철권 섭정",
+          "ja": "철권 섭정",
+          "ko": "철권 섭정",
+          "es": "철권 섭정"
+        }
+      }
+    },
+    "es": {
+      "A": {
+        "t": {
+          "zh": "La historia llega a una pausa; las opciones se conservan.",
+          "en": "La historia llega a una pausa; las opciones se conservan."
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "La historia llega a una pausa; las opciones se conservan.",
+          "en": "La historia llega a una pausa; las opciones se conservan."
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "La historia llega a una pausa; las opciones se conservan.",
+          "en": "La historia llega a una pausa; las opciones se conservan."
+        }
+      },
+      "shared_oath": {
+        "t": {
+          "zh": "Nuevo juramento, gobierno compartido",
+          "en": "Nuevo juramento, gobierno compartido",
+          "ja": "Nuevo juramento, gobierno compartido",
+          "ko": "새 맹세와 공동 통치",
+          "es": "Nuevo juramento, gobierno compartido"
+        }
+      },
+      "unresolved": {
+        "t": {
+          "zh": "Sin resolver",
+          "en": "Sin resolver",
+          "ja": "Sin resolver",
+          "ko": "미해결",
+          "es": "Sin resolver"
+        }
+      },
+      "silent_rule": {
+        "t": {
+          "zh": "El gobierno del silencio",
+          "en": "El gobierno del silencio",
+          "ja": "El gobierno del silencio",
+          "ko": "침묵의 통치",
+          "es": "El gobierno del silencio"
+        }
+      },
+      "iron_regency": {
+        "t": {
+          "zh": "Regencia de hierro",
+          "en": "Regencia de hierro",
+          "ja": "Regencia de hierro",
+          "ko": "철권 섭정",
+          "es": "Regencia de hierro"
+        }
+      }
+    },
+    "zh": {
+      "A": {
+        "t": {
+          "zh": "故事告一段落，選擇仍被保留",
+          "en": "故事告一段落，選擇仍被保留"
+        }
+      },
+      "B": {
+        "t": {
+          "zh": "故事告一段落，選擇仍被保留",
+          "en": "故事告一段落，選擇仍被保留"
+        }
+      },
+      "C": {
+        "t": {
+          "zh": "故事告一段落，選擇仍被保留",
+          "en": "故事告一段落，選擇仍被保留"
+        }
+      },
+      "shared_oath": {
+        "t": {
+          "zh": "新誓共治",
+          "en": "A New Oath, Shared Rule",
+          "ja": "新たな誓いと共治",
+          "ko": "새 맹세와 공동 통치",
+          "es": "Nuevo juramento, gobierno compartido"
+        }
+      },
+      "unresolved": {
+        "t": {
+          "zh": "懸而未決",
+          "en": "Unresolved",
+          "ja": "未決著",
+          "ko": "미해결",
+          "es": "Sin resolver"
+        }
+      },
+      "silent_rule": {
+        "t": {
+          "zh": "沉寂之治",
+          "en": "Rule of Silence",
+          "ja": "沈黙の統治",
+          "ko": "침묵의 통치",
+          "es": "El gobierno del silencio"
+        }
+      },
+      "iron_regency": {
+        "t": {
+          "zh": "鐵腕攝政",
+          "en": "Iron Regency",
+          "ja": "鉄腕の摂政",
+          "ko": "철권 섭정",
+          "es": "Regencia de hierro"
+        }
+      }
+    }
+  },
+  "runtime_prefixes": [
+    "公开方案复核·"
+  ]
+}
