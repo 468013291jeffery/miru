@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <script>
-window.MIRU_BUILD="bc2cb1f8dee0 2026-12-06T10:34Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
+window.MIRU_BUILD="dbe61ba582dd 2026-12-06T10:39Z lazy36";try{if(/^www\./i.test(location.hostname)||(location.protocol==="http:"&&/miru\.plus$/i.test(location.hostname)))location.replace("https://miru.plus"+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="monetag" content="4b92eac1f37adbcaa7586473a0f27d29">
 <meta name="google" content="notranslate">
 <meta name="google-adsense-account" content="ca-pub-1779576119248059">
@@ -17596,7 +17596,7 @@ async function off94Feed() {
   const worker = async () => { while (next < rows.length) { const i = next++; try { maps[i] = await off94Assets(rows[i].id); } catch (_) { maps[i] = null; } } };
   await Promise.all(Array.from({ length: Math.min(6, rows.length) }, worker));
   const out = [];
-  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); });
+  rows.forEach((w, i) => { const A = maps[i]; if (A && (A.vid_open || A.cover || A.poster)) out.push(Object.assign({}, w, { A })); else if (w.cover) out.push(Object.assign({}, w, { A: Object.assign({}, A || {}, { cover: w.cover }) })); }); /* 2026-12-06 all300：没有官方素材表（art/official/<id>.json）但作品自带封面的官方剧（如 Five Champions、Six Bad Boys）以前整部被漏掉，「全部作品」少了几部 ⇒ 用作品封面 */
   OFFF94.list = out; OFFF94.at = Date.now(); return out;
 }
 /* a Chinese title must not carry its English name ("冰场之外 Off the Ice" → "冰场之外") */
@@ -43505,6 +43505,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   "use strict";
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const NAMES = ["", "铜", "银", "金", "铂金", "钻石", "传说"];
+  /* v300：已经叠出来的那一屏，打开作者中心时立刻收拾成一层 */
+  setInterval(() => { try { document.querySelectorAll("#au262p .sub").forEach(s => { const m = String(s.textContent).match(/^(\s*V\d+\s*[^\s·]*\s*·\s*){2,}/); if (m) s.textContent = m[0].split("·")[0].trim() + " · " + s.textContent.slice(m[0].length); }); } catch (_) {} }, 1500);
   /* 第二版（老板：这个好 low）：头像框改成整张矢量框——铜 / 银：月桂叶环；金：月桂 + 小皇冠 + 红宝石；铂金：双翼 + 皇冠；
      钻石：大翼 + 顶上钻石 + 星光；传说：彩虹环 + 大皇冠 + 金翼 + 星光。V4 起带呼吸光。 */
   /* 头像框 SVG：viewBox 0..160，头像圆心 (80,80) 半径 44 */
@@ -43617,7 +43619,7 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   let mine = null, at = 0;
   async function me() { if (mine && Date.now() - at < 120000) return mine; try { const r = await capi("/social?r=badge"); if (r && r.ok) { mine = r.j; at = Date.now(); } } catch (_) {} return mine; }
   let q = 0;
-  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr" data-fr="1">' + av(nm, b, 84) + "</div>"; /* 2026-12-06 换上去的新头像也要带 data-fr，否则页面一有变化就再换一次、名字下面「V3 金 ·」越叠越长 */ const s = document.querySelector("#au262p .sub"); if (s && b.v && !/^V\d/.test(s.textContent)) s.textContent = "V" + b.v + " " + NAMES[b.v] + " · " + s.textContent; if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(async () => { q = 0; const a = document.querySelector("#au262p .av:not([data-fr])"); if (!a) return; a.dataset.fr = 1; const b = await me(); if (!b) return; const nm = a.textContent; a.outerHTML = '<div class="av fr" data-fr="1">' + av(nm, b, 84) + "</div>"; /* 2026-12-06 换上去的新头像也要带 data-fr，否则页面一有变化就再换一次、名字下面「V3 金 ·」越叠越长 */ const s = document.querySelector("#au262p .sub"); if (s && b.v) { const base = String(s.textContent).replace(/^(\s*V\d+\s*[^\s·]*\s*·\s*)+/, ""), want = "V" + b.v + " " + NAMES[b.v] + " · " + base; if (s.textContent !== want) s.textContent = want; } /* 2026-12-06 v300：老板手机上又叠成一整屏「V3 金 ·」⇒ 不管之前叠了多少层，先全部去掉再加一层，永远只有一个 */ if (b.v >= 6) { const n = document.querySelector("#au262p .nm>b"); if (n) n.classList.add("fr265nm"); }
       const lv = document.querySelector("#au262p .nm .lv"); if (lv && !lv.children.length) { const LN = ["", "新人创作者", "见习创作者", "潜力创作者", "人气创作者", "优质创作者", "金牌创作者", "王牌创作者", "殿堂创作者"]; const c = b.c || 1; lv.innerHTML = '<span class="lv267"><i class="bdi">' + BDSVG(c) + "</i> Lv" + c + " " + LN[c] + "</span>"; } }, 200); }).observe(document.body, { childList: true, subtree: true }); } catch (_) {}
   const st2 = document.createElement("style");
   st2.textContent = ".lv267{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(232,185,138,.5);background:rgba(232,185,138,.12);color:#f3cf9f}#au262p .av.fr{background:none;border:0;box-shadow:none;width:auto;height:auto;padding:8px}#au262p .av.fr .fr265{margin:0}#au262p .av.fr .fr265>i{border:4px solid #0b0a10}";
