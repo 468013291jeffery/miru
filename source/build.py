@@ -170,6 +170,9 @@ def _lazy36(text):
         full[w["id"]] = p
         ch = p.get("chapters") or []
         w["_q"] = [(c or {}).get("goal") for c in ch[:3]]
+        # pk301：小字段（视角 pov、编号、简介等）直接放在列表里——只是「看一眼」这些字段时不再触发 5.8MB 的同步下载（创作中心「本周主题」卡 9 秒的原因）
+        w["_lt"] = {k: v for k, v in p.items() if k in ("pov", "n", "love", "ready", "logline", "join", "dims")}
+        w["_ks"] = list(p.keys())
     packs_js = "window.PACK36_FULL=" + _lj.dumps(full, ensure_ascii=False, separators=(",", ":")) + ";\n"
     rev = _lh.sha256(packs_js.encode("utf-8")).hexdigest()[:10]
     L[i] = "const PACK_W=" + _lj.dumps(W, ensure_ascii=False, separators=(",", ":")) + ";"
@@ -177,10 +180,10 @@ def _lazy36(text):
               'try{var x=new XMLHttpRequest();x.open("GET","content36_packs.js?v=' + rev + '",false);x.send(null);'
               'if(x.status===200)(0,eval)(x.responseText);}catch(e){console.warn("[pk36]",e)}'
               'if(!window.PACK36_FULL)window.PACK36_FULL={};window.__pk36sync=(window.__pk36sync||0)+1;try{window.__pk36why=String(new Error().stack).slice(0,1200)}catch(_){}return window.PACK36_FULL}\n'
-              'function PK36lazy(w,key,make){var cache,real=function(){if(cache===undefined){cache=make();Object.defineProperty(w,key,{value:cache,writable:true,configurable:true,enumerable:true})}return cache};'
+              'function PK36lazy(w,key,make,lt,ks){var cache,real=function(){if(cache===undefined){cache=make();Object.defineProperty(w,key,{value:cache,writable:true,configurable:true,enumerable:true})}return cache};'
               'Object.defineProperty(w,key,{configurable:true,enumerable:true,'
               'get:function(){if(window.PACK36_FULL||key!=="pack")return real();'
-              'return new Proxy({},{get:function(t,k){var v=real();return v==null?undefined:v[k]},has:function(t,k){var v=real();return v!=null&&(k in v)},'
+              'return new Proxy({},{get:function(t,k){if(!window.PACK36_FULL&&lt&&typeof k==="string"&&Object.prototype.hasOwnProperty.call(lt,k))return lt[k];var v=real();return v==null?undefined:v[k]},has:function(t,k){if(!window.PACK36_FULL&&ks&&typeof k==="string")return ks.indexOf(k)>=0;var v=real();return v!=null&&(k in v)},'
               'ownKeys:function(){var v=real();return v?Reflect.ownKeys(v):[]},getOwnPropertyDescriptor:function(t,k){var v=real();if(!v)return undefined;var d=Object.getOwnPropertyDescriptor(v,k);if(d)d.configurable=true;return d},'
               'set:function(t,k,val){var v=real();if(v)v[k]=val;return true}})},'
               'set:function(v){Object.defineProperty(w,key,{value:v,writable:true,configurable:true,enumerable:true})}})}\n'
@@ -190,7 +193,7 @@ def _lazy36(text):
               'if(document.readyState==="complete")setTimeout(late,180000);else addEventListener("load",function(){setTimeout(late,180000)})})();')
     out = "\n".join(L)
     a = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel","pack"].forEach(k=>w[k]=p[k]);'
-    b = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel"].forEach(k=>w[k]=p[k]);PK36lazy(w,"pack",()=>PK36()[p.id]);'
+    b = '["or","kind","heat","cast","tags","tabs","title","hook","premise","you","warn","status","rel"].forEach(k=>w[k]=p[k]);PK36lazy(w,"pack",()=>PK36()[p.id],p._lt,p._ks);'
     c = 'w.openings=[{id:"ch1",t:w.pack.chapters[0].t,beats:w.pack.chapters[0].beats}];'
     d = 'PK36lazy(w,"openings",()=>{const c0=w.pack.chapters[0];return [{id:"ch1",t:c0.t,beats:c0.beats}]});'
     e = 'if(w.quest){const c=w.pack.chapters,ttl=w.title;w.quest={turns:20,goals:[c[0].goal,c[1].goal],hidden:c[2].goal,'
