@@ -365,6 +365,8 @@ function zh94(s) { s = String(s || ""); return /[\u4e00-\u9fff]/.test(s) ? s.rep
 function off94Title(w) { const zh = CL() === "zh"; return zh ? zh94(w.title || "") : ((w.en && w.en.title) || w.title || ""); }
 function off94Hook(w) { const zh = CL() === "zh"; return (!zh && w.en && w.en.hook) || w.hook || ""; }
 const OFF94_SHOWCASE = "w_scmw2calg4a57f5c1974"; /* 首页视频卡对应的剧 */
+/* 2026-12-06 show300 · 老板：首页第一张视频卡放每天最新的那部 ⇒ 取上线时间最新、带开场视频的官方剧；一部都没有视频时才回到上面固定的那部 */
+function SHOW300(L) { try { return (L || []).filter(w => w && w.A && w.A.vid_open).sort((a, b) => String(b.created_at || "").localeCompare(String(a.created_at || "")))[0] || null; } catch (_) { return null; } }
 function off94PreviewSrc(w) {
   const A = w.A || {};
   if (A.home_video) return A.home_video;
@@ -390,8 +392,8 @@ renderHome = function (v) {
   try {
     const put = L => { const feed = $("#feed"); if (!feed || feed.querySelector(".off94") || !L.length) return; const showcase=feed.querySelector("[data-home-showcase]");
       /* 首页第一张视频卡 = 直接进剧（2026-11-06）：用上线剧（优先《丝绒谎言》）的标题/简介/开始看，背景沿用这段视频 */
-      if(showcase){ const sw=L.find(w=>w.id===OFF94_SHOWCASE)||L[0], sv=showcase.querySelector("video"), src=sv&&sv.dataset.src;
-        const card=off94FCard(Object.assign({},sw,{A:Object.assign({},sw.A,{vid_open:src||sw.A.vid_open})})).replace('<video class="fvid"','<video class="fvid" muted').replace('class="fcard off94"','class="fcard off94 home-showcase" data-home-showcase="1"');
+      if(showcase){ const nw=SHOW300(L), sw=nw||L.find(w=>w.id===OFF94_SHOWCASE)||L[0], sv=showcase.querySelector("video"), src=sv&&sv.dataset.src;
+        const card=off94FCard(Object.assign({},sw,{A:Object.assign({},sw.A,{vid_open:(nw&&sw.A.vid_open)||src||sw.A.vid_open})})).replace('<video class="fvid"','<video class="fvid" muted').replace('class="fcard off94"','class="fcard off94 home-showcase" data-home-showcase="1"');
         showcase.insertAdjacentHTML("afterend", card + L.filter(w=>w!==sw).map(off94FCard).join("")); showcase.remove(); }
       else feed.insertAdjacentHTML("afterbegin", L.map(off94FCard).join("")); const em = feed.querySelector(".empty"); if (em) em.remove(); feedWire(); };
     if (OFFF94.list) put(OFFF94.list); else off94Feed().then(put);
