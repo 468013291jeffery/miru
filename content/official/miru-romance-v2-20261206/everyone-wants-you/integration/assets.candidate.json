@@ -1,0 +1,281 @@
+{
+  "cover": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cover.jpg",
+  "char_你": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/player.jpg",
+  "char_Alexander": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/alexander_reed.jpg",
+  "char_Leo": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/leo_hayes.jpg",
+  "char_Damien": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/damien_cole.jpg",
+  "char_Ethan": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/ethan_blake.jpg",
+  "char_Oliver": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/oliver_quinn.jpg",
+  "opening_video": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+  "vid_open": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+  "home_video": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/trailer/Everyone_Wants_You_10s_EN.mp4",
+  "bg_c01s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s01.jpg",
+  "EW_FX_SUN_GLINT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_SUN_GLINT.png",
+  "EW_SFX_PAPER": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_PAPER.wav",
+  "EW_BGM_TIDE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_TIDE.wav",
+  "bg_c01s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s02.jpg",
+  "EW_SFX_SURF": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_SURF.wav",
+  "bg_c01s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c01s03.jpg",
+  "EW_FX_BALLOT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_BALLOT.png",
+  "EW_SFX_STUDIO": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_STUDIO.wav",
+  "bg_c02s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s01.jpg",
+  "bg_c02s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s02.jpg",
+  "bg_c02s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c02s03.jpg",
+  "bg_c03s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s01.jpg",
+  "bg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s02.jpg",
+  "cg_c03s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c03s02.jpg",
+  "bg_c03s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c03s03.jpg",
+  "bg_c04s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s01.jpg",
+  "bg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s02.jpg",
+  "cg_c04s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c04s02.jpg",
+  "bg_c04s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c04s03.jpg",
+  "EW_SFX_CUE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_CUE.wav",
+  "bg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s01.jpg",
+  "cg_c05s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c05s01.jpg",
+  "EW_FX_EDIT_CUE": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_EDIT_CUE.png",
+  "EW_BGM_OFF_AIR": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_OFF_AIR.wav",
+  "bg_c05s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s02.jpg",
+  "bg_c05s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c05s03.jpg",
+  "bg_c06s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s01.jpg",
+  "bg_c06s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s02.jpg",
+  "bg_c06s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c06s03.jpg",
+  "bg_c07s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s01.jpg",
+  "bg_c07s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s02.jpg",
+  "bg_c07s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c07s03.jpg",
+  "bg_c08s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s01.jpg",
+  "bg_c08s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s02.jpg",
+  "bg_c08s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c08s03.jpg",
+  "bg_c09s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s01.jpg",
+  "bg_c09s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s02.jpg",
+  "bg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c09s03.jpg",
+  "cg_c09s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c09s03.jpg",
+  "EW_SFX_GAVEL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_GAVEL.wav",
+  "bg_c10s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s01.jpg",
+  "bg_c10s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s02.jpg",
+  "bg_c10s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c10s03.jpg",
+  "bg_c11s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s01.jpg",
+  "bg_c11s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s02.jpg",
+  "bg_c11s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c11s03.jpg",
+  "bg_c12s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s01.jpg",
+  "EW_FX_CONSENT": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_CONSENT.png",
+  "bg_c12s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s02.jpg",
+  "bg_c12s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c12s03.jpg",
+  "bg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s01.jpg",
+  "cg_c13s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/cg/bg_c13s01.jpg",
+  "bg_c13s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s02.jpg",
+  "bg_c13s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c13s03.jpg",
+  "bg_c14s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s01.jpg",
+  "EW_BGM_FAREWELL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_BGM_FAREWELL.wav",
+  "bg_c14s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s02.jpg",
+  "bg_c14s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c14s03.jpg",
+  "bg_c15s01": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s01.jpg",
+  "EW_FX_FAREWELL": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/fx/EW_FX_FAREWELL.png",
+  "bg_c15s02": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s02.jpg",
+  "bg_c15s03": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/bg/bg_c15s03.jpg",
+  "EW_SFX_DOCK": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/audio/EW_SFX_DOCK.wav",
+  "leads": [
+    "Alexander",
+    "Leo",
+    "Damien",
+    "Ethan",
+    "Oliver"
+  ],
+  "rv33": {
+    "slug": "everyone-wants-you",
+    "schema": 1
+  },
+  "char_Sienna": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/sienna.jpg",
+  "char_Chloe": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/chloe.jpg",
+  "char_Natalie": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/natalie.jpg",
+  "char_Morgan": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/morgan.jpg",
+  "char_Vivian": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/art/portraits/vivian.jpg",
+  "scene_present": {
+    "bg_c01s01": [
+      "Alexander",
+      "Leo",
+      "Damien",
+      "Ethan",
+      "Oliver"
+    ],
+    "bg_c01s02": [
+      "Alexander",
+      "Leo",
+      "Oliver"
+    ],
+    "bg_c01s03": [
+      "Morgan"
+    ],
+    "bg_c02s01": [
+      "Leo",
+      "Oliver",
+      "Chloe"
+    ],
+    "bg_c02s02": [
+      "Alexander",
+      "Natalie"
+    ],
+    "bg_c02s03": [
+      "Chloe",
+      "Morgan"
+    ],
+    "bg_c03s01": [
+      "Leo",
+      "Sienna",
+      "Morgan"
+    ],
+    "bg_c03s02": [
+      "Leo",
+      "Chloe"
+    ],
+    "bg_c03s03": [
+      "Leo",
+      "Natalie",
+      "Morgan"
+    ],
+    "bg_c04s01": [
+      "Alexander",
+      "Morgan"
+    ],
+    "bg_c04s02": [
+      "Alexander"
+    ],
+    "bg_c04s03": [
+      "Chloe",
+      "Morgan"
+    ],
+    "bg_c05s01": [
+      "Damien",
+      "Morgan",
+      "Vivian"
+    ],
+    "bg_c05s02": [
+      "Damien"
+    ],
+    "bg_c05s03": [
+      "Natalie",
+      "Morgan",
+      "Vivian"
+    ],
+    "bg_c06s01": [
+      "Damien"
+    ],
+    "bg_c06s02": [
+      "Damien",
+      "Oliver"
+    ],
+    "bg_c06s03": [
+      "Damien"
+    ],
+    "bg_c07s01": [
+      "Alexander",
+      "Sienna"
+    ],
+    "bg_c07s02": [
+      "Alexander",
+      "Natalie"
+    ],
+    "bg_c07s03": [
+      "Alexander"
+    ],
+    "bg_c08s01": [
+      "Oliver",
+      "Chloe"
+    ],
+    "bg_c08s02": [
+      "Oliver"
+    ],
+    "bg_c08s03": [
+      "Oliver",
+      "Natalie"
+    ],
+    "bg_c09s01": [
+      "Ethan",
+      "Sienna",
+      "Morgan"
+    ],
+    "bg_c09s02": [
+      "Ethan"
+    ],
+    "bg_c09s03": [
+      "Ethan",
+      "Morgan",
+      "Vivian"
+    ],
+    "bg_c10s01": [
+      "Sienna",
+      "Chloe",
+      "Natalie"
+    ],
+    "bg_c10s02": [
+      "Leo",
+      "Sienna"
+    ],
+    "bg_c10s03": [
+      "Chloe",
+      "Morgan"
+    ],
+    "bg_c11s01": [
+      "Chloe",
+      "Morgan"
+    ],
+    "bg_c11s02": [
+      "Alexander",
+      "Leo"
+    ],
+    "bg_c11s03": [
+      "Morgan",
+      "Vivian"
+    ],
+    "bg_c12s01": [
+      "Damien",
+      "Sienna",
+      "Natalie",
+      "Morgan"
+    ],
+    "bg_c12s02": [
+      "Alexander",
+      "Leo",
+      "Oliver"
+    ],
+    "bg_c12s03": [
+      "Ethan",
+      "Morgan"
+    ],
+    "bg_c13s01": [
+      "Ethan",
+      "Morgan"
+    ],
+    "bg_c13s02": [
+      "Ethan"
+    ],
+    "bg_c13s03": [
+      "Natalie",
+      "Morgan"
+    ],
+    "bg_c14s01": [
+      "Alexander",
+      "Natalie",
+      "Morgan"
+    ],
+    "bg_c14s02": [
+      "Sienna",
+      "Chloe",
+      "Vivian"
+    ],
+    "bg_c14s03": [
+      "Oliver",
+      "Morgan"
+    ],
+    "bg_c15s01": [
+      "Morgan"
+    ],
+    "bg_c15s02": [
+      "Sienna",
+      "Chloe",
+      "Natalie"
+    ],
+    "bg_c15s03": [
+      "Morgan"
+    ]
+  }
+}
