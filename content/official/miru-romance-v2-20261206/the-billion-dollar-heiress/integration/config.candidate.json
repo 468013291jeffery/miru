@@ -268,25 +268,25 @@
       ]
     }
   },
-  "premise": "昨天，你還在為房租發愁。今天，昨天拒絕錄用你的公司，竟然成了你名下的產業。",
+  "premise": "昨天，你還在為房租發愁；今天，拒絕錄用你的公司成了你名下的產業。素未謀面的生父留給你十億美元、一座私人莊園，以及一個董事會不打算輕易交給你的商業帝國。\n\n替你辦交接的律師 Adrian 早已備好住處。向來不肯讓步的 Julian 為了約你吃早餐，竟改期一樁大買賣。安保顧問 Dante 一眼認出母親的舊物；連百萬報價都拒絕過的畫家 Noah，卻開口只收你一美元。\n\n父親留下的錄音說：四個人裡，有人毀了你家，也有人為了保護你放棄了一切。錄音沒點名；滑落的舊照片上，年輕的 Adrian 正站在你母親身邊。\n\n你可以先接管公司、查清遺產背後的交易，或跟心動的人約一次與錢無關的會。握著十億美元，你第一次有本錢不照任何人的安排走。",
   "en": {
     "title": "The Billion-Dollar Heiress",
-    "premise": "Yesterday, you were worried about rent. Today, the company that wouldn't hire you belongs to you. A father you never met has left you a billion dollars in cash, a private estate, and a business empire everyone wants a piece of. Adrian, New York's most expensive lawyer, already has a home ready for you. Julian, a ruthless dealmaker, reschedules a major negotiation just to ask you out for breakfast. Dante, your quiet security consultant, recognizes an heirloom your mother left behind. Noah, an artist who turns down million-dollar offers, offers you a painting for one dollar. Then your father's recording tells you that one of these men destroyed your family's life, while another gave up everything to protect you. Spend a million, investigate the truth, or go on a date. This time, the life you build is yours.",
+    "premise": "Yesterday, you were worried about rent. Today, you own the company that turned you down. A father you never met left you a billion dollars, a private estate, and an empire the board won’t hand over without a fight.\n\nYour lawyer, Adrian, has already found you a place to stay. Julian moves a major deal just to ask you to breakfast. Dante recognizes your mother’s keepsake. And Noah, an artist who turns down million-dollar offers, wants exactly one dollar for a painting.\n\nThen you hear your father’s recording: one of these men ruined your family. Another gave up everything to protect you. He names neither. But in the photo that falls out, a younger Adrian is standing beside your mother.\n\nTake the company, follow the money, or say yes to a date that has nothing to do with either. The fortune is yours. So is the next move.",
     "hook": "Your father leaves you a billion dollars and a recording: one man ruined your family; another gave up everything for you."
   },
   "es": {
     "title": "La heredera de mil millones de dólares",
-    "premise": "Ayer te preocupaba cómo pagar la renta. Hoy eres dueña de la empresa que se negó a contratarte. Un padre al que nunca conociste te dejó mil millones de dólares en efectivo, una propiedad privada y un imperio empresarial que todos codician. Adrian, el abogado más caro de Nueva York, ya tiene una casa lista para ti. Julian, un empresario implacable, aplaza una negociación importante solo para invitarte a desayunar. Dante, tu reservado asesor de seguridad, reconoce una reliquia de tu madre. Noah, un artista que rechaza ofertas millonarias, te ofrece un cuadro por un dólar. Entonces escuchas la grabación de tu padre: uno de esos cuatro hombres destruyó la vida de tu familia; otro renunció a todo para protegerte. Gasta un millón, investiga la verdad o acepta una cita. Esta vez, tú decides cómo vivir.",
+    "premise": "Ayer te preocupaba la renta. Hoy eres dueña de la empresa que no quiso contratarte. Un padre al que nunca conociste te dejó mil millones de dólares, una propiedad privada y un imperio que la junta no piensa soltar tan fácilmente.\n\nTu abogado, Adrian, ya te buscó dónde quedarte. Julian aplaza un trato enorme solo para invitarte a desayunar. Dante reconoce un recuerdo de tu mamá. Y Noah, el pintor que rechaza ofertas millonarias, te pide un solo dólar por un cuadro.\n\nEn la grabación de tu padre hay dos advertencias: uno de esos hombres arruinó a tu familia; otro lo dejó todo para protegerte. No dice nombres. Pero en la foto que cae de la grabadora aparece un Adrian más joven al lado de tu mamá.\n\nPuedes tomar las riendas de la empresa, seguir el rastro del dinero o aceptar una cita que no tenga nada que ver con el negocio. La fortuna es tuya. La próxima decisión, también.",
     "hook": "Ayer te preocupaba cómo pagar la renta."
   },
   "ja": {
     "title": "10億ドルを相続した人生",
-    "premise": "昨日まで家賃のことで頭を抱えていた。なのに今日、あなたを不採用にした会社が、あなたのものになった。一度も会ったことのない実の父が遺したのは、10億ドルの現金、私邸、そして誰もが狙う巨大企業。ニューヨーク屈指の弁護士Adrianは、すでにあなたの住まいを用意している。交渉の鬼と呼ばれるJulianは、大事な商談を延期してまで朝食に誘ってくる。無口な警護の専門家Danteは母の形見に見覚えがあるらしい。大金を積まれても絵を売らない画家Noahは、あなたには1ドルで譲るという。父の録音には、四人のうち一人が家族の人生を壊し、もう一人はあなたを守るためにすべてを手放した、と残されていた。100万ドルを使っても、真実を追っても、気になる相手とデートしてもいい。今度こそ、自分の人生は自分で決められる。",
+    "premise": "昨日まで家賃に頭を抱えていたのに、今日は、あなたを不採用にした会社があなたのものになった。会ったこともない父が遺したのは、現金10億ドルと邸宅、そして取締役会がそう簡単には渡さない企業グループだ。\n\n相続を担当する弁護士のAdrianは、もうあなたの住まいを用意している。Julianは朝食に誘うため、大事な商談を延期。警備を任されたDanteは母の形見を一目で見分け、百万ドルの申し出を断る画家のNoahは、あなたには絵を１ドルで売ると言う。\n\n父の録音によれば、４人のうち誰かがあなたの家族を破滅させ、別の誰かがすべてを捨ててあなたを守った。名前は残っていない。だが、落ちてきた古い写真には、母の隣に若いAdrianが写っていた。\n\n会社を継ぐか、お金の流れから真相を探るか。それとも何の取引もないデートに出かけるか。次に何を選ぶかは、あなたが決めていい。",
     "hook": "昨日まで家賃のことで頭を抱えていた。"
   },
   "ko": {
     "title": "10억 달러를 상속받은 인생",
-    "premise": "어제까지만 해도 월세 걱정에 잠을 설쳤다. 그런데 오늘, 당신을 채용하지 않겠다던 회사가 당신의 것이 되었다. 얼굴 한 번 본 적 없는 친아버지가 현금 10억 달러와 저택, 그리고 모두가 탐내는 기업 제국을 남겼다. 뉴욕 최고의 변호사 Adrian은 이미 당신이 머물 집을 마련해 두었다. 냉철한 사업가 Julian은 중요한 협상까지 미루고 당신에게 아침 식사를 제안한다. 과묵한 경호 전문가 Dante는 어머니의 유품을 알아본다. 거액의 제안을 거절하던 예술가 Noah는 당신에게 그림 한 점을 단돈 1달러에 팔겠다고 한다. 아버지의 녹음에는 충격적인 말이 남아 있다. 네 남자 중 한 명은 가족의 삶을 무너뜨렸고, 또 한 명은 당신을 지키기 위해 모든 것을 포기했다. 백만 달러를 써도 좋고, 진실을 찾아도 좋고, 마음에 드는 사람과 데이트해도 좋다. 이제 당신의 인생은 당신이 정한다.",
+    "premise": "어제는 월세가 걱정이었는데, 오늘은 당신을 떨어뜨린 회사가 당신 것이 됐다. 얼굴 한 번 본 적 없는 친아버지가 현금 10억 달러와 저택, 이사회가 순순히 넘겨줄 리 없는 기업을 남겼다.\n\n상속을 맡은 변호사 Adrian은 이미 당신이 지낼 집을 마련했다. Julian은 아침 식사에 초대하겠다며 큰 협상을 미뤘다. 경호 전문가 Dante는 어머니의 유품을 한눈에 알아본다. 백만 달러 제안도 거절하던 화가 Noah는 당신에게 그림값으로 딱 1달러만 달라고 한다.\n\n아버지의 녹음에는 네 남자 중 한 명이 가족을 무너뜨렸고, 다른 한 명은 당신을 지키려 모든 걸 포기했다는 말이 남아 있다. 이름은 없다. 그런데 떨어진 낡은 사진 속, 어머니 곁에 젊은 Adrian이 서 있다.\n\n회사를 맡을지, 돈의 흐름을 따라 진실을 찾을지, 아니면 거래와 상관없는 데이트에 나갈지. 이제 그 선택은 누구도 대신할 수 없다.",
     "hook": "어제까지만 해도 월세 걱정에 잠을 설쳤다."
   },
   "leads": [
