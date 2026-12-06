@@ -1,0 +1,81 @@
+{
+  "status": "review_complete",
+  "scope": [
+    "All current agent dictionaries: EN/KO/ES Han-character residual scan",
+    "All current agent dictionaries: source Arabic numeral presence check",
+    "primary 0–419: names, roles, ages, negation spot review",
+    "primary long introduction 505–507: complete content/context review",
+    "nextstop full content and 30 intentionally false option sets",
+    "Compiled seven works metadata/games EN/KO/ES residual scans",
+    "Compiled seven works all four languages canonical game scalar/ID/answer/threshold comparison with skeleton"
+  ],
+  "results": {
+    "han_residuals_in_en_ko_es": 0,
+    "unapproved_arabic_number_omissions": 0,
+    "canonical_game_scalar_or_id_mismatches": 0,
+    "primary_and_nextstop_false_options_2_3_preserved": true,
+    "long_intro_truncation_found": false,
+    "metadata_game_questions_and_options_readable": true
+  },
+  "authorized_exclusions": [
+    "crowns: L2 CAELAN_BEH_001, P0 and CH01 production-marker cleanup explicitly confirmed by root; not defects and not restored",
+    "The known hidden production-reading narration line is intentionally not displayed.",
+    "Chinese canonical actor keys and parser identifiers in localized scripts are expected; not treated as display-text residue."
+  ],
+  "findings": [
+    {
+      "unitId": "9d0bc4ad954382de",
+      "language": "en",
+      "group": "primary",
+      "work": "star-bell-academy-v1",
+      "priority": "P2",
+      "source": "颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "current": "A red fox with white cheek markings and a young man with auburn hair and amber eyes; he uses flippancy to hide his fear of being let down again",
+      "suggested": "A red fox with white cheek markings and a young man with auburn hair and amber eyes; he uses flippancy to hide his fear of breaking trust again",
+      "finding": "The translation explicitly makes Lorne the victim of someone else breaking trust. The source says 再次失信 (his own loss/breach of trust), supported by his later admission that lying to win resembles his former self. Change the passive recipient framing to his own fear of breaking trust again.",
+      "context_source": "“我想睡觉。为了赢说假话，听起来就很像以前的我。”",
+      "review_note": "Flagged for root review; no shared translation file modified."
+    },
+    {
+      "unitId": "9d0bc4ad954382de",
+      "language": "ja",
+      "group": "primary",
+      "work": "star-bell-academy-v1",
+      "priority": "P2",
+      "source": "颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "current": "頬に白い模様がある赤狐と、赤褐色の髪に琥珀色の目をした青年。再び信頼を裏切られる恐れを軽口で隠す",
+      "suggested": "頬に白い模様がある赤狐と、赤褐色の髪に琥珀色の目をした青年。再び信頼を裏切ることへの恐れを軽口で隠す",
+      "finding": "The translation explicitly makes Lorne the victim of someone else breaking trust. The source says 再次失信 (his own loss/breach of trust), supported by his later admission that lying to win resembles his former self. Change the passive recipient framing to his own fear of breaking trust again.",
+      "context_source": "“我想睡觉。为了赢说假话，听起来就很像以前的我。”",
+      "review_note": "Flagged for root review; no shared translation file modified."
+    },
+    {
+      "unitId": "9d0bc4ad954382de",
+      "language": "ko",
+      "group": "primary",
+      "work": "star-bell-academy-v1",
+      "priority": "P2",
+      "source": "颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "current": "볼에 흰 무늬가 있는 붉은 여우와 적갈색 머리에 호박색 눈을 가진 청년. 또다시 믿음을 배신당할까 두려워 가벼운 태도로 감춘다",
+      "suggested": "볼에 흰 무늬가 있는 붉은 여우와 적갈색 머리에 호박색 눈을 가진 청년. 또다시 신뢰를 저버릴까 두려워 가벼운 태도로 감춘다",
+      "finding": "The translation explicitly makes Lorne the victim of someone else breaking trust. The source says 再次失信 (his own loss/breach of trust), supported by his later admission that lying to win resembles his former self. Change the passive recipient framing to his own fear of breaking trust again.",
+      "context_source": "“我想睡觉。为了赢说假话，听起来就很像以前的我。”",
+      "review_note": "Flagged for root review; no shared translation file modified."
+    },
+    {
+      "unitId": "9d0bc4ad954382de",
+      "language": "es",
+      "group": "primary",
+      "work": "star-bell-academy-v1",
+      "priority": "P2",
+      "source": "颊部白纹的红狐与红棕发、琥珀眼的青年；用轻佻遮掩对再次失信的恐惧",
+      "current": "Un zorro rojo con marcas blancas en las mejillas y un joven de cabello rojizo y ojos ámbar; se escuda en la frivolidad para ocultar el miedo a volver a ser defraudado",
+      "suggested": "Un zorro rojo con marcas blancas en las mejillas y un joven de cabello rojizo y ojos ámbar; se escuda en la frivolidad para ocultar el miedo a volver a quebrantar la confianza",
+      "finding": "The translation explicitly makes Lorne the victim of someone else breaking trust. The source says 再次失信 (his own loss/breach of trust), supported by his later admission that lying to win resembles his former self. Change the passive recipient framing to his own fear of breaking trust again.",
+      "context_source": "“我想睡觉。为了赢说假话，听起来就很像以前的我。”",
+      "review_note": "Flagged for root review; no shared translation file modified."
+    }
+  ],
+  "changes_made": "Only this review JSON; no shared translations, repository files, or deployment changed.",
+  "root_resolution": "All four findings corrected: Lorne fears breaking trust again. Engineering force terminology rephrased to avoid a legacy parser false positive. Canonical branch controls passed all 35 parser and 70 runtime checks."
+}

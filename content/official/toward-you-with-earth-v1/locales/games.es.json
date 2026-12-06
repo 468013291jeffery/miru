@@ -1,0 +1,354 @@
+[
+  {
+    "id": "g_toward_you_with_earth_v1_c16_1",
+    "name": "Comprobación sobre el terreno · Luces cálidas antes del destino",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．El contenido del último encuentro espera tu decisión en tus palabras.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：El contenido del último encuentro espera tu decisión en tus palabras."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c16_2",
+    "name": "Comprobación sobre el terreno · La Tierra sigue adelante",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Y tú tienes tiempo para decidir adónde ir.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Y tú tienes tiempo para decidir adónde ir."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c15_1",
+    "name": "Comprobación sobre el terreno · Mesa de organización de encuentros privados",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Nadie registrará tu silencio como consentimiento.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Nadie registrará tu silencio como consentimiento."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c15_2",
+    "name": "Comprobación sobre el terreno · Andén de transporte público",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Se acepta tu deseo de terminar; nadie lo reinterpreta como hacerse desear.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Se acepta tu deseo de terminar; nadie lo reinterpreta como hacerse desear."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c14_1",
+    "name": "Comprobación sobre el terreno · Puesto de observación independiente",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La zona puede resincronizarse con la nueva referencia, pero aún necesita observación estable continua.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La zona puede resincronizarse con la nueva referencia, pero aún necesita observación estable continua."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c14_2",
+    "name": "Comprobación sobre el terreno · Ventana de observación del control principal",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La Tierra no llega de inmediato al nuevo sol, pero la gente recupera tiempo para seguir adelante.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La Tierra no llega de inmediato al nuevo sol, pero la gente recupera tiempo para seguir adelante."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c13_1",
+    "name": "Comprobación sobre el terreno · Punto receptor del convoy de evacuación",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Están completas firmas dobles y evacuación; se cumplen las condiciones de ejecución formal.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Están completas firmas dobles y evacuación; se cumplen las condiciones de ejecución formal."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c13_2",
+    "name": "Comprobación sobre el terreno · Cabina de control de seguridad",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Zhou Lan no exige palabras de ánimo; deja tiempo para una última pregunta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Zhou Lan no exige palabras de ánimo; deja tiempo para una última pregunta."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c12_1",
+    "name": "Comprobación sobre el terreno · Punto final de verificación de evacuación",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Solo tras llegar 2 firmas independientes puede cargarse la zona de prueba.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Solo tras llegar 2 firmas independientes puede cargarse la zona de prueba."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c12_2",
+    "name": "Comprobación sobre el terreno · Sala de control del ensayo",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Aún hay preparación; se pueden repetir las funciones de viva voz o revisar herramientas.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Aún hay preparación; se pueden repetir las funciones de viva voz o revisar herramientas."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c11_1",
+    "name": "Comprobación sobre el terreno · Ventana pública de la cabina caliente",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．No se ven estrellas fuera, solo nieve iluminada por motores lejanos.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：No se ven estrellas fuera, solo nieve iluminada por motores lejanos."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c11_2",
+    "name": "Comprobación sobre el terreno · Ante tu cabina personal de descanso",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La puerta se cierra desde dentro; todos deben llamar y esperar respuesta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La puerta se cierra desde dentro; todos deben llamar y esperar respuesta."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c10_1",
+    "name": "Comprobación sobre el terreno · Cobertizo caliente de la estación de transporte",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La máquina cercana despide vapor blanco; suena a lo lejos el cambio de turno.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La máquina cercana despide vapor blanco; suena a lo lejos el cambio de turno."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c10_2",
+    "name": "Comprobación sobre el terreno · Cabina de recepción de suministros de la estación de relevo",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Ahora hay que verificar el equipo u organizar primero el relevo completo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Ahora hay que verificar el equipo u organizar primero el relevo completo."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c09_1",
+    "name": "Comprobación sobre el terreno · Paseo del amanecer artificial",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．No presenta la iluminación pública como un milagro preparado solo para ti.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：No presenta la iluminación pública como un milagro preparado solo para ti."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c09_2",
+    "name": "Comprobación sobre el terreno · Sala de coordinación del transporte subterráneo",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．El cuadro general espera que justifiques la asignación y reveles los riesgos pendientes.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：El cuadro general espera que justifiques la asignación y reveles los riesgos pendientes."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c08_1",
+    "name": "Comprobación sobre el terreno · Pasillo de descanso de la zona de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Durante las próximas 2 horas, otro equipo de guardia asume la vigilancia.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Durante las próximas 2 horas, otro equipo de guardia asume la vigilancia."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c08_2",
+    "name": "Comprobación sobre el terreno · Reunión técnica conjunta",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La reunión espera tu propuesta de orden de extensión y límites de reversión.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La reunión espera tu propuesta de orden de extensión y límites de reversión."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c07_1",
+    "name": "Comprobación sobre el terreno · Sala de cableado auxiliar",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La isla local es estable dentro de lo aprobado, pero aún no puede extenderse directamente al mundo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La isla local es estable dentro de lo aprobado, pero aún no puede extenderse directamente al mundo."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c07_2",
+    "name": "Comprobación sobre el terreno · Salida del pozo de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Deja libre una salida para que te vayas sola, sin detenerte con la mano.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Deja libre una salida para que te vayas sola, sin detenerte con la mano."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c06_1",
+    "name": "Comprobación sobre el terreno · Mesa de verificación de permisos de prueba",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Tanto la cámara local como el puerto de detección a baja tensión pueden confirmar la posición.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Tanto la cámara local como el puerto de detección a baja tensión pueden confirmar la posición."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c06_2",
+    "name": "Comprobación sobre el terreno · Entrada del pozo de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La comunicación auxiliar y el puesto exterior están disponibles, pero hay que decidir tu función.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La comunicación auxiliar y el puesto exterior están disponibles, pero hay que decidir tu función."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c05_1",
+    "name": "Comprobación sobre el terreno · Sala de pruebas de la zona de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Las 2 cubiertas dicen explicación técnica con nombre y auditoría protegida.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Las 2 cubiertas dicen explicación técnica con nombre y auditoría protegida."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c05_2",
+    "name": "Comprobación sobre el terreno · Pasillo acristalado de la zona de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Ambos esperan allí que organices el relevo y tu tiempo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Ambos esperan allí que organices el relevo y tu tiempo."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c04_1",
+    "name": "Comprobación sobre el terreno · Rampa de evacuación de la estación",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Los registros médicos, viales y de carga llegan juntos a tu terminal.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Los registros médicos, viales y de carga llegan juntos a tu terminal."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c04_2",
+    "name": "Comprobación sobre el terreno · Cabina médica móvil",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Se sienta a tu lado dejando un hueco suficiente para que te levantes libremente.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Se sienta a tu lado dejando un hueco suficiente para que te levantes libremente."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c03_1",
+    "name": "Comprobación sobre el terreno · Cabina del vehículo de transporte",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La radio urge a acelerar; la curva de delante sigue en zona limitada.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La radio urge a acelerar; la curva de delante sigue en zona limitada."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c03_2",
+    "name": "Comprobación sobre el terreno · Periferia de la estación antigua",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Desde dentro llegan 2 golpes regulares.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Desde dentro llegan 2 golpes regulares."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c02_1",
+    "name": "Comprobación sobre el terreno · Puesto de pruebas junto al garaje",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．El banco conserva una carga protectora para probar la reversión antes de tocar motores.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：El banco conserva una carga protectora para probar la reversión antes de tocar motores."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c02_2",
+    "name": "Comprobación sobre el terreno · Sala de guardia conjunta",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Tu firma sigue en blanco; el equipo espera que digas si falta añadir algo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Tu firma sigue en blanco; el equipo espera que digas si falta añadir algo."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c01_1",
+    "name": "Comprobación sobre el terreno · Garaje de transporte subterráneo",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．Una prueba externa a la red de control corrobora por fin el informe antiguo.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：Una prueba externa a la red de control corrobora por fin el informe antiguo."
+    }
+  },
+  {
+    "id": "g_toward_you_with_earth_v1_c01_2",
+    "name": "Comprobación sobre el terreno · Puerta de salida de la zona de control",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "Comprobación de pruebas sobre el terreno",
+      "question": "Según la información mostrada, ¿qué descripción tiene pruebas presentadas que la respalden?",
+      "options": "1．La luz de socorro automática de la estación antigua se enciende en el mapa junto a la puerta.\n2．Todos los riesgos han sido eliminados; no hace falta ninguna verificación posterior.\n3．El criterio de 1 sola persona basta para sustituir todos los registros de campo.",
+      "answer": "1：La luz de socorro automática de la estación antigua se enciende en el mapa junto a la puerta."
+    }
+  }
+]

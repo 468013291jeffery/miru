@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_crown_01_1",
+    "name": "Comprobación presencial: Desorden en la ceremonia",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Se celebra la coronación del reino de Aelindor. Todo el gran salón está bañado por las velas y la tenue luz que atraviesa las vidrieras.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Se celebra la coronación del reino de Aelindor. Todo el gran salón está bañado por las velas y la tenue luz que atraviesa las vidrieras."
+    }
+  },
+  {
+    "id": "g_crown_01_2",
+    "name": "Comprobación presencial: ¿Quién tiene derecho a hablar?",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Crece el murmullo de los nobles. Algunos apoyan en voz baja al maestro de ceremonias; unos pocos se mantienen a la expectativa. Ahora puedes mostrar las copias del juramento que acabas de cotejar y explicar las diferencias de redacción del texto legal.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Crece el murmullo de los nobles. Algunos apoyan en voz baja al maestro de ceremonias; unos pocos se mantienen a la expectativa. Ahora puedes mostrar las copias del juramento que acabas de cotejar y explicar las diferencias de redacción del texto legal."
+    }
+  },
+  {
+    "id": "g_crown_02_1",
+    "name": "Comprobación presencial: La primera alteración",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Vuelves a la sala de copia y cierras la puerta para aislarte de los rumores del corredor. Extiendes de nuevo varias versiones del juramento.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Vuelves a la sala de copia y cierras la puerta para aislarte de los rumores del corredor. Extiendes de nuevo varias versiones del juramento."
+    }
+  },
+  {
+    "id": "g_crown_02_2",
+    "name": "Comprobación presencial: Presiones externas",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Cae la noche. Las distintas facciones de la corte ya han advertido tu descubrimiento.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Cae la noche. Las distintas facciones de la corte ya han advertido tu descubrimiento."
+    }
+  },
+  {
+    "id": "g_crown_03_1",
+    "name": "Comprobación presencial: Un hueco en los archivos antiguos",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Acudes al archivo real para solicitar el expediente completo de la antigua escribana cuyo nombre fue borrado. Sigues el índice, pero el lugar correspondiente está vacío.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Acudes al archivo real para solicitar el expediente completo de la antigua escribana cuyo nombre fue borrado. Sigues el índice, pero el lugar correspondiente está vacío."
+    }
+  },
+  {
+    "id": "g_crown_03_2",
+    "name": "Comprobación presencial: Encrucijadas en las calles de la capital",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．La pista de los archivos del palacio se interrumpe. La calle de los talleres se divide en tres caminos, cada uno con acceso a recuerdos populares distintos.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：La pista de los archivos del palacio se interrumpe. La calle de los talleres se divide en tres caminos, cada uno con acceso a recuerdos populares distintos."
+    }
+  },
+  {
+    "id": "g_crown_04_1",
+    "name": "Comprobación presencial: ¿Quién custodia las pruebas?",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Llegas a ¿Quién custodia las pruebas? Una mesa larga en la sala de registros del palacio; el atardecer entra por las ventanas estrechas y las velas ya están encendidas. Tienes copias incompletas de pruebas reconstruidas y transcripciones de relatos populares. Caelan puede estar presente o ausente según tu elección anterior. Sobre la mesa hay fragmentos de documentos traídos de las calles.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Llegas a ¿Quién custodia las pruebas? Una mesa larga en la sala de registros del palacio; el atardecer entra por las ventanas estrechas y las velas ya están encendidas. Tienes copias incompletas de pruebas reconstruidas y transcripciones de relatos populares. Caelan puede estar presente o ausente según tu elección anterior. Sobre la mesa hay fragmentos de documentos traídos de las calles."
+    }
+  },
+  {
+    "id": "g_crown_04_2",
+    "name": "Comprobación presencial: El rompecabezas de los archivos",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Vuelves a tu alojamiento privado, un lugar seguro fuera de la vigilancia de las facciones de la corte.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Vuelves a tu alojamiento privado, un lugar seguro fuera de la vigilancia de las facciones de la corte."
+    }
+  },
+  {
+    "id": "g_crown_05_1",
+    "name": "Comprobación presencial: El reloj averiado",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Llegas a El reloj averiado. Dentro de la elevada torre del palacio, enormes engranajes de latón, bielas y mecanismos ocupan el alto espacio. El sol entra oblicuo por ventanas estrechas y verticales; el polvo flota en sus haces. Sobre el banco de madera hay engranajes, tornillos de latón, limas y latas de lubricante. Un enorme y pesado péndulo cuelga inmóvil. En un rincón, el anciano relojero ordena sus herramientas. Se mezclan olores de metal y madera.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Llegas a El reloj averiado. Dentro de la elevada torre del palacio, enormes engranajes de latón, bielas y mecanismos ocupan el alto espacio. El sol entra oblicuo por ventanas estrechas y verticales; el polvo flota en sus haces. Sobre el banco de madera hay engranajes, tornillos de latón, limas y latas de lubricante. Un enorme y pesado péndulo cuelga inmóvil. En un rincón, el anciano relojero ordena sus herramientas. Se mezclan olores de metal y madera."
+    }
+  },
+  {
+    "id": "g_crown_05_2",
+    "name": "Comprobación presencial: Un mapa antiguo en la pared",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Mientras limpiáis engranajes y revisáis el mecanismo, advertís una piedra suelta en la pared. Al abrirla, encontráis en el hueco un mapa antiguo del palacio, olvidado y sellado durante décadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Mientras limpiáis engranajes y revisáis el mecanismo, advertís una piedra suelta en la pared. Al abrirla, encontráis en el hueco un mapa antiguo del palacio, olvidado y sellado durante décadas."
+    }
+  },
+  {
+    "id": "g_crown_06_1",
+    "name": "Comprobación presencial: Un pequeño error",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Al ensamblar las piezas reparadas ocurre un pequeño error humano. Una biela del reloj se atasca.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Al ensamblar las piezas reparadas ocurre un pequeño error humano. Una biela del reloj se atasca."
+    }
+  },
+  {
+    "id": "g_crown_06_2",
+    "name": "Comprobación presencial: Reflexiones de noche",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Junto a la ventana de la torre hay un cuaderno abierto. Fuera, las luces de la capital son escasas. Ni la revisión mecánica ni el debate sobre el juramento han alcanzado aún una conclusión común.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Junto a la ventana de la torre hay un cuaderno abierto. Fuera, las luces de la capital son escasas. Ni la revisión mecánica ni el debate sobre el juramento han alcanzado aún una conclusión común."
+    }
+  },
+  {
+    "id": "g_crown_07_1",
+    "name": "Comprobación presencial: La persona que debe firmar",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Ante ti hay un mandato real de investigación. Este documento legal definirá directamente tu identidad, atribuciones, obligaciones y los riesgos y costes que asumirás al investigar el caso.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Ante ti hay un mandato real de investigación. Este documento legal definirá directamente tu identidad, atribuciones, obligaciones y los riesgos y costes que asumirás al investigar el caso."
+    }
+  },
+  {
+    "id": "g_crown_07_2",
+    "name": "Comprobación presencial: Contactos previos a la audiencia",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Antes de que comience la audiencia provisional formal tienes un margen. Puedes reunirte por separado con figuras clave, intercambiar información y conocer sus posturas para prepararte.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Antes de que comience la audiencia provisional formal tienes un margen. Puedes reunirte por separado con figuras clave, intercambiar información y conocer sus posturas para prepararte."
+    }
+  },
+  {
+    "id": "g_crown_08_1",
+    "name": "Comprobación presencial: La mano que ofrece Caelan",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．La audiencia hace una breve pausa. Caelan habla contigo a solas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：La audiencia hace una breve pausa. Caelan habla contigo a solas."
+    }
+  },
+  {
+    "id": "g_crown_08_2",
+    "name": "Comprobación presencial: El primer pacto",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Vuelve a la sala de audiencias y afronta tres grandes decisiones de ramificación.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Vuelve a la sala de audiencias y afronta tres grandes decisiones de ramificación."
+    }
+  },
+  {
+    "id": "g_crown_09_1",
+    "name": "Comprobación presencial: Una carta sellada de la frontera",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Al llegar a la sala de correo, dos mensajeros territoriales discuten en voz baja. Uno insiste en que la regencia revise todo; el otro considera que las penurias locales no deben recortarse ni ocultarse en resúmenes.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Al llegar a la sala de correo, dos mensajeros territoriales discuten en voz baja. Uno insiste en que la regencia revise todo; el otro considera que las penurias locales no deben recortarse ni ocultarse en resúmenes."
+    }
+  },
+  {
+    "id": "g_crown_09_2",
+    "name": "Comprobación presencial: Dos versiones del texto",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Si ganas la confianza del mensajero, te entrega ambos documentos del norte. La enorme diferencia se aprecia de inmediato.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Si ganas la confianza del mensajero, te entrega ambos documentos del norte. La enorme diferencia se aprecia de inmediato."
+    }
+  },
+  {
+    "id": "g_crown_10_1",
+    "name": "Comprobación presencial: La explicación de la regencia",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Marek pronto sabe que contactaste con los mensajeros y obtuviste el borrador original. Te invita a hablar con una explicación coherente preparada: disturbios, hambrunas, accidentes mineros y epidemias son problemas de gobierno local sin relación con el juramento. Los mensajeros, instigados por ambiciosos locales, exageran los desastres para exigir más exenciones fiscales a la familia real.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Marek pronto sabe que contactaste con los mensajeros y obtuviste el borrador original. Te invita a hablar con una explicación coherente preparada: disturbios, hambrunas, accidentes mineros y epidemias son problemas de gobierno local sin relación con el juramento. Los mensajeros, instigados por ambiciosos locales, exageran los desastres para exigir más exenciones fiscales a la familia real."
+    }
+  },
+  {
+    "id": "g_crown_10_2",
+    "name": "Comprobación presencial: Ordenar las demandas de los cuatro territorios a la luz de una lámpara",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Llegas a Ordenar las demandas de los cuatro territorios a la luz de una lámpara. En tu alojamiento, la mesa de madera está cubierta por el borrador del norte, la declaración de la caravana de Riverbend y extractos de cartas oficiales de las montañas occidentales y la costa oriental. Una lámpara de vela ocupa el centro. Puedes añadir ramas territoriales al esquema de pistas de la pared. Arde un fuego pequeño en la chimenea y cae la noche sobre la capital. Puedes repasar sola o esperar a que venga alguien.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Llegas a Ordenar las demandas de los cuatro territorios a la luz de una lámpara. En tu alojamiento, la mesa de madera está cubierta por el borrador del norte, la declaración de la caravana de Riverbend y extractos de cartas oficiales de las montañas occidentales y la costa oriental. Una lámpara de vela ocupa el centro. Puedes añadir ramas territoriales al esquema de pistas de la pared. Arde un fuego pequeño en la chimenea y cae la noche sobre la capital. Puedes repasar sola o esperar a que venga alguien."
+    }
+  },
+  {
+    "id": "g_crown_11_1",
+    "name": "Comprobación presencial: El sendero fuera de la ciudad",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_11_2",
+    "name": "Comprobación presencial: La losa totémica",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_12_1",
+    "name": "Comprobación presencial: Aviso de una incursión de espías",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_12_2",
+    "name": "Comprobación presencial: Ordenar de noche las declaraciones del antiguo juramento",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_13_1",
+    "name": "Comprobación presencial: La antesala de la cámara",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Falta una hora para la sesión formal. Todos los nobles asistentes ya tienen la moción de Marek: por contactos secretos con las tribus occidentales y difusión de rumores que socavan el juramento, pide congelar todos tus poderes, recuperar las pruebas materiales y someterlas a revisión exclusiva de la regencia.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Falta una hora para la sesión formal. Todos los nobles asistentes ya tienen la moción de Marek: por contactos secretos con las tribus occidentales y difusión de rumores que socavan el juramento, pide congelar todos tus poderes, recuperar las pruebas materiales y someterlas a revisión exclusiva de la regencia."
+    }
+  },
+  {
+    "id": "g_crown_13_2",
+    "name": "Comprobación presencial: Comienza el debate",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．El secretario lee la moción original. Marek se levanta primero y expone ordenadamente sus acusaciones: has vulnerado las normas al contactar en privado con territorios fronterizos, reunirte con tribus occidentales, aceptar relatos sin respaldo oficial y exagerar calamidades locales, rompiendo la confianza entre la familia real y los territorios.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：El secretario lee la moción original. Marek se levanta primero y expone ordenadamente sus acusaciones: has vulnerado las normas al contactar en privado con territorios fronterizos, reunirte con tribus occidentales, aceptar relatos sin respaldo oficial y exagerar calamidades locales, rompiendo la confianza entre la familia real y los territorios."
+    }
+  },
+  {
+    "id": "g_crown_14_1",
+    "name": "Comprobación presencial: Tratos privados por votos indecisos",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．El receso es breve. Los nobles neutrales tienen sus inquietudes: algunos temen disturbios fronterizos, otros subidas de impuestos y otros solo quieren evitar enemistarse con la regencia.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：El receso es breve. Los nobles neutrales tienen sus inquietudes: algunos temen disturbios fronterizos, otros subidas de impuestos y otros solo quieren evitar enemistarse con la regencia."
+    }
+  },
+  {
+    "id": "g_crown_14_2",
+    "name": "Comprobación presencial: Votación con tablillas",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Llegas a Votación con tablillas. En la sala principal, los nobles vuelven a sus asientos. El secretario saca tablillas de madera: negro = congelar tus poderes; blanco = rechazar la moción y permitir continuar. Marek permanece inmóvil, mirando a cada votante. Los representantes territoriales observan de pie a un lado sin derecho a voto. Las velas arden en calma.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Llegas a Votación con tablillas. En la sala principal, los nobles vuelven a sus asientos. El secretario saca tablillas de madera: negro = congelar tus poderes; blanco = rechazar la moción y permitir continuar. Marek permanece inmóvil, mirando a cada votante. Los representantes territoriales observan de pie a un lado sin derecho a voto. Las velas arden en calma."
+    }
+  },
+  {
+    "id": "g_crown_15_1",
+    "name": "Comprobación presencial: Tras la reja",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_15_2",
+    "name": "Comprobación presencial: Recomponer los fragmentos",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Si aún no puedes obtener los originales, ¿qué forma de registrar evita presentar suposiciones como hechos?",
+      "options": "1．Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Separa originales, copias y relatos de terceros, indicando las fuentes y las partes aún no verificadas."
+    }
+  },
+  {
+    "id": "g_crown_16_1",
+    "name": "Comprobación presencial: El estrado de la audiencia",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．Ya no es una votación interna en una cámara cerrada. La audiencia se abre a toda la ciudad.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Ya no es una votación interna en una cámara cerrada. La audiencia se abre a toda la ciudad."
+    }
+  },
+  {
+    "id": "g_crown_16_2",
+    "name": "Comprobación presencial: El desafío de Marek",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Según la información ya mostrada en esta escena, ¿qué afirmación está respaldada?",
+      "options": "1．La plaza estalla en murmullos. Es el golpe decisivo que Marek lleva tanto tiempo preparando.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：La plaza estalla en murmullos. Es el golpe decisivo que Marek lleva tanto tiempo preparando."
+    }
+  },
+  {
+    "id": "g_crown_17_1",
+    "name": "Comprobación presencial: El lugar del altar",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Al considerar el rito del nuevo juramento, ¿qué forma de confirmación conserva la elección real de los participantes?",
+      "options": "1．Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender."
+    }
+  },
+  {
+    "id": "g_crown_17_2",
+    "name": "Comprobación presencial: La revisión final de las cláusulas",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Al considerar el rito del nuevo juramento, ¿qué forma de confirmación conserva la elección real de los participantes?",
+      "options": "1．Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Explica los riesgos a cada persona, confirma su voluntad y conserva los derechos de retirarse y suspender."
+    }
+  },
+  {
+    "id": "g_crown_18_1",
+    "name": "Comprobación presencial: Cartas primaverales de la capital",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Al organizar los registros del epílogo, ¿qué método evita tratar el resultado institucional como un compromiso de relación personal?",
+      "options": "1．Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada."
+    }
+  },
+  {
+    "id": "g_crown_18_2",
+    "name": "Comprobación presencial: El rumbo de los viejos compañeros",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Al organizar los registros del epílogo, ¿qué método evita tratar el resultado institucional como un compromiso de relación personal?",
+      "options": "1．Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada.\n2．Todas las partes ya han aceptado cualquier disposición posterior; no hace falta volver a preguntar.\n3．Todas las dudas están resueltas; no es necesario comprobar más pruebas.",
+      "answer": "1：Registra por separado los resultados institucionales, los hechos verificados y las decisiones personales sobre profesión, amistad y vida privada."
+    }
+  }
+]

@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_bell_c01_s3",
+    "name": "Comprobación presencial: Mesa de revisión de cuidados",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La veterinaria comprueba la herida. Bran lee las condiciones provisionales de cuidados y estampa su sello de consentimiento.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La veterinaria comprueba la herida. Bran lee las condiciones provisionales de cuidados y estampa su sello de consentimiento."
+    }
+  },
+  {
+    "id": "g_bell_c01_s1",
+    "name": "Comprobación presencial: Salón de acogida de la academia",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Eres Ella, tienes 24 años y eres una estudiante adulta recién trasladada a la academia.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Eres Ella, tienes 24 años y eres una estudiante adulta recién trasladada a la academia."
+    }
+  },
+  {
+    "id": "g_bell_c02_s4",
+    "name": "Comprobación presencial: Pasillo de prácticas vacío",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El registro de cuidados sigue bajo supervisión médica y ambas partes conservan una copia.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El registro de cuidados sigue bajo supervisión médica y ambas partes conservan una copia."
+    }
+  },
+  {
+    "id": "g_bell_c02_s1",
+    "name": "Comprobación presencial: Mañana en el refugio de recuperación",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Bran recibe primero un espacio de recuperación propio; las preguntas quedan para después de la revisión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Bran recibe primero un espacio de recuperación propio; las preguntas quedan para después de la revisión."
+    }
+  },
+  {
+    "id": "g_bell_c03_s3",
+    "name": "Comprobación presencial: Sala de distribución de material",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en la sala de distribución de material.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en la sala de distribución de material."
+    }
+  },
+  {
+    "id": "g_bell_c03_s1",
+    "name": "Comprobación presencial: Jardín medicinal de los espejos",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El zorro rojo trae en la boca una nota de corrección que señala la verdadera salida del jardín.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El zorro rojo trae en la boca una nota de corrección que señala la verdadera salida del jardín."
+    }
+  },
+  {
+    "id": "g_bell_c04_s3",
+    "name": "Comprobación presencial: Gradas vacías bajo la cúpula dorada",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Acepta una sesión de entrenamiento conjunto en una sola prueba; la lista de la temporada se revisará por separado según el procedimiento.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Acepta una sesión de entrenamiento conjunto en una sola prueba; la lista de la temporada se revisará por separado según el procedimiento."
+    }
+  },
+  {
+    "id": "g_bell_c04_s1",
+    "name": "Comprobación presencial: Campo de pruebas de la cúpula dorada",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Lorne aporta los originales y Via registra las discrepancias en el reparto.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Lorne aporta los originales y Via registra las discrepancias en el reparto."
+    }
+  },
+  {
+    "id": "g_bell_c05_s4",
+    "name": "Comprobación presencial: Plaza escalonada",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Las dos clasificaciones quedan separadas oficialmente y tu equipo obtiene puntos de clasificación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Las dos clasificaciones quedan separadas oficialmente y tu equipo obtiene puntos de clasificación."
+    }
+  },
+  {
+    "id": "g_bell_c05_s1",
+    "name": "Comprobación presencial: Zona de entrenamiento del Patio Soleado",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La clasificación de cuidados exige recuperación y confianza, pero la del espectáculo solo registra el efecto dramático.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La clasificación de cuidados exige recuperación y confianza, pero la del espectáculo solo registra el efecto dramático."
+    }
+  },
+  {
+    "id": "g_bell_c06_s4",
+    "name": "Comprobación presencial: Mostrador de registro",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Ambos grupos encuentran por su cuenta la puerta verdadera y se aprueba la ruta verificada.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Ambos grupos encuentran por su cuenta la puerta verdadera y se aprueba la ruta verificada."
+    }
+  },
+  {
+    "id": "g_bell_c06_s1",
+    "name": "Comprobación presencial: Torre de la biblioteca del puente flotante",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas."
+    }
+  },
+  {
+    "id": "g_bell_c07_s3",
+    "name": "Comprobación presencial: Terraza independiente",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La evaluación de etiqueta solo puntúa las presentaciones y la acogida del equipo; se puede aprobar dejando en blanco el campo de pareja de baile.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La evaluación de etiqueta solo puntúa las presentaciones y la acogida del equipo; se puede aprobar dejando en blanco el campo de pareja de baile."
+    }
+  },
+  {
+    "id": "g_bell_c07_s1",
+    "name": "Comprobación presencial: Terraza de luz cálida",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en la terraza de luz cálida.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en la terraza de luz cálida."
+    }
+  },
+  {
+    "id": "g_bell_c08_s3",
+    "name": "Comprobación presencial: Salida de la galería del público",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La academia verifica de forma independiente los testimonios y los originales, y se retira la acusación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La academia verifica de forma independiente los testimonios y los originales, y se retira la acusación."
+    }
+  },
+  {
+    "id": "g_bell_c08_s1",
+    "name": "Comprobación presencial: Sala de audiencia pública",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La norma de deducción queda cuestionada a la espera de revisión; la información privada del herido pasa a un expediente sellado.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La norma de deducción queda cuestionada a la espera de revisión; la información privada del herido pasa a un expediente sellado."
+    }
+  },
+  {
+    "id": "g_bell_c09_s4",
+    "name": "Comprobación presencial: Orilla de sauces del estanque estelar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Los tres pueden retirarse de los acuerdos por su propia voluntad y sus plazas en la competición no están vinculadas entre sí.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Los tres pueden retirarse de los acuerdos por su propia voluntad y sus plazas en la competición no están vinculadas entre sí."
+    }
+  },
+  {
+    "id": "g_bell_c09_s1",
+    "name": "Comprobación presencial: Puente de prácticas de campo",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El antiguo juramento se retira de la consola de los participantes y el comité lo admite formalmente a revisión pública.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El antiguo juramento se retira de la consola de los participantes y el comité lo admite formalmente a revisión pública."
+    }
+  },
+  {
+    "id": "g_bell_c10_s3",
+    "name": "Comprobación presencial: Galería conmemorativa de ediciones anteriores",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en la galería conmemorativa de ediciones anteriores.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en la galería conmemorativa de ediciones anteriores."
+    }
+  },
+  {
+    "id": "g_bell_c10_s1",
+    "name": "Comprobación presencial: Sala de preparación de Céline",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El anuncio de la competición retira la acusación; la rectificación pública se mantiene separada de los originales sellados.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El anuncio de la competición retira la acusación; la rectificación pública se mantiene separada de los originales sellados."
+    }
+  },
+  {
+    "id": "g_bell_c11_s4",
+    "name": "Comprobación presencial: Sala de espera",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Céline gana la prueba de velocidad y tu equipo pasa a la evaluación general gracias a su puntuación defensiva.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Céline gana la prueba de velocidad y tu equipo pasa a la evaluación general gracias a su puntuación defensiva."
+    }
+  },
+  {
+    "id": "g_bell_c11_s1",
+    "name": "Comprobación presencial: Estadio de Arena Plateada",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El público puede seguir votando por popularidad, pero las pruebas clasificatorias solo usarán indicadores verificables de las prácticas."
+    }
+  },
+  {
+    "id": "g_bell_c12_s3",
+    "name": "Comprobación presencial: Puesto de guardia de la puerta estelar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Los informes de ambos equipos coinciden y se comprueban todos los números en el punto de evacuación.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Los informes de ambos equipos coinciden y se comprueban todos los números en el punto de evacuación."
+    }
+  },
+  {
+    "id": "g_bell_c12_s1",
+    "name": "Comprobación presencial: Anillo exterior del estadio",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Los puntos de clasificación se presentan junto al informe de desgaste y se reserva tiempo de recuperación para la final.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Los puntos de clasificación se presentan junto al informe de desgaste y se reserva tiempo de recuperación para la final."
+    }
+  },
+  {
+    "id": "g_bell_c13_s3",
+    "name": "Comprobación presencial: Observatorio del estanque estelar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La puerta estelar deja de leer las marcas de cuidados provisionales y la guía de reserva funciona con normalidad.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La puerta estelar deja de leer las marcas de cuidados provisionales y la guía de reserva funciona con normalidad."
+    }
+  },
+  {
+    "id": "g_bell_c13_s1",
+    "name": "Comprobación presencial: Pasillo de reserva",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La lista llega a tiempo a la enfermería exterior y tú recibes la autorización de aislamiento para su revisión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La lista llega a tiempo a la enfermería exterior y tú recibes la autorización de aislamiento para su revisión."
+    }
+  },
+  {
+    "id": "g_bell_c14_s3",
+    "name": "Comprobación presencial: Primer pueblo del transbordador del mundo espiritual",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en el primer pueblo del transbordador del mundo espiritual.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en el primer pueblo del transbordador del mundo espiritual."
+    }
+  },
+  {
+    "id": "g_bell_c14_s1",
+    "name": "Comprobación presencial: Cara opuesta del estanque estelar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El derecho de Bran y los demás a parar se incorpora al nuevo sistema y los participantes reciben el registro de sus horas reales de trabajo.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El derecho de Bran y los demás a parar se incorpora al nuevo sistema y los participantes reciben el registro de sus horas reales de trabajo."
+    }
+  },
+  {
+    "id": "g_bell_c15_s3",
+    "name": "Comprobación presencial: Armazón de la campana de ambos mundos",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en el armazón de la campana de ambos mundos.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en el armazón de la campana de ambos mundos."
+    }
+  },
+  {
+    "id": "g_bell_c15_s1",
+    "name": "Comprobación presencial: Patio del Reflejo de la academia",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La academia abre habitaciones provisionales y Neve gestiona el consentimiento y el registro en su propio mundo.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La academia abre habitaciones provisionales y Neve gestiona el consentimiento y el registro en su propio mundo."
+    }
+  },
+  {
+    "id": "g_bell_c16_s3",
+    "name": "Comprobación presencial: Torre fronteriza de Campana Estelar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en la torre fronteriza de Campana Estelar.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en la torre fronteriza de Campana Estelar."
+    }
+  },
+  {
+    "id": "g_bell_c16_s1",
+    "name": "Comprobación presencial: Orilla de mareas del mundo espiritual",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Se usan en los puestos principales las habilidades realmente desbloqueadas; Céline y Neve relevan a quien se sobrecargue.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Se usan en los puestos principales las habilidades realmente desbloqueadas; Céline y Neve relevan a quien se sobrecargue."
+    }
+  },
+  {
+    "id": "g_bell_c17_s3",
+    "name": "Comprobación presencial: Patio después de los premios",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．El encuentro actual tiene lugar en el patio después de los premios.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：El encuentro actual tiene lugar en el patio después de los premios."
+    }
+  },
+  {
+    "id": "g_bell_c17_s1",
+    "name": "Comprobación presencial: Estrado de condecoraciones bajo la bóveda",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Cada mundo conserva una llave de gestión; ambas orillas revisan tanto la apertura como la suspensión.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Cada mundo conserva una llave de gestión; ambas orillas revisan tanto la apertura como la suspensión."
+    }
+  },
+  {
+    "id": "g_bell_c18_s3",
+    "name": "Comprobación presencial: Entrada de la academia",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．Recibes la notificación, la llave del curso y un calendario que reserva días de descanso.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：Recibes la notificación, la llave del curso y un calendario que reserva días de descanso."
+    }
+  },
+  {
+    "id": "g_bell_c18_s1",
+    "name": "Comprobación presencial: Campo de entrenamiento al amanecer",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué afirmación está respaldada por la información ya mostrada en esta escena?",
+      "options": "1．La academia publica los turnos; los tres compañeros pueden participar voluntariamente.\n2．Todas las cuestiones pendientes ya están resueltas; no hace falta seguir comprobando.\n3．Todos los personajes del capítulo ya han aceptado cualquier disposición posterior que tomes.",
+      "answer": "1：La academia publica los turnos; los tres compañeros pueden participar voluntariamente."
+    }
+  }
+]

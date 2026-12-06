@@ -1,0 +1,362 @@
+[
+  {
+    "id": "g_crown_01_1",
+    "name": "On-site Check: Disorder at the Ceremony",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The coronation of the Kingdom of Aelindor is under way. The great hall is bathed in candlelight and the faint glow filtering through stained glass.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The coronation of the Kingdom of Aelindor is under way. The great hall is bathed in candlelight and the faint glow filtering through stained glass."
+    }
+  },
+  {
+    "id": "g_crown_01_2",
+    "name": "On-site Check: Who Has the Right to Speak?",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The surrounding nobles grow louder. Some quietly agree with the Master of Ceremonies; a few wait to see what happens. Now you can present the oath copies you have just compared and distinguish the wording differences in the legal text.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The surrounding nobles grow louder. Some quietly agree with the Master of Ceremonies; a few wait to see what happens. Now you can present the oath copies you have just compared and distinguish the wording differences in the legal text."
+    }
+  },
+  {
+    "id": "g_crown_02_1",
+    "name": "On-site Check: The First Alteration",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You return to the copying room and close the door against the rumors in the corridor. You spread out several versions of the oath again.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You return to the copying room and close the door against the rumors in the corridor. You spread out several versions of the oath again."
+    }
+  },
+  {
+    "id": "g_crown_02_2",
+    "name": "On-site Check: Outside Pressure",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Night falls. The various court factions have noticed your discovery.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Night falls. The various court factions have noticed your discovery."
+    }
+  },
+  {
+    "id": "g_crown_03_1",
+    "name": "On-site Check: A Gap in the Old Archives",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You visit the royal archives to request the complete file on the former recorder whose name was erased. Following the index number, you find only an empty space where it should be.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You visit the royal archives to request the complete file on the former recorder whose name was erased. Following the index number, you find only an empty space where it should be."
+    }
+  },
+  {
+    "id": "g_crown_03_2",
+    "name": "On-site Check: Forks in the Capital’s Streets",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The trail through the palace archives has gone cold. Workshop Street branches in 3 directions, each offering access to different memories among ordinary people.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The trail through the palace archives has gone cold. Workshop Street branches in 3 directions, each offering access to different memories among ordinary people."
+    }
+  },
+  {
+    "id": "g_crown_04_1",
+    "name": "On-site Check: Who Keeps the Evidence?",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You now reach Who Keeps the Evidence? A long table in the palace record room; dusk filters through narrow windows; candles are already lit. You hold incomplete evidence copies pieced together from fragments and transcripts of commoners’ oral accounts. Caelan may be present or absent, depending on your previous chapter’s choice. Document fragments brought back from the streets lie scattered across the table.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You now reach Who Keeps the Evidence? A long table in the palace record room; dusk filters through narrow windows; candles are already lit. You hold incomplete evidence copies pieced together from fragments and transcripts of commoners’ oral accounts. Caelan may be present or absent, depending on your previous chapter’s choice. Document fragments brought back from the streets lie scattered across the table."
+    }
+  },
+  {
+    "id": "g_crown_04_2",
+    "name": "On-site Check: Piecing Together the Archive Fragments",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You return to your private lodgings, a safe space beyond the surveillance of the court factions.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You return to your private lodgings, a safe space beyond the surveillance of the court factions."
+    }
+  },
+  {
+    "id": "g_crown_05_1",
+    "name": "On-site Check: The Broken Clock",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You now reach The Broken Clock. Inside the palace’s soaring clock tower, huge brass gears, connecting rods, and clockwork fill the tall space. Sunlight slants through narrow vertical windows, with dust floating in its beams. Gears, brass screws, files, and oil cans lie scattered on a wooden workbench. An enormous, heavy pendulum hangs motionless. In a corner, the elderly clock keeper sits sorting repair tools. The smells of metal and wood mingle.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You now reach The Broken Clock. Inside the palace’s soaring clock tower, huge brass gears, connecting rods, and clockwork fill the tall space. Sunlight slants through narrow vertical windows, with dust floating in its beams. Gears, brass screws, files, and oil cans lie scattered on a wooden workbench. An enormous, heavy pendulum hangs motionless. In a corner, the elderly clock keeper sits sorting repair tools. The smells of metal and wood mingle."
+    }
+  },
+  {
+    "id": "g_crown_05_2",
+    "name": "On-site Check: An Old Map in the Wall",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．While cleaning gears and inspecting the machinery, you notice a loose stone in the wall. Prying it open reveals an old palace map, forgotten and sealed away for decades, lying quietly in the cavity.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：While cleaning gears and inspecting the machinery, you notice a loose stone in the wall. Prying it open reveals an old palace map, forgotten and sealed away for decades, lying quietly in the cavity."
+    }
+  },
+  {
+    "id": "g_crown_06_1",
+    "name": "On-site Check: A Small Mistake",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A minor human error occurs while reassembling repaired parts. A connecting rod in the clock mechanism jams.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A minor human error occurs while reassembling repaired parts. A connecting rod in the clock mechanism jams."
+    }
+  },
+  {
+    "id": "g_crown_06_2",
+    "name": "On-site Check: Thoughts After Dark",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．An open notebook rests by the clock tower window. Outside, lights are sparse across the capital. Neither the mechanical inspection nor the debate about the oath has yet produced an agreed conclusion.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：An open notebook rests by the clock tower window. Outside, lights are sparse across the capital. Neither the mechanical inspection nor the debate about the oath has yet produced an agreed conclusion."
+    }
+  },
+  {
+    "id": "g_crown_07_1",
+    "name": "On-site Check: The Person Who Must Sign",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A royal investigative commission lies before you. This legal document will directly define your identity, authority, and obligations throughout the investigation, as well as the risks and costs you must bear.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A royal investigative commission lies before you. This legal document will directly define your identity, authority, and obligations throughout the investigation, as well as the risks and costs you must bear."
+    }
+  },
+  {
+    "id": "g_crown_07_2",
+    "name": "On-site Check: Contacting the Parties Before the Hearing",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Before the formal interim hearing begins, you have a short window. You may meet the key figures separately, exchange information, and learn their respective positions in preparation for the hearing.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Before the formal interim hearing begins, you have a short window. You may meet the key figures separately, exchange information, and learn their respective positions in preparation for the hearing."
+    }
+  },
+  {
+    "id": "g_crown_08_1",
+    "name": "On-site Check: Caelan’s Outstretched Hand",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The hearing adjourns briefly. Caelan speaks with you alone.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The hearing adjourns briefly. Caelan speaks with you alone."
+    }
+  },
+  {
+    "id": "g_crown_08_2",
+    "name": "On-site Check: The First Covenant",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Return to the hearing hall and face 3 major branching choices.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Return to the hearing hall and face 3 major branching choices."
+    }
+  },
+  {
+    "id": "g_crown_09_1",
+    "name": "On-site Check: A Sealed Letter from the Border",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．When you reach the mailroom, 2 territorial messengers are arguing quietly. One insists all content must be reviewed by the regency; the other believes local hardship must not be cut down to summaries or concealed.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：When you reach the mailroom, 2 territorial messengers are arguing quietly. One insists all content must be reviewed by the regency; the other believes local hardship must not be cut down to summaries or concealed."
+    }
+  },
+  {
+    "id": "g_crown_09_2",
+    "name": "On-site Check: Two Versions of the Text",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．If you win the messenger’s trust, he gives you both northern documents. Their enormous differences are immediately apparent.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：If you win the messenger’s trust, he gives you both northern documents. Their enormous differences are immediately apparent."
+    }
+  },
+  {
+    "id": "g_crown_10_1",
+    "name": "On-site Check: The Regency’s Explanation",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．Marek soon learns that you contacted the territorial messengers and obtained the original draft. He invites you to speak, having prepared a coherent explanation: unrest, famine, mine disasters, and epidemics are problems of local governance, unrelated to the crown’s oath. The messengers, incited by ambitious local figures, have deliberately exaggerated the disasters to demand greater tax exemptions from the royal family.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Marek soon learns that you contacted the territorial messengers and obtained the original draft. He invites you to speak, having prepared a coherent explanation: unrest, famine, mine disasters, and epidemics are problems of local governance, unrelated to the crown’s oath. The messengers, incited by ambitious local figures, have deliberately exaggerated the disasters to demand greater tax exemptions from the royal family."
+    }
+  },
+  {
+    "id": "g_crown_10_2",
+    "name": "On-site Check: Sorting the Four Territories’ Demands by Lamplight",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You now reach Sorting the Four Territories’ Demands by Lamplight. Your private lodgings; a wooden table covered with the northern draft, the Riverbend caravan transcript, and extracts from official letters from the western mountains and eastern coast. A candle lamp stands in the center. You can add territorial branches to the clue chart on the wall. A small fire burns quietly in the hearth. Night settles over the capital outside. You may review things alone or wait for others to come.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You now reach Sorting the Four Territories’ Demands by Lamplight. Your private lodgings; a wooden table covered with the northern draft, the Riverbend caravan transcript, and extracts from official letters from the western mountains and eastern coast. A candle lamp stands in the center. You can add territorial branches to the clue chart on the wall. A small fire burns quietly in the hearth. Night settles over the capital outside. You may review things alone or wait for others to come."
+    }
+  },
+  {
+    "id": "g_crown_11_1",
+    "name": "On-site Check: The Path out of the City",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_11_2",
+    "name": "On-site Check: The Totem Slab",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_12_1",
+    "name": "On-site Check: Warning of a Spy Raid",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_12_2",
+    "name": "On-site Check: Organizing the Ancient Oath Overnight",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_13_1",
+    "name": "On-site Check: The Antechamber",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．One hour remains before the council meeting formally opens. Marek’s motion has already been distributed to every attending noble: on grounds of clandestine dealings with western tribes and spreading rumors that undermine the crown’s oath, he seeks to freeze all your investigative powers and reclaim all physical evidence for review by the regency alone.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：One hour remains before the council meeting formally opens. Marek’s motion has already been distributed to every attending noble: on grounds of clandestine dealings with western tribes and spreading rumors that undermine the crown’s oath, he seeks to freeze all your investigative powers and reclaim all physical evidence for review by the regency alone."
+    }
+  },
+  {
+    "id": "g_crown_13_2",
+    "name": "On-site Check: The Debate Opens",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The council clerk reads the motion in full. Marek rises first and systematically presents his accusations: you have bypassed rules to contact border territories privately, met western tribes, accepted oral legends without official corroboration, and deliberately exaggerated local calamities, tearing apart trust between the royal family and the territories.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The council clerk reads the motion in full. Marek rises first and systematically presents his accusations: you have bypassed rules to contact border territories privately, met western tribes, accepted oral legends without official corroboration, and deliberately exaggerated local calamities, tearing apart trust between the royal family and the territories."
+    }
+  },
+  {
+    "id": "g_crown_14_1",
+    "name": "On-site Check: Private Deals for Swing Votes",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．The recess is brief. Neutral nobles have their own concerns: some fear border unrest, some fear higher taxes, and others simply do not want to offend the regency.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：The recess is brief. Neutral nobles have their own concerns: some fear border unrest, some fear higher taxes, and others simply do not want to offend the regency."
+    }
+  },
+  {
+    "id": "g_crown_14_2",
+    "name": "On-site Check: Voting with Placards",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．You now reach Voting with Placards. In the main deliberative hall, nobles return to their seats. The clerk produces wooden voting placards: black = freeze your investigative authority; white = reject the motion and allow investigation to continue. Marek sits motionless, watching each person raise a placard. Observing territorial representatives cannot vote and must stand quietly at the side. Candles burn still.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：You now reach Voting with Placards. In the main deliberative hall, nobles return to their seats. The clerk produces wooden voting placards: black = freeze your investigative authority; white = reject the motion and allow investigation to continue. Marek sits motionless, watching each person raise a placard. Observing territorial representatives cannot vote and must stand quietly at the side. Candles burn still."
+    }
+  },
+  {
+    "id": "g_crown_15_1",
+    "name": "On-site Check: Beyond the Iron Gate",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_15_2",
+    "name": "On-site Check: Reassembling the Fragments",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "If the originals cannot currently be obtained, which recording method avoids presenting speculation as fact?",
+      "options": "1．List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：List originals, copies, and secondhand accounts separately, marking sources and portions not yet verified."
+    }
+  },
+  {
+    "id": "g_crown_16_1",
+    "name": "On-site Check: The Hearing Dais",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．This is no longer an internal vote in a closed chamber. The hearing is open to the entire city.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：This is no longer an internal vote in a closed chamber. The hearing is open to the entire city."
+    }
+  },
+  {
+    "id": "g_crown_16_2",
+    "name": "On-site Check: Marek’s Challenge",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "Based on the information already shown in this scene, which statement is supported?",
+      "options": "1．A flurry of unrest instantly breaks across the square. This is the decisive attack Marek has long prepared.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：A flurry of unrest instantly breaks across the square. This is the decisive attack Marek has long prepared."
+    }
+  },
+  {
+    "id": "g_crown_17_1",
+    "name": "On-site Check: The Altar",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "When considering the new oath ritual, which confirmation method preserves the participants’ real choices?",
+      "options": "1．Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights."
+    }
+  },
+  {
+    "id": "g_crown_17_2",
+    "name": "On-site Check: Final Proofreading",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "When considering the new oath ritual, which confirmation method preserves the participants’ real choices?",
+      "options": "1．Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Explain risks to each person, confirm their wishes, and preserve withdrawal and suspension rights."
+    }
+  },
+  {
+    "id": "g_crown_18_1",
+    "name": "On-site Check: Spring Letters to the Capital",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "When organizing epilogue records, which method avoids treating an institutional outcome as a promise of a personal relationship?",
+      "options": "1．Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately."
+    }
+  },
+  {
+    "id": "g_crown_18_2",
+    "name": "On-site Check: Where Old Companions Go",
+    "tpl": "c175_checks",
+    "spec": {
+      "question": "When organizing epilogue records, which method avoids treating an institutional outcome as a promise of a personal relationship?",
+      "options": "1．Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately.\n2．All parties have already agreed to any subsequent arrangements; there is no need to ask again.\n3．All doubts have been resolved; no further evidence checks are needed.",
+      "answer": "1：Record institutional outcomes, verified facts, and personal decisions about work, friendship, and private life separately."
+    }
+  }
+]

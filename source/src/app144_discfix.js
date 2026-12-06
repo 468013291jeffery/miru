@@ -2156,7 +2156,10 @@ try { Object.assign(I18N.zh, { "vp.unl": "", "vp.plus": "" }); Object.assign(I18
   function chap(th) { try { const w = wd(th.wid); return w && w.pack && w.pack.chapters && w.pack.chapters[(+th.pk.ch || 1) - 1]; } catch (_) { return null; } }
   function goals(th) {
     const c = th && th.pk && chap(th); if (!c) return [];
-    const raw = (c.done163Locales && c.done163Locales[CL() === "zh" ? "zh" : "en"]) || c.done163 || c.done || [];
+    const localeWorld = wd(th.wid);
+    const fullLocale = localeWorld && typeof OFF94 !== "undefined" && OFF94.assets[localeWorld.community]?.seven_l10n?.schema === 1;
+    const goalLocale = fullLocale ? CL() : (CL() === "zh" ? "zh" : "en");
+    const raw = (c.done163Locales && c.done163Locales[goalLocale]) || c.done163 || c.done || [];
     return (Array.isArray(raw) ? raw : []).map(d => (typeof d === "string" ? parseDone(d) : d && d.type ? { type: String(d.type).toLowerCase(), val: d.val || d.value || "", name: d.name || "", push: d.push || "" } : null)).filter(d => d && d.val).slice(0, 3);
   }
   function st(th) {

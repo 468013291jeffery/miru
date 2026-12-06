@@ -1,0 +1,354 @@
+[
+  {
+    "id": "g_save_world_then_dinner_v1_c16_1",
+    "name": "On-Site Check · Tower Public Review Hall",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Your career arrangements still follow your own decisions.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Your career arrangements still follow your own decisions."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c16_2",
+    "name": "On-Site Check · Under an Ordinary Streetlight on the New York Riverbank",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．A small gap remains between the 2 tickets as he waits for you to speak for yourself.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：A small gap remains between the 2 tickets as he waits for you to speak for yourself."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c15_1",
+    "name": "On-Site Check · 3-Anchor Dismantling Observation Deck",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Strange closes the final temporary boundary; ordinary doors can lead to their original streets again.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Strange closes the final temporary boundary; ordinary doors can lead to their original streets again."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c15_2",
+    "name": "On-Site Check · Tower Shared Living Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Tony holds 2 ordinary movie tickets, with no operations appendix.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Tony holds 2 ordinary movie tickets, with no operations appendix."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c14_1",
+    "name": "On-Site Check · Central Station Confirmation Platform",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The external safety officer reports the final evacuation window.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The external safety officer reports the final evacuation window."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c14_2",
+    "name": "On-Site Check · Central Station Evacuation Hatch",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Veil remains inside the central station, but control is no longer in her hands.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Veil remains inside the central station, but control is no longer in her hands."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c13_1",
+    "name": "On-Site Check · Central Station Power Distribution Corridor",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The 1st evacuees have completed their headcount outside.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The 1st evacuees have completed their headcount outside."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c13_2",
+    "name": "On-Site Check · Central Station Inner Portico",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．From deep in the central station comes the 1st unplanned equipment restart.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：From deep in the central station comes the 1st unplanned equipment restart."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c12_1",
+    "name": "On-Site Check · Cross-River Dispatch Station Observation Deck",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Ground routes are slower with stable capacity; air routes are faster but weather-dependent.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Ground routes are slower with stable capacity; air routes are faster but weather-dependent."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c12_2",
+    "name": "On-Site Check · Command Hall Departure Area",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Veil's central station sends an early activation request to every main anchor.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Veil's central station sends an early activation request to every main anchor."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c11_1",
+    "name": "On-Site Check · Inside the Restaurant Entrance",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The duty records are still there; there is time either to return to the tower or end the break.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The duty records are still there; there is time either to return to the tower or end the break."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c11_2",
+    "name": "On-Site Check · Riverside Walk outside the Restaurant",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．In the distance, warning lights begin coming on for tomorrow's evacuation drill.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：In the distance, warning lights begin coming on for tomorrow's evacuation drill."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c10_1",
+    "name": "On-Site Check · Foundation Equipment Audit Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The 3rd main anchor has been shipped to the cross-river dispatch station; deployment has been brought forward.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The 3rd main anchor has been shipped to the cross-river dispatch station; deployment has been brought forward."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c10_2",
+    "name": "On-Site Check · Tower Elevator Lobby",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He takes out an ordinary restaurant's address, without a reservation confirmation.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He takes out an ordinary restaurant's address, without a reservation confirmation."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c09_1",
+    "name": "On-Site Check · Tower Simulation Console",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Tony puts away the paper, the corner of his mouth moving slightly.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Tony puts away the paper, the corner of his mouth moving slightly."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c09_2",
+    "name": "On-Site Check · Tower Observation Platform",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The traffic lights below the window finally return to their normal sequence.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The traffic lights below the window finally return to their normal sequence."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c08_1",
+    "name": "On-Site Check · Sanctum Isolation Ring",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Shutting down 1 main anchor makes the other 2 seize its load.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Shutting down 1 main anchor makes the other 2 seize its load."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c08_2",
+    "name": "On-Site Check · Corridor outside the Sanctum Library",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Without Loki, Strange can fill in this section with slower measurements too.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Without Loki, Strange can fill in this section with slower measurements too."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c07_1",
+    "name": "On-Site Check · Armor Maintenance Rack",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He sends Pepper the suspension order for similar badges to review.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He sends Pepper the suspension order for similar badges to review."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c07_2",
+    "name": "On-Site Check · Rest Area outside the Maintenance Rack",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Spatial anomaly readings from the Sanctum appear on the public duty screen.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Spatial anomaly readings from the Sanctum appear on the public duty screen."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c06_1",
+    "name": "On-Site Check · Kitchen Dining Table",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Tony pushes the model back under the isolation cover without turning the alarm up to maximum.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Tony pushes the model back under the isolation cover without turning the alarm up to maximum."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c06_2",
+    "name": "On-Site Check · Tower Glass Corridor",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The elevator stops in the distance; its doors have not yet opened.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The elevator stops in the distance; its doors have not yet opened."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c05_1",
+    "name": "On-Site Check · Exhibit Handoff Area",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The homing command, however, was written under Veil's permissions after he left.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The homing command, however, was written under Veil's permissions after he left."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c05_2",
+    "name": "On-Site Check · Terrace outside the Ballroom",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The original shows the homing center will finish taking over all global nodes in 2 days.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The original shows the homing center will finish taking over all global nodes in 2 days."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c04_1",
+    "name": "On-Site Check · Temporary Evidence Bench",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．An original that could prove the tampering process may appear at the gala.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：An original that could prove the tampering process may appear at the gala."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c04_2",
+    "name": "On-Site Check · Harbor Garage",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The formal audit will begin at the reception office; covert evidence collection must go through the exhibit handoff area.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The formal audit will begin at the reception office; covert evidence collection must go through the exhibit handoff area."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c03_1",
+    "name": "On-Site Check · Station Control Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The last batch of passengers still needs to leave through a narrow passage.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The last batch of passengers still needs to leave through a narrow passage."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c03_2",
+    "name": "On-Site Check · Platform outside the Subway Entrance and Exit",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．A Lighthouse drone flies toward the harbor along old cables.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：A Lighthouse drone flies toward the harbor along old cables."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c02_1",
+    "name": "On-Site Check · Rescue Network Exhibition Hall",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．A global expansion order approved by neither of the 2 appears on the screen.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：A global expansion order approved by neither of the 2 appears on the screen."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c02_2",
+    "name": "On-Site Check · Tower Supply Room",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．The subway dispatch center sends its 1st report of missing people.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：The subway dispatch center sends its 1st report of missing people."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c01_1",
+    "name": "On-Site Check · Tower Materials Analysis Lab",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．He removes his own signed authorization, leaving room for signatures side by side.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：He removes his own signed authorization, leaving room for signatures side by side."
+    }
+  },
+  {
+    "id": "g_save_world_then_dinner_v1_c01_2",
+    "name": "On-Site Check · Analysis Lab Observation Window",
+    "tpl": "rescue_checks",
+    "spec": {
+      "title": "On-Site Evidence Check",
+      "question": "Based on the information just shown on site, which description has demonstrated support?",
+      "options": "1．Pepper places temporary investigation authorization in front of you.\n2．All risks have been eliminated; no further verification is needed.\n3．1 person's judgment alone is enough to replace all on-site records.",
+      "answer": "1：Pepper places temporary investigation authorization in front of you."
+    }
+  }
+]

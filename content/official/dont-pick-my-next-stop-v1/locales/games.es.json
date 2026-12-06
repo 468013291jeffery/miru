@@ -1,0 +1,302 @@
+[
+  {
+    "id": "g_road_c01_s3",
+    "name": "Comprobación sobre el terreno · Vieja tienda de carretera",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Los neumáticos están puestos. En el mostrador hay una solicitud de retirada enviada por una entrevistada.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Los neumáticos están puestos. En el mostrador hay una solicitud de retirada enviada por una entrevistada."
+    }
+  },
+  {
+    "id": "g_road_c01_s1",
+    "name": "Comprobación sobre el terreno · Cobertizo de alquiler · Afueras de California",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Eres Ivy, de 29 años, presentadora de radio independiente.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Eres Ivy, de 29 años, presentadora de radio independiente."
+    }
+  },
+  {
+    "id": "g_road_c02_s3",
+    "name": "Comprobación sobre el terreno · Antigua oficina postal",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La antigua oficina postal es el lugar actual de encuentro.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La antigua oficina postal es el lugar actual de encuentro."
+    }
+  },
+  {
+    "id": "g_road_c02_s1",
+    "name": "Comprobación sobre el terreno · Gasolinera de Valle Salado",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Compartir conserva el dinero de una noche. El trayecto juntos acaba en Valle Salado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Compartir conserva el dinero de una noche. El trayecto juntos acaba en Valle Salado."
+    }
+  },
+  {
+    "id": "g_road_c03_s3",
+    "name": "Comprobación sobre el terreno · Acceso de descarga de la feria",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. El personal confirma que sigue cerrado y sella la verificación de ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: El personal confirma que sigue cerrado y sella la verificación de ruta."
+    }
+  },
+  {
+    "id": "g_road_c03_s1",
+    "name": "Comprobación sobre el terreno · Parada del desierto",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Es director de fotografía documental autónomo y tiene acordado grabar en la feria del condado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Es director de fotografía documental autónomo y tiene acordado grabar en la feria del condado."
+    }
+  },
+  {
+    "id": "g_road_c04_s3",
+    "name": "Comprobación sobre el terreno · Refugio cálido",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Alza la mano para saludar y espera que decidas si brindar o solo asentir.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Alza la mano para saludar y espera que decidas si brindar o solo asentir."
+    }
+  },
+  {
+    "id": "g_road_c04_s1",
+    "name": "Comprobación sobre el terreno · Punto de atención de la feria",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Orienta la cámara fuera. Los audios privados y las matrículas quedan excluidos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Orienta la cámara fuera. Los audios privados y las matrículas quedan excluidos."
+    }
+  },
+  {
+    "id": "g_road_c05_s3",
+    "name": "Comprobación sobre el terreno · Plaza de aparcamiento exterior",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La difusión errónea viene de una muestra promocional enviada a eventos locales, no de tu archivo original.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La difusión errónea viene de una muestra promocional enviada a eventos locales, no de tu archivo original."
+    }
+  },
+  {
+    "id": "g_road_c05_s1",
+    "name": "Comprobación sobre el terreno · Camión de comida del desierto",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Es músico de gira y repara equipos antiguos, pero no puede firmar permisos de grabación por ti.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Es músico de gira y repara equipos antiguos, pero no puede firmar permisos de grabación por ti."
+    }
+  },
+  {
+    "id": "g_road_c06_s3",
+    "name": "Comprobación sobre el terreno · Cabina vacía de peticiones",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La organización recibe la corrección; los créditos y peticiones de anonimato se registran aparte.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La organización recibe la corrección; los créditos y peticiones de anonimato se registran aparte."
+    }
+  },
+  {
+    "id": "g_road_c06_s1",
+    "name": "Comprobación sobre el terreno · Escenario al aire libre del valle",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La entrega solo usa pruebas de tiempo. Las imágenes privadas quedan en local.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La entrega solo usa pruebas de tiempo. Las imágenes privadas quedan en local."
+    }
+  },
+  {
+    "id": "g_road_c07_s3",
+    "name": "Comprobación sobre el terreno · Sala común climatizada",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La persona de guardia ha verificado la ruta alternativa.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La persona de guardia ha verificado la ruta alternativa."
+    }
+  },
+  {
+    "id": "g_road_c07_s1",
+    "name": "Comprobación sobre el terreno · Puesto de servicio del límite forestal",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Lleva suministros de rescate al puerto de montaña. Compartís 40 kilómetros de ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Lleva suministros de rescate al puerto de montaña. Compartís 40 kilómetros de ruta."
+    }
+  },
+  {
+    "id": "g_road_c08_s3",
+    "name": "Comprobación sobre el terreno · Punto seguro elevado",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Se han contado pasajeros y suministros según las plazas autorizadas.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Se han contado pasajeros y suministros según las plazas autorizadas."
+    }
+  },
+  {
+    "id": "g_road_c08_s1",
+    "name": "Comprobación sobre el terreno · Barrera entre niebla de montaña",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. El trayecto se divide con tiempo para que cada uno se retire o descanse.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: El trayecto se divide con tiempo para que cada uno se retire o descanse."
+    }
+  },
+  {
+    "id": "g_road_c09_s3",
+    "name": "Comprobación sobre el terreno · Entrada peatonal del dique",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. El sendero público y el horario de recogida están verificados.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: El sendero público y el horario de recogida están verificados."
+    }
+  },
+  {
+    "id": "g_road_c09_s1",
+    "name": "Comprobación sobre el terreno · Embarcadero del pueblo del dique",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Julien es capitán de ferry costero. Cerrado el puerto, debe devolver a pie los envíos de la ruta.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Julien es capitán de ferry costero. Cerrado el puerto, debe devolver a pie los envíos de la ruta."
+    }
+  },
+  {
+    "id": "g_road_c10_s3",
+    "name": "Comprobación sobre el terreno · Bajo la pantalla vacía",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. El estibador confirma contenido y alcance; el promotor retira el extracto no autorizado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: El estibador confirma contenido y alcance; el promotor retira el extracto no autorizado."
+    }
+  },
+  {
+    "id": "g_road_c10_s1",
+    "name": "Comprobación sobre el terreno · Entrada del autocine",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Julien empuja el carro a tu lado. Puedes hablar de por qué volvió al ferry.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Julien empuja el carro a tu lado. Puedes hablar de por qué volvió al ferry."
+    }
+  },
+  {
+    "id": "g_road_c11_s3",
+    "name": "Comprobación sobre el terreno · Terraza pública del restaurante",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La lista de viaje y los deseos personales quedan claramente separados.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La lista de viaje y los deseos personales quedan claramente separados."
+    }
+  },
+  {
+    "id": "g_road_c11_s1",
+    "name": "Comprobación sobre el terreno · Entrada del restaurante de carretera",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La corrección entra en la megafonía. El nuevo contenido anónimo espera verificar permisos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La corrección entra en la megafonía. El nuevo contenido anónimo espera verificar permisos."
+    }
+  },
+  {
+    "id": "g_road_c12_s3",
+    "name": "Comprobación sobre el terreno · Puesto público de comunicaciones",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Las versiones autorizadas ya corresponden a sus permisos.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Las versiones autorizadas ya corresponden a sus permisos."
+    }
+  },
+  {
+    "id": "g_road_c12_s1",
+    "name": "Comprobación sobre el terreno · Apartadero de mantenimiento húmedo",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Noah lleva las piezas primero; tú recibes en el puesto el comprobante del pasajero retrasado.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Noah lleva las piezas primero; tú recibes en el puesto el comprobante del pasajero retrasado."
+    }
+  },
+  {
+    "id": "g_road_c13_s3",
+    "name": "Comprobación sobre el terreno · Escaleras del dique",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Cada opción profesional tiene costes. Mañana la emisora espera tu respuesta personal.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Cada opción profesional tiene costes. Mañana la emisora espera tu respuesta personal."
+    }
+  },
+  {
+    "id": "g_road_c13_s1",
+    "name": "Comprobación sobre el terreno · Apartadero junto al mar",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Ada firma el recibo de retirada. Se excluyen del programa las partes no autorizadas.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Ada firma el recibo de retirada. Se excluyen del programa las partes no autorizadas."
+    }
+  },
+  {
+    "id": "g_road_c14_s3",
+    "name": "Comprobación sobre el terreno · Paseo con vistas al mar ante la emisora",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La emisión breve termina. La emisora mantiene la próxima convocatoria pública de producción.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La emisión breve termina. La emisora mantiene la próxima convocatoria pública de producción."
+    }
+  },
+  {
+    "id": "g_road_c14_s1",
+    "name": "Comprobación sobre el terreno · Sala de espera de Radio 17",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La emisora recibe primero la copia emitible; tú llevas el original para devolverlo al día siguiente.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La emisora recibe primero la copia emitible; tú llevas el original para devolverlo al día siguiente."
+    }
+  },
+  {
+    "id": "g_road_c15_s3",
+    "name": "Comprobación sobre el terreno · Dique al amanecer",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. Una radio del camino empieza a repetir el programa, muy bajo.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: Una radio del camino empieza a repetir el programa, muy bajo."
+    }
+  },
+  {
+    "id": "g_road_c15_s1",
+    "name": "Comprobación sobre el terreno · Vestíbulo de entregas de la emisora",
+    "tpl": "journey_checks",
+    "spec": {
+      "question": "¿Qué opción está respaldada por información ya mostrada en esta escena?",
+      "options": "1. La oferta de prueba queda registrada y conserva autoría y derecho a colaborar fuera.\n2. Todas las cuestiones pendientes están resueltas; no hace falta verificar más.\n3. Todos los personajes del capítulo ya han aceptado cualquier plan posterior que hagas.",
+      "answer": "1: La oferta de prueba queda registrada y conserva autoría y derecho a colaborar fuera."
+    }
+  }
+]
