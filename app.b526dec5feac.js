@@ -29798,7 +29798,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
     try { const desk = !window.MIRU_TWA && window.innerWidth >= 900 && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/[?&]bridge282=1/.test(location.search) && localStorage.getItem("miru_pro_embed") !== "1"; if (desk) {
       /* 2026-12-06 老板：点专业版后原页面停住一两秒没反应，用户不知道在加载 ⇒ 点下去立刻盖一层「正在打开专业版」的加载页，等它画出来再存档、跳转 */
       try { if (!document.getElementById("pro294")) { const zh = typeof CL !== "function" || CL() === "zh"; const L = document.createElement("div"); L.id = "pro294"; L.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:radial-gradient(800px 500px at 50% 30%,rgba(122,99,201,.25),transparent 70%),#0e0b14;color:#F6F0F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font:15px/1.6 system-ui,sans-serif"; L.innerHTML = '<style>@keyframes pro294s{to{transform:rotate(360deg)}}@keyframes pro294b{0%{width:8%}60%{width:72%}100%{width:92%}}</style><div style="width:54px;height:54px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#e8b98a;animation:pro294s .8s linear infinite"></div><b style="font-size:19px;letter-spacing:.04em">MIRU Studio Pro</b><span style="opacity:.65">' + (zh ? "正在打开专业版编辑器，第一次打开大约需要几秒…" : "Opening Studio Pro — this takes a few seconds the first time…") + '</span><div style="width:min(260px,70vw);height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;background:linear-gradient(90deg,#e8b98a,#e87ea1);animation:pro294b 4s ease-out forwards"></i></div>'; document.body.appendChild(L); addEventListener("pageshow", () => { const x = document.getElementById("pro294"); if (x) x.remove(); }, { once: true }); /* 从专业版按「返回」回来时浏览器可能直接恢复旧页面，把加载层拿掉 */ } } catch (_) {}
-      const go = () => { (window.__bc||function(){})("nav:save"); try { save(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
+      const go = () => { (window.__bc||function(){})("nav:save"); /* p295：要离开主站了，老剧整包（content36_packs.js 约 5.8MB）不再需要；先放一个空表，离开前的存档 / 收尾代码碰到老剧的 pack 也不会再发同步请求去下这 5.8MB（网速慢时会把整页卡住十几秒） */ try { if (!window.PACK36_FULL) window.PACK36_FULL = {}; } catch (_) {} try { save(); } catch (_) {} try { if (window.SAVE && SAVE.flush) SAVE.flush(); } catch (_) {} (window.__bc||function(){})("nav:go"); location.href = "/web/dist/index.html?v=" + Date.now() + "#pro"; };
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(go, 30)));
       return;
     } } catch (_) {}
@@ -43802,6 +43802,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
     let hbT = 0, hbN = 0; const hbSend = () => { try { navigator.sendBeacon("/api/events", new Blob([JSON.stringify({ events: [{ name: "prodiag", props: { p292: 1, sid, step: "hb", ms: Date.now() - t0, at: where() } }] })], { type: "application/json" })); } catch (_) {} };
     window.addEventListener("click", e => { try { const x = e.target && e.target.closest && e.target.closest("[data-cz261t],[data-cz261],[data-crh],[data-back],.fab,[data-au262go]"); if (!x) return; n = Math.min(n, 20); send("tap", { txt: (x.textContent || "").trim().slice(0, 16) }); clearInterval(hbT); hbN = 0; hbT = setInterval(() => { if (++hbN > 80) return clearInterval(hbT); hbSend(); }, 500); } catch (_) {} }, true);
     window.addEventListener("pagehide", () => { try { send("hide", {}); } catch (_) {} });
+    /* 2026-12-06 p295：同步请求会把整页卡住（网速慢时十几秒），记下是谁发的、花了多久 */
+    try { const XO = XMLHttpRequest.prototype.open, XS = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.open = function (m, u, a) { this.__p295 = a === false ? String(u || "").slice(0, 80) : ""; return XO.apply(this, arguments); }; XMLHttpRequest.prototype.send = function () { if (!this.__p295) return XS.apply(this, arguments); const t1 = Date.now(); try { return XS.apply(this, arguments); } finally { const d = Date.now() - t1; if (d > 300) send("syncxhr", { url: this.__p295, dur: d, why: String(new Error().stack || "").split("\n").slice(2, 6).join(" < ").slice(0, 240) }); } }; } catch (_) {}
     window.addEventListener("error", e => { try { if (e && e.message && !/ResizeObserver|Script error/.test(e.message)) send("err", { msg: String(e.message).slice(0, 120), src: String(e.filename || "").slice(-40) + ":" + (e.lineno || 0) }); } catch (_) {} });
   } catch (_) {}
 })();
@@ -43815,12 +43817,13 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   "use strict";
   const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
   const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const SIMS = window.__sim295 = window.__sim295 || new Set();
+  /* 老板：用户发布的是什么就按什么打开 —— 角色卡开角色卡、模拟器开模拟器、游戏开游戏、剧本开剧本（世界书本来就走自己的入口） */
+  const SIMS = window.__sim295 = window.__sim295 || new Set(), CARDS = window.__card295 = window.__card295 || new Set();
   if (typeof capi === "function") {
     const C0 = capi;
     capi = async function () {
       const r = await C0.apply(this, arguments);
-      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (w && w.id && w.sim && !w.gamekind) SIMS.add(w.id); }); } catch (_) {}
+      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (!w || !w.id) return; if (w.sim || w.gamekind) SIMS.add(w.id); else if (w.format === "card") CARDS.add(w.id); }); } catch (_) {}
       return r;
     };
   }
@@ -43828,7 +43831,9 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   window.addEventListener("click", async e => {
     const t = e.target; if (!t || !t.closest) return;
     const x = t.closest("[data-cwork]"); if (!x) return;
-    const id = x.getAttribute("data-cwork"); if (!id || !(SIMS.has(id) || x.dataset.sim295 === "1")) return;
+    const id = x.getAttribute("data-cwork"); if (!id) return;
+    if (CARDS.has(id)) { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); const b = document.createElement("button"); b.hidden = true; b.setAttribute("data-c251", id); document.body.appendChild(b); try { b.click(); } catch (_) {} setTimeout(() => b.remove(), 0); return; }
+    if (!(SIMS.has(id) || x.dataset.sim295 === "1")) return;
     e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
     if (busy) return; busy = 1;
     try {
