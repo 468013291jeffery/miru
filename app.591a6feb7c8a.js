@@ -29920,7 +29920,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
     const likes = '<small class="cz-m">♥ ' + (w.likes || 0) + ' · ▶ ' + (w.plays || 0) + '</small>';
     if (f === "film") return '<button class="cz-c cz-film" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><i class="cz-play">▶</i><em class="cz-tag">🎬</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
     if (f === "illus") return '<button class="cz-c cz-illus" data-cwork="' + esc(w.id) + '"><div class="cz-img"' + (w.cover ? ' style="background-image:url(' + esc(w.cover) + ')"' : '') + '><em class="cz-tag">🖼</em></div><b>' + t + '</b><small>' + a + '</small>' + likes + '</button>';
-    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
+    return '<button class="cz-c cz-lite" data-cwork="' + esc(w.id) + '"><div class="cz-txt"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em class="cz-tag">📖</em><b>' + t + '</b><p>' + h + '</p></div><small>' + a + '</small>' + likes + '</button>';
   }
   function chips() { return '<div class="cz-chips">' + Object.entries(F).map(([k, v]) => '<button data-czf="' + k + '" class="' + (k === cur ? "on" : "") + '">' + T(v[0], v[1]) + '</button>').join("") + '</div>'; }
   async function fill(box) {
@@ -29988,7 +29988,7 @@ try { Object.assign(I18N.zh, { "w2.s1": "可以先解锁关键剧情，或生成
   function poster(w) { return '<button class="cr8-pos" data-cwork="' + esc(w.id) + '"><div class="cr8-pimg"' + bg(w) + '></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + '</small></button>'; }
   function tile(w) {
     const f = fmt(w), tag = { film: "🎬", illus: "🖼", lite: "📖" }[f];
-    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
+    if (f === "lite") return '<button class="cr8-tile cr8-lite" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + (w.cover ? ' style="background:linear-gradient(180deg,rgba(12,9,16,.15),rgba(12,9,16,.9)),url(' + esc(w.cover) + ') center/cover;justify-content:flex-end"' : '') + '><em>' + tag + '</em><b>' + esc(w.title) + '</b><p>' + esc(String(w.hook || "").slice(0, 80)) + '</p></div><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
     return '<button class="cr8-tile cr8-' + f + '" data-cwork="' + esc(w.id) + '"><div class="cr8-timg"' + bg(w) + '><em>' + tag + '</em></div><b>' + esc(w.title) + '</b><small>' + esc(w.author || "") + ' · ♥ ' + (w.likes || 0) + '</small></button>';
   }
   let cf = "all";
@@ -33557,8 +33557,8 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   "use strict";
   if (typeof boothOpen !== "function") return;
   const CAP = ["come closer", "stolen kiss", "eyes on me", "all yours tonight"];
-  let PICS = null;
-  const load = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  /* 2026-12-06 和 app170 共用同一份示例图请求（window.__boothPicsP），不重复下载 */
+  const load = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
   async function strip() {
     const card = document.querySelector("#s-booth .bt166ai"); if (!card || card.querySelector(".bt169")) return;
     const P = await load(); if (!P || card.querySelector(".bt169")) return;
@@ -33612,7 +33612,11 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   const PR = () => (typeof PRICES !== "undefined" && PRICES.img) || 2;
   const esc2 = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const real = id => { try { const a = String(artSrc(id) || ""); return !!a && !/^data:/.test(a); } catch (_) { return false; } };
-  let PICS = null; const pics = () => PICS || (PICS = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  /* 2026-12-06 老板：拍贴机打开后示例图要等好久才出来 ⇒ 示例图包（booth.json）全站共用一份请求，并且打开 App 十来秒后空闲时就先下好；
+     图出来之前格子里放一层流动的占位光，不再是一块空白。 */
+  const pics = () => window.__boothPicsP || (window.__boothPicsP = fetch("/art/booth/booth.json").then(r => r.ok ? r.json() : null).catch(() => { window.__boothPicsP = null; return null; }));
+  try { setTimeout(() => { const go = () => { try { pics(); } catch (_) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 8000 }); else go(); }, 12000); } catch (_) {}
+  try { const st = document.createElement("style"); st.textContent = "@keyframes b7shim{0%{background-position:-200% 0}100%{background-position:200% 0}}#s-booth .b7grid i:not([style*=background-image]),#s-booth .btprev .b7sk{background:linear-gradient(100deg,rgba(255,255,255,.03) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.03) 70%)!important;background-size:200% 100%!important;animation:b7shim 1.2s linear infinite}"; document.head.appendChild(st); } catch (_) {}
   const set = () => (typeof boothSet === "function") ? boothSet(BT.cid) : ((typeof S !== "undefined" && S.or === "bl") ? "bl" : "mf");
   let G = null, Q = "";
   document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#s-booth [data-btg]"); if (b) G = b.dataset.btg; }, true);
@@ -43802,6 +43806,72 @@ window.C175_RUNTIME={state,hidden,vote,statsOf,addStats,syncHidden,syncCrown,ori
   } catch (_) {}
 })();
 
+/* ===== 2026-12-06 sim295 · 用户发布的模拟器 =====
+   老板截图：自己做的模拟器发布后，在「创作者专区」里成了一张没封面的📖剧本卡，点开也是按剧本（第 1 章 · 开局）在跑。
+   原因：社区作品的点击统一走「装到本机 → 开剧本」，没有看作品是不是模拟器。
+   ⇒ ① 模拟器不再进创作者专区，发现页「精选」最下面单独一行「🎲 模拟器」（带封面）；
+      ② 凡是模拟器作品（不管从哪里点开），装好后进模拟器开局页（S253），不再当剧本打开。 */
+(function () {
+  "use strict";
+  const T = (a, b) => { try { return CL() === "zh" ? a : b; } catch (_) { return a; } };
+  const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const SIMS = window.__sim295 = window.__sim295 || new Set();
+  if (typeof capi === "function") {
+    const C0 = capi;
+    capi = async function () {
+      const r = await C0.apply(this, arguments);
+      try { const L = r && r.ok && r.j && r.j.works; if (Array.isArray(L)) L.forEach(w => { if (w && w.id && w.sim && !w.gamekind) SIMS.add(w.id); }); } catch (_) {}
+      return r;
+    };
+  }
+  let busy = 0;
+  window.addEventListener("click", async e => {
+    const t = e.target; if (!t || !t.closest) return;
+    const x = t.closest("[data-cwork]"); if (!x) return;
+    const id = x.getAttribute("data-cwork"); if (!id || !(SIMS.has(id) || x.dataset.sim295 === "1")) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if (busy) return; busy = 1;
+    try {
+      const wid = await installWork(id); if (!wid) return;
+      const w = wd(wid);
+      if (w && !((w.pack && w.pack.sim) || w.sim240)) {
+        try { const r = await capi("/works?id=" + encodeURIComponent(id)); if (r && r.ok && r.j && r.j.pack && r.j.pack.sim) { w.sim240 = r.j.pack.sim; save(); } } catch (_) {}
+      }
+      (window.openStory || openStory)(wid);
+    } catch (_) {} finally { busy = 0; }
+  }, true);
+
+  const css = document.createElement("style");
+  css.textContent = ".sim295{margin:18px 0 14px}.sim295 .row9{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.sim295 .row9::-webkit-scrollbar{display:none}"
+    + ".sim295 .gc{flex:0 0 132px;text-align:left;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0}"
+    + ".sim295 .gi{height:176px;border-radius:14px;background:linear-gradient(160deg,#2a2140,#14111c) center/cover no-repeat;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px}"
+    + ".sim295 .gi span{position:absolute;left:6px;top:6px;font-size:11px;padding:1px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}"
+    + ".sim295 .gc b{display:block;font-size:13px;margin-top:6px;line-height:1.4;max-height:2.8em;overflow:hidden}.sim295 .gc small{opacity:.6;font-size:11.5px}";
+  document.head.appendChild(css);
+
+  let sl = null, sAt = 0, sBusy = false;
+  async function row() {
+    try {
+      const body = document.getElementById("htabBody"), old = document.querySelector(".sim295");
+      if (!body || body.style.display === "none" || (typeof discChip !== "undefined" && discChip !== "main")) { if (old) old.remove(); return; }
+      /* 放在整页最下面：创作者专区（.cz207）在发现页滚动区里、精选内容之后，有它就排在它后面 */
+      const z = document.querySelector("#s-main .scroll > .cz207"), after = z && z.style.display !== "none" && z.parentElement.contains(body) ? z : null;
+      const place = el => { if (after) { if (el.previousElementSibling !== after) after.after(el); } else if (el.parentElement !== body || body.lastElementChild !== el) body.appendChild(el); };
+      if (old) { place(old); return; }
+      if (!sl || Date.now() - sAt > 600000) { if (sBusy) return; sBusy = true; try { const r = await capi("/works?feed=sim&limit=40"); sl = (r && r.ok && r.j.works) || []; sAt = Date.now(); } catch (_) { sl = []; } sBusy = false; }
+      if (!sl.length || document.querySelector(".sim295")) return;
+      sl.forEach(w => SIMS.add(w.id));
+      const box = document.createElement("div"); box.className = "sim295";
+      box.innerHTML = ('<div class="sim295"><div class="cr8-h">🎲 ' + T("模拟器", "Simulators") + '</div><div class="row9">'
+        + sl.slice(0, 16).map(w => '<button class="gc" data-cwork="' + E(w.id) + '" data-sim295="1"><div class="gi"' + (w.cover ? ' style="background-image:url(\'' + E(w.cover) + '\')"' : "") + ">" + (w.cover ? "<span>🎲 " + T("模拟器", "Simulator") + "</span>" : "🎲") + "</div><b>" + E(w.title) + "</b><small>" + E(w.author || "") + " · ▶ " + (w.plays || 0) + "</small></button>").join("")
+        + "</div>").replace(/^<div class="sim295">/, "");
+      place(box);
+    } catch (_) {}
+  }
+  let q = 0;
+  try { new MutationObserver(() => { if (q) return; q = 1; setTimeout(() => { q = 0; row(); }, 500); }).observe(document.body, { childList: true, subtree: true }); } catch (_) { setInterval(row, 1500); }
+})();
+
 /* V2.2 official manuscripts use the shared native engine; only these works opt in. */
 (function () {
   'use strict';
@@ -53407,6 +53477,425 @@ window.URBAN175_GAMES = [
       return render.apply(this, arguments);
     };
   }
+})();
+
+/* Fixed, first-party assets only. */
+window.MIRU_ROMANCE_V33_GAMES = [
+  {
+    "id": "rv3_the_heiress_mg_01",
+    "source_game_id": "heiress_mg_01",
+    "scene_id": "bg_c01s02",
+    "event_id": "heiress_01",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_01",
+    "optional": true,
+    "title": "Chair at the Head",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_the_heiress_mg_02",
+    "source_game_id": "heiress_mg_02",
+    "scene_id": "bg_c02s03",
+    "event_id": "heiress_02",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_02",
+    "optional": true,
+    "title": "The Anonymous Ledger",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_the_heiress_mg_03",
+    "source_game_id": "heiress_mg_03",
+    "scene_id": "bg_c03s02",
+    "event_id": "heiress_03",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_03",
+    "optional": true,
+    "title": "Keep the Deal Separate",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_the_heiress_mg_04",
+    "source_game_id": "heiress_mg_04",
+    "scene_id": "bg_c04s03",
+    "event_id": "heiress_04",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_04",
+    "optional": true,
+    "title": "Signs on the Frame",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_the_heiress_mg_05",
+    "source_game_id": "heiress_mg_05",
+    "scene_id": "bg_c08s03",
+    "event_id": "heiress_08",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_05",
+    "optional": true,
+    "title": "After the Masquerade",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_the_heiress_mg_06",
+    "source_game_id": "heiress_mg_06",
+    "scene_id": "bg_c09s02",
+    "event_id": "heiress_09",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/the-billion-dollar-heiress/games/index.html?game=heiress_mg_06",
+    "optional": true,
+    "title": "An Apology on the Record",
+    "slug": "the-billion-dollar-heiress",
+    "type": "miru:minigame:result",
+    "success_key": "status",
+    "success_value": "complete",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g01",
+    "source_game_id": "EW_G01",
+    "scene_id": "bg_c01s03",
+    "event_id": "dating_01",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G01.html",
+    "optional": true,
+    "title": "The Five Envelopes",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g02",
+    "source_game_id": "EW_G02",
+    "scene_id": "bg_c03s02",
+    "event_id": "dating_03",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G02.html",
+    "optional": true,
+    "title": "The Missing Flag",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g03",
+    "source_game_id": "EW_G03",
+    "scene_id": "bg_c06s02",
+    "event_id": "dating_06",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G03.html",
+    "optional": true,
+    "title": "The Forwarded Notice",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g04",
+    "source_game_id": "EW_G04",
+    "scene_id": "bg_c09s03",
+    "event_id": "dating_09",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G04.html",
+    "optional": true,
+    "title": "Read the Redaction",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g05",
+    "source_game_id": "EW_G05",
+    "scene_id": "bg_c11s03",
+    "event_id": "dating_11",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G05.html",
+    "optional": true,
+    "title": "Cut Before Arrival",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_everyone_ew_g06",
+    "source_game_id": "EW_G06",
+    "scene_id": "bg_c12s01",
+    "event_id": "dating_12",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/everyone-wants-you/games/EW_G06.html",
+    "optional": true,
+    "title": "Rewrite the Release",
+    "slug": "everyone-wants-you",
+    "type": "miru:minigame-result",
+    "success_key": "status",
+    "success_value": "completed",
+    "skip_value": "skipped"
+  },
+  {
+    "id": "rv3_love_letters",
+    "source_game_id": "eden_letters",
+    "scene_id": "bg_c01s03",
+    "event_id": "eden_01",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/letters.html",
+    "optional": true,
+    "title": "Nine Letters",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  },
+  {
+    "id": "rv3_love_mementos",
+    "source_game_id": "eden_mementos",
+    "scene_id": "bg_c04s02",
+    "event_id": "eden_04",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/mementos.html",
+    "optional": true,
+    "title": "Before the Labels",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  },
+  {
+    "id": "rv3_love_melody",
+    "source_game_id": "eden_melody",
+    "scene_id": "bg_c09s01",
+    "event_id": "eden_09",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/melody.html",
+    "optional": true,
+    "title": "The Old-Era Song",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  },
+  {
+    "id": "rv3_love_archive",
+    "source_game_id": "eden_archive",
+    "scene_id": "bg_c10s01",
+    "event_id": "eden_10",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/archive.html",
+    "optional": true,
+    "title": "Two Histories",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  },
+  {
+    "id": "rv3_love_appeal",
+    "source_game_id": "eden_appeal",
+    "scene_id": "bg_c12s01",
+    "event_id": "eden_12",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/appeal.html",
+    "optional": true,
+    "title": "No Signature",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  },
+  {
+    "id": "rv3_love_relief",
+    "source_game_id": "eden_relief",
+    "scene_id": "bg_c14s02",
+    "event_id": "eden_14",
+    "url": "https://miru.plus/art/official/miru-romance-v2-20261206/love-is-illegal/games/relief.html",
+    "optional": true,
+    "title": "The City Stays Open",
+    "slug": "love-is-illegal",
+    "type": "miru:minigame",
+    "success_key": "result",
+    "success_value": "complete",
+    "skip_value": "skip"
+  }
+];
+
+/* Fixed first-party optional-game assets for the official Romance V3.3 release only. */
+(() => {
+  'use strict';
+  const entries = window.MIRU_ROMANCE_V33_GAMES;
+  if (!Array.isArray(entries) || typeof MG_T === 'undefined' || !window.MG168) return;
+  const accepted = new Map();
+  const prefix = '/art/official/miru-romance-v2-20261206/';
+  for (const d of entries) {
+    const file = new URL(d.url);
+    if (file.origin !== 'https://miru.plus' || !file.pathname.startsWith(prefix + d.slug + '/games/') ||
+        !file.pathname.endsWith('.html') || !/^[a-z0-9_]+$/.test(d.id) || !d.id.startsWith('rv3_') ||
+        !/^bg_c\d{2}s\d{2}$/.test(d.scene_id) || !d.event_id) continue;
+    accepted.set(d.id, d);
+    accepted.set('g_'+d.id, d);
+  }
+  MG_T.romance176 = (area, game, sub, done) => {
+    const entry = accepted.get(game.id);
+    if (!entry) { done('skip'); return; }
+    const page = new URL(entry.url);
+    const f = document.createElement('iframe');
+    // Scripts are authored files but the frame receives no same-origin page, login, or storage privileges.
+    f.setAttribute('sandbox', 'allow-scripts');
+    f.setAttribute('referrerpolicy','no-referrer');
+    f.setAttribute('title',entry.title);
+    f.style.cssText = 'display:block;width:100%;height:min(510px,58vh);border:0;border-radius:12px;background:#161622';
+    let settled = false, observer;
+    const cleanup = () => {
+      window.removeEventListener('message', onMessage);
+      observer?.disconnect();
+    };
+    const onMessage = (event) => {
+      if (settled || event.origin !== 'null' || event.source !== f.contentWindow) return;
+      const msg = event.data;
+      if (!msg || msg.type !== entry.type || msg.gameId !== entry.source_game_id ||
+          msg.sceneId !== entry.scene_id || msg.eventId !== entry.event_id) return;
+      const result = msg[entry.success_key];
+      if (result !== entry.success_value && result !== entry.skip_value) return;
+      settled = true; cleanup(); done(result === entry.success_value ? 'win' : 'skip');
+    };
+    window.addEventListener('message', onMessage);
+    if (typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver(() => { if (!f.isConnected) cleanup(); });
+      observer.observe(document.body, { childList:true, subtree:true });
+    }
+    sub.textContent = entry.title; area.replaceChildren(f);
+    // Relative only on supported app origins; other app mirrors use the first-party host.
+    f.src = /^(https:\/\/(www\.)?miru\.plus|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)$/.test(location.origin) ?
+      page.pathname + page.search : page.href;
+  };
+  window.MG168.reg(entries.filter(d => accepted.get(d.id)===d).map(d => ({
+    id:d.id, zh:d.title, en:d.title, tpl:'romance176', a:'', b:'', kw:[], optional:true
+  })));
+  if (typeof mgResult === 'function') {
+    const original = mgResult;
+    mgResult = function (thread, game, result) {
+      const d = game && accepted.get(game.id);
+      if (!d) return original.apply(this, arguments);
+      const r = result === 'win' ? 'win' : 'skip';
+      thread.pk = thread.pk || {};
+      thread.pk.optional_game_results = thread.pk.optional_game_results || {};
+      thread.pk.optional_game_results[d.id] = r;
+      pkSet(thread, 'mg_' + d.id + '_' + r);
+      thread.pk.mgN = (thread.pk.mgN || 0) + 1;
+      save();
+      // All narrative outcomes are authored in each translated script, not fabricated by the engine.
+      return [];
+    };
+  }
+})();
+
+/* Apply chapter/locale and scene metadata to this release without touching other catalog works. */
+(() => {
+  'use strict';
+  const slugs = new Set(['the-billion-dollar-heiress','everyone-wants-you','love-is-illegal']);
+  const locales = ['zh','en','ja','ko','es'];
+  const A = w => w && (OFF94.assets[w.community] || (!w.community && OFF94.cur && OFF94.assets[OFF94.cur.id])) || {};
+  const enabled = w => !!(w?.pack && A(w).rv33?.schema === 1 && slugs.has(A(w).rv33.slug));
+  const actorId = (w, name) => (w.cast || []).find(id => (ch(id)?.n94?.zh || ch(id)?.n) === name);
+  function installMedia(w) {
+    if (!enabled(w)) return;
+    const assets = A(w);
+    w.leads = (assets.leads || []).map(n => actorId(w,n)).filter(Boolean);
+    const walk = beats => {
+      for (const b of beats || []) {
+        if (!Array.isArray(b) || !b[2] || typeof b[2] !== 'object') continue;
+        const d = b[2];
+        if (b[0] === 'sys' && b[1] === 'scene' && assets.scene_present?.[d.bg94])
+          d.nativePresent = assets.scene_present[d.bg94].map(n => actorId(w,n)).filter(Boolean);
+        walk(d.then); walk(d.else);
+        for (const o of d.opts || []) walk(o.then);
+      }
+    };
+    for (const c of w.pack.chapters || []) {
+      for (const beats of Object.values(c.beats || {})) walk(beats);
+      for (const o of c.choices || []) {
+        if (Array.isArray(o.then)) walk(o.then);
+        else for (const beats of Object.values(o.then || {})) walk(beats);
+      }
+    }
+    for (const [id, url] of Object.entries(assets)) {
+      if (typeof url !== 'string' || !url.startsWith('https://miru.plus/art/official/miru-romance-v2-20261206/')) continue;
+      if (/(?:^bgm_|_bgm_|^ew_bgm_)/i.test(id)) {
+        (window.BGM_FILES = window.BGM_FILES || {})[id] = url;
+        if (typeof BGM_MOODS !== 'undefined' && !BGM_MOODS[id]) BGM_MOODS[id] = {bpm:72,ch:[[60,64,67]],arp:[]};
+      }
+      if (/(?:^sfx_|_sfx_|^ew_sfx_)/i.test(id) && typeof SFX100 !== 'undefined' && typeof SFX_FILES !== 'undefined') {
+        if (!SFX100.some(s => s.id === id)) SFX100.push({id,zh:id,en:id,L:[],kw:[]});
+        SFX_FILES[id] = url;
+      }
+    }
+  }
+  if (typeof off94MergeEn === 'function') {
+    const original = off94MergeEn;
+    off94MergeEn = function (id, pack) {
+      const out = original.apply(this, arguments);
+      const w = wd(id);
+      if (!enabled(w)) return out;
+      installMedia(w);
+      for (const locale of locales) {
+        const src = pack?.['script' + (locale === 'zh' ? '' : '_' + locale)];
+        if (!src) continue;
+        const doc = imParse(src);
+        (w.pack.chapters || []).forEach((c,i) => {
+          c.done163Locales = c.done163Locales || {};
+          c.done163Locales[locale] = doc.done163?.[i] || [];
+        });
+      }
+      return out;
+    };
+  }
+  if (typeof packPrompt === 'function') {
+    const original = packPrompt;
+    packPrompt = function (th) {
+      const prompt = original.apply(this, arguments);
+      if (!enabled(wd(th.wid))) return prompt;
+      const language = ({zh:'Traditional Chinese',en:'English',ja:'Japanese',ko:'Korean',es:'Latin American Spanish'})[CL()] || 'English';
+      return prompt + '\nOUTPUT LANGUAGE OVERRIDE: Use only natural '+language+' for both narration and dialogue. Do not output backend instructions. Only present actors can act in the current scene. Do not presume or invent the player’s speech, consent or decisions.';
+    };
+  }
+})();
+/* Capture consumed scene transitions for only the three v3.3 titles. */
+(() => {
+  'use strict';
+  if (typeof pkDirective !== 'function') return;
+  const slugs = new Set(['the-billion-dollar-heiress','everyone-wants-you','love-is-illegal']);
+  const handler=pkDirective;
+  pkDirective=function(th,beat) {
+    const result=handler.apply(this,arguments);
+    const w=th&&wd(th.wid), d=beat&&beat[2];
+    const assets=w&&OFF94.assets[w.community];
+    if (w?.pack && assets?.rv33?.schema===1 && slugs.has(assets.rv33.slug) && th.pk &&
+        beat[0]==='sys' && beat[1]==='scene' && !(th.pk.q||[]).includes(beat) &&
+        d && Object.hasOwn(assets.scene_present||{},d.bg94)) {
+      const names=assets.scene_present[d.bg94];
+      const ids=names.map(name=>(w.cast||[]).find(id=>(ch(id)?.n94?.zh||ch(id)?.n)===name)).filter(Boolean);
+      th.present=ids.slice();
+      if(th.addr&&!th.present.includes(th.addr)) th.addr=null;
+      th.pk.nativeScene={place:d.place,time:d.time,present:ids.slice()};
+    }
+    return result;
+  };
 })();
 
 /* Seven existing stories: presentation locales only; no new requests or game grading. */
