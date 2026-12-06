@@ -89,7 +89,7 @@ module.exports = L.wrap(async (req, res) => {
     if (q.candidates) {
       /* 后台登录（admin.html 的令牌）或服务器 ADMIN_KEY 都可以 */
       if (!L.isAdmin(req) && !(typeof L.whoAdmin === 'function' && await L.whoAdmin(req))) return L.bad(res, 'admin only', 403);
-      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, qa, (CASE WHEN pack->'meta'->>'studio'='card' THEN '"card"'::jsonb ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'qa'->'score' AS qscore FROM works WHERE status='live' AND author<>'miru' ORDER BY (likes*3+plays) DESC LIMIT 300");
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, qa, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'qa'->'score' AS qscore FROM works WHERE status='live' AND author<>'miru' ORDER BY (likes*3+plays) DESC LIMIT 300");
       const rated = r.filter(w => w.plays >= 20).map(w => w.likes / Math.max(1, w.plays));
       const avgRate = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
       const minPlays = Number(q.min_plays) || 200;
@@ -108,7 +108,7 @@ module.exports = L.wrap(async (req, res) => {
       
       let aid = String(q.author).slice(0, 80);
       if (aid === 'me') { const v = L.who(req); if (!v) return L.bad(res, 'login required', 401); aid = v.uid; }
-      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, (CASE WHEN pack->'meta'->>'studio'='card' THEN '"card"'::jsonb ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
+      const r = await sql("SELECT id, author, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind FROM works WHERE author=$1 AND status='live'" + (native ? " AND COALESCE(pack->'meta'->>'adult','false') <> 'true'" : '') + ' ORDER BY featured DESC, created_at DESC LIMIT 100', [aid]);
       let prof = null;
       try { prof = (await sql('SELECT name, avatar, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (_) { try { prof = (await sql('SELECT name, created_at FROM users WHERE id=$1', [aid]))[0] || null; } catch (__) {} }
       const F = await FW.src(sql); const fol = await sql(`SELECT (SELECT count(*)::int FROM ${F} f WHERE f.author_id=$1) AS followers, (SELECT count(*)::int FROM ${F} f WHERE f.user_id=$1) AS following`, [aid]);
@@ -147,7 +147,7 @@ module.exports = L.wrap(async (req, res) => {
     /* 2026-12-02 game249：发现页「🎮 游戏」一行 = 游戏创作发布的作品 */
     if (q.feed === 'game') where += " AND pack->'sim'->>'gk' IS NOT NULL";
     if (q.feed === 'cards') where += " AND (pack->'meta'->>'format'='card' OR pack->'meta'->>'studio'='card')";
-    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, (CASE WHEN pack->'meta'->>'studio'='card' THEN '"card"'::jsonb ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind, reports, CASE WHEN pack->'meta'->>'format'='card' OR pack->'meta'->>'studio'='card' THEN pack->'meta'->'leads'->0 END AS lead FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
+    const r = await sql(`SELECT id, author_name, title, hook, lang, orient, tags, cover, plays, likes, status, featured, created_at, pack->'meta'->'en' AS en, pack->'meta'->'langs' AS langs, pack->'meta'->'adult' AS adult, (CASE WHEN pack->'meta'->>'studio'='card' THEN to_jsonb('card'::text) ELSE pack->'meta'->'format' END) AS format, pack->'meta'->'media' AS media, (author='miru') AS official, author, pack->'sim'->>'kind' AS simkind, pack->'sim'->>'gk' AS gamekind, reports, CASE WHEN pack->'meta'->>'format'='card' OR pack->'meta'->>'studio'='card' THEN pack->'meta'->'leads'->0 END AS lead FROM works WHERE ${where} ORDER BY featured DESC, ${hot ? '(likes*3+plays) DESC, created_at DESC' : 'created_at DESC'} LIMIT $1`, args);
     /* 创作者等级（level247）：作品卡带作者等级；「🌱 新人新作」= Lv2 起的作者最近 60 天的新作 */
     try { const LV = (await require('./_level').all(sql)).levels; r.forEach(x => { const l = LV[x.author]; if (l) x.author_lv = l.lv; }); } catch (_) {}
     if (q.feed === 'newbie') return L.send(res, 200, { works: r.filter(x => (x.author_lv || 1) >= 2).map(pub) });
